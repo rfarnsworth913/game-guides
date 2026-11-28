@@ -43,11 +43,12 @@ export class DashboardPage {
         .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)).slice(0, 5));
     readonly todayTasks = computed(() => {
         this.calendarVersion();
+        if (this.store.loading() || !this.store.initialized() || this.data.eventsLoading() || this.data.eventsError() || this.data.events().errors.length) {return [];}
         const account = this.auth.user()?.id ?? 'guest', scope = this.context()?.gameId ?? '';
         let balanced = false;
         try {const saved: unknown = JSON.parse(localStorage.getItem(`gg-event-view-v1:${account}:${scope || 'global'}`) ?? '{}'); balanced = !!saved && typeof saved === 'object' && 'balanceEnabled' in saved && saved.balanceEnabled === true;} catch { /* Default calendar behavior. */ }
         const schedule = readEventSchedule('gg-event-schedule-v1:' + account);
-        const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).resolve() : null;
+        const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).preview() : null;
         return this.events().filter(entry => plan ? plan.assignments[balanceKey(entry)] === balanceDay(new Date(this.now())) : occursOn(entry, new Date(this.now())))
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
     });

@@ -223,6 +223,24 @@ describe('Story incomplete filter', () => {
         expect(fixture.componentInstance.expandedOutline()).toBe('');
         viewportHeight.mockRestore();
     });
+    it('retains the conversion notice and undo action when changing an existing section', () => {
+        const entry: Entry = { id: 'saved', game: 'genshin', kind: 'story', category: 'main-story', name: 'Existing quest', mainStory: emptyPatchOverview(),
+            notes: '', quantity: 0, target: 0, rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '' };
+        TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: WorkspaceStore, useValue: {
+            entries: signal([entry]), initialized: signal(true), loading: signal(false), saving: signal(false), error: signal(''),
+        } }] });
+        const fixture = TestBed.createComponent(Story);
+        fixture.componentRef.setInput('game', 'genshin'); fixture.detectChanges();
+        const component = fixture.componentInstance;
+        component.editMode.set(true); component.open('story', entry);
+        component.requestTemplate(component.editor!, 'patch-overview');
+        if (component.pendingConversion) {component.applyConversion();}
+        expect(component.editor!.category).toBe('patch-overview');
+        expect(component.conversionNotice).toContain('Template changed.');
+        expect(component.conversionUndo?.category).toBe('main-story');
+        component.undoTemplateConversion();
+        expect(component.editor!.category).toBe('main-story');
+    });
     it('shows a compact creation form and requires valid fields before creation', async () => {
         const section: Entry = { id: 'section', game: 'genshin', kind: 'story-category', name: 'Mondstadt',
             notes: '', quantity: 0, target: 0, rarity: 0, category: '', members: [], requirements: [],
@@ -245,6 +263,20 @@ describe('Story incomplete filter', () => {
         expect(modal.querySelector('h2')?.textContent).toContain('Create Subsection');
         expect([...modal.querySelectorAll('form label')].map((label) => label.firstChild?.textContent?.trim())).toEqual(['Content Template', 'Navigation Category', 'Section Title']);
         expect(modal.querySelector('gg-patch-overview')).toBeNull();
+        component.editor!.name = 'New character';
+        for (const topic of ['character-information', 'endgame-activity', 'patch-overview', 'world-quests', 'main-story']) {
+            component.requestTemplate(component.editor!, topic);
+            fixture.changeDetectorRef.markForCheck(); fixture.detectChanges();
+            expect(component.editor!.category).toBe(topic);
+            expect(component.editor!.name).toBe('New character');
+            expect(component.editor!.storySection).toBe(section.id);
+            expect(component.pendingConversion).toBeNull();
+            expect(component.conversionUndo).toBeNull();
+            expect(component.conversionNotice).toBe('');
+            expect(modal.querySelector('.template-conversion-notice, .template-conversion-review')).toBeNull();
+        }
+        component.editor!.name = '';
+        fixture.changeDetectorRef.markForCheck(); fixture.detectChanges();
         expect((modal.querySelector('button[type="submit"]') as HTMLButtonElement).disabled).toBe(true);
         component.editor!.name = '   ';
         await component.save();

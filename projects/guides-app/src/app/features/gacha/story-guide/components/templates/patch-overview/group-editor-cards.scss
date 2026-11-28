@@ -2,7 +2,8 @@
 .group-settings-panel { overflow: hidden; margin-bottom: 20px; }
 .editor-card-heading { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; border-bottom: 1px solid var(--color-border); border-radius: 10px 10px 0 0; background: var(--color-bg-tertiary); color: var(--color-text-primary); h3, h4 { margin: 0; font-size: 16px; line-height: 1.4; } > svg { flex: 0 0 20px; } }
 .group-settings-body { padding: 16px; min-width: 0; }
-.section-editor-main .group-settings-body .compact-group-header { padding: 0; margin: 0; border: 0; grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr); &.has-group-organization { grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr) minmax(140px, 1fr); } }
+.section-editor-main .group-settings-body .compact-group-header { padding: 0; margin: 0; border: 0; align-items: start; grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr) auto; &.has-group-organization { grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr) minmax(140px, 1fr) auto; } }
+.group-icon-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.4; }
 .editor-settings-help { margin: 12px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; }
 .editor-count-badge { display: inline-block; padding: 3px 9px; border-radius: 14px; background: var(--color-bg-hover); font-size: 11px; white-space: nowrap; }
 .group-rows-panel .patch-row-heading { margin: 0; justify-content: start; }

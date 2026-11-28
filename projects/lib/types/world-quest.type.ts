@@ -12,6 +12,7 @@ export type WorldQuestGroup = {
     id: string;
     title: string;
     contentUrl?: string;
+    icon?: string;
     mode: WorldQuestGroupType;
     sections: Array<WorldQuestSection>;
     rows: Array<StoryTableRow>;

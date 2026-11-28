@@ -1,7 +1,7 @@
 .patch-reading-view:is(.guide-world-quests, .guide-activity, .primary-quest-reading) {
     .guide-section-heading.world-group-heading {
         border-inline-start: 3px solid var(--story-topic-accent);
-        background: linear-gradient(115deg, color-mix(in srgb, var(--story-topic-accent) 10%, var(--guide-nested)), var(--guide-card));
+        background: color-mix(in srgb, var(--story-topic-accent) 10%, var(--guide-nested));
         h4 { min-width: 0; }
         h4 small { margin-top: 4px; }
     }

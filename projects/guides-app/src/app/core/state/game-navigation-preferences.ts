@@ -1,7 +1,8 @@
 import { computed, effect, inject, Injectable, signal, DestroyRef } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { AuthStore } from '../auth/auth.store';
-import { WorkspaceApi } from './services/workspace-api';
+import { RequestError, WorkspaceApi } from './services/workspace-api';
+import { mergeGameLibraryChanges } from './services/game-library-merge';
 import { emptyGameLibrary, validGameLibrary } from '@common/workspace/game-library';
 import { validGameId } from '@common/workspace/game-overview';
 import type { UserGameLibrary, UserGameCollection } from '@lib/types';
@@ -19,7 +20,6 @@ export class GameNavigationPreferences {
     readonly recentGameIds=computed(()=>this.library().games.filter(game=>game.lastAccessedAt).sort((a,b)=>b.lastAccessedAt!.localeCompare(a.lastAccessedAt!)).map(game=>game.gameId));
     private owner='guest';
     private generation=0;
-    private revision=0;
     private confirmed=emptyGameLibrary();
     private queue=Promise.resolve();
     private pending=0;
@@ -44,12 +44,12 @@ export class GameNavigationPreferences {
                 }
             }
         } catch {/* Storage may be blocked. */}
-        this.library.set(library);this.confirmed=structuredClone(library);this.revision=library.revision;
+        this.library.set(library);this.confirmed=structuredClone(library);
     }
     private switchOwner(owner:string):void {
         this.scope.abort();this.scope=new AbortController();
         this.owner=owner;this.generation++;this.queue=Promise.resolve();this.pending=0;this.loading.set(false);this.saving.set(false);this.error.set('');
-        this.library.set(emptyGameLibrary());this.confirmed=emptyGameLibrary();this.revision=0;
+        this.library.set(emptyGameLibrary());this.confirmed=emptyGameLibrary();
         if(owner==='guest') {this.loadGuest();} else {this.reload().catch(()=>this.error.set('Could not load your library.'));}
     }
     async reload():Promise<void> {
@@ -57,13 +57,13 @@ export class GameNavigationPreferences {
         if(this.owner==='guest') {this.loadGuest();return;}
         this.loading.set(true);
         try {const value=await this.api.request('me/game-library',globalThis.undefined,'GET',this.scope.signal);if(!validGameLibrary(value)) {throw new Error('Invalid personal library response.');}
-            if(generation===this.generation) {this.library.set(value);this.confirmed=structuredClone(value);this.revision=value.revision;this.error.set('');}
+            if(generation===this.generation && !this.pending && value.revision>=this.confirmed.revision) {this.library.set(value);this.confirmed=structuredClone(value);this.error.set('');}
         } catch(error) {if(generation===this.generation) {this.error.set(error instanceof Error?error.message:'Could not load your library.');}}
         finally {if(generation===this.generation) {this.loading.set(false);}}
     }
     update(change:(draft:UserGameLibrary)=>void):Promise<boolean> {
         if(this.loading() || this.error()) {return Promise.resolve(false);}
-        const draft=structuredClone(this.library());change(draft);
+        const base=structuredClone(this.library()), draft=structuredClone(base);change(draft);
         if(!validGameLibrary(draft)) {this.error.set('Check collection names, image URLs and membership.');return Promise.resolve(false);}
         this.library.set(draft);
         const generation=this.generation;
@@ -76,10 +76,10 @@ export class GameNavigationPreferences {
         const result=this.queue.then(async()=>{
             if(generation!==this.generation) {return false;}
             try {
-                const saved=await this.api.request('me/game-library',{...draft,revision:this.revision},'PUT',this.scope.signal);
+                const saved=await this.saveChanges(base,draft,generation);
                 if(!validGameLibrary(saved)) {throw new Error('Invalid saved library.');}
                 if(generation!==this.generation) {return false;}
-                this.revision=saved.revision;this.confirmed=saved;
+                this.confirmed=saved;
                 if(this.library()===draft) {this.library.set(saved);}
                 try {this.window?.localStorage.setItem(this.key(),JSON.stringify(saved));} catch {/* Server save succeeded. */}
                 return true;
@@ -89,6 +89,31 @@ export class GameNavigationPreferences {
             } finally {if(generation===this.generation) {this.pending--;this.saving.set(this.pending>0);}}
         });
         this.queue=result.then(()=>{return;});return result;
+    }
+    private async saveChanges(base:UserGameLibrary,draft:UserGameLibrary,generation:number):Promise<unknown> {
+        const save=async()=>{
+            // Read inside the cross-tab lock, then merge only fields changed by this action.
+            const latest=await this.api.request('me/game-library',globalThis.undefined,'GET',this.scope.signal);
+            if(!validGameLibrary(latest)) {throw new Error('Invalid personal library response.');}
+            if(generation!==this.generation) {throw new Error('Account changed during library save.');}
+            let current=latest;
+            for(let attempt=0;attempt<2;attempt++) {
+                const merged=mergeGameLibraryChanges(base,draft,current);
+                if(!validGameLibrary(merged)) {throw new Error('Could not merge library preferences. Please reload.');}
+                if(JSON.stringify(merged)===JSON.stringify(current)) {return current;}
+                try {return await this.api.request('me/game-library',merged,'PUT',this.scope.signal);}
+                catch(error) {
+                    if(!(error instanceof RequestError) || error.status!==409 || attempt===1) {throw error;}
+                    const fresh=await this.api.request('me/game-library',globalThis.undefined,'GET',this.scope.signal);
+                    if(!validGameLibrary(fresh)) {throw new Error('Invalid personal library response.',{cause:error});}
+                    if(generation!==this.generation) {throw new Error('Account changed during library save.',{cause:error});}
+                    current=fresh;
+                }
+            }
+            throw new Error('Library changed repeatedly. Please retry.');
+        };
+        const locks=this.window?.navigator.locks;
+        return locks ? locks.request(`gg-game-library:${this.owner}`,{signal:this.scope.signal},save) : save();
     }
     change(change:(draft:UserGameLibrary)=>void):void {this.update(change).catch(()=>this.error.set('Could not save library preferences.'));}
     private game(draft:UserGameLibrary,id:string) {

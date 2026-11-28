@@ -3,9 +3,63 @@ import { PatchOverviewTemplate } from "./patch-overview";
 import { Entry, WorkspaceStore } from "../../../../../../core/state/workspace.store";
 import { emptyPatchOverview, trimPatchOverviewText, validPatchOverview } from "@common/quests/story-template";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
+import { By } from '@angular/platform-browser';
+import { GameImagePicker } from '../../../../../../shared/components/image-selector/game-image-picker';
+import { signal } from '@angular/core';
 
 describe('Patch Overview grouped row editor', () => {
     afterEach(() => vi.unstubAllGlobals());
+    it.each([true, false])('keeps completion steady during a delayed save and rolls back only on failure (saved=%s)', async saved => {
+        const saving = signal(false);
+        let release!: () => void;
+        const request = new Promise<void>(resolve => {release = resolve;});
+        const save = vi.fn(async () => {saving.set(true); await request; saving.set(false); return saved;});
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving, loading: () => false, error: () => 'Save failed' } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'notes', title: 'Patch Notes' }], rows: [
+            { id: 'one', groupId: 'notes', content: 'First item', contentType: '', patch: '', notes: 'Keep these notes' },
+            { id: 'two', groupId: 'notes', content: 'Second item', contentType: '', patch: '', notes: '' },
+        ] };
+        const entry: Entry = { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'Patch', patchOverview: data,
+            notes: '', rarity: 1, members: [], requirements: [], order: 0, day: '', completed: false, quantity: 0, target: 0 };
+        fixture.componentRef.setInput('entry', entry); fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        const rows = [...root.querySelectorAll('.guide-content-row')];
+        const checks = [...root.querySelectorAll<HTMLInputElement>('.guide-row-tracking input')];
+        checks[0].click(); fixture.detectChanges();
+        expect(checks[0].checked).toBe(true);
+        expect(checks[1].checked).toBe(false);
+        expect(checks.every(check => check.disabled && check.getAttribute('aria-busy') === 'true')).toBe(true);
+        await fixture.componentInstance.toggle(data.rows[1]);
+        expect(save).toHaveBeenCalledTimes(1);
+        expect([...root.querySelectorAll('.guide-content-row')]).toEqual(rows);
+        if (saved) {fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { one: true } });}
+        release(); await save.mock.results[0].value; await fixture.whenStable(); fixture.detectChanges();
+        expect(checks[0].checked).toBe(saved);
+        expect(checks.every(check => !check.disabled && !check.hasAttribute('aria-busy'))).toBe(true);
+        expect([...root.querySelectorAll('.guide-content-row')]).toEqual(rows);
+        expect(fixture.componentInstance.completionError()).toBe(saved ? '' : 'Save failed');
+    });
+    it('edits and clears the group icon inline without saving the parent draft', () => {
+        const save = vi.fn();
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving: () => false, loading: () => false } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'notes', title: 'Patch Notes', icon: '' }] };
+        fixture.componentRef.setInput('entry', { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'Patch', patchOverview: data });
+        fixture.componentRef.setInput('editing', true); fixture.detectChanges();
+        fixture.componentInstance.selectEditorPanel('notes'); fixture.detectChanges();
+        const pickerDebug = fixture.debugElement.query(By.css('.compact-group-header gg-game-image-picker'));
+        const picker = pickerDebug.injector.get(GameImagePicker);
+        expect(picker.compact()).toBe(true);
+        expect(picker.label()).toBe('Group Icon');
+        expect(picker.game()).toBe('genshin');
+        picker.value.set('/api/games/genshin/images/notes.webp'); fixture.detectChanges();
+        expect(data.groups[0].icon).toBe('/api/games/genshin/images/notes.webp');
+        expect(validPatchOverview(data)).toBe(true);
+        picker.value.set(''); fixture.detectChanges();
+        expect(data.groups[0].icon).toBe('');
+        expect(save).not.toHaveBeenCalled();
+    });
     it.each(['main-story', 'side-stories'])('allows regular cutscene groups within %s without creating or promoting a parent quest', category => {
         const save = vi.fn();
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving: () => false, loading: () => false } }] });

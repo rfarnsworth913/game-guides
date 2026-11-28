@@ -22,6 +22,21 @@ describe('Unified story reading view', () => {
         fixture.detectChanges();
         return { fixture, data, entry, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('allows a custom group icon and restores the default in %s', category => {
+        const { fixture, data, root } = setup(category);
+        const updated = structuredClone(data);
+        if (category === 'main-story' || category === 'side-stories') {updated.groups![0].mainQuest = { ...updated.rows[1], content: 'Parent quest' };}
+        updated.groups![0].icon = '/api/games/genshin/images/group.webp';
+        fixture.componentRef.setInput('data', updated); fixture.detectChanges();
+        expect(root.querySelector('.guide-section-heading .custom-group-icon img')?.getAttribute('src')).toBe(updated.groups![0].icon);
+        const symbol = structuredClone(updated); symbol.groups![0].icon = '★';
+        fixture.componentRef.setInput('data', symbol); fixture.detectChanges();
+        expect(root.querySelector('.guide-section-heading .custom-group-icon')?.textContent?.trim()).toBe('★');
+        const cleared = structuredClone(symbol); cleared.groups![0].icon = '';
+        fixture.componentRef.setInput('data', cleared); fixture.detectChanges();
+        expect(root.querySelector('.custom-group-icon')).toBeNull();
+        expect(root.querySelector('.guide-section-heading h4')).not.toBeNull();
+    });
     it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('renders the shared mission subtype badge in %s without duplicate context text', category => {
         const { fixture, data, root } = setup(category);
         const updated = structuredClone(data);
@@ -35,7 +50,7 @@ describe('Unified story reading view', () => {
         expect(row.querySelector('.guide-row-context')).toBeNull();
         expect(root.querySelector('#story-row-existing-next .guide-activity-subtype')).toBeNull();
     });
-    it.each(['main-story', 'side-stories'])('shows %s requirements beside the title and keeps notes separately collapsible', category => {
+    it.each(['main-story', 'side-stories', 'endgame-activity'])('shows %s requirements beside the title and keeps notes separately collapsible', category => {
         const { fixture, data, entry, root } = setup(category);
         const updated = structuredClone(data);
         updated.rows[1].context = { requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Complete the prologue', targetId: 'required-quest' }] };

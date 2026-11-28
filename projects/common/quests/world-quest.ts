@@ -42,7 +42,7 @@ export function worldQuestGroups(data: PatchOverview): WorldQuestGroup[] {
                 child.title = '';
             }
         }
-        return { id: group.id, title: group.title, contentUrl: group.contentUrl, mode, sections, rows };
+        return { id: group.id, title: group.title, contentUrl: group.contentUrl, icon: group.icon, mode, sections, rows };
     });
 }
 

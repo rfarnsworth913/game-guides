@@ -21,6 +21,7 @@ import { migrateStoryCharacters } from '@common/characters/character-story';
 import { migrateStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
 import type { CharacterRules } from '@lib/types/character.type';
+import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 
 // Do not load .env: never inherit the application's database name, assets, or tenant.
 const databaseName = `game_guides_e2e_${randomUUID().replaceAll('-', '')}`;
@@ -170,7 +171,7 @@ async function checked(page: Page, expected: boolean): Promise<void> {
     await page.waitForFunction(([selector, value]) => (document.querySelector(selector) as HTMLInputElement)?.checked === value, [checkbox,expected] as const, {});
 }
 async function clickButton(page: Page, label: string, scope = 'gg-story'): Promise<void> {
-    await page.waitForFunction(({scope,label})=>[...document.querySelectorAll(`${scope} button`)].some(item=>item.textContent?.trim()===label && (item as HTMLElement).offsetParent!==null),{scope,label},{});
+    await page.waitForFunction(({scope,label})=>[...document.querySelectorAll(`${scope} button`)].some(item=>item.textContent?.trim()===label && (item as HTMLElement).offsetParent!==null && !(item as HTMLButtonElement).disabled),{scope,label},{});
     await page.$$eval(`${scope} button`, (buttons, label) => {
         const button = buttons.find(item => item.textContent?.trim() === label && (item as HTMLElement).offsetParent !== null) as HTMLButtonElement | undefined;
         if (!button) throw new Error(`Missing button: ${label}`);
@@ -279,9 +280,33 @@ try {
     await editor.waitForSelector('gg-story .story-mode-toggle');
     await checked(editor, false);
     const revisionBeforeCompletion = (await repository.read('genshin')).revision;
+    let releaseCompletion!: () => void;
+    const completionGate = new Promise<void>(resolve => {releaseCompletion = resolve;});
+    await editor.route('**/api/me/progress', async route => {
+        if (route.request().method() === 'PATCH') {await completionGate;}
+        await route.fallback();
+    });
+    const originalCheckbox = (await editor.$(checkbox))!;
+    const originalStory = (await editor.$('#story-content-e2e-quest'))!;
     const saved = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
     await editor.click(checkbox);
+    let steadyCompletion = false;
+    try {
+        await editor.waitForFunction(selector => document.querySelector(selector)?.getAttribute('aria-busy') === 'true', checkbox);
+        steadyCompletion = await originalCheckbox.evaluate(async element => {
+            const input = element as HTMLInputElement;
+            for (let frame = 0; frame < 4; frame++) {
+                await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+                if (!input.isConnected || !input.checked || !input.disabled || getComputedStyle(input).opacity !== '1') {return false;}
+            }
+            return true;
+        });
+    } finally {releaseCompletion();}
     assert.equal((await saved).status(), 200);
+    await editor.unroute('**/api/me/progress');
+    assert.equal(steadyCompletion, true, 'Completion must stay checked without fading while saving.');
+    assert.equal(await originalCheckbox.evaluate(element => element.isConnected), true);
+    assert.equal(await originalStory.evaluate(element => element.isConnected), true);
     await checked(editor, true);
     await editor.reload({ waitUntil: 'networkidle' });
     await checked(editor, true);
@@ -362,6 +387,19 @@ try {
     await editor.$eval(`${workspace} .patch-edit-group:not([hidden]) input[name^=groupTitle-]`, element => {
         const input = element as HTMLInputElement; input.value = 'E2E Saved Media'; input.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    const groupSettings = `${workspace} .patch-edit-group:not([hidden]) .group-settings-body`;
+    await editor.click(`${groupSettings} button[aria-label="Choose Group Icon"]`);
+    await editor.fill(`${groupSettings} .compact-icon-menu input:not([type=file])`, '★');
+    await editor.locator(`${groupSettings} .compact-icon-menu button`).filter({ hasText: 'Use Icon' }).click();
+    const groupAlignment = await editor.$eval(groupSettings, element => {
+        const name = element.querySelector('input[name^=groupTitle-]')!.getBoundingClientRect();
+        const patch = element.querySelector('.group-default-patch input')!.getBoundingClientRect();
+        const icon = element.querySelector('button[aria-label="Choose Group Icon"]')!.getBoundingClientRect();
+        return { name: name.top, patch: patch.top, icon: icon.top, nameRight: name.right, patchLeft: patch.left, patchRight: patch.right, iconLeft: icon.left };
+    });
+    assert.ok(Math.abs(groupAlignment.name - groupAlignment.patch) < 2 && Math.abs(groupAlignment.name - groupAlignment.icon) < 2);
+    assert.ok(groupAlignment.patchLeft > groupAlignment.nameRight && groupAlignment.iconLeft > groupAlignment.patchRight);
+    await editor.screenshot({ path: join(artifacts, 'content-group-icon-settings.png') });
     await editor.focus(`${workspace} .editor-group-item.selected .editor-group-link`);
     await editor.keyboard.down('Alt'); await editor.keyboard.press('ArrowUp'); await editor.keyboard.up('Alt');
     await editor.click(`${workspace} .editor-overview-link`);
@@ -445,6 +483,7 @@ try {
     assert.equal(savedContext?.resetSchedule, 'Weekly');
     const savedGroups = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.groups;
     assert.deepEqual(savedGroups?.map(group => group.title), ['E2E Saved Media', 'E2E Quest Group']);
+    assert.equal(savedGroups?.[0].icon, '★');
     assert.equal((await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.rows[0].id, 'e2e-row');
     assert.equal((await api('/api/games/genshin/images', playerToken, 'POST')).status, 403);
     console.log('PASS shared UI edits, browser upload, image persistence/download, and upload permission denial.');
@@ -532,7 +571,7 @@ try {
         ] } },
         { ...baseEntry, id: 'nav-character', kind: 'story', name: 'Fischl', category: 'character-information', storySection: 'e2e-section', order: 3, characterInformation: { ...sampleTemplate('Character Profile'), imageUrl: image.url, characterName: 'Fischl', damageType: 'Electro', faction: "Adventurers' Guild", patchVersion: '1.0', summary: 'A character profile with existing content rows.', sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
         { ...baseEntry, id: 'nav-side', kind: 'story', name: 'Wraith’s Nocturne', category: 'side-stories', storySection: 'e2e-section', order: 4, sideStories: sampleTemplate('Story Quest') },
-        { ...baseEntry, id: 'nav-event', kind: 'story', name: 'Curious Use of Xiranite', category: 'events', storySection: 'e2e-section', order: 5, eventStory: { ...sampleTemplate('Event Objective'), imageUrl: image.url, sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
+        { ...baseEntry, id: 'nav-event', kind: 'story', name: 'Curious Use of Xiranite', category: 'events', storySection: 'e2e-section', order: 5, eventStory: { ...sampleTemplate('Event Objective'), rows: [{ ...sampleTemplate('Event Objective').rows[0], context: { requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Complete the introductory quest' }] } }], imageUrl: image.url, sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
         { ...baseEntry, id: 'nav-patch', kind: 'story', name: 'Patch 7.1 Overview', category: 'patch-overview', storySection: 'e2e-section', order: 6, patchOverview: sampleTemplate('Patch Notes') },
     ];
     const sharedCharacterEntries = migrateStoryEvents(migrateStoryCharacters(navigationEntries, () => 'shared-fischl').entries, () => 'shared-event').entries;
@@ -546,6 +585,48 @@ try {
         return { width: bounds.width, height: bounds.height };
     }));
     assert.ok(navigationIcons.every(icon => icon.width > 0 && icon.width <= 24 && icon.height <= 24), 'Navigation SVGs must remain bounded.');
+    const previousAppearance = await guest.evaluate(() => {
+        const root = document.documentElement;
+        const saved = { theme: root.dataset['theme'], game: root.dataset['game'], classes: root.className, style: root.getAttribute('style') };
+        root.classList.remove('theme-dark'); root.classList.add('theme-light');
+        root.dataset['theme'] = 'light'; root.dataset['game'] = 'endfield';
+        root.style.removeProperty('--color-game-accent'); root.style.removeProperty('--color-on-primary');
+        return saved;
+    });
+    const lightAppearance = await guest.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.backgroundColor = 'var(--color-primary)'; probe.style.color = 'var(--color-on-primary)';
+        document.body.append(probe);
+        const accent = getComputedStyle(probe).backgroundColor, text = getComputedStyle(probe).color;
+        probe.remove();
+        const headings = [...document.querySelectorAll('#story-template-nav-patch .patch-group-heading, #story-template-nav-world .world-group-heading')];
+        const checkbox = document.querySelector<HTMLInputElement>('#story-template-nav-patch .guide-row-tracking input')!;
+        const original = { checked: checkbox.checked, disabled: checkbox.disabled };
+        checkbox.checked = false;
+        const unchecked = getComputedStyle(checkbox, '::before').opacity;
+        checkbox.checked = true;
+        const checked = getComputedStyle(checkbox, '::before').opacity;
+        const style = getComputedStyle(checkbox);
+        const control = { appearance: style.appearance, width: style.width, radius: style.borderRadius, background: style.backgroundColor, color: style.color, border: style.borderTopColor, unchecked, checked };
+        checkbox.checked = original.checked; checkbox.disabled = original.disabled;
+        return { accent, text, control, headings: headings.map(heading => ({ background: getComputedStyle(heading).backgroundColor,
+            image: getComputedStyle(heading).backgroundImage, row: getComputedStyle(heading.closest('.guide-content-section')!.querySelector('.guide-content-row')!).backgroundColor })) };
+    });
+    assert.equal(lightAppearance.accent, 'rgb(251, 240, 1)');
+    assert.equal(lightAppearance.text, 'rgb(11, 13, 18)');
+    assert.deepEqual(lightAppearance.control, { appearance: 'none', width: '18px', radius: '4px', background: 'rgba(0, 0, 0, 0)',
+        color: 'rgb(24, 123, 70)', border: 'rgb(24, 123, 70)', unchecked: '0', checked: '1' });
+    assert.ok(lightAppearance.headings.length >= 2);
+    assert.ok(lightAppearance.headings.every(heading => heading.image === 'none' && heading.background !== heading.row));
+    await (await guest.$('#story-template-nav-patch'))!.screenshot({ path: join(artifacts, 'story-light-section-headers.png') });
+    await guest.evaluate(saved => {
+        const root = document.documentElement;
+        root.className = saved.classes;
+        if (saved.theme) {root.dataset['theme'] = saved.theme;} else {delete root.dataset['theme'];}
+        if (saved.game) {root.dataset['game'] = saved.game;} else {delete root.dataset['game'];}
+        if (saved.style === null) {root.removeAttribute('style');} else {root.setAttribute('style', saved.style);}
+    }, previousAppearance);
+    console.log('PASS light appearance preserves the game accent and full-width story group header distinction.');
     // Component styles must keep the outline usable when global CSS is stale or unavailable.
     await guest.$$eval('link[rel=stylesheet]', links => links.forEach(link => { (link as HTMLLinkElement).disabled = true; }));
     assert.equal(await guest.$eval('.outline-chapter-heading', target => getComputedStyle(target).display), 'flex');
@@ -698,6 +779,20 @@ try {
     });
     assert.ok(Math.abs(activityLayout.headerTop - activityLayout.artTop) < 2);
     assert.ok(activityLayout.artLeft > activityLayout.headerRight);
+    const activityRequirements = await player.$eval('#story-row-nav-event-sample-objective', element => {
+        const requirements = element.querySelector('.guide-objective-requirements')!;
+        const icon = requirements.querySelector('svg')!.getBoundingClientRect();
+        const title = element.querySelector('.guide-row-title')!.getBoundingClientRect();
+        const details = requirements.getBoundingClientRect();
+        return { width: icon.width, height: icon.height, display: getComputedStyle(requirements).display,
+            rowHeight: element.getBoundingClientRect().height, titleTop: title.top, detailsTop: details.top, text: requirements.textContent };
+    });
+    assert.equal(activityRequirements.width, 14);
+    assert.equal(activityRequirements.height, 14);
+    assert.equal(activityRequirements.display, 'flex');
+    assert.ok(activityRequirements.rowHeight < 120);
+    assert.ok(Math.abs(activityRequirements.titleTop - activityRequirements.detailsTop) < 5);
+    assert.ok(activityRequirements.text?.includes('Complete the introductory quest'));
     await (await player.$('#story-template-nav-event'))!.screenshot({ path: join(artifacts, 'endgame-activity-desktop.png') });
     await player.setViewportSize({ width: 390, height: 844 });
     assert.ok(await player.$eval('#story-template-nav-event', element => element.querySelector('.endgame-art')!.getBoundingClientRect().top >= element.querySelector('gg-story-content-list')!.getBoundingClientRect().bottom));
@@ -792,6 +887,22 @@ try {
         label.querySelector('input')!.click();
     });
     await editor.waitForSelector('[aria-label="Balanced event plan"]');
+    const combinedControls = await editor.$eval('#events-controls', element => {
+        const filters = element.querySelector('#events-secondary-filters')!.getBoundingClientRect();
+        const scheduling = element.querySelector('#events-scheduling-settings')!.getBoundingClientRect();
+        return { hidden: (element as HTMLElement).hidden, filtersTop: filters.top, schedulingTop: scheduling.top, filtersRight: filters.right, schedulingLeft: scheduling.left };
+    });
+    assert.equal(combinedControls.hidden, false);
+    assert.ok(Math.abs(combinedControls.filtersTop - combinedControls.schedulingTop) < 2 && combinedControls.schedulingLeft > combinedControls.filtersRight);
+    await editor.screenshot({ path: join(artifacts, 'events-combined-controls-desktop.png') });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#events-controls', element => {
+        const filters = element.querySelector('#events-secondary-filters')!.getBoundingClientRect();
+        const scheduling = element.querySelector('#events-scheduling-settings')!.getBoundingClientRect();
+        return scheduling.top >= filters.bottom && element.scrollWidth <= element.clientWidth + 1;
+    }), true, 'Combined controls stack and fit on mobile.');
+    await editor.screenshot({ path: join(artifacts, 'events-combined-controls-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
     assert.ok(await editor.$eval('.event-summary-stats', element => [...element.children].some(child => child.textContent?.includes('Tasks per day') && child.querySelector('strong')?.textContent === '2')));
     const placements = () => editor.$$eval('.calendar-event', elements => elements.map(element => ({ title: element.querySelector('a')?.textContent, day: element.closest('td')!.querySelector('time')!.getAttribute('datetime') })));
     const planned = await placements();
@@ -850,6 +961,13 @@ try {
     await editor.screenshot({ path: join(artifacts, 'global-events-mobile.png'), fullPage: true });
     await editor.setViewportSize({ width: 1440, height: 1000 });
     const afterBalance = await repository.read('genshin');
+    await editor.$eval('.event-summary-stats', element => { ([...element.querySelectorAll('button')].find(button => button.textContent?.includes('Tasks per day')) as HTMLButtonElement).click(); });
+    const weekdaySetting = editor.locator('.events-scheduling-settings label').filter({ hasText: 'Prefer weekdays' }).locator('input');
+    await weekdaySetting.check();
+    await editor.waitForFunction(() => Object.keys(localStorage).some(key => key.startsWith('gg-event-schedule-v1:') && JSON.parse(localStorage.getItem(key) ?? '{}').preferWeekdays === true));
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('gg-events .event-calendar');
+    assert.equal(await weekdaySetting.isChecked(), true, 'Weekday preference must survive a calendar refresh.');
     assert.equal((await update(editorToken, afterBalance.revision, beforeBalance.entries)).status, 200);
     console.log('PASS balanced calendar keeps assignments stable, preserves manual pins after reload, and confirms required-objective completion without changing optional objectives.');
     console.log('PASS global events calendar route, game filter, sidebar access and mobile layout.');
@@ -1177,6 +1295,32 @@ try {
     await editor.waitForSelector('gg-game-switcher [role=dialog]',{state:'hidden'});
     await editor.setViewportSize({width:1440,height:1000});
     console.log('PASS scalable library: lightweight metadata, favorites, pins, collections, account isolation and feature-aware keyboard switching.');
+
+    const libraryTab = await editorContext.newPage();
+    let libraryWrites = 0, libraryConflicts = 0;
+    const countLibraryResponse = (response: import('playwright').Response) => {
+        if (response.url().endsWith('/api/me/game-library') && response.request().method() === 'PUT') {
+            libraryWrites++; if (response.status() === 409) {libraryConflicts++;}
+        }
+    };
+    editor.on('response', countLibraryResponse); libraryTab.on('response', countLibraryResponse);
+    await Promise.all([
+        editor.goto(origin + '/games/hsr/story', { waitUntil: 'networkidle' }),
+        libraryTab.goto(origin + '/games/genshin/story', { waitUntil: 'networkidle' }),
+    ]);
+    await Promise.all([editor.waitForLoadState('networkidle'), libraryTab.waitForLoadState('networkidle')]);
+    const visitsBeforeRefresh = libraryWrites;
+    await libraryTab.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: 'gg-game-library-v2:e2e-editor' })));
+    await libraryTab.waitForLoadState('networkidle');
+    assert.equal(libraryWrites, visitsBeforeRefresh, 'Refreshing another tab library must not create a new navigation write.');
+    assert.ok(libraryWrites <= 2, 'Each tab should record its visit once, without a save loop.');
+    assert.equal(libraryConflicts, 0, 'Same-browser tabs serialize personal library saves.');
+    const concurrentLibrary = await (await api('/api/me/game-library', editorToken)).json();
+    assert.ok(concurrentLibrary.games.find((game: { gameId: string; isFavorite: boolean }) => game.gameId === 'hsr')?.isFavorite);
+    assert.ok(concurrentLibrary.pinnedOrder.includes('hsr'));
+    editor.off('response', countLibraryResponse); libraryTab.off('response', countLibraryResponse);
+    await libraryTab.close();
+    console.log('PASS two-tab library visits preserve preferences without repeated saves or revision conflicts.');
 
     const customId = 'e2e-custom-rpg';
     assert.equal((await api('/api/games/registry')).status, 401);

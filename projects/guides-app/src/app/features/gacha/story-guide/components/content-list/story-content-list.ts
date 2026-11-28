@@ -23,6 +23,7 @@ export class StoryContentList {
     readonly entry = input.required<Entry>();
     readonly data = input.required<PatchOverview>();
     readonly disabled = input(false);
+    readonly busy = input(false);
     readonly incompleteOnly = input(false);
     readonly relatedEntries = input<Entry[]>([]);
     readonly toggled = output<StoryTableRow>();
@@ -89,7 +90,7 @@ export class StoryContentList {
         if (event.target instanceof HTMLInputElement) {
             event.target.checked = this.done(row);
         }
-        if (this.disabled() || !this.canTrack(row) || row.rowType === 'heading' || row.rowType === 'note') {
+        if (this.disabled() || this.busy() || !this.canTrack(row) || row.rowType === 'heading' || row.rowType === 'note') {
             return;
         }
         this.toggled.emit(row);

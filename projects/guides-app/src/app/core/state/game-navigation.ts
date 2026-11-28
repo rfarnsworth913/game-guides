@@ -1,16 +1,18 @@
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { WorkspaceStore } from './workspace.store';
 import { GameNavigationPreferences } from './game-navigation-preferences';
 import { gameDestination, searchGames } from '@common/workspace/game-library';
 import { canAccessGame, canAccessFeature } from '@common/workspace/game-overview';
 import { GameSwitcherControl } from './game-switcher-control';
+import { AuthStore } from '../auth/auth.store';
 @Injectable({providedIn:'root'})
 export class GameNavigation {
     readonly store=inject(WorkspaceStore);
     readonly preferences=inject(GameNavigationPreferences);
     private readonly router=inject(Router);
     private readonly control=inject(GameSwitcherControl);
+    private readonly auth=inject(AuthStore,{optional:true});
     readonly opened=this.control.opened;
     readonly query=this.control.query;
     readonly selected=this.control.selected;
@@ -26,10 +28,16 @@ export class GameNavigation {
     });
     constructor() {
         this.router.events.subscribe(event=>{if(event instanceof NavigationEnd) {this.currentUrl.set(event.urlAfterRedirects);}});
+        let remembered='';
         effect(()=>{
             const match=/^\/games\/([^/]+)\/([^/?#]+)/.exec(this.currentUrl());
+            const visit=`${this.auth?.user()?.id??'guest'}:${this.currentUrl()}`;
             const ready=!this.preferences.loading();
-            if(match && ready && this.store.games().some(game=>game.gameId===match[1] && canAccessFeature(game,match[2],this.store.canEdit()))) {this.preferences.remember(match[1],match[2]);}
+            if(!match) {remembered='';}
+            if(match && visit!==remembered && ready && this.store.games().some(game=>game.gameId===match[1] && canAccessFeature(game,match[2],this.store.canEdit()))) {
+                remembered=visit;
+                untracked(() => this.preferences.remember(match[1],match[2]));
+            }
         });
     }
     open():void {

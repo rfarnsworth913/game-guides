@@ -103,6 +103,34 @@ describe('Scoped dashboard projections', () => {
         expect(page.todayCompleted()).toBe(1);
         expect(root.querySelector('.task-row.is-completed')).not.toBeNull();
     });
+    it('preserves a completed calendar day through dashboard loading, failures and returning to the calendar', () => {
+        const { page, fixture, data } = setup();
+        const entries = ['one', 'two', 'three', 'four'].map(id => event(id, '2026-12-20'));
+        const today = '2026-11-26', key = 'gg-event-plan-v1:guest:global';
+        localStorage.setItem('gg-event-view-v1:guest:global', JSON.stringify({ version: 1, balanceEnabled: true }));
+        const plan = eventPlanning(entries, new Date(page.now()), 'guest', '', {}).resolve();
+        const saved = localStorage.getItem(key);
+        const completed = entries.map(entry => ({ ...entry, completed: plan.assignments['genshin/' + entry.id] === today }));
+        expect(completed.some(entry => entry.completed)).toBe(true);
+        expect(completed.some(entry => !entry.completed)).toBe(true);
+
+        data.eventsLoading.set(true); page.calendarVersion.update(value => value + 1); fixture.detectChanges();
+        expect(page.todayTasks()).toEqual([]);
+        expect(localStorage.getItem(key)).toBe(saved);
+        // Even a partial/error response must not replace the calendar's complete plan.
+        data.eventsLoading.set(false); data.events.set({ entries: [completed[0]], errors: [{ gameId: 'hsr', message: 'Unavailable' }] });
+        fixture.detectChanges(); page.todayTasks();
+        expect(localStorage.getItem(key)).toBe(saved);
+        // A successful lightweight response with a different snapshot is also read-only.
+        data.events.set({ entries: [completed[0]], errors: [] }); fixture.detectChanges(); page.todayTasks();
+        expect(localStorage.getItem(key)).toBe(saved);
+
+        data.events.set({ entries: completed, errors: [] }); fixture.detectChanges();
+        expect(page.todayTasks().every(entry => entry.completed)).toBe(true);
+        expect(page.todayTasks().length).toBeGreaterThan(0);
+        expect(localStorage.getItem(key)).toBe(saved);
+        expect(eventPlanning(completed, new Date(page.now()), 'guest', '', {}).resolve()).toEqual(plan);
+    });
     it('keeps summary widgets available when event loading fails and exposes a local retry', () => {
         const { root, data, fixture } = setup();
         data.eventsError.set('Calendar unavailable'); fixture.detectChanges();

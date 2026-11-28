@@ -20,7 +20,7 @@ const EVENT_GROUPS_KEY = 'gg-events-groups-v1';
     selector: 'gg-events',
     imports: [FormsModule, NgTemplateOutlet, DialogFocusDirective],
     templateUrl: "./events.html",
-    styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss'],
+    styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss', './event-controls.scss'],
     host: { '(document:click)': 'closeGroups($event)' },
 })
 export class Events {
@@ -44,6 +44,9 @@ export class Events {
     readonly balanceEnabled = signal(false);
     readonly filtersOpen = signal(false);
     readonly settingsOpen = signal(false);
+    readonly controlsOpen = computed(() => this.filtersOpen() || this.settingsOpen());
+    readonly activeFilterCount = computed(() => Number(!!this.selectedGame()) + Number(this.game() ? !!this.type() : this.selectedGroups().length > 0)
+        + Number(this.period() !== 'all') + Number(this.status() !== 'all') + Number(!this.showCompleted()));
     readonly summaryFilter = signal<'all' | 'scheduled' | 'completed'>('all');
     readonly collapsedGroups = signal<string[]>([]);
     readonly listSort = signal<'game' | 'deadline'>('game');
@@ -53,6 +56,7 @@ export class Events {
     readonly manualPins = signal<Record<string, string>>({});
     readonly maxPerDay = signal(0);
     readonly compact = signal(false);
+    readonly preferWeekdays = signal(false);
     readonly pinDrafts = signal<Record<string, string>>({});
     readonly completionConfirmation = signal<Entry | null>(null);
     private readonly optimistic = signal<Record<string, boolean>>({});
@@ -113,7 +117,7 @@ export class Events {
         const today = new Date(this.now());
         return { start: new Date(today.getFullYear(), today.getMonth(), today.getDate()), end: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30) };
     });
-    private planning() {return eventPlanning(this.entries(), new Date(this.now()), this.store.auth?.user()?.id ?? 'guest', this.game(), { maxPerDay: this.maxPerDay(), pins: this.manualPins() });}
+    private planning() {return eventPlanning(this.entries(), new Date(this.now()), this.store.auth?.user()?.id ?? 'guest', this.game(), { maxPerDay: this.maxPerDay(), pins: this.manualPins(), preferWeekdays: this.preferWeekdays() });}
     private readonly balanceInputs = computed(() => this.planning().signature);
     readonly days = computed(() => monthDays(this.month()).map(date => ({ date,
         key: this.dayKey(date), currentMonth: date.getMonth() === this.month().getMonth(),
@@ -167,14 +171,9 @@ export class Events {
         effect(() => {
             const scope = 'gg-event-schedule-v1:' + (this.store.auth?.user()?.id ?? 'guest');
             const saved = readEventSchedule(scope);
-            untracked(() => {this.manualPins.set(saved.pins); this.maxPerDay.set(saved.maxPerDay); this.compact.set(saved.compact); this.scheduleScope.set(scope);});
+            untracked(() => {this.manualPins.set(saved.pins); this.maxPerDay.set(saved.maxPerDay); this.compact.set(saved.compact); this.preferWeekdays.set(saved.preferWeekdays); this.scheduleScope.set(scope);});
         });
-        effect(() => {
-            const scope = this.scheduleScope();
-            if (!scope) {return;}
-            const saved = { version: 1, pins: this.manualPins(), maxPerDay: this.maxPerDay(), compact: this.compact() };
-            try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Manual assignments still work without storage. */ }
-        });
+        effect(() => this.persistSchedule());
         effect(() => {
             if (!this.balanceEnabled() || this.store.loading() || !this.store.initialized()) {this.lastBalanceKey = ''; return;}
             const key = this.balanceInputs();
@@ -184,6 +183,22 @@ export class Events {
         });
     }
     setBalance(enabled: boolean): void {this.balanceEnabled.set(enabled);}
+    setControlsOpen(open: boolean): void {this.filtersOpen.set(open); this.settingsOpen.set(open);}
+    resetScheduling(): void {
+        this.balanceEnabled.set(false); this.maxPerDay.set(0); this.compact.set(false); this.preferWeekdays.set(false);
+        this.persistSchedule();
+    }
+    private persistSchedule(): void {
+        const scope = this.scheduleScope();
+        if (!scope) {return;}
+        const saved = { version: 1, pins: this.manualPins(), maxPerDay: this.maxPerDay(), compact: this.compact(), preferWeekdays: this.preferWeekdays() };
+        try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Scheduling remains usable without storage. */ }
+    }
+    setPreferWeekdays(enabled: boolean): void {
+        this.preferWeekdays.set(enabled);
+        // Persist during the input event so an immediate refresh cannot lose the preference.
+        this.persistSchedule();
+    }
     rebalance(): void {
         this.balancePlan.set(this.planning().resolve(true));
         this.lastBalanceKey = this.balanceInputs();

@@ -33,6 +33,30 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it('combines filters and scheduling in one expandable bar with status and preserves manual dates on reset', () => {
+        const { fixture, root } = setup();
+        const component = fixture.componentInstance;
+        const toggle = root.querySelector<HTMLButtonElement>('.events-filters-button')!;
+        const panel = root.querySelector<HTMLElement>('#events-controls')!;
+        expect(toggle.textContent).toContain('Filters & Scheduling');
+        expect(panel.hidden).toBe(true);
+        toggle.click(); fixture.detectChanges();
+        expect(panel.hidden).toBe(false); expect(toggle.getAttribute('aria-expanded')).toBe('true');
+        expect(panel.querySelector('[aria-label="Event filters"]')).not.toBeNull();
+        expect(panel.querySelector('[aria-label="Scheduling settings"]')).not.toBeNull();
+        component.period.set('today'); component.status.set('not-expired'); component.showCompleted.set(false);
+        component.setBalance(true); component.setDailyLimit(4); component.setPreferWeekdays(true);
+        component.manualPins.set({ 'genshin/event': '2026-11-02' }); fixture.detectChanges();
+        expect(component.activeFilterCount()).toBe(3);
+        expect(root.querySelector('.events-filter-count')?.textContent).toBe('3');
+        expect(toggle.classList.contains('scheduling-enabled')).toBe(true);
+        root.querySelector<HTMLButtonElement>('.events-reset-scheduling')!.click(); fixture.detectChanges();
+        expect(component.balanceEnabled()).toBe(false); expect(component.maxPerDay()).toBe(0); expect(component.preferWeekdays()).toBe(false);
+        expect(component.manualPins()).toEqual({ 'genshin/event': '2026-11-02' });
+        expect(component.activeFilterCount()).toBe(3);
+        toggle.click(); fixture.detectChanges();
+        expect(panel.hidden).toBe(true); expect(component.settingsOpen()).toBe(false); expect(component.filtersOpen()).toBe(false);
+    });
     it('keeps completed undated events accessible in the backlog unless completed items are hidden', () => {
         const { fixture, store } = setup();
         const undated = { ...event, id: 'undated', startDate: globalThis.undefined, endDate: globalThis.undefined, completed: true };
@@ -73,7 +97,8 @@ describe('Event tracking', () => {
         const component = fixture.componentInstance;
         component.selectedGame.set('hsr'); component.selectedGroups.set(['temporary']); component.status.set('active'); component.period.set('month');
         component.search.set('Snowball'); component.showCompleted.set(false); component.setBalance(true); component.filtersOpen.set(true);
-        component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3);
+        component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3); component.setPreferWeekdays(true);
+        expect(localStorage.getItem('gg-event-schedule-v1:guest')).toContain('"preferWeekdays":true');
         fixture.detectChanges(); fixture.destroy();
         const restored = TestBed.createComponent(Events); restored.detectChanges();
         const calendar = restored.componentInstance;
@@ -81,17 +106,17 @@ describe('Event tracking', () => {
         expect(calendar.status()).toBe('active'); expect(calendar.period()).toBe('month'); expect(calendar.search()).toBe('Snowball');
         expect(calendar.showCompleted()).toBe(false); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.filtersOpen()).toBe(true);
         expect(calendar.view()).toBe('calendar'); expect(calendar.month()).toEqual(new Date(2027, 1, 1)); expect(calendar.backlogSort()).toBe('completion');
-        expect(calendar.compact()).toBe(true); expect(calendar.maxPerDay()).toBe(3);
+        expect(calendar.compact()).toBe(true); expect(calendar.maxPerDay()).toBe(3); expect(calendar.preferWeekdays()).toBe(true);
         restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
         expect(calendar.search()).toBe(''); expect(calendar.view()).toBe('list');
         calendar.type.set('daily'); calendar.view.set('calendar'); restored.detectChanges();
         restored.componentRef.setInput('game', ''); restored.detectChanges();
         expect(calendar.search()).toBe('Snowball'); expect(calendar.selectedGame()).toBe('hsr');
         store.auth.user.set({ id: 'alice' }); restored.detectChanges();
-        expect(calendar.search()).toBe(''); expect(calendar.balanceEnabled()).toBe(false); expect(calendar.compact()).toBe(false);
+        expect(calendar.search()).toBe(''); expect(calendar.balanceEnabled()).toBe(false); expect(calendar.compact()).toBe(false); expect(calendar.preferWeekdays()).toBe(false);
         calendar.search.set('Alice only'); restored.detectChanges();
         store.auth.user.set(null); restored.detectChanges();
-        expect(calendar.search()).toBe('Snowball'); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.compact()).toBe(true);
+        expect(calendar.search()).toBe('Snowball'); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.compact()).toBe(true); expect(calendar.preferWeekdays()).toBe(true);
         restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
         expect(calendar.type()).toBe('daily'); expect(calendar.view()).toBe('calendar');
     });

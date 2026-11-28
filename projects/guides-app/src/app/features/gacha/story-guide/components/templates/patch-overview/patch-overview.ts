@@ -94,6 +94,11 @@ export class PatchOverviewTemplate {
         Object.assign(profile, characterStoryProfile(character));
     }
     readonly completionError = signal('');
+    private readonly pendingCompletion = signal<Entry['storyRowCompletion'] | null>(null);
+    readonly readingEntry = computed(() => {
+        const pending = this.pendingCompletion();
+        return pending ? { ...this.entry(), storyRowCompletion: pending } : this.entry();
+    });
     readonly groupedTemplate = computed(() => ['world-quests', 'lore', 'character-information'].includes(this.entry().category));
     readonly storyBanner = computed(() => ['main-story', 'side-stories', 'events'].includes(this.entry().category));
     readonly data = computed(() => {
@@ -383,23 +388,25 @@ export class PatchOverviewTemplate {
         return -1;
     }
     async toggle(row: StoryTableRow): Promise<void> {
+        if (this.pendingCompletion() || this.store.saving() || this.store.loading()) {return;}
         const entry = this.entry();
         const key = storyCompletionKey(entry, row);
         if (key === null || row.rowType === 'heading' || row.rowType === 'note') {return;}
         this.completionError.set('');
+        const completion = { ...entry.storyRowCompletion, [key]: !storyRowDone(entry, row) };
+        this.pendingCompletion.set(completion);
         try {
             const saved = await this.store.save({
                 ...entry,
-                storyRowCompletion: {
-                    ...entry.storyRowCompletion,
-                    [key]: !entry.storyRowCompletion?.[key],
-                },
+                storyRowCompletion: completion,
             });
             if (!saved) {
                 this.completionError.set(this.store.error?.() || 'Could not save completion. Please retry.');
             }
         } catch (error) {
             this.completionError.set(error instanceof Error ? error.message : 'Could not save completion. Please retry.');
+        } finally {
+            this.pendingCompletion.set(null);
         }
     }
 }

@@ -168,6 +168,7 @@
                         @for (type of worldGroupTypes; track type.id) { <option [value]="type.id">{{ type.label }}</option> }
                     </select></label>
                 }
+                <div class="group-icon-field"><span>Group Icon</span><gg-game-image-picker [game]="entry().game" label="Group Icon" [compact]="true" [value]="group.icon || ''" (valueChange)="group.icon = $event" /></div>
             </div>
             @if (eventTemplate() || (['character-information', 'side-stories'].includes(entry().category) && !isQuestGroup(group))) {
                 <label>Group Title Link<input type="url" [ngModelOptions]="standalone" [(ngModel)]="group.contentUrl" placeholder="https://..." /></label>
@@ -296,7 +297,7 @@
                 @for (target of eventRelated(); track target.id) { <p><a [href]="eventRelatedUrl(target)">{{ target.name }}</a></p> }
             </header>
             @if (completionError()) { <p class="guide-completion-error" role="alert">{{ completionError() }}</p> }
-            <gg-story-content-list [entry]="entry()" [data]="data()" [disabled]="store.saving() || store.loading()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
+            <gg-story-content-list [entry]="readingEntry()" [data]="data()" [disabled]="store.loading()" [busy]="store.saving()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
             </div>
             @if (imageUrl(data().imageUrl); as artwork) { @if (failedImage() !== artwork) {
                 <figure class="endgame-art"><img [src]="artwork" [alt]="data().imageAlt" loading="lazy" referrerpolicy="no-referrer" (error)="failedImage.set(artwork)" />
@@ -437,7 +438,7 @@
             </section>
         }
         @if (completionError()) { <p class="guide-completion-error" role="alert">{{ completionError() }}</p> }
-        <gg-story-content-list [entry]="entry()" [data]="data()" [disabled]="store.saving() || store.loading()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
+        <gg-story-content-list [entry]="readingEntry()" [data]="data()" [disabled]="store.loading()" [busy]="store.saving()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
         }
     </div>
 }

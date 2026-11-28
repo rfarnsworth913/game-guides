@@ -20,15 +20,21 @@ describe('Personal game library synchronization',()=>{
     expect(library.favoriteGameIds()).toEqual([]);
  });
  async function setup(){
-    const user=signal<{id:string}|null>({id:'alice'}),accounts=new Map<string,UserGameLibrary>();let fail=false;
+    const user=signal<{id:string}|null>({id:'alice'}),accounts=new Map<string,UserGameLibrary>();let fail=false,conflict=false,alreadyApplied=true;
     const request=vi.fn(async(_url:string,init?:RequestInit)=>{
         const owner=user()!.id;
         if(init?.method==='PUT') {if(fail) {return new Response(JSON.stringify({error:'Library changed in another tab.'}),{status:409});}
-            const body=JSON.parse(init.body as string) as UserGameLibrary;const saved={...body,revision:body.revision+1};accounts.set(owner,saved);return new Response(JSON.stringify(saved));}
+            const body=JSON.parse(init.body as string) as UserGameLibrary;
+            if(conflict) {
+                conflict=false;
+                accounts.set(owner,{...body,revision:body.revision+1,games:[...body.games.map(game=>({...game,isFavorite:alreadyApplied && game.isFavorite})),{gameId:'hsr',isFavorite:false,isPinned:true}],pinnedOrder:['hsr'],preferences:{...body.preferences,sortBy:'recently-used'}});
+                return new Response(JSON.stringify({error:'Library changed in another tab.'}),{status:409});
+            }
+            const saved={...body,revision:body.revision+1};accounts.set(owner,saved);return new Response(JSON.stringify(saved));}
         return new Response(JSON.stringify(accounts.get(owner)??emptyGameLibrary()));
     });
     TestBed.configureTestingModule({providers:[{provide:AuthStore,useValue:{user,request}}]});const library=TestBed.inject(GameNavigationPreferences);TestBed.tick();await vi.waitFor(()=>expect(library.loading()).toBe(false));
-    return {library,user,accounts,request,fail:()=>{fail=true;}};
+    return {library,user,accounts,request,fail:()=>{fail=true;},conflict:(applied=true)=>{conflict=true;alreadyApplied=applied;}};
  }
  it('serializes changes without losing favorites or pins and isolates sign-in changes',async()=>{
     const {library,user,accounts}=await setup();library.toggleFavorite('genshin');library.togglePin('hsr');await vi.waitFor(()=>expect(library.saving()).toBe(false));
@@ -37,7 +43,25 @@ describe('Personal game library synchronization',()=>{
     user.set({id:'alice'});TestBed.tick();await vi.waitFor(()=>expect(library.loading()).toBe(false));expect(library.favoriteGameIds()).toEqual(['genshin']);expect(library.pinnedGameIds()).toEqual(['hsr']);
  });
  it('rolls back optimistic state on failed saves and retains the confirmed account data',async()=>{
-    const {library,fail}=await setup();library.toggleFavorite('genshin');await vi.waitFor(()=>expect(library.saving()).toBe(false));fail();library.togglePin('hsr');expect(library.pinnedGameIds()).toEqual(['hsr']);
+    const {library,fail,request}=await setup();library.toggleFavorite('genshin');await vi.waitFor(()=>expect(library.saving()).toBe(false));request.mockClear();fail();library.togglePin('hsr');expect(library.pinnedGameIds()).toEqual(['hsr']);
     await vi.waitFor(()=>expect(library.error()).toContain('another tab'));expect(library.pinnedGameIds()).toEqual([]);expect(library.favoriteGameIds()).toEqual(['genshin']);
+    expect(request.mock.calls.filter(([,init])=>init?.method==='PUT')).toHaveLength(2);
+    library.remember('hsr','story');await Promise.resolve();expect(request.mock.calls.filter(([,init])=>init?.method==='PUT')).toHaveLength(2);
+ });
+ it('reads the latest revision before saving and preserves unrelated remote changes',async()=>{
+    const {library,accounts,request}=await setup();
+    const remote={...emptyGameLibrary(),revision:8,games:[{gameId:'hsr',isFavorite:true,isPinned:true}],pinnedOrder:['hsr']};
+    accounts.set('alice',remote);request.mockClear();
+    library.toggleFavorite('genshin');await vi.waitFor(()=>expect(library.saving()).toBe(false));
+    expect(library.error()).toBe('');expect(library.favoriteGameIds().sort()).toEqual(['genshin','hsr']);expect(library.pinnedGameIds()).toEqual(['hsr']);
+    const writes=request.mock.calls.filter(([,init])=>init?.method==='PUT');expect(writes).toHaveLength(1);
+    expect((JSON.parse(writes[0][1]!.body as string) as UserGameLibrary).revision).toBe(8);
+ });
+ it.each([true,false])('rebases a conflicting action without replaying its toggle or losing remote preferences (already applied=%s)',async applied=>{
+    const {library,accounts,request,conflict}=await setup();conflict(applied);request.mockClear();
+    library.toggleFavorite('genshin');await vi.waitFor(()=>expect(library.saving()).toBe(false));
+    expect(library.error()).toBe('');expect(library.favoriteGameIds()).toEqual(['genshin']);expect(library.pinnedGameIds()).toEqual(['hsr']);
+    expect(accounts.get('alice')?.preferences.sortBy).toBe('recently-used');
+    expect(request.mock.calls.filter(([,init])=>init?.method==='PUT')).toHaveLength(applied?1:2);
  });
 });

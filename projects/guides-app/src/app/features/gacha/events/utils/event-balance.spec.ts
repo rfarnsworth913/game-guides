@@ -11,6 +11,48 @@ const event = (id: string, startDate = '2026-11-17', endDate = '2026-11-19'): En
 });
 
 describe('Balanced event scheduling', () => {
+    const weekendRange = { start: new Date(2026, 10, 20), end: new Date(2026, 10, 24) };
+    const friday = new Date(2026, 10, 20, 12);
+    it('uses available weekday capacity before weekends without exceeding the daily maximum', () => {
+        const entries = Array.from({ length: 4 }, (_, index) => event(String(index), '2026-11-20', '2026-11-23'));
+        const plan = balanceEvents(entries, friday, weekendRange, { maxPerDay: 2, preferWeekdays: true });
+        expect(Object.values(plan.assignments).sort()).toEqual(['2026-11-20', '2026-11-20', '2026-11-23', '2026-11-23']);
+        expect(plan.dailyLimit).toBe(2); expect(plan.unscheduled).toEqual({});
+        expect(balanceEvents(entries, friday, weekendRange, { preferWeekdays: false })).toEqual(balanceEvents(entries, friday, weekendRange));
+    });
+    it('uses weekends when weekday capacity is insufficient and retains daily tasks and manual weekend dates', () => {
+        const entries = Array.from({ length: 4 }, (_, index) => event(String(index), '2026-11-20', '2026-11-23'));
+        const plan = balanceEvents(entries, friday, weekendRange, { maxPerDay: 1, preferWeekdays: true });
+        expect(Object.values(plan.assignments).sort()).toEqual(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23']);
+        const fixed = balanceEvents([event('pinned', '2026-11-20', '2026-11-23'), event('daily', '2026-11-22', '2026-11-22'), ...entries], friday, weekendRange,
+            { maxPerDay: 2, preferWeekdays: true, pins: { 'genshin/pinned': '2026-11-21' } });
+        expect(fixed.assignments['genshin/pinned']).toBe('2026-11-21'); expect(fixed.assignments['genshin/daily']).toBe('2026-11-22');
+        expect(fixed.unscheduled).toEqual({});
+        for (const day of Object.values(fixed.assignments)) {expect(Object.values(fixed.assignments).filter(value => value === day).length).toBeLessThanOrEqual(2);}
+    });
+    it('matches the minimum weekend workload for small availability windows, including weekday rearrangements', () => {
+        let seed = 17;
+        const random = (limit: number) => {seed = (seed * 1664525 + 1013904223) % 4294967296; return seed % limit;};
+        for (let sample = 0; sample < 40; sample++) {
+            const windows = Array.from({ length: 6 }, () => {const first = random(4); return { first, last: first + random(4 - first) };});
+            const entries = windows.map((window, index) => event(String(index), `2026-11-${20 + window.first}`, `2026-11-${20 + window.last}`));
+            const plan = balanceEvents(entries, friday, weekendRange, { preferWeekdays: true });
+            let minimum = Infinity;
+            const loads = [0, 0, 0, 0];
+            const enumerate = (index: number, weekends: number) => {
+                if (weekends >= minimum) {return;}
+                if (index === windows.length) {minimum = weekends; return;}
+                for (let day = windows[index].first; day <= windows[index].last; day++) {
+                    if (loads[day] >= plan.dailyLimit) {continue;}
+                    loads[day]++; enumerate(index + 1, weekends + Number(day === 1 || day === 2)); loads[day]--;
+                }
+            };
+            enumerate(0, 0);
+            expect(Object.keys(plan.assignments)).toHaveLength(entries.length);
+            expect(Object.values(plan.assignments).filter(day => day === '2026-11-21' || day === '2026-11-22')).toHaveLength(minimum);
+            expect(balanceEvents([...entries].reverse(), friday, weekendRange, { preferWeekdays: true })).toEqual(plan);
+        }
+    });
     it('keeps each game’s daily task on its labeled day instead of balancing it past midnight', () => {
         const current = new Date(2026, 10, 23, 0, 30);
         const entries = Object.entries(EVENT_SCHEDULES).flatMap(([game, eventSchedule]) => ['2026-11-23', '2026-11-24'].map(date => ({

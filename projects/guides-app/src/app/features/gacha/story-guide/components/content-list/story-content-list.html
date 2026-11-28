@@ -13,7 +13,7 @@
         <section class="guide-content-section" [class.patch-media-group]="patchOverview() && mediaGroup(group)" [id]="'patch-group-' + entry().id + '-' + (group.id || 'overview')">
             @if (patchOverview() || characterProfile() || eventTemplate() || activity() || (questTemplate() && !group.mainQuest)) {
                 <header class="guide-section-heading patch-group-heading">
-                    @if (group.icon) { <span class="custom-group-icon" aria-hidden="true">@if (iconUrl(group.icon); as icon) { <img [src]="icon" alt="" /> } @else { {{ group.icon }} }</span> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
+                    @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
                     <h4>@if (httpUrl(group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ groupTitle(group) }}</a> } @else { {{ groupTitle(group) }} }</h4>
                     <span class="patch-group-count guide-group-progress" aria-label="Group completion"><ng-container *ngTemplateOutlet="completionCount; context: { $implicit: groupProgress(group.id) }" /></span>
                     <button type="button" [attr.aria-label]="'Toggle ' + group.title" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="'guide-group-' + entry().id + '-' + group.id" (click)="toggleGroup(group.id)">
@@ -22,7 +22,7 @@
                 </header>
             } @else if (questTemplate() && group.mainQuest; as mainQuest) {
             <header class="guide-section-heading guide-main-quest-heading story-search-target" [id]="anchor(mainQuest)" [attr.data-story-row]="mainQuest.id" tabindex="-1">
-                @if (questTemplate()) { <svg class="quest-heading-icon" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5C8 2 4 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-1-7-2-10 1Zm0 0v15" /></svg> }
+                @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <svg class="quest-heading-icon" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5C8 2 4 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-1-7-2-10 1Zm0 0v15" /></svg> }
                 <button type="button" [attr.aria-label]="'Toggle ' + (mainQuest.content || group.title)" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="'guide-group-' + entry().id + '-' + group.id" (click)="toggleGroup(group.id)">
                     <svg aria-hidden="true" viewBox="0 0 24 24" [class.expanded]="!collapsed().includes(group.id)" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7" /></svg>
                 </button>
@@ -37,6 +37,7 @@
                 <button type="button" [attr.aria-label]="'Toggle ' + group.title" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="'guide-group-' + entry().id + '-' + group.id" (click)="toggleGroup(group.id)">
                     <svg aria-hidden="true" viewBox="0 0 24 24" [class.expanded]="!collapsed().includes(group.id)" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7" /></svg>
                 </button>
+                @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> }
                 <h4><a [href]="groupUrl" target="_blank" rel="noopener noreferrer">{{ group.title }}</a></h4>
                 <span>{{ groupProgress(group.id).completed }} / {{ groupProgress(group.id).total }}</span>
             </header>
@@ -44,6 +45,7 @@
             <header class="guide-section-heading">
                 <button type="button" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="'guide-group-' + entry().id + '-' + group.id" (click)="toggleGroup(group.id)">
                     <svg aria-hidden="true" viewBox="0 0 24 24" [class.expanded]="!collapsed().includes(group.id)" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7" /></svg>
+                    @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> }
                     <h4>{{ group.title }}</h4>
                     <span>{{ groupProgress(group.id).completed }} / {{ groupProgress(group.id).total }}</span>
                 </button>
@@ -87,7 +89,7 @@
         @if (row.rowType === 'heading') { <h5>@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.content }}</a> } @else { {{ row.content }} }</h5> }
         @else if (row.rowType === 'note') { <div class="notes-markdown guide-global-note" [innerHTML]="row.notes | ggMarkdown"></div> }
         @else {
-            <label class="guide-row-tracking"><input type="checkbox" [checked]="done(row)" [disabled]="disabled() || !canTrack(row)" [attr.aria-label]="label(row) + ': ' + (row.content || 'Untitled content')" (change)="toggleRow($event, row)" /></label>
+            <label class="guide-row-tracking"><input type="checkbox" [checked]="done(row)" [disabled]="disabled() || busy() || !canTrack(row)" [attr.aria-busy]="busy() ? 'true' : null" [attr.aria-label]="label(row) + ': ' + (row.content || 'Untitled content')" (change)="toggleRow($event, row)" /></label>
             <div class="guide-row-body" [class.guide-row-with-requirements]="(worldQuest() || questTemplate() || activity()) && visiblePrerequisites(row.context).length > 0">
                 <div class="guide-row-main">
                 <div class="guide-row-title">
@@ -156,7 +158,7 @@
                     <div class="guide-objective-details">
                         @if (gates.length) {
                             <div class="guide-objective-requirements">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
+                                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
                                 <div class="guide-requirement-copy"><strong>Requirements:</strong>
                                     @if (gates.length === 1) {
                                         @if (gates[0].text.trim()) { <span>{{ gates[0].text }}</span> }
@@ -180,11 +182,13 @@
     @for (group of visibleWorldGroups(); track group.id) {
             <section class="guide-content-section" [id]="'patch-group-' + entry().id + '-' + (group.id || 'overview')">
                 <header class="guide-section-heading patch-group-heading world-group-heading">
+                    @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else {
                     <svg class="patch-type-icon" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                         @if (group.mode === 'questChain') { <path d="m9 15 6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2m0-8 2-2a3 3 0 0 1 4 4l-2 2" /> }
                         @else if (group.mode === 'collectionChecklist') { <path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8M8 16h8" /> }
                         @else { <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /> }
                     </svg>
+                    }
                     <h4>@if (httpUrl(group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ group.title }}</a> } @else { {{ group.title }} }<small>{{ worldGroupName(group.mode) }}</small></h4>
                     <span class="guide-group-progress" aria-label="Group completion"><ng-container *ngTemplateOutlet="completionCount; context: { $implicit: progressForRows(group.rows) }" /></span>
                     <button type="button" [attr.aria-label]="'Toggle ' + group.title" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="'guide-world-' + entry().id + '-' + group.id" (click)="toggleGroup(group.id)">
@@ -221,4 +225,8 @@
                 </div>
             </section>
     } @empty { <p class="guide-empty" role="status">{{ incompleteOnly() ? 'No incomplete objectives in this guide.' : 'No content in this guide yet.' }}</p> }
+</ng-template>
+
+<ng-template #customGroupIcon let-icon>
+    <span class="custom-group-icon" aria-hidden="true">@if (iconUrl(icon); as url) { <img [src]="url" width="24" height="24" alt="" /> } @else { {{ icon }} }</span>
 </ng-template>

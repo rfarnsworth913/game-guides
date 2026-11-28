@@ -512,15 +512,16 @@ export class Story {
     requestTemplate(entry: Entry, topic: string): void {
         if (topic === entry.category) {return;}
         const result = convertStoryTemplate(entry, topic);
-        if (result.requiresConfirmation) {this.pendingConversion = result;}
+        if (result.requiresConfirmation && !this.isNewEntry(entry)) {this.pendingConversion = result;}
         else {this.applyConversion(result);}
     }
     applyConversion(result = this.pendingConversion): void {
         if (!result || !this.editor) {return;}
-        this.conversionUndo = structuredClone(this.editor);
+        const existing = !this.isNewEntry(this.editor);
+        this.conversionUndo = existing ? structuredClone(this.editor) : null;
         this.editor = result.entry;
         this.pendingConversion = null;
-        this.conversionNotice = 'Template changed. Content, completion and calendar references are retained. Save to apply.';
+        this.conversionNotice = existing ? 'Template changed. Content, completion and calendar references are retained. Save to apply.' : '';
     }
     undoTemplateConversion(): void {
         if (this.conversionUndo) {this.editor = this.conversionUndo;}

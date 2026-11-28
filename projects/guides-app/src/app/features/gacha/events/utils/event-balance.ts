@@ -5,7 +5,7 @@ export const balanceKey = (entry: Pick<Entry, 'game' | 'id'>) => `${entry.game}/
 export const balanceDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 type Job = { key: string; first: number; last: number; preferred: number };
 export type BalancedEvents = { assignments: Record<string, string>; unscheduled: Record<string, string>; dailyLimit: number; start: string; end: string; conflicts?: string[] };
-export type BalanceOptions = { maxPerDay?: number; pins?: Record<string, string> };
+export type BalanceOptions = { maxPerDay?: number; pins?: Record<string, string>; preferWeekdays?: boolean };
 
 /** One task per event. Binary-search EDF feasibility minimizes the peak daily count. */
 export function balanceEvents(entries: readonly Entry[], now: Date, range?: { start: Date; end: Date } | null, options: BalanceOptions = {}): BalancedEvents {
@@ -84,6 +84,30 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
             if (loads[target] + 1 < loads[current]) {
                 loads[current]--; loads[target]++; assigned.set(job.key, target); changed = true;
             }
+        }
+    }
+    if (options.preferWeekdays) {
+        const occupants = days.map(() => new Set<Job>());
+        for (const job of jobs) {const day = assigned.get(job.key); if (day !== globalThis.undefined) {occupants[day].add(job);}}
+        // Move weekend tasks to weekday capacity, rearranging flexible weekday tasks if necessary.
+        // Manual pins are absent from occupants, so their dates cannot be moved by this search.
+        const moveToWeekday = (job: Job, visited: Set<number>): boolean => {
+            const candidates = days.flatMap((date, day) => day >= job.first && day <= job.last && date.getDay() !== 0 && date.getDay() !== 6 ? [day] : [])
+                .sort((a, b) => loads[a] - loads[b] || a - b);
+            for (const day of candidates) {
+                if (visited.has(day)) {continue;}
+                visited.add(day);
+                if (loads[day] >= capacity && ![...occupants[day]].some(other => moveToWeekday(other, visited))) {continue;}
+                const previous = assigned.get(job.key)!;
+                occupants[previous].delete(job); occupants[day].add(job);
+                loads[previous]--; loads[day]++; assigned.set(job.key, day);
+                return true;
+            }
+            return false;
+        };
+        for (const job of [...jobs].sort((a, b) => a.last - b.last || a.key.localeCompare(b.key))) {
+            const day = assigned.get(job.key);
+            if (day !== globalThis.undefined && [0, 6].includes(days[day].getDay())) {moveToWeekday(job, new Set());}
         }
     }
     result.dailyLimit = capacity;

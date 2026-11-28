@@ -1,3 +1,41 @@
+/** Outlined checkbox that retains native input behavior and system high-contrast support. */
+@mixin checkbox($accent: var(--color-primary)) {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    border: 1.5px solid var(--guide-muted, var(--color-text-muted));
+    border-radius: 4px;
+    background: transparent;
+    color: $accent;
+    cursor: pointer;
+    &::before {
+        content: '';
+        width: 4px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-1px) rotate(45deg);
+        opacity: 0;
+    }
+    &:checked { border-color: currentColor; }
+    &:checked::before { opacity: 1; }
+    &:hover:not(:disabled) { border-color: currentColor; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    &:disabled { opacity: .45; cursor: not-allowed; }
+    &:disabled[aria-busy='true'] { opacity: 1; cursor: progress; }
+    @media (forced-colors: active) {
+        appearance: auto;
+        &::before { display: none; }
+    }
+}
+
 /** Shared select treatment for dialogs and reusable controls. */
 @mixin select {
     appearance: none;
