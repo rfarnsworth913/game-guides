@@ -29,7 +29,7 @@ describe('Game management editor', () => {
     it('shows image picker previews and feature icons and puts identifiers in Advanced', async () => {
         const game = { ...defaultGameOverview('genshin'), icon: 'https://example.com/icon.png', banner: 'https://example.com/banner.png', subtitle: 'Legacy tagline' };
         const { fixture, component, root } = await setup({ action: 'edit', id: game.gameId }, [game]);
-        expect(root.querySelectorAll('gg-game-image-picker')).toHaveLength(2);
+        expect(root.querySelectorAll('gg-image-selector')).toHaveLength(2);
         expect([...root.querySelectorAll<HTMLImageElement>('.image-preview')].map(image => image.src)).toEqual([game.icon, game.banner]);
         expect(root.querySelectorAll('.game-feature svg path')).toHaveLength(GAME_FEATURES.length);
         expect(root.textContent).not.toContain('Tagline');

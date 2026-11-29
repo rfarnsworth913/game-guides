@@ -1,3 +1,5 @@
+import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, HostListener, inject, input, signal } from '@angular/core';
@@ -8,10 +10,12 @@ import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store
 
 @Component({
     selector: 'gg-achievements',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, NgTemplateOutlet],
+    providers: [ImageUploadScope],
+    imports: [ImageSelector, SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, NgTemplateOutlet],
     templateUrl: "./achievements.html",
 })
 export class Achievements {
+    readonly imageUploads = inject(ImageUploadScope);
     readonly canEdit = computed(() => this.store.canEdit?.() ?? true);
     readonly game = input.required<string>();
     readonly store = inject(WorkspaceStore);
@@ -246,6 +250,7 @@ export class Achievements {
             this.error = 'Choose a category in this game.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch(error) { this.error = error instanceof Error ? error.message : 'Could not upload image.'; return; }
         if (await this.store.save(entry)) {
             this.editor = null;
         }

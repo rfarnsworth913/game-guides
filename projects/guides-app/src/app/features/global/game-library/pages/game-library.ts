@@ -1,3 +1,4 @@
+import { ImageUploadScope } from '../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, HostListener, inject, signal } from '@angular/core';
@@ -11,11 +12,12 @@ import { searchGames } from '@common/workspace/game-library';
 import type { GameRegistration, GameLibrarySort, UserGameCollection } from '@lib/types';
 import { GameCard } from '../components/game-card';
 import { GameManager, type GameManagementRequest } from '../../../../layouts/main-layout/components/game-manager/game-manager';
-import { GameImagePicker } from '../../../../shared/components/image-selector/game-image-picker';
+import { ImageSelector } from '../../../../shared/components/image-selector/image-selector';
 import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus/dialog-focus';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-@Component({selector:'gg-game-library',imports:[SelectDirective, CheckboxDirective, FormsModule,RouterLink,GameCard,GameManager,GameImagePicker,DialogFocusDirective],templateUrl:'./game-library.html',styleUrl:'./game-library.scss'})
+@Component({providers: [ImageUploadScope],selector:'gg-game-library',imports:[SelectDirective, CheckboxDirective, FormsModule,RouterLink,GameCard,GameManager,ImageSelector,DialogFocusDirective],templateUrl:'./game-library.html',styleUrl:'./game-library.scss'})
 export class GameLibraryPage {
+    readonly imageUploads = inject(ImageUploadScope);
  readonly store=inject(WorkspaceStore);readonly preferences=inject(GameNavigationPreferences);readonly navigation=inject(GameNavigation);private readonly router=inject(Router);
  readonly url=signal(this.router.url);readonly search=signal('');readonly type=signal('');
  readonly mode=computed(()=>this.preferences.library().preferences.viewMode);
@@ -63,13 +65,13 @@ export class GameLibraryPage {
  togglePin(game:GameRegistration):void {this.preferences.togglePin(game.gameId);this.menu.set(null);}
  restrict(game:GameRegistration):void {if(this.store.canEdit()) {this.confirmation.set({message:`Restrict ${game.name} to editors? All game content and progress will be preserved.`,game});}this.menu.set(null);}
  beginCollections():void {this.editing.set(structuredClone(this.preferences.library().collections));this.collectionError.set('');}
- closeCollections():void {const editing=this.editing();if(editing && JSON.stringify(editing)!==JSON.stringify(this.preferences.library().collections)) {this.confirmation.set({message:'Discard collection changes?'});return;}this.finishCloseCollections();}
+ closeCollections():void {if(this.imageUploads.busy()) {return;}const editing=this.editing();if(editing && (this.imageUploads.hasPending() || JSON.stringify(editing)!==JSON.stringify(this.preferences.library().collections))) {this.confirmation.set({message:'Discard collection changes?'});return;}this.finishCloseCollections();}
  private finishCloseCollections():void {this.editing.set(null);if(this.url().includes('organize=true')) {this.router.navigateByUrl('/library').catch(()=>this.collectionError.set('Could not open library.'));}}
  async confirmAction():Promise<void> {const action=this.confirmation();this.confirmation.set(null);if(action?.game) {try{await this.store.saveGameOverview({...action.game,visibility:'editors'});}catch(error){this.collectionError.set(error instanceof Error?error.message:'Could not update game.');}}else{this.finishCloseCollections();}}
  addCollection():void {this.editing.update(items=>[...items??[],this.preferences.addCollection()]);}
  removeCollection(index:number):void {this.editing.update(items=>items?.filter((_,i)=>i!==index)??[]);}
  moveCollection(index:number,direction:number,event?:Event):void {event?.preventDefault();const items=[...this.editing()??[]],target=index+direction;if(target<0||target>=items.length){return;}[items[index],items[target]]=[items[target],items[index]];this.editing.set(items);}
  dropCollection(index:number):void {const items=[...this.editing()??[]];if(this.draggingCollection!==null) {items.splice(index,0,items.splice(this.draggingCollection,1)[0]);this.editing.set(items);}this.draggingCollection=null;}
- async saveCollections():Promise<void> {const items=structuredClone(this.editing()??[]).map(item=>({...item,label:item.label.trim(),updatedAt:new Date().toISOString()}));if(items.some(item=>!item.label||item.label.length>80)) {this.collectionError.set('Enter a name of 1–80 characters for every collection.');return;}if(await this.preferences.saveCollections(items)) {this.editing.set(null);if(this.url().includes('organize=true')) {this.router.navigateByUrl('/library').catch(()=>this.collectionError.set('Could not open library.'));}}}
+ async saveCollections():Promise<void> {try { await this.imageUploads.commit(); } catch(error) { this.collectionError.set(error instanceof Error ? error.message : 'Could not upload images.'); return; }const items=structuredClone(this.editing()??[]).map(item=>({...item,label:item.label.trim(),updatedAt:new Date().toISOString()}));if(items.some(item=>!item.label||item.label.length>80)) {this.collectionError.set('Enter a name of 1–80 characters for every collection.');return;}if(await this.preferences.saveCollections(items)) {this.editing.set(null);if(this.url().includes('organize=true')) {this.router.navigateByUrl('/library').catch(()=>this.collectionError.set('Could not open library.'));}}}
  dropGame(id:string):void {const collection=this.collection();if(!collection || this.sort()!=='custom' || !this.draggingGame) {return;}const ids=[...collection.gameIds],from=ids.indexOf(this.draggingGame),to=ids.indexOf(id);if(from>=0&&to>=0) {ids.splice(to,0,ids.splice(from,1)[0]);this.preferences.change(draft=>{draft.collections.find(item=>item.id===collection.id)!.gameIds=ids;});}this.draggingGame=null;}
 }

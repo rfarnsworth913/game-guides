@@ -9,8 +9,8 @@
                     </nav> }
                     <div class="section-editor-main">
                         @if (inventorySection() === 'all') { <div class="editor-panel-heading"><div><h3>{{ tab }}</h3><p>Shared rules for every character in {{ gameName() }}. Changes are saved together.</p></div></div> }
+                        @if (inventoryVisited) { <div [hidden]="tab !== 'Inventory'"><gg-inventory-rules-editor [section]="inventorySection()" [rules]="draft()" [entries]="entries()" [game]="game()" /></div> }
                         @switch (tab) {
-                            @case ('Inventory') { <gg-inventory-rules-editor [section]="inventorySection()" [rules]="draft()" [entries]="entries()" [game]="game()" /> }
                             @case ('General') {
                                 <div class="rules-grid">
                                     <label>Game identifier<input [value]="game()" readonly /></label><label>Game name<input [value]="gameName()" readonly /></label>

@@ -1,3 +1,4 @@
+import { ImageUploadScope } from '../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../shared/directives/select/select';
 import { CheckboxDirective } from '../../shared/directives/checkbox/checkbox';
 import { DashboardPage } from '../../features/global/dashboard/pages/dashboard/dashboard';
@@ -19,7 +20,7 @@ import { Events } from "../../features/gacha/events/pages/events/events";
 import { Teams } from "../../features/gacha/teams/pages/teams/teams";
 import { Inventory } from "../../features/gacha/inventory/pages/inventory/inventory";
 import { Farming } from "../../features/gacha/farming/pages/farming/farming";
-import { GameImagePicker } from "../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../shared/components/image-selector/image-selector";
 import { EventType } from "@lib/enums/event-types.enum";
 import { guideUrl } from "@common/characters/characters";
 import { eventDate } from "../../features/gacha/events/utils/event-calendar";
@@ -30,13 +31,14 @@ import { GameManager, type GameManagementRequest } from './components/game-manag
 import { canAccessGame, canAccessFeature } from '@common/workspace/game-overview';
 import { GameLibraryPage } from '../../features/global/game-library/pages/game-library';
 
-@Component({
+@Component({providers: [ImageUploadScope],
     selector: 'gg-workspace',
-    imports: [SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, GameImagePicker, BackToTop, WorkspaceSidebar, GameManager],
+    imports: [SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
     templateUrl: "./workspace.html",
     styleUrl: "./workspace.scss",
 })
 export class Workspace {
+    readonly imageUploads = inject(ImageUploadScope);
     readonly eventTypes = [...Object.values(EventType), 'custom'];
     private readonly router = inject(Router);
     readonly store = inject(WorkspaceStore);
@@ -229,6 +231,7 @@ export class Workspace {
             this.formError = 'Enter a name and valid non-negative numbers.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.formError = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.save(this.editor)) {
             this.editor = null;
             this.notice.set('Game data saved. Player progress stays on this device.');

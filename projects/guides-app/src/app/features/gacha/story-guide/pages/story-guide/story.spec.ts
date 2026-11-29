@@ -3,7 +3,7 @@ import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angul
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { GameImagePicker } from "../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import { Story } from "./story";
 import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store";
 import { emptyPatchOverview } from "@common/quests/story-template";
@@ -87,15 +87,15 @@ describe('Story incomplete filter', () => {
         const root = (fixture.nativeElement as HTMLElement) as HTMLElement;
         expect(root.querySelector('.navigation-group-modal')?.getAttribute('aria-describedby')).toBe('story-navigation-description');
         expect(root.querySelector('#story-editor-title')?.textContent).toBe('Edit Navigation Group');
-        const banner = fixture.debugElement.query(By.css('.navigation-group-banner gg-game-image-picker')).componentInstance as GameImagePicker;
+        const banner = fixture.debugElement.query(By.css('.navigation-group-banner gg-image-selector')).componentInstance as ImageSelector;
         expect(banner.banner()).toBe(true);
-        expect(banner.selectionOnly()).toBe(true);
+        expect(banner.preset()).toBe('header-background');
         banner.value.set('/api/games/genshin/images/mondstadt-banner.webp');
         expect(component.editor?.sectionImageUrl).toBe('/api/games/genshin/images/mondstadt-banner.webp');
         expect(section.sectionImageUrl).toBeUndefined();
         expect(root.querySelector('.navigation-category-icon > span')?.textContent).toBe('Icon or Icon URL');
         expect(root.querySelector('.navigation-category-icon .compact-icon-button')).not.toBeNull();
-        const picker = fixture.debugElement.query(By.css('.navigation-category-icon gg-game-image-picker')).componentInstance as GameImagePicker;
+        const picker = fixture.debugElement.query(By.css('.navigation-category-icon gg-image-selector')).componentInstance as ImageSelector;
         expect(picker.compact()).toBe(true);
         expect(picker.value()).toBe('*');
         picker.pending.set({ name: 'mondstadt.webp', url: '/api/games/genshin/images/mondstadt.webp' });

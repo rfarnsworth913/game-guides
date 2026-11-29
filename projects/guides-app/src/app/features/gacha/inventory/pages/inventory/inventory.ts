@@ -1,3 +1,4 @@
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, inject, input, output, signal, ElementRef } from '@angular/core';
@@ -18,12 +19,14 @@ import {parseInventoryCounts} from '../../models/inventory-counts';
 
 @Component({
     selector: 'gg-inventory',
+    providers: [ImageUploadScope],
     imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, GameRulesEditor, NgTemplateOutlet],
     templateUrl: "./inventory.html",
     styleUrls: ["./inventory.scss", './inventory-materials.scss', './inventory-cards.scss', './inventory-header.scss'],
     host: {'(document:click)':'dismissSettings($event)'},
 })
 export class Inventory {
+    readonly imageUploads = inject(ImageUploadScope);
     readonly game = input.required<string>();
     readonly edit = output<Entry>();
     readonly add = output<void>();
@@ -179,7 +182,7 @@ export class Inventory {
             : [];
     }
     readonly busy = computed(
-        () => this.store.saving() || this.store.loading() || !this.store.initialized(),
+        () => this.imageUploads.busy() || this.store.saving() || this.store.loading() || !this.store.initialized(),
     );
     readonly compactNumber = new Intl.NumberFormat([], {
         notation: 'compact',
@@ -270,7 +273,7 @@ export class Inventory {
             this.ruleDraft.set(structuredClone(rules));
         }
     }
-    async saveRules():Promise<void> {const rules = this.ruleDraft();if (rules && await this.store.saveCharacterRules(this.game(),rules)) {this.ruleDraft.set(null);} else {this.error.set(this.store.error());}}
+    async saveRules():Promise<void> {try {await this.imageUploads.commit();} catch(error) {this.error.set(error instanceof Error ? error.message : 'Could not upload image.');return;}const rules = this.ruleDraft();if (rules && await this.store.saveCharacterRules(this.game(),rules)) {this.ruleDraft.set(null);} else {this.error.set(this.store.error());}}
     resetFilters(): void {
         this.category.set(null);
         this.search.set('');

@@ -1,3 +1,4 @@
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,19 +20,20 @@ import { LoreTemplate } from "../../components/templates/lore/lore";
 import { storyProgress } from "../../utils/story-progress";
 import { isStoryDivider } from "@common/quests/story-guide";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
-import { GameImagePicker } from "../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import { searchStoryGuides, StorySearchResult } from "../../utils/story-search";
 import { emptyPatchOverview, validPatchOverview, trimPatchOverviewText, preparePatchGroups, storyImageUrl } from "@common/quests/story-template";
 import { convertStoryTemplate } from '@common/quests/template-conversion';
 
-@Component({
+@Component({providers: [ImageUploadScope],
     selector: 'gg-story',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, GameImagePicker],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, ImageSelector],
     templateUrl: "./story.html",
     styleUrls: ["./story.scss", "./story-navigation.scss", "./story-editor-dialog.scss", "./navigation-group-dialog.scss", "./template-conversion.scss"],
     host: { '[style.--story-sticky-height]': "stickyHeight() + 'px'" },
 })
 export class Story {
+    readonly imageUploads = inject(ImageUploadScope);
     private readonly injector = inject(Injector);
     private readonly router = inject(Router);
     private readonly location = inject(Location);
@@ -346,7 +348,7 @@ export class Story {
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
     );
     readonly busy = computed(
-        () => !this.store.initialized() || this.store.loading() || this.store.saving(),
+        () => !this.store.initialized() || this.store.loading() || this.store.saving() || this.imageUploads.busy(),
     );
     readonly readableSubsections = computed(() => this.subsections().filter(entry => !isStoryDivider(entry)));
     readonly progressCircles = computed(() => {
@@ -605,6 +607,7 @@ export class Story {
             this.error = 'Choose a navigation category.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.error = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.save({ ...entry, name: entry.name.trim() })) {
             this.selectSection(entry.kind === 'story-category' ? entry.id : entry.storySection!);
             this.editor = null;

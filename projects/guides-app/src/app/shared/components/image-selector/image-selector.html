@@ -1,0 +1,130 @@
+@if (variant() === 'inline') {
+    <button type="button" class="compact-icon-button" [class.has-icon]="value() || pendingFile()" [disabled]="!editable()" [attr.aria-label]="'Choose ' + displayLabel()" [attr.aria-expanded]="iconOpen()" [attr.aria-controls]="iconMenuId" [title]="displayLabel() + '. Recommended: ' + recommendedDimensions()" (click)="showIconMenu($event)">
+        @if (previewUrl(); as url) { @if (failedPreview() !== url) { <img [src]="url" alt="" (error)="failedPreview.set(url)" /> } @else { <span aria-hidden="true">?</span> } }
+        @else if (value()) { <span aria-hidden="true">{{ value() }}</span> }
+        @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 5 5M17 1v8m-4-4h8"/></svg> }
+    </button>
+    <div #iconMenu [id]="iconMenuId" popover="auto" class="compact-icon-menu" (toggle)="iconMenuToggled($event)" (keydown.escape)="$event.stopPropagation(); closeIconMenu()">
+        <header class="image-selector-heading"><strong>{{ displayLabel() }}</strong><button type="button" aria-label="Close image options" (click)="closeIconMenu()">×</button></header>
+        <div class="inline-image-information"><ng-container *ngTemplateOutlet="preview" /><ng-container *ngTemplateOutlet="information" /></div>
+        <ng-container *ngTemplateOutlet="actions" /><ng-container *ngTemplateOutlet="advanced" /><ng-container *ngTemplateOutlet="status" />
+    </div>
+} @else {
+    <section class="image-selector" [attr.data-variant]="variant()" [attr.aria-label]="displayLabel()" [attr.aria-busy]="uploading() || previewLoading()" (dragover)="dragOver($event)" (drop)="dropImage($event)">
+        <header class="image-selector-heading"><div><strong>{{ displayLabel() }}</strong><span class="image-optional">{{ effectiveConfig().required ? 'Required' : 'Optional' }}</span>@if (effectiveConfig().description) { <p>{{ effectiveConfig().description }}</p> }</div></header>
+        <div class="image-selector-body">
+            <ng-container *ngTemplateOutlet="preview" />
+            <div class="image-selector-information">
+                <div class="image-control-row"><ng-container *ngTemplateOutlet="information" /><ng-container *ngTemplateOutlet="actions" /></div>
+                <ng-container *ngTemplateOutlet="recommendations" />
+                @if (variant() === 'artwork') { <ng-container *ngTemplateOutlet="advanced" /> }
+            </div>
+        </div>
+        @if (variant() !== 'artwork') { <ng-container *ngTemplateOutlet="advanced" /> }
+        <ng-container *ngTemplateOutlet="status" />
+    </section>
+}
+<input #uploadInput class="image-file-input" type="file" tabindex="-1" aria-label="Upload image file" [accept]="acceptedTypes()" [disabled]="!editable() || uploading()" (change)="upload($event)" />
+<ng-template #preview>
+    <div class="image-preview-area" [class.transparent]="effectiveConfig().previewBackground === 'transparent'" [class.checkerboard]="effectiveConfig().previewBackground === 'checkerboard'" [style.--preview-aspect]="effectiveConfig().aspectRatio || 'auto'" [style.--preview-width]="(effectiveConfig().previewWidth || 112) + 'px'" [style.--preview-height]="(effectiveConfig().previewHeight || 112) + 'px'" [style.--preview-max-width]="(effectiveConfig().previewMaxWidth || 320) + 'px'" [style.--preview-max-height]="(effectiveConfig().previewMaxHeight || 320) + 'px'">
+        @if (previewUrl(); as url) {
+            @if (failedPreview() !== url) { <img class="image-preview" [src]="url" [alt]="description() || actualImage()?.details?.description || displayLabel() + ' preview'" [style.object-fit]="effectiveConfig().objectFit || 'contain'" [style.object-position]="effectiveConfig().previewPosition || 'center'" (load)="previewLoaded($event, url)" (error)="previewFailed(url)" /> }
+            @else { <div class="image-preview image-empty"><span>Image preview unavailable</span><button type="button" (click)="retryPreview()">Retry preview</button></div> }
+        } @else { <div class="image-preview image-empty">No image selected</div> }
+        @if (sourceHost() && variant() === 'full') { <span class="image-source-overlay">{{ sourceHost() }}</span> }
+        @if (effectiveConfig().allowPreviewExpansion && previewUrl() && failedPreview() !== previewUrl()) { <button type="button" class="expand-image" aria-label="Expand image preview" (click)="expandPreview()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6"/></svg></button> }
+    </div>
+</ng-template>
+<ng-template #information>
+    <div class="image-information"><strong>{{ value() || pendingFile() ? currentName() : 'No image selected' }}</strong>@if (effectiveConfig().showActualDimensions && previewMetadata()) { <p>{{ previewMetadata() }}</p> }@if (pendingFile()) { <p class="pending-image">{{ deferred() ? 'Uploads when saved' : 'Pending upload' }}</p> }</div>
+</ng-template>
+<ng-template #actions>
+    @if (editable()) {
+        <div class="image-actions">
+            @if (effectiveConfig().allowBrowse) { <button type="button" (click)="browse()" [disabled]="!libraryAvailable() || loading() || uploading()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="16" height="15" rx="2"/><path d="m6 6 1-3 15 3-2 12M4 17l5-5 4 4 3-3 3 3"/><circle cx="8" cy="10" r="1"/></svg>Browse Library</button> }
+            @if (effectiveConfig().allowUpload) { <button type="button" (click)="uploadInput.click()" [disabled]="uploading()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Upload</button> }
+            @if (effectiveConfig().allowRemove && (value() || pendingFile())) { <button type="button" class="remove-image" aria-label="Remove image" title="Remove image" [disabled]="uploading()" (click)="removeImage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button> }
+        </div>
+    }
+</ng-template>
+<ng-template #recommendations>
+    <div class="image-upload-hints">@if (effectiveConfig().showRecommendations) { <p>Recommended: {{ recommendedDimensions() }}</p> }@if (effectiveConfig().preferTransparency) { <p>Transparent background recommended</p> }@if (effectiveConfig().showFileRestrictions) { <p>{{ restrictions() }}</p> }</div>
+</ng-template>
+<ng-template #advanced>
+    <div class="image-advanced-controls">
+        @if (effectiveConfig().showMetadata) { <details class="image-details"><summary>Image Details</summary><div class="image-metadata-fields">
+            <label>Image Name<input [disabled]="!editable()" [ngModelOptions]="{standalone:true}" [ngModel]="title() || actualImage()?.details?.title || currentName()" (ngModelChange)="title.set($event)" /></label>
+            <label>Description / Alternative Text<input [disabled]="!editable()" [ngModelOptions]="{standalone:true}" [ngModel]="description()" (ngModelChange)="description.set($event)" /></label>
+            <label>Creator / Attribution<input [disabled]="!editable()" [ngModelOptions]="{standalone:true}" [ngModel]="sourceName()" (ngModelChange)="sourceName.set($event)" /></label>
+            <label>Source Page URL<input type="url" [disabled]="!editable()" [ngModelOptions]="{standalone:true}" [ngModel]="sourceUrl()" (ngModelChange)="sourceUrl.set($event)" /></label>
+            @if (actualImage()?.details; as metadata) { <p class="image-help">Library metadata: {{ metadata.description }} {{ metadata.sourceName }} {{ metadata.sourceUrl }}</p> }
+            @if (canSaveLibraryDetails()) { <button type="button" [disabled]="savingDetails()" (click)="saveDetails()">Save Details to Library</button><p class="image-help">Updates shared library metadata immediately. Other changes save with this form.</p> }
+        </div></details> }
+        @if (editable() && effectiveConfig().allowUrl) { <details class="image-advanced" [open]="urlOpen()" (toggle)="urlToggled($event)"><summary (click)="prepareUrlDraft()">Use Image URL</summary><div class="image-url-entry"><label>Direct Image URL<input type="text" [ngModelOptions]="{standalone:true}" [ngModel]="iconDraft()" (ngModelChange)="iconDraft.set($event)" placeholder="https://..." /></label><button type="button" [disabled]="previewLoading() || uploading()" (click)="useUrlDraft()">Use Image</button></div></details> }
+    </div>
+    @if (variant() === 'inline') { <ng-container *ngTemplateOutlet="recommendations" /> }
+</ng-template>
+<ng-template #status>
+    @if (uploading() || previewLoading()) { <p class="image-loading" role="status"><span class="image-spinner" aria-hidden="true"></span>{{ uploading() ? 'Uploading image...' : 'Loading preview...' }}</p> }
+    @if (error()) { <p class="image-error" role="alert">{{ error() }}@if (pendingFile() && !uploading() && !deferred()) { <button type="button" (click)="retryUpload()">Retry upload</button> }</p> }
+    @if (warning()) { <p class="image-warning" role="status">{{ warning() }}</p> }
+    @if (message()) { <p role="status">{{ message() }}</p> }
+</ng-template>
+
+<dialog #library class="game-image-dialog" (cancel)="cancelLibrary(); $event.preventDefault()"
+    (keydown.enter)="preventLibrarySubmit($event)" (keydown.escape)="$event.stopPropagation()" (keydown.tab)="$event.stopPropagation()" aria-label="Game Image Library">
+    @if (open()) {
+        <header class="library-heading"><div><h3>Game Image Library</h3><p>{{ libraryDescription() }}</p></div>
+            <button type="button" class="library-close" aria-label="Close image library" (click)="cancelLibrary()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div class="library-toolbar">
+            <div class="library-filters">
+                <label class="library-search"><span class="visually-hidden">Search images</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg><input type="search" [ngModelOptions]="{standalone:true}" [ngModel]="query()" (ngModelChange)="queueSearch($event)" placeholder="Search images..." /></label>
+                <label class="library-sort"><span class="visually-hidden">Sort images</span><select ggSelect [ngModelOptions]="{standalone:true}" [ngModel]="sort()" (ngModelChange)="setSort($event)"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="recent">Recently used</option></select></label>
+            </div>
+            <div class="library-categories" role="group" aria-label="Image categories">
+                <button type="button" [attr.aria-pressed]="filter() === ''" (click)="setFilter('')">All</button>
+                @for (category of categories(); track category.id) { <button type="button" [attr.aria-pressed]="filter() === category.id" (click)="setFilter(category.id)">{{ category.label }}</button> }
+            </div>
+        </div>
+        <section class="library-results" aria-label="Image results" (scroll)="gridScroll($event)">
+            @if (loading()) { <p class="library-notice" role="status">Loading images...</p> }
+            @if (error()) { <div class="library-notice" role="alert"><p>{{ error() }}</p><button type="button" (click)="browse(true)">Retry</button></div> }
+            <div #imageGrid class="image-library" [attr.data-category]="filter() || 'all'" [attr.aria-busy]="loading()">
+                @for (image of visibleImages(); track image.url; let index = $index) {
+                    <article class="image-card" [class.selected]="pending()?.url === image.url">
+                        <button type="button" class="image-select" [attr.aria-pressed]="pending()?.url === image.url" [attr.aria-label]="'Select ' + displayName(image)" (click)="selectImage(image)" (dblclick)="selectImage(image); validSelection() && useSelected()" (keydown)="gridKey($event, index)" (keydown.enter)="selectImage(image); validSelection() && useSelected(); $event.preventDefault(); $event.stopPropagation()" [title]="image.name">
+                            <div class="thumbnail"><img [src]="image.thumbnailUrl || image.url" [class.cover]="cover(image)" alt="" loading="lazy" decoding="async" (load)="!image.width && recordSize($event, image.url)" />
+                                @if (pending()?.url === image.url) { <span class="selected-check" aria-hidden="true">✓</span> }
+                                @if (ratioWarning(image)) { <span class="ratio-warning" title="Different aspect ratio; original proportions are preserved" aria-label="Different aspect ratio">!</span> }
+                            </div>
+                            <strong>{{ displayName(image) }}</strong><small>{{ dimensionLabel(image) }} · {{ format(image) }}</small>
+                        </button>
+                        <button type="button" class="image-preview-action" [attr.aria-label]="'Preview ' + displayName(image)" title="Enlarge image" (click)="showPreview(image)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6" /></svg></button>
+                    </article>
+                } @empty { @if (!loading() && !error()) { <p class="library-notice">No images match. Try All or change your search.</p> } }
+            </div>
+            @if (visibleCount() < filteredImages().length) { <button type="button" class="library-load-more" (click)="visibleCount.set(visibleCount() + pageSize)">Show more images ({{ filteredImages().length - visibleImages().length }} remaining)</button> }
+        </section>
+        <footer class="library-footer"><div class="library-selection"><small>{{ filteredImages().length }} images found · {{ visibleImages().length }} shown</small><span>Selected image: <strong>{{ pending() ? displayName(pending()!) : 'None' }}</strong></span></div>
+            <button type="button" (click)="cancelLibrary()">Cancel</button>
+            <button type="button" class="use-selected" [disabled]="!validSelection() || loading()" (click)="useSelected()">Use Selected Image</button>
+        </footer>
+    }
+</dialog>
+<dialog #imagePreview class="library-image-preview" aria-label="Image Preview" (cancel)="closePreview(); $event.preventDefault()" (keydown.escape)="$event.stopPropagation()" (keydown.enter)="$event.preventDefault(); $event.stopPropagation()" (keydown.tab)="$event.stopPropagation()">
+    @if (previewImage(); as image) {
+        <header class="library-heading"><div><h3>Image Preview</h3><p>{{ displayName(image) }}</p></div><button type="button" class="library-close" aria-label="Close image preview" (click)="closePreview()">×</button></header>
+        <div class="library-preview-content"><img class="library-full-image" [src]="image.url" [alt]="image.details?.description || displayName(image)" (load)="recordSize($event, image.url)" />
+            <dl><div><dt>Image type</dt><dd>{{ categoryName(image) }}</dd></div><div><dt>Dimensions</dt><dd>{{ dimensionLabel(image) }}</dd></div><div><dt>Aspect ratio</dt><dd>{{ aspect(size(image).width, size(image).height) }}</dd></div><div><dt>Format</dt><dd>{{ format(image) }}</dd></div>
+                @if (image.fileSize !== undefined) { <div><dt>File size</dt><dd>{{ fileSize(image.fileSize) }}</dd></div> }
+                @if (image.details?.tags) { <div><dt>Tags</dt><dd>{{ image.details.tags }}</dd></div> }
+                @if (image.details?.description) { <div class="wide"><dt>Description</dt><dd>{{ image.details.description }}</dd></div> }
+                @if (image.details?.sourceName) { <div><dt>Attribution</dt><dd>{{ image.details.sourceName }}</dd></div> }
+                @if (imageUrl(image.details?.sourceUrl || ''); as source) { <div><dt>Source</dt><dd><a [href]="source" target="_blank" rel="noopener noreferrer">Source page</a></dd></div> }
+                @if (image.createdAt) { <div><dt>Created</dt><dd>{{ image.createdAt }}</dd></div> }
+                @if (image.updatedAt) { <div><dt>Modified</dt><dd>{{ image.updatedAt }}</dd></div> }
+            </dl>
+        </div>
+    }
+</dialog>

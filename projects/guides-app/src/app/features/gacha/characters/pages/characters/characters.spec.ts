@@ -174,7 +174,7 @@ describe('Character management', () => {
         component.setSplashArt('/api/games/genshin/images/splash.webp');
         component.setCharacterBanner('/api/games/genshin/images/banner.webp');
         fixture.detectChanges();
-        expect([...root.querySelectorAll('.character-image-card h4')].map(heading => heading.textContent)).toEqual(['Character Icon', 'Splash Art', 'Character Banner']);
+        expect([...root.querySelectorAll('.character-image-card .image-selector-heading strong')].map(heading => heading.textContent)).toEqual(['Character Icon', 'Splash Art', 'Character Banner']);
         expect(root.querySelector('.character-banner-card')).toBe(root.querySelector('.character-image-grid')?.lastElementChild);
         expect(root.querySelector('.character-image-grid')?.textContent).toContain('1920 × 480');
         expect(component.definitionEditor!.characterDefinition!.headshot).toBe('/api/games/genshin/images/character-icon.webp');

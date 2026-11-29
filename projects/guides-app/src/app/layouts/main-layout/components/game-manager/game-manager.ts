@@ -7,14 +7,14 @@ import { defaultGameOverview, GAME_FEATURES, gameColorHex, gameOverviewErrors, n
 import type { GameFeature, GameRegistration, GameVisibility } from '@lib/types/games.type';
 import { WorkspaceStore } from '../../../../core/state/workspace.store';
 import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus/dialog-focus';
-import { GameImagePicker } from '../../../../shared/components/image-selector/game-image-picker';
+import { ImageSelector } from '../../../../shared/components/image-selector/image-selector';
 
 export type GameManagementRequest = { action: 'add' | 'edit' | 'list'; id?: string };
 type EditorTab = 'overview' | 'features' | 'advanced';
 
 @Component({
     selector: 'gg-game-manager',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, GameImagePicker],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, ImageSelector],
     templateUrl: './game-manager.html',
     styleUrl: './game-manager.scss',
 })
@@ -23,8 +23,8 @@ export class GameManager implements OnInit {
     private readonly document = inject(DOCUMENT);
     private readonly injector = inject(Injector);
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-    readonly iconPicker = viewChild<GameImagePicker>('iconPicker');
-    readonly bannerPicker = viewChild<GameImagePicker>('bannerPicker');
+    readonly iconPicker = viewChild<ImageSelector>('iconPicker');
+    readonly bannerPicker = viewChild<ImageSelector>('bannerPicker');
     readonly request = input.required<GameManagementRequest>();
     readonly closed = output<void>();
     readonly registry = signal<GameRegistration[]>([]);

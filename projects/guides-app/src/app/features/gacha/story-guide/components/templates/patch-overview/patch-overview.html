@@ -58,7 +58,7 @@
         <fieldset><legend>Activity Details</legend>
             <div class="patch-fields"><label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" /></label><label>Activity Type<input [ngModelOptions]="standalone" [(ngModel)]="editorContext().subtype" placeholder="e.g. Combat simulation" /></label><label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" /></label></div>
         </fieldset>
-        <fieldset><legend>Supporting Artwork</legend><gg-game-image-picker [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" /></fieldset>
+        <fieldset><legend>Supporting Artwork</legend><gg-image-selector preset="character-full-art" [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" /></fieldset>
     }
     @if (eventTemplate()) {
         <fieldset><legend>Event Details</legend>
@@ -81,7 +81,7 @@
                 @for (character of availableCharacters(); track character.id) { <option [value]="character.id">{{ character.name }}</option> }
             </select></label>
             <p class="guide-help">Character details and content groups are shared with the character catalog and planner. Changes here update that character everywhere; guide order and completion remain separate.</p>
-            <gg-game-image-picker [game]="entry().game" label="Character image" imagePurpose="fullArt" [(value)]="data().imageUrl" />
+            <gg-image-selector preset="character-full-art" [game]="entry().game" label="Character image" imagePurpose="fullArt" [(value)]="data().imageUrl" />
             <label>Character Name<input [ngModelOptions]="standalone" [(ngModel)]="data().characterName" /></label>
             <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
             <div class="patch-fields character-metadata-fields">
@@ -89,7 +89,7 @@
                     <label for="damage-type">Damage Type <small>Optional icon</small></label>
                     <div class="character-metadata-control">
                         <input id="damage-type" [ngModelOptions]="standalone" [(ngModel)]="data().damageType" placeholder="e.g. Physical" />
-                        <gg-game-image-picker [game]="entry().game" label="Damage Type Icon" [compact]="true"
+                        <gg-image-selector preset="attribute-icon" [game]="entry().game" label="Damage Type Icon" [compact]="true"
                             [value]="data().damageTypeIcon ?? ''" (valueChange)="data().damageTypeIcon = $event" />
                     </div>
                 </div>
@@ -97,7 +97,7 @@
                     <label for="character-faction">Faction <small>Optional icon</small></label>
                     <div class="character-metadata-control">
                         <input id="character-faction" [ngModelOptions]="standalone" [(ngModel)]="data().faction" placeholder="e.g. Rhodes Island" />
-                        <gg-game-image-picker [game]="entry().game" label="Faction Icon" [compact]="true"
+                        <gg-image-selector preset="faction-icon" [game]="entry().game" label="Faction Icon" [compact]="true"
                             [value]="data().factionIcon ?? ''" (valueChange)="data().factionIcon = $event" />
                     </div>
                 </div>
@@ -109,7 +109,7 @@
         <fieldset class="world-header-image-editor">
             <legend>Header Background</legend>
             <p class="guide-help">Optional background for the compact header.</p>
-            <gg-game-image-picker [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+            <gg-image-selector preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
                 [(value)]="data().imageUrl" [(description)]="data().imageAlt"
                 [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
         </fieldset>
@@ -117,7 +117,7 @@
     @if (!groupedTemplate() && !activity()) {
     <fieldset class="patch-image-editor">
         <legend>{{ storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner' }}</legend>
-        <gg-game-image-picker [game]="entry().game" label="Banner" [banner]="true"
+        <gg-image-selector preset="story-banner" [game]="entry().game" label="Banner" [banner]="true"
             [(value)]="data().imageUrl" [(description)]="data().imageAlt"
             [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl"
             [positionX]="data().imagePositionX ?? 50" (positionXChange)="data().imagePositionX = $event"
@@ -310,7 +310,7 @@
                         <div class="row-notes-fields">
                                 <details class="lore-row-image-editor"><summary>Optional thumbnail image</summary>
                                     <p class="editor-settings-help">YouTube video links get a thumbnail automatically. Select an image for a wiki page, or to override a video thumbnail.</p>
-                                    <gg-game-image-picker [game]="entry().game" label="Content Thumbnail" imagePurpose="thumbnail" [value]="row.thumbnailUrl || ''" (valueChange)="row.thumbnailUrl = $event" />
+                                    <gg-image-selector preset="media-thumbnail" [game]="entry().game" label="Content Thumbnail" imagePurpose="thumbnail" [value]="row.thumbnailUrl || ''" (valueChange)="row.thumbnailUrl = $event" />
                                 </details>
                             @if (eventTemplate()) { <label><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
                             <label>Notes (Markdown)<textarea [attr.name]="'notes-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notes" rows="2" (input)="resizeNotes($event)" placeholder="Optional notes"></textarea></label>

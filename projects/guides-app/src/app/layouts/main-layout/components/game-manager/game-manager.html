@@ -43,12 +43,12 @@
                             </div>
                         </div>
                         <div class="game-artwork">
-                            <div class="game-image-field" data-game-field="icon"><h3>Icon Image <small>(optional)</small></h3>
-                                <gg-game-image-picker #iconPicker [game]="game.gameId" label="Game Icon" preferredImageType="icon" [selectionOnly]="true" [deferUploads]="true" [libraryAvailable]="!creating" [value]="game.icon" (valueChange)="game.icon = $event; touched.add('icon')" />
+                            <div class="game-image-field" data-game-field="icon">
+                                <gg-image-selector preset="game-icon" #iconPicker [game]="game.gameId" label="Game Icon" preferredImageType="icon" [deferUploads]="true" [libraryAvailable]="!creating" [value]="game.icon" (valueChange)="game.icon = $event; touched.add('icon')" />
                                 <p class="field-error">{{ fieldError('icon') }}</p>
                             </div>
-                            <div class="game-image-field" data-game-field="banner"><h3>Banner Image <small>(optional)</small></h3>
-                                <gg-game-image-picker #bannerPicker [game]="game.gameId" label="Game Banner" [banner]="true" [selectionOnly]="true" [deferUploads]="true" [libraryAvailable]="!creating" [value]="game.banner" (valueChange)="game.banner = $event; touched.add('banner')" />
+                            <div class="game-image-field" data-game-field="banner">
+                                <gg-image-selector preset="game-banner" #bannerPicker [game]="game.gameId" label="Game Banner" [banner]="true" [deferUploads]="true" [libraryAvailable]="!creating" [value]="game.banner" (valueChange)="game.banner = $event; touched.add('banner')" />
                                 <p class="field-error">{{ fieldError('banner') }}</p>
                             </div>
                         </div>

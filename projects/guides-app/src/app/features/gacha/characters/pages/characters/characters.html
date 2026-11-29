@@ -119,17 +119,14 @@
                         </div>
                         <div [hidden]="editorSection().id !== 'images'">
                             <div class="character-image-grid">
-                                <section class="character-image-card" aria-labelledby="character-icon-title">
-                                    <header><div><h4 id="character-icon-title">Character Icon</h4><p>Square headshot for the character dialog and inventory cards.</p></div><span class="image-state" [class.is-set]="data.headshot || entry.icon">{{ data.headshot || entry.icon ? 'Set' : 'Not set' }}</span></header>
-                                    <gg-game-image-picker [game]="game()" label="Character Icon" imagePurpose="square" [selectionOnly]="true" [value]="data.headshot || entry.icon || ''" (valueChange)="setHeadshot($event)" />
+                                <section class="character-image-card" aria-label="Character icon">
+                                    <gg-image-selector preset="character-icon" [game]="game()" label="Character Icon" imagePurpose="square" [value]="data.headshot || entry.icon || ''" (valueChange)="setHeadshot($event)" />
                                 </section>
-                                <section class="character-image-card" aria-labelledby="character-splash-title">
-                                    <header><div><h4 id="character-splash-title">Splash Art</h4><p>Full artwork beside story guides and the default character header background. Transparency supported.</p></div><span class="image-state" [class.is-set]="entry.characterInformation?.imageUrl">{{ entry.characterInformation?.imageUrl ? 'Set' : 'Not set' }}</span></header>
-                                    <gg-game-image-picker [game]="game()" label="Splash Art" imagePurpose="fullArt" [selectionOnly]="true" [value]="entry.characterInformation?.imageUrl ?? ''" (valueChange)="setSplashArt($event)" />
+                                <section class="character-image-card" aria-label="Character splash">
+                                    <gg-image-selector preset="character-full-art" [game]="game()" label="Splash Art" imagePurpose="fullArt" [value]="entry.characterInformation?.imageUrl ?? ''" (valueChange)="setSplashArt($event)" />
                                 </section>
-                                <section class="character-image-card character-banner-card" aria-labelledby="character-banner-title">
-                                    <header><div><h4 id="character-banner-title">Character Banner</h4><p>Optional wide background for the character dialog header. Overrides splash art when set.</p></div><span class="image-state" [class.is-set]="data.banner">{{ data.banner ? 'Set' : 'Using splash art' }}</span></header>
-                                    <gg-game-image-picker [game]="game()" label="Character Banner" imagePurpose="characterBanner" [banner]="true" [selectionOnly]="true" [value]="data.banner ?? ''" (valueChange)="setCharacterBanner($event)" />
+                                <section class="character-image-card character-banner-card" aria-label="Character banner">
+                                    <gg-image-selector preset="story-banner" [config]="{recommendedWidth:1920,recommendedHeight:480,aspectRatio:4}" [game]="game()" label="Character Banner" imagePurpose="characterBanner" [banner]="true" [value]="data.banner ?? ''" (valueChange)="setCharacterBanner($event)" />
                                 </section>
                             </div>
                         </div>

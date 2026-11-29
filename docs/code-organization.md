@@ -130,3 +130,5 @@ Production build budgets use a 650 kB initial warning limit (1 MB error) and an 
 ## Shared selection controls
 
 Use `SelectComponent` (`gg-select`) for new selection fields and filters. Existing native selects use `SelectDirective` (`ggSelect`) to render that same component while retaining their current Angular form bindings. Keep action menus separate. See [shared-select.md](shared-select.md) for configuration, accessibility, typed options, and migration details.
+
+The [shared image selector](shared-image-selector.md) provides image presets, four presentation modes and editor-scoped deferred uploads.

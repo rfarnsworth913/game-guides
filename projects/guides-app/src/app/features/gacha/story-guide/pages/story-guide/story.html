@@ -215,7 +215,7 @@
             aria-labelledby="story-editor-title"
             [attr.aria-describedby]="entry.kind === 'story-category' ? 'story-navigation-description' : isNewSubsection() ? 'story-create-description' : null"
             ggDialogFocus
-            (keydown.escape)="editor = null"
+            (keydown.escape)="!busy() && (editor = null)"
         >
             <div class="story-dialog-header">
                 @if (entry.kind === 'story-category') {
@@ -228,7 +228,7 @@
                     {{ editorTitle(entry) }}
                 </h2>
                 }
-                <button type="button" class="story-dialog-close" aria-label="Close editor" (click)="editor = null">
+                <button type="button" class="story-dialog-close" aria-label="Close editor" [disabled]="busy()" (click)="editor = null">
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18" /></svg>
                 </button>
             </div>
@@ -250,13 +250,13 @@
 
                     <div class="navigation-category-icon">
                         <span>Icon or Icon URL</span>
-                        <gg-game-image-picker [game]="entry.game" label="Icon or Icon URL" [compact]="true"
+                        <gg-image-selector preset="attribute-icon" [game]="entry.game" label="Icon or Icon URL" [compact]="true"
                             [value]="entry.icon ?? ''" (valueChange)="entry.icon = $event" />
                     </div>
                 </div>
                     <section class="navigation-group-banner" aria-labelledby="navigation-group-banner-title">
                     <h3 id="navigation-group-banner-title" class="navigation-group-field-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8" cy="8" r="1.5" /><path d="m3 17 6-6 4 4 3-3 5 5" /></svg>Banner Image</h3>
-                    <gg-game-image-picker [game]="entry.game" label="Banner Image" imagePurpose="banner" [banner]="true" [selectionOnly]="true" [previewOverlay]="true"
+                    <gg-image-selector preset="header-background" [game]="entry.game" label="Banner Image" imagePurpose="banner" [banner]="true"
                         [value]="entry.sectionImageUrl ?? ''" (valueChange)="entry.sectionImageUrl = $event" />
                     </section>
                 </div>

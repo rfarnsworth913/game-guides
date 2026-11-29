@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe, JsonPipe, NgTemplateOutlet } from '@angular/common';
 import { preservedTemplateFields } from '@common/quests/template-conversion';
 import { removePreservedStoryField } from '@common/quests/story-preservation';
-import { GameImagePicker } from "../../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../../shared/components/image-selector/image-selector";
 import { Entry, WorkspaceStore, GAMES } from "../../../../../../core/state/workspace.store";
 import { StoryContentList } from "../../content-list/story-content-list";
 import { storyRequirementLinks } from '../../../utils/story-requirement-links';
@@ -29,7 +29,7 @@ import { STORY_GROUP_ICONS, storyGroupIconPreset } from '@lib/constants/story-gr
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })

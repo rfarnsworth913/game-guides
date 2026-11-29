@@ -8,7 +8,7 @@
             <div class="category-entry" (dragover)="$event.preventDefault()" (drop)="dropCategory($event,index)">
                 <div class="category-row">
                     <button type="button" class="drag-handle" draggable="true" (dragstart)="draggedCategory=index" (dragend)="draggedCategory=null" (keydown)="categoryKey($event,index)" [attr.aria-label]="'Reorder ' + (category.label || 'category')" title="Drag to reorder. Keyboard: Alt + Up / Down."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg></button>
-                    <gg-game-image-picker [game]="game()" label="Category Icon" [compact]="true" [value]="category.icon || ''" (valueChange)="category.icon=$event" />
+                    <gg-image-selector preset="attribute-icon" [game]="game()" label="Category Icon" [compact]="true" [value]="category.icon || ''" (valueChange)="category.icon=$event" />
                     <input class="category-name" aria-label="Category name" placeholder="Category name" [(ngModel)]="category.label" [ngModelOptions]="standalone" />
                     <button type="button" class="remove-rule" [attr.aria-label]="'Remove category ' + (category.label || index + 1)" (click)="config().categories.splice(index,1)"><ng-container *ngTemplateOutlet="trash" /></button>
                 </div>

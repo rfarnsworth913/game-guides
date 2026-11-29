@@ -10,7 +10,7 @@
 .rules-table-heading button { margin: 0; }
 .category-columns, .category-row { display: grid; grid-template-columns: var(--category-handle) var(--category-icon) minmax(0, 1fr) 44px; gap: var(--category-gap); padding: 12px var(--category-inset); }
 .category-row { align-items: start; }
-.category-row > gg-game-image-picker { align-self: start; }
+.category-row > gg-image-selector { align-self: start; }
 .category-columns { background: var(--color-bg-secondary); color: var(--color-text-secondary); font-size: 12px; border-bottom: 1px solid var(--color-border); }
 .category-entry + .category-entry { border-top: 1px solid var(--color-border); }
 .category-row:hover { background: var(--color-bg-hover); }

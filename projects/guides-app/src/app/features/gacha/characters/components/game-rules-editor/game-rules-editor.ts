@@ -1,6 +1,7 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
-import { Component, input, output, OnInit } from '@angular/core';
+import { Component, inject, input, output, OnInit } from '@angular/core';
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { FormsModule } from '@angular/forms';
 import type { CharacterRules } from '@lib/types/character.type';
 import type { CharacterAttributeDefinition, CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
@@ -25,6 +26,8 @@ import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
     ],
 })
 export class GameRulesEditor implements OnInit {
+    private readonly imageUploads = inject(ImageUploadScope, {optional:true});
+    inventoryVisited = false;
     readonly draft = input.required<CharacterRules>();
     readonly game = input.required<string>();
     readonly gameName = input.required<string>();
@@ -62,6 +65,7 @@ export class GameRulesEditor implements OnInit {
     ngOnInit(): void {
         if (this.tabs.includes(this.initialTab())) {this.tab=this.initialTab();}
         if (this.inventorySection() !== 'all') {this.tab = 'Inventory';}
+        this.inventoryVisited = this.tab === 'Inventory';
         this.draft().attributes?.sort((a, b) => a.displayOrder - b.displayOrder);
         this.draft().progressionProfiles?.forEach(profile => profile.tracks.sort((a, b) => a.displayOrder - b.displayOrder));
         this.snapshot();
@@ -71,10 +75,10 @@ export class GameRulesEditor implements OnInit {
     existingTrack(profile: string, id: string): boolean { return !!this.original()?.progressionProfiles?.find(value => value.id === profile)?.tracks.some(track => track.id === id); }
     close(): void {
         if (this.busy()) {return;}
-        if (this.rulesSnapshot(this.draft()) !== (this.initial ?? this.rulesSnapshot(this.original() ?? this.draft()))) {this.discard = true;}
+        if (this.imageUploads?.hasPending() || this.rulesSnapshot(this.draft()) !== (this.initial ?? this.rulesSnapshot(this.original() ?? this.draft()))) {this.discard = true;}
         else {this.dismissed.emit();}
     }
-    select(tab: string): void { this.snapshot(); this.tab = tab; }
+    select(tab: string): void { this.snapshot(); this.tab = tab; if (tab === 'Inventory') {this.inventoryVisited = true;} }
     csv(value: string): string[] { return value.split(',').map(value => value.trim()).filter(Boolean); }
     numbers(value: string): number[] { return this.csv(value).map(Number); }
     addAttribute(): void {

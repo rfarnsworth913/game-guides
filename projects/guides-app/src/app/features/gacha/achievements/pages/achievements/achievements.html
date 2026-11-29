@@ -213,7 +213,7 @@
             aria-modal="true"
             aria-labelledby="achievement-editor-title"
             ggDialogFocus
-            (keydown.escape)="editor = null"
+            (keydown.escape)="!imageUploads.busy() && (editor = null)"
         >
             <div class="section-title">
                 <h2 id="achievement-editor-title">
@@ -223,7 +223,7 @@
                             : 'Achievement'
                     }}
                 </h2>
-                <button aria-label="Close editor" (click)="editor = null">×</button>
+                <button aria-label="Close editor" [disabled]="imageUploads.busy()" (click)="editor = null">×</button>
             </div>
             <form (ngSubmit)="save()">
                 <label
@@ -238,23 +238,8 @@
                         maxlength="2000"
                 /></label>
                 @if (entry.kind === 'achievement-category') {
-                    <label
-                        >Icon<input
-                            name="icon"
-                            [(ngModel)]="entry.icon"
-                            maxlength="2000"
-                            placeholder="☆"
-                        /><small
-                            >Use an emoji, symbol, or a complete HTTP/HTTPS image URL.</small
-                        ></label
-                    >
-                    <label>Reward icon (optional)<input
-                            name="rewardIcon"
-                            [(ngModel)]="entry.rewardIcon"
-                            maxlength="2000"
-                            placeholder="Emoji, symbol, or https:// image URL"
-                        /><small>Displayed before the reward.</small>
-                    </label>
+                    <div><span>Icon</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Category Icon" [value]="entry.icon || ''" (valueChange)="entry.icon = $event" /></div>
+                    <div><span>Reward icon (optional)</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Reward Icon" [value]="entry.rewardIcon || ''" (valueChange)="entry.rewardIcon = $event" /></div>
                     <label
                         >Completion reward<textarea
                             name="reward"
@@ -298,13 +283,7 @@
                             maxlength="5000"
                         ></textarea>
                     </label>
-                    <label>Reward icon (optional)<input
-                            name="rewardIcon"
-                            [(ngModel)]="entry.rewardIcon"
-                            maxlength="2000"
-                            placeholder="Emoji, symbol, or https:// image URL"
-                        /><small>Displayed before the reward.</small>
-                    </label>
+                    <div><span>Reward icon (optional)</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Reward Icon" [value]="entry.rewardIcon || ''" (valueChange)="entry.rewardIcon = $event" /></div>
                     <label class="checkbox"
                         ><input ggCheckbox
                             name="completed"
@@ -317,7 +296,7 @@
                     <p class="error" role="alert">{{ error }}</p>
                 }
                 <div class="modal-actions">
-                    <button type="button" (click)="editor = null">Cancel</button
+                    <button type="button" [disabled]="imageUploads.busy()" (click)="editor = null">Cancel</button
                     ><button class="primary" type="submit">Save changes</button>
                 </div>
             </form>
