@@ -79,7 +79,7 @@ describe('Patch overview reading layout', () => {
         expect(component.mediaProvider({ ...data.rows[1], contentUrl: 'https://youtube.com.evil.example/video' })?.kind).toBe('website');
         expect(component.mediaProvider({ ...data.rows[1], contentUrl: 'javascript' + ':alert(1)' })).toBeNull();
     });
-    it.each(['main-story', 'side-stories', 'world-quests', 'character-information', 'lore', 'events', 'endgame-activity'])('shows recognized video providers in %s without adding previews or treating ordinary links as videos', category => {
+    it.each(['main-story', 'side-stories', 'world-quests', 'character-information', 'lore', 'events', 'endgame-activity'])('shows recognized video providers in %s and keeps thumbnails scoped to lore', category => {
         const { fixture, entry, root, data, component } = setup();
         fixture.componentRef.setInput('entry', { ...entry, category, mainStory: data, sideStories: data, worldQuests: data, characterInformation: data, lore: data, eventStory: data });
         fixture.detectChanges();
@@ -88,18 +88,60 @@ describe('Patch overview reading layout', () => {
         expect(video.querySelector('.patch-media-provider.youtube svg')).not.toBeNull();
         expect(getComputedStyle(video.querySelector('.patch-media-provider.youtube > span')!).backgroundColor).toBe('rgb(237, 22, 38)');
         expect(root.querySelector('.patch-media-provider.bilibili')?.textContent).toContain('Bilibili');
-        expect(video.querySelector('img')).toBeNull();
+        expect(video.querySelector('img')?.getAttribute('src') ?? null).toBe(category === 'lore' ? data.rows[1].thumbnailUrl : null);
         expect(video.querySelector('.guide-row-title a')?.getAttribute('href')).toBe('https://youtu.be/abc');
-        expect(component.mediaRow({ ...data.rows[0], contentUrl: 'https://example.com/wiki' })).toBe(false);
-        expect(component.mediaRow({ ...data.rows[0], contentUrl: 'https://youtube.com.evil.example/video' })).toBe(false);
+        expect(component.mediaRow({ ...data.rows[0], contentUrl: 'https://example.com/wiki' })).toBe(true);
+        expect(component.mediaRow({ ...data.rows[0], contentUrl: 'https://youtube.com.evil.example/video' })).toBe(true);
         expect(component.mediaRow({ ...data.rows[0], rowType: 'heading', contentUrl: 'https://youtu.be/abc' })).toBe(false);
     });
-    it('leaves other template section layouts unchanged', () => {
+    it.each(['patch-overview', 'main-story', 'side-stories', 'world-quests', 'character-information', 'lore', 'events', 'endgame-activity'])('shows consistent row source icons in %s, leaving header links unchanged', category => {
+        const { fixture, entry, root, data } = setup();
+        const rows = [
+            row('wiki-source', 'notes', 'https://endfield.wiki.gg/wiki/Quest'),
+            row('guide-source', 'notes', 'https://game8.co/games/Endfield'),
+            row('comic-source', 'notes', 'https://mangadex.org/title/abc'),
+            row('generic-source', 'notes', 'https://unknown.example/page'),
+        ];
+        const updated = { ...data, rows };
+        fixture.componentRef.setInput('entry', { ...entry, category, patchOverview: updated, mainStory: updated, sideStories: updated, worldQuests: updated, characterInformation: updated, lore: updated, eventStory: updated });
+        fixture.componentRef.setInput('data', updated); fixture.detectChanges();
+        const badges = [...root.querySelectorAll('.patch-media-provider')];
+        expect(badges.map(badge => badge.textContent?.trim())).toEqual(['Wiki', 'Game8', 'MangaDex', 'unknown.example']);
+        expect(badges.every(badge => badge.closest('[data-story-row]') !== null)).toBe(true);
+        expect(root.querySelector('.guide-section-heading .patch-media-provider')).toBeNull();
+        expect(badges.every(badge => getComputedStyle(badge.querySelector('span')!).width === '23px')).toBe(true);
+        expect(badges.map(badge => getComputedStyle(badge.querySelector('svg')!).width)).toEqual(['23px', '16px', '16px', '16px']);
+    });
+    it('uses the shared group card layout for lore', () => {
         const { fixture, entry, root } = setup();
         fixture.componentRef.setInput('entry', { ...entry, category: 'lore', lore: entry.patchOverview });
         fixture.detectChanges();
         expect(root.querySelector('.patch-media-panel')).toBeNull();
-        expect(root.querySelector('.patch-group-heading')).toBeNull();
+        expect(root.querySelector('.patch-group-heading')).not.toBeNull();
         expect(root.querySelectorAll('.guide-content-section')).toHaveLength(5);
+    });
+    it('adds automatic YouTube and optional wiki thumbnails with stable completion and broken-image fallback', () => {
+        const { fixture, entry, root, data, component } = setup();
+        const youtube = row('youtube', 'trailers', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+        const wiki = { ...row('wiki', 'notes', 'https://genshin-impact.fandom.com/wiki/Breeze_Amidst_the_Forest'), thumbnailUrl: '/api/games/genshin/images/book.webp' };
+        const plainWiki = row('plain-wiki', 'notes', 'https://genshin-impact.wiki.gg/wiki/Books');
+        const rows = [youtube, wiki, plainWiki];
+        const updated = { ...data, rows };
+        const before = structuredClone(updated);
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, category: 'lore', lore: updated }); fixture.detectChanges();
+        expect(root.querySelector('#story-row-patch-youtube img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+        expect(root.querySelector('#story-row-patch-wiki img')?.getAttribute('src')).toBe(wiki.thumbnailUrl);
+        expect(root.querySelector('#story-row-patch-wiki .patch-media-provider.wiki')?.textContent?.trim()).toBe('Wiki');
+        expect(root.querySelector('#story-row-patch-plain-wiki img')).toBeNull();
+        expect(root.querySelector('#story-row-patch-plain-wiki .patch-media-provider.wiki')?.textContent?.trim()).toBe('Wiki');
+        const input = root.querySelector<HTMLInputElement>('#story-row-patch-youtube input')!;
+        root.querySelector<HTMLImageElement>('#story-row-patch-youtube img')!.dispatchEvent(new Event('error')); fixture.detectChanges();
+        expect(root.querySelector('#story-row-patch-youtube .lore-thumbnail-unavailable')?.textContent).toBe('No preview');
+        expect(root.querySelector('#story-row-patch-youtube input')).toBe(input);
+        expect(input.checked).toBe(false);
+        expect(updated).toEqual(before);
+        expect(component.mediaProvider({ ...plainWiki, contentUrl: 'https://genshin-impact.wiki.gg.evil.example/wiki/Books' })?.kind).toBe('website');
+        expect(component.thumbnail({ ...youtube, thumbnailUrl: wiki.thumbnailUrl })).toBe(wiki.thumbnailUrl);
     });
 });

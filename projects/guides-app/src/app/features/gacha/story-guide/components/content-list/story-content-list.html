@@ -1,4 +1,4 @@
-<div class="guide-reading-view" [class.patch-reading-view]="patchOverview() || questTemplate() || characterProfile() || worldQuest() || eventTemplate() || activity()" [class.primary-quest-reading]="questTemplate()" [class.guide-world-quests]="worldQuest()" [class.guide-reference]="reference()" [class.guide-activity]="activity()">
+<div class="guide-reading-view" [class.patch-reading-view]="patchOverview() || questTemplate() || characterProfile() || worldQuest() || eventTemplate() || activity() || loreTemplate()" [class.lore-reading-view]="loreTemplate()" [class.primary-quest-reading]="questTemplate()" [class.guide-world-quests]="worldQuest()" [class.guide-reference]="reference()" [class.guide-activity]="activity()">
     @if (worldQuest()) {
         <ng-container *ngTemplateOutlet="worldGroupsView" />
 
@@ -18,7 +18,7 @@
                     @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
                     <h4>@if (httpUrl(group.mainQuest?.contentUrl || group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ group.mainQuest?.content || groupTitle(group) }}</a> } @else { {{ group.mainQuest?.content || groupTitle(group) }} }</h4>
                 </header>
-            } @else if (patchOverview() || characterProfile() || eventTemplate() || activity() || (questTemplate() && !group.mainQuest)) {
+            } @else if (patchOverview() || characterProfile() || eventTemplate() || activity() || loreTemplate() || (questTemplate() && !group.mainQuest)) {
                 <header class="guide-section-heading patch-group-heading">
                     @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
                     <h4>@if (httpUrl(group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ groupTitle(group) }}</a> } @else { {{ groupTitle(group) }} }</h4>
@@ -158,7 +158,8 @@
 </ng-template>
 <ng-template #patchIcon let-kind>
     <svg class="patch-type-icon" width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-        @if (kind === 'music') { <path d="M9 18V5l11-2v13M9 8l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /> }
+        @if (kind === 'audio') { <path d="M3 14v-2a9 9 0 0 1 18 0v2M3 12h4v9H5a2 2 0 0 1-2-2Zm18 0h-4v9h2a2 2 0 0 0 2-2Z" /> }
+        @else if (kind === 'music') { <path d="M9 18V5l11-2v13M9 8l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /> }
         @else if (kind === 'play') { <circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z" /> }
         @else if (kind === 'event') { <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 2v6M17 2v6M3 11h18M7 15h3M14 15h3M7 18h3" /> }
         @else { <path d="M14 2H5v20h14V7Zm0 0v5h5M8 11h8M8 15h8M8 18h5" /> }
@@ -170,6 +171,10 @@
         @else if (row.rowType === 'note') { <div class="notes-markdown guide-global-note" [innerHTML]="row.notes | ggMarkdown"></div> }
         @else {
             @if (!untracked(row)) { <label class="guide-row-tracking"><input type="checkbox" [checked]="done(row)" [disabled]="disabled() || busy() || !canTrack(row)" [attr.aria-busy]="busy() && !disabled() && canTrack(row) ? 'true' : null" [attr.aria-label]="label(row) + ': ' + (row.content || 'Untitled content')" (change)="toggleRow($event, row)" /></label> } @else { <span class="guide-untracked-space" aria-hidden="true"></span> }
+            @if (thumbnail(row); as source) {
+                @if (httpUrl(row.contentUrl || row.content); as destination) { <a class="lore-thumbnail" [class.wiki-thumbnail]="mediaProvider(row)?.kind === 'wiki'" [href]="destination" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Open ' + row.content"><ng-container *ngTemplateOutlet="thumbnailImage; context: { $implicit: source, duration: row.duration }" /></a> }
+                @else { <span class="lore-thumbnail"><ng-container *ngTemplateOutlet="thumbnailImage; context: { $implicit: source }" /></span> }
+            }
             <div class="guide-row-body" [class.guide-row-with-requirements]="(worldQuest() || questTemplate() || activity()) && visiblePrerequisites(row.context).length > 0">
                 <div class="guide-row-main">
                 <div class="guide-row-title">
@@ -228,10 +233,16 @@
                 </div>
                 @if ((worldQuest() || questTemplate() || activity()) && visiblePrerequisites(row.context).length > 0) { <ng-container *ngTemplateOutlet="worldRequirements; context: { $implicit: row }" /> }
             </div>
-            @if (mediaRow(row)) { @if (mediaProvider(row); as provider) { <span class="patch-media-provider" [class.youtube]="provider.kind === 'youtube'" [class.bilibili]="provider.kind === 'bilibili'"><span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7Z" /></svg></span>{{ provider.name }}</span> } }
+            @if (mediaRow(row)) { @if (mediaProvider(row); as provider) { <span class="patch-media-provider" [class.youtube]="provider.kind === 'youtube'" [class.bilibili]="provider.kind === 'bilibili'" [class.wiki]="provider.kind === 'wiki'" [title]="provider.system + ' · ' + provider.host"><span aria-hidden="true"><gg-story-source-icon [icon]="provider.icon" /></span>{{ provider.name }}</span> } }
             @if (worldQuest() || eventTemplate() || activity() || (row.patch && row.patch !== sharedPatch())) { <gg-patch-badge [version]="row.patch" /> }
         }
     </article>
+</ng-template>
+
+<ng-template #thumbnailImage let-source let-duration="duration">
+    @if (!failedThumbnails().includes(source)) { <img [src]="source" alt="" width="96" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" (error)="thumbnailError(source)" /> }
+    @else { <span class="lore-thumbnail-unavailable">No preview</span> }
+    @if (duration) { <span class="lore-thumbnail-duration">{{ duration }}</span> }
 </ng-template>
 
 <ng-template #worldRequirements let-row>

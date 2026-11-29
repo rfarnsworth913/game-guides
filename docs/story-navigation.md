@@ -44,6 +44,14 @@ For automatic group headers, finish one route using its configured completion ru
 
 Turn routes off to restore the flat row presentation and previous progression rules without deleting assignments or completion history. Turning header tracking off also disables route behavior. Route configuration survives template conversion. No existing groups are automatically converted or database records rewritten.
 
+### Lore links and thumbnails
+
+Lore content uses the shared collapsible group cards and completion controls. All templates share content-row source badges for wikis, videos, guide sites, communities and other destinations. Header links remain unchanged. See [the source inventory and display rules](story-content-sources.md).
+
+Supported YouTube watch, short-link, Shorts, live and embed URLs display a thumbnail automatically. This uses the video's public thumbnail URL without an API key; it does not import video metadata or duration. Unavailable images show a fixed-size fallback and do not affect completion tracking.
+
+To add a wiki/book image, expand the content row in the section editor and open **Optional thumbnail image**. Use the standard game image picker to browse or upload an image. The selected URL saves in the existing `thumbnailUrl` field with the parent section. An explicit image also overrides an automatic YouTube thumbnail; clearing it restores automatic selection for supported video links. Wiki rows without an image remain ordinary text rows. These thumbnails are scoped to Lore and do not change the other templates. No catalog migration or bulk rewrite is required.
+
 ### Backing out
 
 Turn **Track group header completion** off and save the parent dialog to restore the original group behavior, including the original row-counting rules. Header metadata, roles and private completion history are retained and become active again if tracking is re-enabled. Changing row order does not change identities. Cancel discards local editor changes through the existing parent-dialog flow.

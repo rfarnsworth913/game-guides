@@ -308,6 +308,12 @@
                         }
                         <label class="row-content-link">Content Link<div class="row-link-control"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 15 6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2m0-8 2-2a3 3 0 0 1 4 4l-2 2"/></svg><input type="url" [attr.name]="'link-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.contentUrl" placeholder="https://... (optional)" />@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" aria-label="Open content link"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg></a> }</div></label>
                         <div class="row-notes-fields">
+                            @if (entry().category === 'lore') {
+                                <details class="lore-row-image-editor"><summary>Optional thumbnail image</summary>
+                                    <p class="editor-settings-help">YouTube video links get a thumbnail automatically. Select an image for a wiki page, or to override a video thumbnail.</p>
+                                    <gg-game-image-picker [game]="entry().game" label="Content Thumbnail" imagePurpose="thumbnail" [value]="row.thumbnailUrl || ''" (valueChange)="row.thumbnailUrl = $event" />
+                                </details>
+                            }
                             @if (eventTemplate()) { <label><input type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
                             <label>Notes (Markdown)<textarea [attr.name]="'notes-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notes" rows="2" (input)="resizeNotes($event)" placeholder="Optional notes"></textarea></label>
                             @if (row.notesRight !== undefined) {

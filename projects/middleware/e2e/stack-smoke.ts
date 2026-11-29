@@ -1585,6 +1585,44 @@ try {
     await editor.waitForSelector('[aria-label="Route complete: Opera House"]:checked');
     console.log('PASS opt-in group headers, independent completion, alternate routes, empty groups, saved progress and reversible tracking.');
 
+    const beforeLore = await repository.read('genshin');
+    const loreRows = [
+        { id: 'lore-video', groupId: 'lore-media', content: 'Lore video', contentUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', contentType: '', patch: '', notes: '' },
+        { id: 'lore-wiki', groupId: 'lore-media', content: 'Wiki book', contentUrl: 'https://genshin-impact.fandom.com/wiki/Books', contentType: '', patch: '', notes: '', thumbnailUrl: image.url },
+        { id: 'lore-plain', groupId: 'lore-media', content: 'Plain wiki', contentUrl: 'https://genshin-impact.wiki.gg/wiki/Books', contentType: '', patch: '', notes: '' },
+        { id: 'lore-guide-source', groupId: 'lore-media', content: 'Guide reference', contentUrl: 'https://game8.co/games/Endfield', contentType: '', patch: '', notes: '' },
+        { id: 'lore-other-source', groupId: 'lore-media', content: 'Other reference', contentUrl: 'https://an-unfamiliar-source.example/reference', contentType: '', patch: '', notes: '' },
+    ];
+    assert.equal((await update(editorToken, beforeLore.revision, [...beforeLore.entries,
+        { ...baseEntry, id: 'lore-region', kind: 'story-category', name: 'Lore regression' },
+        { ...baseEntry, id: 'lore-guide', kind: 'story', category: 'lore', storySection: 'lore-region', name: 'Lore references', lore: { ...emptyPatchOverview(), groups: [{ id: 'lore-media', title: 'Audiobooks' }], rows: loreRows } },
+    ])).status, 200);
+    await editor.route('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', route => route.fulfill({ status: 200, contentType: 'image/png', body: png }));
+    await editor.goto(origin + '/games/genshin/story?section=lore-region', { waitUntil: 'networkidle' });
+    const loreVideoSelector = '#story-row-lore-guide-lore-video';
+    await editor.waitForSelector(`${loreVideoSelector} img`);
+    assert.equal(await editor.getAttribute(`${loreVideoSelector} img`, 'src'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+    assert.equal(await editor.getAttribute('#story-row-lore-guide-lore-wiki img', 'src'), image.url);
+    assert.equal((await editor.textContent('#story-row-lore-guide-lore-plain .patch-media-provider'))?.trim(), 'Wiki');
+    assert.equal(await editor.$('#story-row-lore-guide-lore-plain img'), null);
+    assert.equal((await editor.textContent('#story-row-lore-guide-lore-guide-source .patch-media-provider'))?.trim(), 'Game8');
+    assert.equal(await editor.$$eval('.patch-media-provider > span', icons => icons.every(icon => icon.getBoundingClientRect().width === 23 && icon.getBoundingClientRect().height === 18)), true);
+    assert.equal(await editor.$('.guide-section-heading .patch-media-provider'), null);
+    const loreImage = await editor.$(`${loreVideoSelector} img`);
+    const loreSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click(`${loreVideoSelector} input`);
+    assert.equal((await loreSave).status(), 200);
+    assert.equal(await loreImage!.evaluate(element => element.isConnected), true);
+    await editor.screenshot({ path: join(artifacts, 'lore-media-desktop.png'), fullPage: true });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#story-template-lore-guide', element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'lore-media-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector(`${loreVideoSelector} input:checked`);
+    assert.equal(await editor.getAttribute('#story-row-lore-guide-lore-wiki img', 'src'), image.url);
+    console.log('PASS lore video thumbnails, wiki identifiers, optional saved images, stable completion and narrow-screen layout.');
+
     await editor.click('[popovertarget=profile-menu]');
     await Promise.all([
         editor.waitForNavigation({ waitUntil: 'networkidle' }),
