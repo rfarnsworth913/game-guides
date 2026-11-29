@@ -40,6 +40,61 @@ describe('Unified story reading view', () => {
         expect(root.querySelector('.guide-tracked-header')).toBeNull();
         expect(disabled.groups![0].headerTask?.notes).toBe('Header notes');
     });
+    it('animates only user toggles, waits for the pop to finish, and does not replay on data refresh', () => {
+        const { fixture, entry, root } = setup();
+        const checkbox = root.querySelector<HTMLInputElement>('#story-row-existing-next input')!;
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(true);
+        const finish = (name: string) => {
+            const event = new Event('animationend', { bubbles: true });
+            Object.defineProperty(event, 'animationName', { value: name });
+            checkbox.dispatchEvent(event);
+        };
+        finish('scoped_gg-checkbox-draw');
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(true);
+        fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { done: true, next: true } }); fixture.detectChanges();
+        finish('scoped_gg-checkbox-pop');
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { done: true, next: true } }); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-uncheck')).toBe(true);
+        finish('scoped_gg-checkbox-fade');
+        expect(checkbox.classList.contains('gg-checkbox-uncheck')).toBe(false);
+    });
+    it('respects reduced motion without preventing completion', () => {
+        vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
+        try {
+            const { fixture, root } = setup();
+            const emitted = vi.fn(); fixture.componentInstance.toggled.subscribe(emitted);
+            const checkbox = root.querySelector<HTMLInputElement>('#story-row-existing-next input')!;
+            checkbox.click(); fixture.detectChanges();
+            expect(emitted).toHaveBeenCalledOnce();
+            expect(checkbox.className).not.toContain('gg-checkbox-');
+        } finally { vi.unstubAllGlobals(); }
+    });
+    it('shows partial automatic group completion without changing independent manual header state', () => {
+        const { fixture, data, entry, root } = setup();
+        const updated = structuredClone(data);
+        Object.assign(updated.groups![0], { trackHeaderCompletion: true, headerCompletion: 'all-required', headerTask: { id: 'group-task', content: '', contentType: '', patch: '', notes: '' } });
+        fixture.componentRef.setInput('data', updated); fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        const checkbox = root.querySelector<HTMLInputElement>('.guide-tracked-header input')!;
+        expect(checkbox.indeterminate).toBe(true); expect(checkbox.checked).toBe(false); expect(checkbox.disabled).toBe(true);
+        const completed = { ...entry, storyContent: updated, storyRowCompletion: { done: true, next: true } };
+        fixture.componentRef.setInput('entry', completed); fixture.detectChanges();
+        expect(checkbox.indeterminate).toBe(false); expect(checkbox.checked).toBe(true);
+        updated.groups![0].headerCompletion = 'manual';
+        fixture.componentRef.setInput('data', structuredClone(updated)); fixture.detectChanges();
+        expect(checkbox.indeterminate).toBe(false); expect(checkbox.checked).toBe(false);
+    });
+    it('uses the world group classification instead of repeating the section title without modifying saved titles', () => {
+        const { fixture, data, entry, root } = setup('world-quests');
+        fixture.componentRef.setInput('entry', { ...entry, name: 'Existing area' }); fixture.detectChanges();
+        expect(root.querySelector('.world-group-heading h4')?.textContent?.trim()).toBe('Area Exploration');
+        expect(root.querySelector('.world-group-heading h4 small')).toBeNull();
+        expect(data.groups![0].title).toBe('Existing area');
+    });
     it('shows header-only world quest groups and derives automatic route completion without a writable header', () => {
         const { fixture, data, entry, root } = setup('world-quests');
         const updated = structuredClone(data);
@@ -169,7 +224,7 @@ describe('Unified story reading view', () => {
         const row = root.querySelector('#story-row-existing-done')!;
         const badge = row.querySelector('.guide-activity-subtype')!;
         expect(badge.textContent).toBe('Important Mission');
-        expect(badge.parentElement?.classList.contains('guide-row-title')).toBe(true);
+        expect(badge.parentElement?.classList.contains('guide-row-tags')).toBe(true);
         expect(row.querySelector('.guide-row-context')).toBeNull();
         expect(root.querySelector('#story-row-existing-next .guide-activity-subtype')).toBeNull();
     });

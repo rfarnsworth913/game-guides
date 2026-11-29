@@ -1,0 +1,21 @@
+@use '../form-controls' as controls;
+
+// Explicit directive attribute keeps this independent of page styles and native switches.
+input.gg-checkbox[type='checkbox'][ggCheckbox] {
+    @include controls.checkbox(var(--gg-checkbox-color, var(--guide-complete, var(--color-success, var(--color-primary)))));
+    width: 20px; height: 20px; min-width: 20px; min-height: 20px;
+    vertical-align: middle;
+    &:indeterminate::before { width: 10px; height: 0; border: 0; border-top: 2px solid currentColor; transform: none; opacity: 1; }
+    &.gg-checkbox-check { animation: gg-checkbox-pop 180ms ease-out; }
+    &.gg-checkbox-check::before { animation: gg-checkbox-draw 150ms ease-out; }
+    &.gg-checkbox-uncheck { animation: gg-checkbox-fade 100ms linear; }
+    &.gg-checkbox-uncheck::before { animation: gg-checkbox-erase 100ms ease-out; }
+}
+@keyframes gg-checkbox-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes gg-checkbox-draw { from { clip-path: inset(100% 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes gg-checkbox-fade { from, to { transform: none; } }
+@keyframes gg-checkbox-erase { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    input.gg-checkbox[type='checkbox'][ggCheckbox],
+    input.gg-checkbox[type='checkbox'][ggCheckbox]::before { animation: none; }
+}

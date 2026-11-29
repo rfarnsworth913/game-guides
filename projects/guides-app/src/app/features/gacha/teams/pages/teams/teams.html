@@ -175,7 +175,7 @@
                         class="team-character"
                         [class.selected]="team.members.includes(character.id)"
                     >
-                        <input
+                        <input ggCheckbox
                             type="checkbox"
                             [checked]="team.members.includes(character.id)"
                             (change)="toggle(character.id)"

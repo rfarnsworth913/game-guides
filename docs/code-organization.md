@@ -91,6 +91,18 @@ No empty traditional-game features, game adapters, guards, or interceptors were 
 
 Global SCSS now lives in `projects/guides-app/src/styles`, with the Angular build pointing to that entry. Component styles stay beside components. Uploaded assets keep their existing `src/assets/<game>/` storage paths and API URLs: reorganizing code does not require rewriting stored image URLs or moving database-managed uploads.
 
+### Shared checkboxes
+
+Every native checkbox uses `CheckboxDirective` from `shared/directives/checkbox/checkbox.ts`. Import it in the owning standalone component and add `ggCheckbox` to the input:
+
+```html
+<input ggCheckbox type="checkbox" [(ngModel)]="enabled" />
+```
+
+The directive adds the shared class and user-triggered check/uncheck motion. It does not implement a value accessor or modify checked/disabled/indeterminate values, form bindings, labels, keyboard behavior or application events. State updates and initial rendering never start an animation. Native change events are observed in capture phase so saving handlers can restore optimistic state without reversing the animation. Reduced motion and forced colors suppress motion; listeners are removed on destruction.
+
+The directive fixes the 20px geometry and resets input spacing so page-specific text-input styles cannot resize checkboxes. `styles/components/_checkbox.scss` owns the outlined shape, focus indicator, checkmark, indeterminate dash, disabled/busy states and animation. Colors come from `--guide-complete` or the theme success/primary tokens; `--gg-checkbox-color` provides an optional local override. Use this shared styling instead of page-specific checkbox sizes. Switch buttons retain their existing switch presentation.
+
 The same test commands continue to work. Browser integration additionally checks dashboard, game collection, settings, progression, and every main game-feature route after deferred loading. Hosted-provider login remains outside the isolated test harness.
 
 

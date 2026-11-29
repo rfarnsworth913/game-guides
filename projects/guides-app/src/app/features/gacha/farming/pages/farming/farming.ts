@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, DestroyRef, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -18,7 +19,7 @@ import {
 
 @Component({
     selector: 'gg-farming',
-    imports: [
+    imports: [CheckboxDirective,
         FormsModule,
         RouterLink,
         DialogFocusDirective,

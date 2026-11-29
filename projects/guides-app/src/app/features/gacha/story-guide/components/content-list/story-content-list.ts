@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { storyRequirementLinks } from '../../utils/story-requirement-links';
 import { Component, computed, HostListener, input, output, signal } from '@angular/core';
 import { Entry } from "../../../../../core/state/workspace.store";
@@ -21,9 +22,9 @@ import { storyLinkSource } from '@common/quests/story-link-source';
 
 @Component({
     selector: 'gg-story-content-list',
-    imports: [MarkdownPipe, NgTemplateOutlet, PatchBadge, StoryGroupIcon, StorySourceIcon],
+    imports: [CheckboxDirective, MarkdownPipe, NgTemplateOutlet, PatchBadge, StoryGroupIcon, StorySourceIcon],
     templateUrl: "./story-content-list.html",
-    styleUrls: ['./patch-reading.scss', './patch-media.scss', './primary-quest-reading.scss', './world-quest-reading.scss', './activity-subtype.scss', './group-tracking.scss', './routes.scss', './lore-reading.scss'],
+    styleUrls: ['./patch-reading.scss', './patch-media.scss', './primary-quest-reading.scss', './world-quest-reading.scss', './activity-subtype.scss', './group-tracking.scss', './routes.scss', './shared-thumbnails.scss', './shared-presentation.scss'],
 })
 export class StoryContentList {
     readonly entry = input.required<Entry>();
@@ -42,7 +43,18 @@ export class StoryContentList {
     readonly loreTemplate = computed(() => this.entry().category === 'lore');
     readonly failedThumbnails = signal<string[]>([]);
     thumbnail(row: StoryTableRow): string | null {
-        return this.loreTemplate() ? storyImageUrl(row.thumbnailUrl || '') || youtubeThumbnailUrl(row.contentUrl || row.content) : null;
+        if (row.rowType === 'heading' || row.rowType === 'note') { return null; }
+        return storyImageUrl(row.thumbnailUrl || '') || youtubeThumbnailUrl(row.contentUrl || row.content);
+    }
+    rowDensity(row: StoryTableRow): 'compact' | 'detailed' | 'media' {
+        if (this.thumbnail(row)) { return 'media'; }
+        return this.hasWorldNotes(row) || !!row.context?.subtype?.trim() || !!row.context?.difficulty ||
+            !!row.context?.availability || !!row.optional || !!this.contextText(row.context) || !!this.rowProgressionLabel(row) || this.visiblePrerequisites(row.context).length > 1 ||
+            !!row.context?.relatedContentIds?.length ? 'detailed' : 'compact';
+    }
+    worldGroupTitle(group: { title: string; mode: string }): string {
+        return group.title.trim().toLocaleLowerCase() === this.entry().name.trim().toLocaleLowerCase()
+            ? this.worldGroupName(group.mode) : group.title;
     }
     thumbnailError(source: string): void {this.failedThumbnails.update(values => values.includes(source) ? values : [...values, source]);}
     readonly worldQuest = computed(() => this.entry().category === 'world-quests');

@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyContentName } from "@common/quests/story-content-types";
 import { eventStoryProfile } from "@common/events/event-story";
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, signal, TemplateRef } from '@angular/core';
@@ -28,7 +29,7 @@ import { StoryGroupIcon } from '../../group-icon/story-group-icon';
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge, StoryGroupIcon],
+    imports: [CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge, StoryGroupIcon],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })

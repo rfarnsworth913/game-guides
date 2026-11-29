@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, ElementRef, inject, input, signal, untracked } from '@angular/core';
 import { characterCosts } from "@common/farming/farming";
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { characterRulesCompatibility } from '@common/characters/character-rules'
 
 @Component({
     selector: 'gg-characters',
-    imports: [FormsModule, DialogFocusDirective, GameImagePicker, CharacterCard, GameRulesEditor, CharacterDetails, CharacterCatalogFields],
+    imports: [CheckboxDirective, FormsModule, DialogFocusDirective, GameImagePicker, CharacterCard, GameRulesEditor, CharacterDetails, CharacterCatalogFields],
     templateUrl: "./characters.html",
     styleUrls: ["./characters.scss", './character-controls.scss', './character-inventory.scss', './character-editor.scss', './character-editor-images.scss'],
     host: { '(document:click)': 'dismissMenus($event)' },

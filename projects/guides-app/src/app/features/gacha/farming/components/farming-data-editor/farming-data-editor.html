@@ -77,7 +77,7 @@
                             <div class="data-choices">
                                 @for (item of items(); track item.id) {
                                     <label
-                                        ><input
+                                        ><input ggCheckbox
                                             type="checkbox"
                                             [checked]="source.materialIds.includes(item.id)"
                                             (change)="toggleMaterial(source, item.id)"
@@ -95,7 +95,7 @@
                         <div class="data-toolbar">
                             @for (day of weekdays; track day.id) {
                                 <label
-                                    ><input
+                                    ><input ggCheckbox
                                         type="checkbox"
                                         [checked]="source.days?.includes(day.id) ?? false"
                                         (change)="toggleDay(source, day.id)"

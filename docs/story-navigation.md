@@ -44,13 +44,19 @@ For automatic group headers, finish one route using its configured completion ru
 
 Turn routes off to restore the flat row presentation and previous progression rules without deleting assignments or completion history. Turning header tracking off also disables route behavior. Route configuration survives template conversion. No existing groups are automatically converted or database records rewritten.
 
-### Lore links and thumbnails
+### Shared template presentation and thumbnails
 
 Lore content uses the shared collapsible group cards and completion controls. All templates share content-row source badges for wikis, videos, guide sites, communities and other destinations. Header links remain unchanged. See [the source inventory and display rules](story-content-sources.md).
 
 Supported YouTube watch, short-link, Shorts, live and embed URLs display a thumbnail automatically. This uses the video's public thumbnail URL without an API key; it does not import video metadata or duration. Unavailable images show a fixed-size fallback and do not affect completion tracking.
 
-To add a wiki/book image, expand the content row in the section editor and open **Optional thumbnail image**. Use the standard game image picker to browse or upload an image. The selected URL saves in the existing `thumbnailUrl` field with the parent section. An explicit image also overrides an automatic YouTube thumbnail; clearing it restores automatic selection for supported video links. Wiki rows without an image remain ordinary text rows. These thumbnails are scoped to Lore and do not change the other templates. No catalog migration or bulk rewrite is required.
+To add a wiki/book image, expand the content row in any template's section editor and open **Optional thumbnail image**. Use the standard game image picker to browse or upload an image. The selected URL saves in the existing `thumbnailUrl` field with the parent section. An explicit image also overrides an automatic YouTube thumbnail; clearing it restores automatic selection for supported video links. Wiki rows without an image remain ordinary text rows. Thumbnails are shared across all templates, including character media; quest and end-game objectives remain text rows unless they have a supported video link or an explicit thumbnail. No catalog migration or bulk rewrite is required.
+
+The shared content list selects compact (52px minimum), detailed (72px minimum), or media (88px minimum) density from the row's actual content. These are minimum heights: wrapping, expanded notes and long requirements grow naturally. Videos use 16:9 previews without stretching; wiki covers use contain. Optional columns collapse when absent, while source/patch positions align within groups. Tags share one muted, wrapping line beneath the title. Existing requirements and notes keep their data and expand/collapse behavior.
+
+Group headers use a shared 60px minimum height, 12px corner radius, 24px group spacing, category-tinted surface and left accent border. Category accents come from the template; game branding remains separate. Completion counters remain inline and aligned with their collapse button. Completed content stays readable. Story checkboxes are 20px; partially completed calculated group headers use an indeterminate state, while manual headers remain independent. The UI does not infer new locks from undocumented requirements or change completion calculations. Existing missing-cycle restrictions remain enforced.
+
+World-quest group names that exactly repeat their section title display their classification (for example Area Exploration) instead. Saved titles, links, IDs, editor fields and navigation are preserved. Nonmatching group names and trackable header task names remain unchanged. Patch/Main Story landscape banners, compact World Quest banners, character illustrations and optional end-game artwork retain their respective layouts.
 
 ### Backing out
 

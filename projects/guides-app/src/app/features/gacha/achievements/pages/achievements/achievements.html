@@ -131,7 +131,7 @@
                         >
                             &#8942;&#8942;
                         </button>
-                        <input
+                        <input ggCheckbox
                             type="checkbox"
                             [checked]="achievement.completed"
                             (change)="toggle(achievement, $event)"
@@ -306,7 +306,7 @@
                         /><small>Displayed before the reward.</small>
                     </label>
                     <label class="checkbox"
-                        ><input
+                        ><input ggCheckbox
                             name="completed"
                             type="checkbox"
                             [(ngModel)]="entry.completed"

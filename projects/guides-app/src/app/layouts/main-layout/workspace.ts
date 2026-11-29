@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../shared/directives/checkbox/checkbox';
 import { DashboardPage } from '../../features/global/dashboard/pages/dashboard/dashboard';
 import { SettingsPage } from '../../features/global/settings/pages/settings/settings';
 import { ProgressionPage } from '../../features/gacha/progression/pages/progression/progression';
@@ -30,7 +31,7 @@ import { GameLibraryPage } from '../../features/global/game-library/pages/game-l
 
 @Component({
     selector: 'gg-workspace',
-    imports: [DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, GameImagePicker, BackToTop, WorkspaceSidebar, GameManager],
+    imports: [CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, GameImagePicker, BackToTop, WorkspaceSidebar, GameManager],
     templateUrl: "./workspace.html",
     styleUrl: "./workspace.scss",
 })

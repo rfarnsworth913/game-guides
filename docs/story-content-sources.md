@@ -50,7 +50,7 @@ Badges retain the source name and expose the system/domain in their tooltip. Wik
 
 Known domains match only exact hosts or their subdomains. Lookalike hosts such as `youtube.com.unrelated.example` use the generic website badge. HTTP/HTTPS links are supported; non-web URLs and internal navigation do not create source badges. New unknown domains work immediately with the website fallback. Additional supported platforms include Bilibili, Vimeo, Twitch, Wikipedia, Miraheze, `.wiki` sites and IOP Wiki.
 
-The source registry and icon paths live in `projects/lib/constants/story-link-sources.constants.ts`; `StoryLinkSource` lives in `projects/lib/types/story-link-source.type.ts`; classification lives in `projects/common/quests/story-link-source.ts`. The shared `StorySourceIcon` renders inline SVGs without downloading favicons or changing stored URLs. Lore thumbnail behavior is unchanged.
+The source registry and icon paths live in `projects/lib/constants/story-link-sources.constants.ts`; `StoryLinkSource` lives in `projects/lib/types/story-link-source.type.ts`; classification lives in `projects/common/quests/story-link-source.ts`. The shared `StorySourceIcon` renders inline SVGs without downloading favicons or changing stored URLs. Thumbnails and row density are independent of the source badge and shared across templates; see [shared template presentation](story-navigation.md#shared-template-presentation-and-thumbnails).
 
 To refresh the inventory against the configured database:
 

@@ -15,4 +15,3 @@ svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColo
 .character-filter-panel[hidden] { display: none; }
 .character-filter-panel label { display: grid; gap: 6px; font-size: 11px; margin: 0; max-width: 100%; }
 .character-filter-panel .character-filter-check { display: flex; align-items: center; min-height: 40px; gap: 6px; }
-.character-filter-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--character-accent); }

@@ -99,11 +99,6 @@ small {
     align-items: center;
     font-size: 13px;
 }
-input[type='checkbox'] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--color-primary);
-}
 .farm-summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

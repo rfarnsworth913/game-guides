@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CharacterInformationTemplate } from "../../components/templates/character-information/character-information";
@@ -24,7 +25,7 @@ import { convertStoryTemplate } from '@common/quests/template-conversion';
 
 @Component({
     selector: 'gg-story',
-    imports: [FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, GameImagePicker],
+    imports: [CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, GameImagePicker],
     templateUrl: "./story.html",
     styleUrls: ["./story.scss", "./story-navigation.scss", "./story-editor-dialog.scss", "./navigation-group-dialog.scss", "./template-conversion.scss"],
     host: { '[style.--story-sticky-height]': "stickyHeight() + 'px'" },

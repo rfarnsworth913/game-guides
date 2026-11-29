@@ -1,6 +1,7 @@
-.lore-reading-view {
+// Shared optional covers and automatic video previews for every template.
+.guide-reading-view {
     .guide-content-row { align-items: center; }
-    .lore-thumbnail { position: relative; display: grid; place-items: center; flex: 0 0 96px; width: 96px; height: 64px; overflow: hidden; border-radius: 7px; background: var(--guide-canvas); color: var(--guide-muted); }
+    .lore-thumbnail { position: relative; display: grid; place-items: center; flex: 0 0 112px; width: 112px; height: 63px; overflow: hidden; border-radius: 8px; background: var(--guide-canvas); color: var(--guide-muted); }
     .lore-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .wiki-thumbnail img { object-fit: contain; }
     .lore-thumbnail-duration { position: absolute; inset-inline-end: 3px; bottom: 3px; padding: 1px 4px; border-radius: 3px; background: rgba(0, 0, 0, .8); color: white; font-size: 10px; }
@@ -10,7 +11,7 @@
     .patch-media-provider.wiki > span { background: color-mix(in srgb, var(--story-topic-accent) 16%, var(--guide-nested)); color: var(--guide-text); }
     .guide-content-row .guide-row-tracking { align-self: center; }
     @media (max-width: 700px) {
-        .lore-thumbnail { flex-basis: 72px; width: 72px; height: 48px; }
+        .lore-thumbnail { flex-basis: 80px; width: 80px; height: 45px; }
         .patch-media-provider { flex-basis: auto; margin-inline-start: auto; }
     }
 }

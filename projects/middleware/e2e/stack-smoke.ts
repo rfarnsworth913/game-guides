@@ -612,7 +612,7 @@ try {
     });
     assert.equal(lightAppearance.accent, 'rgb(251, 240, 1)');
     assert.equal(lightAppearance.text, 'rgb(11, 13, 18)');
-    assert.deepEqual(lightAppearance.control, { appearance: 'none', width: '18px', radius: '4px', background: 'rgba(0, 0, 0, 0)',
+    assert.deepEqual(lightAppearance.control, { appearance: 'none', width: '20px', radius: '4px', background: 'rgba(0, 0, 0, 0)',
         color: 'rgb(24, 123, 70)', border: 'rgb(24, 123, 70)', unchecked: '0', checked: '1' });
     assert.ok(lightAppearance.headings.length >= 2);
     assert.ok(lightAppearance.headings.every(heading => heading.image === 'none' && heading.background !== heading.row));
@@ -1555,9 +1555,10 @@ try {
     assert.equal(await editor.$('#patch-group-tracking-mission-empty button'), null);
     const inlineBadges = await editor.$eval('#story-row-tracking-mission-tracking-bonus', element => {
         const title = element.querySelector('.guide-row-title strong')!.getBoundingClientRect();
-        return [...element.querySelectorAll('.guide-activity-subtype, .guide-progression-role')].every(badge => Math.abs(badge.getBoundingClientRect().top + badge.getBoundingClientRect().height / 2 - title.top - title.height / 2) < 2);
+        const badges = [...element.querySelectorAll('.guide-row-tags .guide-activity-subtype, .guide-row-tags .guide-progression-role')].map(badge => badge.getBoundingClientRect());
+        return badges.length === 2 && badges.every(badge => badge.top >= title.bottom && Math.abs(badge.top + badge.height / 2 - badges[0].top - badges[0].height / 2) < 2);
     });
-    assert.equal(inlineBadges, true, 'Subtype and role badges should share the title line on desktop.');
+    assert.equal(inlineBadges, true, 'Subtype and role badges should share a compact line beneath the title on desktop.');
     await editor.screenshot({ path: join(artifacts, 'group-header-tracking-desktop.png'), fullPage: true });
     await editor.setViewportSize({ width: 390, height: 844 });
     assert.equal(await editor.$eval('#story-template-tracking-mission', element => element.scrollWidth <= element.clientWidth), true);
@@ -1654,6 +1655,9 @@ try {
     await expired.screenshot({ path: join(artifacts, 'expired-session-recovery.png') });
     await expiredContext.close();
     console.log('PASS invalid refresh token clears only SDK credentials and offers reauthentication without a retry loop or loss of local progress.');
+    for (const page of pages.filter(page => !page.isClosed())) {
+        assert.deepEqual(await page.$$eval('input[type=checkbox]', inputs => inputs.filter(input => !input.classList.contains('gg-checkbox') || getComputedStyle(input).width !== '20px').map(input => ({ classes: input.className, width: getComputedStyle(input).width, parent: input.parentElement?.className }))), [], 'All rendered checkboxes must use the shared directive and size on ' + new URL(page.url()).pathname);
+    }
     assert.deepEqual(runtimeErrors, []);
     assert.deepEqual(externalRequests, []);
     assert.ok((await readdir(join(assets, 'genshin-impact'))).length > 0);

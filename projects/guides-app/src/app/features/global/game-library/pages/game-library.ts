@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, HostListener, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ import { GameManager, type GameManagementRequest } from '../../../../layouts/mai
 import { GameImagePicker } from '../../../../shared/components/image-selector/game-image-picker';
 import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus/dialog-focus';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-@Component({selector:'gg-game-library',imports:[FormsModule,RouterLink,GameCard,GameManager,GameImagePicker,DialogFocusDirective],templateUrl:'./game-library.html',styleUrl:'./game-library.scss'})
+@Component({selector:'gg-game-library',imports:[CheckboxDirective, FormsModule,RouterLink,GameCard,GameManager,GameImagePicker,DialogFocusDirective],templateUrl:'./game-library.html',styleUrl:'./game-library.scss'})
 export class GameLibraryPage {
  readonly store=inject(WorkspaceStore);readonly preferences=inject(GameNavigationPreferences);readonly navigation=inject(GameNavigation);private readonly router=inject(Router);
  readonly url=signal(this.router.url);readonly search=signal('');readonly type=signal('');

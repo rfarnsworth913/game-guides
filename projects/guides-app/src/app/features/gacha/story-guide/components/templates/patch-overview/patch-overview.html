@@ -171,9 +171,9 @@
                 <label class="group-icon-field">Group Icon<div class="group-icon-select"><gg-story-group-icon [value]="group.icon || ''" /><select aria-label="Group Icon" [ngModelOptions]="standalone" [ngModel]="group.icon || ''" (ngModelChange)="group.icon = $event"><option value="">Default</option>@if (group.icon && !groupIconPreset(group.icon)) { <option [value]="group.icon">Current custom icon</option> }@for (icon of groupIconPresets; track icon.id) { <option [value]="'preset:' + icon.id">{{ icon.label }}</option> }</select></div></label>
             </div>
             <div class="group-header-tracking-settings">
-                <label class="group-tracking-toggle"><input type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.trackHeaderCompletion || false" (ngModelChange)="setHeaderTracking(group, $event)" />Track group header completion</label>
+                <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.trackHeaderCompletion || false" (ngModelChange)="setHeaderTracking(group, $event)" />Track group header completion</label>
                 <p class="editor-settings-help">Optional. Turn off to restore the original group behavior; settings and completion history are retained.</p>
-                <label class="group-tracking-toggle"><input type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.routesEnabled || false" (ngModelChange)="setRoutesEnabled(group, $event)" />Organize objectives into routes</label>
+                <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.routesEnabled || false" (ngModelChange)="setRoutesEnabled(group, $event)" />Organize objectives into routes</label>
                 @if (group.routesEnabled) {
                     <div class="group-route-editor">
                         <p class="editor-settings-help">Complete the required objectives in either route to progress. Objectives outside routes are shared requirements. Optional objectives still count toward total completion. Assign objectives in their row editor. Turning routes off retains assignments.</p>
@@ -187,7 +187,7 @@
                                 <button type="button" [disabled]="routeIndex === (group.routes?.length || 0) - 1" [attr.aria-label]="'Move route ' + route.title + ' down'" (click)="moveRoute(group, routeIndex, 1)">&#8595;</button>
                                 <button type="button" class="danger" [attr.aria-label]="'Remove route ' + route.title" (click)="removeRoute(group, route.id)">Remove</button>
                             </div>
-                            <label class="group-tracking-toggle"><input type="checkbox" [ngModelOptions]="standalone" [ngModel]="route.trackHeaderCompletion || false" (ngModelChange)="setRouteTracking(route, $event)" />Track route header completion</label>
+                            <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="route.trackHeaderCompletion || false" (ngModelChange)="setRouteTracking(route, $event)" />Track route header completion</label>
                             @if (route.trackHeaderCompletion && route.headerTask; as routeTask) {
                                 <div class="header-task-fields">
                                     <label>Completion Behavior<select [ngModelOptions]="standalone" [ngModel]="route.headerCompletion || 'manual'" (ngModelChange)="route.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
@@ -308,13 +308,11 @@
                         }
                         <label class="row-content-link">Content Link<div class="row-link-control"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 15 6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2m0-8 2-2a3 3 0 0 1 4 4l-2 2"/></svg><input type="url" [attr.name]="'link-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.contentUrl" placeholder="https://... (optional)" />@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" aria-label="Open content link"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg></a> }</div></label>
                         <div class="row-notes-fields">
-                            @if (entry().category === 'lore') {
                                 <details class="lore-row-image-editor"><summary>Optional thumbnail image</summary>
                                     <p class="editor-settings-help">YouTube video links get a thumbnail automatically. Select an image for a wiki page, or to override a video thumbnail.</p>
                                     <gg-game-image-picker [game]="entry().game" label="Content Thumbnail" imagePurpose="thumbnail" [value]="row.thumbnailUrl || ''" (valueChange)="row.thumbnailUrl = $event" />
                                 </details>
-                            }
-                            @if (eventTemplate()) { <label><input type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
+                            @if (eventTemplate()) { <label><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
                             <label>Notes (Markdown)<textarea [attr.name]="'notes-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notes" rows="2" (input)="resizeNotes($event)" placeholder="Optional notes"></textarea></label>
                             @if (row.notesRight !== undefined) {
                                 <label>Additional Notes (Markdown)<textarea [attr.name]="'notesRight-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notesRight" rows="2" (input)="resizeNotes($event)"></textarea></label>

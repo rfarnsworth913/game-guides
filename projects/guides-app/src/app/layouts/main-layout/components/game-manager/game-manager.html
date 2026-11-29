@@ -59,7 +59,7 @@
                         <h3>Enabled Features</h3><p>Choose which modules appear in navigation and dashboards. Disabling a feature preserves its existing data.</p>
                         <div class="game-feature-grid">@for (feature of features; track feature.id) {
                             <div class="game-feature-row" [class.is-enabled]="!!game.features[feature.id]">
-                                <label class="game-feature"><input type="checkbox" [attr.aria-label]="'Enable ' + feature.title" [checked]="!!game.features[feature.id]" (change)="toggleFeature(feature.id)" /><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon" /></svg><span><strong>{{ feature.title }}</strong><small>{{ feature.description }}</small></span></label>
+                                <label class="game-feature"><input ggCheckbox type="checkbox" [attr.aria-label]="'Enable ' + feature.title" [checked]="!!game.features[feature.id]" (change)="toggleFeature(feature.id)" /><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon" /></svg><span><strong>{{ feature.title }}</strong><small>{{ feature.description }}</small></span></label>
                                 <label class="game-feature-visibility">{{ feature.title }} Visibility
                                     <select [ngModelOptions]="{standalone:true}" [ngModel]="game.features[feature.id]?.visibility ?? 'public'" (ngModelChange)="setFeatureVisibility(feature.id, $event)" [disabled]="!game.features[feature.id]" [attr.aria-label]="feature.title + ' Visibility'">
                                         <option value="public">Public</option><option value="editors">Editors only</option>

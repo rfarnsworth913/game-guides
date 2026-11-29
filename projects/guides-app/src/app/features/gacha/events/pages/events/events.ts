@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +19,7 @@ const EVENT_GROUPS_KEY = 'gg-events-groups-v1';
 
 @Component({
     selector: 'gg-events',
-    imports: [FormsModule, NgTemplateOutlet, DialogFocusDirective],
+    imports: [CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective],
     templateUrl: "./events.html",
     styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss', './event-controls.scss'],
     host: { '(document:click)': 'closeGroups($event)' },

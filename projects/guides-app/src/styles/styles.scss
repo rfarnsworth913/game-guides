@@ -9,6 +9,7 @@
 @use "./story-layout";
 @use "./story-reading";
 @use "./components/dropdown";
+@use "./components/checkbox";
 
 :root { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }

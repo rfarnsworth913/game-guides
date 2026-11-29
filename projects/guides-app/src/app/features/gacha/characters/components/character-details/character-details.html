@@ -27,8 +27,7 @@
                 </div>
             </div>
             <div class="details-header-actions" role="group" aria-label="Character actions">
-                <label class="details-owned" [class.is-owned]="build.owned"><input type="checkbox" [(ngModel)]="build.owned" [disabled]="busy()" />
-                    <svg width="22" height="22" viewBox="0 0 24 24" [attr.fill]="build.owned ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/>@if (build.owned) { <path class="ownership-tick" d="m7 12 3 3 7-7" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/> }</svg>
+                <label class="details-owned" [class.is-owned]="build.owned"><input ggCheckbox type="checkbox" [(ngModel)]="build.owned" [disabled]="busy()" />
                     <span>{{build.owned ? 'Owned' : build.target ? 'Planned' : 'Not Owned'}}</span>
                 </label>
                 <button type="button" class="details-favorite" [class.active]="build.favorite" [attr.aria-label]="(build.favorite ? 'Unfavorite ' : 'Favorite ') + character.name" [attr.aria-pressed]="!!build.favorite" [disabled]="busy()" (click)="build.favorite = !build.favorite"><svg width="20" height="20" viewBox="0 0 24 24" [attr.fill]="build.favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" /></svg></button>

@@ -10,7 +10,7 @@
             <div class="task-group-rows">
                 @for (entry of entries(); track entry.game + '/' + entry.id) {
                     <div class="dashboard-event task-row" [class.is-completed]="entry.completed">
-                        <input #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
+                        <input ggCheckbox #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
                         <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}</a>
                         <span class="type-badge">{{ typeLabel(entry) }}</span>
                     </div>

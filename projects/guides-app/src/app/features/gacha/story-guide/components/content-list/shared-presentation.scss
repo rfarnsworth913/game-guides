@@ -1,0 +1,47 @@
+// Shared reading geometry; category colors inherit from the containing template.
+.guide-reading-view.patch-reading-view {
+    --guide-row-compact: 52px;
+    --guide-row-detailed: 72px;
+    --guide-row-media: 88px;
+    --guide-heading-surface: color-mix(in srgb, var(--story-topic-accent) 14%, var(--guide-nested));
+    gap: 24px;
+    .guide-content-section { border-radius: 12px; }
+    .guide-section-heading:is(.patch-group-heading, .guide-main-quest-heading, .world-group-heading) {
+        min-height: 60px; padding: 10px 16px; gap: 12px; align-items: center;
+        border-inline-start: 3px solid var(--story-topic-accent);
+        border-bottom: 1px solid var(--guide-border); background: var(--guide-heading-surface);
+        h4 { font-size: 16px; line-height: 1.35; margin: 0; }
+        .patch-type-icon, .quest-heading-icon, .custom-group-icon { width: 24px; height: 24px; flex: 0 0 24px; color: var(--story-topic-accent); }
+        .guide-group-progress { flex-direction: row; align-items: baseline; gap: 6px; }
+        .guide-group-progress strong { color: color-mix(in srgb, var(--story-topic-accent) 72%, var(--guide-text)); font-size: 14px; }
+        .guide-group-progress small { font-size: 12px; }
+        .guide-group-progress small::before { content: '\00b7'; margin-inline-end: 6px; }
+        > button { order: 5; flex: 0 0 36px; width: 36px; min-height: 36px; padding: 6px; }
+    }
+    .guide-content-row:not(.guide-row-heading):not(:has(.guide-global-note)) {
+        box-sizing: border-box; align-items: flex-start; padding: 14px 18px; gap: 14px;
+        min-height: var(--guide-row-compact);
+        &[data-density='detailed'] { min-height: var(--guide-row-detailed); }
+        &[data-density='media'] { min-height: var(--guide-row-media); align-items: center; padding-block: 12px; }
+        .guide-row-tracking { flex: 0 0 20px; align-self: flex-start; padding: 0; }
+        &[data-density='media'] .guide-row-tracking { align-self: center; }
+        .guide-row-title { font-size: 14px; line-height: 1.5; font-weight: 600; }
+        .guide-row-title :is(a, strong) { font-weight: inherit; }
+        .guide-row-title a:hover, .guide-row-title a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+        .guide-row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+        .guide-row-tags:empty { display: none; }
+        .guide-row-tags .guide-meta-badge { display: inline-block; margin: 0; max-width: 100%; box-sizing: border-box; padding: 2px 8px; border: 0; border-radius: 10px; background: var(--guide-nested); color: var(--guide-muted); font-size: 11px; font-weight: 400; line-height: 1.4; }
+        .patch-media-provider { flex: 0 0 112px; align-self: flex-start; margin-inline-start: auto; padding-top: 1px; }
+        &[data-density='media'] .patch-media-provider { align-self: center; }
+        > gg-patch-badge { flex: 0 0 64px; text-align: end; }
+    }
+    .guide-row-done { opacity: 1; }
+    .guide-row-done .guide-row-title :is(a, strong) { color: var(--guide-text); }
+    @media (min-width: 701px) {
+        .guide-row-list:has(> .guide-content-row > gg-patch-badge) > .guide-content-row:not(.guide-row-heading):not(:has(> gg-patch-badge)):not(:has(.guide-global-note))::after { content: ''; flex: 0 0 64px; }
+    }
+    @media (max-width: 700px) {
+        .guide-section-heading:is(.patch-group-heading, .guide-main-quest-heading, .world-group-heading) { padding-inline: 12px; gap: 8px; }
+        .guide-content-row:not(.guide-row-heading):not(:has(.guide-global-note)) { padding-inline: 12px; gap: 10px; .patch-media-provider { flex: 0 1 auto; max-width: 100%; } }
+    }
+}

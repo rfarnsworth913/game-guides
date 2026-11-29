@@ -1,4 +1,3 @@
-@use './form-controls' as controls;
 
 // Shared reading surfaces for all story template compositions. Player progress is always green.
 gg-story {
@@ -73,7 +72,6 @@ gg-story {
     .guide-row-tracking { margin: 0; display: inline-flex; padding-top: 2px; }
     .guide-content-row:has(> gg-patch-badge) { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; }
     .guide-content-row > gg-patch-badge { justify-self: end; align-self: start; }
-    .guide-row-tracking input[type='checkbox'] { @include controls.checkbox(var(--guide-complete)); }
     .guide-row-body { flex: 1; min-width: 0; }
     .guide-row-title { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
     .guide-row-title a { color: var(--story-content-link); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WorkspaceStore } from '../../../../core/state/workspace.store';
@@ -14,7 +15,7 @@ import { DashboardTaskGroup } from './dashboard-task-group';
 import { DashboardLoading } from './dashboard-loading';
 
 /** Game-only presentation over the same scoped projections and completion transport as the home dashboard. */
-@Component({ selector: 'gg-game-dashboard', imports: [RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
+@Component({ selector: 'gg-game-dashboard', imports: [CheckboxDirective, RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
     templateUrl: './game-dashboard.html', styleUrl: './game-dashboard.scss' })
 export class GameDashboard {
     readonly game = input.required<GameRegistration>();

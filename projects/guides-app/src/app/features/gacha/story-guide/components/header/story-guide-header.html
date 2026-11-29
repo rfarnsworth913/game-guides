@@ -95,7 +95,7 @@
                 </div>
             }
         </div>
-        <label class="incomplete-filter"><input type="checkbox" role="switch" [checked]="incompleteOnly()" [disabled]="editing()" (change)="incompleteOnly.set(!incompleteOnly())" />Show incomplete only</label>
+        <label class="incomplete-filter"><input ggCheckbox type="checkbox" role="switch" [checked]="incompleteOnly()" [disabled]="editing()" (change)="incompleteOnly.set(!incompleteOnly())" />Show incomplete only</label>
         @if (!small) { <button type="button" class="reset-progress" [disabled]="busy() || resetting()" (click)="resetRequested.emit()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 3v8h8" /></svg>Reset progress</button> }
     </div>
 </ng-template>
