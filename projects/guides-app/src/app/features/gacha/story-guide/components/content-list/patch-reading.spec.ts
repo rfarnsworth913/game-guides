@@ -134,7 +134,7 @@ describe('Patch overview reading layout', () => {
         fixture.componentRef.setInput('data', updated); fixture.detectChanges();
         expect([...root.querySelectorAll('[data-story-row]')].map(element => element.getAttribute('data-density'))).toEqual(['compact', 'detailed', 'media']);
         const video = root.querySelector('#story-row-patch-auto-video')!;
-        expect(video.querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+        expect(video.querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
         const previewStyle = getComputedStyle(video.querySelector('.lore-thumbnail')!);
         expect([previewStyle.width, previewStyle.height]).toEqual(['112px', '63px']);
         const header = root.querySelector('.guide-section-heading')!;
@@ -171,7 +171,7 @@ describe('Patch overview reading layout', () => {
         const before = structuredClone(updated);
         fixture.componentRef.setInput('data', updated);
         fixture.componentRef.setInput('entry', { ...entry, category: 'lore', lore: updated }); fixture.detectChanges();
-        expect(root.querySelector('#story-row-patch-youtube img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+        expect(root.querySelector('#story-row-patch-youtube img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
         expect(root.querySelector('#story-row-patch-wiki img')?.getAttribute('src')).toBe(wiki.thumbnailUrl);
         expect(root.querySelector('#story-row-patch-wiki .patch-media-provider.wiki')?.textContent?.trim()).toBe('Wiki');
         expect(root.querySelector('#story-row-patch-plain-wiki img')).toBeNull();

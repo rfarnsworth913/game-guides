@@ -10,7 +10,7 @@ describe('YouTube thumbnail URLs', () => {
         'https://youtube.com/live/dQw4w9WgXcQ',
         'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
     ])('derives a thumbnail for %s', url => {
-        expect(youtubeThumbnailUrl(url)).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+        expect(youtubeThumbnailUrl(url)).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
     });
     it.each([
         '', 'file:///tmp/video', 'https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ',

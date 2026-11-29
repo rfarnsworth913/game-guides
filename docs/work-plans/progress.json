@@ -1,0 +1,2176 @@
+{
+  "schemaVersion": 1,
+  "tasks": {
+    "GL-BAS-001": {
+      "completed": true,
+      "notes": "",
+      "completedAt": "2026-11-29",
+      "initialBaseline": true,
+      "completedDefinitionHash": "5a878026b409ace77683a733143addd40a94d87f60ce22e37c1d1471be779138"
+    },
+    "GL-BAS-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-BAS-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-001": {
+      "completed": true,
+      "notes": "",
+      "completedAt": "2026-11-29",
+      "initialBaseline": true,
+      "completedDefinitionHash": "8684a1f6ebbe598023888752d6e9c2cc24fe61de740d105362c6929ff4850ff0"
+    },
+    "AR-T01-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T01-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T02-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-T03-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-ID-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-001": {
+      "completed": true,
+      "notes": "",
+      "completedAt": "2026-11-29",
+      "initialBaseline": true,
+      "completedDefinitionHash": "5643afb619523efc1edc0a193909f9803b9acf4e273a391538f1a33052b00b6f"
+    },
+    "GL-CI-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CI-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-001": {
+      "completed": true,
+      "notes": "",
+      "completedAt": "2026-11-29",
+      "initialBaseline": true,
+      "completedDefinitionHash": "b595ce71d0e8ab7ec477d03073db3aabca1231fa635b7ba13c3613143030424f"
+    },
+    "AI-LEG-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-LEG-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-PAR-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-001": {
+      "completed": true,
+      "notes": "",
+      "completedAt": "2026-11-29",
+      "initialBaseline": true,
+      "completedDefinitionHash": "0edf7f5df1b319fd86b1c9e5aa926240dabf488526c017146d7f84ccddef1a06"
+    },
+    "DP-CON-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CON-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-EVT-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-NAS-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-GAM-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST1-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-ST2-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-MAT-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-INV-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-CRON-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-WPN-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EQP-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-EQP-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-CHR-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-CHR-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EVD-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-TEAM-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-DEL-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-SYNC-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AI-GAP-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OTH-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "DP-EXT-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-OPS-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-PUB-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    }
+  },
+  "followups": []
+}

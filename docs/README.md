@@ -1,41 +1,16 @@
 # Documentation
 
-Use this index to find maintained guides. Deployment proposals describe work to implement; feature guides describe the existing application. Dated validation reports are evidence from a particular run, not a guarantee about today's data or test results.
+The [working-plan index](work-plans/README.md) is the main documentation entry point. The four masters contain the active checklists and the complete consolidated reference chapters from the previous guides.
 
-## Development and operations
-
-| Guide | Purpose |
+| Master | Contents |
 | --- | --- |
-| [Project README](../README.md) | Local startup, storage and standard check commands |
-| [Environment configuration](environment.md) | Root `.env` fields, defaults, Auth0 editor access and parser/test overrides |
-| [Code organization](code-organization.md) | Project ownership, imports and enforced boundaries |
-| [Application type checklist](application-type-checklist.md) | Named types/enums, defining fields, supporting modules and compatibility notes |
-| [Middleware](../projects/middleware/README.md) | API, authentication, persistence and migrations |
-| [Browser integration](browser-integration.md) | Isolated E2E setup, coverage and limitations |
-| [Continuous integration](continuous-integration.md) | Required checks, coverage artifacts, dependency maintenance and protected dev-to-main promotion setup |
-| [Data parsers](data-parsers.md) | Active parser pipeline, CLI, reports and unresolved source gaps |
-| [Retained compatibility code](legacy-code.md) | Why particular adapters, migrations and regression implementations remain |
-| [Theme](../THEME.md) | Shared styling and game highlight colors |
+| [Application Refactoring](work-plans/01-application-refactoring.md) | Types and their checklist, code organization, games, events, story guides, navigation, dashboards, shared controls and theme guidance |
+| [Data Parsers Refactoring / Expansion](work-plans/02-data-parser-expansion.md) | Parser contracts and expansion, commands, supported games, compatibility guidance and dated validation evidence |
+| [Go-Live and Maintenance](work-plans/03-go-live.md) | Branches, provenance, CI, private NAS, scheduled crawlers, selective publication, hosting, environment fields, middleware/API operations, recovery and historical deployment tasks |
+| [AI Implementation of Features](work-plans/04-ai-feature-implementation.md) | Legacy cleanup, inventory, weapons/equipment domain services, characters, teams, farming and existing feature behavior |
 
-## Deployment
+Use the [combined active Todoist CSV](work-plans/active-250-todoist.csv) for the current 250-task batch. Historical imported checklists and CSVs are reference evidence, not another active queue. Preserve task IDs and marked notes when recording progress.
 
-The [November 24 deployment roadmap](deployment-roadmap-2026-11-24.md) is the single current plan for CI, protected branch promotion, private NAS deployment, scheduled parsers, friend review and public cloud launch. Import the matching [Todoist CSV](deployment-roadmap-todoist-2026-11-24.csv) into an empty project to track it.
+The [documentation migration map](work-plans/documentation-migration.md) lists every original source, its new chapter, checksum and removal status. Superseded standalone guides and historical exports have been removed; their full contents remain in the masters. Keep `tooling/planning/reference-material.json`, the progress ledger and preserved reference datasets alongside the new docs. Root and project READMEs remain entry points.
 
-The older implementation guide, NAS/parser task exports and historical lint/parser reviews were superseded and removed. Do not interpret GitHub workflow files or this roadmap as proof that remote branch protections or deployment services are configured.
-
-## Feature guides
-
-| Area | Guides |
-| --- | --- |
-| Games | [Game management](game-management.md) |
-| Game navigation | [Game Library, personal collections and quick switching](game-library.md) |
-| Shared image selectors | [Image library browser](image-library.md) |
-| Characters | [Character management](character-management.md), [progression contracts and game rules](character-management-extension.md), [Character Details](character-details.md) |
-| Inventory and planning | [Inventory management](inventory-management.md), [farming planner](farming-planner.md), [teams](teams.md) |
-| Events | [Event tracking and calendar](event-tracking.md), [shared story events](shared-story-events.md) |
-| Story guides | [Navigation](story-navigation.md), [header](story-guide-header.md), [dividers](story-dividers.md), [shared characters](shared-story-characters.md) |
-
-## Evidence and outstanding repairs
-
-- [November 21 parser validation](parser-validation-2026-11-21.md) preserves live-run findings, data-preservation checks and known coverage gaps. Use the parser guide for current commands and date semantics.
-- [Genshin broken-image inventory](genshin-story-broken-images-2026-11-21.csv) retains actionable missing/renamed asset references. Recheck each record against current storage before applying a repair; database-managed image files must not be deleted based only on source-code reference searches.
+Run `npm run plans:generate` to regenerate the masters without losing completed tasks or marked notes. See the working-plan index for reference-content editing and manual Todoist synchronization. Dated reports describe their original runs; imported operational claims are not proof of current deployment or hosted configuration.

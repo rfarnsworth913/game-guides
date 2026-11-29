@@ -6,4 +6,4 @@ Do not add production behavior here. Implement source extraction in `sync/source
 
 Before removing a legacy implementation, preserve any still-relevant fixture and regression coverage in the active pipeline. Retaining these files does not enable a second production import path.
 
-See the [current parser guide](../../../../docs/data-parsers.md) for commands, supported games and operational limitations.
+See the [current parser guide](../../../../docs/work-plans/02-data-parser-expansion.md#reference-docs-data-parsers-md) for commands, supported games and operational limitations.
