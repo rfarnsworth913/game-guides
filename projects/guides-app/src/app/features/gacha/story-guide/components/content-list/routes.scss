@@ -1,0 +1,22 @@
+.guide-routes { display: grid; gap: 16px; padding: 18px; }
+.guide-route { --route-accent: var(--color-info, #65a9f8); border: 1px solid var(--guide-border); border-inline-start: 3px solid var(--route-accent); border-radius: 10px; overflow: hidden; }
+.guide-route-alternate { --route-accent: var(--color-error, #ed7d94); }
+.guide-route-heading { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--guide-subheading); border-bottom: 1px solid var(--guide-border); }
+.guide-route-heading h5 { flex: 1; min-width: 0; margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.guide-route-heading h5 a { color: inherit; text-decoration: none; }
+.guide-route-heading h5 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide-route-heading h5 .guide-activity-subtype { display: inline-block; margin-inline-start: 8px; padding: 3px 8px; border-radius: 12px; background: var(--guide-nested); color: var(--guide-muted); font-size: 11px; font-weight: 400; }
+.guide-route-spacer { flex: 0 0 36px; width: 36px; }
+.guide-route-heading .guide-row-tracking { flex: 0 0 18px; padding: 0; }
+.guide-route-heading .guide-group-progress { display: inline-flex; align-items: baseline; gap: 6px; margin-inline-start: auto; font-size: 12px; white-space: nowrap; }
+.patch-reading-view .guide-section-heading.guide-tracked-header > .guide-branch-hint { min-width: 0; max-width: 100%; white-space: normal; }
+.guide-route-heading .guide-group-progress small { color: var(--guide-muted); font-weight: 400; }
+.guide-route-heading .guide-group-progress small::before { content: '\00b7'; margin-inline-end: 6px; }
+.guide-route-label, .guide-tracked-header > .guide-route-badge { font-size: 11px; border: 1px solid color-mix(in srgb, var(--route-accent, var(--story-topic-accent)) 60%, var(--guide-border)); background: color-mix(in srgb, var(--route-accent, var(--story-topic-accent)) 12%, var(--guide-card)); border-radius: 12px; padding: 3px 8px; white-space: nowrap; }
+.guide-route-heading > button { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 6px; border: 0; background: transparent; color: var(--guide-text); }
+.guide-route-heading svg { transition: transform 200ms ease; }
+.guide-route-heading svg.expanded { transform: rotate(90deg); }
+.guide-route .guide-help { margin: 12px 16px; }
+.guide-route .guide-content-row { padding-inline-start: 32px; }
+@media (max-width: 650px) { .guide-routes { padding: 10px; gap: 10px; } .guide-route-heading { padding: 8px 12px; gap: 8px; flex-wrap: wrap; } .guide-route-heading h5 { flex-basis: calc(100% - 140px); } .guide-route .guide-content-row { padding-inline-start: 20px; } }
+@media (prefers-reduced-motion: reduce) { .guide-route-heading svg { transition: none; } }

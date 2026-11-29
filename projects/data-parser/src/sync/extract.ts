@@ -152,7 +152,14 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (serverIndex >= 0 && !new RegExp(`\\b(?:${server}|Global|Worldwide|All)\\b`, "i").test(row[serverIndex]?.text ?? "")) { continue; }
             const cell = row[titleIndex >= 0 ? titleIndex : 0];
             const link = articleLink(cell?.links ?? []);
-            const title = classify("", source) === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
+            let title = classify("", source) === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
+            // Broken wiki thumbnails can contribute a literal File: caption before
+            // the real event title, even when the cell has no usable article link.
+            title = title.replace(/^File:[\s\S]*?\.(?:png|webp|jpe?g|gif|svg)\s*/i, '').trim();
+            // Wiki rotation links sometimes expose their /YYYY-MM-DD suffix as
+            // visible text. The dates already identify the occurrence separately.
+            const rotation = link?.url.match(/\/(20\d{2}-\d{2}-\d{2})(?:[?#]|$)/)?.[1];
+            if (rotation && title.endsWith(' ' + rotation)) {title = title.slice(0, -rotation.length).trim();}
             if (!title) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }

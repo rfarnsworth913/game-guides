@@ -103,7 +103,7 @@ describe('World Quest hierarchy', () => {
         expect(root.querySelector('.world-quest-background')?.getAttribute('src')).toBe(data.imageUrl);
         expect(root.querySelector('.patch-source a')?.getAttribute('href')).toBe(data.sourceUrl);
     });
-    it('supports all three group types with distinct icons and subtypes directly below objective titles', () => {
+    it('supports all three group types with distinct icons and subtypes inline with objective titles', () => {
         const { fixture, data, root } = setup();
         const changed = structuredClone(data);
         changed.groups!.push({ id: 'collection', title: 'Collectibles', worldQuestMode: 'collectionChecklist', objectiveIds: ['second'] });
@@ -114,8 +114,8 @@ describe('World Quest hierarchy', () => {
         const objective = root.querySelector('#story-row-guide-second')!;
         const title = objective.querySelector('.guide-row-title')!;
         const subtype = objective.querySelector('.guide-activity-subtype')!;
-        expect(title.nextElementSibling).toBe(subtype); expect(subtype.textContent).toBe('Daily Gated');
-        expect(getComputedStyle(subtype).display).toBe('block');
+        expect(subtype.parentElement).toBe(title); expect(subtype.textContent).toBe('Daily Gated');
+        expect(getComputedStyle(subtype).display).toBe('inline-block');
         expect(root.querySelector('#story-row-guide-third .guide-activity-subtype')).toBeNull();
         expect(root.querySelector('#patch-group-guide-collection .guide-group-progress strong')?.textContent).toBe('0 / 1');
         expect(validPatchOverview(changed)).toBe(true);

@@ -310,7 +310,9 @@ Source: `projects/lib/types/story-group.type.ts`.
 Supporting modules: [story-content.constants.ts](../projects/lib/constants/story-content.constants.ts), [story-template.ts](../projects/common/quests/story-template.ts), [story-guide.ts](../projects/common/quests/story-guide.ts), [world-quest.ts](../projects/common/quests/world-quest.ts).
 
 - [ ] **StoryGroup** (type) — Ordered content group or overarching quest heading, with default patch, optional title link and objective memberships.
-  Fields: `id`, `title`, `icon?`, `description?`, `contentUrl?`, `defaultPatch?`, `groupType?`, `worldQuestMode?`, `objectiveIds?`, `mainQuest?`. Related contracts: `WorldQuestGroupType`, `StoryTableRow`.
+  Fields: `id`, `title`, `icon?`, `description?`, `contentUrl?`, `defaultPatch?`, `groupType?`, `worldQuestMode?`, `objectiveIds?`, `mainQuest?`, `trackHeaderCompletion?`, `headerCompletion?`, `headerTask?`, `routesEnabled?`, `routes?`. Header tracking is opt-in and uses a stable row identity for private progress. Named routes reference existing objectives and are off by default; disabling them preserves assignments. Icon presets use the stable keys in [story-group-icons.constants.ts](../projects/lib/constants/story-group-icons.constants.ts); existing URL/symbol values remain valid. Related contracts: `WorldQuestGroupType`, `StoryTableRow`, `StoryRoute`.
+
+- [ ] **StoryRoute** (type) — A named alternative path within a content group, with `id`, `title`, optional external `contentUrl`, `objectiveIds`, optional `trackHeaderCompletion`, `headerCompletion` and `headerTask`. Default completion is derived from existing objectives. Opt-in header rules support an independent manual task or automatic Any/All required-row completion, with the same row-style metadata and private history as group headers. Shared helpers in [story-group-progress.ts](../projects/common/quests/story-group-progress.ts) calculate progression without duplicating automatic header totals.
 
 ### [story-template.type.ts](../projects/lib/types/story-template.type.ts)
 
@@ -319,7 +321,7 @@ Source: `projects/lib/types/story-template.type.ts`.
 Supporting modules: [story-content.constants.ts](../projects/lib/constants/story-content.constants.ts), [story-template.ts](../projects/common/quests/story-template.ts), [story-guide.ts](../projects/common/quests/story-guide.ts), [world-quest.ts](../projects/common/quests/world-quest.ts).
 
 - [ ] **StoryTableRow** (type) — Quest, heading or note row with content, patch, notes, optional context and group membership. Retains older fields such as subQuest/notesRight for compatibility.
-  Fields: `context?`, `id`, `subQuest?`, `optional?`, `rowType?`, `groupId?`, `contentUrl?`, `thumbnailUrl?`, `duration?`, `contentType`, `content`, `patch`, `notes`, `notesRight?`. Related contracts: `StoryContext`.
+  Fields: `context?`, `id`, `subQuest?`, `optional?`, `progressionRole?`, `rowType?`, `groupId?`, `contentUrl?`, `thumbnailUrl?`, `duration?`, `contentType`, `content`, `patch`, `notes`, `notesRight?`. Progression roles apply only while the owning group has header tracking enabled. Related contracts: `StoryContext`.
 
 - [ ] **PatchOverview** (type) — Shared story-template payload used beyond patch overviews: images, attribution, summary, groups, rows and preserved template drafts.
   Fields: `preservedTemplates?`, `title?`, `context?`, `imagePositionX?`, `imagePositionY?`, `characterName?`, `damageType?`, `damageTypeIcon?`, `faction?`, `factionIcon?`, `region?`, `subtitle?`, `versionImageUrl?`, `patchVersion?`, `patchTitle?`, `releaseDate?`, `summary?`, `groups?`, `imageUrl`, `imageAlt`, `sourceName`, `sourceUrl`, `rows`. Related contracts: `StoryContext`, `StoryGroup`, `StoryTableRow`.

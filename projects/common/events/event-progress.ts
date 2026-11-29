@@ -1,9 +1,15 @@
 import type { LegacyCatalogEntry, Entry, PlayerState } from '@lib/types/workspace.type';
 import { storyCompletionKey, storyRowDone } from '@common/quests/story-guide';
+import { hasGroupTracking, storyTasks, storyTemplateProgress, storyRowRole } from '@common/quests/story-group-progress';
 
-export const eventObjectives = (entry: LegacyCatalogEntry) => entry.eventStory?.rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional) ?? [];
+export const eventObjectives = (entry: LegacyCatalogEntry) => hasGroupTracking(entry.eventStory) ? storyTasks(entry as Entry, entry.eventStory).filter(row => storyRowRole(entry as Entry, row, entry.eventStory) !== 'optional') : entry.eventStory?.rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional) ?? [];
 export function eventProgress(entry: Entry) {
     const rows = eventObjectives(entry);
+    if (hasGroupTracking(entry.eventStory)) {
+        const progression = storyTemplateProgress(entry, entry.eventStory).progression;
+        const optional = storyTasks(entry, entry.eventStory).filter(row => storyRowRole(entry, row, entry.eventStory) === 'optional');
+        return { total: progression.total, completed: progression.completed, canComplete: rows.every(row => storyCompletionKey(entry, row) !== null), optionalTotal: optional.length, optionalCompleted: optional.filter(row => storyRowDone(entry, row)).length };
+    }
     const completed = rows.filter(row => storyRowDone(entry, row)).length;
     const optional = entry.eventStory?.rows.filter(row => (!row.rowType || row.rowType === 'quest') && row.optional) ?? [];
     return { total: rows.length, completed, canComplete: rows.every(row => storyCompletionKey(entry, row) !== null), optionalTotal: optional.length, optionalCompleted: optional.filter(row => storyRowDone(entry, row)).length };
@@ -30,6 +36,9 @@ export function sharedEventState(entry: LegacyCatalogEntry, current?: PlayerStat
         }
     }
     const rows = eventObjectives(entry);
-    if (rows.length) {state.completed = rows.every(row => storyRowDone({ ...entry, ...state } as Entry, row));}
+    if (hasGroupTracking(entry.eventStory)) {
+        const progress = storyTemplateProgress({ ...entry, ...state } as Entry, entry.eventStory).progression;
+        state.completed = progress.total > 0 && progress.completed === progress.total;
+    } else if (rows.length) {state.completed = rows.every(row => storyRowDone({ ...entry, ...state } as Entry, row));}
     return state;
 }

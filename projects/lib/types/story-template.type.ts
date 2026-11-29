@@ -6,6 +6,8 @@ export type StoryTableRow = {
     id: string;
     subQuest?: boolean;
     optional?: boolean;
+    /** Only interpreted when this row's group opts into header/progression tracking. */
+    progressionRole?: 'required' | 'optional' | 'alternative' | 'untracked';
     rowType?: 'quest' | 'heading' | 'note';
     groupId?: string;
     contentUrl?: string;

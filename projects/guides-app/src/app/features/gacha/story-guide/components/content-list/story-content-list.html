@@ -11,7 +11,14 @@
 
 <ng-template #contentGroup let-group>
         <section class="guide-content-section" [class.patch-media-group]="patchOverview() && mediaGroup(group)" [id]="'patch-group-' + entry().id + '-' + (group.id || 'overview')">
-            @if (patchOverview() || characterProfile() || eventTemplate() || activity() || (questTemplate() && !group.mainQuest)) {
+            @if (group.trackHeaderCompletion) {
+                <ng-container *ngTemplateOutlet="trackedHeader; context: { $implicit: group, target: 'guide-group-' + entry().id + '-' + group.id }" />
+            } @else if (headerOnly(group.id)) {
+                <header class="guide-section-heading patch-group-heading">
+                    @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
+                    <h4>@if (httpUrl(group.mainQuest?.contentUrl || group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ group.mainQuest?.content || groupTitle(group) }}</a> } @else { {{ group.mainQuest?.content || groupTitle(group) }} }</h4>
+                </header>
+            } @else if (patchOverview() || characterProfile() || eventTemplate() || activity() || (questTemplate() && !group.mainQuest)) {
                 <header class="guide-section-heading patch-group-heading">
                     @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else { <ng-container *ngTemplateOutlet="patchIcon; context: { $implicit: groupIcon(group) }" /> }
                     <h4>@if (httpUrl(group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ groupTitle(group) }}</a> } @else { {{ groupTitle(group) }} }</h4>
@@ -51,12 +58,14 @@
                 </button>
             </header>
             }
+            @if (!headerOnly(group.id)) {
             <div class="guide-section-content" [class.collapsed]="collapsed().includes(group.id)"
                 [id]="'guide-group-' + entry().id + '-' + group.id"
                 [attr.aria-hidden]="collapsed().includes(group.id)"
                 [attr.inert]="collapsed().includes(group.id) ? '' : null">
             <div class="guide-section-clip">
             <div class="guide-row-list">
+                @if (group.trackHeaderCompletion) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group }" /> }
                 @if (group.description) { <div class="guide-group-description notes-markdown" [innerHTML]="group.description | ggMarkdown"></div> }
                 @if (group.mainQuest; as mainQuest) {
                     @if (mainQuest.notes || mainQuest.notesRight || mainQuest.context?.requirements?.length) {
@@ -67,15 +76,86 @@
                         </div>
                     }
                 }
-                @for (row of group.rows; track row.id) {
+                @if (routesEnabled(group.id)) { <ng-container *ngTemplateOutlet="routeList; context: { $implicit: group }" /> }
+                @for (row of outsideRouteRows(group.id, group.rows); track row.id) {
                     <ng-container *ngTemplateOutlet="objective; context: { $implicit: row }" />
-                } @empty { <p class="guide-empty">No content in this section yet.</p> }
+                } @empty { @if (!group.trackHeaderCompletion) { <p class="guide-empty">No content in this section yet.</p> } }
             </div>
             </div>
             </div>
+            }
         </section>
 </ng-template>
 <ng-template #completionCount let-progress><strong>{{ progress.completed }} / {{ progress.total }}</strong><small>{{ progress.percent }}%</small></ng-template>
+<ng-template #trackedHeader let-group let-target="target">
+    @if (headerTask(group.id); as task) {
+        <header class="guide-section-heading patch-group-heading guide-tracked-header story-search-target" [id]="anchor(task)" [attr.data-story-row]="task.id" tabindex="-1">
+            <label class="guide-row-tracking"><input type="checkbox" [checked]="headerDone(group.id)" [disabled]="disabled() || busy() || !headerManual(group.id) || !canTrack(task)" [attr.aria-busy]="busy() && !disabled() && headerManual(group.id) && canTrack(task) ? 'true' : null" [attr.aria-label]="'Complete group: ' + task.content" [title]="headerManual(group.id) ? 'Complete the header independently of its rows' : 'Calculated from required rows'" (change)="toggleHeader($event, group.id)" /></label>
+            @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> }
+            <h4>@if (httpUrl(task.contentUrl || group.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ task.content }}</a> } @else { {{ task.content }} }
+                @if (task.context?.subtype) { <small>{{ subtype(task.context.subtype) }}</small> }
+            </h4>
+            @if (routesEnabled(group.id)) { <span class="guide-route-badge">Branching {{ questTemplate() ? 'Mission' : 'Content' }}</span> }
+            @if (!headerOnly(group.id) && branchHint(group.id); as hint) { <span class="guide-branch-hint">{{ hint }}</span> }
+            @if (task.patch) { <gg-patch-badge [version]="task.patch" /> }
+            <span class="guide-group-progress"><ng-container *ngTemplateOutlet="completionCount; context: { $implicit: groupProgress(group.id) }" /></span>
+            @if (!headerOnly(group.id)) {
+                <button type="button" [attr.aria-label]="'Toggle ' + group.title" [attr.aria-expanded]="!collapsed().includes(group.id)" [attr.aria-controls]="target" (click)="toggleGroup(group.id)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" [class.expanded]="!collapsed().includes(group.id)" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+            } @else {
+                <span class="guide-header-spacer" aria-hidden="true"></span>
+            }
+        </header>
+    }
+</ng-template>
+<ng-template #headerDetails let-group let-routeTask="task">
+    @if (hasHeaderDetails(group.id, routeTask)) {
+    <div class="guide-header-details">
+        @if (routeTask || headerTask(group.id); as task) {
+            @if (task.notes || task.notesRight || worldNotes(task).length || visiblePrerequisites(task.context).length) {
+                @let detailsId = anchor(task) + '-details';
+                @let open = expandedNotes().includes(detailsId);
+                <button class="guide-notes-toggle" type="button" [attr.aria-expanded]="open" [attr.aria-controls]="detailsId" (click)="toggleNotes(detailsId)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" [class.expanded]="open" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg>Notes &amp; requirements</button>
+                <div class="guide-section-content" [class.collapsed]="!open" [id]="detailsId" [attr.aria-hidden]="!open" [attr.inert]="!open ? '' : null"><div class="guide-section-clip">
+                    @if (task.notes) { <div class="notes-markdown" [innerHTML]="task.notes | ggMarkdown"></div> }
+                    @if (task.notesRight) { <div class="notes-markdown" [innerHTML]="task.notesRight | ggMarkdown"></div> }
+                    @for (note of worldNotes(task); track $index) { <p class="guide-requirement">{{ note.text }}</p> }
+                    @for (gate of visiblePrerequisites(task.context); track $index) { <p class="guide-requirement"><strong>Requirements:</strong> {{ gate.text }} @if (requirementTarget(gate.targetId); as target) { <a [href]="target.url">{{ target.name }}</a> }</p> }
+                </div></div>
+            }
+        }
+    </div>
+    }
+</ng-template>
+<ng-template #routeList let-group>
+    <div class="guide-routes">
+        @for (route of routes(group.id); track route.id; let routeIndex = $index) {
+            @if (visibleRoute(route)) {
+                @let target = routeTarget(group.id, route.id);
+                @let open = !collapsedRoutes().includes(target);
+                @let task = routeTask(route, group.id);
+                @let hasContent = routeRows(route).length || (task && hasHeaderDetails(group.id, task));
+                <section class="guide-route" [class.guide-route-alternate]="routeIndex % 2 === 1">
+                    <header class="guide-route-heading story-search-target" [id]="task ? anchor(task) : null" [attr.data-story-row]="task?.id" tabindex="-1">
+                        <label class="guide-row-tracking"><input type="checkbox" [checked]="routeDone(route)" [disabled]="disabled() || busy() || !routeManual(route) || !task || !canTrack(task)" [attr.aria-busy]="busy() && !disabled() && routeManual(route) && task && canTrack(task) ? 'true' : null" [attr.aria-label]="'Route complete: ' + route.title" [title]="routeManual(route) ? 'Complete the route header independently of its objectives' : 'Calculated from this route\'s required objectives'" (change)="toggleRouteHeader($event, route)" /></label>
+                        <span class="guide-route-label">Route {{ routeLabel(routeIndex) }}</span>
+                        <h5>@if (httpUrl(route.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ route.title }}</a> } @else { {{ route.title }} } @if (task?.context?.subtype; as subtypeId) { <span class="guide-activity-subtype">{{ subtype(subtypeId) }}</span> }</h5>
+                        @if (task?.patch) { <gg-patch-badge [version]="task!.patch" /> }
+                        <span class="guide-group-progress"><ng-container *ngTemplateOutlet="completionCount; context: { $implicit: routeProgress(route) }" /></span>
+                        @if (hasContent) {
+                            <button type="button" [attr.aria-label]="'Toggle route ' + route.title" [attr.aria-expanded]="open" [attr.aria-controls]="target" (click)="toggleRoute(target)"><svg width="20" height="20" [class.expanded]="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+                        } @else { <span class="guide-route-spacer" aria-hidden="true"></span> }
+                    </header>
+                    @if (hasContent) {
+                    <div class="guide-section-content" [class.collapsed]="!open" [id]="target" [attr.aria-hidden]="!open" [attr.inert]="!open ? '' : null"><div class="guide-section-clip guide-row-list">
+                        @if (task) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group, task: task }" /> }
+                        @for (row of routeRows(route); track row.id) { <ng-container *ngTemplateOutlet="objective; context: { $implicit: row, rowAnchor: worldQuest() ? worldAnchor(row, group.id) : anchor(row) }" /> }
+                    </div></div>
+                    }
+                </section>
+            }
+        }
+    </div>
+</ng-template>
 <ng-template #patchIcon let-kind>
     <svg class="patch-type-icon" width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         @if (kind === 'music') { <path d="M9 18V5l11-2v13M9 8l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /> }
@@ -89,19 +169,20 @@
         @if (row.rowType === 'heading') { <h5>@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.content }}</a> } @else { {{ row.content }} }</h5> }
         @else if (row.rowType === 'note') { <div class="notes-markdown guide-global-note" [innerHTML]="row.notes | ggMarkdown"></div> }
         @else {
-            <label class="guide-row-tracking"><input type="checkbox" [checked]="done(row)" [disabled]="disabled() || busy() || !canTrack(row)" [attr.aria-busy]="busy() ? 'true' : null" [attr.aria-label]="label(row) + ': ' + (row.content || 'Untitled content')" (change)="toggleRow($event, row)" /></label>
+            @if (!untracked(row)) { <label class="guide-row-tracking"><input type="checkbox" [checked]="done(row)" [disabled]="disabled() || busy() || !canTrack(row)" [attr.aria-busy]="busy() && !disabled() && canTrack(row) ? 'true' : null" [attr.aria-label]="label(row) + ': ' + (row.content || 'Untitled content')" (change)="toggleRow($event, row)" /></label> } @else { <span class="guide-untracked-space" aria-hidden="true"></span> }
             <div class="guide-row-body" [class.guide-row-with-requirements]="(worldQuest() || questTemplate() || activity()) && visiblePrerequisites(row.context).length > 0">
                 <div class="guide-row-main">
                 <div class="guide-row-title">
                     @if (httpUrl(row.contentUrl || row.content); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.content || url }}</a> }
                     @else { <strong>{{ row.content || 'Untitled content' }}</strong> }
                     @if (row.context?.difficulty) { <span class="guide-meta-badge">{{ row.context.difficulty }}</span> }
-                    @if (eventTemplate() && row.optional) { <span class="guide-meta-badge">Optional</span> }
+                    @if (eventTemplate() && row.optional && !rowProgressionLabel(row)) { <span class="guide-meta-badge">Optional</span> }
+                    @if (row.context?.subtype?.trim()) { <span class="guide-meta-badge guide-activity-subtype">{{ subtype(row.context.subtype) }}</span> }
+                    @if (rowProgressionLabel(row); as role) { <span class="guide-meta-badge guide-progression-role">{{ role }}</span> }
                 </div>
-                @if (row.context?.subtype?.trim()) { <span class="guide-meta-badge guide-activity-subtype">{{ subtype(row.context.subtype) }}</span> }
                 @if (!worldQuest() && contextText(row.context)) { <p class="guide-row-context">{{ contextText(row.context) }}</p> }
                 @if (row.context?.availability) { <span class="guide-meta-badge">{{ row.context.availability }}</span> }
-                @if (!canTrack(row)) { <p class="guide-warning">An editor must set a cycle ID before current-cycle progress can be tracked.</p> }
+                @if (!untracked(row) && !canTrack(row)) { <p class="guide-warning">An editor must set a cycle ID before current-cycle progress can be tracked.</p> }
                 @if (worldQuest() || questTemplate() || activity()) {
                         @if (hasWorldNotes(row)) {
                             @let notesId = (rowAnchor || anchor(row)) + '-notes';
@@ -181,6 +262,9 @@
 <ng-template #worldGroupsView>
     @for (group of visibleWorldGroups(); track group.id) {
             <section class="guide-content-section" [id]="'patch-group-' + entry().id + '-' + (group.id || 'overview')">
+                @if (groupDefinition(group.id)?.trackHeaderCompletion) {
+                    <ng-container *ngTemplateOutlet="trackedHeader; context: { $implicit: group, target: 'guide-world-' + entry().id + '-' + group.id }" />
+                } @else {
                 <header class="guide-section-heading patch-group-heading world-group-heading">
                     @if (group.icon) { <ng-container *ngTemplateOutlet="customGroupIcon; context: { $implicit: group.icon }" /> } @else {
                     <svg class="patch-type-icon" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -195,8 +279,15 @@
                         <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" [class.expanded]="!collapsed().includes(group.id)" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7" /></svg>
                     </button>
                 </header>
+                }
+                @if (!headerOnly(group.id)) {
                 <div class="guide-section-content" [class.collapsed]="collapsed().includes(group.id)" [id]="'guide-world-' + entry().id + '-' + group.id" [attr.inert]="collapsed().includes(group.id) ? '' : null" [attr.aria-hidden]="collapsed().includes(group.id)">
                     <div class="guide-section-clip">
+                        @if (groupDefinition(group.id)?.trackHeaderCompletion) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group }" /> }
+                        @if (routesEnabled(group.id)) {
+                            <ng-container *ngTemplateOutlet="routeList; context: { $implicit: group }" />
+                            @for (row of outsideRouteRows(group.id, visibleRows(group.rows)); track row.id) { <ng-container *ngTemplateOutlet="objective; context: { $implicit: row, rowAnchor: worldAnchor(row, group.id) }" /> }
+                        } @else {
                         @for (section of group.sections; track section.id) {
                             @if (visibleSection(section)) {
                                 @let sectionKey = group.id + ':' + section.id;
@@ -221,12 +312,14 @@
                                 </section>
                             }
                         }
+                        }
                     </div>
                 </div>
+                }
             </section>
     } @empty { <p class="guide-empty" role="status">{{ incompleteOnly() ? 'No incomplete objectives in this guide.' : 'No content in this guide yet.' }}</p> }
 </ng-template>
 
 <ng-template #customGroupIcon let-icon>
-    <span class="custom-group-icon" aria-hidden="true">@if (iconUrl(icon); as url) { <img [src]="url" width="24" height="24" alt="" /> } @else { {{ icon }} }</span>
+    <span class="custom-group-icon" aria-hidden="true"><gg-story-group-icon [value]="icon" /></span>
 </ng-template>

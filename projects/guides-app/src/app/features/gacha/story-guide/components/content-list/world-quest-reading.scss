@@ -1,14 +1,14 @@
 .patch-reading-view:is(.guide-world-quests, .guide-activity, .primary-quest-reading) {
     .guide-section-heading.world-group-heading {
         border-inline-start: 3px solid var(--story-topic-accent);
-        background: color-mix(in srgb, var(--story-topic-accent) 10%, var(--guide-nested));
+        background: color-mix(in srgb, var(--story-topic-accent) 10%, var(--guide-group-heading, var(--guide-nested)));
         h4 { min-width: 0; }
         h4 small { margin-top: 4px; }
     }
     .guide-section-heading.world-secondary-heading {
         display: flex; align-items: center; gap: 12px; padding: 8px 16px; min-height: 44px;
         box-sizing: border-box; border-inline-start: 0; border-bottom: 1px solid var(--guide-border);
-        background: color-mix(in srgb, var(--guide-nested) 65%, var(--guide-card));
+        background: var(--guide-subheading, var(--guide-nested));
         h5 { min-width: 0; font-size: 14px; line-height: 1.4; }
         h5 a { color: var(--guide-text); text-decoration: none; }
         h5 a:hover { text-decoration: underline; text-underline-offset: 4px; }

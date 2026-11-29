@@ -46,17 +46,21 @@ export function rewriteEventReferences(value: unknown, aliases: Record<string, s
 }
 
 /** Keep alias history as well as combining earned progress into the surviving record. */
-export function reconcileTheaterProgress(state: Record<string, PlayerState>, aliases: Record<string, string>): Record<string, PlayerState> {
+export function reconcileEventProgress(state: Record<string, PlayerState>, aliases: Record<string, string>, game: string): Record<string, PlayerState> {
     const result = { ...state };
     for (const [oldId, id] of Object.entries(aliases)) {
-        const old = result['genshin/' + oldId];
+        const old = result[game + '/' + oldId];
         if (!old) {continue;}
-        const current = result['genshin/' + id];
-        result['genshin/' + id] = { ...old, ...current,
+        const current = result[game + '/' + id];
+        result[game + '/' + id] = { ...old, ...current,
             completed: old.completed || !!current?.completed,
             quantity: Math.max(old.quantity, current?.quantity ?? 0), target: Math.max(old.target, current?.target ?? 0),
             ...(old.storyRowCompletion || current?.storyRowCompletion ? { storyRowCompletion: Object.fromEntries([...new Set([...Object.keys(old.storyRowCompletion ?? {}), ...Object.keys(current?.storyRowCompletion ?? {})])].map(key => [key, !!old.storyRowCompletion?.[key] || !!current?.storyRowCompletion?.[key]])) } : {}),
         };
     }
     return result;
+}
+
+export function reconcileTheaterProgress(state: Record<string, PlayerState>, aliases: Record<string, string>): Record<string, PlayerState> {
+    return reconcileEventProgress(state, aliases, 'genshin');
 }

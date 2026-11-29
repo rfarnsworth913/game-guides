@@ -1,6 +1,19 @@
 import type { StoryTableRow } from '@lib/types/story-template.type';
 import type { WorldQuestGroupType } from '@lib/types/world-quest.type';
 
+/** An alternative path through existing objectives; never a second completion record. */
+export type StoryRoute = {
+    id: string;
+    title: string;
+    /** Optional external guide or reference for the route title. */
+    contentUrl?: string;
+    objectiveIds: string[];
+    /** Omitted/false retains the original derived route completion. */
+    trackHeaderCompletion?: boolean;
+    headerCompletion?: 'manual' | 'any-required' | 'all-required';
+    headerTask?: StoryTableRow;
+};
+
 export type StoryGroup = {
     id: string;
     title: string;
@@ -22,4 +35,13 @@ export type StoryGroup = {
 
     /** The overarching main or character quest is a linked heading, not an extra task. */
     mainQuest?: StoryTableRow;
+
+    /** Opt-in; false/omitted restores legacy counting without deleting settings/history. */
+    trackHeaderCompletion?: boolean;
+    headerCompletion?: 'manual' | 'any-required' | 'all-required';
+    /** Stable private completion identity and optional row-style header metadata. */
+    headerTask?: StoryTableRow;
+    /** Opt-in presentation and automatic progression; disabling retains all assignments. */
+    routesEnabled?: boolean;
+    routes?: StoryRoute[];
 };

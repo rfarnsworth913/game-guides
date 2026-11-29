@@ -2,6 +2,7 @@ import { validEventSchedule } from '@common/events/event-dates';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
 import { isStoryDivider, storyRowDone, storyTemplateFor } from '@common/quests/story-guide';
+import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
 import { validCharacterCollection, validCharacterDefinition, validCharacterRules } from '@common/characters/characters';
 import type { Entry, PlayerState, CatalogEntry } from '@lib/types/workspace.type';
 import { GAMES } from '@lib/constants/workspace.constants';
@@ -121,10 +122,11 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
     const template = storyTemplateFor(entry);
     const sharedEvent = entry.kind === 'events' || (entry.kind === 'story' && !!entry.eventId);
     const quests = template?.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional));
+    const groupProgress = hasGroupTracking(template) ? storyTemplateProgress({ ...entry, ...player } as Entry, template).progression : null;
     return {
         ...entry,
         completed:
-            isStoryDivider(entry) ? false : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
+            isStoryDivider(entry) ? false : groupProgress ? groupProgress.total > 0 && groupProgress.completed === groupProgress.total : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
                 ? quests!.length > 0 &&
                   quests!.every(
                       (row) => storyRowDone({ ...entry, ...player } as Entry, row),

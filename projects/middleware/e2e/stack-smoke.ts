@@ -164,7 +164,7 @@ async function newPage(subject?: string, invalidRefresh = false): Promise<{ page
 const checkbox = '#story-row-e2e-quest-e2e-row input[type=checkbox]';
 const activeEditSwitch = 'gg-story .story-header-expanded:not([inert]) .story-mode-toggle, gg-story .compact-story-toolbar.visible .story-mode-toggle';
 async function openStory(page: Page): Promise<void> {
-    await page.goto(origin + '/games/genshin/story', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/games/genshin/story?section=e2e-section', { waitUntil: 'networkidle' });
     await page.waitForSelector(checkbox);
 }
 async function checked(page: Page, expected: boolean): Promise<void> {
@@ -388,13 +388,11 @@ try {
         const input = element as HTMLInputElement; input.value = 'E2E Saved Media'; input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     const groupSettings = `${workspace} .patch-edit-group:not([hidden]) .group-settings-body`;
-    await editor.click(`${groupSettings} button[aria-label="Choose Group Icon"]`);
-    await editor.fill(`${groupSettings} .compact-icon-menu input:not([type=file])`, '★');
-    await editor.locator(`${groupSettings} .compact-icon-menu button`).filter({ hasText: 'Use Icon' }).click();
+    await editor.selectOption(`${groupSettings} select[aria-label="Group Icon"]`, 'preset:star');
     const groupAlignment = await editor.$eval(groupSettings, element => {
         const name = element.querySelector('input[name^=groupTitle-]')!.getBoundingClientRect();
         const patch = element.querySelector('.group-default-patch input')!.getBoundingClientRect();
-        const icon = element.querySelector('button[aria-label="Choose Group Icon"]')!.getBoundingClientRect();
+        const icon = element.querySelector('select[aria-label="Group Icon"]')!.getBoundingClientRect();
         return { name: name.top, patch: patch.top, icon: icon.top, nameRight: name.right, patchLeft: patch.left, patchRight: patch.right, iconLeft: icon.left };
     });
     assert.ok(Math.abs(groupAlignment.name - groupAlignment.patch) < 2 && Math.abs(groupAlignment.name - groupAlignment.icon) < 2);
@@ -483,7 +481,7 @@ try {
     assert.equal(savedContext?.resetSchedule, 'Weekly');
     const savedGroups = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.groups;
     assert.deepEqual(savedGroups?.map(group => group.title), ['E2E Saved Media', 'E2E Quest Group']);
-    assert.equal(savedGroups?.[0].icon, '★');
+    assert.equal(savedGroups?.[0].icon, 'preset:star');
     assert.equal((await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.rows[0].id, 'e2e-row');
     assert.equal((await api('/api/games/genshin/images', playerToken, 'POST')).status, 403);
     console.log('PASS shared UI edits, browser upload, image persistence/download, and upload permission denial.');
@@ -1486,6 +1484,106 @@ try {
     assert.ok(restoredGame.overview?.icon.startsWith(`/api/games/${customId}/images/`));
     assert.equal((await api(restoredGame.overview!.icon)).status, 200);
     console.log('PASS game configuration/content storage, editor-only game and feature workspaces, public shared data and retained account progress.');
+
+    const beforeTracking = await repository.read('genshin');
+    const trackingRows = [
+        { id: 'tracking-bonus', groupId: 'manual', content: 'Bonus objective', contentType: '', patch: '1.0', notes: '', progressionRole: 'optional' as const, context: { subtype: 'Enemy Ace' } },
+        { id: 'tracking-route-a', groupId: 'branch', content: 'Route A', contentType: '', patch: '1.0', notes: '', progressionRole: 'alternative' as const },
+        { id: 'tracking-route-b', groupId: 'branch', content: 'Route B', contentType: '', patch: '1.0', notes: '', progressionRole: 'alternative' as const },
+    ];
+    const trackingTemplate = { ...emptyPatchOverview(), rows: trackingRows, groups: [
+        { id: 'manual', title: 'Manual Mission', trackHeaderCompletion: true, headerCompletion: 'manual' as const, headerTask: { id: 'manual-header', content: '', contentType: '', patch: '1.0', notes: 'The mission is independent of its bonus objective.' } },
+        { id: 'branch', title: 'Branch Mission', trackHeaderCompletion: true, headerCompletion: 'all-required' as const, headerTask: { id: 'branch-header', content: '', contentType: '', patch: '1.0', notes: '' }, routesEnabled: true,
+            routes: [{ id: 'a', title: 'Tin Castle', objectiveIds: ['tracking-route-a'] }, { id: 'b', title: 'Opera House', objectiveIds: ['tracking-route-b'], trackHeaderCompletion: true, headerCompletion: 'manual' as const,
+                headerTask: { id: 'route-b-header', content: '', contentType: '', patch: '1.0', notes: 'Route-specific notes', context: { subtype: 'Mission' } } }] },
+        { id: 'empty', title: 'Header-only Mission', trackHeaderCompletion: true, headerTask: { id: 'empty-header', content: '', contentType: '', patch: '', notes: '' } },
+    ] };
+    assert.equal((await update(editorToken, beforeTracking.revision, [...beforeTracking.entries,
+        { ...baseEntry, id: 'tracking-region', kind: 'story-category', name: 'Tracking regression' },
+        { ...baseEntry, id: 'tracking-mission', kind: 'story', category: 'main-story', storySection: 'tracking-region', name: 'Group tracking regression', mainStory: trackingTemplate },
+    ])).status, 200);
+    await editor.goto(origin + '/games/genshin/story?section=tracking-region', { waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Complete group: Manual Mission"]');
+    let releaseHeaderSave!: () => void;
+    const headerSaveGate = new Promise<void>(resolve => {releaseHeaderSave = resolve;});
+    await editor.route('**/api/me/progress', async route => {
+        if (route.request().method() === 'PATCH') {await headerSaveGate;}
+        await route.fallback();
+    });
+    const automaticHeader = await editor.$('[aria-label="Complete group: Branch Mission"]');
+    assert.ok(automaticHeader);
+    const automaticOpacity = await automaticHeader.evaluate(input => getComputedStyle(input).opacity);
+    const manualSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('[aria-label="Complete group: Manual Mission"]');
+    try {
+        await editor.waitForSelector('[aria-label="Complete group: Manual Mission"][aria-busy="true"]');
+        assert.equal(await automaticHeader.evaluate(async (input, opacity) => {
+            for (let frame = 0; frame < 4; frame++) {
+                await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+                if (!input.isConnected || getComputedStyle(input).opacity !== opacity || input.hasAttribute('aria-busy')) {return false;}
+            }
+            return true;
+        }, automaticOpacity), true, 'Saving a manual header must not flash an unrelated automatic header.');
+    } finally {releaseHeaderSave();}
+    assert.equal((await manualSave).status(), 200);
+    await editor.unroute('**/api/me/progress');
+    assert.equal(await automaticHeader.evaluate(input => getComputedStyle(input).opacity), automaticOpacity);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-bonus input', input => (input as HTMLInputElement).checked), false);
+    const routeSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('#story-row-tracking-mission-tracking-route-a input');
+    assert.equal((await routeSave).status(), 200);
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Complete group: Branch Mission"]:checked:disabled');
+    assert.equal(await editor.$$eval('.guide-route', elements => elements.length), 2);
+    assert.equal(await editor.$eval('[aria-label="Route complete: Tin Castle"]', input => (input as HTMLInputElement).checked), true);
+    assert.equal(await editor.$eval('[aria-label="Route complete: Opera House"]', input => (input as HTMLInputElement).checked), false);
+    const routeHeaderSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('[aria-label="Route complete: Opera House"]');
+    assert.equal((await routeHeaderSave).status(), 200);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-b input', input => (input as HTMLInputElement).checked), false, 'Manual route completion must leave its objectives unchanged.');
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Route complete: Opera House"]:checked');
+    await editor.click('[aria-label="Toggle route Tin Castle"]');
+    await editor.waitForFunction(() => document.querySelector('#guide-route-tracking-mission-branch-a')?.getAttribute('aria-hidden') === 'true');
+    assert.equal(await editor.$eval('#guide-route-tracking-mission-branch-a', element => element.getAttribute('aria-hidden')), 'true');
+    await editor.click('[aria-label="Toggle route Tin Castle"]');
+    await editor.waitForFunction(() => document.querySelector('#guide-route-tracking-mission-branch-a')?.getAttribute('aria-hidden') === 'false');
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-b input', input => (input as HTMLInputElement).checked), false);
+    assert.equal(await editor.$$eval('.guide-tracked-header', elements => elements.length), 3);
+    assert.equal(await editor.$('.guide-group-progression'), null);
+    assert.equal(await editor.$('#patch-group-tracking-mission-empty .guide-section-content'), null);
+    assert.equal(await editor.$('#patch-group-tracking-mission-empty button'), null);
+    const inlineBadges = await editor.$eval('#story-row-tracking-mission-tracking-bonus', element => {
+        const title = element.querySelector('.guide-row-title strong')!.getBoundingClientRect();
+        return [...element.querySelectorAll('.guide-activity-subtype, .guide-progression-role')].every(badge => Math.abs(badge.getBoundingClientRect().top + badge.getBoundingClientRect().height / 2 - title.top - title.height / 2) < 2);
+    });
+    assert.equal(inlineBadges, true, 'Subtype and role badges should share the title line on desktop.');
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-desktop.png'), fullPage: true });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#story-template-tracking-mission', element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.click(activeEditSwitch);
+    await clickButton(editor, 'Edit');
+    await editor.locator(`${workspace} .editor-group-link`).filter({ hasText: 'Branch Mission' }).click();
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-editor.png') });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval(`${workspace} .section-editor-main`, element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-editor-mobile.png') });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.click(`${workspace} .patch-edit-group:not([hidden]) .group-tracking-toggle:first-child input`);
+    await clickButton(editor, 'Save changes');
+    await editor.waitForSelector('gg-story [role=dialog]', { state: 'hidden' });
+    assert.equal(await editor.$('[aria-label="Complete group: Branch Mission"]'), null);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-a input', input => (input as HTMLInputElement).checked), true);
+    await clickButton(editor, 'Edit');
+    await editor.locator(`${workspace} .editor-group-link`).filter({ hasText: 'Branch Mission' }).click();
+    await editor.click(`${workspace} .patch-edit-group:not([hidden]) .group-tracking-toggle:first-child input`);
+    await clickButton(editor, 'Save changes');
+    await editor.waitForSelector('gg-story [role=dialog]', { state: 'hidden' });
+    await editor.waitForSelector('[aria-label="Complete group: Branch Mission"]:checked:disabled');
+    await editor.waitForSelector('[aria-label="Route complete: Opera House"]:checked');
+    console.log('PASS opt-in group headers, independent completion, alternate routes, empty groups, saved progress and reversible tracking.');
 
     await editor.click('[popovertarget=profile-menu]');
     await Promise.all([

@@ -56,6 +56,28 @@ describe("server calendar recurrence", () => {
 });
 
 describe("dated source extraction", () => {
+    it('cleans broken thumbnail captions even when no article link exists', () => {
+        const source = page(['Event', 'Duration'], [[{
+            text: 'File:Event Repair! Drifting Art.pngRepair! Drifting Art',
+            links: [{ text: 'File:Event Repair! Drifting Art.pngRepair! Drifting Art', title: '', url: 'https://zenless-zone-zero.fandom.com/wiki/Special:Upload?wpDestFile=Event_Repair.png' }],
+        }, cell('November 16, 2026 - November 30, 2026')]]);
+        expect(extractEvents(source, 'Events', now).events).toEqual([
+            expect.objectContaining({ title: 'Repair! Drifting Art', url: source.url }),
+        ]);
+    });
+    it("uses article links rather than file placeholders and removes a displayed rotation date from event titles", () => {
+        const url = 'https://zenless-zone-zero.fandom.com/wiki/The_Final_Callback/2026-11-11';
+        const source = page(['Event', 'Duration'], [[{
+            text: 'File:Event The Final Callback .pngThe Final Callback 2026-11-11',
+            links: [
+                { text: 'File:Event The Final Callback .png', title: '', url: 'https://zenless-zone-zero.fandom.com/wiki/Special:Upload?wpDestFile=Event.png' },
+                { text: 'The Final Callback 2026-11-11', title: '', url },
+            ],
+        }, cell('November 11, 2026 - December 1, 2026')]]);
+        expect(extractEvents(source, 'Events', now).events).toEqual([
+            expect.objectContaining({ title: 'The Final Callback', url, startDate: '2026-11-11', endDate: '2026-12-01' }),
+        ]);
+    });
     it("reads FGO's current duration cards instead of declaring an empty historical table successful", () => {
         const source = {...page(["Event", "Date"], []), sections: [
             {heading: "Current campaign (US)", text: "Duration: November 20, 2026 ~ December 3, 2026 PST", links: [{text: "Current campaign", title: "Current campaign", url: "https://example.com/campaign"}]},
