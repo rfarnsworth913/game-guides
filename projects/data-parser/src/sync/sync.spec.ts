@@ -187,6 +187,19 @@ describe("weekly synchronization", () => {
         expect(report.dynamic).toBe(1);
         expect(report.errors[0]).toContain("1 undated");
     });
+    it('uses configured reset boundaries when a source repeats the same monthly cycle with an exclusive end date', async () => {
+        const source = page(['Event', 'Duration'], [
+            [cell('Imaginarium Theater'), cell('2026-11-01 – 2026-12-01')],
+            [cell('Imaginarium Theater'), cell('2026-12-01 – 2027-01-01')],
+        ]);
+        const report = await new GameSync(GAME_PROFILES[2], config, { read: async url => url.endsWith('/version') ? versions : source, json: vi.fn() }).run(now);
+        const theater = report.events!.filter(event => event.title === 'Imaginarium Theater');
+        expect(theater.filter(event => event.startDate === '2026-11-01')).toHaveLength(1);
+        expect(theater.find(event => event.startDate === '2026-11-01')).toMatchObject({ endDate: '2026-11-30', eventSchedule: { resetHour: 4 } });
+        expect(theater.filter(event => event.startDate === '2026-12-01')).toHaveLength(1);
+        expect(theater.find(event => event.startDate === '2026-12-01')?.endDate).toBe('2026-12-31');
+        expect(report.dynamic).toBe(0);
+    });
     it("has exactly one profile for every config, excludes FFXIV and requires version sources", async () => {
         const folder = new URL("../../config/", import.meta.url);
         const files = (await readdir(folder)).filter(name => name.endsWith(".json"));
