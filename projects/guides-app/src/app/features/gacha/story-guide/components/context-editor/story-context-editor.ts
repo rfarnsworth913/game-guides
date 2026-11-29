@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { Component, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
@@ -11,7 +12,7 @@ import type { Entry } from '../../../../../core/state/workspace.store';
 
 @Component({
     selector: 'gg-story-context-editor',
-    imports: [FormsModule, NgTemplateOutlet, RequirementPicker, StorySubtypeEditor],
+    imports: [SelectDirective, FormsModule, NgTemplateOutlet, RequirementPicker, StorySubtypeEditor],
     templateUrl: "./story-context-editor.html",
     styleUrls: ["./story-context-editor.scss", "./story-context-panels.scss"],
 })

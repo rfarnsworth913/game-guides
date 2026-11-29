@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyContentName } from "@common/quests/story-content-types";
 import { eventStoryProfile } from "@common/events/event-story";
@@ -25,11 +26,10 @@ import { characterStoryProfile } from '@common/characters/character-story';
 import { WORLD_QUEST_GROUP_TYPES } from '@lib/constants/world-quest.constants';
 import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
 import { STORY_GROUP_ICONS, storyGroupIconPreset } from '@lib/constants/story-group-icons.constants';
-import { StoryGroupIcon } from '../../group-icon/story-group-icon';
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge, StoryGroupIcon],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })

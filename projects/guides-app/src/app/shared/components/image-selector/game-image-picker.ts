@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../directives/select/select';
 import { inject, Component, computed, DestroyRef, effect, ElementRef, input, model, signal, viewChild } from '@angular/core';
 import { AuthStore } from "../../../core/auth/auth.store";
 
@@ -13,7 +14,7 @@ import { ImageLibraryService } from './image-library.service';
 
 @Component({
     selector: 'gg-game-image-picker',
-    imports: [FormsModule],
+    imports: [SelectDirective, FormsModule],
     templateUrl: "./game-image-picker.html",
     styleUrls: ["./game-image-picker.scss", "./game-image-preview.scss", "./image-library-card.scss", "./image-library.scss", "./image-library-preview.scss"],
 })

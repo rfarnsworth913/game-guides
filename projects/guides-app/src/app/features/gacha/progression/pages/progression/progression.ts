@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WorkspaceStore } from '../../../../../core/state/workspace.store';
@@ -6,7 +7,7 @@ import type { GameRegistration } from '@lib/types/games.type';
 import { GAMES } from '@lib/constants/workspace.constants';
 import { defaultGameOverview } from '@common/workspace/game-overview';
 
-@Component({ selector: 'gg-progression', imports: [FormsModule], templateUrl: './progression.html', styles: [':host { display: block; }'] })
+@Component({ selector: 'gg-progression', imports: [SelectDirective, FormsModule], templateUrl: './progression.html', styles: [':host { display: block; }'] })
 export class ProgressionPage {
     readonly context = input<GameRegistration>();
     readonly page = input('plans');

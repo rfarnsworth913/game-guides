@@ -17,29 +17,22 @@
     <section class="events-secondary-filters" id="events-secondary-filters" aria-label="Event filters">
         <div class="event-settings-heading"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9Z"/></svg>Filters</h2></div>
         @if (!game()) {
-            <label>Game<select class="events-game-select" aria-label="Filter events by game" [ngModel]="selectedGame()" (ngModelChange)="selectedGame.set($event)">
+            <label>Game<select ggSelect class="events-game-select" aria-label="Filter events by game" [ngModel]="selectedGame()" (ngModelChange)="selectedGame.set($event)">
                 <option value="">All games</option>
                 @for (game of games(); track game.gameId) { <option [value]="game.gameId">{{ game.name }}</option> }
             </select></label>
         }
         @if (!game()) {
             <div class="events-select-field"><span id="events-groups-label">Groups</span>
-            <details #groupPicker class="event-type-filter dropdown" (keydown.escape)="groupPicker.open = false; groupSummary.focus(); $event.stopPropagation()">
-                <summary #groupSummary class="dropdown-toggle" aria-describedby="events-groups-label">{{ selectedGroups().includes('__none__') ? 'No groups' : selectedGroups().length ? selectedGroups().length + ' selected' : 'All groups' }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-                <div class="dropdown-menu" role="group" aria-label="Filter event groups">
-                    <label class="dropdown-item"><input ggCheckbox #allGroups type="checkbox" [checked]="!selectedGroups().length" (change)="selectedGroups.set([]); allGroups.checked = true" />All groups</label>
-                    <hr class="dropdown-divider" />
-                    @for (group of types(); track group) { <label class="dropdown-item"><input ggCheckbox type="checkbox" [checked]="selectedGroups().includes(group)" (change)="toggleGroup(group)" />{{ typeLabel(group) }}</label> }
-                </div>
-            </details>
+            <gg-select ariaLabel="Filter event groups" describedBy="events-groups-label" placeholder="No groups" [options]="groupOptions()" [config]="groupSelectConfig" [ngModel]="groupSelection()" (ngModelChange)="setGroupSelection($event)" />
             </div>
         } @else {
-            <label>Event type<select aria-label="Filter event type" [ngModel]="type()" (ngModelChange)="type.set($event)"><option value="">All types</option>@for (eventType of types(); track eventType) { <option [value]="eventType">{{ typeLabel(eventType) }}</option> }</select></label>
+            <label>Event type<select ggSelect aria-label="Filter event type" [ngModel]="type()" (ngModelChange)="type.set($event)"><option value="">All types</option>@for (eventType of types(); track eventType) { <option [value]="eventType">{{ typeLabel(eventType) }}</option> }</select></label>
         }
-        <label>Date range<select aria-label="Filter events by date range" [ngModel]="period()" (ngModelChange)="selectPeriod($event)">
+        <label>Date range<select ggSelect aria-label="Filter events by date range" [ngModel]="period()" (ngModelChange)="selectPeriod($event)">
             <option value="all">All dates</option><option value="today">Today</option><option value="week">Current week</option><option value="next-7-days">Next 7 days</option><option value="month">Current month</option><option value="next-month">Next month</option><option value="year">Current year</option>
         </select></label>
-        <label>Status<select aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">All events</option><option value="not-expired">Hide expired</option><option value="active">Active only</option></select></label>
+        <label>Status<select ggSelect aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">All events</option><option value="not-expired">Hide expired</option><option value="active">Active only</option></select></label>
         <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="showCompleted()" (ngModelChange)="showCompleted.set($event)" />Show completed</label>
     </section>
     <section class="events-secondary-filters events-scheduling-settings" id="events-scheduling-settings" aria-label="Scheduling settings">
@@ -105,7 +98,7 @@
             <div class="event-list-layout">
             <section class="event-list-main" aria-label="Events by game">
                 <div class="event-list-controls">
-                    <label>Sort:<select aria-label="Sort event groups" [ngModel]="listSort()" (ngModelChange)="listSort.set($event)"><option value="game">Game (A–Z)</option><option value="deadline">Next deadline</option></select></label>
+                    <label>Sort:<select ggSelect aria-label="Sort event groups" [ngModel]="listSort()" (ngModelChange)="listSort.set($event)"><option value="game">Game (A–Z)</option><option value="deadline">Next deadline</option></select></label>
                     <div class="event-list-tools"><button type="button" aria-controls="events-controls" [attr.aria-expanded]="controlsOpen()" (click)="setControlsOpen(!controlsOpen())">Scheduling</button><button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button><button type="button" (click)="expandGroups()">Expand All</button><button type="button" (click)="collapseGroups()">Collapse All</button></div>
                 </div>
                 <div class="event-list-planning">
@@ -170,7 +163,7 @@
     <button type="button" class="event-panel-backdrop" aria-label="Close backlog" (click)="backlogOpen.set(false)"></button>
     <aside class="event-backlog" role="dialog" aria-modal="true" aria-labelledby="event-backlog-title" [attr.inert]="completionConfirmation() ? '' : null" ggDialogFocus (keydown.escape)="backlogOpen.set(false); $event.stopPropagation()">
         <div class="event-panel-heading"><h2 id="event-backlog-title">Unscheduled events <small>{{ backlog().length }}</small></h2><button type="button" aria-label="Close backlog" (click)="backlogOpen.set(false)">&times;</button></div>
-        <label class="event-backlog-sort">Sort by<select [ngModel]="backlogSort()" (ngModelChange)="backlogSort.set($event)"><option value="deadline">Deadline</option><option value="game">Game</option><option value="completion">Completion</option></select></label>
+        <label class="event-backlog-sort">Sort by<select ggSelect [ngModel]="backlogSort()" (ngModelChange)="backlogSort.set($event)"><option value="deadline">Deadline</option><option value="game">Game</option><option value="completion">Completion</option></select></label>
         @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
         @if (balanceEnabled()) {<p class="events-help">Unscheduled tasks across the planning window. The display date range does not hide Backlog items.</p>}
         <div class="event-list" role="list">@for (entry of backlog(); track eventKey(entry)) {

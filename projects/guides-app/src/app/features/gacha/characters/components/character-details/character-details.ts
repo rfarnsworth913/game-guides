@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import {Component, input, output, inject, OnInit, ElementRef} from '@angular/core';
 import {FormsModule} from '@angular/forms';
@@ -23,7 +24,7 @@ import {storyImageUrl} from '@common/quests/story-template';
 type EquipmentCopy = {item:Entry;instance:EquipmentInstance};
 @Component({
     selector:'gg-character-details',
-    imports:[CheckboxDirective, FormsModule,RouterLink,DialogFocusDirective,CharacterTrackEditor,CharacterResources,FarmingMaterialTile],
+    imports:[SelectDirective, CheckboxDirective, FormsModule,RouterLink,DialogFocusDirective,CharacterTrackEditor,CharacterResources,FarmingMaterialTile],
     templateUrl:'./character-details.html',
     styleUrls:['./character-details-shell.scss','./character-details-header.scss','./character-details-header-actions.scss','./character-details-header-facts.scss','./character-details.scss','./character-details-fields.scss'],
     host:{'(document:click)':'dismissHeaderMenu($event)'},

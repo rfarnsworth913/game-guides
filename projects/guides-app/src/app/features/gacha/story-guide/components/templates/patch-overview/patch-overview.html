@@ -62,7 +62,7 @@
     }
     @if (eventTemplate()) {
         <fieldset><legend>Event Details</legend>
-            <label>Shared Event<select [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
+            <label>Shared Event<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
                 <option value="" [disabled]="!!entry().eventId">Create an event from this section on save</option>
                 @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.startDate) { ({{ event.startDate | date: 'MMM d, y' }}) }</option> }
             </select></label>
@@ -76,7 +76,7 @@
     @if (entry().category === 'character-information') {
         <fieldset>
             <legend>Character Full Art</legend>
-            <label>Shared Character<select [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
+            <label>Shared Character<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
                 <option value="" [disabled]="!!entry().characterId">Create a character from this section on save</option>
                 @for (character of availableCharacters(); track character.id) { <option [value]="character.id">{{ character.name }}</option> }
             </select></label>
@@ -164,11 +164,11 @@
                     [ngModelOptions]="standalone" [ngModel]="group.mainQuest?.content ?? group.title" (ngModelChange)="isQuestGroup(group) ? setMainQuestTitle(group, $event) : group.title = $event" [placeholder]="isQuestGroup(group) ? 'e.g. Everwinter Without Mercy' : 'e.g. Related Cutscenes'" /></label>
                 <label class="group-default-patch">Default Patch<input [ngModelOptions]="standalone" [(ngModel)]="group.defaultPatch" placeholder="e.g. 1.1" [attr.list]="patchListId" /></label>
                 @if (entry().category === 'world-quests') {
-                    <label>Group Type<select [ngModelOptions]="standalone" [ngModel]="group.worldQuestMode || 'region'" (ngModelChange)="group.worldQuestMode = $event">
+                    <label>Group Type<select ggSelect [ngModelOptions]="standalone" [ngModel]="group.worldQuestMode || 'region'" (ngModelChange)="group.worldQuestMode = $event">
                         @for (type of worldGroupTypes; track type.id) { <option [value]="type.id">{{ type.label }}</option> }
                     </select></label>
                 }
-                <label class="group-icon-field">Group Icon<div class="group-icon-select"><gg-story-group-icon [value]="group.icon || ''" /><select aria-label="Group Icon" [ngModelOptions]="standalone" [ngModel]="group.icon || ''" (ngModelChange)="group.icon = $event"><option value="">Default</option>@if (group.icon && !groupIconPreset(group.icon)) { <option [value]="group.icon">Current custom icon</option> }@for (icon of groupIconPresets; track icon.id) { <option [value]="'preset:' + icon.id">{{ icon.label }}</option> }</select></div></label>
+                <label class="group-icon-field">Group Icon<div class="group-icon-select"><select ggSelect aria-label="Group Icon" [ngModelOptions]="standalone" [ngModel]="group.icon || ''" (ngModelChange)="group.icon = $event"><option value="">Default</option>@if (group.icon && !groupIconPreset(group.icon)) { <option [attr.data-icon]="group.icon" [value]="group.icon">Current custom icon</option> }@for (icon of groupIconPresets; track icon.id) { <option [attr.data-icon-path]="icon.paths.join(' ')" [value]="'preset:' + icon.id">{{ icon.label }}</option> }</select></div></label>
             </div>
             <div class="group-header-tracking-settings">
                 <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.trackHeaderCompletion || false" (ngModelChange)="setHeaderTracking(group, $event)" />Track group header completion</label>
@@ -190,7 +190,7 @@
                             <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="route.trackHeaderCompletion || false" (ngModelChange)="setRouteTracking(route, $event)" />Track route header completion</label>
                             @if (route.trackHeaderCompletion && route.headerTask; as routeTask) {
                                 <div class="header-task-fields">
-                                    <label>Completion Behavior<select [ngModelOptions]="standalone" [ngModel]="route.headerCompletion || 'manual'" (ngModelChange)="route.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
+                                    <label>Completion Behavior<select ggSelect [ngModelOptions]="standalone" [ngModel]="route.headerCompletion || 'manual'" (ngModelChange)="route.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
                                     <gg-story-subtype-editor [context]="rowContext(routeTask)" />
                                     <label>Header Patch<input [ngModelOptions]="standalone" [(ngModel)]="routeTask.patch" [attr.list]="patchListId" [placeholder]="group.defaultPatch || 'Optional version'" /></label>
                                 </div>
@@ -205,7 +205,7 @@
                 }
                 @if (group.trackHeaderCompletion && group.headerTask; as task) {
                     <div class="header-task-fields">
-                        <label>Completion Behavior<select [ngModelOptions]="standalone" [ngModel]="group.headerCompletion || 'manual'" (ngModelChange)="group.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
+                        <label>Completion Behavior<select ggSelect [ngModelOptions]="standalone" [ngModel]="group.headerCompletion || 'manual'" (ngModelChange)="group.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
                         <gg-story-subtype-editor [context]="rowContext(task)" />
                         <label>Header Patch<input [ngModelOptions]="standalone" [(ngModel)]="task.patch" [attr.list]="patchListId" [placeholder]="group.defaultPatch || 'Optional version'" /></label>
                     </div>
@@ -223,7 +223,7 @@
                 <p class="guide-help">Use secondary headings to group objectives. Default Patch only prefills new rows; each objective keeps its own release version.</p>
                 <details class="guide-context-editor guide-membership-editor">
                     <summary>Include existing objectives</summary>
-                    <label>Additional objectives from this guide<select multiple [ngModelOptions]="standalone" [ngModel]="group.objectiveIds || []" (ngModelChange)="group.objectiveIds = $event">
+                    <label>Additional objectives from this guide<select ggSelect multiple [ngModelOptions]="standalone" [ngModel]="group.objectiveIds || []" (ngModelChange)="group.objectiveIds = $event">
                         @for (objective of data().rows; track objective.id) {
                             @if ((!objective.rowType || objective.rowType === 'quest') && objective.groupId !== group.id) { <option [value]="objective.id">{{ objective.content }}</option> }
                         }
@@ -300,9 +300,9 @@
                             <label>Patch<input [attr.name]="'patch-' + row.id" [attr.list]="patchListId" [ngModelOptions]="standalone" [(ngModel)]="row.patch" placeholder="e.g. 1.1" /></label>
                         </div>
                         @if (rowGroupTracked(row)) {
-                            <label>Progression Role<select [ngModelOptions]="standalone" [ngModel]="row.progressionRole || ''" (ngModelChange)="row.progressionRole = $event || undefined"><option value="">Default (existing behavior)</option><option value="optional">Optional</option><option value="required">Required</option><option value="alternative">Required alternative</option><option value="untracked">Untracked</option></select></label>
+                            <label>Progression Role<select ggSelect [ngModelOptions]="standalone" [ngModel]="row.progressionRole || ''" (ngModelChange)="row.progressionRole = $event || undefined"><option value="">Default (existing behavior)</option><option value="optional">Optional</option><option value="required">Required</option><option value="alternative">Required alternative</option><option value="untracked">Untracked</option></select></label>
                             @if (routeGroup(row)?.routesEnabled) {
-                                <label>Route<select [ngModelOptions]="standalone" [ngModel]="assignedRoute(row)" (ngModelChange)="assignRoute(row, $event)"><option value="">Shared / outside routes</option>@for (route of routeGroup(row)?.routes; track route.id) { <option [value]="route.id">{{ route.title }}</option> }</select></label>
+                                <label>Route<select ggSelect [ngModelOptions]="standalone" [ngModel]="assignedRoute(row)" (ngModelChange)="assignRoute(row, $event)"><option value="">Shared / outside routes</option>@for (route of routeGroup(row)?.routes; track route.id) { <option [value]="route.id">{{ route.title }}</option> }</select></label>
                             }
                             <p class="editor-settings-help">Required alternatives form one choice within this group. Optional rows count toward total completion, but do not block story progression. Untracked rows have no checkbox.</p>
                         }

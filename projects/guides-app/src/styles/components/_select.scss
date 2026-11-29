@@ -1,0 +1,18 @@
+// The native value accessor is retained for existing forms; only gg-select is presented.
+select.gg-select-native {
+    position: fixed !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+gg-select.gg-select-adapter { display: block; min-width: 0; }
+.toolbar > gg-select.gg-select-adapter { width: 160px; flex: 0 1 160px; }
+.character-browse-toolbar > gg-select.gg-select-adapter { width: 190px; flex: 0 1 190px; }
+.character-pagination gg-select.gg-select-adapter { width: 100px; }
+.farm-toolbar > gg-select.gg-select-adapter, .farm-filters > gg-select.gg-select-adapter { width: auto; min-width: 140px; }

@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, inject, input, output, signal, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +18,7 @@ import {parseInventoryCounts} from '../../models/inventory-counts';
 
 @Component({
     selector: 'gg-inventory',
-    imports: [CheckboxDirective, FormsModule, DialogFocusDirective, GameRulesEditor, NgTemplateOutlet],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, GameRulesEditor, NgTemplateOutlet],
     templateUrl: "./inventory.html",
     styleUrls: ["./inventory.scss", './inventory-materials.scss', './inventory-cards.scss', './inventory-header.scss'],
     host: {'(document:click)':'dismissSettings($event)'},

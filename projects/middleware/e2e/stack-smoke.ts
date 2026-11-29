@@ -388,11 +388,14 @@ try {
         const input = element as HTMLInputElement; input.value = 'E2E Saved Media'; input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     const groupSettings = `${workspace} .patch-edit-group:not([hidden]) .group-settings-body`;
-    await editor.selectOption(`${groupSettings} select[aria-label="Group Icon"]`, 'preset:star');
+    await editor.getByRole('combobox', { name: 'Group Icon', exact: true }).click();
+    await editor.getByRole('option', { name: 'Events', exact: true }).click();
+    await editor.waitForFunction(() => document.querySelector('.group-icon-select gg-select [role=combobox]')?.getAttribute('aria-expanded') === 'false');
+    assert.equal(await editor.$eval(`${groupSettings} select[aria-label="Group Icon"]`, element => (element as HTMLSelectElement).value), 'preset:star');
     const groupAlignment = await editor.$eval(groupSettings, element => {
         const name = element.querySelector('input[name^=groupTitle-]')!.getBoundingClientRect();
         const patch = element.querySelector('.group-default-patch input')!.getBoundingClientRect();
-        const icon = element.querySelector('select[aria-label="Group Icon"]')!.getBoundingClientRect();
+        const icon = element.querySelector('.group-icon-select gg-select')!.getBoundingClientRect();
         return { name: name.top, patch: patch.top, icon: icon.top, nameRight: name.right, patchLeft: patch.left, patchRight: patch.right, iconLeft: icon.left };
     });
     assert.ok(Math.abs(groupAlignment.name - groupAlignment.patch) < 2 && Math.abs(groupAlignment.name - groupAlignment.icon) < 2);
@@ -499,6 +502,13 @@ try {
     await editor.waitForSelector('.navigation-group-banner .game-image-dialog[open] .library-categories');
     await editor.locator('.navigation-group-banner .library-categories button').filter({ hasText: 'All' }).click();
     await editor.waitForSelector('.navigation-group-banner .image-library .image-select');
+    // CDK's popover must remain clickable above a native image-library dialog.
+    await editor.locator('.navigation-group-banner .library-sort gg-select button[role=combobox]').click();
+    await editor.getByRole('option', { name: 'Newest first', exact: true }).click();
+    assert.equal(await editor.$eval('.navigation-group-banner .library-sort select', element => (element as HTMLSelectElement).value), 'newest');
+    await editor.locator('.navigation-group-banner .library-sort gg-select button[role=combobox]').click();
+    await editor.keyboard.press('Home'); await editor.keyboard.press('Enter');
+    assert.equal(await editor.$eval('.navigation-group-banner .library-sort select', element => (element as HTMLSelectElement).value), 'name-asc');
     await editor.locator('.navigation-group-banner .image-preview-action').first().click();
     await editor.waitForSelector('.library-image-preview[open] .library-full-image');
     await editor.screenshot({ path: join(artifacts, 'image-library-preview.png') });
@@ -951,8 +961,22 @@ try {
     await editor.screenshot({ path: join(artifacts, 'event-groups-completed-desktop.png'), fullPage: true });
     await clickButton(editor, 'Show all events', 'gg-events');
     await clickButton(editor, 'Calendar', 'gg-events');
-    await editor.selectOption('[aria-label="Filter events by game"]', 'hsr');
-    assert.equal(await editor.$eval('[aria-label="Filter events by game"]', element => (element as HTMLSelectElement).value), 'hsr');
+
+    const eventGroupsSelect = editor.getByRole('combobox', { name: 'Filter event groups', exact: true });
+    await eventGroupsSelect.click();
+    const firstTypeLabel = (await editor.getByRole('option').first().locator('.select-option-copy > span').innerText()).trim();
+    await editor.getByRole('combobox', { name: 'Search event types...', exact: true }).fill(firstTypeLabel);
+    const eventTypeOption = editor.getByRole('option', { name: firstTypeLabel, exact: true });
+    const eventTypeSelected = await eventTypeOption.getAttribute('aria-selected');
+    await eventTypeOption.click();
+    assert.equal(await eventGroupsSelect.getAttribute('aria-expanded'), 'true');
+    await editor.waitForFunction(selected => document.querySelector('.select-option')?.getAttribute('aria-selected') !== selected, eventTypeSelected);
+    await eventTypeOption.click();
+    await editor.click('gg-events .events-search input');
+    await editor.waitForFunction(() => document.querySelector('gg-select [aria-label="Filter event groups"]')?.getAttribute('aria-expanded') === 'false');
+    console.log('PASS shared select: icon presets, keyboard selection, native dialog overlay, searchable multi-select and outside-click dismissal.');
+    await editor.selectOption('select[aria-label="Filter events by game"]', 'hsr');
+    assert.equal(await editor.$eval('select[aria-label="Filter events by game"]', element => (element as HTMLSelectElement).value), 'hsr');
     assert.ok(await editor.$('gg-workspace-sidebar a[href="/events"].active'));
     await editor.setViewportSize({ width: 390, height: 844 });
     assert.equal(await editor.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -1466,7 +1490,7 @@ try {
     await editor.selectOption('gg-game-manager [name=game-visibility]', 'public');
     await clickButton(editor, 'Overview', 'gg-game-manager');
     await clickButton(editor, 'Features', 'gg-game-manager');
-    await editor.locator('gg-game-manager [aria-label="Events Visibility"]').selectOption('editors');
+    await editor.locator('gg-game-manager select[aria-label="Events Visibility"]').selectOption('editors');
     await clickButton(editor, 'Save Changes', 'gg-game-manager');
     await editor.waitForSelector('gg-game-manager .game-registry-list');
     assert.equal((await api(`/api/games/${customId}/workspace?feature=events`, playerToken)).status, 403);

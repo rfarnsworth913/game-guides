@@ -274,7 +274,7 @@
                     }
                     <div class="section-overview-identity">
                     <label
-                        >Content Template<select
+                        >Content Template<select ggSelect
                             name="topic"
                             #templateSelect
                             required
@@ -291,7 +291,7 @@
                         </select></label
                     >
                     <label
-                        >Navigation Category<select name="section" required [(ngModel)]="entry.storySection">
+                        >Navigation Category<select ggSelect name="section" required [(ngModel)]="entry.storySection">
                             @for (section of sections(); track section.id) {
                                 <option [value]="section.id">{{ section.name }}</option>
                             }

@@ -72,7 +72,7 @@
                             <section class="details-equipment-slot"><h4>{{slot.label}}</h4>
                                 @for (position of positions(slot); track position) {
                                     @let currentId = build.gear[slot.id]?.[position] ?? '';
-                                    <label class="details-equipment-selector">{{slot.label}} {{slot.limit > 1 ? position + 1 : ''}}<select [ngModel]="currentId" (ngModelChange)="assign(slot,position,$event)" [disabled]="busy() || (!build.owned && !currentId)">
+                                    <label class="details-equipment-selector">{{slot.label}} {{slot.limit > 1 ? position + 1 : ''}}<select ggSelect [ngModel]="currentId" (ngModelChange)="assign(slot,position,$event)" [disabled]="busy() || (!build.owned && !currentId)">
                                         <option value="">Unequipped</option>
                                         @if (currentId && !copy(currentId)) { <option [value]="currentId">{{currentId}} (saved legacy item)</option> }
                                         @for (item of compatible(slot); track item.id) {

@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { afterNextRender, Component, ElementRef, inject, Injector, input, OnInit, output, signal, viewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
@@ -13,7 +14,7 @@ type EditorTab = 'overview' | 'features' | 'advanced';
 
 @Component({
     selector: 'gg-game-manager',
-    imports: [CheckboxDirective, FormsModule, DialogFocusDirective, GameImagePicker],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, GameImagePicker],
     templateUrl: './game-manager.html',
     styleUrl: './game-manager.scss',
 })

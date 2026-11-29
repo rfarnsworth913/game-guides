@@ -1,5 +1,8 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { SelectComponent } from '../../../../../shared/components/select/select';
+import type { SelectConfig, SelectOption } from '../../../../../shared/components/select/select.models';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
-import { Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
@@ -19,7 +22,7 @@ const EVENT_GROUPS_KEY = 'gg-events-groups-v1';
 
 @Component({
     selector: 'gg-events',
-    imports: [CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective],
+    imports: [SelectComponent, SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective],
     templateUrl: "./events.html",
     styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss', './event-controls.scss'],
     host: { '(document:click)': 'closeGroups($event)' },
@@ -29,7 +32,6 @@ export class Events {
     readonly game = input('');
     readonly selectedGame = signal('');
     readonly selectedGroups = signal<string[]>(this.readGroups());
-    private readonly groupPicker = viewChild<ElementRef<HTMLDetailsElement>>('groupPicker');
     private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
     readonly edit = output<Entry>();
     readonly remove = output<Entry>();
@@ -81,6 +83,16 @@ export class Events {
             return completed === globalThis.undefined ? entry : { ...entry, ...setEventCompletion(entry, completed, entry) };
         }));
     readonly types = computed(() => [...new Set(this.entries().map(eventType))].sort((a, b) => eventTypeLabel(a).localeCompare(eventTypeLabel(b))));
+    readonly groupSelectConfig: SelectConfig = { multiple: true, searchable: true, selectAll: true, clearable: true, groupSelection: true, selectionLabel: 'event types', searchPlaceholder: 'Search event types...' };
+    readonly groupOptions = computed<SelectOption<string>[]>(() => this.types().map(type => ({
+        value: type, label: eventTypeLabel(type), icon: { path: this.typeIcon(type) },
+        group: ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(type) ? 'Recurring' : ['permanent', 'end-game', 'story'].includes(type) ? 'Permanent' : 'Limited-time',
+    })).sort((a, b) => a.group!.localeCompare(b.group!) || a.label.localeCompare(b.label)));
+    readonly groupSelection = computed(() => this.selectedGroups().length ? this.selectedGroups().filter(group => group !== '__none__') : this.types());
+    setGroupSelection(value: string[] | string | null): void {
+        const selected = Array.isArray(value) ? value : value ? [value] : [];
+        this.selectedGroups.set(selected.length === this.types().length ? [] : selected.length ? selected : ['__none__']);
+    }
     readonly viewCandidates = computed(() => this.entries().filter(entry =>
         (!this.selectedGame() || entry.game === this.selectedGame()) &&
         (this.status() === 'all' || (this.status() === 'active' ? eventStatus(entry, this.now()) === 'Active' : eventStatus(entry, this.now()) !== 'Ended')) &&
@@ -301,8 +313,6 @@ export class Events {
         this.month.set(new Date(anchor.getFullYear(), anchor.getMonth(), 1));
     }
     closeGroups(event: MouseEvent): void {
-        const picker = this.groupPicker()?.nativeElement;
-        if (picker?.open && !event.composedPath().includes(picker)) {picker.open = false;}
         for (const menu of this.hostElement.nativeElement.querySelectorAll<HTMLDetailsElement>('.event-admin-actions[open], .event-schedule-actions[open]')) {
             if (!event.composedPath().includes(menu)) {menu.open = false;}
         }

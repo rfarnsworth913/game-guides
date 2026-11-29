@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, DestroyRef, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,7 @@ import {
 
 @Component({
     selector: 'gg-farming',
-    imports: [CheckboxDirective,
+    imports: [SelectDirective, CheckboxDirective,
         FormsModule,
         RouterLink,
         DialogFocusDirective,

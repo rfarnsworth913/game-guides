@@ -266,7 +266,7 @@
                     </label>
                 } @else {
                     <label
-                        >Category<select name="category" [(ngModel)]="entry.category" required>
+                        >Category<select ggSelect name="category" [(ngModel)]="entry.category" required>
                             @for (category of categories(); track category.id) {
                                 <option [value]="category.id">{{ category.name }}</option>
                             }

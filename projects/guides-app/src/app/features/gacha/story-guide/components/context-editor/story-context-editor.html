@@ -7,7 +7,7 @@
     @if (!row()) {
     @if (showAvailabilityFields()) {
     <div class="patch-fields">
-        <label>Availability<select [ngModelOptions]="standalone" [(ngModel)]="context().availability">
+        <label>Availability<select ggSelect [ngModelOptions]="standalone" [(ngModel)]="context().availability">
             <option [ngValue]="undefined">Not specified</option>
             @for (availability of availabilities; track availability) { <option [value]="availability">{{ availability }}</option> }
         </select></label>
@@ -41,18 +41,18 @@
 <ng-template #requirementsFields>
     <p class="guide-help">Enter plain-text requirements. Linking existing content is optional.</p>
     @if (worldQuest() && row()) {
-        <label>Prerequisite status<select [ngModelOptions]="standalone" [ngModel]="requirementStatus()" (ngModelChange)="setRequirementStatus($event)">
+        <label>Prerequisite status<select ggSelect [ngModelOptions]="standalone" [ngModel]="requirementStatus()" (ngModelChange)="setRequirementStatus($event)">
             <option value="unknown">Requirements not documented</option>
             <option value="none">No prerequisites (verified)</option>
             <option value="documented">Documented prerequisites</option>
         </select></label>
         @if (requirementStatus() === 'documented') {
-            <label>Conditions<select [ngModelOptions]="standalone" [ngModel]="context().requirementsOperator || 'allOf'" (ngModelChange)="context().requirementsOperator = $event">
+            <label>Conditions<select ggSelect [ngModelOptions]="standalone" [ngModel]="context().requirementsOperator || 'allOf'" (ngModelChange)="context().requirementsOperator = $event">
                 <option value="allOf">Meet all requirements</option><option value="anyOf">Meet any requirement</option>
             </select></label>
             @for (gate of prerequisites(); track $index; let index = $index) {
                 <div class="guide-requirement-editor">
-                    <label>Type<select [ngModelOptions]="standalone" [ngModel]="gate.type" (ngModelChange)="setPrerequisite(index, 'type', $event)">
+                    <label>Type<select ggSelect [ngModelOptions]="standalone" [ngModel]="gate.type" (ngModelChange)="setPrerequisite(index, 'type', $event)">
                         @for (type of gateTypes; track type) { <option [value]="type">{{ type }}</option> }
                     </select></label>
                     <label>Description<textarea rows="1" placeholder="e.g. Reach Adventure Rank 25" [ngModelOptions]="standalone" [ngModel]="gate.text" (ngModelChange)="setPrerequisite(index, 'text', $event)"></textarea></label>
@@ -68,7 +68,7 @@
     @if (worldQuest() && row() && context().requirements?.length) { <p class="guide-help">Additional requirements</p> }
     @for (requirement of context().requirements; track $index; let index = $index) {
         <div class="guide-requirement-editor">
-            <label>Type<select [ngModelOptions]="standalone" [(ngModel)]="requirement.type">
+            <label>Type<select ggSelect [ngModelOptions]="standalone" [(ngModel)]="requirement.type">
                 @for (type of requirementTypes; track type) { <option [value]="type">{{ type }}</option> }
             </select></label>
             <label>Description<textarea rows="1" placeholder="e.g. Reach Adventure Rank 25" [ngModelOptions]="standalone" [(ngModel)]="requirement.text"></textarea></label>

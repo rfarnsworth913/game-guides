@@ -45,6 +45,7 @@
   "type": "module",
   "packageManager": "npm@10.8.2",
   "dependencies": {
+    "@angular/cdk": "22.1.7",
     "@angular/common": "22.1.7",
     "@angular/compiler": "22.1.7",
     "@angular/core": "22.1.7",

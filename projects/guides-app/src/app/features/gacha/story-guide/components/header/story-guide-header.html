@@ -16,7 +16,7 @@
                 </button>
             }
         </div>
-        <label class="mobile-region-select"><span class="sr-only">Story region</span><select aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
+        <label class="mobile-region-select"><span class="sr-only">Story region</span><select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
             @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
         </select></label>
         @if (editing()) { <button type="button" class="add-region" [disabled]="busy()" (click)="addRegion.emit()">+ Add section</button> }
@@ -47,7 +47,7 @@
 <div class="compact-toolbar-slot">
     <div #toolbar class="story-sticky-header compact-story-toolbar" [class.visible]="compact()" [class.search-open]="mobileSearch()" [inert]="!compact()" [attr.aria-hidden]="!compact() ? 'true' : null">
         <label class="compact-region"><ng-container *ngTemplateOutlet="regionIcon; context: { $implicit: region() }" /><span class="sr-only">Story region</span>
-            <select aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
+            <select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
                 @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
             </select>
         </label>

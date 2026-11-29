@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, HostListener, inject, input, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
@@ -7,7 +8,7 @@ import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store
 
 @Component({
     selector: 'gg-achievements',
-    imports: [CheckboxDirective, FormsModule, DialogFocusDirective, NgTemplateOutlet],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, NgTemplateOutlet],
     templateUrl: "./achievements.html",
 })
 export class Achievements {

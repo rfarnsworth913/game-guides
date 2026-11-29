@@ -126,3 +126,7 @@ Middleware is organized into `src/app`, `src/config`, `src/core`, and domain-spe
 See [legacy-code.md](legacy-code.md) for retained compatibility code and removal conditions. Uploaded-image storage is unchanged by this refactor.
 
 Production build budgets use a 650 kB initial warning limit (1 MB error) and an 8 kB per-style warning limit (10 kB error). These reflect the current Angular/Auth0 runtime and existing complex feature styles, rather than the former small-app baseline. Compiler diagnostics remain enabled. Shared quest-row selectors use `:is()` to avoid emitting repeated style rules for each supported template.
+
+## Shared selection controls
+
+Use `SelectComponent` (`gg-select`) for new selection fields and filters. Existing native selects use `SelectDirective` (`ggSelect`) to render that same component while retaining their current Angular form bindings. Keep action menus separate. See [shared-select.md](shared-select.md) for configuration, accessibility, typed options, and migration details.

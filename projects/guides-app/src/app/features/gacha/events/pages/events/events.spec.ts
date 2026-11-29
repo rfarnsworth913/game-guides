@@ -1,3 +1,5 @@
+import { By } from '@angular/platform-browser';
+import { SelectComponent } from '../../../../../shared/components/select/select';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { Events } from "./events";
@@ -309,36 +311,31 @@ describe('Event tracking', () => {
         component.search.set(''); await component.toggle(event); component.showCompleted.set(false); fixture.detectChanges();
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(0);
     });
-    it('combines multiple global event groups and keeps the dropdown open until dismissed', () => {
+    it('combines multiple global event groups and keeps the shared dropdown open until dismissed', () => {
         const { fixture, root } = setup();
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
-        const picker = root.querySelector<HTMLDetailsElement>('details.event-type-filter')!;
-        const options = [...picker.querySelectorAll<HTMLLabelElement>('.dropdown-item')];
-        const input = (name: string) => options.find(option => option.textContent?.trim() === name)!.querySelector<HTMLInputElement>('input')!;
-        picker.open = true;
-        input('Daily').click(); fixture.detectChanges();
+        const picker = fixture.debugElement.queryAll(By.directive(SelectComponent)).map(node => node.componentInstance as SelectComponent<string>).find(select => select.ariaLabel() === 'Filter event groups')!;
+        picker.open(); fixture.detectChanges(); picker.clear(); fixture.detectChanges();
+        const choose = (value: string) => { picker.choose(picker.options().find(option => option.value === value)!); fixture.detectChanges(); };
+        choose('daily');
         expect(component.selectedGroups()).toEqual(['daily']);
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(0);
         expect(component.backlog().map(entry => entry.id)).toContain('daily');
-        expect(picker.open).toBe(true);
-        input('Limited-time').click(); fixture.detectChanges();
-        expect(component.selectedGroups()).toEqual(['daily', 'temporary']);
+        expect(picker.opened()).toBe(true);
+        choose('temporary');
+        expect(component.selectedGroups()).toEqual([]);
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(10);
         component.view.set('list'); component.selectedGame.set('hsr'); fixture.detectChanges();
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        input('Limited-time').click(); fixture.detectChanges();
-        expect(root.querySelectorAll('.event-row')).toHaveLength(0);
-        input('All groups').click(); fixture.detectChanges();
+        choose('temporary'); expect(root.querySelectorAll('.event-row')).toHaveLength(0);
+        picker.query.set(''); picker.selectShown(); fixture.detectChanges();
         expect(component.selectedGroups()).toEqual([]);
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        document.body.click();
-        expect(picker.open).toBe(false);
-        picker.open = true;
-        picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-        expect(picker.open).toBe(false);
-        expect(root.querySelector('.event-type-tabs')).toBeNull();
+        document.body.click(); expect(picker.opened()).toBe(false);
+        picker.open(); fixture.detectChanges(); picker.keydown(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(picker.opened()).toBe(false); expect(root.querySelector('.event-type-tabs')).toBeNull();
     });
     it('hides expired events or shows only active events in both views and responds as time advances', () => {
         const { fixture, store, root } = setup();

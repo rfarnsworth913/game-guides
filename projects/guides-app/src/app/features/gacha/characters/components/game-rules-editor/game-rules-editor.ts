@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, input, output, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +13,7 @@ import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 
 @Component({
     selector: 'gg-game-rules-editor',
-    imports: [CheckboxDirective, FormsModule, DialogFocusDirective, InventoryRulesEditor],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, InventoryRulesEditor],
     templateUrl: './game-rules-editor.html',
     // These are the actual Story Guide editor styles, shared without changing its rendering.
     styleUrls: [

@@ -165,7 +165,7 @@
             More filters
         </button>
         <label
-            >Requirements<select
+            >Requirements<select ggSelect
                 [ngModel]="prefs().mode"
                 (ngModelChange)="setPrefs({ mode: $event })"
             >
@@ -173,7 +173,7 @@
                 <option value="plans">Saved material plans</option>
             </select></label
         >
-        <select
+        <select ggSelect
             aria-label="Sort farming groups"
             [ngModel]="prefs().sort"
             (ngModelChange)="setPrefs({ sort: $event })"
@@ -187,7 +187,7 @@
         </select>
         @if (config().servers.length) {
             <label
-                >Game server<select
+                >Game server<select ggSelect
                     [ngModel]="server()?.id ?? ''"
                     (ngModelChange)="setPrefs({ server: $event })"
                 >
@@ -202,7 +202,7 @@
     @if (filtersOpen()) {
         <div class="farm-filters">
             <label
-                >Region<select
+                >Region<select ggSelect
                     [ngModel]="prefs().region"
                     (ngModelChange)="setPrefs({ region: $event })"
                 >
@@ -212,7 +212,7 @@
                     }
                 </select></label
             ><label
-                >Rarity<select
+                >Rarity<select ggSelect
                     [ngModel]="prefs().rarity"
                     (ngModelChange)="setPrefs({ rarity: $event })"
                 >

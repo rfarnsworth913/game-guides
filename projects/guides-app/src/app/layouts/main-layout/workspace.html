@@ -195,7 +195,7 @@
                         maxlength="150"
                         autofocus /></label
                 ><label
-                    >Game<select
+                    >Game<select ggSelect
                         name="game"
                         [(ngModel)]="e.game"
                         (ngModelChange)="changeEditorGame()"
@@ -218,7 +218,7 @@
                                 [(ngModel)]="e.quantity" /></label>
                         }
                         <label
-                            >Rarity<select name="rarity" [(ngModel)]="e.rarity">
+                            >Rarity<select ggSelect name="rarity" [(ngModel)]="e.rarity">
                                 @for (r of [1, 2, 3, 4, 5, 6]; track r) {
                                     <option [ngValue]="r">{{ r }} stars</option>
                                 }
@@ -231,7 +231,7 @@
                     /></label>
                 }
                 @if (e.kind === 'events') {
-                    <label>Event type<select name="eventType" [(ngModel)]="e.eventType">
+                    <label>Event type<select ggSelect name="eventType" [(ngModel)]="e.eventType">
                         <option value="">Other</option>
                         @for (type of eventTypes; track type) { <option [value]="type">{{ type }}</option> }
                     </select></label>
@@ -261,7 +261,7 @@
                     <label>Stack limit (optional)<input name="maxStack" type="number" min="1" max="1000000000" step="1" [ngModel]="e.maxStack" (ngModelChange)="setMaxStack($event)" /></label>
                     <label>Item reference URL (optional)<input name="itemUrl" type="url" [(ngModel)]="e.wikiUrl" placeholder="https://" /></label>
                     <label
-                        >Farming availability<select name="day" [(ngModel)]="e.day">
+                        >Farming availability<select ggSelect name="day" [(ngModel)]="e.day">
                             @for (day of days; track day) {
                                 <option>{{ day }}</option>
                             }
@@ -278,7 +278,7 @@
                                 required
                                 [(ngModel)]="e.order" /></label
                         ><label
-                            >Priority<select name="category" [(ngModel)]="e.category">
+                            >Priority<select ggSelect name="category" [(ngModel)]="e.category">
                                 <option>Required</option>
                                 <option>Recommended</option>
                                 <option>Optional</option>
@@ -324,7 +324,7 @@
                             </div>
                         }
                         <div class="requirement-add">
-                            <select
+                            <select ggSelect
                                 name="item"
                                 aria-label="Required item"
                                 [(ngModel)]="requirementItem"

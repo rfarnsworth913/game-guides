@@ -74,7 +74,7 @@
     @if (message()) { <p role="status">{{ message() }}</p> }
     @if (!selectionOnly()) {
     <details class="image-details"><summary>Image Details <span>Description, attribution, and source page</span></summary>
-        <label>Image Type<select [ngModelOptions]="{standalone:true}" [ngModel]="category()" (ngModelChange)="category.set($event)">
+        <label>Image Type<select ggSelect [ngModelOptions]="{standalone:true}" [ngModel]="category()" (ngModelChange)="category.set($event)">
             @for (item of categories(); track item.id) { <option [value]="item.id">{{ item.label }}</option> }
         </select></label>
         @if (banner()) {
@@ -102,7 +102,7 @@
         <div class="library-toolbar">
             <div class="library-filters">
                 <label class="library-search"><span class="visually-hidden">Search images</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg><input type="search" [ngModelOptions]="{standalone:true}" [ngModel]="query()" (ngModelChange)="queueSearch($event)" placeholder="Search images..." /></label>
-                <label class="library-sort"><span class="visually-hidden">Sort images</span><select [ngModelOptions]="{standalone:true}" [ngModel]="sort()" (ngModelChange)="setSort($event)"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="recent">Recently used</option></select></label>
+                <label class="library-sort"><span class="visually-hidden">Sort images</span><select ggSelect [ngModelOptions]="{standalone:true}" [ngModel]="sort()" (ngModelChange)="setSort($event)"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="recent">Recently used</option></select></label>
             </div>
             <div class="library-categories" role="group" aria-label="Image categories">
                 <button type="button" [attr.aria-pressed]="filter() === ''" (click)="setFilter('')">All</button>

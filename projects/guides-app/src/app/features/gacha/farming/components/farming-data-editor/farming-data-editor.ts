@@ -1,3 +1,4 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { validFarmingConfig, validRecipes } from "@common/farming/farming-config
 
 @Component({
     selector: 'gg-farming-data-editor',
-    imports: [CheckboxDirective, FormsModule, DialogFocusDirective],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective],
     templateUrl: "./farming-data-editor.html",
     styleUrl: "./farming-data-editor.scss",
 })
