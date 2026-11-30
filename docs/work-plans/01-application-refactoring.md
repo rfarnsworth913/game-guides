@@ -2,770 +2,2270 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-11-29 (America/New_York), checkout dev @ b7e49bfbf6df5b45dc5771a6de9346727202c9a4. **1/100 complete**; 79 tasks in the current combined active batch.
+Generated 2026-11-29 (America/New_York), checkout dev @ 09633bde9828f71d6bd8671723457f634aa1b39b. **1/110 complete**; 89 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
-These are proposed activities, not executed code changes or verified production settings. Section scopes include sibling tests, templates, styles, configuration and documentation. Cross-document dependencies identify the implementing owner; do not independently rebuild the same feature in both plans.
+This checkout and its existing branches are the accepted starting point. No branch synchronization, reset or recreation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See GL-BAS-003.
 
-## Sequence and scope
+Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR-LNT. Then continue with parsers, events, games and story guides. Other masters wait for the shared lint gate.
 
-| Phase | Complete | Source scope |
+Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
+
+## Sequence and files
+
+| Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Data Types: Game Overview first | 1/10 | [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts), [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts), [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts), [projects/middleware/src/modules/documents](../../projects/middleware/src/modules/documents) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [projects/lib/types](../../projects/lib/types), [projects/lib/enums](../../projects/lib/enums), [projects/common/player](../../projects/common/player), [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md) |
-| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [projects/lib/constants](../../projects/lib/constants), [projects/lib/enums](../../projects/lib/enums), [projects/lib/types/index.ts](../../projects/lib/types/index.ts), [projects/common](../../projects/common), [tsconfig.json](../../tsconfig.json), [tooling/eslint](../../tooling/eslint) |
-| 04 - Data Parsers: refactor the existing pipeline | 0/10 | [projects/data-parser](../../projects/data-parser), [projects/common/events](../../projects/common/events), [projects/lib/types/data-file.type.ts](../../projects/lib/types/data-file.type.ts), [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) |
-| 05 - Events Management | 0/10 | [projects/common/events](../../projects/common/events), [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts), [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts), [projects/middleware/src/modules/events](../../projects/middleware/src/modules/events), [projects/guides-app/src/app/features/gacha/events](../../projects/guides-app/src/app/features/gacha/events) |
-| 06 - Games Management | 0/10 | [projects/common/workspace](../../projects/common/workspace), [projects/middleware/src/modules/games](../../projects/middleware/src/modules/games), [projects/middleware/src/modules/game-library](../../projects/middleware/src/modules/game-library), [projects/guides-app/src/app/features/global/game-library](../../projects/guides-app/src/app/features/global/game-library), [projects/guides-app/src/app/layouts/main-layout/components/game-manager](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager), [projects/guides-app/src/app/core/state/game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts) |
-| 07 - Story Guides: content and progression | 0/10 | [projects/common/quests](../../projects/common/quests), [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts), [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts), [projects/lib/types/world-quest.type.ts](../../projects/lib/types/world-quest.type.ts), [projects/middleware/src/modules/documents/stories](../../projects/middleware/src/modules/documents/stories) |
-| 08 - Story Guides: editor, templates and navigation | 0/10 | [projects/guides-app/src/app/features/gacha/story-guide](../../projects/guides-app/src/app/features/gacha/story-guide), [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts), [docs/story-navigation.md](01-application-refactoring.md#reference-docs-story-navigation-md) |
-| 09 - Remaining application features and shared UI | 0/10 | [projects/guides-app/src/app/features](../../projects/guides-app/src/app/features), [projects/guides-app/src/app/shared](../../projects/guides-app/src/app/shared), [projects/guides-app/src/app/core](../../projects/guides-app/src/app/core), [projects/guides-app/src/app/layouts](../../projects/guides-app/src/app/layouts), [projects/common/inventory](../../projects/common/inventory), [projects/common/farming](../../projects/common/farming), [projects/common/characters](../../projects/common/characters) |
-| 10 - Remaining repository files, tooling and recovery | 0/10 | [tooling](../../tooling), [.github](../../.github), [docs](../../docs), [projects/database](../../projects/database), [projects/middleware](../../projects/middleware), [projects/guides-app/src/assets](../../projects/guides-app/src/assets), [.env.example](../../.env.example), [package.json](../../package.json), [angular.json](../../angular.json), [tsconfig.json](../../tsconfig.json) |
+| 01 - Data Types: Game Overview first | 1/10 | [34 paths](#files-ar-t01) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [68 paths](#files-ar-t02) |
+| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [60 paths](#files-ar-t03) |
+| 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
+| 05 - Data Parsers: refactor the existing pipeline | 0/10 | [52 paths](#files-ar-par) |
+| 06 - Events Management | 0/10 | [33 paths](#files-ar-evt) |
+| 07 - Games Management | 0/10 | [24 paths](#files-ar-gam) |
+| 08 - Story Guides: contracts and progression | 0/10 | [20 paths](#files-ar-st1) |
+| 09 - Story Guides: templates and editors | 0/10 | [81 paths](#files-ar-st2) |
+| 10 - Remaining runtime and UI | 0/10 | [291 paths](#files-ar-oth) |
+| 11 - Remaining files, tooling and operations | 0/10 | [124 paths](#files-ar-ops) |
 
-Repository coverage: **6992 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **7302 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
-Rebuild order is mandatory within this document: Game Overview -> other data types -> parser refactoring -> Events -> Games -> Story Guides -> remaining runtime/UI/tooling. Other masters can prepare independent operational work while respecting their dependency IDs.
+Rebuild order:
+
+- Game Overview types.
+- Remaining shared types.
+- Type locations, constants and import boundaries.
+- Shared personal ESLint integration.
+- Parsers.
+- Events.
+- Games.
+- Story Guides.
+- Remaining runtime, UI and tooling.
+
+The primary rule source is ../eslint-config-personal. AR-LNT plans its package updates and the thin application adapter. The generator does not install the package or activate new lint rules.
 
 ## Checklist
 
 ### 01 - Data Types: Game Overview first
 
-Scope: [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts), [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts), [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts), [projects/middleware/src/modules/documents](../../projects/middleware/src/modules/documents).
+<a id="files-ar-t01"></a>
+<details><summary>Individual files for AR-T01 (34)</summary>
+
+- [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Update affected contract consumer.
+- [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/core/state/game-registry.store.spec.ts](../../projects/guides-app/src/app/core/state/game-registry.store.spec.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.ts](../../projects/guides-app/src/app/features/global/game-library/components/game-card.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) — Update affected contract consumer.
+- [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) — Update affected contract consumer.
+- [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts) — Update affected contract consumer.
+- [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) — Update affected contract consumer.
+- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Update affected contract consumer.
+- [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Update affected contract consumer.
+- [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-preservation.test.ts](../../projects/middleware/src/modules/documents/stories/story-preservation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-progress.service.ts](../../projects/middleware/src/modules/documents/stories/story-progress.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.repository.ts](../../projects/middleware/src/modules/games/games.repository.ts) — Update affected contract consumer.
+
+</details>
 
 - [x] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
-  - After: Start here. Priority: p2. Active queue: not in current batch.
-  - Done when: Source inspection confirms gameId, version, gameConfiguration, content, GameRegistration and public/editors visibility in games.type.ts; this records the shell, not completion of the full refactor.
+  - After: Start here.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Read the current GameDocument and GameRegistration declarations.
+    - Record the existing fields without resetting their completed baseline.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   - Completion recorded: 2026-11-29. Existing source baseline only; no live deployment or full feature acceptance is implied.
+  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:AR-T01-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-001 -->
 
 - [ ] **[AR-T01-002] Document the game configuration ownership boundary**
-  - After: AR-T01-001. Priority: p2. Active queue: 10.
-  - Done when: One diagram maps persisted GameDocument, API GameRegistration and derived navigation/dashboard models without duplicating game identity.
+  - After: AR-T01-001.
+  - Priority: p1.
+  - Active queue: 1.
+  - Tasks:
+    - Map the stored game document to its API responses.
+    - Identify the owner of game identity, configuration and derived display values.
+    - Record the contract boundary before changing consumers.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-002 -->
 
 - [ ] **[AR-T01-003] Replace unknown game content arrays with domain contracts**
-  - After: AR-T01-002. Priority: p2. Active queue: 11.
-  - Done when: Every GameDocument.content key uses an agreed shared definition type or explicit adapter; no unchecked unknown-to-domain assertions remain at its consumers.
+  - After: AR-T01-002.
+  - Priority: p1.
+  - Active queue: 2.
+  - Tasks:
+    - Match each content array to an existing domain type.
+    - Replace unknown[] in GameDocument.content.
+    - Update validators and affected imports.
+    - Round-trip representative saved documents.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-003 -->
 
 - [ ] **[AR-T01-004] Separate omitted features from empty enabled features**
-  - After: AR-T01-003. Priority: p2. Active queue: 12.
-  - Done when: Round-trip fixtures distinguish a disabled missing feature from an enabled feature with zero records; disabling preserves previously stored content.
+  - After: AR-T01-003.
+  - Priority: p1.
+  - Active queue: 3.
+  - Tasks:
+    - Define missing feature keys as disabled.
+    - Preserve empty arrays for enabled features.
+    - Test enabling and disabling without deleting content.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-004 -->
 
 - [ ] **[AR-T01-005] Normalize game and feature visibility semantics**
-  - After: AR-T01-004. Priority: p2. Active queue: 13.
-  - Done when: Shared types and API validators use public/editors consistently; the redundant feature field agrees with its record key or is deprecated with a migration.
+  - After: AR-T01-004.
+  - Priority: p1.
+  - Active queue: 4.
+  - Tasks:
+    - Define game visibility and feature visibility separately.
+    - Check feature-map keys against embedded feature values.
+    - Update the shared declarations and API validators.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-005 -->
 
 - [ ] **[AR-T01-006] Specify revision and schema version meanings**
-  - After: AR-T01-005. Priority: p2. Active queue: 14.
-  - Done when: Configuration revision, content revision, parser source version and schema migration version have separate names and concurrency semantics.
+  - After: AR-T01-005.
+  - Priority: p1.
+  - Active queue: 5.
+  - Tasks:
+    - Name configuration, content and schema revisions.
+    - Identify which revision protects each write.
+    - Add stale-write fixtures for those boundaries.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-006 -->
 
 - [ ] **[AR-T01-007] Keep game version values as strings**
-  - After: AR-T01-006. Priority: p2. Active queue: 15.
-  - Done when: Tests preserve 1.0, 1.10, named updates and unavailable release dates without numeric coercion or invented values.
+  - After: AR-T01-006.
+  - Priority: p1.
+  - Active queue: 6.
+  - Tasks:
+    - Keep version identifiers as strings.
+    - Test 1.0, 1.10 and named versions.
+    - Preserve unknown release dates without inventing a value.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-007 -->
 
 - [ ] **[AR-T01-008] Design a reversible game-document migration**
-  - After: AR-T01-007. Priority: p1. Active queue: 16.
-  - Done when: A dry-run report, backup manifest, identifier map, rollback path and idempotence test cover old/new representations before any real database write.
+  - After: AR-T01-007.
+  - Priority: p1.
+  - Active queue: 7.
+  - Tasks:
+    - Specify old-to-new field mappings.
+    - Create dry-run and rollback fixtures.
+    - Preserve game IDs, content IDs and personal progress.
+    - Require a verified backup before applying real data changes.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-008 -->
 
 - [ ] **[AR-T01-009] Align game document runtime validation and serialization**
-  - After: AR-T01-008. Priority: p2. Active queue: 17.
-  - Done when: Validators reject malformed feature keys, IDs and visibility; persistence and API fixtures round-trip the same typed document.
+  - After: AR-T01-008.
+  - Priority: p1.
+  - Active queue: 8.
+  - Tasks:
+    - Align runtime validation with the agreed types.
+    - Reject invalid feature keys and visibility values.
+    - Round-trip persistence and API payloads.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-009 -->
 
 - [ ] **[AR-T01-010] GATE review every Game Overview contract consumer**
-  - After: AR-T01-009. Priority: p1. Active queue: 18.
-  - Done when: All assigned file-coverage rows are reviewed, generated types compile, migration fixtures pass and application-type-checklist.md records evidence for the agreed contracts.
+  - After: AR-T01-009.
+  - Priority: p1.
+  - Active queue: 9.
+  - Tasks:
+    - Review every listed Game Overview consumer.
+    - Run relevant migration and compatibility tests.
+    - Run project type checks.
+    - Record contract decisions in the consolidated type checklist.
+  - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T01-010 -->
 
 ### 02 - Data Types: shared content and account contracts
 
-Scope: [projects/lib/types](../../projects/lib/types), [projects/lib/enums](../../projects/lib/enums), [projects/common/player](../../projects/common/player), [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md).
+<a id="files-ar-t02"></a>
+<details><summary>Individual files for AR-T02 (68)</summary>
+
+- [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+- [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
+- [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Review exported declaration; update affected contracts.
+- [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts) — Review exported declaration; update affected contracts.
+- [projects/common/inventory/inventory-requirements.ts](../../projects/common/inventory/inventory-requirements.ts) — Review exported declaration; update affected contracts.
+- [projects/common/player/player-progress.ts](../../projects/common/player/player-progress.ts) — Planned edit / compatibility check.
+- [projects/common/player/progress-activity.ts](../../projects/common/player/progress-activity.ts) — Planned edit / compatibility check.
+- [projects/common/player/teams.ts](../../projects/common/player/teams.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Review exported declaration; update affected contracts.
+- [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) — Review exported declaration; update affected contracts.
+- [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Review exported declaration; update affected contracts.
+- [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Review exported declaration; update affected contracts.
+- [projects/data-parser/src/sync/types.ts](../../projects/data-parser/src/sync/types.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/core/auth/auth.store.ts](../../projects/guides-app/src/app/core/auth/auth.store.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/models/types/index.ts](../../projects/guides-app/src/app/models/types/index.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/models/types/theme.type.ts](../../projects/guides-app/src/app/models/types/theme.type.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-library.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/shared/components/select/select.models.ts](../../projects/guides-app/src/app/shared/components/select/select.models.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/character-display.type.ts](../../projects/lib/types/character-display.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/data-file.type.ts](../../projects/lib/types/data-file.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/farming-config.type.ts](../../projects/lib/types/farming-config.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/farming.type.ts](../../projects/lib/types/farming.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/game-image.type.ts](../../projects/lib/types/game-image.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/game-library.type.ts](../../projects/lib/types/game-library.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/story-link-source.type.ts](../../projects/lib/types/story-link-source.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/story-template.type.ts](../../projects/lib/types/story-template.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/team.type.ts](../../projects/lib/types/team.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/world-quest.type.ts](../../projects/lib/types/world-quest.type.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/app/app.types.ts](../../projects/middleware/src/app/app.types.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/modules/game-library/game-library.repository.ts](../../projects/middleware/src/modules/game-library/game-library.repository.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/modules/images/image-category-migration.ts](../../projects/middleware/src/modules/images/image-category-migration.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/modules/progress/progress.repository.ts](../../projects/middleware/src/modules/progress/progress.repository.ts) — Review exported declaration; update affected contracts.
+
+</details>
 
 - [ ] **[AR-T02-001] Inventory every shared type and declaration export**
-  - After: AR-T01-010. Priority: p2. Active queue: 19.
-  - Done when: The type checklist lists every type file and exported declaration, its owner, supporting constants/validators and known consumers.
+  - After: AR-T01-010.
+  - Priority: p1.
+  - Active queue: 10.
+  - Tasks:
+    - List exported declarations in every type file.
+    - Record consumers and supporting validators.
+    - Identify duplicate names and mixed responsibilities.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-001 -->
 
 - [ ] **[AR-T02-002] Split shared definitions from personal instances**
-  - After: AR-T01-010, AR-T02-001. Priority: p2. Active queue: 20.
-  - Done when: Character, equipment, inventory, team, plan and event contracts identify public shared fields versus account-owned values and prohibit mixed-owner persistence.
+  - After: AR-T01-010, AR-T02-001.
+  - Priority: p1.
+  - Active queue: 11.
+  - Tasks:
+    - Separate shared definitions from account instances.
+    - Document the owner of every stored field.
+    - Test that shared imports cannot overwrite personal state.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-002 -->
 
 - [ ] **[AR-T02-003] Name canonical material and inventory contracts**
-  - After: AR-T01-010, AR-T02-002. Priority: p2. Active queue: 21.
-  - Done when: Stable material definitions, quantities, currencies, categories and recipes have explicit types; legacy Entry projections are documented as adapters.
+  - After: AR-T01-010, AR-T02-002.
+  - Priority: p1.
+  - Active queue: 12.
+  - Tasks:
+    - Define material identities, quantities and categories.
+    - Separate catalog definitions from owned counts.
+    - Document any temporary Entry adapters.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-003 -->
 
 - [ ] **[AR-T02-004] Name weapon and equipment definition and instance contracts**
-  - After: AR-T01-010, AR-T02-003. Priority: p2. Active queue: 22.
-  - Done when: Shared weapon/equipment types reuse existing EquipmentDefinition and owned-copy identities while allowing game-specific progression rules.
+  - After: AR-T01-010, AR-T02-003.
+  - Priority: p1.
+  - Active queue: 13.
+  - Tasks:
+    - Reuse existing equipment definitions and owned-copy IDs.
+    - Separate weapon definitions from equipped instances.
+    - Express game-specific slot and progression rules.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-004 -->
 
 - [ ] **[AR-T02-005] Normalize character definition and collection contracts**
-  - After: AR-T01-010, AR-T02-004. Priority: p2. Active queue: 23.
-  - Done when: Shared identity, attributes, artwork and skills are distinct from ownership, current/target progression and equipment assignments.
+  - After: AR-T01-010, AR-T02-004.
+  - Priority: p1.
+  - Active queue: 14.
+  - Tasks:
+    - Separate shared character definitions from personal builds.
+    - Define artwork, skills and attribute contracts.
+    - Preserve story and planner character references.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-005 -->
 
 - [ ] **[AR-T02-006] Normalize event definition and occurrence contracts**
-  - After: AR-T01-010, AR-T02-005. Priority: p2. Active queue: 24.
-  - Done when: Shared event identity, a repeating occurrence, schedule metadata and personal completion are distinct types with non-overlapping responsibilities.
+  - After: AR-T01-010, AR-T02-005.
+  - Priority: p1.
+  - Active queue: 15.
+  - Tasks:
+    - Separate event definitions from occurrences.
+    - Separate schedule assignments from completion.
+    - Define recurring reset identity and date precision.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-006 -->
 
 - [ ] **[AR-T02-007] Normalize quest group route and completion contracts**
-  - After: AR-T01-010, AR-T02-006. Priority: p2. Active queue: 25.
-  - Done when: Row, header and route IDs, requirements, progression roles and optional completion fields retain existing saved identifiers.
+  - After: AR-T01-010, AR-T02-006.
+  - Priority: p1.
+  - Active queue: 16.
+  - Tasks:
+    - Define row, header and route identities.
+    - Define requirements and progression roles.
+    - Preserve stored completion keys through adapters.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-007 -->
 
 - [ ] **[AR-T02-008] Normalize team plan farming and dashboard contracts**
-  - After: AR-T01-010, AR-T02-007. Priority: p2. Active queue: 26.
-  - Done when: Each model explicitly distinguishes editable data, account goals and derived projections; computed shortages/progress are not new authoritative quantities.
+  - After: AR-T01-010, AR-T02-007.
+  - Priority: p1.
+  - Active queue: 17.
+  - Tasks:
+    - Separate team definitions, plans and farming projections.
+    - Identify editable account goals.
+    - Keep calculated shortages out of authoritative inventory counts.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-008 -->
 
 - [ ] **[AR-T02-009] Validate account revision and conflict response contracts**
-  - After: AR-T01-010, AR-T02-008. Priority: p2. Active queue: 27.
-  - Done when: Request/response types include revision semantics and recoverable conflicts without accepting user-supplied ownership as authority.
+  - After: AR-T01-010, AR-T02-008.
+  - Priority: p1.
+  - Active queue: 18.
+  - Tasks:
+    - Define revision fields on write requests.
+    - Define recoverable conflict responses.
+    - Keep ownership authority on the server.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-009 -->
 
 - [ ] **[AR-T02-010] GATE publish the shared content contract map**
-  - After: AR-T01-010, AR-T02-009. Priority: p1. Active queue: 28.
-  - Done when: All assigned lib/type and player files have reviewed ownership, runtime-validator links and consumer examples; compatibility fixtures preserve old saves.
+  - After: AR-T01-010, AR-T02-009.
+  - Priority: p1.
+  - Active queue: 19.
+  - Tasks:
+    - Review every shared declaration and listed consumer.
+    - Link each boundary type to its runtime validator.
+    - Run old-save compatibility fixtures.
+    - Publish the agreed contract map.
+  - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T02-010 -->
 
 ### 03 - Data Types: location, constants and runtime boundaries
 
-Scope: [projects/lib/constants](../../projects/lib/constants), [projects/lib/enums](../../projects/lib/enums), [projects/lib/types/index.ts](../../projects/lib/types/index.ts), [projects/common](../../projects/common), [tsconfig.json](../../tsconfig.json), [tooling/eslint](../../tooling/eslint).
+<a id="files-ar-t03"></a>
+<details><summary>Individual files for AR-T03 (60)</summary>
+
+- [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-equipment.ts](../../projects/common/characters/character-equipment.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-extension.ts](../../projects/common/characters/character-extension.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-materials.ts](../../projects/common/characters/character-materials.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
+- [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) — Planned edit / compatibility check.
+- [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Planned edit / compatibility check.
+- [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
+- [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
+- [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Planned edit / compatibility check.
+- [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-config.ts](../../projects/common/inventory/inventory-config.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-crafting.ts](../../projects/common/inventory/inventory-crafting.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-requirements.ts](../../projects/common/inventory/inventory-requirements.ts) — Planned edit / compatibility check.
+- [projects/common/player/player-progress.ts](../../projects/common/player/player-progress.ts) — Planned edit / compatibility check.
+- [projects/common/player/progress-activity.ts](../../projects/common/player/progress-activity.ts) — Planned edit / compatibility check.
+- [projects/common/player/teams.ts](../../projects/common/player/teams.ts) — Planned edit / compatibility check.
+- [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-content-types.ts](../../projects/common/quests/story-content-types.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-guide.ts](../../projects/common/quests/story-guide.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-link-source.ts](../../projects/common/quests/story-link-source.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-preservation.ts](../../projects/common/quests/story-preservation.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-template.ts](../../projects/common/quests/story-template.ts) — Planned edit / compatibility check.
+- [projects/common/quests/template-conversion.ts](../../projects/common/quests/template-conversion.ts) — Planned edit / compatibility check.
+- [projects/common/quests/world-quest.ts](../../projects/common/quests/world-quest.ts) — Planned edit / compatibility check.
+- [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Planned edit / compatibility check.
+- [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/auth0-config.constants.ts](../../projects/lib/constants/auth0-config.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/date.constants.ts](../../projects/lib/constants/date.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/event-schedules.constants.ts](../../projects/lib/constants/event-schedules.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/image-category.constants.ts](../../projects/lib/constants/image-category.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/image-recommendations.constants.ts](../../projects/lib/constants/image-recommendations.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/index.ts](../../projects/lib/constants/index.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/story-content.constants.ts](../../projects/lib/constants/story-content.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/story-group-icons.constants.ts](../../projects/lib/constants/story-group-icons.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/story-link-sources.constants.ts](../../projects/lib/constants/story-link-sources.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/story-preservation.constants.ts](../../projects/lib/constants/story-preservation.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/story-requirements.constants.ts](../../projects/lib/constants/story-requirements.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/team.constants.ts](../../projects/lib/constants/team.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/world-quest.constants.ts](../../projects/lib/constants/world-quest.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Planned edit / compatibility check.
+- [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.mjs](../../tooling/eslint/project-boundaries.mjs) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.test.mjs](../../tooling/eslint/project-boundaries.test.mjs) — Planned edit / compatibility check.
+- [tsconfig.json](../../tsconfig.json) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-T03-001] Agree domain folder and naming conventions**
-  - After: AR-T02-010. Priority: p2. Active queue: 29.
-  - Done when: A short decision records where declarations, constants, pure functions, adapters, repositories and Angular presentation types belong.
+  - After: AR-T02-010.
+  - Priority: p1.
+  - Active queue: 20.
+  - Tasks:
+    - Choose domain folders for declarations and constants.
+    - Choose locations for pure helpers and adapters.
+    - Record naming rules before moving files.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-001 -->
 
 - [ ] **[AR-T03-002] Move declarations into owned lib domains incrementally**
-  - After: AR-T02-010, AR-T03-001. Priority: p2. Active queue: 30.
-  - Done when: Moves retain temporary export shims where needed and avoid importing Angular or middleware runtime code into shared declarations.
+  - After: AR-T02-010, AR-T03-001.
+  - Priority: p1.
+  - Active queue: 21.
+  - Tasks:
+    - Move one domain at a time.
+    - Update imports and public exports.
+    - Retain temporary compatibility shims where required.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-002 -->
 
 - [ ] **[AR-T03-003] Separate compatibility Entry from canonical models**
-  - After: AR-T02-010, AR-T03-002. Priority: p2. Active queue: 31.
-  - Done when: Each Entry consumer is classified and converted through an explicit adapter; deleting the compatibility type is a later evidence-based decision.
+  - After: AR-T02-010, AR-T03-002.
+  - Priority: p1.
+  - Active queue: 22.
+  - Tasks:
+    - List remaining Entry consumers.
+    - Move each consumer through an explicit adapter.
+    - Give the compatibility type an evidence-based retirement condition.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-003 -->
 
 - [ ] **[AR-T03-004] Consolidate duplicate constants and enum terminology**
-  - After: AR-T02-010, AR-T03-003. Priority: p2. Active queue: 32.
-  - Done when: Feature names, event types, icons, date formats, category labels and color tokens have one documented authority per concern.
+  - After: AR-T02-010, AR-T03-003.
+  - Priority: p1.
+  - Active queue: 23.
+  - Tasks:
+    - Find repeated feature, event, icon and date definitions.
+    - Choose one authority for each concern.
+    - Update consumers and remove proven duplicates.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-004 -->
 
 - [ ] **[AR-T03-005] Review type barrels and import cycles**
-  - After: AR-T02-010, AR-T03-004. Priority: p2. Active queue: 33.
-  - Done when: Public exports have a deliberate surface; a cycle check and project-boundary tests prevent accidental backend/frontend coupling.
+  - After: AR-T02-010, AR-T03-004.
+  - Priority: p1.
+  - Active queue: 24.
+  - Tasks:
+    - Review barrel exports.
+    - Check import cycles.
+    - Keep backend and Angular runtime code out of shared declarations.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-005 -->
 
 - [ ] **[AR-T03-006] Make boundary validation authoritative**
-  - After: AR-T02-010, AR-T03-005. Priority: p2. Active queue: 34.
-  - Done when: JSON, browser storage, database reads and parser payloads enter through validators rather than TypeScript casts alone.
+  - After: AR-T02-010, AR-T03-005.
+  - Priority: p1.
+  - Active queue: 25.
+  - Tasks:
+    - Identify external JSON, storage and database boundaries.
+    - Validate unknown input at each boundary.
+    - Replace unchecked casts with validated conversions.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-006 -->
 
 - [ ] **[AR-T03-007] Replace unsafe any and misleading unknown casts**
-  - After: AR-T02-010, AR-T03-006. Priority: p2. Active queue: 35.
-  - Done when: Each replacement narrows external values with tested predicates; unresolved external payloads remain explicitly unknown until validated.
+  - After: AR-T02-010, AR-T03-006.
+  - Priority: p1.
+  - Active queue: 26.
+  - Tasks:
+    - Find unsafe any values and unknown-to-domain assertions.
+    - Add narrow predicates for external payloads.
+    - Keep unresolved payloads unknown until validated.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-007 -->
 
 - [ ] **[AR-T03-008] Keep per-game rules data-driven**
-  - After: AR-T02-010, AR-T03-007. Priority: p2. Active queue: 36.
-  - Done when: Levels, slots, attributes and progression costs reference shared game rules rather than UI conditionals or fabricated universal defaults.
+  - After: AR-T02-010, AR-T03-007.
+  - Priority: p1.
+  - Active queue: 27.
+  - Tasks:
+    - Move per-game limits and progression rules into shared configuration.
+    - Remove duplicated UI assumptions.
+    - Test unsupported and missing-rule cases.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-008 -->
 
 - [ ] **[AR-T03-009] Update aliases build configs and type-check scopes**
-  - After: AR-T02-010, AR-T03-008. Priority: p2. Active queue: 37.
-  - Done when: @lib/@common aliases resolve consistently in Angular, middleware, parser, tests and packaged builds.
+  - After: AR-T02-010, AR-T03-008.
+  - Priority: p1.
+  - Active queue: 28.
+  - Tasks:
+    - Verify @lib and @common resolution in each project.
+    - Update lint and test TSConfigs after moves.
+    - Check the packaged application and parser imports.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-009 -->
 
 - [ ] **[AR-T03-010] GATE close the declaration and constants pass**
-  - After: AR-T02-010, AR-T03-009. Priority: p1. Active queue: 38.
-  - Done when: All assigned declaration/constant/helper files are covered, type checklist statuses have evidence, and lint/type/build checks pass without suppressing type-aware rules.
+  - After: AR-T02-010, AR-T03-009.
+  - Priority: p1.
+  - Active queue: 29.
+  - Tasks:
+    - Review the declaration and constant file lists.
+    - Run lint, type checks, tests and builds.
+    - Record unresolved compatibility exceptions.
+    - Approve stable contracts before parser or feature refactoring.
+  - Individual files: [AR-T03 file list](#files-ar-t03).
   <!-- notes:AR-T03-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-T03-010 -->
 
-### 04 - Data Parsers: refactor the existing pipeline
+### 04 - Shared personal ESLint configuration
 
-Scope: [projects/data-parser](../../projects/data-parser), [projects/common/events](../../projects/common/events), [projects/lib/types/data-file.type.ts](../../projects/lib/types/data-file.type.ts), [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts).
+<a id="files-ar-lnt"></a>
+<details><summary>Individual files for AR-LNT (22)</summary>
+
+- [../eslint-config-personal/eslint/eslint-config-angular-template.mjs](../../../eslint-config-personal/eslint/eslint-config-angular-template.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/eslint-config-angular.mjs](../../../eslint-config-personal/eslint/eslint-config-angular.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/eslint-config-root.mjs](../../../eslint-config-personal/eslint/eslint-config-root.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/eslint-config-vitest.mjs](../../../eslint-config-personal/eslint/eslint-config-vitest.mjs) — Proposed new file (not created yet).
+- [../eslint-config-personal/eslint/rules-angular-template.mjs](../../../eslint-config-personal/eslint/rules-angular-template.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/rules-angular.mjs](../../../eslint-config-personal/eslint/rules-angular.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/rules-root.mjs](../../../eslint-config-personal/eslint/rules-root.mjs) — Update shared package.
+- [../eslint-config-personal/eslint/rules-vitest.mjs](../../../eslint-config-personal/eslint/rules-vitest.mjs) — Proposed new file (not created yet).
+- [../eslint-config-personal/package.json](../../../eslint-config-personal/package.json) — Update shared package.
+- [../eslint-config-personal/README.md](../../../eslint-config-personal/README.md) — Update shared package.
+- [../eslint-config-personal/test/config.test.mjs](../../../eslint-config-personal/test/config.test.mjs) — Proposed new file (not created yet).
+- [eslint.config.js](../../eslint.config.js) — Planned edit / compatibility check.
+- [package-lock.json](../../package-lock.json) — Planned edit / compatibility check.
+- [package.json](../../package.json) — Planned edit / compatibility check.
+- [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/data-parser/tsconfig.lint.json](../../projects/data-parser/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/guides-app/tsconfig.lint.json](../../projects/guides-app/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/lib/tsconfig.lint.json](../../projects/lib/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/middleware/tsconfig.lint.json](../../projects/middleware/tsconfig.lint.json) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.mjs](../../tooling/eslint/project-boundaries.mjs) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.test.mjs](../../tooling/eslint/project-boundaries.test.mjs) — Planned edit / compatibility check.
+- [tooling/eslint/shared-config.test.mjs](../../tooling/eslint/shared-config.test.mjs) — Proposed new file (not created yet).
+
+</details>
+
+- [ ] **[AR-LNT-001] Record the shared ESLint package as the primary rule source**
+  - After: AR-T03-010.
+  - Priority: p2.
+  - Active queue: 30.
+  - Tasks:
+    - Use ../eslint-config-personal as the development source.
+    - Record its existing exports and installed-version differences.
+    - Keep the application config as a thin adapter.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-001 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-001 -->
+
+- [ ] **[AR-LNT-002] Make shared-config installation reproducible**
+  - After: AR-T03-010, AR-LNT-001.
+  - Priority: p2.
+  - Active queue: 31.
+  - Tasks:
+    - Choose a published version or immutable Git commit.
+    - Update package.json and package-lock.json.
+    - Prove npm ci works without the sibling checkout or personal SSH state.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-002 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-002 -->
+
+- [ ] **[AR-LNT-003] Update shared package dependencies and compatibility**
+  - After: AR-T03-010, AR-LNT-002.
+  - Priority: p2.
+  - Active queue: 32.
+  - Tasks:
+    - Align supported ESLint, TypeScript, angular-eslint and JSDoc versions.
+    - Declare directly imported packages.
+    - Test the exported config arrays before adopting them.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-003 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-003 -->
+
+- [ ] **[AR-LNT-004] Scope Angular rules to the Angular app**
+  - After: AR-T03-010, AR-LNT-003.
+  - Priority: p2.
+  - Active queue: 33.
+  - Tasks:
+    - Apply Angular presets only to guides-app TypeScript and templates.
+    - Keep inline-template extraction.
+    - Override app selector defaults with the existing gg conventions.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-004 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-004 -->
+
+- [ ] **[AR-LNT-005] Preserve typed linting for every TypeScript project**
+  - After: AR-T03-010, AR-LNT-004.
+  - Priority: p2.
+  - Active queue: 34.
+  - Tasks:
+    - Set tsconfigRootDir in the consumer.
+    - Test shared lib, common, middleware, parser and UI TSConfigs.
+    - Include tests.
+    - Keep type-aware checking enabled.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-005 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-005 -->
+
+- [ ] **[AR-LNT-006] Provide the correct Vitest and Node test adapters**
+  - After: AR-T03-010, AR-LNT-005.
+  - Priority: p2.
+  - Active queue: 35.
+  - Tasks:
+    - Add a Vitest export to the shared package.
+    - Scope Vitest globals and rules to Vitest files.
+    - Keep Node test files separate.
+    - Do not import the Jest preset here.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-006 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-006 -->
+
+- [ ] **[AR-LNT-007] Keep local boundary and environment rules explicit**
+  - After: AR-T03-010, AR-LNT-006.
+  - Priority: p2.
+  - Active queue: 36.
+  - Tasks:
+    - Retain project-boundaries.mjs after shared presets.
+    - Define Node and browser globals by file scope.
+    - Exclude dependencies, builds, databases, backups and caches.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-007 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-007 -->
+
+- [ ] **[AR-LNT-008] Replace copied application rules with narrow overrides**
+  - After: AR-T03-010, AR-LNT-007.
+  - Priority: p2.
+  - Active queue: 37.
+  - Tasks:
+    - Import the shared root and Angular exports.
+    - Remove duplicate local rule blocks.
+    - Document each remaining override and its owner.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-008 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-008 -->
+
+- [ ] **[AR-LNT-009] Resolve rule failures without hiding correctness problems**
+  - After: AR-T03-010, AR-LNT-008.
+  - Priority: p2.
+  - Active queue: 38.
+  - Tasks:
+    - Fix parser and project-association failures first.
+    - Apply the agreed shared style rules in isolated changes.
+    - Record warnings explicitly.
+    - Do not disable required CI failures.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-009 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-009 -->
+
+- [ ] **[AR-LNT-010] GATE accept the shared ESLint integration**
+  - After: AR-T03-010, AR-LNT-009.
+  - Priority: p1.
+  - Active queue: 39.
+  - Tasks:
+    - Print effective configs for representative files.
+    - Run lint, type checks, tests and builds.
+    - Verify clean installation and no Jest-only rules in this app.
+  - Individual files: [AR-LNT file list](#files-ar-lnt).
+  <!-- notes:AR-LNT-010 -->
+_Add evidence or decisions here._
+  <!-- /notes:AR-LNT-010 -->
+
+### 05 - Data Parsers: refactor the existing pipeline
+
+<a id="files-ar-par"></a>
+<details><summary>Individual files for AR-PAR (52)</summary>
+
+- [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/genshin-impact.json](../../projects/data-parser/config/genshin-impact.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/girls-frontline-2.json](../../projects/data-parser/config/girls-frontline-2.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/honkai-star-rail.json](../../projects/data-parser/config/honkai-star-rail.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/neverness-to-everness.json](../../projects/data-parser/config/neverness-to-everness.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/wuthering-waves.json](../../projects/data-parser/config/wuthering-waves.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/zenless-zone-zero.json](../../projects/data-parser/config/zenless-zone-zero.json) — Planned edit / compatibility check.
+- [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/abstract-data-parser.spec.ts](../../projects/data-parser/src/legacy/parsers/abstract-data-parser.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/abstract-data-parser.ts](../../projects/data-parser/src/legacy/parsers/abstract-data-parser.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/genshin-impact.spec.ts](../../projects/data-parser/src/legacy/parsers/genshin-impact.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/genshin-impact.ts](../../projects/data-parser/src/legacy/parsers/genshin-impact.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/honkai-star-rail.spec.ts](../../projects/data-parser/src/legacy/parsers/honkai-star-rail.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/honkai-star-rail.ts](../../projects/data-parser/src/legacy/parsers/honkai-star-rail.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/wuthering-waves.spec.ts](../../projects/data-parser/src/legacy/parsers/wuthering-waves.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/parsers/wuthering-waves.ts](../../projects/data-parser/src/legacy/parsers/wuthering-waves.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/legacy/README.md](../../projects/data-parser/src/legacy/README.md) — Planned edit / compatibility check.
+- [projects/data-parser/src/main.ts](../../projects/data-parser/src/main.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/data-service.spec.ts](../../projects/data-parser/src/services/data-service.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/data-service.ts](../../projects/data-parser/src/services/data-service.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/index.ts](../../projects/data-parser/src/services/index.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/logger.ts](../../projects/data-parser/src/services/logger.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/schema-validator.spec.ts](../../projects/data-parser/src/services/schema-validator.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/schema-validator.ts](../../projects/data-parser/src/services/schema-validator.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/utils.spec.ts](../../projects/data-parser/src/services/utils.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/services/utils.ts](../../projects/data-parser/src/services/utils.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/event-dates.spec.ts](../../projects/data-parser/src/sync/event-dates.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/game-profiles.ts](../../projects/data-parser/src/sync/game-profiles.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/game-sync.ts](../../projects/data-parser/src/sync/game-sync.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/types.ts](../../projects/data-parser/src/sync/types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/test/browser-smoke.ts](../../projects/data-parser/src/test/browser-smoke.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/test/mocks/chalk.ts](../../projects/data-parser/src/test/mocks/chalk.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/test/mocks/puppeteer.ts](../../projects/data-parser/src/test/mocks/puppeteer.ts) — Planned edit / compatibility check.
+- [projects/data-parser/tsconfig.app.json](../../projects/data-parser/tsconfig.app.json) — Planned edit / compatibility check.
+- [projects/data-parser/tsconfig.json](../../projects/data-parser/tsconfig.json) — Planned edit / compatibility check.
+- [projects/data-parser/tsconfig.lint.json](../../projects/data-parser/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/data-parser/tsconfig.spec.json](../../projects/data-parser/tsconfig.spec.json) — Planned edit / compatibility check.
+- [projects/data-parser/vitest.config.ts](../../projects/data-parser/vitest.config.ts) — Planned edit / compatibility check.
+- [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/data-file.type.ts](../../projects/lib/types/data-file.type.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-PAR-001] Record active sync versus legacy parser entry points**
-  - After: AR-T03-010. Priority: p2. Active queue: 67.
-  - Done when: main.ts delegates to sync/runner.ts; legacy/parsers is a compatibility area and its remaining callers are listed before removal.
+  - After: AR-T03-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 75.
+  - Tasks:
+    - main.ts delegates to sync/runner.ts.
+    - legacy/parsers is a compatibility area and its remaining callers are listed before removal.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-001 -->
 
 - [ ] **[AR-PAR-002] Centralize parser configuration and capability schemas**
-  - After: AR-T03-010, AR-PAR-001. Priority: p2. Active queue: 68.
-  - Done when: Every configuration file maps to a registered game, source list and declared supported capabilities; unknown games fail explicitly.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-001.
+  - Priority: p2.
+  - Active queue: 76.
+  - Tasks:
+    - Every configuration file maps to a registered game, source list and declared supported capabilities.
+    - unknown games fail explicitly.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-002 -->
 
 - [ ] **[AR-PAR-003] Separate browser acquisition from extraction**
-  - After: AR-T03-010, AR-PAR-002. Priority: p2. Active queue: 69.
-  - Done when: Saved source documents can be parsed without network access and extraction functions return structured outcomes.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-002.
+  - Priority: p2.
+  - Active queue: 77.
+  - Tasks:
+    - Saved source documents can be parsed without network access and extraction functions return structured outcomes.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-003 -->
 
 - [ ] **[AR-PAR-004] Separate normalization reconciliation and persistence**
-  - After: AR-T03-010, AR-PAR-003. Priority: p2. Active queue: 70.
-  - Done when: Adapters emit canonical candidates; reconciliation produces a reviewable change set before import applies it.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-003.
+  - Priority: p2.
+  - Active queue: 78.
+  - Tasks:
+    - Adapters emit canonical candidates.
+    - reconciliation produces a reviewable change set before import applies it.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-004 -->
 
 - [ ] **[AR-PAR-005] Unify version and release-date extraction**
-  - After: AR-T03-010, AR-PAR-004. Priority: p2. Active queue: 71.
-  - Done when: Configured adapters preserve source meaning, region and precision; absence is reported instead of substituting another version kind silently.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-004.
+  - Priority: p2.
+  - Active queue: 79.
+  - Tasks:
+    - Configured adapters preserve source meaning, region and precision.
+    - absence is reported instead of substituting another version kind silently.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-005 -->
 
 - [ ] **[AR-PAR-006] Make recurring generation deterministic**
-  - After: AR-T03-010, AR-PAR-005. Priority: p2. Active queue: 72.
-  - Done when: A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-005.
+  - Priority: p2.
+  - Active queue: 80.
+  - Tasks:
+    - A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-006 -->
 
 - [ ] **[AR-PAR-007] Protect catalog and personal data during imports**
-  - After: AR-T03-010, AR-PAR-006. Priority: p1. Active queue: 73.
-  - Done when: Parser writes cannot modify personal progress, manually owned fields or unrelated shared features; recurring retention is explicitly bounded.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-006.
+  - Priority: p1.
+  - Active queue: 81.
+  - Tasks:
+    - Parser writes cannot modify personal progress, manually owned fields or unrelated shared features.
+    - recurring retention is explicitly bounded.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-007 -->
 
 - [ ] **[AR-PAR-008] Make partial source coverage visible**
-  - After: AR-T03-010, AR-PAR-007. Priority: p2. Active queue: 74.
-  - Done when: Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-007.
+  - Priority: p2.
+  - Active queue: 82.
+  - Tasks:
+    - Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-008 -->
 
 - [ ] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
-  - After: AR-T03-010, AR-PAR-008. Priority: p2. Active queue: 75.
-  - Done when: Each legacy file has a mapped replacement, fixture parity or explicit retirement reason; remove unused dependencies only after reference checks.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-008.
+  - Priority: p2.
+  - Active queue: 83.
+  - Tasks:
+    - Each legacy file has a mapped replacement, fixture parity or explicit retirement reason.
+    - remove unused dependencies only after reference checks.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-009 -->
 
 - [ ] **[AR-PAR-010] GATE review every parser file and script**
-  - After: AR-T03-010, AR-PAR-009. Priority: p1. Active queue: 76.
-  - Done when: All assigned parser/config/Docker/test files are reviewed; fixtures, type checks, parser browser checks and dry-run preservation tests pass.
+  - After: AR-T03-010, AR-LNT-010, AR-PAR-009.
+  - Priority: p1.
+  - Active queue: 84.
+  - Tasks:
+    - All assigned parser/config/Docker/test files are reviewed.
+    - fixtures, type checks, parser browser checks and dry-run preservation tests pass.
+  - Individual files: [AR-PAR file list](#files-ar-par).
   <!-- notes:AR-PAR-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-010 -->
 
-### 05 - Events Management
+### 06 - Events Management
 
-Scope: [projects/common/events](../../projects/common/events), [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts), [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts), [projects/middleware/src/modules/events](../../projects/middleware/src/modules/events), [projects/guides-app/src/app/features/gacha/events](../../projects/guides-app/src/app/features/gacha/events).
+<a id="files-ar-evt"></a>
+<details><summary>Individual files for AR-EVT (33)</summary>
+
+- [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.html](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts](../../projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) — Planned edit / compatibility check.
+- [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-story-migration.ts](../../projects/middleware/src/modules/events/event-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-story.test.ts](../../projects/middleware/src/modules/events/event-story.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/final-callback-reconciliation.test.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/final-callback-reconciliation.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/theater-cycle-reconciliation.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/zzz-event-reconciliation.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-EVT-001] Map event definitions occurrences and story references**
-  - After: AR-PAR-010. Priority: p2. Active queue: 86.
-  - Done when: A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
+  - After: AR-PAR-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 94.
+  - Tasks:
+    - A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-001 -->
 
 - [ ] **[AR-EVT-002] Centralize date precision and server-day semantics**
-  - After: AR-PAR-010, AR-EVT-001. Priority: p2. Active queue: 87.
-  - Done when: UTC instants, date-only periods, local views and game resets are distinguished; tests cover DST and inclusive/exclusive boundaries.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-001.
+  - Priority: p2.
+  - Active queue: 95.
+  - Tasks:
+    - UTC instants, date-only periods, local views and game resets are distinguished.
+    - tests cover DST and inclusive/exclusive boundaries.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-002 -->
 
 - [ ] **[AR-EVT-003] Unify event classification and source normalization**
-  - After: AR-PAR-010, AR-EVT-002. Priority: p2. Active queue: 88.
-  - Done when: File: links, banner/event aliases and punctuation differences reconcile deterministically while distinct occurrences remain separate.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-002.
+  - Priority: p2.
+  - Active queue: 96.
+  - Tasks:
+    - File: links, banner/event aliases and punctuation differences reconcile deterministically while distinct occurrences remain separate.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-003 -->
 
 - [ ] **[AR-EVT-004] Make balanced scheduling a shared pure service**
-  - After: AR-PAR-010, AR-EVT-003. Priority: p2. Active queue: 89.
-  - Done when: Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-003.
+  - Priority: p2.
+  - Active queue: 97.
+  - Tasks:
+    - Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-004 -->
 
 - [ ] **[AR-EVT-005] Stabilize completion updates and conflict recovery**
-  - After: AR-PAR-010, AR-EVT-004. Priority: p2. Active queue: 90.
-  - Done when: Checking one item preserves other rows, schedule assignments and component identity; concurrent account writes recover without retry loops.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-004.
+  - Priority: p2.
+  - Active queue: 98.
+  - Tasks:
+    - Checking one item preserves other rows, schedule assignments and component identity.
+    - concurrent account writes recover without retry loops.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-005 -->
 
 - [ ] **[AR-EVT-006] Normalize filter and calendar preference persistence**
-  - After: AR-PAR-010, AR-EVT-005. Priority: p2. Active queue: 91.
-  - Done when: Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-005.
+  - Priority: p2.
+  - Active queue: 99.
+  - Tasks:
+    - Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-006 -->
 
 - [ ] **[AR-EVT-007] Separate event view models from account write models**
-  - After: AR-PAR-010, AR-EVT-006. Priority: p2. Active queue: 92.
-  - Done when: Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-006.
+  - Priority: p2.
+  - Active queue: 100.
+  - Tasks:
+    - Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-007 -->
 
 - [ ] **[AR-EVT-008] Harden event reconciliation migrations**
-  - After: AR-PAR-010, AR-EVT-007. Priority: p1. Active queue: 93.
-  - Done when: Duplicate-cleanup migrations preserve canonical IDs, history, story links, account completion and a reversible alias map.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-007.
+  - Priority: p1.
+  - Active queue: 101.
+  - Tasks:
+    - Duplicate-cleanup migrations preserve canonical IDs, history, story links, account completion and a reversible alias map.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-008 -->
 
 - [ ] **[AR-EVT-009] Consolidate event tests and browser scenarios**
-  - After: AR-PAR-010, AR-EVT-008. Priority: p2. Active queue: 94.
-  - Done when: Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-008.
+  - Priority: p2.
+  - Active queue: 102.
+  - Tasks:
+    - Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-009 -->
 
 - [ ] **[AR-EVT-010] GATE review every events-management file**
-  - After: AR-PAR-010, AR-EVT-009. Priority: p1. Active queue: 95.
-  - Done when: All assigned shared/backend/frontend event files have owners and evidence; current regression suites and calendar browser checks pass.
+  - After: AR-PAR-010, AR-LNT-010, AR-EVT-009.
+  - Priority: p1.
+  - Active queue: 103.
+  - Tasks:
+    - All assigned shared/backend/frontend event files have owners and evidence.
+    - current regression suites and calendar browser checks pass.
+  - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-EVT-010 -->
 
-### 06 - Games Management
+### 07 - Games Management
 
-Scope: [projects/common/workspace](../../projects/common/workspace), [projects/middleware/src/modules/games](../../projects/middleware/src/modules/games), [projects/middleware/src/modules/game-library](../../projects/middleware/src/modules/game-library), [projects/guides-app/src/app/features/global/game-library](../../projects/guides-app/src/app/features/global/game-library), [projects/guides-app/src/app/layouts/main-layout/components/game-manager](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager), [projects/guides-app/src/app/core/state/game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts).
+<a id="files-ar-gam"></a>
+<details><summary>Individual files for AR-GAM (24)</summary>
+
+- [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.html](../../projects/guides-app/src/app/features/global/game-library/components/game-card.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.scss](../../projects/guides-app/src/app/features/global/game-library/components/game-card.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.ts](../../projects/guides-app/src/app/features/global/game-library/components/game-card.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.html](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.scss](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.repository.ts](../../projects/middleware/src/modules/game-library/game-library.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.routes.ts](../../projects/middleware/src/modules/game-library/game-library.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.test.ts](../../projects/middleware/src/modules/game-library/game-library.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/game-registry.test.ts](../../projects/middleware/src/modules/games/game-registry.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.controller.ts](../../projects/middleware/src/modules/games/games.controller.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.repository.ts](../../projects/middleware/src/modules/games/games.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.routes.ts](../../projects/middleware/src/modules/games/games.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.service.test.ts](../../projects/middleware/src/modules/games/games.service.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.service.ts](../../projects/middleware/src/modules/games/games.service.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-GAM-001] Consolidate game registry and configuration adapters**
-  - After: AR-EVT-010. Priority: p2. Active queue: 106.
-  - Done when: Game creation/update/read paths use the canonical contracts while retaining stable gameId and old document compatibility.
+  - After: AR-EVT-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 114.
+  - Tasks:
+    - Game creation/update/read paths use the canonical contracts while retaining stable gameId and old document compatibility.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-001 -->
 
 - [ ] **[AR-GAM-002] Audit editor-only publication configuration**
-  - After: AR-EVT-010, AR-GAM-001. Priority: p2. Active queue: 107.
-  - Done when: Editors control game/feature visibility; shared data remains public as intended and route visibility is not mistaken for data confidentiality.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-001.
+  - Priority: p2.
+  - Active queue: 115.
+  - Tasks:
+    - Editors control game/feature visibility.
+    - shared data remains public as intended and route visibility is not mistaken for data confidentiality.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-002 -->
 
 - [ ] **[AR-GAM-003] Separate personal library state from shared game state**
-  - After: AR-EVT-010, AR-GAM-002. Priority: p2. Active queue: 108.
-  - Done when: Pins, favorites, collections, recently visited and last progression position update only their owning account records.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-002.
+  - Priority: p2.
+  - Active queue: 116.
+  - Tasks:
+    - Pins, favorites, collections, recently visited and last progression position update only their owning account records.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-003 -->
 
 - [ ] **[AR-GAM-004] Unify feature-aware navigation and route guards**
-  - After: AR-EVT-010, AR-GAM-003. Priority: p2. Active queue: 109.
-  - Done when: Enabled visible features consistently determine sidebar links, library shortcuts, dashboard sections and unsupported-route behavior.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-003.
+  - Priority: p2.
+  - Active queue: 117.
+  - Tasks:
+    - Enabled visible features consistently determine sidebar links, library shortcuts, dashboard sections and unsupported-route behavior.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-004 -->
 
 - [ ] **[AR-GAM-005] Remove duplicate game metadata projections**
-  - After: AR-EVT-010, AR-GAM-004. Priority: p2. Active queue: 110.
-  - Done when: Names, genres, icon, banner and highlight colors resolve from one registry through explicit read models.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-004.
+  - Priority: p2.
+  - Active queue: 118.
+  - Tasks:
+    - Names, genres, icon, banner and highlight colors resolve from one registry through explicit read models.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-005 -->
 
 - [ ] **[AR-GAM-006] Refactor game editor validation and upload save boundaries**
-  - After: AR-EVT-010, AR-GAM-005. Priority: p2. Active queue: 111.
-  - Done when: Create/edit, deferred media, fixed-height tabs and retry/cancel behavior remain consistent and tested.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-005.
+  - Priority: p2.
+  - Active queue: 119.
+  - Tasks:
+    - Create/edit, deferred media, fixed-height tabs and retry/cancel behavior remain consistent and tested.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-006 -->
 
 - [ ] **[AR-GAM-007] Serialize personal library saves across tabs**
-  - After: AR-EVT-010, AR-GAM-006. Priority: p2. Active queue: 112.
-  - Done when: Visits and preferences merge by intent and revision; repeated 409 writes and stale full-snapshot overwrites are prevented.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-006.
+  - Priority: p2.
+  - Active queue: 120.
+  - Tasks:
+    - Visits and preferences merge by intent and revision.
+    - repeated 409 writes and stale full-snapshot overwrites are prevented.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-007 -->
 
 - [ ] **[AR-GAM-008] Audit game lifecycle reference preservation**
-  - After: AR-EVT-010, AR-GAM-007. Priority: p2. Active queue: 113.
-  - Done when: Removing or disabling a game/feature has documented reversible behavior for catalogs, images, favorites and personal progress.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-007.
+  - Priority: p2.
+  - Active queue: 121.
+  - Tasks:
+    - Removing or disabling a game/feature has documented reversible behavior for catalogs, images, favorites and personal progress.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-008 -->
 
 - [ ] **[AR-GAM-009] Align game collection list search and sorting models**
-  - After: AR-EVT-010, AR-GAM-008. Priority: p2. Active queue: 114.
-  - Done when: Shared selectors, alpha ordering, accessible keyboard switching and bounded recent lists use one tested navigation contract.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-008.
+  - Priority: p2.
+  - Active queue: 122.
+  - Tasks:
+    - Shared selectors, alpha ordering, accessible keyboard switching and bounded recent lists use one tested navigation contract.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-009 -->
 
 - [ ] **[AR-GAM-010] GATE review every game-management consumer**
-  - After: AR-EVT-010, AR-GAM-009. Priority: p1. Active queue: 115.
-  - Done when: Assigned game registry, navigation, manager, library and persistence files have passing account-isolation and feature-visibility evidence.
+  - After: AR-EVT-010, AR-LNT-010, AR-GAM-009.
+  - Priority: p1.
+  - Active queue: 123.
+  - Tasks:
+    - Assigned game registry, navigation, manager, library and persistence files have passing account-isolation and feature-visibility evidence.
+  - Individual files: [AR-GAM file list](#files-ar-gam).
   <!-- notes:AR-GAM-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-GAM-010 -->
 
-### 07 - Story Guides: content and progression
+### 08 - Story Guides: contracts and progression
 
-Scope: [projects/common/quests](../../projects/common/quests), [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts), [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts), [projects/lib/types/world-quest.type.ts](../../projects/lib/types/world-quest.type.ts), [projects/middleware/src/modules/documents/stories](../../projects/middleware/src/modules/documents/stories).
+<a id="files-ar-st1"></a>
+<details><summary>Individual files for AR-ST1 (20)</summary>
+
+- [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-content-types.ts](../../projects/common/quests/story-content-types.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-guide.ts](../../projects/common/quests/story-guide.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-link-source.ts](../../projects/common/quests/story-link-source.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-preservation.ts](../../projects/common/quests/story-preservation.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-template.ts](../../projects/common/quests/story-template.ts) — Planned edit / compatibility check.
+- [projects/common/quests/template-conversion.ts](../../projects/common/quests/template-conversion.ts) — Planned edit / compatibility check.
+- [projects/common/quests/world-quest.ts](../../projects/common/quests/world-quest.ts) — Planned edit / compatibility check.
+- [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/world-quest.type.ts](../../projects/lib/types/world-quest.type.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-preservation.test.ts](../../projects/middleware/src/modules/documents/stories/story-preservation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-progress.service.ts](../../projects/middleware/src/modules/documents/stories/story-progress.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-ST1-001] Map canonical content and story placement identities**
-  - After: AR-GAM-010. Priority: p2. Active queue: 116.
-  - Done when: Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
+  - After: AR-GAM-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 124.
+  - Tasks:
+    - Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-001 -->
 
 - [ ] **[AR-ST1-002] Consolidate template-to-domain adapters**
-  - After: AR-GAM-010, AR-ST1-001. Priority: p2. Active queue: 117.
-  - Done when: Main, character, world, patch, lore, event, endgame and divider templates project shared contracts without duplicating editable records.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-001.
+  - Priority: p2.
+  - Active queue: 125.
+  - Tasks:
+    - Main, character, world, patch, lore, event, endgame and divider templates project shared contracts without duplicating editable records.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-002 -->
 
 - [ ] **[AR-ST1-003] Centralize completion totals and eligibility**
-  - After: AR-GAM-010, AR-ST1-002. Priority: p2. Active queue: 118.
-  - Done when: Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-002.
+  - Priority: p2.
+  - Active queue: 126.
+  - Tasks:
+    - Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-003 -->
 
 - [ ] **[AR-ST1-004] Make requirements lookup use canonical references**
-  - After: AR-GAM-010, AR-ST1-003. Priority: p2. Active queue: 119.
-  - Done when: Main quest/group headers and individual quests are searchable by title; unresolved IDs preserve readable fallback text.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-003.
+  - Priority: p2.
+  - Active queue: 127.
+  - Tasks:
+    - Main quest/group headers and individual quests are searchable by title.
+    - unresolved IDs preserve readable fallback text.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-004 -->
 
 - [ ] **[AR-ST1-005] Specify branching route rules and reversibility**
-  - After: AR-GAM-010, AR-ST1-004. Priority: p2. Active queue: 120.
-  - Done when: Header/route metadata, any/all rules, optional objectives and disabling tracking preserve saved history and traditional defaults.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-004.
+  - Priority: p2.
+  - Active queue: 128.
+  - Tasks:
+    - Header/route metadata, any/all rules, optional objectives and disabling tracking preserve saved history and traditional defaults.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-005 -->
 
 - [ ] **[AR-ST1-006] Isolate template conversion and preserved-content logic**
-  - After: AR-GAM-010, AR-ST1-005. Priority: p2. Active queue: 121.
-  - Done when: Switching and undoing templates preserve incompatible fields deliberately; explicit removals stay removed after repeated save/reload.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-005.
+  - Priority: p2.
+  - Active queue: 129.
+  - Tasks:
+    - Switching and undoing templates preserve incompatible fields deliberately.
+    - explicit removals stay removed after repeated save/reload.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-006 -->
 
 - [ ] **[AR-ST1-007] Unify character and event reference editing**
-  - After: AR-GAM-010, AR-ST1-006. Priority: p2. Active queue: 122.
-  - Done when: Editing a referenced shared record updates the canonical definition while placement order and account completion remain independent.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-006.
+  - Priority: p2.
+  - Active queue: 130.
+  - Tasks:
+    - Editing a referenced shared record updates the canonical definition while placement order and account completion remain independent.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-007 -->
 
 - [ ] **[AR-ST1-008] Remove obsolete sub-quest and split-note behavior safely**
-  - After: AR-GAM-010, AR-ST1-007. Priority: p2. Active queue: 123.
-  - Done when: Legacy fields are inventoried and adapted; removal follows fixtures and backups rather than dropping historical data.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-007.
+  - Priority: p2.
+  - Active queue: 131.
+  - Tasks:
+    - Legacy fields are inventoried and adapted.
+    - removal follows fixtures and backups rather than dropping historical data.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-008 -->
 
 - [ ] **[AR-ST1-009] Validate catalog reference graphs on the server**
-  - After: AR-GAM-010, AR-ST1-008. Priority: p2. Active queue: 124.
-  - Done when: Cross-game links, missing targets and invalid requirement cycles are reported without inventing access conditions.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-008.
+  - Priority: p2.
+  - Active queue: 132.
+  - Tasks:
+    - Cross-game links, missing targets and invalid requirement cycles are reported without inventing access conditions.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-009 -->
 
 - [ ] **[AR-ST1-010] GATE close story contract and progression migration**
-  - After: AR-GAM-010, AR-ST1-009. Priority: p1. Active queue: 125.
-  - Done when: Every assigned shared story/validator/migration file is reviewed and old/new fixture totals, IDs and completion histories agree.
+  - After: AR-GAM-010, AR-LNT-010, AR-ST1-009.
+  - Priority: p1.
+  - Active queue: 133.
+  - Tasks:
+    - Every assigned shared story/validator/migration file is reviewed and old/new fixture totals, IDs and completion histories agree.
+  - Individual files: [AR-ST1 file list](#files-ar-st1).
   <!-- notes:AR-ST1-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST1-010 -->
 
-### 08 - Story Guides: editor, templates and navigation
+### 09 - Story Guides: templates and editors
 
-Scope: [projects/guides-app/src/app/features/gacha/story-guide](../../projects/guides-app/src/app/features/gacha/story-guide), [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts), [docs/story-navigation.md](01-application-refactoring.md#reference-docs-story-navigation-md).
+<a id="files-ar-st2"></a>
+<details><summary>Individual files for AR-ST2 (81)</summary>
+
+- [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+- [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-ST2-001] Split the oversized story editor by responsibility**
-  - After: AR-ST1-010. Priority: p2. Active queue: 126.
-  - Done when: Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
+  - After: AR-ST1-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 134.
+  - Tasks:
+    - Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-001 -->
 
 - [ ] **[AR-ST2-002] Share content row and header presentation consistently**
-  - After: AR-ST1-010, AR-ST2-001. Priority: p2. Active queue: 127.
-  - Done when: Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-001.
+  - Priority: p2.
+  - Active queue: 135.
+  - Tasks:
+    - Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-002 -->
 
 - [ ] **[AR-ST2-003] Keep shared selector configuration centralized**
-  - After: AR-ST1-010, AR-ST2-002. Priority: p2. Active queue: 128.
-  - Done when: Image and dropdown presets replace local variants; pending uploads survive panel switches and failed saves.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-002.
+  - Priority: p2.
+  - Active queue: 136.
+  - Tasks:
+    - Image and dropdown presets replace local variants.
+    - pending uploads survive panel switches and failed saves.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-003 -->
 
 - [ ] **[AR-ST2-004] Make navigation reflect page order and hash links**
-  - After: AR-ST1-010, AR-ST2-003. Priority: p2. Active queue: 129.
-  - Done when: Top-level patch/main quests and ordered secondary content support right-click/new-window links and no empty expand controls.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-003.
+  - Priority: p2.
+  - Active queue: 137.
+  - Tasks:
+    - Top-level patch/main quests and ordered secondary content support right-click/new-window links and no empty expand controls.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-004 -->
 
 - [ ] **[AR-ST2-005] Stabilize scroll position and active-section detection**
-  - After: AR-ST1-010, AR-ST2-004. Priority: p2. Active queue: 130.
-  - Done when: Viewport-based highlighting and drag/drop centering coexist with collapsed navigation and the compact header.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-004.
+  - Priority: p2.
+  - Active queue: 138.
+  - Tasks:
+    - Viewport-based highlighting and drag/drop centering coexist with collapsed navigation and the compact header.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-005 -->
 
 - [ ] **[AR-ST2-006] Preserve DOM identity during completion saves**
-  - After: AR-ST1-010, AR-ST2-005. Priority: p2. Active queue: 131.
-  - Done when: Stable keys and targeted state updates prevent unrelated header/row flicker across templates and routes.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-005.
+  - Priority: p2.
+  - Active queue: 139.
+  - Tasks:
+    - Stable keys and targeted state updates prevent unrelated header/row flicker across templates and routes.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-006 -->
 
 - [ ] **[AR-ST2-007] Consolidate story search and completion filters**
-  - After: AR-ST1-010, AR-ST2-006. Priority: p2. Active queue: 132.
-  - Done when: Current-game search, incomplete-only rules, suggestions and keyboard handling preserve the same eligibility model.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-006.
+  - Priority: p2.
+  - Active queue: 140.
+  - Tasks:
+    - Current-game search, incomplete-only rules, suggestions and keyboard handling preserve the same eligibility model.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-007 -->
 
 - [ ] **[AR-ST2-008] Audit light dark and responsive template styling**
-  - After: AR-ST1-010, AR-ST2-007. Priority: p2. Active queue: 133.
-  - Done when: Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-007.
+  - Priority: p2.
+  - Active queue: 141.
+  - Tasks:
+    - Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-008 -->
 
 - [ ] **[AR-ST2-009] Replace brittle browser selectors with behavior contracts**
-  - After: AR-ST1-010, AR-ST2-008. Priority: p2. Active queue: 134.
-  - Done when: E2E scenarios use accessible names or stable test hooks; visual assertions target meaningful layout behavior.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-008.
+  - Priority: p2.
+  - Active queue: 142.
+  - Tasks:
+    - E2E scenarios use accessible names or stable test hooks.
+    - visual assertions target meaningful layout behavior.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-009 -->
 
 - [ ] **[AR-ST2-010] GATE review every story UI and associated style file**
-  - After: AR-ST1-010, AR-ST2-009. Priority: p1. Active queue: 135.
-  - Done when: All assigned template/component/spec/style files pass legacy-save, keyboard, mobile, cancellation and completion regression scenarios.
+  - After: AR-ST1-010, AR-LNT-010, AR-ST2-009.
+  - Priority: p1.
+  - Active queue: 143.
+  - Tasks:
+    - All assigned template/component/spec/style files pass legacy-save, keyboard, mobile, cancellation and completion regression scenarios.
+  - Individual files: [AR-ST2 file list](#files-ar-st2).
   <!-- notes:AR-ST2-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-ST2-010 -->
 
-### 09 - Remaining application features and shared UI
+### 10 - Remaining runtime and UI
 
-Scope: [projects/guides-app/src/app/features](../../projects/guides-app/src/app/features), [projects/guides-app/src/app/shared](../../projects/guides-app/src/app/shared), [projects/guides-app/src/app/core](../../projects/guides-app/src/app/core), [projects/guides-app/src/app/layouts](../../projects/guides-app/src/app/layouts), [projects/common/inventory](../../projects/common/inventory), [projects/common/farming](../../projects/common/farming), [projects/common/characters](../../projects/common/characters).
+<a id="files-ar-oth"></a>
+<details><summary>Individual files for AR-OTH (291)</summary>
+
+- [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-equipment.ts](../../projects/common/characters/character-equipment.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-extension.ts](../../projects/common/characters/character-extension.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-materials.ts](../../projects/common/characters/character-materials.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
+- [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
+- [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-config.ts](../../projects/common/inventory/inventory-config.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-crafting.ts](../../projects/common/inventory/inventory-crafting.ts) — Planned edit / compatibility check.
+- [projects/common/inventory/inventory-requirements.ts](../../projects/common/inventory/inventory-requirements.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/auth.store.spec.ts](../../projects/guides-app/src/app/core/auth/auth.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/auth.store.ts](../../projects/guides-app/src/app/core/auth/auth.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/game-workspace.guard.spec.ts](../../projects/guides-app/src/app/core/auth/game-workspace.guard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/game-workspace.guard.ts](../../projects/guides-app/src/app/core/auth/game-workspace.guard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-library-account.spec.ts](../../projects/guides-app/src/app/core/state/game-library-account.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-registry.store.spec.ts](../../projects/guides-app/src/app/core/state/game-registry.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-switcher-control.spec.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-switcher-control.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/merge-updates.ts](../../projects/guides-app/src/app/core/state/merge-updates.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/account-progress-client.ts](../../projects/guides-app/src/app/core/state/services/account-progress-client.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/character-edits.ts](../../projects/guides-app/src/app/core/state/services/character-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/game-library-merge.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/inventory-edits.ts](../../projects/guides-app/src/app/core/state/services/inventory-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/team-edits.ts](../../projects/guides-app/src/app/core/state/services/team-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/workspace-api.ts](../../projects/guides-app/src/app/core/state/services/workspace-api.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/workspace.store.spec.ts](../../projects/guides-app/src/app/core/state/workspace.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/theme/theme.service.spec.ts](../../projects/guides-app/src/app/core/theme/theme.service.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/theme/theme.service.ts](../../projects/guides-app/src/app/core/theme/theme.service.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts](../../projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.html](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/pages/events/events.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts](../../projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts](../../projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts](../../projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/errors/error-page.html](../../projects/guides-app/src/app/features/global/errors/error-page.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/errors/error-page.ts](../../projects/guides-app/src/app/features/global/errors/error-page.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/errors/error-pages.scss](../../projects/guides-app/src/app/features/global/errors/error-pages.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/errors/not-found-page.html](../../projects/guides-app/src/app/features/global/errors/not-found-page.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/errors/not-found-page.ts](../../projects/guides-app/src/app/features/global/errors/not-found-page.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.html](../../projects/guides-app/src/app/features/global/game-library/components/game-card.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.scss](../../projects/guides-app/src/app/features/global/game-library/components/game-card.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/components/game-card.ts](../../projects/guides-app/src/app/features/global/game-library/components/game-card.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.html](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.scss](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/settings/pages/settings/settings.html](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.html](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/workspace.html](../../projects/guides-app/src/app/layouts/main-layout/workspace.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/workspace.scss](../../projects/guides-app/src/app/layouts/main-layout/workspace.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/workspace.ts](../../projects/guides-app/src/app/layouts/main-layout/workspace.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/back-to-top/back-to-top.scss](../../projects/guides-app/src/app/shared/components/back-to-top/back-to-top.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/back-to-top/back-to-top.ts](../../projects/guides-app/src/app/shared/components/back-to-top/back-to-top.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/game-switcher/game-switcher.html](../../projects/guides-app/src/app/shared/components/game-switcher/game-switcher.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/game-switcher/game-switcher.scss](../../projects/guides-app/src/app/shared/components/game-switcher/game-switcher.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/game-switcher/game-switcher.spec.ts](../../projects/guides-app/src/app/shared/components/game-switcher/game-switcher.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/game-switcher/game-switcher.ts](../../projects/guides-app/src/app/shared/components/game-switcher/game-switcher.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library-card.scss](../../projects/guides-app/src/app/shared/components/image-selector/image-library-card.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library-preview.scss](../../projects/guides-app/src/app/shared/components/image-selector/image-library-preview.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library.scss](../../projects/guides-app/src/app/shared/components/image-selector/image-library.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library.service.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-library.service.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-library.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-library.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.forms.spec.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.forms.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.html](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.scss](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.spec.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.spec.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/image-selector/image-upload-scope.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-upload-scope.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/select/select.html](../../projects/guides-app/src/app/shared/components/select/select.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/select/select.models.ts](../../projects/guides-app/src/app/shared/components/select/select.models.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/select/select.scss](../../projects/guides-app/src/app/shared/components/select/select.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/select/select.spec.ts](../../projects/guides-app/src/app/shared/components/select/select.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/components/select/select.ts](../../projects/guides-app/src/app/shared/components/select/select.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/directives/checkbox/checkbox.spec.ts](../../projects/guides-app/src/app/shared/directives/checkbox/checkbox.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/directives/checkbox/checkbox.ts](../../projects/guides-app/src/app/shared/directives/checkbox/checkbox.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/directives/dialog-focus/dialog-focus.ts](../../projects/guides-app/src/app/shared/directives/dialog-focus/dialog-focus.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/directives/select/select.ts](../../projects/guides-app/src/app/shared/directives/select/select.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/shared/pipes/markdown/markdown.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-OTH-001] Refactor authentication and transport ownership**
-  - After: AR-ST2-010. Priority: p2. Active queue: not in current batch.
-  - Done when: Auth0 recovery, token handling, HTTP errors, request cancellation and retry policy have one explicit owner with no authentication bypass.
+  - After: AR-ST2-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Auth0 recovery, token handling, HTTP errors, request cancellation and retry policy have one explicit owner with no authentication bypass.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-001 -->
 
 - [ ] **[AR-OTH-002] Split workspace state into domain facades**
-  - After: AR-ST2-010, AR-OTH-001. Priority: p2. Active queue: not in current batch.
-  - Done when: Shared catalog data, personal progress and UI preferences use typed boundaries and avoid full-layout replacement on small writes.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-001.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Shared catalog data, personal progress and UI preferences use typed boundaries and avoid full-layout replacement on small writes.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-002 -->
 
 - [ ] **[AR-OTH-003] Refactor global and game dashboards into read models**
-  - After: AR-ST2-010, AR-OTH-002. Priority: p2. Active queue: not in current batch.
-  - Done when: Continue Playing uses progression timestamps; task completion preserves stable cards and common scheduling assignments.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-002.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Continue Playing uses progression timestamps.
+    - task completion preserves stable cards and common scheduling assignments.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-003 -->
 
 - [ ] **[AR-OTH-004] Refactor inventory and equipment adapters**
-  - After: AR-ST2-010, AR-OTH-003. Priority: p2. Active queue: not in current batch.
-  - Done when: Existing quantities, owned copies, recipes and assignment APIs consume canonical contracts without redesigning their working UI.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-003.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Existing quantities, owned copies, recipes and assignment APIs consume canonical contracts without redesigning their working UI.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-004 -->
 
 - [ ] **[AR-OTH-005] Refactor character collection and rules adapters**
-  - After: AR-ST2-010, AR-OTH-004. Priority: p2. Active queue: not in current batch.
-  - Done when: Shared definitions, personal progression, game rules and image references are separated and tested through current dialogs.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-004.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Shared definitions, personal progression, game rules and image references are separated and tested through current dialogs.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-005 -->
 
 - [ ] **[AR-OTH-006] Refactor team and planner state adapters**
-  - After: AR-ST2-010, AR-OTH-005. Priority: p2. Active queue: not in current batch.
-  - Done when: Membership, owned assignments and goals remain account-specific; derived plan totals are not saved as shared content.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-005.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Membership, owned assignments and goals remain account-specific.
+    - derived plan totals are not saved as shared content.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-006 -->
 
 - [ ] **[AR-OTH-007] Refactor farming source and cost calculations**
-  - After: AR-ST2-010, AR-OTH-006. Priority: p2. Active queue: not in current batch.
-  - Done when: Sources, availability, transition costs and missing-data diagnostics share pure helpers with inventory and characters.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-006.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Sources, availability, transition costs and missing-data diagnostics share pure helpers with inventory and characters.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-007 -->
 
 - [ ] **[AR-OTH-008] Audit every remaining Angular component and utility**
-  - After: AR-ST2-010, AR-OTH-007. Priority: p2. Active queue: not in current batch.
-  - Done when: All assigned app/core/layout/shared/feature files receive a retain/refactor/remove decision including pipes, directives, assets hooks, specs and styles.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-007.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - All assigned app/core/layout/shared/feature files receive a retain/refactor/remove decision including pipes, directives, assets hooks, specs and styles.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-008 -->
 
 - [ ] **[AR-OTH-009] Consolidate application accessibility and design primitives**
-  - After: AR-ST2-010, AR-OTH-008. Priority: p2. Active queue: not in current batch.
-  - Done when: Shared dropdowns, checkboxes, dialogs, loading states, focus and keyboard interactions replace remaining divergent controls.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-008.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Shared dropdowns, checkboxes, dialogs, loading states, focus and keyboard interactions replace remaining divergent controls.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-009 -->
 
 - [ ] **[AR-OTH-010] GATE close remaining runtime and UI refactoring**
-  - After: AR-ST2-010, AR-OTH-009. Priority: p1. Active queue: not in current batch.
-  - Done when: All assigned common/runtime/frontend files pass isolated domain tests, application build and representative browser regressions.
+  - After: AR-ST2-010, AR-LNT-010, AR-OTH-009.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - All assigned common/runtime/frontend files pass isolated domain tests, application build and representative browser regressions.
+  - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OTH-010 -->
 
-### 10 - Remaining repository files, tooling and recovery
+### 11 - Remaining files, tooling and operations
 
-Scope: [tooling](../../tooling), [.github](../../.github), [docs](../../docs), [projects/database](../../projects/database), [projects/middleware](../../projects/middleware), [projects/guides-app/src/assets](../../projects/guides-app/src/assets), [.env.example](../../.env.example), [package.json](../../package.json), [angular.json](../../angular.json), [tsconfig.json](../../tsconfig.json).
+<a id="files-ar-ops"></a>
+<details><summary>Individual files for AR-OPS (124)</summary>
+
+- [.env.example](../../.env.example) — Review contract only.
+- [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
+- [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json) — Planned edit / compatibility check.
+- [.github/workflows/auto-merge.yml](../../.github/workflows/auto-merge.yml) — Planned edit / compatibility check.
+- [.github/workflows/browser-integration.yml](../../.github/workflows/browser-integration.yml) — Planned edit / compatibility check.
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
+- [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
+- [angular.json](../../angular.json) — Planned edit / compatibility check.
+- [docs/README.md](../../docs/README.md) — Planned edit / compatibility check.
+- [package.json](../../package.json) — Planned edit / compatibility check.
+- [projects/middleware/e2e/auth0-config.ts](../../projects/middleware/e2e/auth0-config.ts) — Planned edit / compatibility check.
+- [projects/middleware/e2e/stack-smoke.ts](../../projects/middleware/e2e/stack-smoke.ts) — Planned edit / compatibility check.
+- [projects/middleware/e2e/tsconfig.json](../../projects/middleware/e2e/tsconfig.json) — Planned edit / compatibility check.
+- [projects/middleware/README.md](../../projects/middleware/README.md) — Planned edit / compatibility check.
+- [projects/middleware/scripts/audits/story-link-sources.ts](../../projects/middleware/scripts/audits/story-link-sources.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/database.mjs](../../projects/middleware/scripts/database.mjs) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrate.ts](../../projects/middleware/scripts/migrate.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/event-story-migration.ts](../../projects/middleware/scripts/migrations/event-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/final-callback-reconciliation.ts](../../projects/middleware/scripts/migrations/final-callback-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/theater-cycle-reconciliation.ts](../../projects/middleware/scripts/migrations/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/zzz-event-reconciliation.ts](../../projects/middleware/scripts/migrations/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/stack-smoke.mjs](../../projects/middleware/scripts/stack-smoke.mjs) — Planned edit / compatibility check.
+- [projects/middleware/scripts/start.mjs](../../projects/middleware/scripts/start.mjs) — Planned edit / compatibility check.
+- [projects/middleware/scripts/test.mjs](../../projects/middleware/scripts/test.mjs) — Planned edit / compatibility check.
+- [projects/middleware/src/app/app.ts](../../projects/middleware/src/app/app.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/app.types.ts](../../projects/middleware/src/app/app.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/routes.ts](../../projects/middleware/src/app/routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/server.ts](../../projects/middleware/src/app/server.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/config/cors.ts](../../projects/middleware/src/config/cors.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/config/environment.ts](../../projects/middleware/src/config/environment.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/providers/auth0.provider.test.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/providers/auth0.provider.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/database/connection.ts](../../projects/middleware/src/core/database/connection.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/errors/app-error.ts](../../projects/middleware/src/core/errors/app-error.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/errors/error-handler.ts](../../projects/middleware/src/core/errors/error-handler.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/rate-limit.ts](../../projects/middleware/src/core/http/rate-limit.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/request-body.ts](../../projects/middleware/src/core/http/request-body.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/response.ts](../../projects/middleware/src/core/http/response.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/auth/auth.routes.ts](../../projects/middleware/src/modules/auth/auth.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/character-extension.test.ts](../../projects/middleware/src/modules/characters/character-extension.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/character-rules.test.ts](../../projects/middleware/src/modules/characters/character-rules.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/character-story-migration.ts](../../projects/middleware/src/modules/characters/character-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/character-story.test.ts](../../projects/middleware/src/modules/characters/character-story.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/characters.routes.test.ts](../../projects/middleware/src/modules/characters/characters.routes.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/characters.routes.ts](../../projects/middleware/src/modules/characters/characters.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/characters.service.ts](../../projects/middleware/src/modules/characters/characters.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/characters/characters.test.ts](../../projects/middleware/src/modules/characters/characters.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/dashboard/dashboard.routes.ts](../../projects/middleware/src/modules/dashboard/dashboard.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-preservation.test.ts](../../projects/middleware/src/modules/documents/stories/story-preservation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-progress.service.ts](../../projects/middleware/src/modules/documents/stories/story-progress.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-story-migration.ts](../../projects/middleware/src/modules/events/event-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-story.test.ts](../../projects/middleware/src/modules/events/event-story.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/final-callback-reconciliation.test.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/final-callback-reconciliation.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/theater-cycle-reconciliation.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/zzz-event-reconciliation.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/farming/farming.test.ts](../../projects/middleware/src/modules/farming/farming.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.repository.ts](../../projects/middleware/src/modules/game-library/game-library.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.routes.ts](../../projects/middleware/src/modules/game-library/game-library.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.test.ts](../../projects/middleware/src/modules/game-library/game-library.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/game-registry.test.ts](../../projects/middleware/src/modules/games/game-registry.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.controller.ts](../../projects/middleware/src/modules/games/games.controller.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.repository.ts](../../projects/middleware/src/modules/games/games.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.routes.ts](../../projects/middleware/src/modules/games/games.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.service.test.ts](../../projects/middleware/src/modules/games/games.service.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/games/games.service.ts](../../projects/middleware/src/modules/games/games.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/health/health.routes.ts](../../projects/middleware/src/modules/health/health.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/image-category-migration.test.ts](../../projects/middleware/src/modules/images/image-category-migration.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/image-category-migration.ts](../../projects/middleware/src/modules/images/image-category-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.controller.ts](../../projects/middleware/src/modules/images/images.controller.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.repository.test.ts](../../projects/middleware/src/modules/images/images.repository.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.repository.ts](../../projects/middleware/src/modules/images/images.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.routes.ts](../../projects/middleware/src/modules/images/images.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.schema.ts](../../projects/middleware/src/modules/images/images.schema.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/images/images.service.ts](../../projects/middleware/src/modules/images/images.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/inventory/inventory-management.test.ts](../../projects/middleware/src/modules/inventory/inventory-management.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/inventory/inventory.routes.ts](../../projects/middleware/src/modules/inventory/inventory.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/inventory/inventory.service.ts](../../projects/middleware/src/modules/inventory/inventory.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/inventory/inventory.test.ts](../../projects/middleware/src/modules/inventory/inventory.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/progress.controller.ts](../../projects/middleware/src/modules/progress/progress.controller.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/progress.repository.ts](../../projects/middleware/src/modules/progress/progress.repository.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/progress.routes.ts](../../projects/middleware/src/modules/progress/progress.routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/progress.service.test.ts](../../projects/middleware/src/modules/progress/progress.service.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/progress.service.ts](../../projects/middleware/src/modules/progress/progress.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/teams/teams.service.ts](../../projects/middleware/src/modules/teams/teams.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/teams/teams.test.ts](../../projects/middleware/src/modules/teams/teams.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/tests/helpers/test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/tests/integration/auth.integration.test.ts](../../projects/middleware/src/tests/integration/auth.integration.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/tests/integration/games.integration.test.ts](../../projects/middleware/src/tests/integration/games.integration.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/tests/integration/images.integration.test.ts](../../projects/middleware/src/tests/integration/images.integration.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/tsconfig.json](../../projects/middleware/tsconfig.json) — Planned edit / compatibility check.
+- [projects/middleware/tsconfig.lint.json](../../projects/middleware/tsconfig.lint.json) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.mjs](../../tooling/eslint/project-boundaries.mjs) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.test.mjs](../../tooling/eslint/project-boundaries.test.mjs) — Planned edit / compatibility check.
+- [tooling/planning/catalog.mjs](../../tooling/planning/catalog.mjs) — Planned edit / compatibility check.
+- [tooling/planning/generate-plans.mjs](../../tooling/planning/generate-plans.mjs) — Planned edit / compatibility check.
+- [tooling/planning/generate-plans.test.mjs](../../tooling/planning/generate-plans.test.mjs) — Planned edit / compatibility check.
+- [tooling/planning/plan-details.mjs](../../tooling/planning/plan-details.mjs) — Planned edit / compatibility check.
+- [tooling/planning/reference-material.json](../../tooling/planning/reference-material.json) — Planned edit / compatibility check.
+- [tooling/planning/reference-material.mjs](../../tooling/planning/reference-material.mjs) — Planned edit / compatibility check.
+- [tsconfig.json](../../tsconfig.json) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[AR-OPS-001] Audit tooling aliases lint and test runner configuration**
-  - After: AR-OTH-010. Priority: p2. Active queue: not in current batch.
-  - Done when: Every maintained configuration/tooling file has an owner; build/type/lint/test tasks use consistent project boundaries and direct dependencies.
+  - After: AR-OTH-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Every maintained configuration/tooling file has an owner.
+    - build/type/lint/test tasks use consistent project boundaries and direct dependencies.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-001 -->
 
 - [ ] **[AR-OPS-002] Audit root project and editor configuration**
-  - After: AR-OTH-010, AR-OPS-001. Priority: p2. Active queue: not in current batch.
-  - Done when: Package scripts, lockfile, Node/npm declarations, Angular configs, tsconfigs, editor settings and ignores have a retain/refactor/remove decision.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-001.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Package scripts, lockfile, Node/npm declarations, Angular configs, tsconfigs, editor settings and ignores have a retain/refactor/remove decision.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-002 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-002 -->
 
 - [ ] **[AR-OPS-003] Reconcile all documentation with implemented behavior**
-  - After: AR-OTH-010, AR-OPS-002. Priority: p2. Active queue: not in current batch.
-  - Done when: Each documentation/changelog file is current, superseded with a link, or retained as dated evidence; completed work is not rewritten as future work.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-002.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Each documentation/changelog file is current, superseded with a link, or retained as dated evidence.
+    - completed work is not rewritten as future work.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-003 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-003 -->
 
 - [ ] **[AR-OPS-004] Audit environment contract without exposing secrets**
-  - After: AR-OTH-010, AR-OPS-003. Priority: p2. Active queue: not in current batch.
-  - Done when: Every .env.example key has a consumer/default/scope entry; live .env contents remain private and are never copied into plans or exports.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-003.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Every .env.example key has a consumer/default/scope entry.
+    - live .env contents remain private and are never copied into plans or exports.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-004 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-004 -->
 
 - [ ] **[AR-OPS-005] Audit database binaries backups and migrations**
-  - After: AR-OTH-010, AR-OPS-004. Priority: p1. Active queue: not in current batch.
-  - Done when: Binary/data/backup paths are accounted for as operational assets; retention and recovery are reviewed without modifying live data during cleanup.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-004.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Binary/data/backup paths are accounted for as operational assets.
+    - retention and recovery are reviewed without modifying live data during cleanup.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-005 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-005 -->
 
 - [ ] **[AR-OPS-006] Audit every image asset and sidecar**
-  - After: AR-OTH-010, AR-OPS-005. Priority: p2. Active queue: not in current batch.
-  - Done when: Local assets, metadata, DB-owned references, licenses and orphan candidates are reconciled; absence from code alone never authorizes deletion.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-005.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Local assets, metadata, DB-owned references, licenses and orphan candidates are reconciled.
+    - absence from code alone never authorizes deletion.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-006 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-006 -->
 
 - [ ] **[AR-OPS-007] Audit VCS metadata and branch housekeeping**
-  - After: AR-OTH-010, AR-OPS-006. Priority: p2. Active queue: not in current batch.
-  - Done when: .git internals are inventory-only managed artifacts; review hooks/attributes/branch policy without hand-editing objects, refs or logs.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-006.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - .git internals are inventory-only managed artifacts.
+    - review hooks/attributes/branch policy without hand-editing objects, refs or logs.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-007 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-007 -->
 
 - [ ] **[AR-OPS-008] Audit ignored generated output and local caches**
-  - After: AR-OTH-010, AR-OPS-007. Priority: p2. Active queue: not in current batch.
-  - Done when: dist, coverage, tmp and .angular files have lifecycle/retention rules; generated artifacts are accounted for rather than refactored as source code.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-007.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - dist, coverage, tmp and .angular files have lifecycle/retention rules.
+    - generated artifacts are accounted for rather than refactored as source code.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-008 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-008 -->
 
 - [ ] **[AR-OPS-009] Resolve unassigned files and record refactoring debt**
-  - After: AR-OTH-010, AR-OPS-008. Priority: p2. Active queue: not in current batch.
-  - Done when: The complete file inventory has zero unassigned rows; new or changed maintained files under completed scopes create explicit follow-up work.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-008.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - The complete file inventory has zero unassigned rows.
+    - new or changed maintained files under completed scopes create explicit follow-up work.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-009 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-009 -->
 
 - [ ] **[AR-OPS-010] GATE rebuild the whole application from a clean checkout**
-  - After: AR-OTH-010, AR-OPS-009. Priority: p1. Active queue: not in current batch.
-  - Done when: npm ci, lint, full tests, production build and disposable browser integration pass; all file coverage owners and type checklist updates are recorded.
+  - After: AR-OTH-010, AR-LNT-010, AR-OPS-009.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - npm ci, lint, full tests, production build and disposable browser integration pass.
+    - all file coverage owners and type checklist updates are recorded.
+  - Individual files: [AR-OPS file list](#files-ar-ops).
   <!-- notes:AR-OPS-010 -->
 _Add evidence or decisions here._
   <!-- /notes:AR-OPS-010 -->
@@ -3493,4 +4993,3 @@ If you see a white flash on page load:
 - [CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/--*)
 - [Angular 21 Signals](https://angular.io/guide/signals)
 - [prefers-color-scheme Media Query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
-

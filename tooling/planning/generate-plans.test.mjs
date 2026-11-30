@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { documents, sections } from './catalog.mjs';
 import { classify, generate, inventory, masterEdits, taskGraph } from './generate-plans.mjs';
 import { captureReferences, loadReferences, rehashReferences, referenceStore, referenceTarget, relocateMarkdown } from './reference-material.mjs';
+import { actionsFor } from './plan-details.mjs';
 
 function sandbox(run) {
     const root=mkdtempSync(join(tmpdir(),'game-guides-plans-'));
@@ -30,9 +31,12 @@ function parseCsv(text) {
 
 test('catalog has four masters and an acyclic dependency-first rebuild flow',()=>{
     const ordered=taskGraph(),position=new Map(ordered.map((task,index)=>[task.id,index]));
-    assert.equal(ordered.length,310);assert.equal(documents.length,4);
+    assert.equal(ordered.length,320);assert.equal(documents.length,4);
     for(const task of ordered)for(const id of task.after)assert.ok(position.get(id)<position.get(task.id));
     for(const [before,after] of [['AR-T01-010','AR-T02-001'],['AR-T03-010','AR-PAR-001'],['AR-PAR-010','AR-EVT-001'],['AR-EVT-010','AR-GAM-001'],['AR-GAM-010','AR-ST1-001'],['AR-ST2-010','AR-OTH-001']])assert.ok(position.get(before)<position.get(after));
+    assert.ok(position.get('AR-T03-010')<position.get('AR-LNT-001'));
+    for(const task of ordered.filter(task=>!task.section.startsWith('AR-T')&&task.section!=='AR-LNT'))assert.ok(position.get('AR-LNT-010')<position.get(task.id));
+    assert.ok(ordered.filter(task=>task.section.startsWith('AR-T')).every(task=>task.priority===1));
 });
 
 test('missing references and dependency cycles fail before output',()=>{
@@ -179,4 +183,26 @@ test('refresh cannot replace a retired full guide with its entry-point pointer',
     assert.equal(loadReferences(root).sources[0].retiredAt,'2026-11-29');
     generate(options(root));
     assert.match(readFileSync(output(root,'documentation-migration.md'),'utf8'),/Retained entry point; original reference frozen/);
+}));
+
+test('type-first planning has short actions and exact consumer file manifests',()=>sandbox(root=>{
+    for(const folder of ['projects/lib/types','projects/guides-app/src/app','projects/data-parser/src/sync'])mkdirSync(join(root,folder),{recursive:true});
+    writeFileSync(join(root,'projects/lib/types/games.type.ts'),'export type GameDocument = { gameId: string };');
+    writeFileSync(join(root,'projects/guides-app/src/app/consumer.ts'),'import type { GameDocument } from "@lib/types";');
+    writeFileSync(join(root,'projects/data-parser/src/sync/types.ts'),'export interface ParserCandidate { id: string }');
+    generate(options(root));
+    const manifest=JSON.parse(readFileSync(output(root,'file-modification-plan.json'),'utf8'));
+    assert.equal(Object.keys(manifest.tasks).length,320);
+    assert.ok(manifest.tasks['AR-T01-003'].files.includes('projects/lib/types/games.type.ts'));
+    assert.ok(manifest.tasks['AR-T01-003'].files.includes('projects/guides-app/src/app/consumer.ts'));
+    assert.ok(manifest.tasks['AR-T02-001'].files.includes('projects/data-parser/src/sync/types.ts'));
+    assert.ok(manifest.phases['AR-LNT'].some(file=>file.path==='../eslint-config-personal/eslint/eslint-config-vitest.mjs'&&file.role==='Proposed new file'));
+    const master=readFileSync(output(root,documents[0].file),'utf8');
+    assert.match(master,/    - Replace unknown\[\] in GameDocument.content\./);
+    assert.match(master,/\[projects\/guides-app\/src\/app\/consumer.ts\]/);
+    const rows=parseCsv(readFileSync(output(root,'active-250-todoist.csv'),'utf8')).filter(row=>row[0]==='task');
+    assert.match(rows[0][1],/AR-T01-002/);
+    assert.match(rows[0][2],/Individual files: 01-application-refactoring.md#files-ar-t01/);
+    assert.ok(rows.slice(0,29).every(row=>row[1].startsWith('[AR-T')&&row[3]==='1'));
+    for(const task of taskGraph())for(const action of actionsFor(task))assert.ok(action.split(/\s+/).length<=30,task.id+' needs shorter action bullets');
 }));

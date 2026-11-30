@@ -5,5 +5,6 @@ export type StoryLinkSource = {
     kind: string;
     system: string;
     icon: keyof typeof STORY_SOURCE_ICON_PATHS;
+    iconImage?: string;
     host: string;
 };

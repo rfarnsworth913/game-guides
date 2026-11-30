@@ -9,18 +9,18 @@
       "completedDefinitionHash": "5a878026b409ace77683a733143addd40a94d87f60ce22e37c1d1471be779138"
     },
     "GL-BAS-002": {
-      "completed": false,
+      "completed": true,
       "notes": "",
-      "completedAt": null,
+      "completedAt": "2026-11-29",
       "initialBaseline": false,
-      "completedDefinitionHash": null
+      "completedDefinitionHash": "d44a139b24f73242051d8b278d27857d9176fe3de1d7636d0f6a4ec87e83a70d"
     },
     "GL-BAS-003": {
-      "completed": false,
-      "notes": "",
-      "completedAt": null,
+      "completed": true,
+      "notes": "MongoDB is deployed on the NAS. The application, data parsers and deployment automation have not been deployed. Preserve the existing database and its data.",
+      "completedAt": "2026-11-29",
       "initialBaseline": false,
-      "completedDefinitionHash": null
+      "completedDefinitionHash": "ad0be074bbf4766803591525cb254a43d5551225eb7feaaa001b7f20bfcbfe1e"
     },
     "GL-BAS-004": {
       "completed": false,
@@ -2165,6 +2165,76 @@
       "completedDefinitionHash": null
     },
     "GL-PUB-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "AR-LNT-010": {
       "completed": false,
       "notes": "",
       "completedAt": null,

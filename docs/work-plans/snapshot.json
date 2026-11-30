@@ -2,21 +2,164 @@
   "schemaVersion": 1,
   "date": "2026-11-29",
   "git": {
-    "sha": "b7e49bfbf6df5b45dc5771a6de9346727202c9a4",
-    "branch": "dev"
+    "sha": "09633bde9828f71d6bd8671723457f634aa1b39b",
+    "branch": "dev",
+    "refs": [
+      {
+        "name": "ai",
+        "sha": "53acebd",
+        "upstream": "origin/ai",
+        "tracking": "[behind 13]"
+      },
+      {
+        "name": "ai-test",
+        "sha": "53acebd",
+        "upstream": "origin/ai-test",
+        "tracking": ""
+      },
+      {
+        "name": "backup/ai-before-pipeline-20261019",
+        "sha": "53acebd",
+        "upstream": "origin/ai-test",
+        "tracking": ""
+      },
+      {
+        "name": "backup/dev-before-pipeline-20261019",
+        "sha": "bbba64e",
+        "upstream": "origin/dev",
+        "tracking": "[behind 94]"
+      },
+      {
+        "name": "backup/main-before-pipeline-20261019",
+        "sha": "737a0a1",
+        "upstream": "origin/main",
+        "tracking": "[behind 114]"
+      },
+      {
+        "name": "dev",
+        "sha": "09633bd",
+        "upstream": "origin/dev",
+        "tracking": "[ahead 25]"
+      },
+      {
+        "name": "main",
+        "sha": "b7e49bf",
+        "upstream": "origin/main",
+        "tracking": "[ahead 7]"
+      },
+      {
+        "name": "master",
+        "sha": "9070581",
+        "upstream": "origin/master",
+        "tracking": ""
+      },
+      {
+        "name": "setup/ci-review",
+        "sha": "c93e9a3",
+        "upstream": "origin/setup/ci-review",
+        "tracking": "[gone]"
+      },
+      {
+        "name": "setup/connect-main-history",
+        "sha": "5c8787a",
+        "upstream": "origin/setup/connect-main-history",
+        "tracking": "[gone]"
+      },
+      {
+        "name": "setup/reconcile-ai",
+        "sha": "7cd539f",
+        "upstream": "origin/setup/reconcile-ai",
+        "tracking": "[gone]"
+      },
+      {
+        "name": "sync/dev-into-ai",
+        "sha": "ecd4215",
+        "upstream": "origin/sync/dev-into-ai",
+        "tracking": "[gone]"
+      },
+      {
+        "name": "themes-rework",
+        "sha": "72e758b",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin",
+        "sha": "d20adb6",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/ai",
+        "sha": "716189d",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/ai-test",
+        "sha": "53acebd",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/github_actions/actions-c1b28bbcaa",
+        "sha": "e08be0a",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/npm_and_yarn/angular-eslint/eslint-plugin-22.8.0",
+        "sha": "a0ed6b2",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/npm_and_yarn/angular-fa15ab1621",
+        "sha": "aa51ccb",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/npm_and_yarn/bootstrap-5.3.9",
+        "sha": "f133a10",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/npm_and_yarn/rxjs-7.8.2",
+        "sha": "db16ca5",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dependabot/npm_and_yarn/vitest-a1640b2dbb",
+        "sha": "745ae4c",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/dev",
+        "sha": "f19477d",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/main",
+        "sha": "d20adb6",
+        "upstream": "",
+        "tracking": ""
+      },
+      {
+        "name": "origin/master",
+        "sha": "9070581",
+        "upstream": "",
+        "tracking": ""
+      }
+    ]
   },
-  "taskCount": 310,
-  "completed": 5,
+  "taskCount": 320,
+  "completed": 7,
   "active": [
-    "GL-BAS-002",
-    "GL-BAS-003",
-    "GL-BAS-004",
-    "GL-BAS-005",
-    "GL-BAS-006",
-    "GL-BAS-007",
-    "GL-BAS-008",
-    "GL-BAS-009",
-    "GL-BAS-010",
     "AR-T01-002",
     "AR-T01-003",
     "AR-T01-004",
@@ -46,6 +189,23 @@
     "AR-T03-008",
     "AR-T03-009",
     "AR-T03-010",
+    "AR-LNT-001",
+    "AR-LNT-002",
+    "AR-LNT-003",
+    "AR-LNT-004",
+    "AR-LNT-005",
+    "AR-LNT-006",
+    "AR-LNT-007",
+    "AR-LNT-008",
+    "AR-LNT-009",
+    "AR-LNT-010",
+    "GL-BAS-004",
+    "GL-BAS-005",
+    "GL-BAS-006",
+    "GL-BAS-007",
+    "GL-BAS-008",
+    "GL-BAS-009",
+    "GL-BAS-010",
     "GL-ID-001",
     "GL-ID-002",
     "GL-ID-003",
@@ -249,25 +409,17 @@
     "DP-DEL-004",
     "DP-DEL-005",
     "DP-DEL-006",
-    "DP-DEL-007",
-    "DP-DEL-008",
-    "DP-DEL-009",
-    "DP-DEL-010",
-    "GL-SYNC-001",
-    "GL-SYNC-002",
-    "GL-SYNC-003",
-    "GL-SYNC-004",
-    "GL-SYNC-005"
+    "DP-DEL-007"
   ],
-  "files": 6992,
+  "files": 7302,
   "kinds": {
-    "generated-or-cache": 2174,
-    "maintained": 576,
+    "generated-or-cache": 2176,
+    "maintained": 579,
     "environment-contract": 2,
-    "vcs-metadata": 3279,
+    "vcs-metadata": 3560,
     "database-or-backup": 190,
-    "planning-output": 15,
-    "asset-or-sidecar": 756
+    "planning-output": 17,
+    "asset-or-sidecar": 778
   },
   "maintainedFiles": [
     {
@@ -343,7 +495,7 @@
     {
       "path": "angular.json",
       "bytes": 2757,
-      "mtime": 1795761118970.964
+      "mtime": 1795988391223.5022
     },
     {
       "path": "CHANGLOG.md",
@@ -352,8 +504,8 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 2142,
-      "mtime": 1795976665584.625
+      "bytes": 2498,
+      "mtime": 1795998673990.97
     },
     {
       "path": "eslint.config.js",
@@ -517,8 +669,8 @@
     },
     {
       "path": "projects/common/quests/story-link-source.ts",
-      "bytes": 957,
-      "mtime": 1795935963325.228
+      "bytes": 1024,
+      "mtime": 1795988163759.6138
     },
     {
       "path": "projects/common/quests/story-preservation.ts",
@@ -809,6 +961,16 @@
       "path": "projects/guides-app/public/favicon.svg",
       "bytes": 347,
       "mtime": 1795762239124.2646
+    },
+    {
+      "path": "projects/guides-app/public/source-icons/game8.webp",
+      "bytes": 28366,
+      "mtime": 1795988088808.454
+    },
+    {
+      "path": "projects/guides-app/public/source-icons/hoyolab.webp",
+      "bytes": 49934,
+      "mtime": 1795988233877.2188
     },
     {
       "path": "projects/guides-app/src/app/app.config.ts",
@@ -1422,18 +1584,18 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss",
-      "bytes": 2218,
-      "mtime": 1795935963356.9229
+      "bytes": 2296,
+      "mtime": 1795988619044.8513
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss",
-      "bytes": 2858,
-      "mtime": 1795935963358.1404
+      "bytes": 2875,
+      "mtime": 1795986871674.0603
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts",
-      "bytes": 15323,
-      "mtime": 1795935963358.1404
+      "bytes": 17549,
+      "mtime": 1795988619478.2024
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss",
@@ -1447,23 +1609,23 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss",
-      "bytes": 3725,
-      "mtime": 1795935963359.3027
+      "bytes": 3648,
+      "mtime": 1795984192580.4824
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss",
-      "bytes": 1344,
-      "mtime": 1795935963360.3022
+      "bytes": 1356,
+      "mtime": 1795983901179.401
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html",
-      "bytes": 34693,
-      "mtime": 1795935963360.3022
+      "bytes": 34777,
+      "mtime": 1795988618613.7756
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts",
-      "bytes": 27758,
-      "mtime": 1795935963361.3054
+      "bytes": 27871,
+      "mtime": 1795986872103.2747
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts",
@@ -1557,8 +1719,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts",
-      "bytes": 1151,
-      "mtime": 1795935963364.9485
+      "bytes": 1826,
+      "mtime": 1795988618612.2703
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts",
@@ -1793,12 +1955,12 @@
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts",
       "bytes": 1157,
-      "mtime": 1795935963372.1543
+      "mtime": 1795978498394.462
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts",
-      "bytes": 822,
-      "mtime": 1795935963372.1543
+      "bytes": 899,
+      "mtime": 1795978498393.4553
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html",
@@ -2397,8 +2559,8 @@
     },
     {
       "path": "projects/lib/constants/story-link-sources.constants.ts",
-      "bytes": 3572,
-      "mtime": 1795935963552.8845
+      "bytes": 3650,
+      "mtime": 1795988391813.3193
     },
     {
       "path": "projects/lib/constants/story-preservation.constants.ts",
@@ -2552,8 +2714,8 @@
     },
     {
       "path": "projects/lib/types/story-link-source.type.ts",
-      "bytes": 257,
-      "mtime": 1795935963553.937
+      "bytes": 282,
+      "mtime": 1795988163303.5867
     },
     {
       "path": "projects/lib/types/story-template.type.ts",
@@ -3122,18 +3284,23 @@
     },
     {
       "path": "tooling/planning/catalog.mjs",
-      "bytes": 67298,
-      "mtime": 1795972328566.6777
+      "bytes": 73253,
+      "mtime": 1795999605391.4617
     },
     {
       "path": "tooling/planning/generate-plans.mjs",
-      "bytes": 34094,
-      "mtime": 1795976665192.4297
+      "bytes": 36812,
+      "mtime": 1795999605390.9595
     },
     {
       "path": "tooling/planning/generate-plans.test.mjs",
-      "bytes": 12779,
-      "mtime": 1795976691596.2566
+      "bytes": 15142,
+      "mtime": 1795998673590.809
+    },
+    {
+      "path": "tooling/planning/plan-details.mjs",
+      "bytes": 9102,
+      "mtime": 1795998600957.6743
     },
     {
       "path": "tooling/planning/reference-material.json",

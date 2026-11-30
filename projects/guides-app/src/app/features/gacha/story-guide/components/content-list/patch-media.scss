@@ -4,6 +4,7 @@
     .patch-media-provider > span { display: grid; place-items: center; width: 23px; height: 18px; flex: 0 0 23px; border-radius: 5px; background: var(--guide-nested); color: var(--guide-text); font-size: 10px; }
     .youtube > span { background: #ed1626; color: white; }
     .bilibili > span { background: #1784a5; color: white; }
+    .patch-media-provider.image-provider > span { background: transparent; }
     @media (max-width: 700px) {
         .guide-content-row.patch-media-row { flex-wrap: wrap; }
         .patch-media-row .guide-row-body { flex-basis: calc(100% - 34px); }

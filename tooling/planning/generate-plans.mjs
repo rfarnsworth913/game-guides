@@ -5,6 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { documents, sections } from './catalog.mjs';
 import { loadReferences, referenceTarget, renderMigrationMap, renderReferences } from './reference-material.mjs';
+import { actionsFor, phaseFileLists, renderFileList } from './plan-details.mjs';
 
 export const outputDirectory = 'docs/work-plans';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -55,8 +56,9 @@ export function masterEdits(text) {
 function gitSnapshot(root) {
     try {
         return { sha: execFileSync('git', ['rev-parse', 'HEAD'], {cwd:root, encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim(),
-            branch: execFileSync('git', ['branch', '--show-current'], {cwd:root, encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim() };
-    } catch { return { sha: 'unavailable', branch: 'unavailable' }; }
+            branch: execFileSync('git', ['branch', '--show-current'], {cwd:root, encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim(),
+            refs: execFileSync('git',['for-each-ref','--format=%(refname:short)|%(objectname:short)|%(upstream:short)|%(upstream:track)','refs/heads','refs/remotes'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim().split('\n').filter(Boolean).map(line=>{const [name,sha,upstream,tracking]=line.trim().split('|');return {name,sha,upstream,tracking};}) };
+    } catch { return { sha: 'unavailable', branch: 'unavailable', refs:[] }; }
 }
 
 /** Filename-only inventory. Never read .env, database contents, backups or Git object payloads. */
@@ -108,8 +110,9 @@ export function classify(path) {
     return own('AR-OPS-009','unclassified-review');
 }
 
-function csvTask(task, queueNumber, references) {
-    const description = `Queue ${queueNumber}. Master: ${documents.find(doc=>doc.id===task.document).file}. Phase: ${task.phase}. After: ${task.after.join(', ') || 'Start here'}. Done when: ${task.doneWhen} Scope: ${task.scopes.map(path=>referenceTarget(path,references)??path).join('; ')}. Record evidence and mirror completion by stable ID before regenerating.`;
+function csvTask(task, queueNumber) {
+    const master=documents.find(doc=>doc.id===task.document).file;
+    const description = [`Queue: ${queueNumber}`,`Master: ${master}`,`Phase: ${task.phase}`,`After: ${task.after.join(', ') || 'Start here'}`,'Tasks:',...actionsFor(task).map(item=>'- '+item),`Individual files: ${master}#files-${task.section.toLowerCase()}`,`Machine-readable file list: file-modification-plan.json -> tasks -> ${task.id}`,'Record completion by stable ID in the master.'].join('\n');
     return ['task',`[${task.id}] ${task.title}`,description,task.priority,1,'','','','','','',''];
 }
 
@@ -118,8 +121,11 @@ function renderTask(task, state, active) {
     const scopeChanged = record.completed && record.completedDefinitionHash !== hash(json(task));
     return [
         `- [${record.completed ? 'x' : ' '}] **[${task.id}] ${task.title}**`,
-        `  - After: ${task.after.join(', ') || 'Start here'}. Priority: p${task.priority}. Active queue: ${active.has(task.id) ? active.get(task.id) : 'not in current batch'}.`,
-        `  - Done when: ${task.doneWhen}`,
+        `  - After: ${task.after.join(', ') || 'Start here'}.`,
+        `  - Priority: p${task.priority}.`,
+        `  - Active queue: ${active.has(task.id) ? active.get(task.id) : 'not in current batch'}.`,
+        '  - Tasks:', ...actionsFor(task).map(item=>`    - ${item}`),
+        `  - Individual files: [${task.section} file list](#files-${task.section.toLowerCase()}).`,
         ...(record.completed ? [`  - Completion recorded: ${record.completedAt}. ${record.initialBaseline ? 'Existing source baseline only; no live deployment or full feature acceptance is implied.' : 'See evidence/decisions below.'}`] : []),
         ...(scopeChanged ? ['  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.'] : []),
         `  <!-- notes:${task.id} -->`,record.notes || '_Add evidence or decisions here._',`  <!-- /notes:${task.id} -->`,'',
@@ -133,25 +139,28 @@ const sources = [
     ['MongoDB backup/tool compatibility','https://www.mongodb.com/docs/database-tools/mongodump/'],
 ];
 
-function renderMaster(doc, tasks, state, active, snapshot, files, date, references) {
+function renderMaster(doc, tasks, state, active, snapshot, files, date, references, fileLists) {
     const link = path => `[${path}](${referenceTarget(path,references)??'../../'+path})`;
     const owned = tasks.filter(task=>task.document===doc.id), complete = owned.filter(task=>state.tasks[task.id].completed).length;
     const lines = [`# ${doc.title}`, '', doc.purpose, '',
         `Generated ${date} (America/New_York), checkout ${snapshot.branch} @ ${snapshot.sha}. **${complete}/${owned.length} complete**; ${owned.filter(task=>active.has(task.id)).length} tasks in the current combined active batch.`, '',
         'Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.', '',
-        'These are proposed activities, not executed code changes or verified production settings. Section scopes include sibling tests, templates, styles, configuration and documentation. Cross-document dependencies identify the implementing owner; do not independently rebuild the same feature in both plans.', '',
-        '## Sequence and scope', '', '| Phase | Complete | Source scope |', '| --- | ---: | --- |'];
+        'This checkout and its existing branches are the accepted starting point. No branch synchronization, reset or recreation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See GL-BAS-003.', '',
+        'Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR-LNT. Then continue with parsers, events, games and story guides. Other masters wait for the shared lint gate.', '',
+        'Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.', '',
+        '## Sequence and files', '', '| Phase | Complete | Individual files |', '| --- | ---: | --- |'];
     for (const section of sections.filter(section=>section.document===doc.id)) {
-        lines.push(`| ${section.title} | ${section.tasks.filter(task=>state.tasks[task.id].completed).length}/${section.tasks.length} | ${section.scopes.map(link).join(', ')} |`);
+        lines.push(`| ${section.title} | ${section.tasks.filter(task=>state.tasks[task.id].completed).length}/${section.tasks.length} | [${fileLists[section.key].length} paths](#files-${section.key.toLowerCase()}) |`);
     }
     if(doc.id==='application') lines.push('',`Repository coverage: **${files.length} files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.`, '',
-        'Rebuild order is mandatory within this document: Game Overview -> other data types -> parser refactoring -> Events -> Games -> Story Guides -> remaining runtime/UI/tooling. Other masters can prepare independent operational work while respecting their dependency IDs.');
+        'Rebuild order:', '', '- Game Overview types.', '- Remaining shared types.', '- Type locations, constants and import boundaries.', '- Shared personal ESLint integration.', '- Parsers.', '- Events.', '- Games.', '- Story Guides.', '- Remaining runtime, UI and tooling.', '',
+        'The primary rule source is ../eslint-config-personal. AR-LNT plans its package updates and the thin application adapter. The generator does not install the package or activate new lint rules.');
     if(doc.id==='parsers') lines.push('', 'Supported source scope starts with every parser configuration: Endfield, FGO, Genshin, GF2, Star Rail, NTE, Wuthering Waves and ZZZ. Final Fantasy XIV is excluded by the existing parser scope; new game configurations must be added to the capability matrix. Unsupported systems are explicit, not fabricated universal weapon/equipment rules.');
     if(doc.id==='launch') lines.push('', 'Public hosting is a later separate decision, not public NAS exposure. There is one active deployment per target and no assumed permanent staging environment. Routine catalog publication must use a shared-data allowlist; a whole local DB restore is not a safe ongoing synchronization mechanism for a remote DB with personal accounts.');
     if(doc.id==='features') lines.push('', 'AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missing domain behavior and feature acceptance, and GL tasks own operational release. Weapon/equipment additions here have **no new UI**; existing dialogs/adapters remain compatible.');
     lines.push('', '## Checklist', '');
     for (const section of sections.filter(section=>section.document===doc.id)) {
-        lines.push(`### ${section.title}`, '', `Scope: ${section.scopes.map(link).join(', ')}.`, '');
+        lines.push(`### ${section.title}`, '', renderFileList(section,fileLists));
         for (const task of owned.filter(task=>task.section===section.key)) lines.push(renderTask(task,state,active));
     }
     lines.push('## Reference evidence', '',
@@ -159,7 +168,7 @@ function renderMaster(doc, tasks, state, active, snapshot, files, date, referenc
         `- ${link('docs/deployment-roadmap-2026-11-24.md')} is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.`,
         ...sources.map(([label,url])=>`- [${label}](${url}) (consulted ${date}; recheck before implementation).`),'');
     lines.push(renderReferences(doc.id,references));
-    return lines.join('\n');
+    return lines.join('\n').trimEnd()+'\n';
 }
 
 export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta.url))), date=today(), complete=[], reopen=[], check=false} = {}) {
@@ -195,7 +204,7 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     const outputs = new Map();
     const snapshot=gitSnapshot(root);
     const files=inventory(root);
-    const expected=['README.md','progress.json','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
+    const expected=['README.md','progress.json','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
     for(const name of expected) {
         const path=`${outputDirectory}/${name}`;
         if(!files.some(file=>file.path===path)) files.push({path,bytes:0,mtime:0,...classify(path),symlink:false});
@@ -211,21 +220,24 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     for(const file of changedUnderCompleted) followups.set(file.path,{path:file.path,owner:file.owner});
     state.followups=[...followups.values()].sort((a,b)=>a.path.localeCompare(b.path));
     const counts={};for(const file of files)counts[file.kind]=(counts[file.kind]??0)+1;
-    for(const doc of documents) outputs.set(doc.file,renderMaster(doc,tasks,state,active,snapshot,files,date,references));
+    const fileLists=phaseFileLists(root,sections,files,references);
+    outputs.set('file-modification-plan.json',json({schemaVersion:1,phases:fileLists,tasks:Object.fromEntries(tasks.map(task=>[task.id,{phase:task.section,files:fileLists[task.section].map(item=>item.path)}]))}));
+    outputs.set('planning-policy.md',renderPolicy(snapshot,date));
+    for(const doc of documents) outputs.set(doc.file,renderMaster(doc,tasks,state,active,snapshot,files,date,references,fileLists));
     outputs.set('documentation-migration.md',renderMigrationMap(references,root));
     for(const source of references.sources.filter(source=>source.path.endsWith('.csv'))) outputs.set('reference-data/'+source.path.split('/').at(-1),source.content);
     outputs.set('progress.json',json(state));
     outputs.set('active-250.md',[
         '# Combined active work queue','',`Generated ${date}. **${activeTasks.length} unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.`,
         '', 'Read in queue order. After/dependency IDs are instructions, not enforced Todoist dependencies. Complete/check evidence in the owning master, then regenerate. This file is a generated view; edits here are not a source of completion state.', '',
-        '| Queue | Task | Master | After |','| ---: | --- | --- | --- |',
-        ...activeTasks.map((task,index)=>`| ${index+1} | [${task.id}] ${task.title} | [${task.document}](${documents.find(doc=>doc.id===task.document).file}) | ${task.after.join(', ') || 'Start here'} |`), '',
+        '| Queue | Task | Master | After | Individual files |','| ---: | --- | --- | --- | --- |',
+        ...activeTasks.map((task,index)=>`| ${index+1} | [${task.id}] ${task.title} | [${task.document}](${documents.find(doc=>doc.id===task.document).file}) | ${task.after.join(', ') || 'Start here'} | [${fileLists[task.section].length} paths](${documents.find(doc=>doc.id===task.document).file}#files-${task.section.toLowerCase()}) |`), '',
         `${tasks.filter(task=>!state.tasks[task.id].completed).length-activeTasks.length} unfinished master tasks remain outside this batch. No filler tasks are generated if fewer than 250 remain.`,''].join('\n'));
     // One ordered section avoids regrouping tasks by document and breaking dependency order.
     outputs.set('active-250-todoist.csv',csv([
         ['TYPE','CONTENT','DESCRIPTION','PRIORITY','INDENT','AUTHOR','RESPONSIBLE','DATE','DATE_LANG','TIMEZONE','DURATION','DURATION_UNIT'],
         ['section','Game Guides - Combined Active Work','Use queue order and stable IDs; manual synchronization only.','','','','','','','','',''],
-        ...activeTasks.map((task,index)=>csvTask(task,index+1,references)),
+        ...activeTasks.map((task,index)=>csvTask(task,index+1)),
     ]));
     outputs.set('file-coverage.csv',csv([
         ['PATH','KIND','REVIEW_OWNER','OWNER_COMPLETE','REVIEW_STATUS','SYMLINK'],
@@ -262,68 +274,169 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     return {tasks:tasks.length,complete:tasks.filter(task=>state.tasks[task.id].completed).length,active:activeTasks.length,files:files.length,outputs:[...outputs.keys()]};
 }
 
+function renderPolicy(snapshot,date) {
+    return [
+        '# Planning policy and accepted baseline','',
+        `Updated ${date}. Checkout: ${snapshot.branch} @ ${snapshot.sha}.`,'',
+        '## Execution order','',
+        '1. Stabilize Game Overview types (AR-T01).',
+        '2. Stabilize the remaining shared types (AR-T02).',
+        '3. Settle type locations, constants and import boundaries (AR-T03).',
+        '4. Integrate the personal ESLint package (AR-LNT).',
+        '5. Continue with parsers, events, games and story guides.',
+        '6. Complete the remaining feature and go-live work after its gates.', '',
+        'All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010. Completed task IDs and notes remain unchanged. Revised definitions are flagged for review instead of silently clearing history.', '',
+        '## Current project and branches','',
+        '- Accept the current checkout and working tree as the starting point.',
+        '- Keep the existing branches. Do not merge, reset, delete or rename them to match a historical snapshot.',
+        '- Use main as the future production target.',
+        '- Preserve the existing NAS MongoDB deployment and its data.',
+        '- The app, parsers and deployment automation have not been deployed.',
+        '- Existing deployment does not imply that backup, security or recovery checks are complete.',
+        '- The refs below are local observations. This planning update did not fetch or verify remote GitHub settings.', '',
+        '| Observed ref | Commit | Upstream | Cached tracking status |',
+        '| --- | --- | --- | --- |',
+        ...snapshot.refs.map(ref=>`| ${ref.name} | ${ref.sha} | ${ref.upstream||'-'} | ${ref.tracking||'-'} |`), '',
+        '## Primary lint source','',
+        '- Package: ../eslint-config-personal.',
+        '- Main exports: root, Angular and Angular templates.',
+        '- The current package also exports Jest rules. This app uses Vitest and Node tests.',
+        '- Add a scoped Vitest adapter. Do not apply the Jest preset to this app.',
+        '- The shared Angular preset currently targets app selectors. Retain this app\'s gg selectors through a scoped override.',
+        '- The shared root enables projectService. Reconcile it with this repo\'s per-project lint TSConfigs.',
+        '- Keep project-boundary rules as a local extension.',
+        '- Align installed package versions before adoption. The inspected sibling requests ESLint ^10.13.0 and optional angular-eslint 22.6.0; this app currently declares ESLint 10.11.0 and Angular lint packages 22.1.0.',
+        '- Pin a published version or immutable commit for CI. A parent-directory-only install is not a deployable dependency strategy.',
+        '- AR-LNT lists every shared-package file and application adapter file to update.',
+        '- No ESLint package installation or rule activation is performed by this planning update.', '',
+        '## File-list rules','',
+        '- Each phase contains an expandable list of individual paths.',
+        '- Each task links to its phase file list.',
+        '- file-modification-plan.json maps every task ID to the same paths.',
+        '- Proposed new files are labelled. They are not created by plan generation.',
+        '- Consumer files require compatibility review. Only edit them when a contract change affects them.',
+        '- Data, uploaded artwork, dependencies, caches and Git internals remain in the coverage inventory. They are not code-refactoring targets.',
+        '- Update file lists before implementation adds a new path.', '',
+        '## Writing and preservation','',
+        '- Use short task titles.',
+        '- Put separate actions in separate sub-bullets.',
+        '- Keep IDs stable.',
+        '- Keep user evidence inside the marked notes.',
+        '- Imported historical chapters retain their original wording and checklist states. They do not override this policy or create more active tasks.', '',
+    ].join('\n');
+}
+
 function renderReadme(tasks,state,active,files,date,references) {
     return `# Game Guides working plans
 
-Generated ${date} (America/New_York). There are **${tasks.length} master tasks**, **${tasks.filter(task=>state.tasks[task.id].completed).length} completed baseline tasks**, and **${active.length} unfinished tasks** in the current single combined Todoist batch. The complete repository filename census covers **${files.length} files** excluding node_modules.
+Updated ${date} (America/New_York).
 
-| Master | Purpose | Tasks | Active batch |
-| --- | --- | ---: | ---: |
-${documents.map(doc=>`| [${doc.title}](${doc.file}) | ${doc.id==='application'?'Existing-code refactoring in dependency order':doc.id==='parsers'?'Shared-data ingestion expansion':doc.id==='launch'?'Private NAS, controlled publication, external go-live and maintenance':'Feature gaps and acceptance; equipment/weapon additions have no new UI'} | ${tasks.filter(task=>task.document===doc.id).length} | ${active.filter(task=>task.document===doc.id).length} |`).join('\n')}
+- Master tasks: **${tasks.length}**.
+- Completed tasks: **${tasks.filter(task=>state.tasks[task.id].completed).length}**.
+- Active Todoist batch: **${active.length} unfinished tasks**.
+- Repository coverage: **${files.length} files**, excluding node_modules.
+- Consolidated reference sources: **${references.sources.length}**.
 
-## Files to work from
+## Start here
 
-- Four master checklists above: authoritative manual completion and marked evidence blocks.
-- [Combined 250-task breakdown](active-250.md): the ordered working view; future tasks may still have unfinished dependencies.
-- [Todoist import CSV](active-250-todoist.csv): exactly the current unfinished batch, with stable IDs, acceptance criteria, priority, dependencies and source scopes.
-- [Progress ledger](progress.json): generated durable completion/evidence history, including retired IDs.
-- [Coverage report](coverage-summary.md) and [every filename/owner](file-coverage.csv): include source, tests, styles, configs, assets, backups, databases, generated output, local ignored files and Git metadata. This census is not a completed code review.
-- [Snapshot](snapshot.json): current local SHA/branch, counts, task IDs and maintained-file comparison metadata. Remote branch settings and deployed state require separate verification.
-- [Documentation migration map](documentation-migration.md): ${references.sources.length} complete source documents/datasets are consolidated into reference chapters in the four masters. Historical CSV datasets are also preserved under reference-data/. These chapters contain the detailed commands, schemas, decisions, original checklists and evidence; they are not just links to the old docs.
+1. Stabilize Game Overview types.
+2. Stabilize the remaining data types.
+3. Settle declaration locations and import boundaries.
+4. Integrate **../eslint-config-personal** as the primary lint rules.
+5. Continue with the dependent application, parser, feature and deployment tasks.
 
-## Execution flow and ownership
+The current project and branches are the accepted baseline. No branch reconciliation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See [planning policy](planning-policy.md) for the observed refs and shared-config update requirements.
 
-Start Application Refactoring with Game Overview, other types, active parser structure, Events, Games, Story Guides, then remaining runtime/UI/tooling. Data Parser Expansion builds on those contracts. AI tasks extend verified gaps rather than replacing existing inventory/character/equipment/team/farming implementations. Go-Live can prepare recovery/CI independently but public release waits for shared-data and feature acceptance gates.
+| Master | Tasks | Active batch |
+| --- | ---: | ---: |
+${documents.map(doc=>`| [${doc.title}](${doc.file}) | ${tasks.filter(task=>task.document===doc.id).length} | ${active.filter(task=>task.document===doc.id).length} |`).join('\n')}
 
-Each task's **After** IDs are dependencies. The active queue is topologically ordered across masters; one Todoist section retains that ordering. Source scopes include corresponding tests, styles, templates and adapters. Grouped audit/gate tasks own the file inventory; no claim is made that every file has already been inspected in depth. Missing feature keys stay disabled, stored data stays intact, and no task authorizes an unreviewed destructive migration.
+## Individual files
 
-## Regenerate without losing completed work
+- Expand the file list at the start of each phase.
+- Each task links to that list.
+- [File modification plan](file-modification-plan.json) maps every task ID to exact paths.
+- Proposed new files are labelled.
+- Consumer files require compatibility review. They only need edits when affected.
+- [File coverage](file-coverage.csv) accounts for every project file outside node_modules.
+- [Coverage summary](coverage-summary.md) separates source code from data, assets and managed output.
+- [Snapshot](snapshot.json) records the current checkout and file census.
 
-1. Check completed tasks in their master using \`- [x]\`; uncheck to reopen. Add evidence/decisions only inside that task's \`<!-- notes:ID -->\` markers. Keep IDs and markers intact.
-2. Edit task definitions, add tasks with new IDs, or adjust dependencies/scopes in [catalog.mjs](../../tooling/planning/catalog.mjs). Never renumber or reuse an ID. Generated acceptance text is overwritten; manual notes are retained.
-3. Run \`npm run plans:generate\` from the repository root. It imports current master checkboxes/notes, updates the ledger, re-inventories files, validates the DAG and creates the next unfinished batch up to 250.
-4. Inspect Git diffs and the coverage report. Existing completions remain checked. New IDs start pending unless explicitly documented as an existing baseline. Changed definitions under completed tasks are flagged; changed/new maintained files under completed review owners require follow-up.
-5. Commit catalog, master views and ledger together. The generated inventory contains filenames only, never .env/DB/backup/Git object contents. Review local filenames before publishing the repository publicly.
+## Track completed work
 
-Manual Todoist updates can also use \`npm run plans:generate -- --complete AR-T01-002\` or \`--reopen AR-T01-002\` (repeat a flag for multiple IDs). These flags override the current master state for that run. Do not directly edit progress.json while keeping contradictory master checkboxes: **current master edits take precedence**. If a master is missing, its ledger state is retained. Retired catalog IDs retain history in [retired-tasks.md](retired-tasks.md).
+1. Check a task in its master using \`- [x]\`.
+2. Add evidence inside that task's \`<!-- notes:ID -->\` markers.
+3. Keep task IDs and markers intact.
+4. Run \`npm run plans:generate\`.
+5. Review the generated diff.
 
-Use \`npm run plans:generate -- --date YYYY-MM-DD\` to reproduce a selected reporting date. \`npm run plans:check\` verifies generated outputs against current state, catalog, checkout metadata and file census; rerun generation after a commit changes the recorded SHA. It does not execute application tests or validate external accounts. If fewer than 250 tasks remain, the export shrinks rather than reintroducing completed tasks.
+Regeneration preserves completion, notes and retired IDs. Current master checkboxes take precedence over the [progress ledger](progress.json). Missing masters retain their ledger state. [Retired task history](retired-tasks.md) preserves removed IDs.
 
-## Manual Todoist workflow
+Use these commands for manual Todoist updates:
 
-Import [active-250-todoist.csv](active-250-todoist.csv) into a new empty project using Import & export -> Import from CSV. UTF-8, lowercase row types, explicit priorities (1 highest, 4 lowest) and INDENT=1 follow the [Todoist CSV format](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN). No owners, deadlines or durations are invented. CSV dependencies are descriptive, not enforced by Todoist.
+\`npm run plans:generate -- --complete AR-T01-002\`
 
-When tasks finish, manually copy their stable IDs and evidence back into the masters before regeneration. Standard Todoist CSV export omits completed tasks, so absence from an exported file must never be interpreted as completion. Re-importing is not an update/sync operation and can duplicate tasks: use a fresh project per regenerated batch, or manually add only new IDs to the existing project. Archive the previous batch when appropriate; do not upload the full 310-task master backlog as the active batch.
+\`npm run plans:generate -- --reopen AR-T01-002\`
 
-## Current baseline and limitations
+Repeat flags for multiple IDs. Definition changes under completed tasks are flagged. Completion is not silently erased.
 
-Only narrowly source-verified baseline activities are prechecked. Existing type checklist checks are not blanket acceptance of new refactoring scope. Current code has a GameDocument shell but its content arrays still need stronger typing; a working eight-game version/event sync coexists with legacy parsers and documented historical source gaps. Inventory, owned equipment, character builds, teams and farming already exist. CI and an opt-in promotion workflow exist, but actual hosted branch rules, NAS deployment, scheduler success and cloud accounts have not been inspected by generating this plan.
+## Regenerate definitions
 
-The private NAS stays LAN/VPN-only; external public hosting is a later separately approved decision. No permanent staging environment is assumed. Local-to-remote **shared catalog publication** must exclude personal accounts/progress and credentials, preserve remote users, move referenced media consistently and support rollback. Source-protected pages require permitted alternatives or manual review, not protection bypasses.
+- Edit [catalog.mjs](../../tooling/planning/catalog.mjs) for task definitions and dependencies.
+- Edit [plan-details.mjs](../../tooling/planning/plan-details.mjs) for short action lists and proposed filenames.
+- Never renumber or reuse an ID.
+- Append new rows within a phase. Do not insert rows above existing IDs.
+- Run \`npm run plans:generate\`.
+- Use \`--date YYYY-MM-DD\` for a selected reporting date.
+- Run \`npm run plans:check\` to check generated views.
+- Regenerate after checkout metadata or the file census changes.
 
-The November 24 deployment plan and its CSV are included in full in the Go-Live master as historical input. These masters and IDs own active work from now on. Do not import both backlogs as duplicate active projects. Imported feature guides document existing behavior; stale claims are explicitly subject to reconciliation, and their historical checkboxes do not change active-task completion.
+## Todoist import and manual synchronization
 
-## Replacing the older documentation
+- Upload [active-250-todoist.csv](active-250-todoist.csv) into an empty project.
+- Use [active-250.md](active-250.md) to inspect execution order and file-list links.
+- The batch contains at most 250 unfinished tasks across all four masters.
+- Dependencies are descriptive. Todoist does not enforce them through this CSV.
+- Copy completed IDs and evidence back to the masters before regeneration.
+- Standard Todoist CSV export omits completed tasks. Missing rows do not prove completion.
+- Re-importing creates tasks; it does not update existing ones.
+- Use a fresh project per batch, or manually add only new IDs.
+- If fewer than 250 tasks remain, the batch shrinks.
+- Historical CSVs under reference-data/ are evidence. Do not import them as another active queue.
 
-All imported content is stored in [reference-material.json](../../tooling/planning/reference-material.json), so regeneration works after the old guides are removed. It is the canonical input for the consolidated reference chapters, not a dependency on old document files. See the [migration map](documentation-migration.md) for source checksums and replacement anchors. Markdown links between imported guides now point into these masters. Keep the canonical store, progress ledger and historical CSV copies with the new docs.
+## Reference material
 
-While the original files still exist, use \`npm run plans:references:refresh\` explicitly to import edits or newly added guides, then \`npm run plans:generate\`. Missing original files are retained. Normal generation never refreshes them automatically. Root/project READMEs can remain brief entry points. No old files are deleted by either command.
+- The four masters include the complete imported guides and datasets.
+- [Documentation migration map](documentation-migration.md) records source checksums and new anchors.
+- [reference-material.json](../../tooling/planning/reference-material.json) is the canonical input.
+- Old guides are not required for regeneration.
+- Retired sources are frozen during refresh.
+- Edit canonical reference content, run \`npm run plans:references:rehash\`, then regenerate.
+- Use \`npm run plans:references:refresh\` only to explicitly import available source-guide changes.
+- Direct edits to generated reference chapters are overwritten.
+- Historical checklist states are not active-task completion.
+- Historical prose is preserved verbatim. New checklist tasks use separate action bullets.
 
-## Verification and primary references
+## Baseline and limits
 
-Run \`npm run plans:test\` for graph/order, CSV schema/count, completion round trips, notes, reopening, missing masters, malformed markers, file inventory, sensitive-content non-disclosure and regeneration checks. This planning change does not deploy, merge, run crawlers or modify the database.
+- Five original source-baseline activities were initially prechecked.
+- Later user completions and notes remain authoritative.
+- GameDocument.content still contains unknown[] contracts to stabilize first.
+- Inventory, equipment copies, character builds, teams and farming already exist.
+- Existing features need targeted hardening, not automatic replacement.
+- Keep the NAS LAN/VPN-only.
+- Do not assume a staging environment.
+- Publish shared catalog data separately from personal accounts and progress.
+- Use permitted sources or manual review for protected pages.
+- Planning does not execute migrations, deployments or branch changes.
 
-${sources.map(([label,url])=>`- [${label}](${url}) (consulted ${date}).`).join('\n')}
+## Validation
+
+- Run \`npm run tooling:test\` for planning and boundary tests.
+- Run \`npm run plans:check\` for generated consistency.
+- Application tests and live infrastructure verification remain separate tasks.
+
+${sources.map(([label,url])=>`- [${label}](${url}).`).join('\n')}
 `;
 }
 

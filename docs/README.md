@@ -11,6 +11,8 @@ The [working-plan index](work-plans/README.md) is the main documentation entry p
 
 Use the [combined active Todoist CSV](work-plans/active-250-todoist.csv) for the current 250-task batch. Historical imported checklists and CSVs are reference evidence, not another active queue. Preserve task IDs and marked notes when recording progress.
 
+Start with data-type stabilization. The shared `../eslint-config-personal` integration follows in AR-LNT. Each phase lists individual files. The [planning policy](work-plans/planning-policy.md) records the accepted branch baseline and lint requirements; the [file modification plan](work-plans/file-modification-plan.json) maps task IDs to exact paths.
+
 The [documentation migration map](work-plans/documentation-migration.md) lists every original source, its new chapter, checksum and removal status. Superseded standalone guides and historical exports have been removed; their full contents remain in the masters. Keep `tooling/planning/reference-material.json`, the progress ledger and preserved reference datasets alongside the new docs. Root and project READMEs remain entry points.
 
 Run `npm run plans:generate` to regenerate the masters without losing completed tasks or marked notes. See the working-plan index for reference-content editing and manual Todoist synchronization. Dated reports describe their original runs; imported operational claims are not proof of current deployment or hosted configuration.

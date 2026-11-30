@@ -102,16 +102,33 @@ describe('Patch overview reading layout', () => {
             row('guide-source', 'notes', 'https://game8.co/games/Endfield'),
             row('comic-source', 'notes', 'https://mangadex.org/title/abc'),
             row('generic-source', 'notes', 'https://unknown.example/page'),
+            row('hoyolab-source', 'notes', 'https://www.hoyolab.com/article/123'),
         ];
         const updated = { ...data, rows };
         fixture.componentRef.setInput('entry', { ...entry, category, patchOverview: updated, mainStory: updated, sideStories: updated, worldQuests: updated, characterInformation: updated, lore: updated, eventStory: updated });
         fixture.componentRef.setInput('data', updated); fixture.detectChanges();
         const badges = [...root.querySelectorAll('.patch-media-provider')];
-        expect(badges.map(badge => badge.textContent?.trim())).toEqual(['Wiki', 'Game8', 'MangaDex', 'unknown.example']);
+        expect(badges.map(badge => badge.textContent?.trim())).toEqual(['Wiki', 'Game8', 'MangaDex', 'unknown.example', 'HoYoLAB']);
         expect(badges.every(badge => badge.closest('[data-story-row]') !== null)).toBe(true);
         expect(root.querySelector('.guide-section-heading .patch-media-provider')).toBeNull();
         expect(badges.every(badge => getComputedStyle(badge.querySelector('span')!).width === '23px')).toBe(true);
-        expect(badges.map(badge => getComputedStyle(badge.querySelector('svg')!).width)).toEqual(['23px', '16px', '16px', '16px']);
+        expect(badges.map(badge => getComputedStyle(badge.querySelector('svg, img')!).width)).toEqual(['23px', '26px', '16px', '16px', '26px']);
+        const game8Image = badges[1].querySelector('img')!;
+        expect(game8Image.getAttribute('src')).toBe('source-icons/game8.webp');
+        expect(getComputedStyle(game8Image).height).toBe('26px');
+        expect(getComputedStyle(game8Image).objectFit).toBe('contain');
+        expect(getComputedStyle(badges[1].querySelector('span')!).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+        game8Image.dispatchEvent(new Event('error')); fixture.detectChanges();
+        expect(badges[1].querySelector('img')).toBeNull();
+        expect(badges[1].querySelector('svg')?.getAttribute('viewBox')).toBe('5 2 14 20');
+        const hoyolabImage = badges[4].querySelector('img')!;
+        expect(hoyolabImage.getAttribute('src')).toBe('source-icons/hoyolab.webp');
+        expect(getComputedStyle(hoyolabImage).height).toBe('26px');
+        expect(getComputedStyle(hoyolabImage).objectFit).toBe('contain');
+        expect(getComputedStyle(badges[4].querySelector('span')!).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+        hoyolabImage.dispatchEvent(new Event('error')); fixture.detectChanges();
+        expect(badges[4].querySelector('img')).toBeNull();
+        expect(badges[4].querySelector('svg')?.getAttribute('viewBox')).toBe('3 3 18 18');
     });
     it('uses the shared group card layout for lore', () => {
         const { fixture, entry, root } = setup();
@@ -126,7 +143,7 @@ describe('Patch overview reading layout', () => {
         const rows = [
             row('compact', 'notes'),
             { ...row('detailed', 'notes'), context: { subtype: 'Enemy Ace' } },
-            row('auto-video', 'notes', 'https://youtu.be/dQw4w9WgXcQ'),
+            { ...row('auto-video', 'notes', 'https://youtu.be/dQw4w9WgXcQ'), patch: '9.9' },
         ];
         const updated = { ...data, rows };
         const original = structuredClone(updated);
@@ -137,6 +154,15 @@ describe('Patch overview reading layout', () => {
         expect(video.querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
         const previewStyle = getComputedStyle(video.querySelector('.lore-thumbnail')!);
         expect([previewStyle.width, previewStyle.height]).toEqual(['112px', '63px']);
+        // Every media cell, including the patch badge, shares one vertical center.
+        const compact = root.querySelector('#story-row-patch-compact')!;
+        expect(getComputedStyle(video).alignItems).toBe('center');
+        expect(getComputedStyle(video).paddingTop).toBe(getComputedStyle(compact).paddingTop);
+        expect(getComputedStyle(video.querySelector('.guide-row-tracking')!).alignSelf).toBe('center');
+        expect(getComputedStyle(video.querySelector('.patch-media-provider')!).alignSelf).toBe('center');
+        expect(getComputedStyle(video.querySelector('.guide-row-body')!).alignSelf).toBe('center');
+        expect(getComputedStyle(video.querySelector('.lore-thumbnail')!).alignSelf).toBe('center');
+        expect(getComputedStyle(video.querySelector('gg-patch-badge')!).alignSelf).toBe('center');
         const header = root.querySelector('.guide-section-heading')!;
         expect(getComputedStyle(header).minHeight).toBe('60px');
         expect(root.querySelector('#story-row-patch-detailed .guide-row-tags')?.textContent).toContain('Enemy Ace');

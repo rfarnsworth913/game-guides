@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-11-29: 6992 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-11-29: 7302 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -8,13 +8,13 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 
 | Kind | Files |
 | --- | ---: |
-| asset-or-sidecar | 756 |
+| asset-or-sidecar | 778 |
 | database-or-backup | 190 |
 | environment-contract | 2 |
-| generated-or-cache | 2174 |
-| maintained | 576 |
-| planning-output | 15 |
-| vcs-metadata | 3279 |
+| generated-or-cache | 2176 |
+| maintained | 579 |
+| planning-output | 17 |
+| vcs-metadata | 3560 |
 
 | Root | Files |
 | --- | ---: |
@@ -23,7 +23,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 3279 |
+| .git | 3560 |
 | .github | 6 |
 | .gitignore | 1 |
 | .node-version | 1 |
@@ -33,19 +33,19 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | angular.json | 1 |
 | backups | 83 |
 | coverage | 526 |
-| dist | 70 |
-| docs | 16 |
+| dist | 72 |
+| docs | 18 |
 | eslint.config.js | 1 |
 | package-lock.json | 1 |
 | package.json | 1 |
 | projects/common | 39 |
 | projects/data-parser | 47 |
 | projects/database | 107 |
-| projects/guides-app | 1067 |
+| projects/guides-app | 1091 |
 | projects/lib | 45 |
 | projects/middleware | 105 |
 | tmp | 1532 |
-| tooling | 7 |
+| tooling | 8 |
 | tsconfig.json | 1 |
 
 ## Changes under completed review owners

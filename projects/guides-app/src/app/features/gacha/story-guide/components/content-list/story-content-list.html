@@ -235,7 +235,7 @@
                 </div>
                 @if ((worldQuest() || questTemplate() || activity()) && visiblePrerequisites(row.context).length > 0) { <ng-container *ngTemplateOutlet="worldRequirements; context: { $implicit: row }" /> }
             </div>
-            @if (mediaRow(row)) { @if (mediaProvider(row); as provider) { <span class="patch-media-provider" [class.youtube]="provider.kind === 'youtube'" [class.bilibili]="provider.kind === 'bilibili'" [class.wiki]="provider.kind === 'wiki'" [title]="provider.system + ' · ' + provider.host"><span aria-hidden="true"><gg-story-source-icon [icon]="provider.icon" /></span>{{ provider.name }}</span> } }
+            @if (mediaRow(row)) { @if (mediaProvider(row); as provider) { <span class="patch-media-provider" [class.youtube]="provider.kind === 'youtube'" [class.bilibili]="provider.kind === 'bilibili'" [class.wiki]="provider.kind === 'wiki'" [class.image-provider]="!!provider.iconImage" [title]="provider.system + ' · ' + provider.host"><span aria-hidden="true"><gg-story-source-icon [icon]="provider.icon" [imageUrl]="provider.iconImage || ''" /></span>{{ provider.name }}</span> } }
             @if (worldQuest() || eventTemplate() || activity() || (row.patch && row.patch !== sharedPatch())) { <gg-patch-badge [version]="row.patch" /> }
         }
     </article>

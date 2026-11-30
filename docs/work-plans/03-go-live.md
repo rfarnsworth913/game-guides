@@ -2,23 +2,27 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-11-29 (America/New_York), checkout dev @ b7e49bfbf6df5b45dc5771a6de9346727202c9a4. **2/70 complete**; 53 tasks in the current combined active batch.
+Generated 2026-11-29 (America/New_York), checkout dev @ 09633bde9828f71d6bd8671723457f634aa1b39b. **4/70 complete**; 46 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
-These are proposed activities, not executed code changes or verified production settings. Section scopes include sibling tests, templates, styles, configuration and documentation. Cross-document dependencies identify the implementing owner; do not independently rebuild the same feature in both plans.
+This checkout and its existing branches are the accepted starting point. No branch synchronization, reset or recreation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See GL-BAS-003.
 
-## Sequence and scope
+Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR-LNT. Then continue with parsers, events, games and story guides. Other masters wait for the shared lint gate.
 
-| Phase | Complete | Source scope |
+Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
+
+## Sequence and files
+
+| Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Release baseline, branches and ownership | 1/10 | [.github](../../.github), [package.json](../../package.json), [.node-version](../../.node-version), [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) |
-| 02 - Human, AI and automation provenance | 0/10 | [.github](../../.github), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [CHANGLOG.md](01-application-refactoring.md#reference-changlog-md) |
-| 03 - Existing build pipeline and protected promotion | 1/10 | [.github/workflows](../../.github/workflows), [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json), [tooling/eslint](../../tooling/eslint), [package.json](../../package.json) |
-| 04 - Private NAS deployment and controlled data | 0/10 | [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile), [projects/middleware/src/app](../../projects/middleware/src/app), [projects/middleware/src/config](../../projects/middleware/src/config), [docs/environment.md](03-go-live.md#reference-docs-environment-md) |
-| 05 - NAS crawler scheduling and operational reports | 0/10 | [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile), [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts), [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md) |
-| 06 - Shared catalog publication from NAS to remote DB | 0/10 | [projects/middleware/src/modules/documents](../../projects/middleware/src/modules/documents), [projects/data-parser/src/sync](../../projects/data-parser/src/sync), [projects/guides-app/src/assets](../../projects/guides-app/src/assets), [docs/shared-story-characters.md](01-application-refactoring.md#reference-docs-shared-story-characters-md), [docs/shared-story-events.md](01-application-refactoring.md#reference-docs-shared-story-events-md) |
-| 07 - External hosting, friend review and ongoing go-live | 0/10 | [.github/workflows](../../.github/workflows), [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md), [projects/middleware/src/core](../../projects/middleware/src/core), [projects/guides-app/src/app/core](../../projects/guides-app/src/app/core) |
+| 01 - Release baseline, branches and ownership | 3/10 | [9 paths](#files-gl-bas) |
+| 02 - Human, AI and automation provenance | 0/10 | [7 paths](#files-gl-id) |
+| 03 - Existing build pipeline and protected promotion | 1/10 | [8 paths](#files-gl-ci) |
+| 04 - Private NAS deployment and controlled data | 0/10 | [11 paths](#files-gl-nas) |
+| 05 - NAS crawler scheduling and operational reports | 0/10 | [5 paths](#files-gl-cron) |
+| 06 - Shared catalog publication from NAS to remote DB | 0/10 | [29 paths](#files-gl-sync) |
+| 07 - External hosting, friend review and ongoing go-live | 0/10 | [43 paths](#files-gl-pub) |
 
 Public hosting is a later separate decision, not public NAS exposure. There is one active deployment per target and no assumed permanent staging environment. Routine catalog publication must use a shared-data allowlist; a whole local DB restore is not a safe ongoing synchronization mechanism for a remote DB with personal accounts.
 
@@ -26,520 +30,993 @@ Public hosting is a later separate decision, not public NAS exposure. There is o
 
 ### 01 - Release baseline, branches and ownership
 
-Scope: [.github](../../.github), [package.json](../../package.json), [.node-version](../../.node-version), [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md).
+<a id="files-gl-bas"></a>
+<details><summary>Individual files for GL-BAS (9)</summary>
 
-- [x] **[GL-BAS-001] Record the current local branch integration baseline**
-  - After: Start here. Priority: p2. Active queue: not in current batch.
-  - Done when: Generation records the checkout SHA/branch; the completed local main-to-dev fast-forward is history evidence, not proof that origin or NAS is synchronized.
+- [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
+- [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json) — Planned edit / compatibility check.
+- [.github/workflows/auto-merge.yml](../../.github/workflows/auto-merge.yml) — Planned edit / compatibility check.
+- [.github/workflows/browser-integration.yml](../../.github/workflows/browser-integration.yml) — Planned edit / compatibility check.
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
+- [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
+- [.node-version](../../.node-version) — Planned edit / compatibility check.
+- [docs/work-plans/03-go-live.md](../../docs/work-plans/03-go-live.md) — Regenerate reference chapter.
+- [package.json](../../package.json) — Planned edit / compatibility check.
+
+</details>
+
+- [x] **[GL-BAS-001] Record the accepted current project baseline**
+  - After: AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Use the current checkout, working tree and cached branch refs.
+    - Do not require synchronization with an older snapshot.
+    - Keep existing user changes.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   - Completion recorded: 2026-11-29. Existing source baseline only; no live deployment or full feature acceptance is implied.
+  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:GL-BAS-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-001 -->
 
 - [x] **[GL-BAS-002] Back up code configuration data and uploaded media**
-  - After: GL-BAS-001. Priority: p2. Active queue: 1.
-  - Done when: Private checksummed recovery copies include DB, asset bytes/metadata, configuration contract and current release; restoration is rehearsed before cleanup.
+  - After: AR-LNT-010, GL-BAS-001.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Private checksummed recovery copies include DB, asset bytes/metadata, configuration contract and current release.
+    - restoration is rehearsed before cleanup.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
+  - Completion recorded: 2026-11-29. See evidence/decisions below.
   <!-- notes:GL-BAS-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-002 -->
 
-- [ ] **[GL-BAS-003] Inspect origin refs protection settings and deployed SHA**
-  - After: GL-BAS-002. Priority: p1. Active queue: 2.
-  - Done when: Fetch when authorized and compare actual remote/main/dev/master/ai histories, active rulesets and the real installed version; do not infer settings from local JSON.
+- [x] **[GL-BAS-003] Record the accepted branch and deployment state**
+  - After: AR-LNT-010, GL-BAS-002.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Use the current branch layout as the baseline.
+    - Record the existing NAS MongoDB deployment.
+    - Record the app and parsers as not deployed.
+    - Treat remote-tracking refs as cached observations.
+    - Verify hosted rules later in GL-CI.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
+  - Completion recorded: 2026-11-29. See evidence/decisions below.
+  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:GL-BAS-003 -->
-_Add evidence or decisions here._
+MongoDB is deployed on the NAS. The application, data parsers and deployment automation have not been deployed. Preserve the existing database and its data.
   <!-- /notes:GL-BAS-003 -->
 
-- [ ] **[GL-BAS-004] Choose main as the sole production branch**
-  - After: GL-BAS-003. Priority: p2. Active queue: 3.
-  - Done when: Update default-branch consumers, documentation, promotion rules and deployment triggers before retiring master or other active aliases.
+- [ ] **[GL-BAS-004] Document main as the production target**
+  - After: AR-LNT-010, GL-BAS-003.
+  - Priority: p2.
+  - Active queue: 40.
+  - Tasks:
+    - Keep the current branches.
+    - Point future production releases at main.
+    - Record required trigger changes.
+    - Do not merge, delete or rename branches just to recreate an older plan.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-004 -->
 
 - [ ] **[GL-BAS-005] Define dev and AI branch integration policy**
-  - After: GL-BAS-004. Priority: p2. Active queue: 4.
-  - Done when: Human feature branches and AI/agent branches merge through reviewed PRs into dev, then one protected dev-to-main promotion path.
+  - After: AR-LNT-010, GL-BAS-004.
+  - Priority: p2.
+  - Active queue: 41.
+  - Tasks:
+    - Human feature branches and AI/agent branches merge through reviewed PRs into dev, then one protected dev-to-main promotion path.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-005 -->
 
 - [ ] **[GL-BAS-006] Define code and data release boundaries**
-  - After: GL-BAS-005. Priority: p2. Active queue: 5.
-  - Done when: Separate app image, schema migrations, parser releases, shared catalog publication and personal DB recovery with independent rollback conditions.
+  - After: AR-LNT-010, GL-BAS-005.
+  - Priority: p2.
+  - Active queue: 42.
+  - Tasks:
+    - Separate app image, schema migrations, parser releases, shared catalog publication and personal DB recovery with independent rollback conditions.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-006 -->
 
 - [ ] **[GL-BAS-007] Set launch scope and readiness criteria**
-  - After: GL-BAS-006. Priority: p2. Active queue: 6.
-  - Done when: Ready games/features, supported devices, reviewer group, data quality thresholds and release-blocking defects are agreed explicitly.
+  - After: AR-LNT-010, GL-BAS-006.
+  - Priority: p2.
+  - Active queue: 43.
+  - Tasks:
+    - Ready games/features, supported devices, reviewer group, data quality thresholds and release-blocking defects are agreed explicitly.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-007 -->
 
 - [ ] **[GL-BAS-008] Set maintenance budget and recovery targets**
-  - After: GL-BAS-007. Priority: p2. Active queue: 7.
-  - Done when: Owners choose acceptable spend, RPO/RTO, backup retention, maintenance windows and support capacity before selecting paid providers.
+  - After: AR-LNT-010, GL-BAS-007.
+  - Priority: p2.
+  - Active queue: 44.
+  - Tasks:
+    - Owners choose acceptable spend, RPO/RTO, backup retention, maintenance windows and support capacity before selecting paid providers.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-008 -->
 
 - [ ] **[GL-BAS-009] Create release and decision records**
-  - After: GL-BAS-008. Priority: p2. Active queue: 8.
-  - Done when: Current SHA, environment, image digests, DB/schema versions, chosen providers and operational owners have one maintained location.
+  - After: AR-LNT-010, GL-BAS-008.
+  - Priority: p2.
+  - Active queue: 45.
+  - Tasks:
+    - Current SHA, environment, image digests, DB/schema versions, chosen providers and operational owners have one maintained location.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-009 -->
 
 - [ ] **[GL-BAS-010] GATE approve a recoverable baseline**
-  - After: GL-BAS-009. Priority: p1. Active queue: 9.
-  - Done when: All baseline evidence is recorded and restore results meet agreed targets; no branches or live data are deleted as a planning action.
+  - After: AR-LNT-010, GL-BAS-009.
+  - Priority: p1.
+  - Active queue: 46.
+  - Tasks:
+    - All baseline evidence is recorded and restore results meet agreed targets.
+    - no branches or live data are deleted as a planning action.
+  - Individual files: [GL-BAS file list](#files-gl-bas).
   <!-- notes:GL-BAS-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-BAS-010 -->
 
 ### 02 - Human, AI and automation provenance
 
-Scope: [.github](../../.github), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [CHANGLOG.md](01-application-refactoring.md#reference-changlog-md).
+<a id="files-gl-id"></a>
+<details><summary>Individual files for GL-ID (7)</summary>
+
+- [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
+- [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json) — Planned edit / compatibility check.
+- [.github/workflows/auto-merge.yml](../../.github/workflows/auto-merge.yml) — Planned edit / compatibility check.
+- [.github/workflows/browser-integration.yml](../../.github/workflows/browser-integration.yml) — Planned edit / compatibility check.
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
+- [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
+- [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+
+</details>
 
 - [ ] **[GL-ID-001] Define an explicit change-origin declaration**
-  - After: GL-BAS-010. Priority: p2. Active queue: 39.
-  - Done when: PR templates require human, AI-assisted or agent-generated origin, tools/model where relevant, human reviewer and validation evidence.
+  - After: GL-BAS-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 47.
+  - Tasks:
+    - PR templates require human, AI-assisted or agent-generated origin, tools/model where relevant, human reviewer and validation evidence.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-001 -->
 
 - [ ] **[GL-ID-002] Keep authorship distinct from assistance metadata**
-  - After: GL-BAS-010, GL-ID-001. Priority: p2. Active queue: 40.
-  - Done when: Real authors and co-authors remain accurate; AI assistance is declared in PR/trailer metadata without impersonating users or relying on branch names.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-001.
+  - Priority: p2.
+  - Active queue: 48.
+  - Tasks:
+    - Real authors and co-authors remain accurate.
+    - AI assistance is declared in PR/trailer metadata without impersonating users or relying on branch names.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-002 -->
 
 - [ ] **[GL-ID-003] Use dedicated automation service identities**
-  - After: GL-BAS-010, GL-ID-002. Priority: p2. Active queue: 41.
-  - Done when: Bots/GitHub Apps have narrowly scoped credentials and auditable ownership separate from human signing and deployment credentials.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-002.
+  - Priority: p2.
+  - Active queue: 49.
+  - Tasks:
+    - Bots/GitHub Apps have narrowly scoped credentials and auditable ownership separate from human signing and deployment credentials.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-003 -->
 
 - [ ] **[GL-ID-004] Label AI work and human maintenance consistently**
-  - After: GL-BAS-010, GL-ID-003. Priority: p2. Active queue: 42.
-  - Done when: Labels and optional trailers can be machine-validated; mixed-origin PRs remain representable and human overrides require a reason.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-003.
+  - Priority: p2.
+  - Active queue: 50.
+  - Tasks:
+    - Labels and optional trailers can be machine-validated.
+    - mixed-origin PRs remain representable and human overrides require a reason.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-004 -->
 
 - [ ] **[GL-ID-005] Make origin metadata survive merges and releases**
-  - After: GL-BAS-010, GL-ID-004. Priority: p2. Active queue: 43.
-  - Done when: Squash/merge policies retain PR origin and reviewer links in release records; branch deletion does not erase provenance.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-004.
+  - Priority: p2.
+  - Active queue: 51.
+  - Tasks:
+    - Squash/merge policies retain PR origin and reviewer links in release records.
+    - branch deletion does not erase provenance.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-005 -->
 
 - [ ] **[GL-ID-006] Enforce review based on risk rather than origin alone**
-  - After: GL-BAS-010, GL-ID-005. Priority: p2. Active queue: 44.
-  - Done when: AI and human changes pass the same checks; schema/auth/deployment changes require an accountable human review regardless of author.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-005.
+  - Priority: p2.
+  - Active queue: 52.
+  - Tasks:
+    - AI and human changes pass the same checks.
+    - schema/auth/deployment changes require an accountable human review regardless of author.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-006 -->
 
 - [ ] **[GL-ID-007] Evaluate CodeRabbit as advisory review with clear ownership**
-  - After: GL-BAS-010, GL-ID-006. Priority: p2. Active queue: 45.
-  - Done when: Confirm integration/privacy/settings and false-positive handling; automated review does not substitute for required human decisions.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-006.
+  - Priority: p2.
+  - Active queue: 53.
+  - Tasks:
+    - Confirm integration/privacy/settings and false-positive handling.
+    - automated review does not substitute for required human decisions.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-007 -->
 
 - [ ] **[GL-ID-008] Restrict privileged workflow execution paths**
-  - After: GL-BAS-010, GL-ID-007. Priority: p2. Active queue: 46.
-  - Done when: Review pull_request_target, forks, checkout, token permissions and untrusted script execution before enabling unattended automation.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-007.
+  - Priority: p2.
+  - Active queue: 54.
+  - Tasks:
+    - Review pull_request_target, forks, checkout, token permissions and untrusted script execution before enabling unattended automation.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-008 -->
 
 - [ ] **[GL-ID-009] Test provenance policy and exceptions end to end**
-  - After: GL-BAS-010, GL-ID-008. Priority: p2. Active queue: 47.
-  - Done when: Human, AI-assisted, bot and mixed-author sample PRs record attribution and pass/fail the intended checks without forged identities.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-008.
+  - Priority: p2.
+  - Active queue: 55.
+  - Tasks:
+    - Human, AI-assisted, bot and mixed-author sample PRs record attribution and pass/fail the intended checks without forged identities.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-009 -->
 
 - [ ] **[GL-ID-010] GATE trace a change from author to deployed artifact**
-  - After: GL-BAS-010, GL-ID-009. Priority: p1. Active queue: 48.
-  - Done when: A selected release maps its commit, PR, AI declaration, human approval, CI run and artifact digest in an auditable record.
+  - After: GL-BAS-010, AR-LNT-010, GL-ID-009.
+  - Priority: p1.
+  - Active queue: 56.
+  - Tasks:
+    - A selected release maps its commit, PR, AI declaration, human approval, CI run and artifact digest in an auditable record.
+  - Individual files: [GL-ID file list](#files-gl-id).
   <!-- notes:GL-ID-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-ID-010 -->
 
 ### 03 - Existing build pipeline and protected promotion
 
-Scope: [.github/workflows](../../.github/workflows), [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json), [tooling/eslint](../../tooling/eslint), [package.json](../../package.json).
+<a id="files-gl-ci"></a>
+<details><summary>Individual files for GL-CI (8)</summary>
+
+- [.github/rulesets/protected-branches.json](../../.github/rulesets/protected-branches.json) — Planned edit / compatibility check.
+- [.github/workflows/auto-merge.yml](../../.github/workflows/auto-merge.yml) — Planned edit / compatibility check.
+- [.github/workflows/browser-integration.yml](../../.github/workflows/browser-integration.yml) — Planned edit / compatibility check.
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
+- [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
+- [package.json](../../package.json) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.mjs](../../tooling/eslint/project-boundaries.mjs) — Planned edit / compatibility check.
+- [tooling/eslint/project-boundaries.test.mjs](../../tooling/eslint/project-boundaries.test.mjs) — Planned edit / compatibility check.
+
+</details>
 
 - [x] **[GL-CI-001] Record existing CI and promotion workflow capabilities**
-  - After: GL-ID-010. Priority: p2. Active queue: not in current batch.
-  - Done when: Source inspection confirms lint/test/build, workflow validation, dependency review, separate browser integration and opt-in auto-merge; remote enforcement remains unverified.
+  - After: GL-ID-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Source inspection confirms lint/test/build, workflow validation, dependency review, separate browser integration and opt-in auto-merge.
+    - remote enforcement remains unverified.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   - Completion recorded: 2026-11-29. Existing source baseline only; no live deployment or full feature acceptance is implied.
+  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:GL-CI-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-001 -->
 
 - [ ] **[GL-CI-002] Reproduce the declared Node npm and lockfile toolchain**
-  - After: GL-ID-010, GL-CI-001. Priority: p2. Active queue: 49.
-  - Done when: Clean checkout and npm ci work on the supported runner/image; dependency changes are deliberate and browser image/package versions match.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-001.
+  - Priority: p2.
+  - Active queue: 57.
+  - Tasks:
+    - Clean checkout and npm ci work on the supported runner/image.
+    - dependency changes are deliberate and browser image/package versions match.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-002 -->
 
 - [ ] **[GL-CI-003] Make all required gates execute for the exact candidate SHA**
-  - After: GL-ID-010, GL-CI-002. Priority: p1. Active queue: 50.
-  - Done when: Unit/type/lint/build/security/browser checks cover PR, merge-group and merged-main paths; skipped/cancelled/stale runs cannot count as success.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-002.
+  - Priority: p1.
+  - Active queue: 58.
+  - Tasks:
+    - Unit/type/lint/build/security/browser checks cover PR, merge-group and merged-main paths.
+    - skipped/cancelled/stale runs cannot count as success.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-003 -->
 
 - [ ] **[GL-CI-004] Include parser fixtures and browser integration in release gating**
-  - After: GL-ID-010, GL-CI-003. Priority: p2. Active queue: 51.
-  - Done when: Real auth validation, disposable MongoDB, isolated progress/backups/uploads and cleanup checks remain required and produce artifacts on failure.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-003.
+  - Priority: p2.
+  - Active queue: 59.
+  - Tasks:
+    - Real auth validation, disposable MongoDB, isolated progress/backups/uploads and cleanup checks remain required and produce artifacts on failure.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-004 -->
 
 - [ ] **[GL-CI-005] Review runner OS action pinning caches and secrets**
-  - After: GL-ID-010, GL-CI-004. Priority: p2. Active queue: 52.
-  - Done when: Supported OS images, pinned action revisions, least privilege, lockfile caches and dependency/security scans have maintained update policies.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-004.
+  - Priority: p2.
+  - Active queue: 60.
+  - Tasks:
+    - Supported OS images, pinned action revisions, least privilege, lockfile caches and dependency/security scans have maintained update policies.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-005 -->
 
 - [ ] **[GL-CI-006] Verify branch rulesets on the actual repository**
-  - After: GL-ID-010, GL-CI-005. Priority: p2. Active queue: 53.
-  - Done when: Required reviews/check contexts, force-push restrictions and bypass roles are tested against a deliberately failing PR.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-005.
+  - Priority: p2.
+  - Active queue: 61.
+  - Tasks:
+    - Required reviews/check contexts, force-push restrictions and bypass roles are tested against a deliberately failing PR.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-006 -->
 
 - [ ] **[GL-CI-007] Implement safe dev-to-main automatic promotion**
-  - After: GL-ID-010, GL-CI-006. Priority: p2. Active queue: 54.
-  - Done when: A protected promotion PR uses match-head SHA and required checks/reviews; no direct push or blanket admin bypass replaces approval gates.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-006.
+  - Priority: p2.
+  - Active queue: 62.
+  - Tasks:
+    - A protected promotion PR uses match-head SHA and required checks/reviews.
+    - no direct push or blanket admin bypass replaces approval gates.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-007 -->
 
 - [ ] **[GL-CI-008] Verify automation trigger and token behavior**
-  - After: GL-ID-010, GL-CI-007. Priority: p2. Active queue: 55.
-  - Done when: Chosen App/token identity actually triggers subsequent checks and deployments; same-repo restrictions and no privileged PR checkout are tested.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-007.
+  - Priority: p2.
+  - Active queue: 63.
+  - Tasks:
+    - Chosen App/token identity actually triggers subsequent checks and deployments.
+    - same-repo restrictions and no privileged PR checkout are tested.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-008 -->
 
 - [ ] **[GL-CI-009] Build scan and publish immutable release artifacts**
-  - After: GL-ID-010, GL-CI-008. Priority: p2. Active queue: 56.
-  - Done when: App/parser images, SBOM, checksums and provenance are keyed to verified SHA/digest; failed scans or tests block publication.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-008.
+  - Priority: p2.
+  - Active queue: 64.
+  - Tasks:
+    - App/parser images, SBOM, checksums and provenance are keyed to verified SHA/digest.
+    - failed scans or tests block publication.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-009 -->
 
 - [ ] **[GL-CI-010] GATE rehearse success failure hotfix and rollback promotion**
-  - After: GL-ID-010, GL-CI-009. Priority: p1. Active queue: 57.
-  - Done when: Failed dev stays unmerged, passing reviewed dev promotes, a main hotfix returns to dev and the previous tested artifact remains deployable.
+  - After: GL-ID-010, AR-LNT-010, GL-CI-009.
+  - Priority: p1.
+  - Active queue: 65.
+  - Tasks:
+    - Failed dev stays unmerged, passing reviewed dev promotes, a main hotfix returns to dev and the previous tested artifact remains deployable.
+  - Individual files: [GL-CI file list](#files-gl-ci).
   <!-- notes:GL-CI-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CI-010 -->
 
 ### 04 - Private NAS deployment and controlled data
 
-Scope: [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile), [projects/middleware/src/app](../../projects/middleware/src/app), [projects/middleware/src/config](../../projects/middleware/src/config), [docs/environment.md](03-go-live.md#reference-docs-environment-md).
+<a id="files-gl-nas"></a>
+<details><summary>Individual files for GL-NAS (11)</summary>
 
-- [ ] **[GL-NAS-001] Inventory Synology hardware DSM and Container Manager**
-  - After: GL-CI-010. Priority: p2. Active queue: 96.
-  - Done when: Verify DS1522-series model, CPU features, RAM/storage, DSM version, supported MongoDB image and actual current volumes before writing deployment values.
+- [deploy/nas/.env.example](../../deploy/nas/.env.example) — Proposed new file (not created yet).
+- [deploy/nas/compose.yml](../../deploy/nas/compose.yml) — Proposed new file (not created yet).
+- [docs/work-plans/03-go-live.md](../../docs/work-plans/03-go-live.md) — Regenerate reference chapter.
+- [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile) — Planned edit / compatibility check.
+- [projects/middleware/Dockerfile](../../projects/middleware/Dockerfile) — Proposed new file (not created yet).
+- [projects/middleware/src/app/app.ts](../../projects/middleware/src/app/app.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/app.types.ts](../../projects/middleware/src/app/app.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/routes.ts](../../projects/middleware/src/app/routes.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/app/server.ts](../../projects/middleware/src/app/server.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/config/cors.ts](../../projects/middleware/src/config/cors.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/config/environment.ts](../../projects/middleware/src/config/environment.ts) — Planned edit / compatibility check.
+
+</details>
+
+- [ ] **[GL-NAS-001] Inspect the existing NAS MongoDB deployment**
+  - After: GL-CI-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 104.
+  - Tasks:
+    - Record the running MongoDB container and version.
+    - Record DSM, Container Manager, published ports and persistent volumes.
+    - Preserve the existing database.
+    - Verify backup and recovery separately.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-001 -->
 
 - [ ] **[GL-NAS-002] Package a production app and API runtime**
-  - After: GL-CI-010, GL-NAS-001. Priority: p2. Active queue: 97.
-  - Done when: A same-origin Angular/API image has configurable listen host/port, static serving, health/readiness checks and graceful shutdown; developer npm start is not the production command.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-001.
+  - Priority: p2.
+  - Active queue: 105.
+  - Tasks:
+    - A same-origin Angular/API image has configurable listen host/port, static serving, health/readiness checks and graceful shutdown.
+    - developer npm start is not the production command.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-002 -->
 
 - [ ] **[GL-NAS-003] Move uploads outside the source checkout**
-  - After: GL-CI-010, GL-NAS-002. Priority: p2. Active queue: 98.
-  - Done when: Durable media storage preserves existing public URLs and metadata with permissions, backup/restore and upgrade-safe mounts.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-002.
+  - Priority: p2.
+  - Active queue: 106.
+  - Tasks:
+    - Durable media storage preserves existing public URLs and metadata with permissions, backup/restore and upgrade-safe mounts.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-003 -->
 
 - [ ] **[GL-NAS-004] Define a reproducible private container stack**
-  - After: GL-CI-010, GL-NAS-003. Priority: p2. Active queue: 99.
-  - Done when: Versioned Compose/Container Manager project separates app, DB, parser, secrets, health checks and durable volumes; bridge networking and explicit bindings are documented.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-003.
+  - Priority: p2.
+  - Active queue: 107.
+  - Tasks:
+    - Versioned Compose/Container Manager project separates app, DB, parser, secrets, health checks and durable volumes.
+    - bridge networking and explicit bindings are documented.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-004 -->
 
 - [ ] **[GL-NAS-005] Protect NAS and MongoDB network access**
-  - After: GL-CI-010, GL-NAS-004. Priority: p1. Active queue: 100.
-  - Done when: Keep NAS LAN/VPN-only, DB off public internet, use scoped DB accounts, private HTTPS where configured and tested local Auth0 origins/callback/logout URLs.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-004.
+  - Priority: p1.
+  - Active queue: 108.
+  - Tasks:
+    - Keep NAS LAN/VPN-only, DB off public internet, use scoped DB accounts, private HTTPS where configured and tested local Auth0 origins/callback/logout URLs.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-005 -->
 
-- [ ] **[GL-NAS-006] Seed controlled NAS data with a verified migration**
-  - After: GL-CI-010, GL-NAS-005. Priority: p1. Active queue: 101.
-  - Done when: Consistent source backup, compatible DB/tools versions, record/index counts and asset checksums prove the initial move without silently overwriting account progress.
+- [ ] **[GL-NAS-006] Verify existing NAS data and prepare app connectivity**
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-005.
+  - Priority: p1.
+  - Active queue: 109.
+  - Tasks:
+    - Back up the existing NAS database and media.
+    - Verify record counts, indexes and scoped credentials.
+    - Test application connectivity.
+    - Plan an additional import only if required data is missing.
+    - Do not recreate a completed database deployment.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-006 -->
 
 - [ ] **[GL-NAS-007] Implement simple pull-based deployment and rollback**
-  - After: GL-CI-010, GL-NAS-006. Priority: p1. Active queue: 102.
-  - Done when: NAS pulls only an approved release digest/manifest with health checks, backup-before-migration and a one-command previous-release rollback.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-006.
+  - Priority: p1.
+  - Active queue: 110.
+  - Tasks:
+    - NAS pulls only an approved release digest/manifest with health checks, backup-before-migration and a one-command previous-release rollback.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-007 -->
 
 - [ ] **[GL-NAS-008] Rehearse updates without a staging environment**
-  - After: GL-CI-010, GL-NAS-007. Priority: p2. Active queue: 103.
-  - Done when: Disposable CI and temporary restore containers verify migrations; production maintenance windows and restore steps replace an assumed second permanent environment.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-007.
+  - Priority: p2.
+  - Active queue: 111.
+  - Tasks:
+    - Disposable CI and temporary restore containers verify migrations.
+    - production maintenance windows and restore steps replace an assumed second permanent environment.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-008 -->
 
 - [ ] **[GL-NAS-009] Document NAS patching backups and resource limits**
-  - After: GL-CI-010, GL-NAS-008. Priority: p1. Active queue: 104.
-  - Done when: OS/container updates, logs, disk alerts, UPS/restart behavior and off-NAS recovery copies have owners and a tested schedule.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-008.
+  - Priority: p1.
+  - Active queue: 112.
+  - Tasks:
+    - OS/container updates, logs, disk alerts, UPS/restart behavior and off-NAS recovery copies have owners and a tested schedule.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-009 -->
 
 - [ ] **[GL-NAS-010] GATE operate one stable private NAS deployment**
-  - After: GL-CI-010, GL-NAS-009. Priority: p1. Active queue: 105.
-  - Done when: Local/VPN clients can authenticate, edit, upload and restore data; no router forwarding or public NAS endpoint is required.
+  - After: GL-CI-010, AR-LNT-010, GL-NAS-009.
+  - Priority: p1.
+  - Active queue: 113.
+  - Tasks:
+    - Local/VPN clients can authenticate, edit, upload and restore data.
+    - no router forwarding or public NAS endpoint is required.
+  - Individual files: [GL-NAS file list](#files-gl-nas).
   <!-- notes:GL-NAS-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-NAS-010 -->
 
 ### 05 - NAS crawler scheduling and operational reports
 
-Scope: [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile), [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts), [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md).
+<a id="files-gl-cron"></a>
+<details><summary>Individual files for GL-CRON (5)</summary>
+
+- [deploy/nas/run-parsers.sh](../../deploy/nas/run-parsers.sh) — Proposed new file (not created yet).
+- [docs/work-plans/02-data-parser-expansion.md](../../docs/work-plans/02-data-parser-expansion.md) — Regenerate reference chapter.
+- [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[GL-CRON-001] Validate the parser container on the actual NAS**
-  - After: GL-NAS-010, DP-CON-010. Priority: p2. Active queue: 156.
-  - Done when: Match supported browser/runtime versions, non-root browser sandbox settings, resource limits and required fonts/libraries with a real source smoke test.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: 164.
+  - Tasks:
+    - Match supported browser/runtime versions, non-root browser sandbox settings, resource limits and required fonts/libraries with a real source smoke test.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-001 -->
 
 - [ ] **[GL-CRON-002] Validate headed browser requirements honestly**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-001. Priority: p2. Active queue: 157.
-  - Done when: If headed mode is required, test Xvfb/display setup and unattended behavior; desktop browser success or Cloudflare access is not assumed to transfer to NAS.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-001.
+  - Priority: p2.
+  - Active queue: 165.
+  - Tasks:
+    - If headed mode is required, test Xvfb/display setup and unattended behavior.
+    - desktop browser success or Cloudflare access is not assumed to transfer to NAS.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-002 -->
 
 - [ ] **[GL-CRON-003] Create one Monday scheduler for a two-month horizon**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-002. Priority: p2. Active queue: 158.
-  - Done when: DSM Task Scheduler or cron runs an explicit timezone, command, environment and working directory; exactly one schedule owns the import.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-002.
+  - Priority: p2.
+  - Active queue: 166.
+  - Tasks:
+    - DSM Task Scheduler or cron runs an explicit timezone, command, environment and working directory.
+    - exactly one schedule owns the import.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-003 -->
 
 - [ ] **[GL-CRON-004] Prevent overlapping crawler and deployment runs**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-003. Priority: p2. Active queue: 159.
-  - Done when: A durable lock, bounded runtime, retry/backoff and missed-run behavior prevent duplicate imports and abandoned lock files.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-003.
+  - Priority: p2.
+  - Active queue: 167.
+  - Tasks:
+    - A durable lock, bounded runtime, retry/backoff and missed-run behavior prevent duplicate imports and abandoned lock files.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-004 -->
 
 - [ ] **[GL-CRON-005] Store secrets reports and browser state safely**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-004. Priority: p2. Active queue: 160.
-  - Done when: Scoped catalog-only credentials, protected source sessions, bounded snapshots and sanitized logs live outside the image and repository.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-004.
+  - Priority: p2.
+  - Active queue: 168.
+  - Tasks:
+    - Scoped catalog-only credentials, protected source sessions, bounded snapshots and sanitized logs live outside the image and repository.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-005 -->
 
 - [ ] **[GL-CRON-006] Handle partial source failures and protection pages**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-005. Priority: p1. Active queue: 161.
-  - Done when: Distinct statuses, permitted alternate sources and manual follow-up preserve existing data; do not try to bypass source protection.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-005.
+  - Priority: p1.
+  - Active queue: 169.
+  - Tasks:
+    - Distinct statuses, permitted alternate sources and manual follow-up preserve existing data.
+    - do not try to bypass source protection.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-006 -->
 
 - [ ] **[GL-CRON-007] Add run health alerts and freshness checks**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-006. Priority: p2. Active queue: 162.
-  - Done when: Failed/missed/partial runs, unexpectedly empty sources and stale capabilities alert an owner with run IDs and actionable diagnostics.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-006.
+  - Priority: p2.
+  - Active queue: 170.
+  - Tasks:
+    - Failed/missed/partial runs, unexpectedly empty sources and stale capabilities alert an owner with run IDs and actionable diagnostics.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-007 -->
 
 - [ ] **[GL-CRON-008] Test replay retry and idempotence on NAS**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-007. Priority: p2. Active queue: 163.
-  - Done when: Repeated fixtures, interrupted writes and reruns preserve identities and personal data; valid partial imports follow the agreed policy.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-007.
+  - Priority: p2.
+  - Active queue: 171.
+  - Tasks:
+    - Repeated fixtures, interrupted writes and reruns preserve identities and personal data.
+    - valid partial imports follow the agreed policy.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-008 -->
 
 - [ ] **[GL-CRON-009] Document scheduler maintenance and source review**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-008. Priority: p2. Active queue: 164.
-  - Done when: Updating browser versions, expiring sessions, adding sources and disabling a broken capability have a reproducible runbook.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-008.
+  - Priority: p2.
+  - Active queue: 172.
+  - Tasks:
+    - Updating browser versions, expiring sessions, adding sources and disabling a broken capability have a reproducible runbook.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-009 -->
 
 - [ ] **[GL-CRON-010] GATE observe scheduled runs and recovery evidence**
-  - After: GL-NAS-010, DP-CON-010, GL-CRON-009. Priority: p1. Active queue: 165.
-  - Done when: Multiple scheduled/manual rehearsals meet coverage and freshness targets, with verified locks, alert delivery and report retention.
+  - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-009.
+  - Priority: p1.
+  - Active queue: 173.
+  - Tasks:
+    - Multiple scheduled/manual rehearsals meet coverage and freshness targets, with verified locks, alert delivery and report retention.
+  - Individual files: [GL-CRON file list](#files-gl-cron).
   <!-- notes:GL-CRON-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-CRON-010 -->
 
 ### 06 - Shared catalog publication from NAS to remote DB
 
-Scope: [projects/middleware/src/modules/documents](../../projects/middleware/src/modules/documents), [projects/data-parser/src/sync](../../projects/data-parser/src/sync), [projects/guides-app/src/assets](../../projects/guides-app/src/assets), [docs/shared-story-characters.md](01-application-refactoring.md#reference-docs-shared-story-characters-md), [docs/shared-story-events.md](01-application-refactoring.md#reference-docs-shared-story-events-md).
+<a id="files-gl-sync"></a>
+<details><summary>Individual files for GL-SYNC (29)</summary>
+
+- [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+- [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/event-dates.spec.ts](../../projects/data-parser/src/sync/event-dates.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/game-profiles.ts](../../projects/data-parser/src/sync/game-profiles.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/game-sync.ts](../../projects/data-parser/src/sync/game-sync.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/types.ts](../../projects/data-parser/src/sync/types.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/publish-shared-catalog.ts](../../projects/middleware/scripts/publish-shared-catalog.ts) — Proposed new file (not created yet).
+- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-preservation.test.ts](../../projects/middleware/src/modules/documents/stories/story-preservation.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-progress.service.ts](../../projects/middleware/src/modules/documents/stories/story-progress.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[GL-SYNC-001] Define publishable shared data and account exclusions**
-  - After: GL-CRON-010, DP-DEL-010. Priority: p2. Active queue: 246.
-  - Done when: An explicit allowlist includes canonical game catalogs/rules and referenced media; auth, users, progress, personal libraries/builds and secret/local settings are excluded.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - An explicit allowlist includes canonical game catalogs/rules and referenced media.
+    - auth, users, progress, personal libraries/builds and secret/local settings are excluded.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-001 -->
 
 - [ ] **[GL-SYNC-002] Choose the authoritative writer for each shared field**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-001. Priority: p2. Active queue: 247.
-  - Done when: NAS editor/parser ownership and remote edits have a conflict policy; avoid an undefined bidirectional full-DB synchronization design.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-001.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - NAS editor/parser ownership and remote edits have a conflict policy.
+    - avoid an undefined bidirectional full-DB synchronization design.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-002 -->
 
 - [ ] **[GL-SYNC-003] Choose and provision a compatible remote database**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-002. Priority: p2. Active queue: 248.
-  - Done when: Compare managed versus self-managed options against backup, region, TLS, version compatibility and cost; get approval before spending or uploading real data.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-002.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Compare managed versus self-managed options against backup, region, TLS, version compatibility and cost.
+    - get approval before spending or uploading real data.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-003 -->
 
 - [ ] **[GL-SYNC-004] Create scoped publisher and application credentials**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-003. Priority: p2. Active queue: 249.
-  - Done when: Publisher writes only approved shared collections; runtime accounts have appropriate limits; TLS and source network controls are verified.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-003.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Publisher writes only approved shared collections.
+    - runtime accounts have appropriate limits.
+    - TLS and source network controls are verified.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-004 -->
 
 - [ ] **[GL-SYNC-005] Export versioned shared-data packages with checksums**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-004. Priority: p2. Active queue: 250.
-  - Done when: A dry-run release manifest includes schema version, canonical IDs, counts, field diffs and all referenced asset hashes.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-004.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - A dry-run release manifest includes schema version, canonical IDs, counts, field diffs and all referenced asset hashes.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-005 -->
 
 - [ ] **[GL-SYNC-006] Publish assets before activating referencing records**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-005. Priority: p2. Active queue: not in current batch.
-  - Done when: Remote media upload verifies checksums/URLs and attribution; failed copies cannot leave a supposedly complete catalog release.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-005.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Remote media upload verifies checksums/URLs and attribution.
+    - failed copies cannot leave a supposedly complete catalog release.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-006 -->
 
 - [ ] **[GL-SYNC-007] Apply idempotent revision-checked shared releases**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-006. Priority: p2. Active queue: not in current batch.
-  - Done when: Validate package/base revision, stage/apply safely, record run IDs and reject stale or incompatible releases without touching account data.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-006.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Validate package/base revision, stage/apply safely, record run IDs and reject stale or incompatible releases without touching account data.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-007 -->
 
 - [ ] **[GL-SYNC-008] Rehearse failed publication and shared-data rollback**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-007. Priority: p1. Active queue: not in current batch.
-  - Done when: Partial imports, stale manifests and media failures recover to a consistent shared release while remote account writes continue to survive.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-007.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Partial imports, stale manifests and media failures recover to a consistent shared release while remote account writes continue to survive.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-008 -->
 
 - [ ] **[GL-SYNC-009] Test remote account isolation during catalog refresh**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-008. Priority: p1. Active queue: not in current batch.
-  - Done when: Two synthetic remote users retain inventory, character copies, teams, event completion and story position through repeated publication.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-008.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Two synthetic remote users retain inventory, character copies, teams, event completion and story position through repeated publication.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-009 -->
 
 - [ ] **[GL-SYNC-010] GATE prove selective NAS-to-remote promotion**
-  - After: GL-CRON-010, DP-DEL-010, GL-SYNC-009. Priority: p1. Active queue: not in current batch.
-  - Done when: Signed-off manifest, audit report and restore evidence show only allowed shared records/assets moved; no whole local DB replacement is used for routine publishing.
+  - After: GL-CRON-010, DP-DEL-010, AR-LNT-010, GL-SYNC-009.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Signed-off manifest, audit report and restore evidence show only allowed shared records/assets moved.
+    - no whole local DB replacement is used for routine publishing.
+  - Individual files: [GL-SYNC file list](#files-gl-sync).
   <!-- notes:GL-SYNC-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-SYNC-010 -->
 
 ### 07 - External hosting, friend review and ongoing go-live
 
-Scope: [.github/workflows](../../.github/workflows), [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md), [projects/middleware/src/core](../../projects/middleware/src/core), [projects/guides-app/src/app/core](../../projects/guides-app/src/app/core).
+<a id="files-gl-pub"></a>
+<details><summary>Individual files for GL-PUB (43)</summary>
+
+- [.github/workflows/auto-merge.yml](../../.github/workflows/auto-merge.yml) — Planned edit / compatibility check.
+- [.github/workflows/browser-integration.yml](../../.github/workflows/browser-integration.yml) — Planned edit / compatibility check.
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
+- [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
+- [docs/work-plans/03-go-live.md](../../docs/work-plans/03-go-live.md) — Regenerate reference chapter.
+- [projects/guides-app/src/app/core/auth/auth.store.spec.ts](../../projects/guides-app/src/app/core/auth/auth.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/auth.store.ts](../../projects/guides-app/src/app/core/auth/auth.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/game-workspace.guard.spec.ts](../../projects/guides-app/src/app/core/auth/game-workspace.guard.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/auth/game-workspace.guard.ts](../../projects/guides-app/src/app/core/auth/game-workspace.guard.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-library-account.spec.ts](../../projects/guides-app/src/app/core/state/game-library-account.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-registry.store.spec.ts](../../projects/guides-app/src/app/core/state/game-registry.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-switcher-control.spec.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-switcher-control.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/merge-updates.ts](../../projects/guides-app/src/app/core/state/merge-updates.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/account-progress-client.ts](../../projects/guides-app/src/app/core/state/services/account-progress-client.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/character-edits.ts](../../projects/guides-app/src/app/core/state/services/character-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/game-library-merge.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/inventory-edits.ts](../../projects/guides-app/src/app/core/state/services/inventory-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/team-edits.ts](../../projects/guides-app/src/app/core/state/services/team-edits.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/workspace-api.ts](../../projects/guides-app/src/app/core/state/services/workspace-api.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/workspace.store.spec.ts](../../projects/guides-app/src/app/core/state/workspace.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/theme/theme.service.spec.ts](../../projects/guides-app/src/app/core/theme/theme.service.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/theme/theme.service.ts](../../projects/guides-app/src/app/core/theme/theme.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/providers/auth0.provider.test.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/auth/providers/auth0.provider.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/database/connection.ts](../../projects/middleware/src/core/database/connection.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/errors/app-error.ts](../../projects/middleware/src/core/errors/app-error.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/errors/error-handler.ts](../../projects/middleware/src/core/errors/error-handler.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/rate-limit.ts](../../projects/middleware/src/core/http/rate-limit.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/request-body.ts](../../projects/middleware/src/core/http/request-body.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/core/http/response.ts](../../projects/middleware/src/core/http/response.ts) — Planned edit / compatibility check.
+
+</details>
 
 - [ ] **[GL-PUB-001] Compare self-hosting with managed external deployment**
-  - After: GL-SYNC-010, AI-GAP-010. Priority: p2. Active queue: not in current batch.
-  - Done when: Record cost, uptime, patching, bandwidth, TLS, backups and ops burden; keep public hosting separate from the private NAS plan and choose an owner-approved option.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Record cost, uptime, patching, bandwidth, TLS, backups and ops burden.
+    - keep public hosting separate from the private NAS plan and choose an owner-approved option.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-001 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-001 -->
 
 - [ ] **[GL-PUB-002] Configure public origins DNS TLS and production authentication**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-001. Priority: p2. Active queue: not in current batch.
-  - Done when: Validate real provider callback/logout/origins, cookie/token settings, HTTPS redirects and least-privilege CORS for the chosen host.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-001.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Validate real provider callback/logout/origins, cookie/token settings, HTTPS redirects and least-privilege CORS for the chosen host.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-002 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-002 -->
 
 - [ ] **[GL-PUB-003] Automate external deployment from verified release digests**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-002. Priority: p2. Active queue: not in current batch.
-  - Done when: Deploy exact tested artifacts with protected secrets, health gates, migration controls and rollback; no production checkout npm install or unreviewed latest tag.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-002.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Deploy exact tested artifacts with protected secrets, health gates, migration controls and rollback.
+    - no production checkout npm install or unreviewed latest tag.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-003 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-003 -->
 
 - [ ] **[GL-PUB-004] Provide private friend review with release identity**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-003. Priority: p2. Active queue: not in current batch.
-  - Done when: Invite reviewers through approved private access/accounts, document enabled games/features and collect device/workflow findings against a specific build.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-003.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Invite reviewers through approved private access/accounts, document enabled games/features and collect device/workflow findings against a specific build.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-004 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-004 -->
 
 - [ ] **[GL-PUB-005] Add maintained changelog and actionable feedback**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-004. Priority: p2. Active queue: not in current batch.
-  - Done when: Users can identify version/SHA, report issues with redacted context and see reviewed changes; feedback has ownership, access control and spam limits.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-004.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Users can identify version/SHA, report issues with redacted context and see reviewed changes.
+    - feedback has ownership, access control and spam limits.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-005 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-005 -->
 
 - [ ] **[GL-PUB-006] Complete public security privacy and content-rights checks**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-005. Priority: p1. Active queue: not in current batch.
-  - Done when: Validate account isolation, editor authorization, rate limits, dependency findings, secret rotation, retention/export/delete flows and permission to redistribute source content/media.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-005.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Validate account isolation, editor authorization, rate limits, dependency findings, secret rotation, retention/export/delete flows and permission to redistribute source content/media.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-006 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-006 -->
 
 - [ ] **[GL-PUB-007] Exercise production restore and incident procedures**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-006. Priority: p1. Active queue: not in current batch.
-  - Done when: Monitor uptime/errors/data freshness/storage and rehearse DB plus media restore, catalog rollback, failed deploy and credential compromise to agreed RPO/RTO.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-006.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Monitor uptime/errors/data freshness/storage and rehearse DB plus media restore, catalog rollback, failed deploy and credential compromise to agreed RPO/RTO.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-007 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-007 -->
 
 - [ ] **[GL-PUB-008] Release a bounded public launch candidate**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-007. Priority: p2. Active queue: not in current batch.
-  - Done when: Close blockers, select ready features, migrate deliberately, run guest/account/editor smoke tests and record a go/no-go decision with accountable owners.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-007.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Close blockers, select ready features, migrate deliberately, run guest/account/editor smoke tests and record a go/no-go decision with accountable owners.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-008 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-008 -->
 
 - [ ] **[GL-PUB-009] Publish evidence-backed portfolio and promotion material**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-008. Priority: p2. Active queue: not in current batch.
-  - Done when: Resume/demo/repository descriptions explain real contributions and AI assistance accurately, use permitted artwork and omit private data/credentials.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-008.
+  - Priority: p2.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Resume/demo/repository descriptions explain real contributions and AI assistance accurately, use permitted artwork and omit private data/credentials.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-009 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-009 -->
 
 - [ ] **[GL-PUB-010] GATE maintain the launched service**
-  - After: GL-SYNC-010, AI-GAP-010, GL-PUB-009. Priority: p1. Active queue: not in current batch.
-  - Done when: Assign recurring dependency/source/schema/backup/permission reviews, support triage and cost checks; collect first-week feedback and plan the next release.
+  - After: GL-SYNC-010, AI-GAP-010, AR-LNT-010, GL-PUB-009.
+  - Priority: p1.
+  - Active queue: not in current batch.
+  - Tasks:
+    - Assign recurring dependency/source/schema/backup/permission reviews, support triage and cost checks.
+    - collect first-week feedback and plan the next release.
+  - Individual files: [GL-PUB file list](#files-gl-pub).
   <!-- notes:GL-PUB-010 -->
 _Add evidence or decisions here._
   <!-- /notes:GL-PUB-010 -->

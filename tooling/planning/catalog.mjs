@@ -454,4 +454,56 @@ Record the remaining prioritized product backlog | Rank feedback, accessibility,
 GATE approve an evidence-backed feature release | Contract/migration tests, synthetic browser acceptance and manual review pass; supported capabilities and deferred gaps are stated accurately for go-live.
 `);
 
+section('application','AR-LNT','04 - Shared personal ESLint configuration',35,
+    ['../eslint-config-personal/package.json','../eslint-config-personal/README.md','../eslint-config-personal/eslint/eslint-config-root.mjs','../eslint-config-personal/eslint/rules-root.mjs','../eslint-config-personal/eslint/eslint-config-angular.mjs','../eslint-config-personal/eslint/rules-angular.mjs','../eslint-config-personal/eslint/eslint-config-angular-template.mjs','../eslint-config-personal/eslint/rules-angular-template.mjs','eslint.config.js','package.json','package-lock.json','projects/lib/tsconfig.lint.json','projects/common/tsconfig.lint.json','projects/middleware/tsconfig.lint.json','projects/data-parser/tsconfig.lint.json','projects/guides-app/tsconfig.lint.json','tooling/eslint'],['AR-T03-010'],`
+Record the shared ESLint package as the primary rule source | Use ../eslint-config-personal as the development source. Record its existing exports and installed-version differences. Keep the application config as a thin adapter.
+Make shared-config installation reproducible | Choose a published version or immutable Git commit. Update package.json and package-lock.json. Prove npm ci works without the sibling checkout or personal SSH state.
+Update shared package dependencies and compatibility | Align supported ESLint, TypeScript, angular-eslint and JSDoc versions. Declare directly imported packages. Test the exported config arrays before adopting them.
+Scope Angular rules to the Angular app | Apply Angular presets only to guides-app TypeScript and templates. Keep inline-template extraction. Override app selector defaults with the existing gg conventions.
+Preserve typed linting for every TypeScript project | Set tsconfigRootDir in the consumer. Test shared lib, common, middleware, parser and UI TSConfigs. Include tests. Keep type-aware checking enabled.
+Provide the correct Vitest and Node test adapters | Add a Vitest export to the shared package. Scope Vitest globals and rules to Vitest files. Keep Node test files separate. Do not import the Jest preset here.
+Keep local boundary and environment rules explicit | Retain project-boundaries.mjs after shared presets. Define Node and browser globals by file scope. Exclude dependencies, builds, databases, backups and caches.
+Replace copied application rules with narrow overrides | Import the shared root and Angular exports. Remove duplicate local rule blocks. Document each remaining override and its owner.
+Resolve rule failures without hiding correctness problems | Fix parser and project-association failures first. Apply the agreed shared style rules in isolated changes. Record warnings explicitly. Do not disable required CI failures.
+GATE accept the shared ESLint integration | Print effective configs for representative files. Run lint, type checks, tests and builds. Verify clean installation and no Jest-only rules in this app.
+`);
+
+// Plan revision: stabilize contracts first. Existing IDs and completion history stay intact.
+for(const phase of sections) {
+    if(phase.key.startsWith('AR-T'))for(const task of phase.tasks)task.priority=1;
+    else if(phase.key!=='AR-LNT')phase.after=[...new Set([...phase.after,'AR-LNT-010'])];
+}
+for(const [key,title] of Object.entries({
+    'AR-PAR':'05 - Data Parsers: refactor the existing pipeline',
+    'AR-EVT':'06 - Events Management',
+    'AR-GAM':'07 - Games Management',
+    'AR-ST1':'08 - Story Guides: contracts and progression',
+    'AR-ST2':'09 - Story Guides: templates and editors',
+    'AR-OTH':'10 - Remaining runtime and UI',
+    'AR-OPS':'11 - Remaining files, tooling and operations',
+}))sections.find(phase=>phase.key===key).title=title;
+const baseline=sections.find(phase=>phase.key==='GL-BAS');
+Object.assign(baseline.tasks[0],{
+    title:'Record the accepted current project baseline',
+    doneWhen:'Use the current checkout, working tree and cached branch refs. Do not require synchronization with an older snapshot. Keep existing user changes.',
+});
+Object.assign(baseline.tasks[2],{
+    title:'Record the accepted branch and deployment state',
+    doneWhen:'Use the current branch layout as the baseline. Record the existing NAS MongoDB deployment. Record the app and parsers as not deployed. Treat remote-tracking refs as cached observations. Verify hosted rules later in GL-CI.',
+});
+Object.assign(baseline.tasks[3],{
+    title:'Document main as the production target',
+    doneWhen:'Keep the current branches. Point future production releases at main. Record required trigger changes. Do not merge, delete or rename branches just to recreate an older plan.',
+});
+const nas=sections.find(phase=>phase.key==='GL-NAS');
+Object.assign(nas.tasks[0],{
+    title:'Inspect the existing NAS MongoDB deployment',
+    doneWhen:'Record the running MongoDB container and version. Record DSM, Container Manager, published ports and persistent volumes. Preserve the existing database. Verify backup and recovery separately.',
+});
+Object.assign(nas.tasks[5],{
+    title:'Verify existing NAS data and prepare app connectivity',
+    doneWhen:'Back up the existing NAS database and media. Verify record counts, indexes and scoped credentials. Test application connectivity. Plan an additional import only if required data is missing. Do not recreate a completed database deployment.',
+});
+sections.sort((a,b)=>documents.findIndex(doc=>doc.id===a.document)-documents.findIndex(doc=>doc.id===b.document)||a.rank-b.rank);
+
 export { sections };

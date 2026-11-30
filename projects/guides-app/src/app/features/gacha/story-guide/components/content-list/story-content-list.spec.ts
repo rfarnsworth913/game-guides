@@ -210,6 +210,7 @@ describe('Unified story reading view', () => {
         const preset = structuredClone(symbol); preset.groups![0].icon = 'preset:clipboard';
         fixture.componentRef.setInput('data', preset); fixture.detectChanges();
         expect(root.querySelector('.custom-group-icon svg path')?.getAttribute('d')).toContain('M9 5H6');
+        expect(getComputedStyle(root.querySelector('.custom-group-icon')!).marginInlineStart).not.toBe('auto');
         const cleared = structuredClone(symbol); cleared.groups![0].icon = '';
         fixture.componentRef.setInput('data', cleared); fixture.detectChanges();
         expect(root.querySelector('.custom-group-icon')).toBeNull();
