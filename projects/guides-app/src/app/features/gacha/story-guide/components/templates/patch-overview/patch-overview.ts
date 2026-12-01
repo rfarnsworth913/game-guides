@@ -213,6 +213,7 @@ export class PatchOverviewTemplate {
         return mode === StoryTrackingMode.Recurring ? 'This cycle' : mode.charAt(0).toUpperCase() + mode.slice(1);
     }
     readonly failedImage = signal('');
+    readonly failedHeaderImage = signal('');
     readonly expandedRow = signal('');
     readonly multilineRows = signal<string[]>([]);
     readonly draggingRow = signal('');

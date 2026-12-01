@@ -1,3 +1,4 @@
+export type * from "@lib/types/achievements.type";
 export type * from "@lib/types/character.type";
 export type * from "@lib/types/data-collections.type";
 export type * from "@lib/types/data-file.type";

@@ -1,3 +1,5 @@
+import { validAchievement, validAchievementCategory } from '@common/achievements/achievements';
+import { normalizeAchievementEntry, validLegacyAchievementFields } from '@common/achievements/legacy-achievements';
 import { validEventSchedule } from '@common/events/event-dates';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
@@ -71,6 +73,9 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                 (e.inventoryMetadata === globalThis.undefined || (e.kind === 'inventory' && validInventoryMetadata(e.inventoryMetadata))) &&
                 (e.kind !== 'inventory' || (Number.isSafeInteger(e.quantity) && e.quantity <= (e.maxStack ?? 1e9))) &&
                 [e.startDate, e.endDate, e.eventType].every((field) => typeof field === 'undefined' || (typeof field === 'string' && field.length <= 160)) &&
+                (e.achievement === globalThis.undefined || e.kind === 'achievements' && validAchievement(e.achievement) && e.achievement.id === e.id && e.achievement.name === e.name) &&
+                (e.achievementCategory === globalThis.undefined || e.kind === 'achievement-category' && validAchievementCategory({...e.achievementCategory, achievements: []}) && e.achievementCategory.id === e.id && e.achievementCategory.name === e.name) &&
+                validLegacyAchievementFields(e) &&
                 validPatchOverview(e.patchOverview) &&
                 validPatchOverview(e.mainStory) &&
                 validPatchOverview(e.sideStories) &&
@@ -92,9 +97,6 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                     e.icon,
                     e.sectionImageUrl,
                     e.wikiUrl,
-                    e.reward,
-                    e.requirementText,
-                    e.rewardIcon,
                     e.description,
                     e.storySection,
                 ].every((v) => typeof v === 'undefined' || typeof v === 'string') &&
@@ -141,6 +143,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
 }
 /** Whitelist catalog fields to keep player state and arbitrary imported properties out of shared content. */
 export function toCatalog(entry: Entry): CatalogEntry {
+    entry = normalizeAchievementEntry(entry);
     return {
         id: entry.id,
         game: entry.game,
@@ -153,6 +156,8 @@ export function toCatalog(entry: Entry): CatalogEntry {
         requirements: entry.requirements,
         order: entry.order,
         day: entry.day,
+        ...(entry.achievement ? { achievement: entry.achievement } : {}),
+        ...(entry.achievementCategory ? { achievementCategory: entry.achievementCategory } : {}),
         ...(entry.region !== globalThis.undefined ? { region: entry.region } : {}),
         ...(entry.maxStack !== globalThis.undefined ? { maxStack: entry.maxStack } : {}),
         ...(entry.inventoryMetadata !== globalThis.undefined ? { inventoryMetadata: entry.inventoryMetadata } : {}),
@@ -177,10 +182,7 @@ export function toCatalog(entry: Entry): CatalogEntry {
         ...(entry.icon !== globalThis.undefined ? { icon: entry.icon } : {}),
         ...(entry.sectionImageUrl !== globalThis.undefined ? { sectionImageUrl: entry.sectionImageUrl } : {}),
         ...(entry.wikiUrl !== globalThis.undefined ? { wikiUrl: entry.wikiUrl } : {}),
-        ...(entry.reward !== globalThis.undefined ? { reward: entry.reward } : {}),
-        ...(entry.rewardIcon !== globalThis.undefined ? { rewardIcon: entry.rewardIcon } : {}),
         ...(entry.description !== globalThis.undefined ? { description: entry.description } : {}),
-        ...(entry.requirementText !== globalThis.undefined ? { requirementText: entry.requirementText } : {}),
     } as CatalogEntry; // Legacy adapter preserves stored fields; new callers use discriminated contracts.
 }
 export function validCatalog(value: unknown, game: string): value is CatalogEntry[] {
@@ -188,6 +190,7 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
         return false;
     }
     const allowed = new Set([
+        'achievement', 'achievementCategory',
         'id',
         'game',
         'kind',
@@ -290,7 +293,6 @@ export function migrateAchievements(entries: Entry[]): Entry[] {
                 name: title,
                 icon: '\u2606',
                 wikiUrl: '',
-                reward: '',
                 notes: '',
                 category: '',
                 completed: false,
@@ -299,9 +301,8 @@ export function migrateAchievements(entries: Entry[]): Entry[] {
             });
         }
         achievement.category = id;
-        achievement.requirementText ??= achievement.notes;
     }
-    return result;
+    return result.map(normalizeAchievementEntry);
 }
 export function parseBackup(raw: string, gameIds: readonly string[] | null = GAMES.map(game => game.id)): Entry[] {
     const data: unknown = JSON.parse(raw);

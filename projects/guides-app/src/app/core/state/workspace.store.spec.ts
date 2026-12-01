@@ -180,7 +180,7 @@ describe('WorkspaceStore', () => {
         expect(await store.reorderAchievement('a1', 'missing', 'c1')).toBe(false);
         expect(store.entries()).toEqual(before);
     });
-    it('migrates standalone achievements without losing completion or requirements', async () => {
+    it('migrates standalone achievements preserving completion and removing obsolete notes', async () => {
         const old = {
             ...item('first', 'achievements'),
             notes: 'Find all waypoints',
@@ -192,7 +192,8 @@ describe('WorkspaceStore', () => {
         expect(migrated[0]).toMatchObject({
             category: category?.id,
             completed: true,
-            requirementText: 'Find all waypoints',
+            notes: '',
+            achievement: {version:'0', url:'', requirements:[]},
         });
         expect(parseBackup(JSON.stringify({ version: 1, entries: migrated }))).toEqual(migrated);
     });

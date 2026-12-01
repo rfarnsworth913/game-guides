@@ -251,3 +251,20 @@ await test('lore headings and notes persist but do not count toward completion',
     assert.equal(fromCatalog(decoded, { completed: false, quantity: 0, target: 0, storyRowCompletion: { merged: true } }).completed, true);
     assert.equal(validPatchOverview({ ...quest.lore, rows: [{ ...quest.lore!.rows[0], rowType: 'invalid' }] }), false);
 });
+
+await test('end-game header background and existing side artwork validate and survive storage independently', () => {
+    const entry: Entry = { ...structuredClone(patch), category: 'endgame-activity', eventStory: {
+        ...structuredClone(patch.patchOverview!), headerImageUrl: ' https://example.com/header.webp ',
+        headerImageAlt: ' Landscape ', headerSourceName: ' Artist ', headerSourceUrl: ' https://example.com/artist ',
+    } };
+    delete entry.patchOverview;
+    trimPatchOverviewText(entry.eventStory!);
+    assert.equal(validPatchOverview(entry.eventStory), true);
+    const decoded = decodeEntries(encodeEntries([section, entry].map(toCatalog)), 'genshin').find(item => item.id === entry.id)!;
+    assert.deepEqual(decoded.eventStory, entry.eventStory);
+    assert.equal(decoded.eventStory!.headerImageUrl, 'https://example.com/header.webp');
+    assert.equal(decoded.eventStory!.imageUrl, patch.patchOverview!.imageUrl);
+    assert.equal(validPatchOverview({ ...entry.eventStory, headerImageUrl: 'javascript' + ':alert(1)' }), false);
+    assert.equal(validPatchOverview({ ...entry.eventStory, headerSourceUrl: 'javascript' + ':alert(1)' }), false);
+    assert.equal(validPatchOverview({ ...entry.eventStory, headerImageAlt: 123 }), false);
+});

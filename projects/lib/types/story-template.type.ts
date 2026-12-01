@@ -25,6 +25,11 @@ export type PatchOverview = {
     /** Retained title when a decorative presentation hides its section name. */
     title?: string;
     context?: StoryContext;
+    /** Optional end-game header background, independent of supporting artwork. */
+    headerImageUrl?: string;
+    headerImageAlt?: string;
+    headerSourceName?: string;
+    headerSourceUrl?: string;
     imagePositionX?: number;
     imagePositionY?: number;
     characterName?: string;

@@ -1,3 +1,4 @@
+import { migrateAchievementDocuments } from '../achievements/achievement-migration';
 import { ApiError } from '../../core/errors/app-error';
 import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 import { BSON, Collection, Document } from 'mongodb';
@@ -94,6 +95,7 @@ export class GameRepository {
             const result = await this.collection.updateOne({ _id: document['_id'], gameConfiguration: document['gameConfiguration'] }, { $set: { gameConfiguration } });
             if (result.matchedCount !== 1) {throw new Error('Game changed during genre migration. Restart middleware to retry.');}
         }
+        await migrateAchievementDocuments(this.collection, this.backups, this.collection.find({ _schemaVersion: 3 }));
         await this.collection.createIndex({ gameId: 1 }, { unique: true, partialFilterExpression: { gameId: { $type: 'string' } } });
     }
     private checkSize(document: Document): void {

@@ -1,3 +1,5 @@
+import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
+import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
 import type { EventSchedule } from '@lib/types/event-schedule.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import type { Team } from '@lib/types/team.type';
@@ -18,6 +20,8 @@ export type Kind =
     | 'story-category';
 /** @deprecated Combined editor view model. Use CatalogEntry and PlayerState for shared contracts. */
 export type Entry = {
+    achievement?: Achievement;
+    achievementCategory?: Omit<AchievementCategory, 'achievements'>;
     inventoryMetadata?: InventoryMetadata;
     equipmentDefinition?: EquipmentDefinition;
     equipmentInstances?: EquipmentInstance[];
@@ -49,10 +53,7 @@ export type Entry = {
     icon?: string;
     sectionImageUrl?: string;
     wikiUrl?: string;
-    reward?: string;
-    rewardIcon?: string;
     description?: string;
-    requirementText?: string;
     id: string;
     game: string;
     kind: Kind;
@@ -80,7 +81,7 @@ export type PlayerState = {
 };
 
 /** @deprecated Flat legacy wire shape, accepted only by compatibility adapters and editor projections. */
-export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState>;
+export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState> & LegacyAchievementFields;
 
 /** Flat persisted compatibility fields. Domain contracts preserve the existing wire format. */
 type DomainField = 'characterDefinition' | 'characterInformation' | 'inventoryMetadata' | 'equipmentDefinition' | 'maxStack' |

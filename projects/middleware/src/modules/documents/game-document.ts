@@ -1,21 +1,14 @@
+import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
+import { achievementDefinition, achievementCategoryDefinition, normalizeAchievementCategories } from '@common/achievements/legacy-achievements';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
-import type { StoredGameDocument, StoredAchievementRow, StoredAchievement, StoredEvent, StoredStory } from './stored-document.types';
+import type { StoredGameDocument, StoredEvent, StoredStory } from './stored-document.types';
 type Document = Record<string, unknown>;
-type GameArrays = { story: StoredStory[]; achievements: StoredAchievement[]; events: StoredEvent[]; characters: CatalogEntry[]; inventory: CatalogEntry[]; plans: CatalogEntry[]; teams: CatalogEntry[] };
+type GameArrays = { story: StoredStory[]; achievements: AchievementCategory[]; events: StoredEvent[]; characters: CatalogEntry[]; inventory: CatalogEntry[]; plans: CatalogEntry[]; teams: CatalogEntry[] };
 import { createHash } from 'node:crypto';
 import { LEGACY_CATALOG_FIELDS } from "@lib/constants/workspace.constants";
-import type { CatalogEntry, Kind } from "@lib/types/workspace.type";
+import type { CatalogEntry } from "@lib/types/workspace.type";
 import { validCatalog } from "@common/workspace/workspace";
 import { decodeStory, encodeStory, mergeStory } from "./stories/story-document";
-
-function integerOrder(value: unknown): number {
-    const order = Number(value ?? 0);
-    if (!Number.isSafeInteger(order)) {
-        throw new Error('Achievement order must be an integer; original data was preserved.');
-    }
-    return order;
-}
-
 
 export const GAME_ARRAYS = [
     'achievements',
@@ -28,21 +21,6 @@ export const GAME_ARRAYS = [
 ] as const;
 const OTHER_ARRAYS = GAME_ARRAYS.filter((field) => field !== 'achievements' && field !== 'story');
 
-function achievement(entry: CatalogEntry) {
-    return {
-        _id: entry.id,
-        title: entry.name,
-        order: entry.order,
-        icon: entry.icon ?? '',
-        reward: entry.reward ?? '',
-        rewardIcon: entry.rewardIcon ?? '',
-        description: entry.description ?? '',
-        url: entry.wikiUrl ?? '',
-        // Older backups may contain notes as well as a description. Preserve both.
-        ...(entry.notes ? { notes: entry.notes } : {}),
-    };
-}
-
 /** The HTTP adapter remains flat so browser progress keys and existing backups stay compatible. */
 export function encodeEntries(entries: CatalogEntry[]): GameArrays {
     const result = {} as GameArrays;
@@ -51,39 +29,22 @@ export function encodeEntries(entries: CatalogEntry[]): GameArrays {
         result[field] = entries.filter((entry) => entry.kind === field);
     }
     result['achievements'] = entries
-        .filter((entry) => entry.kind === 'achievement-category')
-        .map((category) => ({
-            ...achievement(category),
-            achievements: entries
-                .filter((entry) => entry.kind === 'achievements' && entry.category === category.id)
-                .map((entry) => ({
-                    ...achievement(entry),
-                    requirements: entry.requirementText ?? '',
-                })),
+        .filter(entry => entry.kind === 'achievement-category').sort((a,b) => a.order - b.order)
+        .map(category => ({
+            ...achievementCategoryDefinition(category), id: category.id, name: category.name,
+            achievements: entries.filter(entry => entry.kind === 'achievements' && entry.category === category.id).sort((a,b) => a.order - b.order)
+                .map(entry => ({ ...achievementDefinition(entry), id: entry.id, name: entry.name })),
         }));
     return result;
 }
 
-function decodeAchievement(value: StoredAchievementRow, game: string, kind: Kind, category = ''): CatalogEntry {
-    return {
-        id: String(value['_id']),
-        game,
-        kind,
-        name: value['title'] ?? '',
-        order: Number(value['order'] ?? 0),
-        icon: value['icon'] ?? '',
-        reward: value['reward'] ?? '',
-        rewardIcon: value['rewardIcon'] ?? '',
-        description: value['description'] ?? '',
-        wikiUrl: value['url'] ?? '',
-        notes: value['notes'] ?? '',
-        category,
-        rarity: 1,
-        members: [],
-        requirements: [],
-        day: '',
-        ...(kind === 'achievements' ? { requirementText: value['requirements'] ?? '' } : {}),
-    };
+function decodeAchievement(value: Achievement | AchievementCategory, game: string, order: number, category = ''): CatalogEntry {
+    const base = { id: value.id, game, name: value.name, order, notes: '', category, rarity: 1, members: [], requirements: [], day: '' };
+    if ('achievements' in value) {
+        const {achievements: _children, ...definition} = value;
+        return {...base, kind:'achievement-category', achievementCategory: definition};
+    }
+    return {...base, kind:'achievements', achievement:value};
 }
 
 const eventDate = (value: unknown): string =>
@@ -153,10 +114,10 @@ export function decodeEntries(input: Document, game: string): CatalogEntry[] {
         }
     }
     entries.push(...decodeStory(document['story'] ?? [], game));
-    for (const category of document['achievements'] ?? []) {
-        entries.push(decodeAchievement(category, game, 'achievement-category'));
-        for (const entry of category.achievements ?? []) {
-            entries.push(decodeAchievement(entry, game, 'achievements', String(category._id)));
+    for (const [index, category] of normalizeAchievementCategories(document['achievements'] ?? []).entries()) {
+        entries.push(decodeAchievement(category, game, index));
+        for (const [order, entry] of category.achievements.entries()) {
+            entries.push(decodeAchievement(entry, game, order, category.id));
         }
     }
     return entries;
@@ -225,14 +186,7 @@ export function migrateDocument(input: Document) {
             decodeStory(arrays['story'], legacyStory.game ?? ''),
         );
     }
-    arrays['achievements'] = arrays['achievements'].map((category: StoredAchievement) => ({
-        ...category,
-        order: integerOrder(category['order']),
-        achievements: (category['achievements'] ?? []).map((entry: StoredAchievementRow) => ({
-            ...entry,
-            order: integerOrder(entry['order']),
-        })),
-    }));
+    arrays['achievements'] = normalizeAchievementCategories(arrays['achievements']);
     // Parser completion flags were defaults, not per-player progress.
     arrays['events'] = arrays['events'].map(
         ({ completed, quantity, target, ...event }: StoredEvent) => event,

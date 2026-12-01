@@ -1,3 +1,4 @@
+import type { AchievementCategory } from "./achievements.type";
 import type { Version } from "./version.type";
 
 
@@ -11,7 +12,7 @@ export type GameDocument = {
     gameConfiguration: GameConfiguration;  // Configuration details for the game
 
     content: {
-        achievements?: Array<unknown>;
+        achievements?: Array<AchievementCategory>;
         characters?: Array<unknown>;
         events?: Array<unknown>;
         inventory?: Array<unknown>;
@@ -48,6 +49,7 @@ export type GameConfiguration = {
 export type GameFeatureConfig = {
     feature: GameFeature;                  // The feature this configuration applies to
     visibility: GameVisibility;            // Indicates if the feature is publicly accessible
+    alias?: string;                        // Optional alias for the feature
 };
 
 

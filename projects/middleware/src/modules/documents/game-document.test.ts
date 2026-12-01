@@ -1,3 +1,4 @@
+import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { CatalogEntry } from "@lib/types/workspace.type";
@@ -10,7 +11,7 @@ import {
     GAME_ARRAYS,
 } from "./game-document";
 
-const category: CatalogEntry = {
+const category: CatalogEntry & LegacyAchievementFields = {
     id: 'category',
     game: 'genshin',
     kind: 'achievement-category',
@@ -28,7 +29,7 @@ const category: CatalogEntry = {
     description: 'Category description',
     wikiUrl: 'https://example.com/category',
 };
-const achievement: CatalogEntry = {
+const achievement: CatalogEntry & LegacyAchievementFields = {
     ...category,
     id: 'achievement',
     kind: 'achievements',
@@ -39,15 +40,13 @@ const achievement: CatalogEntry = {
     order: 2,
 };
 
-await test('existing nested string orders migrate to integers without changing IDs or revision', () => {
-    const document = encodeEntries([category, achievement]);
-    document['achievements'][0].order = '10';
-    document['achievements'][0].achievements[0].order = '2';
-    const migrated = migrateDocument({ ...document, _schemaVersion: 2, _revision: 7 });
-    assert.equal(migrated['achievements'][0].order, 10);
-    assert.equal(migrated['achievements'][0].achievements[0].order, 2);
-    assert.equal(migrated['_revision'], 7);
-    assert.equal(migrated['achievements'][0].achievements[0]._id, achievement.id);
+await test('legacy array order migrates without changing IDs or revision', () => {
+    const migrated = migrateDocument({ achievements: [{_id:'category',title:'Exploration',order:'10',achievements:[{_id:'achievement',title:'Discover a region',order:'2',requirements:'Explore the region',notes:'Removed'}]}], _schemaVersion:2, _revision:7 });
+    assert.equal(migrated.achievements[0].id, 'category');
+    assert.equal(migrated.achievements[0].achievements[0].id, 'achievement');
+    assert.equal('order' in migrated.achievements[0], false);
+    assert.equal('notes' in migrated.achievements[0].achievements[0], false);
+    assert.equal(migrated._revision, 7);
     assert.equal(validCatalog([{ ...category, order: 1.5 }], 'genshin'), false);
 });
 
@@ -105,16 +104,18 @@ await test('parser events are exposed with dates and stable period IDs without d
 
 await test('nested achievement documents map to stable browser IDs, references, links and requirements', () => {
     const encoded = encodeEntries([category, achievement]);
-    assert.equal(encoded['achievements'][0]._id, category.id);
-    assert.equal(encoded['achievements'][0].order, 10);
+    assert.equal(encoded['achievements'][0].id, category.id);
+    assert.equal('order' in encoded['achievements'][0], false);
     const saved = encoded['achievements'][0].achievements[0];
-    assert.equal(saved._id, achievement.id);
-    assert.equal(saved.requirements, achievement.requirementText);
+    assert.equal(saved.id, achievement.id);
+    assert.deepEqual(saved.requirements, [achievement.requirementText]);
     assert.equal(saved.url, achievement.wikiUrl);
-    assert.equal(saved.notes, achievement.notes);
+    assert.equal('notes' in saved, false);
+    assert.equal(saved.version, '0');
     assert.ok(!('completed' in saved) && !('game' in saved) && !('category' in saved));
     const decoded = decodeEntries(encoded, 'genshin');
-    assert.deepEqual(decoded, [category, achievement]);
+    assert.deepEqual(encodeEntries(decoded), encoded);
+    assert.deepEqual(decoded.map(item=>item.id), [category.id,achievement.id]);
     assert.ok(validCatalog(decoded, 'genshin'));
 });
 
@@ -138,7 +139,7 @@ await test('migration retains parser records, version and revision while removin
         url: 'https://example.com/event',
     });
     assert.equal(migrated['events'].length, 2);
-    assert.equal(migrated['achievements'][0].achievements[0]._id, achievement.id);
+    assert.equal(migrated['achievements'][0].achievements[0].id, achievement.id);
     for (const field of GAME_ARRAYS) {assert.ok(Array.isArray(migrated[field]));}
     const next = mergeEntries(migrated, []);
     assert.deepEqual(next['events'], [migrated['events'][0]]);

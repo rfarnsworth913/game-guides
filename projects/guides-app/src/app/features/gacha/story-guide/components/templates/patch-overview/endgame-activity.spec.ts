@@ -17,6 +17,32 @@ const entry: Entry = { id: 'activity', game: 'endfield', kind: 'story', category
         ] } };
 
 describe('End-game activities and draft conversions', () => {
+    it('edits and renders independent header and side images with attribution and failure fallbacks', () => {
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { saving: () => false, loading: () => false } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const source = structuredClone(entry);
+        Object.assign(source.eventStory!, { headerImageUrl: 'https://example.com/header.webp', headerImageAlt: 'Activity landscape', headerSourceName: 'Header artist', headerSourceUrl: 'https://example.com/header-source' });
+        fixture.componentRef.setInput('entry', source);
+        fixture.componentRef.setInput('editing', true);
+        fixture.detectChanges(); fixture.componentInstance.selectTemplateDetails(); fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        const selectors = [...root.querySelectorAll('gg-image-selector')];
+        expect(selectors.some(selector => selector.textContent?.includes('Header Background'))).toBe(true);
+        expect(selectors.some(selector => selector.textContent?.includes('Supporting Artwork'))).toBe(true);
+        fixture.componentRef.setInput('editing', false); fixture.detectChanges();
+        const header = root.querySelector<HTMLImageElement>('.endgame-header-background')!;
+        expect(header.getAttribute('src')).toBe(source.eventStory!.headerImageUrl);
+        expect(header.alt).toBe('Activity landscape');
+        expect(root.querySelector('.endgame-art img')?.getAttribute('src')).toBe(source.eventStory!.imageUrl);
+        expect(root.querySelector('a[href="https://example.com/header-source"]')?.textContent).toBe('Header artist');
+        header.dispatchEvent(new Event('error')); fixture.detectChanges();
+        expect(root.querySelector('.endgame-header.has-background')).toBeNull();
+        expect(root.querySelector('.endgame-art img')).not.toBeNull();
+        source.eventStory!.imageUrl = '';
+        fixture.componentRef.setInput('entry', { ...source, eventStory: { ...source.eventStory!, headerImageUrl: 'https://example.com/another.webp' } }); fixture.detectChanges();
+        expect(root.querySelector('.endgame-header.has-background')).not.toBeNull();
+        expect(root.querySelector('.endgame-art')).toBeNull();
+    });
     it('excludes event metadata and event linking while preserving previously stored dates', () => {
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { saving: () => false, loading: () => false } }] });
         const fixture = TestBed.createComponent(PatchOverviewTemplate);

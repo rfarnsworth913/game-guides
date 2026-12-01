@@ -102,7 +102,7 @@ export const emptyPatchOverview = (): PatchOverview => ({
 /** Trim user-entered text without changing identifiers or internal formatting. */
 export function trimPatchOverviewText(patch: PatchOverview): void {
     trimStoryContext(patch.context);
-    const fields = ['title', 'imageUrl', 'imageAlt', 'sourceName', 'sourceUrl', 'versionImageUrl',
+    const fields = ['headerImageUrl', 'headerImageAlt', 'headerSourceName', 'headerSourceUrl', 'title', 'imageUrl', 'imageAlt', 'sourceName', 'sourceUrl', 'versionImageUrl',
         'patchVersion', 'patchTitle', 'releaseDate', 'summary', 'region', 'subtitle', 'characterName', 'damageType', 'damageTypeIcon', 'faction', 'factionIcon'] as const;
     for (const key of fields) {
         const value = patch[key];
@@ -182,6 +182,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                 'damageTypeIcon',
                 'faction',
                 'factionIcon',
+                'headerImageUrl', 'headerImageAlt', 'headerSourceName', 'headerSourceUrl',
                 'imagePositionX',
                 'imagePositionY',
                 'region',
@@ -208,6 +209,9 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
         ) &&
         [patch.imagePositionX, patch.imagePositionY].every((value) => value === globalThis.undefined || (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100)) &&
         (!patch.imageUrl || !!storyImageUrl(patch.imageUrl)) &&
+        (patch.headerImageUrl === globalThis.undefined || (typeof patch.headerImageUrl === 'string' && (!patch.headerImageUrl || !!storyImageUrl(patch.headerImageUrl)))) &&
+        (patch.headerSourceUrl === globalThis.undefined || (typeof patch.headerSourceUrl === 'string' && (!patch.headerSourceUrl || !!httpUrl(patch.headerSourceUrl)))) &&
+        [patch.headerImageAlt, patch.headerSourceName].every(value => value === globalThis.undefined || typeof value === 'string') &&
         (patch.versionImageUrl === globalThis.undefined ||
             (typeof patch.versionImageUrl === 'string' &&
                 (!patch.versionImageUrl || !!storyImageUrl(patch.versionImageUrl)))) &&

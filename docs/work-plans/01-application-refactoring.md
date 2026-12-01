@@ -751,7 +751,7 @@ _Add evidence or decisions here._
 _Add evidence or decisions here._
   <!-- /notes:AR-LNT-007 -->
 
-- [ ] **[AR-LNT-008] Replace copied application rules with narrow overrides**
+- [x] **[AR-LNT-008] Replace copied application rules with narrow overrides**
   - After: AR-T03-010, AR-LNT-007.
   - Priority: p2.
   - Active queue: 37.

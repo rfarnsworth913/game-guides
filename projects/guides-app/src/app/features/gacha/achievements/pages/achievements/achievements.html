@@ -32,7 +32,7 @@
                     &#8942;&#8942;
                 </button>
                 <span class="category-icon" aria-hidden="true">
-                    @if (wikiLink(category.icon); as iconUrl) {
+                    @if (wikiLink(categoryDefinition(category).icon); as iconUrl) {
                         @if (!failedIcons().includes(iconUrl)) {
                             <img
                                 [src]="iconUrl"
@@ -45,12 +45,12 @@
                             &#9734;
                         }
                     } @else {
-                        {{ category.icon || '☆' }}
+                        {{ categoryDefinition(category).icon || '☆' }}
                     }
                 </span>
                 <div class="category-title">
                     <h2>
-                        @if (wikiLink(category.wikiUrl); as url) {
+                        @if (wikiLink(categoryDefinition(category).url); as url) {
                             <a [href]="url" target="_blank" rel="noopener noreferrer">{{
                                 category.name
                             }}</a>
@@ -96,11 +96,8 @@
             ></progress>
             <div class="category-reward">
                 <span>Completion reward</span
-                ><strong class="reward-value"
-                    ><ng-container
-                        *ngTemplateOutlet="rewardIcon; context: { $implicit: category.rewardIcon }"
-                    />{{ category.reward || 'Not specified' }}</strong
-                >
+                ><strong class="reward-value">{{ rewardText(categoryDefinition(category).rewards) }}</strong>
+
             </div>
             <div class="category-actions">
                 <button [hidden]="!canEdit()" (click)="open(category)">+ Add achievement</button
@@ -126,7 +123,7 @@
                             class="drag-handle" [hidden]="!canEdit()"
                             (pointerdown)="startDrag($event, achievement)"
                             (keydown)="moveWithKeyboard($event, achievement)"
-                            [attr.aria-label]="'Reorder ' + achievement.name"
+                            [attr.aria-label]="'Reorder ' + displayName(achievement)"
                             title="Drag to reorder or move to another category; use arrow keys when focused"
                         >
                             &#8942;&#8942;
@@ -135,36 +132,27 @@
                             type="checkbox"
                             [checked]="achievement.completed"
                             (change)="toggle(achievement, $event)"
-                            [attr.aria-label]="'Complete ' + achievement.name"
+                            [attr.aria-label]="'Complete ' + displayName(achievement)"
                         />
                         <div class="achievement-details">
                             <h3>
-                                @if (wikiLink(achievement.wikiUrl); as url) {
-                                    <a [href]="url" target="_blank" rel="noopener noreferrer">{{
-                                        achievement.name
-                                    }}</a>
+                                @if (!isHidden(achievement) && wikiLink(definition(achievement).url); as url) {
+                                    <a [href]="url" target="_blank" rel="noopener noreferrer">{{ displayName(achievement) }}</a>
                                 } @else {
-                                    {{ achievement.name }}
+                                    {{ displayName(achievement) }}
                                 }
                             </h3>
-                            @if (achievement.description) {
-                                <p class="achievement-description">{{ achievement.description }}</p>
+                            @if (!isHidden(achievement) && definition(achievement).description) {
+                                <p class="achievement-description">{{ definition(achievement).description }}</p>
                             }
                         </div>
                         <div class="achievement-requirements">
                             <span class="field-caption">Requirements</span>
-                            <p>{{ achievement.requirementText || 'No requirements specified.' }}</p>
+                            <p>{{ isHidden(achievement) ? 'Complete this achievement to reveal its details.' : definition(achievement).requirements.join('; ') || 'No requirements specified.' }}</p>
                         </div>
                         <div class="achievement-rewards">
                             <span class="field-caption">Rewards</span>
-                            <p class="reward-value">
-                                <ng-container
-                                    *ngTemplateOutlet="
-                                        rewardIcon;
-                                        context: { $implicit: achievement.rewardIcon }
-                                    "
-                                />{{ achievement.reward || 'Not specified' }}
-                            </p>
+                            <p class="reward-value">{{ isHidden(achievement) ? 'Hidden' : rewardText(definition(achievement).rewards) }}</p>
                         </div>
                         <div class="achievement-actions">
                             <button [hidden]="!canEdit()"
@@ -225,73 +213,36 @@
                 </h2>
                 <button aria-label="Close editor" [disabled]="imageUploads.busy()" (click)="editor = null">×</button>
             </div>
+            @if (editorDefinition; as data) {
             <form (ngSubmit)="save()">
-                <label
-                    >Title<input name="name" [(ngModel)]="entry.name" required maxlength="150"
-                /></label>
-                <label
-                    >Reference URL (optional)<input
-                        name="wikiUrl"
-                        type="url"
-                        [(ngModel)]="entry.wikiUrl"
-                        placeholder="https://…"
-                        maxlength="2000"
-                /></label>
-                @if (entry.kind === 'achievement-category') {
-                    <div><span>Icon</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Category Icon" [value]="entry.icon || ''" (valueChange)="entry.icon = $event" /></div>
-                    <div><span>Reward icon (optional)</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Reward Icon" [value]="entry.rewardIcon || ''" (valueChange)="entry.rewardIcon = $event" /></div>
-                    <label
-                        >Completion reward<textarea
-                            name="reward"
-                            [(ngModel)]="entry.reward"
-                            rows="2"
-                            maxlength="5000"
-                            placeholder="Reward for completing every achievement in this category"
-                        ></textarea>
-                    </label>
-                } @else {
-                    <label
-                        >Category<select ggSelect name="category" [(ngModel)]="entry.category" required>
-                            @for (category of categories(); track category.id) {
-                                <option [value]="category.id">{{ category.name }}</option>
-                            }
-                        </select></label
-                    >
-                    <label
-                        >Description<textarea
-                            name="description"
-                            [(ngModel)]="entry.description"
-                            rows="3"
-                            maxlength="5000"
-                            placeholder="Describe this achievement"
-                        ></textarea>
-                    </label>
-                    <label
-                        >Requirements<textarea
-                            name="requirementText"
-                            [(ngModel)]="entry.requirementText"
-                            rows="4"
-                            maxlength="5000"
-                            placeholder="What needs to be done to complete this achievement?"
-                        ></textarea>
-                    </label>
-                    <label
-                        >Rewards<textarea
-                            name="reward"
-                            [(ngModel)]="entry.reward"
-                            rows="2"
-                            maxlength="5000"
-                        ></textarea>
-                    </label>
-                    <div><span>Reward icon (optional)</span><gg-image-selector preset="attribute-icon" [game]="entry.game" label="Reward Icon" [value]="entry.rewardIcon || ''" (valueChange)="entry.rewardIcon = $event" /></div>
-                    <label class="checkbox"
-                        ><input ggCheckbox
-                            name="completed"
-                            type="checkbox"
-                            [(ngModel)]="entry.completed"
-                        />Completed</label
-                    >
+                <label>Title<input name="name" [(ngModel)]="data.name" required maxlength="500" /></label>
+                <label>Reference URL<input name="url" type="url" [(ngModel)]="data.url" placeholder="https://..." maxlength="2048" /></label>
+                <label>Description<textarea name="description" [(ngModel)]="data.description" rows="3" maxlength="10000"></textarea></label>
+                @if (entry.achievementCategory; as category) {
+                    <gg-image-selector preset="attribute-icon" [game]="entry.game" label="Category Icon" [(value)]="category.icon" />
                 }
+                @if (editorAchievement; as achievement) {
+                    <label>Category<select ggSelect name="category" [(ngModel)]="entry.category" required>
+                        @for (category of categories(); track category.id) {<option [value]="category.id">{{ category.name }}</option>}
+                    </select></label>
+                    <label>Requirements<textarea name="requirements" [ngModel]="achievement.requirements.join('\n')" (ngModelChange)="setRequirements($event)" rows="3" placeholder="One requirement per line"></textarea></label>
+                    <label>Type<select ggSelect name="type" [(ngModel)]="achievement.type">
+                        @for (type of achievementTypes; track type) {<option [value]="type">{{ type }}</option>}
+                    </select></label>
+                    <label>Introduced Version<input name="version" [(ngModel)]="achievement.version" maxlength="80" /></label>
+                    <label><input ggCheckbox type="checkbox" name="hidden" [(ngModel)]="achievement.hidden" />Hidden until completed</label>
+                    <label><input ggCheckbox type="checkbox" name="completed" [(ngModel)]="entry.completed" />Completed</label>
+                }
+                <fieldset><legend>{{ entry.kind === 'achievement-category' ? 'Completion Rewards' : 'Rewards' }}</legend>
+                    @for (reward of data.rewards; track $index; let index = $index) {
+                        <div class="patch-fields">
+                            <label>Reward<input [name]="'reward-name-' + index" [(ngModel)]="reward.name" required maxlength="5000" /></label>
+                            <label>Amount<input [name]="'reward-amount-' + index" type="number" [(ngModel)]="reward.amount" min="0" /></label>
+                            <button type="button" (click)="removeReward(index)">Remove reward</button>
+                        </div>
+                    }
+                    <button type="button" (click)="addReward()">+ Add Reward</button>
+                </fieldset>
                 @if (error) {
                     <p class="error" role="alert">{{ error }}</p>
                 }
@@ -300,6 +251,7 @@
                     ><button class="primary" type="submit">Save changes</button>
                 </div>
             </form>
+            }
         </section>
     </div>
 }
@@ -329,24 +281,3 @@
         </section>
     </div>
 }
-<ng-template #rewardIcon let-icon>
-    @if (icon) {
-        <span class="reward-icon" aria-hidden="true">
-            @if (wikiLink(icon); as url) {
-                @if (!failedIcons().includes(url)) {
-                    <img
-                        [src]="url"
-                        alt=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                        (error)="hideBrokenIcon(url)"
-                    />
-                } @else {
-                    &#9734;
-                }
-            } @else {
-                {{ icon }}
-            }
-        </span>
-    }
-</ng-template>

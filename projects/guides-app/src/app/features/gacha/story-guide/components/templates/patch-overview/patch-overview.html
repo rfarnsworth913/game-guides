@@ -58,6 +58,11 @@
         <fieldset><legend>Activity Details</legend>
             <div class="patch-fields"><label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" /></label><label>Activity Type<input [ngModelOptions]="standalone" [(ngModel)]="editorContext().subtype" placeholder="e.g. Combat simulation" /></label><label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" /></label></div>
         </fieldset>
+        <fieldset><legend>Header Background</legend><gg-image-selector preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+            [value]="data().headerImageUrl || ''" (valueChange)="data().headerImageUrl = $event"
+            [description]="data().headerImageAlt || ''" (descriptionChange)="data().headerImageAlt = $event"
+            [sourceName]="data().headerSourceName || ''" (sourceNameChange)="data().headerSourceName = $event"
+            [sourceUrl]="data().headerSourceUrl || ''" (sourceUrlChange)="data().headerSourceUrl = $event" /></fieldset>
         <fieldset><legend>Supporting Artwork</legend><gg-image-selector preset="character-full-art" [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" /></fieldset>
     }
     @if (eventTemplate()) {
@@ -341,7 +346,10 @@
     <div class="patch-overview-dashboard story-search-target" [attr.data-story-entry]="entry().id" [id]="'story-template-' + entry().id" tabindex="-1" [attr.data-story-topic]="entry().category" [class.patch-overview-layout]="entry().category === 'patch-overview'" [class.main-story-template]="storyBanner()" [class.world-quest-template]="groupedTemplate()" [class.endgame-activity]="activity()" [class.with-artwork]="activity() && imageUrl(data().imageUrl) && failedImage() !== imageUrl(data().imageUrl)">
         @if (activity()) {
             <div class="endgame-content">
-            <header class="endgame-header">
+            <header class="endgame-header" [class.has-background]="imageUrl(data().headerImageUrl || '') && failedHeaderImage() !== imageUrl(data().headerImageUrl || '')">
+                @if (imageUrl(data().headerImageUrl || ''); as background) { @if (failedHeaderImage() !== background) {
+                    <img class="endgame-header-background" [src]="background" [alt]="data().headerImageAlt || ''" loading="lazy" referrerpolicy="no-referrer" (error)="failedHeaderImage.set(background)" />
+                } }
                 <h3>{{ entry().name }}</h3><p class="endgame-type">{{ data().context?.subtype || 'End-Game Activity' }}</p>
                 @if (data().subtitle) { <p>{{ data().subtitle }}</p> }
                 @if (data().summary) { <div class="notes-markdown" [innerHTML]="data().summary | ggMarkdown"></div> }
@@ -352,6 +360,7 @@
                 @for (item of eventNotes(); track $index) { <p>{{ item.text }}</p> }
                 @for (target of eventRelated(); track target.id) { <p><a [href]="eventRelatedUrl(target)">{{ target.name }}</a></p> }
             </header>
+            @if (data().headerSourceName || data().headerSourceUrl) { <p class="patch-source">Source: @if (httpUrl(data().headerSourceUrl || ''); as source) { <a [href]="source" target="_blank" rel="noopener noreferrer">{{ data().headerSourceName || 'Image source' }}</a> } @else { {{ data().headerSourceName }} }</p> }
             @if (completionError()) { <p class="guide-completion-error" role="alert">{{ completionError() }}</p> }
             <gg-story-content-list [entry]="readingEntry()" [data]="data()" [disabled]="store.loading()" [busy]="store.saving()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
             </div>

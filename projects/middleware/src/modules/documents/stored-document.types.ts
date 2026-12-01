@@ -1,22 +1,7 @@
+import type { AchievementCategory } from '@lib/types/achievements.type';
 import type { CatalogEntry } from '@lib/types/workspace.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import type { GameDocument } from '@lib/types/games.type';
-
-/** Legacy database fields remain open so migrations preserve unrecognized data. */
-export type StoredAchievementRow = {
-    [key: string]: unknown;
-    _id?: unknown;
-    title?: string;
-    order?: number | string;
-    icon?: string;
-    reward?: string;
-    rewardIcon?: string;
-    description?: string;
-    url?: string;
-    notes?: string;
-    requirements?: string;
-};
-export type StoredAchievement = StoredAchievementRow & { achievements: Array<StoredAchievementRow> };
 
 export type StoredStory = {
     [key: string]: unknown;
@@ -48,7 +33,7 @@ export type StoredGameDocument = Record<string, unknown> & {
     gameConfiguration?: GameDocument['gameConfiguration'];
     content?: GameDocument['content'];
     story?: Array<StoredStory>;
-    achievements?: Array<StoredAchievement>;
+    achievements?: Array<AchievementCategory>;
     events?: Array<StoredEvent>;
     characters?: Array<CatalogEntry>;
     inventory?: Array<CatalogEntry>;

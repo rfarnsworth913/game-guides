@@ -7,6 +7,7 @@
     "lib:lint": "eslint projects/lib",
     "lint": "npm run lint:ci",
     "lint:ci": "eslint projects/lib projects/common projects/middleware/src projects/middleware/scripts projects/data-parser/src projects/guides-app/src",
+    "middleware:achievements": "tsx projects/middleware/scripts/migrations/achievement-migration.ts",
     "middleware:characters": "tsx projects/middleware/scripts/migrations/character-story-migration.ts",
     "middleware:check": "tsc -p projects/middleware/tsconfig.json",
     "middleware:events": "tsx projects/middleware/scripts/migrations/event-story-migration.ts",
