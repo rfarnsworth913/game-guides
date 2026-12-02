@@ -5,6 +5,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { type Browser, type Response, chromium } from "playwright";
 import type { SourcePage } from "./types";
 
+export type SourceCapture = (page: SourcePage, html: string) => Promise<void>;
+
 type BrowserOptions = {
     diagnosticsDirectory?: string;
     snapshotsDirectory?: string;
@@ -18,13 +20,17 @@ export class BrowserSource {
     private browser?: Browser;
     private navigated = false;
     private readonly cache: Map<string, SourcePage> = new Map();
+    private readonly capturedHtml = new Map<string, string>();
     private readonly pause: (milliseconds: number) => Promise<void>;
     constructor (private readonly headless = true, private readonly timeout = 45_000, private readonly options: BrowserOptions = {}) {
         this.pause = options.pause ?? (async milliseconds => {await delay(milliseconds);});
     }
-    async read (url: string): Promise<SourcePage> {
+    async read (url: string, capture?: SourceCapture): Promise<SourcePage> {
         const saved = this.cache.get(url);
-        if (saved) { return saved; }
+        if (saved && (!capture || this.capturedHtml.has(url))) {
+            if (capture) {await capture(saved, this.capturedHtml.get(url)!);}
+            return saved;
+        }
         if (this.navigated) {await this.pause(randomInt(10_000, 30_001));}
         this.browser ??= await chromium.launch({ headless: this.headless, executablePath: this.options.executablePath });
         const context = await this.browser.newContext();
@@ -123,6 +129,11 @@ export class BrowserSource {
                 await writeFile(join(this.options.snapshotsDirectory, `${name}.json`), JSON.stringify({
                     requestedUrl: url, fetchedAt: new Date().toISOString(), browserVersion: this.browser.version(), page: data,
                 }));
+            }
+            if (capture) {
+                const html = await page.content();
+                await capture(data, html);
+                this.capturedHtml.set(url, html);
             }
             this.cache.set(url, data);
             return data;

@@ -37,7 +37,9 @@ const origin = `http://127.0.0.1:${address.port}`;
 const waits: Array<number> = [];
 const browser = new BrowserSource(true, 45_000, {pause: async milliseconds => {waits.push(milliseconds);await Promise.resolve();}});
 try {
-    const page = await browser.read(origin);
+    let capturedHtml = '';
+    const page = await browser.read(origin, async (_data, html) => {capturedHtml = html;});
+    assert.ok(capturedHtml.includes('Lantern Festival'), 'Capture preserves the rendered source HTML.');
     const now = new Date("2026-11-21T18:00:00Z");
     assert.equal(extractVersion(page, now).title, "Current version");
     const { events } = extractEvents({...page, tables: page.tables.slice(0, 2)}, "Events", now);
@@ -49,7 +51,9 @@ try {
     assert.deepEqual(banners.events.map(event => event.title), ["Banner One", "Banner Two"]);
     assert.equal(banners.undated, 0);
     assert.deepEqual(extractFgoEvents(page, now).events.map(event => event.title), ["Current campaign (US)"]);
-    assert.equal(await browser.read(origin), page);
+    let replayedCapture = '';
+    assert.equal(await browser.read(origin, async (_data, html) => {replayedCapture = html;}), page);
+    assert.equal(replayedCapture, capturedHtml, 'Shared/cached sources remain available to per-game captures.');
     assert.deepEqual(waits, [10_000], "A cached read must not wait or navigate again.");
     await assert.rejects(browser.read(`${origin}/denied`), /HTTP 403/);
     // A failed source must not poison the shared browser for subsequent sources.

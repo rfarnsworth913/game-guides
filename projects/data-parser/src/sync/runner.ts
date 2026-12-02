@@ -1,3 +1,4 @@
+import { SourceArchive } from './source-archive';
 import { mkdir, open, readdir, readFile, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +12,7 @@ import type { DataFile } from "@lib/types";
 import type { GameReport } from "./types";
 import { writeRunReport } from "./run-report";
 
-export type Options = { games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
+export type Options = { captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
 export function parseOptions (args: Array<string>): Options {
     const mode = process.env["PARSER_HEADLESS"] ?? "true";
     if (!["true", "false"].includes(mode)) {throw new Error("PARSER_HEADLESS must be true or false.");}
@@ -21,9 +22,11 @@ export function parseOptions (args: Array<string>): Options {
         if (key === "--dry-run") { options.dryRun = true; continue; }
         if (key === "--headed") { options.headless = false; continue; }
         if (key === "--headless") { options.headless = true; continue; }
-        if (!["--game", "--months", "--at", "--report", "--browser"].includes(key)) { throw new Error(`Unknown option ${key}.`); }
+        if (!["--game", "--months", "--at", "--report", "--browser", "--capture-sources", "--replay-sources"].includes(key)) { throw new Error(`Unknown option ${key}.`); }
         const value = inline ?? args[++index];
         if (!value || value.startsWith("--")) { throw new Error(`Missing value for ${key}.`); }
+        if (key === "--capture-sources") {options.captureSources = resolve(value);}
+        if (key === "--replay-sources") {options.replaySources = resolve(value);}
         if (key === "--game") { options.games.push(...value.split(",")); }
         if (key === "--months") { options.months = Number(value); }
         if (key === "--at") { options.now = new Date(value); }
@@ -35,12 +38,14 @@ export function parseOptions (args: Array<string>): Options {
     }
     if (!Number.isFinite(options.now.getTime()) || !Number.isInteger(options.months) || options.months < 1 || options.months > 12) { throw new Error("Invalid --at date or --months (1–12)."); }
     for (const game of options.games) { if (!GAME_PROFILES.some(profile => profile.id === game)) { throw new Error(`Unsupported game ${game}; FFXIV is intentionally excluded.`); } }
+    if (options.captureSources && options.replaySources) {throw new Error('Choose capture or replay, not both.');}
+    if (options.replaySources && !options.dryRun) {throw new Error('Source replay requires --dry-run; archived data must not overwrite live game data.');}
     return options;
 }
 
 export async function runCli (args = process.argv.slice(2)): Promise<number> {
     const options = parseOptions(args);
-    const executablePath = process.env["PARSER_BROWSER_EXECUTABLE"] ?? (options.browser === "chrome" ? await puppeteer.executablePath() : globalThis.undefined);
+    const executablePath = options.replaySources ? globalThis.undefined : process.env["PARSER_BROWSER_EXECUTABLE"] ?? (options.browser === "chrome" ? await puppeteer.executablePath() : globalThis.undefined);
     const configFolder = fileURLToPath(new URL("../../config/", import.meta.url));
     const configs: Map<string, DataFile> = new Map();
     const errors: Array<string> = [];
@@ -78,6 +83,8 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             complete,
             months: options.months,
             dryRun: options.dryRun,
+            captureSources: options.captureSources,
+            replaySources: options.replaySources,
             headless: options.headless,
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
             success: complete && success,
@@ -97,7 +104,10 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             let service: DataService | undefined;
             try {
                 if (!options.dryRun) { service = new DataService(profile.id); await service.connect(); }
-                const report = await new GameSync(profile, config, { read: async url => browser.read(url), json: jsonSource, service }).run(options.now, options.months);
+                const live = {read: browser.read.bind(browser), json: jsonSource};
+                const archiveDirectory = options.captureSources ?? options.replaySources;
+                const sources = archiveDirectory ? new SourceArchive(archiveDirectory, profile.id, !!options.replaySources, live) : live;
+                const report = await new GameSync(profile, config, {read: sources.read, json: sources.json, service}).run(options.now, options.months);
                 reports.push(report);
                 console.log(`${report.status.toUpperCase()} ${profile.name}: ${report.recurring} recurring, ${report.dynamic} dynamic; version ${report.version?.title ?? "unavailable"}`);
             } catch (error) { errors.push(`${profile.name}: ${error instanceof Error ? error.message : String(error)}`); } finally {
