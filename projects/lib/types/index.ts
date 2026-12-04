@@ -17,3 +17,4 @@ export type * from "@lib/types/games.type";
 export type * from "@lib/types/game-library.type";
 export type * from "@lib/types/version.type";
 export type * from "@lib/types/dashboard.type";
+export type * from "@lib/types/collectibles.type";

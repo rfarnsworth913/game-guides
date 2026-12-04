@@ -77,7 +77,7 @@
                     }}<button (click)="notice.set('')" aria-label="Dismiss notification">×</button>
                 </div>
             }
-            @if (!['games','library'].includes(page()) && !(page() === 'dashboard' && context()) && (!['story', 'characters', 'inventory'].includes(page()) || !context())) {
+            @if (!['games','library','content-review'].includes(page()) && !(page() === 'dashboard' && context()) && (!['story', 'characters', 'inventory'].includes(page()) || !context())) {
             <div class="page-heading">
                 <div>
                     <div class="eyebrow">
@@ -132,7 +132,9 @@
                 </div>
             </div>
             }
-            @if (page() === 'dashboard') {
+            @if (page() === 'content-review') {
+                @if(store.canEdit()) { @defer (on immediate) { <gg-content-review /> } @placeholder { <p role="status">Loading review...</p> } }
+            } @else if (page() === 'dashboard') {
                 @defer (on immediate) { <gg-dashboard [context]="context()" (manageGame)="gameManagement = {action: 'edit', id: $event}" /> } @placeholder { <p role="status">Loading dashboard...</p> }
             } @else if (page() === 'games' || page() === 'library') {
                 @defer (on immediate) { <gg-game-library /> } @placeholder { <p role="status">Loading games...</p> }

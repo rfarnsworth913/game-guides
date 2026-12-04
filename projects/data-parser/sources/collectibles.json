@@ -1,0 +1,18 @@
+{
+    "sources": [
+        {
+            "id": "endfield-audio-records",
+            "gameId": "endfield",
+            "url": "https://endfield.wiki.gg/wiki/Audio_Records",
+            "description": "A collectible for Endfield",
+            "category": {
+                "id": "audio-logs",
+                "name": "Audio Logs",
+                "description": "Collectible audio records"
+            },
+            "sectionHeading": "List of Audio Records",
+            "updatePolicy": "released-patch",
+            "matchBy": "url"
+        }
+    ]
+}

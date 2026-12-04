@@ -1,3 +1,4 @@
+import { editorReviewGuard } from "./core/auth/editor-review.guard";
 import { Routes } from "@angular/router";
 
 import { featureWorkspaceMatcher, globalWorkspaceManager } from "./routes";
@@ -16,6 +17,7 @@ export const routes: Routes = [
     // Content Routes ---------------------------------------------------------
     {
         matcher: globalWorkspaceManager,
+        canActivate: [editorReviewGuard],
         loadComponent: async () => import("./layouts/main-layout/workspace").then(m => m.Workspace),
     },
 

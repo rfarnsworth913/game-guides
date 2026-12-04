@@ -1,0 +1,2583 @@
+{
+  "schemaVersion": 1,
+  "providedOn": "2026-12-02",
+  "purpose": "User-provided baseline sources for future delta indexing; not consumed by the current weekly parser runner.",
+  "notes": [
+    "Discovery seeds, not a complete or verified reference catalog. Category mapping and extraction adapters remain to be implemented.",
+    "Preserve URL fragments as indexing targets; fetch shared pages once while processing their sections separately.",
+    "YouTube channels require stable channel IDs, game relevance filtering and official/community verification before indexing. Search URLs are discovery aids, not authoritative catalogs.",
+    "Silver Palace is included as a proposed indexing scope; this registry does not create or enable a game in the application.",
+    "Missing or incomplete source coverage must not be interpreted as missing application content."
+  ],
+  "games": [
+    {
+      "gameId": "endfield",
+      "name": "Arknights: Endfield",
+      "sources": [
+        {
+          "url": "https://endfield.wiki.gg/wiki/Operator/List",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Weapon",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Umbral_Monument",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Gear",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Item",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Intel_Gathering",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Findings",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Nexus_Files",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Path_of_Glory",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Mission/Main",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Mission/Exploration",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Mission/Side",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Mission/Event",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Mission/Commission",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://endfield.wiki.gg/wiki/Talos-II",
+          "system": "wiki-gg",
+          "kind": "page",
+          "verificationStatus": "unverified",
+          "ignoredSections": [
+            "References"
+          ]
+        },
+        {
+          "url": "https://game8.co/games/Arknights-Endfield/archives/526121",
+          "system": "game8",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@PSTStory",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/channel/UCL3RH8BPmvG0ezobgz1zACQ",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GachaGamerYouTube",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GachaHubs",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@TalosIILoreLab",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@mugmoth",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Tsunul",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@kukkikaze",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Rawfler",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@%E9%BB%8E%E8%90%BD%E5%8D%83%E5%A4%9C-q8m",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@lucianimates",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@KyoStinV",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Rockettor",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@IxanAnim",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "fgo",
+      "name": "Fate Grand Order",
+      "sources": [
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Servants",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Command_Code",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Craft_Essences",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Quests",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Servant_Strengthening_Quests",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Resources",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Mystic_Codes",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Costume_Dress",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/Category:Manga",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://fategrandorder.fandom.com/wiki/F/GO_Animation_Works",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@FGOchannel",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GuessWhoExplained",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@OtakuDaiKun",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Pigpen_YT",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@CrazyYurie",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "genshin",
+      "name": "Genshin Impact",
+      "sources": [
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Character",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Manga",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Book",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Timeline",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Comics",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Game_System",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Version",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Domain",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Event",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Fishing",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Genius_Invokation_TCG",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Imaginarium_Theater",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Miliastra_Wonderland",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Repertoire_of_Myriad_Melodies",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Spiral_Abyss",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Stygian_Onslaught",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Statue_of_The_Seven",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Archon_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Story_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Hangout_Event",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Tribal_Chronicles",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/World_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Commission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Event_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Anecdote",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Adventure_Rank",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Adventurer_Handbook",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Achievement",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Reputation",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Bow",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Catalyst",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Claymore",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Polearm",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Sword",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Artifact",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Character_Development_Item",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Food",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Potion",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Material",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Gadget",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Meeting_Point",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GenshinImpact",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@AruHiseki",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@iamsyncx",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Ashikai",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Genshin.minute",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Minsleif",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@DawitsLookingforEmilia",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@DragonMJE",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Nekogitsune",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@thegamerchronicles999",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@CatWithBlueHat",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@hoyofair",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ChillwithAster",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@HanabiNetwork",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@roozeveltfox",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@KlemenTime",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@toma9361",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@SiliconOneFour",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@MiotaWorks",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@MINPHIM",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@SDJsasako",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@inanami",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@projectvaluka",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@_Wei",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Togekon",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@a_kaeyada",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@theunlikelygenshingamer",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@hongyatta",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ReSousou_yt",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@TheLaughingManLore",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@umang_gaming",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@francisleearthur",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@cyclicabelian",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@judefornothing7253",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@RedVelvetVA",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ThuradinsTales",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@TeyvatHistoria",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@PeachyFranny",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@genshashin",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@dillongoo",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@no_tables",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Stormz67",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@MarcoMeatball",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@SevyPlays",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@otsuucurry",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GenshinNoir",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@StrayMaverick",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@JelloImpact",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@EisSocial",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Zajef77",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@PhilipHarts",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Braxophone",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://genshin-impact.fandom.com/wiki/Hidden_Exploration_Objective",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "gf2",
+      "name": "Girls' Frontline 2: Exilium",
+      "sources": [
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Doll_Index",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Events",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Weapons",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Items",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Changelogs",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Girls%27_Frontline_2:_Exilium_Original_Soundtrack",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Story",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Battlefield_Echoes",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Classified_Briefings",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Dusty_Memories",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Dusty_Journal",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Loading_Screens",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Danger_Zone_Foray",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Boundary_Push",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Dormitory",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Coordination_Drill",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Frontier_Conquest",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Armed_Echelons",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Platoon",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Common_Keys",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Strategies",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/GFL2_Achievements",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://iopwiki.com/wiki/Curios",
+          "system": "iop-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GFL2EXILIUM",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@2nitrogen",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GachaTabi",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@firemountain1999",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@CPTF2P",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "hsr",
+      "name": "Honkai: Star Rail",
+      "sources": [
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Character",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Readable",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Soundtrack",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Events",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Version",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Game_Systems",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Light_Cone",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Relic",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Consumables",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Currency",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Decorations",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Pet",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Astral_Express",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Herta_Space_Station",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Jarilo-VI",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/The_Xianzhou_Luofu",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Penacony",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Amphoreus",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Planarcadia",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Astropolis",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Mission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Continuance",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Companion_Mission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Adventure_Mission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Daily_Mission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Assignments",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Calyx",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Cavern_of_Corrosion",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Interastral_Peace_Guide/Daily_Training",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Domain_of_Excursion",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Echo_of_War",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Stagnant_Shadow",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe:_Swarm_Disaster",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe:_Gold_and_Gears",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe:_Unknowable_Domain",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Divergent_Universe",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Divergent_Universe:_The_Human_Comedy",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Divergent_Universe:_Protean_Hero",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Divergent_Universe:_Arcadian_Chronicles",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Currency_Wars",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Currency_Wars:_Zero-Sum_Game",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Currency_Wars:_Voyage_Into_the_Canvas",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Interastral_Peace_Guide/Treasures_Lightward",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Forgotten_Hall",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Pure_Fiction",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Apocalyptic_Shadow",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Anomaly_Arbitration",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Level",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Equilibrium_Level",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Achievement",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://honkai-star-rail.fandom.com/wiki/Interastral_Peace_Guide",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@HonkaiStarRail",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@NovaImpact144",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Ashikai",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@DawitsLookingforEmilia",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@thegamerchronicles999",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@SiliconOneFour",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@francisleearthur",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@GoatLiffy",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "nte",
+      "name": "Neverness to Everness",
+      "sources": [
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Version",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Character",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Arc",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Events",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Episodes",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Quests#Spinoffs",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Quests#Side_Quests",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Quests#Guide_Quests",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Quests#Bond_Quests",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Properties",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Garage",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/The_Caf%C3%A9_by_Origen",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Hunter_Exchange",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Pawbes_Rich_List",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Tycoon_Incentive_Fund",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Puka_Membership_Program",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/City_Delivery",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/City_Logistics",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Races",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Owner%27s_Selection",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Swift_Cab",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Pink_Paws_Heist",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Sea_Angler",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Little_Sparrow",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Tetrominoes",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Super_Sound",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Fight_Club",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Volley_Star",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Shadow-n-Seek",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Going,_Going,_Gone!_(Game)",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Brick_by_Brick",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Tycoon%27s_Deck",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Hunter_Level",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Exploration_Guide",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Achievements",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Character_Pixels",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/City_Stamina",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Console",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Food",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Materials",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Important_Items",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Furniture",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Character_Outfit",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Glider",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Vehicle_Liveries",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Profile_Frames",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Profile_Avatars",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Namecards",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Stickers",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Titles",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Phone_Cases",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Phone_Wallpapers",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Cosmetics#Accessories",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Videos",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Music",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://neverness-to-everness.fandom.com/wiki/Soundtracks",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/results?search_query=neverness+to+everness+lore",
+          "system": "youtube",
+          "kind": "search",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@NTE_Official",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ceejayP5X",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@caffeinegg",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@NyphYT",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@beyond_everness",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "silver-palace",
+      "name": "Silver Palace",
+      "sources": [
+        {
+          "url": "https://silverpalacegame.wiki/characters/",
+          "system": "independent-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://silverpalacegame.wiki/equipment/",
+          "system": "independent-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://silverpalacegame.wiki/world/",
+          "system": "independent-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://silver-palace.wiki/",
+          "system": "independent-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://silver-palace.wiki/characters/",
+          "system": "independent-wiki",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@SilverPalace-Official",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "wuwa",
+      "name": "Wuthering Waves",
+      "sources": [
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resonator",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Solaris-3",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Lore",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Timeline",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Game_Systems",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Version",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Main_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Tutorial_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Companion_Story",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Episodic_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Tales_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Event_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Exploration_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Side_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Daily_Quest",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Event",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook/Material_Spots",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Tactical_Hologram",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Tower_of_Adversity",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Whimpering_Wastes",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Fantasies_of_the_Thousand_Gateways",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Endstate_Matrix",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Phantasma_Dreamland:_Rhapsody",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Exploration_Progress",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resonance_Nexus",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resonance_Beacon",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Sonance_Casket",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Utility",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Union_Level",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Data_Bank",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook/Milestones",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Intimacy",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Title",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Trophies",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Broadblade",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Gauntlets",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Pistols",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Rectifier",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Sword",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Development_Materials",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resources",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Dishes",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Medicine",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Crafting_Method",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Shop",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Comics",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/WUWA!_Rover!",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Slice_of_Life",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Soundtrack",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Wuthering_Waves:_Elysium",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Extended_Play_Videos",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Geographic_Previews",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Midnight_Podcasts",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Outfit_Showcases",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resonator_Combat_Showcases",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://wutheringwaves.fandom.com/wiki/Resonator_Showcases",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@WutheringWaves",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@fatfluffypenguin",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@MustangBroGaming",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@EXTRA_WAVY",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@KlemenTime",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@IGNITE0911",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ryuukusensei",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@AruHiseki",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/drybeargamers",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "gameId": "zzz",
+      "name": "Zenless Zone Zero",
+      "sources": [
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Agent",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Bangboo",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/W-Engine",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Hollow_Deep_Dive_System",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Timeline",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Location",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Version",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Commission",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Event",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Combat_Simulation",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Area_Patrol",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Expert_Challenge",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Notorious_Hunt",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Hollow_Zero",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Withered_Domain",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Lost_Void",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/The_Mystery_of_Arpeggio_Fault",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Shiyu_Defense",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Shiyu_Defense/Stable_Node",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Shiyu_Defense/Critical_Node",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Shiyu_Defense/Disputed_Node",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Deadly_Assault",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Endless_Tower",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Threshold_Simulation",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Enigma_of_the_Labyrinth",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Inter-Knot_Level",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Achievement",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Phaethon%27s_Story",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Agent_Story",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Special_Episode",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Currency",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Drive_Disc",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Resonium",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Resource_Items",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Avatar",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Badge",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Namecard",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Title",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Soundtrack",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Stickers",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Wallpaper_Collection",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://zenless-zone-zero.fandom.com/wiki/Voice_Actor",
+          "system": "fandom",
+          "kind": "page",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@ZZZ_Official",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/channel/UC93b5ZGfHzztlw-SObtdWgg",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@sekaisamurai",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@caffeinegg",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@Minsleif",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@AbyssBreakdownYT",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@AzrialVanity",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        },
+        {
+          "url": "https://www.youtube.com/@NovaImpact144",
+          "system": "youtube",
+          "kind": "channel",
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "duplicatesRemoved": [
+    {
+      "gameId": "endfield",
+      "url": "https://www.youtube.com/@Adsik-Slake"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@Ashikai"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@Ashikai"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@Minsleif"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@DawitsLookingforEmilia"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@DragonMJE"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@AruHiseki"
+    },
+    {
+      "gameId": "genshin",
+      "url": "https://www.youtube.com/@CatWithBlueHat"
+    },
+    {
+      "gameId": "gf2",
+      "url": "https://www.youtube.com/@GachaTabi"
+    },
+    {
+      "gameId": "wuwa",
+      "url": "https://www.youtube.com/@EXTRA_WAVY"
+    },
+    {
+      "gameId": "zzz",
+      "url": "https://www.youtube.com/channel/UC93b5ZGfHzztlw-SObtdWgg"
+    }
+  ]
+}

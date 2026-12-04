@@ -3,11 +3,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { type Browser, type Response, chromium } from "playwright";
-import type { SourcePage } from "./types";
+import type { SourcePage, YouTubeListingScan, Link } from "./types";
+import { youtubeVideoId } from "@common/quests/youtube-video";
+import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
 
 export type SourceCapture = (page: SourcePage, html: string) => Promise<void>;
 
 type BrowserOptions = {
+    navigationDelay?: { min: number; max: number };
+    paginationDelay?: { min: number; max: number };
     diagnosticsDirectory?: string;
     snapshotsDirectory?: string;
     executablePath?: string;
@@ -23,15 +27,22 @@ export class BrowserSource {
     private readonly capturedHtml = new Map<string, string>();
     private readonly pause: (milliseconds: number) => Promise<void>;
     constructor (private readonly headless = true, private readonly timeout = 45_000, private readonly options: BrowserOptions = {}) {
+        const range = options.navigationDelay;
+        if (range && (!Number.isInteger(range.min) || !Number.isInteger(range.max) || range.min < 0 || range.max < range.min)) {
+            throw new Error("Invalid browser navigation delay range.");
+        }
         this.pause = options.pause ?? (async milliseconds => {await delay(milliseconds);});
     }
-    async read (url: string, capture?: SourceCapture): Promise<SourcePage> {
-        const saved = this.cache.get(url);
+    async read (url: string, capture?: SourceCapture, listing?: YouTubeListingScan): Promise<SourcePage> {
+        const saved = listing ? globalThis.undefined : this.cache.get(url);
         if (saved && (!capture || this.capturedHtml.has(url))) {
             if (capture) {await capture(saved, this.capturedHtml.get(url)!);}
             return saved;
         }
-        if (this.navigated) {await this.pause(randomInt(10_000, 30_001));}
+        if (this.navigated) {
+            const range = this.options.navigationDelay ?? { min: 10_000, max: 30_000 };
+            await this.pause(randomInt(range.min, range.max + 1));
+        }
         this.browser ??= await chromium.launch({ headless: this.headless, executablePath: this.options.executablePath });
         const context = await this.browser.newContext();
         try {
@@ -63,6 +74,41 @@ export class BrowserSource {
                 throw new Error(`HTTP ${response?.status() ?? "unknown"} at ${page.url()} after the 10-second page wait. Title: ${title}. ${body}${diagnostic}`);
             }
             await page.waitForFunction(() => document.body?.innerText.trim().length > 50, null, { timeout: this.timeout });
+            const listingLinks = new Map<string, Link>();
+            let youtubeListing: SourcePage["youtubeListing"];
+            if (listing) {
+                const target = new URL(url);
+                if (target.hostname !== "www.youtube.com" || !YOUTUBE_STORY_SOURCES.some(source => `${source.url}/videos` === url)) {
+                    throw new Error("History pagination is restricted to configured Videos listings.");
+                }
+                const known = new Set(listing.knownVideoIds);
+                let stalled = 0;
+                for (let iteration = 0; iteration < 500; iteration++) {
+                    const current = await page.evaluate(() => {
+                        const root = document.querySelector('ytd-browse[page-subtype="channels"]') ?? document.querySelector("main") ?? document.body;
+                        const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href]")].map(link => ({ url: link.href, title: link.title || link.getAttribute("aria-label") || "", text: link.textContent?.trim() ?? "" }));
+                        const continuation = [...root.querySelectorAll("ytd-continuation-item-renderer, yt-continuation-item-view-model")].some(node => node.getClientRects().length > 0);
+                        return { links, continuation };
+                    });
+                    const before = listingLinks.size;
+                    for (const link of current.links) {
+                        const id = youtubeVideoId(link.url);
+                        if (id && !/^\/(?:shorts|live)(?:\/|$)/.test(new URL(link.url).pathname) && (link.title || link.text).trim()) { listingLinks.set(id, link); }
+                    }
+                    console.log(`YouTube ${listing.mode}: ${target.pathname}, ${listingLinks.size} video IDs collected (page ${iteration + 1}).`);
+                    const stoppedAtKnown = listing.mode === "incremental" && current.links.some(link => known.has(youtubeVideoId(link.url) ?? ""));
+                    if (stoppedAtKnown) { youtubeListing = { mode: listing.mode, reachedEnd: false, stoppedAtKnown: true }; break; }
+                    if (iteration > 0 && listingLinks.size === before && !current.continuation) {
+                        youtubeListing = { mode: listing.mode, reachedEnd: true, stoppedAtKnown: false }; break;
+                    }
+                    stalled = listingLinks.size === before ? stalled + 1 : 0;
+                    if (stalled >= 3) { throw new Error(`YouTube pagination stalled with a continuation present at ${url}; history was not marked complete.`); }
+                    await page.evaluate(() => { window.scrollTo(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)); });
+                    const range = this.options.paginationDelay ?? this.options.navigationDelay ?? { min: 30_000, max: 60_000 };
+                    await this.pause(randomInt(range.min, range.max + 1));
+                }
+                if (!youtubeListing) { throw new Error("YouTube pagination safety limit reached; previous comparison retained."); }
+            }
             const data = await page.evaluate(() => {
                 const root = location.hostname === "game8.co"
                     ? document.querySelector("#archive-style-wrapper, .archive-style-wrapper") ?? document.body
@@ -111,17 +157,27 @@ export class BrowserSource {
                     }
                     return { heading, headers, rows, periods };
                 });
+                const unlinkedTitles = (element: Element) => [...element.querySelectorAll(".redlink-removed, a.new")].map(node => node.textContent?.trim() ?? "").filter(Boolean);
                 const sections = headings.map(heading => {
                     const anchor = heading.parentElement?.classList.contains("mw-heading") ? heading.parentElement : heading;
                     const text: Array<string> = [];
+                    const sectionLinks = links(heading);
+                    const missingTitles = unlinkedTitles(heading);
                     for (let sibling = anchor.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
                         if (sibling.matches("h1,h2,h3,h4,.mw-heading") || sibling.querySelector("h1,h2,h3,h4")) {break;}
                         text.push((sibling as HTMLElement).innerText ?? sibling.textContent ?? "");
+                        sectionLinks.push(...links(sibling));
+                        missingTitles.push(...unlinkedTitles(sibling));
                     }
-                    return {heading: heading.textContent?.trim() ?? "", text: text.join("\n"), links: links(heading)};
+                    return {heading: heading.textContent?.trim() ?? "", level: Number(heading.tagName.slice(1)),
+                        anchor: heading.id || heading.querySelector("[id]")?.id || "",
+                        text: text.join("\n"), links: sectionLinks, unlinkedTitles: [...new Set(missingTitles)]};
                 });
                 return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections };
             });
+            if (youtubeListing) {
+                Object.assign(data, { youtubeListing, links: [...listingLinks.values()] });
+            }
             if ((/just a moment|access denied|verify (?:you|that).*human/i).test(data.title)) { throw new Error(`Source blocked browser access at ${url}.`); }
             if (this.options.snapshotsDirectory) {
                 await mkdir(this.options.snapshotsDirectory, {recursive: true});

@@ -1,3 +1,4 @@
+import { ContentReview } from "../../features/global/content-review/content-review";
 import { ImageUploadScope } from '../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../shared/directives/select/select';
 import { CheckboxDirective } from '../../shared/directives/checkbox/checkbox';
@@ -33,7 +34,7 @@ import { GameLibraryPage } from '../../features/global/game-library/pages/game-l
 
 @Component({providers: [ImageUploadScope],
     selector: 'gg-workspace',
-    imports: [SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
+    imports: [ContentReview, SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
     templateUrl: "./workspace.html",
     styleUrl: "./workspace.scss",
 })
@@ -71,7 +72,7 @@ export class Workspace {
     readonly context = computed(() => this.games().find((g) => g.gameId === this.params()?.get('game')));
     readonly pageAccessible = computed(() => !this.params()?.get('game') || canAccessFeature(this.context(), this.page(), this.store.canEdit()));
     constructor() {
-        effect(()=>{const library=['games','library','dashboard'].includes(this.page());untracked(()=>{this.store.initialize(library).catch(()=>this.notice.set('Could not initialize game data.'));});});
+        effect(()=>{const library=['games','library','dashboard','content-review'].includes(this.page());untracked(()=>{this.store.initialize(library).catch(()=>this.notice.set('Could not initialize game data.'));});});
         effect(() => {
             const game = this.params()?.get('game');
             if (game && !this.context() && this.store.initialized()) {

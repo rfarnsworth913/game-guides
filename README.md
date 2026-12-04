@@ -89,6 +89,7 @@ Completing a plan removes its farming requirements without consuming inventory.
 | `npm run middleware:start` | Middleware only |
 | `npm run db:start` | Start or reuse MongoDB |
 | `npm run parser:start` | Run the existing data parsers |
+| `npm run parser:videos -- --headed` | Compare registered YouTube channels with their game story-guide links |
 | `npm run ui:build` | Production frontend build |
 | `npm run ui:test -- --watch=false` | Frontend/store tests |
 | `npm run middleware:check` | Middleware TypeScript check |
@@ -120,3 +121,78 @@ See [middleware documentation](projects/middleware/README.md) for the document s
 See the [documentation index](docs/README.md) for maintained feature and operations guides.
 
 Use the [deployment roadmap](docs/work-plans/03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) for protected dev-to-main promotion, private NAS deployment, parser scheduling, friend review and eventual cloud launch. The [combined active Todoist CSV](docs/work-plans/active-250-todoist.csv) contains the current 250-task batch; the imported older roadmap is historical reference. These are planned steps, not claims that deployment automation is already configured.
+
+
+The weekly parser now incrementally reviews regular uploads from the Videos tab of
+`https://www.youtube.com/@arknightsendfieldEN` (official content),
+`https://www.youtube.com/@Adsik-Slake` and `https://www.youtube.com/@draknus2009` (Endfield lore). It compares YouTube video IDs against Endfield story
+links, including shared characters and events explicitly referenced by story content.
+
+- `npm run parser:videos -- --headed` scans since the previous successful scan, stopping at known video IDs on each listing. It does not update events or versions.
+- `npm run parser:videos -- --full-history --headed` traverses each listing to its end. Pagination waits 10-15 seconds between scrolls; separate page navigations retain 30-60 second delays; incomplete/stalled crawls fail without advancing the saved checkpoint.
+- `--initial-history` resumes onboarding: it skips channels with saved successful history scans and can reuse complete listing captures from the explicit `--capture-sources` directory. `--full-history` still forces a fresh channel-history scan.
+- Discovered uploads accumulate in `${DB_COLLECTION}_content_review`, separate from shared game content and player progress.
+- Unmatched uploads appear in Content Review under their configured category: **Official videos**, **Lore videos** or **Community videos**. Editors decide whether they belong in the guide.
+- The first incremental scan traverses to the end when no checkpoint exists. Full history covers publicly visible regular uploads on the Videos tab. Shorts and live-stream listings are excluded; private, deleted and inaccessible videos cannot be discovered. Failed scans retain the previous successful comparison.
+- After a successful full-history scan, the channel leaves the Data Sources review queue. Unmatched videos remain available for individual review.
+- `--dry-run` captures discoveries without database access, comparison or persistence. `--capture-sources=<directory>` retains raw page fixtures for replay.
+
+Use `--video-source=endfield-official`, `--video-source=endfield-adsik-slake` or `--video-source=endfield-draknus2009` to run one channel. Each channel has an independent database record, Videos-tab checkpoint and review category. Without this flag, the weekly job processes all registered channels. Use `--game=endfield` or `--game=genshin` to restrict video scans to one game.
+
+Genshin Impact also has 11 registered community channels (Zagorsek, hamelin_, two channel-ID sources, KKOMDASTRO, KieruArt, ProjectMons, Rawfler, SubutaiProduction, BranOnline and JordinaryYT). Video matches use that game's story collection; mixed-game uploads remain review candidates until an editor assesses relevance.
+
+### Patch-triggered collectible discovery
+
+Collectibles use game-defined categories, separate from achievements and story quests.
+Shared definitions are typed as `GameDocument.content.collectibles`: categories have
+stable IDs, names and collectible records with IDs, names and source URLs.
+Personal collection/completion tracking and a collectible editing screen are not implemented yet.
+
+- Configure sources and category names in `projects/data-parser/sources/collectibles.json`.
+- Endfield Audio Records is configured as **Audio Logs**. No category enum is required.
+- Normal weekly runs verify the released patch, then fetch each collectible source only if its successful patch checkpoint differs. The first run establishes a baseline.
+- `npm run parser:collectibles -- --game=endfield --headed` runs only the version check and collectible comparison. It does not update events or scan YouTube.
+- Unchanged patches reuse saved discoveries and recompute URL matches against the current collectible catalog without fetching the source again.
+- Missing release metadata, future releases, failed extraction and failed persistence do not advance the checkpoint.
+- Comparisons/checkpoints are stored in `${DB_COLLECTION}_collectible_review`, independently per game and source. The patch key uses the release URL/title and release date.
+- Unmatched records appear in editor **Content Review ? Individual Content ? Collectibles / Audio Logs**. A successfully managed source is removed from the raw Data Sources queue.
+- Discovery does not automatically insert shared catalog records or modify account progress. Review candidates before importing.
+- Capture with `--capture-sources=tmp/parser-sync/collectibles`; use `--replay-sources=...` with `--dry-run` for offline extraction checks. Dry runs do not save checkpoints or claim a database comparison.
+
+
+### Source review setup
+
+- Discovery seeds are defined in `docs/work-plans/reference-data/delta-indexing-sources.json`. A saved capture is evidence for review, not proof that its records are missing from the application.
+- Managed video definitions are shared by the parser and middleware in `projects/lib/constants/story-video-sources.constants.ts`.
+- Every managed channel is visible in Data Sources until its initial history comparison succeeds. Successful channels leave that queue; unmatched videos stay in Individual Content.
+- Collectible sources and game-specific category names are configured in `projects/data-parser/sources/collectibles.json`.
+- Captures that failed remain visible as failed. Do not remove or mark a source successful solely because its URL is syntactically valid.
+- Individual Content supports both **Needs comparison** (raw discoveries) and **Needs review** (managed comparison candidates).
+- Initial channel scans can resume with `npm run parser:videos -- --game=genshin --initial-history --headed --capture-sources=tmp/parser-sync/genshin-youtube-sources`. Use a capture directory belonging to the intended onboarding run; complete captures are deliberately reused.
+
+### Weekly story section comparisons
+
+- `projects/lib/constants/story-page-sources.constants.ts` defines section-scoped sources, their game, review category and weekly schedule.
+- Endfield **Echoes of War** extracts only **List of Stages**. Seasons, cycles, rewards, gallery entries and image-file links are excluded.
+- Stage article URLs are compared with story rows, group/route headers, Markdown notes and shared character/event records referenced by the guide. Wiki URL encoding, spaces, fragments and tracking parameters are normalized.
+- Stages whose wiki article does not exist remain explicit manual-review items. They are not assigned invented article URLs or marked missing by title.
+- The normal weekly parser runs these comparisons. Use `npm run parser:story-sources -- --game=endfield --headed` to run them alone.
+- Successful comparisons are stored in `${DB_COLLECTION}_story_source_review`. Unmatched stages appear under **End-Game Activities / Echoes of War stages** in Individual Content.
+- A successfully onboarded source leaves Data Sources. Newly configured sources stay visible until their first successful comparison.
+- Failed or empty extraction retains the previous successful comparison. Preview runs do not persist or claim a catalog comparison. Existing story definitions and player progress are never modified by discovery.
+
+### Variety YouTube channels
+
+`https://www.youtube.com/@eizenTV` is registered as `variety-eizentv` under **Various Games**. The weekly job scans its Videos tab once, using one checkpoint, and compares video URLs against every stored game's story guide and explicitly referenced shared character/event records. This includes future editor-created games. Shorts and live listings are excluded. Unmatched uploads remain unassigned editor review candidates; no game is guessed from the title, and no story content is inserted automatically.
+
+- Initial history: `npm run parser:videos -- --video-source=variety-eizentv --initial-history --headed`
+- Weekly/incremental: `npm run parser:videos -- --video-source=variety-eizentv --headed`
+- The unfiltered weekly job includes variety channels. A `--game` filter restricts the job to that game's dedicated sources.
+
+### Etchspace Salvage zone discovery
+
+The weekly Endfield story-source job scans the **Zones** section of `https://endfield.wiki.gg/wiki/Etchspace_Salvage`. Each direct zone subsection becomes a candidate using its captured heading anchor. Comparison preserves that fragment: linking the activity page alone does not mark every zone as covered. Other sections and incidental body links are excluded. Missing hierarchy, missing anchors or an empty inventory retains the previous successful review.
+
+Run `npm run parser:story-sources -- --game=endfield --headed` to refresh Endfield story sources, including Echoes of War stages. Results appear in Content Review under **End-Game Activities / Etchspace Salvage zones**. No guide content or player progress is changed.
+
+`https://www.youtube.com/@FindingPurposes` is also a weekly multi-game story source (`variety-findingpurposes`). It uses the same global URL comparison and Videos-only policy as eizenTV, with a separate channel checkpoint. Run `npm run parser:videos -- --video-source=variety-findingpurposes --initial-history --headed` for initial history, or omit `--initial-history` for incremental updates. Unmatched videos appear under **Various Games / Community videos** for editor review.
