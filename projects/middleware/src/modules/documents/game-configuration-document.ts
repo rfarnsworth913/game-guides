@@ -4,7 +4,7 @@ import type { GameDocument, GameRegistration } from '@lib/types/games.type';
 import { legacyGameRegistration, validGameOverview, validGameId } from '@common/workspace/game-overview';
 import { GAMES } from '@lib/constants/workspace.constants';
 
-export const GAME_CONTENT_FIELDS = ['achievements', 'characters', 'events', 'inventory', 'plans', 'story', 'teams'] as const;
+export const GAME_CONTENT_FIELDS = ['achievements', 'characters', 'collectibles', 'events', 'inventory', 'plans', 'story', 'teams'] as const;
 
 /** Unidentified records cannot be migrated safely; retain them without assigning a guessed game. */
 export function hasStoredGameIdentity(document: Document): boolean {

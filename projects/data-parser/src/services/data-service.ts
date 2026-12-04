@@ -4,6 +4,8 @@ import * as mongoDB from "mongodb";
 import type { Event, RootDocument, Version } from '@lib/types';
 import { Logger } from "./logger";
 import { EventType } from '@lib/enums';
+import type { CollectibleCategory } from "@lib/types/collectibles.type";
+import type { CollectibleSourceReview, StorySourceReview, YouTubeStoryReview } from "@lib/types/content-review.type";
 
 // Retain limited-time history. Only explicit reset-based activities can expire out of storage.
 const repeatingTypes = [EventType.Daily, EventType.Weekly, EventType.WeeklyLinked, EventType.Monthly, EventType.EndGame];
@@ -68,6 +70,86 @@ export class DataService {
             Logger.error("Error closing database connection:", err);
             throw err;
         }
+    }
+
+    /** Read only story content and shared records explicitly referenced by it. */
+    async storyForVideoReview(): Promise<unknown> {
+        if (this.gameId === "global") {
+            // A variety source has one checkpoint and compares against every stored game,
+            // including editor-created games without a dedicated weekly parser profile.
+            const documents = await this.db.collection<Record<string, unknown>>(process.env["DB_COLLECTION"] ?? "").find({}).toArray();
+            return documents.map(document => {
+                const content = document["content"];
+                return this.storyContentForReview({ ...document, ...(content && typeof content === "object" && !Array.isArray(content) ? content : {}) });
+            });
+        }
+        const document = await this.getRootDocument("Arknights: Endfield");
+        return this.storyContentForReview(document);
+    }
+
+    private storyContentForReview(document: Record<string, unknown>): unknown {
+        const story = document["story"] ?? [];
+        const references = new Set<string>();
+        const visit = (value: unknown): void => {
+            if (Array.isArray(value)) { value.forEach(visit); }
+            else if (value && typeof value === "object") {
+                for (const [key, item] of Object.entries(value)) {
+                    if (["characterId", "eventId"].includes(key) && typeof item === "string") { references.add(item); }
+                    else { visit(item); }
+                }
+            }
+        };
+        visit(story);
+        const linked = ["characters", "events"].flatMap(key => {
+            const records: unknown = document[key];
+            return Array.isArray(records) ? (records as unknown[]).filter((record: unknown) => !!record && typeof record === "object" && "id" in record && typeof record.id === "string" && references.has(record.id)) : [];
+        });
+        return { story, linked };
+    }
+
+    async collectiblesForReview(): Promise<Array<CollectibleCategory>> {
+        const document = await this.getRootDocument(this.gameId ?? "");
+        return (document["collectibles"] ?? []) as Array<CollectibleCategory>;
+    }
+
+    async previousCollectibleReview(sourceId: string): Promise<CollectibleSourceReview | null> {
+        const document = await this.db.collection<CollectibleSourceReview>(`${process.env["DB_COLLECTION"]}_collectible_review`).findOne({ gameId: this.gameId, sourceId });
+        if (!document) { return null; }
+        const { _id: _ignored, ...review } = document;
+        return review;
+    }
+
+    async saveCollectibleReview(review: CollectibleSourceReview): Promise<void> {
+        if (review.gameId !== this.gameId) { throw new Error("Collectible review game mismatch."); }
+        const collection = this.db.collection<CollectibleSourceReview>(`${process.env["DB_COLLECTION"]}_collectible_review`);
+        await collection.createIndex({ gameId: 1, sourceId: 1 }, { unique: true });
+        await collection.updateOne({ gameId: review.gameId, sourceId: review.sourceId }, { $set: review }, { upsert: true });
+    }
+
+    async saveStorySourceReview(review: StorySourceReview): Promise<void> {
+        if (review.gameId !== this.gameId || !review.comparisonPerformed) { throw new Error("Invalid story source comparison."); }
+        const collection = this.db.collection<StorySourceReview>(`${process.env["DB_COLLECTION"]}_story_source_review`);
+        await collection.createIndex({ gameId: 1, sourceId: 1 }, { unique: true });
+        await collection.updateOne({ gameId: review.gameId, sourceId: review.sourceId }, { $set: review }, { upsert: true });
+    }
+
+    async previousVideoReview(sourceUrl = "https://www.youtube.com/@arknightsendfieldEN"): Promise<YouTubeStoryReview | null> {
+        const document = await this.db.collection<YouTubeStoryReview>(`${process.env["DB_COLLECTION"]}_content_review`).findOne({ gameId: this.gameId ?? "endfield", sourceUrl });
+        if (!document) { return null; }
+        const { _id: _ignored, ...review } = document;
+        return review;
+    }
+
+    async saveVideoReview(review: YouTubeStoryReview): Promise<void> {
+        const collection = this.db.collection<YouTubeStoryReview>(`${process.env["DB_COLLECTION"]}_content_review`);
+        await collection.createIndex({ gameId: 1, sourceUrl: 1 }, { unique: true, name: "game_source_unique" });
+        // Replace the earlier one-source-per-game constraint without changing records.
+        for (const index of await collection.indexes()) {
+            const key = index["key"] as Record<string, unknown>;
+            const name: unknown = index["name"];
+            if (index["unique"] === true && typeof name === "string" && Object.keys(key).length === 1 && key["gameId"] === 1) { await collection.dropIndex(name); }
+        }
+        await collection.updateOne({ gameId: review.gameId, sourceUrl: review.sourceUrl }, { $set: review }, { upsert: true });
     }
 
     /**

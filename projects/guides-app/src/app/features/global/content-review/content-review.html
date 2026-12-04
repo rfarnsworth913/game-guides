@@ -1,0 +1,22 @@
+@if (auth.user()?.editor) {
+<header class="review-heading"><div><div class="eyebrow">EDITOR WORKSPACE</div><h1>Content Review</h1><p>Review discovery data and source coverage across all games.</p></div><button type="button" (click)="load()" [disabled]="loading()">Refresh</button></header>
+<nav class="review-tabs" aria-label="Review data"><button type="button" [attr.aria-pressed]="tab()==='items'" (click)="switchTab('items')">Individual Content <span>{{data()?.items?.length ?? 0}}</span></button><button type="button" [attr.aria-pressed]="tab()==='sources'" (click)="switchTab('sources')">Data Sources <span>{{data()?.sources?.length ?? 0}}</span></button></nav>
+<p class="review-help">@if(tab()==='items') {Raw discoveries need catalog comparison. Managed source results identify unmatched URLs and items requiring manual checks. Review relevance before adding.} @else {Captured pages and channels awaiting validation. YouTube listings may be partial.}</p>
+<section class="review-filters" aria-label="Search and filter review data">
+<input type="search" aria-label="Search review data" placeholder="Search titles, sources or content..." [ngModel]="search()" (ngModelChange)="search.set($event);limit.set(50)"/>
+<select ggSelect aria-label="Filter by game" [ngModel]="game()" (ngModelChange)="game.set($event);limit.set(50)"><option value="">All games</option>@for(g of data()?.games ?? [];track g.id){<option [value]="g.id">{{g.name}}</option>}</select>
+<select ggSelect aria-label="Filter by source system" [ngModel]="system()" (ngModelChange)="system.set($event);limit.set(50)"><option value="">All source systems</option>@for(s of systems();track s){<option [value]="s">{{s}}</option>}</select>
+<select ggSelect aria-label="Filter by category" [ngModel]="category()" (ngModelChange)="category.set($event);limit.set(50)"><option value="">All categories</option>@for(c of categories();track c){<option [value]="c">{{c}}</option>}</select>
+<select ggSelect aria-label="Filter by review status" [ngModel]="status()" (ngModelChange)="status.set($event);limit.set(50)"><option value="">All statuses</option>@if(tab()==='items'){<option value="needs-comparison">Needs comparison</option><option value="needs-review">Needs review</option>}@else{<option value="needs-review">Needs review</option><option value="failed">Capture failed</option><option value="pending">Not scanned</option>}</select>
+<select ggSelect aria-label="Sort review data" [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="game">Game / Title A–Z</option><option value="title">Title A–Z</option><option value="latest">Latest capture</option></select><button type="button" (click)="reset()">Reset filters</button>
+</section>
+@if(error()){<p role="alert" class="review-error">{{error()}} <button type="button" (click)="load()">Retry</button></p>}
+@if(loading()){<p role="status">Loading review data...</p>}
+@if(data();as result){<div class="review-summary"><span>{{filtered().length}} results · {{visible().length}} shown</span><span>Last scan: {{result.scannedAt ? (result.scannedAt | date:'medium') : 'Not available'}}</span></div>
+@if(!result.available){<p role="status">No scan data is available on this server. Run or copy the source capture job here first.</p>}
+<div class="review-table" role="region" aria-label="Content review results" tabindex="0"><table><colgroup><col/><col/><col/><col/><col/><col/></colgroup><thead><tr><th>Content / Source</th><th>Game</th><th>Category</th><th>Status</th><th>Captured</th><th>Action</th></tr></thead><tbody>
+@for(row of visible();track row.id){<tr><td><strong>{{row.title}}</strong><p>{{row.detail}}</p><small>{{row.system}}</small></td><td>{{row.gameName}}</td><td>{{row.category}}</td><td><span class="review-badge" [class.failed]="row.status==='failed'">{{label(row.status)}}</span></td><td>{{row.capturedAt ? (row.capturedAt | date:'mediumDate') : '—'}}</td><td><a [href]="row.url" target="_blank" rel="noopener noreferrer">Open source</a>@if(tab()==='items' && row.url!==row.sourceUrl){<a [href]="row.sourceUrl" target="_blank" rel="noopener noreferrer">View evidence</a>}</td></tr>}
+@empty{<tr><td colspan="6" class="review-empty">No {{tab()==='items' ? 'content candidates' : 'sources'}} match these filters.</td></tr>}
+</tbody></table></div>
+@if(visible().length<filtered().length){<button class="review-more" type="button" (click)="limit.set(limit()+50)">Show 50 more</button>}}
+} @else {<p role="alert">Editor access is required to view content review.</p>}

@@ -1,4 +1,5 @@
 import type { AchievementCategory } from "./achievements.type";
+import type { CollectibleCategory } from "./collectibles.type";
 import type { Version } from "./version.type";
 
 
@@ -13,6 +14,7 @@ export type GameDocument = {
 
     content: {
         achievements?: Array<AchievementCategory>;
+        collectibles?: Array<CollectibleCategory>;
         characters?: Array<unknown>;
         events?: Array<unknown>;
         inventory?: Array<unknown>;

@@ -28,6 +28,9 @@ const server = createServer((request, response) => {
       <tr><td>Standard</td><td><a href="/standard">Standard Banner</a></td></tr></table>
       <h2><a href="/campaign">Current campaign (US)</a></h2><p>Duration: November 20, 2026 ~ December 3, 2026 PST</p>
       <h2>Past campaign (US)</h2><p>Duration: June 12, 2026 ~ July 2, 2026 PDT</p>
+      <h2>Stage inventory</h2><div><b><span class="redlink-removed">Unlinked stage</span></b></div>
+      <h2><span class="mw-headline" id="Zones">Zones</span></h2>
+      <h3><span class="mw-headline" id="Zone_1">Zone 1</span></h3><p>Zone details</p>
       </main>`);
 });
 await new Promise<void>((resolve) => { server.listen(0, "127.0.0.1", resolve); });
@@ -40,6 +43,12 @@ try {
     let capturedHtml = '';
     const page = await browser.read(origin, async (_data, html) => {capturedHtml = html;});
     assert.ok(capturedHtml.includes('Lantern Festival'), 'Capture preserves the rendered source HTML.');
+    assert.deepEqual(page.sections?.find(section => section.heading === "Version History")?.links.map(link => link.url), [`${origin}/version`],
+        "Section extraction includes following body links but excludes the next section.");
+    assert.deepEqual(page.sections?.find(section => section.heading === "Stage inventory")?.unlinkedTitles, ["Unlinked stage"]);
+    assert.equal(page.sections?.find(section => section.heading === "Zones")?.level, 2);
+    assert.equal(page.sections?.find(section => section.heading === "Zone 1")?.level, 3);
+    assert.equal(page.sections?.find(section => section.heading === "Zone 1")?.anchor, "Zone_1");
     const now = new Date("2026-11-21T18:00:00Z");
     assert.equal(extractVersion(page, now).title, "Current version");
     const { events } = extractEvents({...page, tables: page.tables.slice(0, 2)}, "Events", now);
@@ -67,6 +76,19 @@ try {
         assert.equal((await recovery.read(`${origin}/recovering`)).title, "Fixture schedules",
             "An initial 403 must not prevent a successful navigation during the page wait.");
     } finally {await recovery.close();}
+    const indexingWaits: Array<number> = [];
+    const indexing = new BrowserSource(true, 45_000, {
+        navigationDelay: { min: 30_000, max: 60_000 },
+        pause: milliseconds => { indexingWaits.push(milliseconds); return Promise.resolve(); },
+    });
+    try {
+        await indexing.read(origin);
+        await indexing.read(`${origin}/indexing`);
+        assert.equal(indexingWaits.length, 3);
+        assert.equal(indexingWaits[0], 10_000);
+        assert.ok(indexingWaits[1] >= 30_000 && indexingWaits[1] <= 60_000);
+        assert.equal(indexingWaits[2], 10_000);
+    } finally { await indexing.close(); }
     console.log("PASS Playwright parser fixtures: version selection, dated schedules, rowspan, server filtering, relative links, caching and source failure isolation.");
 } finally {
     try { await browser.close(); } finally { await new Promise<void>((resolve, reject) => { server.close((error) => { if (error) { reject(error); } else { resolve(); } }); }); }

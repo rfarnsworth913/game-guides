@@ -231,10 +231,14 @@ describe("weekly synchronization", () => {
         expect(GAME_PROFILES).toHaveLength(8);
     });
     it("validates CLI game selection, horizon and unknown flags", () => {
+        expect(parseOptions(["--videos-only", "--game=genshin", "--initial-history"])).toMatchObject({ videosOnly: true, games: ["genshin"], initialHistory: true, videoMode: "full" });
+        expect(parseOptions(["--videos-only", "--video-source=genshin-branonline"]).videoSource).toBe("genshin-branonline");
+        expect(parseOptions(["--videos-only", "--video-source=variety-eizentv"]).videoSource).toBe("variety-eizentv");
         expect(parseOptions([]).browser).toBe("chrome");
         expect(parseOptions(["--browser=chromium"]).browser).toBe("chromium");
         expect(() => parseOptions(["--browser=invalid"])).toThrow("--browser");
         expect(parseOptions(["--dry-run", "--game=genshin,hsr", "--months", "2", "--at=2026-11-21"]).games).toEqual(["genshin", "hsr"]);
+        expect(() => parseOptions(["--game=endfield", "--video-source=genshin-branonline"])).toThrow("selected game");
         expect(() => parseOptions(["--game=ffxiv"])).toThrow("excluded");
         expect(() => parseOptions(["--months=0"])).toThrow();
         expect(() => parseOptions(["--wrong"])).toThrow();

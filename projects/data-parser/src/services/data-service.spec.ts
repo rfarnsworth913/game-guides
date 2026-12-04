@@ -14,7 +14,11 @@ const { mockConnect, mockClose, mockFindOne, mockInsertOne, mockUpdateOne, mockC
     const mockFindOne = vi.fn<(filter: { name: string } | { _gameId: string }) => Promise<RootDocument | null>>();
     const mockInsertOne = vi.fn<(document: RootDocument) => Promise<void>>();
     const mockUpdateOne = vi.fn<(filter: { name: string } | { _gameId: string }, update: UpdateFilter<Document> | Array<Document>) => Promise<void>>();
-    const mockCollection = { findOne: mockFindOne, insertOne: mockInsertOne, updateOne: mockUpdateOne };
+    const mockCollection = { findOne: mockFindOne, insertOne: mockInsertOne, updateOne: mockUpdateOne,
+        createIndex: vi.fn(async () => "game_source_unique"),
+        indexes: vi.fn(async () => [{ name: "gameId_1", unique: true, key: { gameId: 1 } }]),
+        dropIndex: vi.fn(async () => true),
+    };
     const mockDb = { collection: vi.fn<(name: string) => typeof mockCollection>() };
     const mockMongoClient = { connect: mockConnect, close: mockClose, db: vi.fn<(name?: string) => typeof mockDb>() };
     return { mockConnect, mockClose, mockFindOne, mockInsertOne, mockUpdateOne, mockCollection, mockDb, mockMongoClient };
@@ -85,6 +89,25 @@ describe("DataService manages database connections and stored game data", () => 
     let service: DataService;
     let originalEnv: NodeJS.ProcessEnv;
 
+    it("reads collectible categories from nested content without changing the catalog", async () => {
+        const categories = [{ id: "audio", name: "Audio Logs", collectibles: [{ id: "record", name: "Recording", url: "https://example.com/record" }] }];
+        mockFindOne.mockResolvedValue(createRoot({ content: { collectibles: categories } }));
+        expect(await new DataService("endfield").collectiblesForReview()).toEqual(categories);
+        expect(mockFindOne).toHaveBeenCalledWith({ _gameId: "endfield" });
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+    });
+
+    it("saves collectible checkpoints independently per game and source", async () => {
+        const review = { sourceId: "audio", gameId: "endfield", sourceUrl: "https://example.com/audio", description: "Audio",
+            patchKey: "patch", version, scannedAt: "2026-12-03", comparedAt: "2026-12-03", category: { id: "audio", name: "Audio Logs" }, items: [] };
+        const bound = new DataService("endfield");
+        await bound.saveCollectibleReview(review);
+        expect(mockDb.collection).toHaveBeenCalledWith("game-guides_collectible_review");
+        expect(mockCollection.createIndex).toHaveBeenCalledWith({ gameId: 1, sourceId: 1 }, { unique: true });
+        expect(mockUpdateOne).toHaveBeenCalledWith({ gameId: "endfield", sourceId: "audio" }, { $set: review }, { upsert: true });
+        await expect(bound.saveCollectibleReview({ ...review, gameId: "genshin" })).rejects.toThrow("game mismatch");
+    });
+
     beforeEach(async () => {
         originalEnv = { ...process.env };
         process.env["DB_CONN_STRING"] = "mongodb://localhost:27017";
@@ -125,6 +148,50 @@ describe("DataService manages database connections and stored game data", () => 
         await expect(bound.addRecords('Fate Grand Order', 'events', [createEvent('Daily task')])).rejects.toThrow('not registered');
         expect(mockInsertOne).not.toHaveBeenCalled();
         expect(mockUpdateOne).not.toHaveBeenCalled();
+    });
+
+    it("keeps video reviews per channel and replaces only the obsolete game-only unique index", async () => {
+        const bound = new DataService("endfield");
+        const sourceUrl = "https://www.youtube.com/@Adsik-Slake";
+        const review = { gameId: "endfield", sourceUrl, scannedAt: "2026-12-03", comparisonPerformed: true, coverage: "full-history" as const, videos: [] };
+        await bound.saveVideoReview(review);
+        expect(mockCollection.createIndex).toHaveBeenCalledWith({ gameId: 1, sourceUrl: 1 }, { unique: true, name: "game_source_unique" });
+        expect(mockCollection.dropIndex).toHaveBeenCalledWith("gameId_1");
+        expect(mockUpdateOne).toHaveBeenCalledWith({ gameId: "endfield", sourceUrl }, { $set: review }, { upsert: true });
+        await bound.previousVideoReview(sourceUrl);
+        expect(mockFindOne).toHaveBeenLastCalledWith({ gameId: "endfield", sourceUrl });
+        expect(mockInsertOne).not.toHaveBeenCalled();
+    });
+
+    it("compares only story and referenced shared definitions without mutating them", async () => {
+        const story = [{ characterId: "operator", eventId: "event", storyContent: { rows: [] } }];
+        const character = { id: "operator", characterInformation: { rows: [{ contentUrl: "https://youtu.be/abcdefghijk" }] } };
+        const event = { id: "event", contentUrl: "https://youtu.be/ABCDEFGHIJK" };
+        mockFindOne.mockResolvedValue(createRoot({ content: { story, characters: [character, { id: "unrelated" }], events: [event] } }));
+        const bound = new DataService("endfield");
+        expect(await bound.storyForVideoReview()).toEqual({ story, linked: [character, event] });
+        expect(mockFindOne).toHaveBeenCalledWith({ _gameId: "endfield" });
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        expect(mockInsertOne).not.toHaveBeenCalled();
+    });
+
+    it("compares a variety channel across nested, legacy and future games without catalog writes", async () => {
+        const documents = [
+            { _gameId: "endfield", content: { story: [{ contentUrl: "https://youtu.be/abcdefghijk", characterId: "operator" }], characters: [{ id: "operator", url: "https://youtu.be/ABCDEFGHIJK" }, { id: "unrelated" }] } },
+            { _gameId: "future-game", story: [{ contentUrl: "https://youtu.be/future12345" }] },
+        ];
+        const find = vi.fn(() => ({ toArray: async () => documents }));
+        Object.assign(mockCollection, { find });
+        const original = structuredClone(documents);
+        const result = await new DataService("global").storyForVideoReview();
+        expect(result).toEqual([
+            { story: documents[0].content!.story, linked: [documents[0].content!.characters[0]] },
+            { story: documents[1].story, linked: [] },
+        ]);
+        expect(find).toHaveBeenCalledWith({});
+        expect(documents).toEqual(original);
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        expect(mockInsertOne).not.toHaveBeenCalled();
     });
 
     describe("Database connections use configured settings and handle lifecycle failures", () => {
