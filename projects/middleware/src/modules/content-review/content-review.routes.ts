@@ -27,7 +27,7 @@ export function withManagedVideoSources(data: ContentReviewData): ContentReviewD
 
 /** Keep persisted weekly comparisons separate from the cached raw discovery projection. */
 export function withVideoReviews(data: ContentReviewData, reviews: Array<YouTubeStoryReview>): ContentReviewData {
-    const result = { ...data, sources: [...data.sources], items: data.items.filter(item => !excludedYouTubeFormat(item.url) && !ignoredYouTubeVideo(item.url)) };
+    const result = { ...data, sources: [...data.sources], items: data.items.filter(item => !excludedYouTubeFormat(item.url, item.sourceUrl) && !ignoredYouTubeVideo(item.url)) };
     for (const review of reviews.filter(item => item.comparisonPerformed).map(videosOnlyReview)) {
         const gameName = review.gameId === "global" ? "Various Games" : data.games.find(game => game.id === review.gameId)?.name ?? review.gameId;
         const source: ContentReviewRow = { id: `youtube:${review.gameId}:${review.sourceUrl}`, gameId: review.gameId, gameName,

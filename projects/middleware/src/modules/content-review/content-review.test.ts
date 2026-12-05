@@ -59,6 +59,20 @@ await test("legacy video review excludes Shorts and live-only candidates", () =>
     assert.deepEqual(result.items.map(item => item.title), [ids[0]]);
 });
 
+await test("GachaHubs Shorts survive review projection while streams and other channel Shorts stay excluded", () => {
+    const ids = ["abcdefghijk", "shorts12345", "livestream1"];
+    const review = {
+        gameId: "global", sourceUrl: "https://www.youtube.com/@GachaHubs",
+        scannedAt: "2026-12-04", fullHistoryScannedAt: "2026-12-04", coverage: "full-history" as const,
+        comparisonPerformed: true, contentPolicy: "videos-and-shorts" as const,
+        listingVideoIds: { videos: [ids[0]], shorts: [ids[1]], streams: [ids[2]] },
+        videos: ids.map(videoId => ({ videoId, title: videoId, url: `https://youtube.com/watch?v=${videoId}`, firstSeenAt: "2026-12-04", matched: false })),
+    };
+    const data = { available: false, scannedAt: "", games: [], sources: [], items: [] };
+    assert.deepEqual(withVideoReviews(data, [review]).items.map(item => item.title), ids.slice(0, 2));
+    assert.deepEqual(withVideoReviews(data, [{ ...review, sourceUrl: "https://www.youtube.com/@eizenTV" }]).items.map(item => item.title), ids.slice(0, 1));
+});
+
 await test("multiple channels retain independent candidate identities and categories", () => {
     const reviews = ["arknightsendfieldEN", "Adsik-Slake"].map((handle, index) => ({ gameId: "endfield", sourceUrl: `https://www.youtube.com/@${handle}`, description: handle,
         category: index ? "Lore videos" : "Official videos", scannedAt: "2026-12-03", coverage: "full-history" as const, comparisonPerformed: true, contentPolicy: "videos-only" as const, fullHistoryScannedAt: "2026-12-03",

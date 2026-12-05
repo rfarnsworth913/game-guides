@@ -1,11 +1,11 @@
 # Game Guides working plans
 
-Updated 2026-11-29 (America/New_York).
+Updated 2026-12-04 (America/New_York).
 
 - Master tasks: **320**.
-- Completed tasks: **7**.
+- Completed tasks: **8**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **7302 files**, excluding node_modules.
+- Repository coverage: **9018 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
@@ -20,8 +20,8 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 | Master | Tasks | Active batch |
 | --- | ---: | ---: |
-| [Application Refactoring](01-application-refactoring.md) | 110 | 89 |
-| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 66 |
+| [Application Refactoring](01-application-refactoring.md) | 110 | 88 |
+| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 67 |
 | [Go-Live and Maintenance](03-go-live.md) | 70 | 46 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 49 |
 
@@ -69,6 +69,7 @@ Repeat flags for multiple IDs. Definition changes under completed tasks are flag
 
 - Upload [active-250-todoist.csv](active-250-todoist.csv) into an empty project.
 - Use [active-250.md](active-250.md) to inspect execution order and file-list links.
+- Use [full-task-list.md](full-task-list.md) for the complete checklist, including completed tasks and work outside the active batch.
 - The batch contains at most 250 unfinished tasks across all four masters.
 - Dependencies are descriptive. Todoist does not enforce them through this CSV.
 - Copy completed IDs and evidence back to the masters before regeneration.

@@ -6,5 +6,8 @@ export const STORY_PAGE_SOURCES = [
     { id: "endfield-etchspace-salvage-zones", gameId: "endfield", url: "https://endfield.wiki.gg/wiki/Etchspace_Salvage",
         description: "Endfield: Etchspace Salvage zones", system: "wiki-gg", category: "End-Game Activities / Etchspace Salvage zones",
         sectionHeading: "Zones", itemKind: "subsections", updatePolicy: "weekly", matchBy: "url" },
+    { id: "endfield-game8-missions", gameId: "endfield", url: "https://game8.co/games/Arknights-Endfield/archives/526121",
+        description: "Endfield: Game8 mission inventory", system: "game8", category: "Missions / Game8",
+        sectionHeading: "All Main Mission Chapters and Processes; All Operator Side Missions", itemKind: "mission-tables", updatePolicy: "weekly", matchBy: "url" },
 ] as const;
 export type StoryPageSource = typeof STORY_PAGE_SOURCES[number];

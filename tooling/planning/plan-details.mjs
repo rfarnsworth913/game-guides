@@ -31,7 +31,7 @@ const typeActions = {
     'AR-T02-003': ['Define material identities, quantities and categories.', 'Separate catalog definitions from owned counts.', 'Document any temporary Entry adapters.'],
     'AR-T02-004': ['Reuse existing equipment definitions and owned-copy IDs.', 'Separate weapon definitions from equipped instances.', 'Express game-specific slot and progression rules.'],
     'AR-T02-005': ['Separate shared character definitions from personal builds.', 'Define artwork, skills and attribute contracts.', 'Preserve story and planner character references.'],
-    'AR-T02-006': ['Separate event definitions from occurrences.', 'Separate schedule assignments from completion.', 'Define recurring reset identity and date precision.'],
+    'AR-T02-006': ['Audit proposed events.type.ts against the active data-collections Event export.', 'Separate broad type, subtype, recurrence, availability and retention.', 'Specify definitions, occurrences, server reset clocks and personal assignments.', 'Define per-game classification labels and source mappings.', 'Reuse stable content groups and row IDs for event objectives.', 'Plan a backed-up migration before replacing consumers.'],
     'AR-T02-007': ['Define row, header and route identities.', 'Define requirements and progression roles.', 'Preserve stored completion keys through adapters.'],
     'AR-T02-008': ['Separate team definitions, plans and farming projections.', 'Identify editable account goals.', 'Keep calculated shortages out of authoritative inventory counts.'],
     'AR-T02-009': ['Define revision fields on write requests.', 'Define recoverable conflict responses.', 'Keep ownership authority on the server.'],

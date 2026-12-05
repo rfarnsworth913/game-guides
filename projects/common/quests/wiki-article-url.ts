@@ -18,9 +18,9 @@ export function wikiSectionUrl(value: string): string | null {
 }
 
 /** Includes row links, group/route headers, Markdown notes and referenced shared records. */
-export function storyArticleUrls(content: unknown, preserveFragments = false): Set<string> {
+export function storyArticleUrls(content: unknown, preserveFragments = false, identity?: (value: string) => string | null): Set<string> {
     const urls = new Set<string>();
-    const add = (value: string) => { const key = preserveFragments ? wikiSectionUrl(value) : wikiArticleUrl(value); if (key) { urls.add(key); } };
+    const add = (value: string) => { const key = identity ? identity(value) : preserveFragments ? wikiSectionUrl(value) : wikiArticleUrl(value); if (key) { urls.add(key); } };
     const visit = (value: unknown): void => {
         if (typeof value === "string") {
             add(value.trim());

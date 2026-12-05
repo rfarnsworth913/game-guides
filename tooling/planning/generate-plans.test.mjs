@@ -46,6 +46,22 @@ test('missing references and dependency cycles fail before output',()=>{
     assert.throws(()=>taskGraph(cycle),/cycle/);
 });
 
+test('full checklist includes every task in dependency order and preserves completed entries',()=>sandbox(root=>{
+    generate({...options(root),complete:['AR-T01-002']});
+    const text=readFileSync(output(root,'full-task-list.md'),'utf8');
+    const entries=[...text.matchAll(/^- \[([ x])\] \*\*\[([^\]]+)\]/gm)];
+    assert.deepEqual(entries.map(entry=>entry[2]),taskGraph().map(task=>task.id));
+    const state=JSON.parse(readFileSync(output(root,'progress.json'),'utf8'));
+    assert.deepEqual(entries.filter(entry=>entry[1]==='x').map(entry=>entry[2]).sort(),
+        Object.entries(state.tasks).filter(([,task])=>task.completed).map(([id])=>id).sort());
+    assert.equal(entries.find(entry=>entry[2]==='AR-T01-002')[1],'x');
+    const active=JSON.parse(readFileSync(output(root,'snapshot.json'),'utf8')).active;
+    assert.ok(entries.some(entry=>entry[1]===' '&&!active.includes(entry[2])));
+    assert.match(text,/Record completion and notes in the owning master/);
+    for(const doc of documents)assert.ok(text.includes(`](${doc.file}#files-`));
+    assert.doesNotThrow(()=>generate({...options(root),check:true}));
+}));
+
 test('export contains exactly 250 unique unfinished tasks with valid priorities and ordered dependencies',()=>sandbox(root=>{
     const result=generate(options(root));assert.equal(result.active,250);
     const rows=parseCsv(readFileSync(output(root,'active-250-todoist.csv'),'utf8'));

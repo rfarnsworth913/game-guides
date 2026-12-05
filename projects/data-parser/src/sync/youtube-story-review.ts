@@ -1,4 +1,4 @@
-import { excludedYouTubeFormat, ignoredYouTubeVideo, videosOnlyReview } from "@common/quests/youtube-review-policy";
+import { excludedYouTubeFormat, includesYouTubeShorts, ignoredYouTubeVideo, videosOnlyReview } from "@common/quests/youtube-review-policy";
 import { youtubeVideoId, storyVideoIds } from "@common/quests/youtube-video";
 import type { YouTubeStoryReview } from "@lib/types/content-review.type";
 import type { SourcePage, YouTubeListingScan } from "./types";
@@ -22,7 +22,8 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
     let found = 0;
     let allReachedEnd = true;
     const listingVideoIds = { ...allowedPrevious?.listingVideoIds };
-    for (const tab of ["videos"]) {
+    const includeShorts = includesYouTubeShorts(source.url);
+    for (const tab of includeShorts ? ["videos", "shorts"] : ["videos"]) {
         const knownVideoIds = allowedPrevious?.listingVideoIds?.[tab] ?? [];
         const page = await dependencies.read(`${source.url}/${tab}`, { mode, knownVideoIds });
         if (!page.youtubeListing || page.youtubeListing.mode !== mode || mode === "full" && !page.youtubeListing.reachedEnd) {
@@ -34,7 +35,7 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
         for (const link of page.links) {
             const id = youtubeVideoId(link.url);
             const title = (link.title || link.text).trim();
-            if (!id || !title || excludedYouTubeFormat(link.url)) { continue; }
+            if (!id || !title || excludedYouTubeFormat(link.url, source.url)) { continue; }
             tabVideos++;
             tabIds.add(id);
             // Keep discovery/checkpoint evidence even for intentionally ignored uploads.
@@ -52,7 +53,7 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
     const review: YouTubeStoryReview = {
         sourceId: source.id, description: source.description, category: source.category,
         gameId: source.gameId, sourceUrl: source.url, scannedAt: now.toISOString(), coverage: allReachedEnd ? "full-history" : "since-last-scan",
-        contentPolicy: "videos-only", scanMode: mode, previousScanAt: previous?.scannedAt, listingVideoIds,
+        contentPolicy: includeShorts ? "videos-and-shorts" : "videos-only", scanMode: mode, previousScanAt: previous?.scannedAt, listingVideoIds,
         fullHistoryScannedAt: allReachedEnd ? now.toISOString() : allowedPrevious?.fullHistoryScannedAt,
         comparisonPerformed: !!dependencies.story,
         videos: [...videos.values()].map(video => ({ ...video, matched: dependencies.story ? matched.has(video.videoId) : null })),

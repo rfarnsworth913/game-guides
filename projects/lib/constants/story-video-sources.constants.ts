@@ -16,5 +16,7 @@ export const YOUTUBE_STORY_SOURCES = [
     { id: "genshin-jordinary", gameId: "genshin", url: "https://www.youtube.com/@JordinaryYT", description: "Genshin Impact community videos: @JordinaryYT", category: "Community videos" },
     { id: "variety-eizentv", gameId: "global", url: "https://www.youtube.com/@eizenTV", description: "Various Games: @eizenTV", category: "Community videos" },
     { id: "variety-findingpurposes", gameId: "global", url: "https://www.youtube.com/@FindingPurposes", description: "Multi-game story content: @FindingPurposes", category: "Community videos" },
+    { id: "variety-gachagamer", gameId: "global", url: "https://www.youtube.com/@GachaGamerYouTube", description: "Variety of games: @GachaGamerYouTube", category: "Community videos" },
+    { id: "variety-gachahubs", includeShorts: true, gameId: "global", url: "https://www.youtube.com/@GachaHubs", description: "Variety of games: @GachaHubs", category: "Community videos" },
 ] as const;
 export type YouTubeStorySource = typeof YOUTUBE_STORY_SOURCES[number];

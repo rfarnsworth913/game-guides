@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { type Browser, type Response, chromium } from "playwright";
 import type { SourcePage, YouTubeListingScan, Link } from "./types";
+import { excludedYouTubeFormat, includesYouTubeShorts } from "@common/quests/youtube-review-policy";
 import { youtubeVideoId } from "@common/quests/youtube-video";
 import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
 
@@ -78,8 +79,8 @@ export class BrowserSource {
             let youtubeListing: SourcePage["youtubeListing"];
             if (listing) {
                 const target = new URL(url);
-                if (target.hostname !== "www.youtube.com" || !YOUTUBE_STORY_SOURCES.some(source => `${source.url}/videos` === url)) {
-                    throw new Error("History pagination is restricted to configured Videos listings.");
+                if (target.hostname !== "www.youtube.com" || !YOUTUBE_STORY_SOURCES.some(source => `${source.url}/videos` === url || includesYouTubeShorts(source.url) && `${source.url}/shorts` === url)) {
+                    throw new Error("History pagination is restricted to configured video listings.");
                 }
                 const known = new Set(listing.knownVideoIds);
                 let stalled = 0;
@@ -93,7 +94,7 @@ export class BrowserSource {
                     const before = listingLinks.size;
                     for (const link of current.links) {
                         const id = youtubeVideoId(link.url);
-                        if (id && !/^\/(?:shorts|live)(?:\/|$)/.test(new URL(link.url).pathname) && (link.title || link.text).trim()) { listingLinks.set(id, link); }
+                        if (id && !excludedYouTubeFormat(link.url, url.replace(/\/(videos|shorts)$/, "")) && (link.title || link.text).trim()) { listingLinks.set(id, link); }
                     }
                     console.log(`YouTube ${listing.mode}: ${target.pathname}, ${listingLinks.size} video IDs collected (page ${iteration + 1}).`);
                     const stoppedAtKnown = listing.mode === "incremental" && current.links.some(link => known.has(youtubeVideoId(link.url) ?? ""));
@@ -119,6 +120,7 @@ export class BrowserSource {
                 const tables = [...root.querySelectorAll("table")].map((table) => {
                     const heading = headings.filter(item => item.compareDocumentPosition(table) % 8 >= Node.DOCUMENT_POSITION_FOLLOWING).at(-1)?.textContent ?? "";
                     let headers: Array<string> = [];
+                    const headerLinks = [...table.querySelectorAll("th")].filter(cell => cell.closest("table") === table).flatMap(links);
                     let period = "";
                     const periods: Array<string> = [];
                     const rows: Array<Array<{ text: string; links: Array<{ text: string; title: string; url: string }> }>> = [];
@@ -155,23 +157,25 @@ export class BrowserSource {
                         carry();
                         if (values.length) { rows.push(values); periods.push(period); }
                     }
-                    return { heading, headers, rows, periods };
+                    return { heading, headers, headerLinks, rows, periods };
                 });
                 const unlinkedTitles = (element: Element) => [...element.querySelectorAll(".redlink-removed, a.new")].map(node => node.textContent?.trim() ?? "").filter(Boolean);
                 const sections = headings.map(heading => {
                     const anchor = heading.parentElement?.classList.contains("mw-heading") ? heading.parentElement : heading;
                     const text: Array<string> = [];
                     const sectionLinks = links(heading);
+                    const listLinks: Array<{ text: string; title: string; url: string }> = [];
                     const missingTitles = unlinkedTitles(heading);
                     for (let sibling = anchor.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
                         if (sibling.matches("h1,h2,h3,h4,.mw-heading") || sibling.querySelector("h1,h2,h3,h4")) {break;}
                         text.push((sibling as HTMLElement).innerText ?? sibling.textContent ?? "");
                         sectionLinks.push(...links(sibling));
+                        if (sibling.matches("ul,ol")) { listLinks.push(...links(sibling)); }
                         missingTitles.push(...unlinkedTitles(sibling));
                     }
                     return {heading: heading.textContent?.trim() ?? "", level: Number(heading.tagName.slice(1)),
                         anchor: heading.id || heading.querySelector("[id]")?.id || "",
-                        text: text.join("\n"), links: sectionLinks, unlinkedTitles: [...new Set(missingTitles)]};
+                        text: text.join("\n"), links: sectionLinks, listLinks, unlinkedTitles: [...new Set(missingTitles)]};
                 });
                 return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections };
             });

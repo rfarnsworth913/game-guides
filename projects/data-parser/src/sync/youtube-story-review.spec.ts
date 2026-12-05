@@ -9,10 +9,14 @@ import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
 const id = "abcdefghijk", other = "ABCDEFGHIJK";
 const page = (ids: string[]): SourcePage => ({ url: ENDFIELD_CHANNEL, title: "Official channel", text: "Videos", youtubeListing: { mode: "incremental", reachedEnd: true, stoppedAtKnown: false }, tables: [], links: ids.map(id => ({ url: `https://www.youtube.com/watch?v=${id}`, title: `Title ${id}`, text: "" })) });
 describe("Managed story videos", () => {
-    it("registers FindingPurposes once globally and matches links from multiple game guides", async () => {
-        const sources = YOUTUBE_STORY_SOURCES.filter(source => source.url === "https://www.youtube.com/@FindingPurposes");
+    it.each([
+        ["FindingPurposes", "variety-findingpurposes"],
+        ["GachaGamerYouTube", "variety-gachagamer"],
+        ["GachaHubs", "variety-gachahubs"],
+    ])("registers %s once globally and matches links from multiple game guides", async (handle, sourceId) => {
+        const sources = YOUTUBE_STORY_SOURCES.filter(source => source.url === `https://www.youtube.com/@${handle}`);
         expect(sources).toHaveLength(1);
-        expect(sources[0]).toMatchObject({ id: "variety-findingpurposes", gameId: "global" });
+        expect(sources[0]).toMatchObject({ id: sourceId, gameId: "global" });
         const read = vi.fn(async () => page([id, other]));
         const save = vi.fn();
         const result = await reviewEndfieldVideos({ read, save, story: async () => [
@@ -21,8 +25,26 @@ describe("Managed story videos", () => {
         ] }, new Date(), "incremental", sources[0]);
         expect(result.gameId).toBe("global");
         expect(result.videos.map(video => video.matched)).toEqual([true, true]);
-        expect(read).toHaveBeenCalledExactlyOnceWith(`${sources[0].url}/videos`, { mode: "incremental", knownVideoIds: [] });
+        expect(read).toHaveBeenCalledWith(`${sources[0].url}/videos`, { mode: "incremental", knownVideoIds: [] });
+        expect(read).toHaveBeenCalledTimes(sourceId === "variety-gachahubs" ? 2 : 1);
         expect(save).toHaveBeenCalledExactlyOnceWith(result);
+    });
+    it("includes Shorts only for GachaHubs, excludes live content, and upgrades old history coverage", async () => {
+        const source = YOUTUBE_STORY_SOURCES.find(source => source.id === "variety-gachahubs")!;
+        const short = "shorts12345", live = "livestream1";
+        const previous: YouTubeStoryReview = { gameId: "global", sourceUrl: source.url, scannedAt: "2026-12-03", fullHistoryScannedAt: "2026-12-03", coverage: "full-history", contentPolicy: "videos-only", comparisonPerformed: true, listingVideoIds: { videos: [id] }, videos: [{ videoId: id, title: "Video", url: `https://youtube.com/watch?v=${id}`, firstSeenAt: "2026-12-03", matched: false }] };
+        expect(videosOnlyReview(previous).fullHistoryScannedAt).toBeUndefined();
+        const read = vi.fn(async (url: string) => ({ ...page([id]), youtubeListing: { mode: "full" as const, reachedEnd: true, stoppedAtKnown: false }, links: url.endsWith("/shorts") ? [
+            { url: `https://youtube.com/shorts/${short}`, title: "Short", text: "" },
+            { url: `https://youtube.com/live/${live}`, title: "Live", text: "" },
+        ] : page([id]).links }));
+        const result = await reviewEndfieldVideos({ read, previous: async () => previous, story: async () => ({ url: `https://youtu.be/${short}` }) }, new Date("2026-12-04"), "full", source);
+        expect(result.videos.map(video => video.videoId)).toEqual([id, short]);
+        expect(result.videos[1].matched).toBe(true);
+        expect(result.contentPolicy).toBe("videos-and-shorts");
+        expect(result.listingVideoIds?.["shorts"]).toEqual([short]);
+        expect(videosOnlyReview(result)).toEqual(result);
+        expect(videosOnlyReview({ ...result, sourceUrl: ENDFIELD_CHANNEL }).videos.map(video => video.videoId)).toEqual([id]);
     });
     it("keeps ignored uploads out of review on subsequent scans without losing checkpoints", async () => {
         const ignored = "dVGsEeKX1BI";

@@ -2221,11 +2221,11 @@
       "completedDefinitionHash": null
     },
     "AR-LNT-008": {
-      "completed": false,
+      "completed": true,
       "notes": "",
-      "completedAt": null,
+      "completedAt": "2026-12-04",
       "initialBaseline": false,
-      "completedDefinitionHash": null
+      "completedDefinitionHash": "afd132da41406950f114ce2c4a311b912c85fa2216adb5d4943feac59ac51f73"
     },
     "AR-LNT-009": {
       "completed": false,

@@ -51,12 +51,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://endfield.wiki.gg/wiki/Findings",
-          "system": "wiki-gg",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://endfield.wiki.gg/wiki/Nexus_Files",
           "system": "wiki-gg",
           "kind": "page",
@@ -108,12 +102,6 @@
           ]
         },
         {
-          "url": "https://game8.co/games/Arknights-Endfield/archives/526121",
-          "system": "game8",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://www.youtube.com/@PSTStory",
           "system": "youtube",
           "kind": "channel",
@@ -121,18 +109,6 @@
         },
         {
           "url": "https://www.youtube.com/channel/UCL3RH8BPmvG0ezobgz1zACQ",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://www.youtube.com/@GachaGamerYouTube",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://www.youtube.com/@GachaHubs",
           "system": "youtube",
           "kind": "channel",
           "verificationStatus": "unverified"

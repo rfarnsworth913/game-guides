@@ -41,7 +41,7 @@ Split shared definitions from personal instances | Character, equipment, invento
 Name canonical material and inventory contracts | Stable material definitions, quantities, currencies, categories and recipes have explicit types; legacy Entry projections are documented as adapters.
 Name weapon and equipment definition and instance contracts | Shared weapon/equipment types reuse existing EquipmentDefinition and owned-copy identities while allowing game-specific progression rules.
 Normalize character definition and collection contracts | Shared identity, attributes, artwork and skills are distinct from ownership, current/target progression and equipment assignments.
-Normalize event definition and occurrence contracts | Shared event identity, a repeating occurrence, schedule metadata and personal completion are distinct types with non-overlapping responsibilities.
+Normalize event definition and occurrence contracts | Separate broad type, configurable subtype, recurrence, availability and retention. Distinguish shared definitions, cycles, reset clocks and personal assignments. Replace the legacy barrel-exported Event through a reversible adapter. Reuse canonical content groups and rows.
 Normalize quest group route and completion contracts | Row, header and route IDs, requirements, progression roles and optional completion fields retain existing saved identifiers.
 Normalize team plan farming and dashboard contracts | Each model explicitly distinguishes editable data, account goals and derived projections; computed shortages/progress are not new authoritative quantities.
 Validate account revision and conflict response contracts | Request/response types include revision semantics and recoverable conflicts without accepting user-supplied ownership as authority.
@@ -77,15 +77,15 @@ GATE review every parser file and script | All assigned parser/config/Docker/tes
 `);
 
 section('application','AR-EVT','05 - Events Management',60,
-    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/event-schedule.type.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
+    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/events.constants.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/lib/types/event-schedule.type.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
 Map event definitions occurrences and story references | A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
-Centralize date precision and server-day semantics | UTC instants, date-only periods, local views and game resets are distinguished; tests cover DST and inclusive/exclusive boundaries.
-Unify event classification and source normalization | File: links, banner/event aliases and punctuation differences reconcile deterministically while distinct occurrences remain separate.
+Centralize date precision and server-day semantics | Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates. Document current 23:59 date-only display behavior. Test DST, server offsets and inclusive boundaries. Renaming EventSchedule must preserve serialized metadata.
+Unify event classification and source normalization | Choose one canonical enum authority for stable classifications. Map per-game and per-source labels without guessing unknown subtypes. Keep recurrence and deletion policy independent. Preserve ZZZ aliases and distinct event occurrences.
 Make balanced scheduling a shared pure service | Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
 Stabilize completion updates and conflict recovery | Checking one item preserves other rows, schedule assignments and component identity; concurrent account writes recover without retry loops.
 Normalize filter and calendar preference persistence | Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
 Separate event view models from account write models | Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
-Harden event reconciliation migrations | Duplicate-cleanup migrations preserve canonical IDs, history, story links, account completion and a reversible alias map.
+Harden event reconciliation migrations | Back up event definitions, occurrences and referenced progress before migration. Preserve canonical IDs, aliases and story links. Prune only eligible expired parser-managed occurrences after successful scans. Default to retaining definitions and history.
 Consolidate event tests and browser scenarios | Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
 GATE review every events-management file | All assigned shared/backend/frontend event files have owners and evidence; current regression suites and calendar browser checks pass.
 `);
@@ -163,12 +163,12 @@ GATE rebuild the whole application from a clean checkout | npm ci, lint, full te
 section('parsers','DP-CON','01 - Ingestion contracts and source capabilities',51,
     ['projects/data-parser/src/sync','projects/data-parser/config','projects/data-parser/src/services','projects/lib/types'],['AR-PAR-010'],`
 Record the active eight-game parser baseline | Source inspection records runner, profiles, version/events/recurrence commands and legacy separation; historical live reports remain dated evidence, not current success claims.
-Create a game by capability coverage matrix | Every configuration gets version, recurrence, materials, weapons, equipment, characters, event details and delta statuses: supported/partial/unsupported/not applicable.
+Create a game by capability coverage matrix | Record version, recurrence, materials, weapons, equipment, characters, collectibles, video discovery, event details and delta support. Distinguish captured evidence, URL comparison and approved imports. Scope variety channels globally without duplicating scans per game.
 Define canonical ingest records and provenance | Imported candidates carry game ID, source ID/URL, region/language, fetched time, source revision and transformation version outside personal progress.
 Define stable external-to-canonical ID mapping | Renames, punctuation changes, aliases and localized titles resolve to stable identities instead of generating new records on each scrape.
 Define per-field import ownership and editor locks | Source-owned, manually curated and derived fields have explicit merge precedence; parser reruns preserve editor overrides.
 Define run manifests and reviewable change sets | Dry runs produce adds, updates, unchanged, unresolved and retirement candidates with counts, reasons and affected references.
-Version source schemas and extraction fixtures | Layout changes invalidate specific adapters; replaying a versioned fixture can reproduce its report without live navigation.
+Version source schemas and extraction fixtures | Retain dated raw captures and fixture schemas. Test wiki headings, anchored zones, collectible list links and Game8 chapter headers. Missing sections or pagination failures must retain successful checkpoints. Exclude configured reference sections.
 Add selective capability CLI and validation | Commands can target games/capabilities and validate config before network or DB access; unsupported selections fail clearly.
 Extend runtime validation and storage adapters | Schema validation rejects malformed candidates and imports through canonical game contracts rather than unknown arrays.
 GATE prove additive import isolation | Fixture and disposable-DB runs show idempotence, no personal writes, preservation of unrelated fields and safe rollback manifests for each capability.
@@ -234,7 +234,7 @@ section('parsers','DP-EVD','06 - Detailed events and recurring activities',120,
     ['projects/data-parser/src/sync/source-adapters.ts','projects/data-parser/src/sync/extract.ts','projects/data-parser/src/sync/event-dates.spec.ts','projects/common/events'],['DP-CHR-010','AR-EVT-010'],`
 Inventory event details required by current consumers | The matrix lists calendar/story/dashboard fields, known source coverage and deliberately unsupported reward/objective systems.
 Extract event summaries artwork and source references | Details enrich a shared event definition rather than generating duplicate story/calendar records.
-Extract objectives stages and progression units | Stable objective IDs, maxima, optional flags and stage links retain prior account progress where source ordering changes.
+Extract objectives stages and progression units | Reuse standard content groups and rows for event objectives. Preserve row, header and route identities across reordered source lists. Keep shared objectives separate from personal completion. Test partial and optional objectives.
 Extract access requirements and related quests | Searchable canonical references are resolved when possible; plain-text conditions remain valid and uncertainty is explicit.
 Extract rewards and participation metadata where supported | Reward quantities, eligibility and units are validated independently of owned inventory or claimed status.
 Separate announced unknown and withdrawn dates | Unpublished dates are not invented; missing rows are reported and do not erase existing events.
@@ -245,15 +245,15 @@ GATE validate two-month recurrence and dynamic coverage | A fixed-clock expectat
 `);
 
 section('parsers','DP-DEL','07 - Content deltas and safe publication',130,
-    ['projects/data-parser/src/sync','projects/data-parser/src/services/data-service.ts','projects/middleware/src/modules/documents','projects/middleware/scripts/migrations'],['DP-EVD-010'],`
-Define content snapshot and delta identity | Source/capability/schema versions and deterministic hashes define a comparable snapshot without personal data.
-Generate field-level additions updates and unchanged sets | Ordered canonical comparisons ignore fetch timestamps and report meaningful changed fields and provenance.
-Represent missing source records as retirement candidates | Absence, failure, pagination gaps and blocked sources never trigger automatic destructive clearing.
-Provide a review and apply workflow | Dry-run manifests can be approved by checksum and applied to the same base revision; stale manifests are rejected.
+    ['projects/data-parser/src/sync','projects/data-parser/sources','projects/data-parser/src/services/data-service.ts','projects/lib/types/content-review.type.ts','projects/lib/types/collectibles.type.ts','projects/lib/constants/story-video-sources.constants.ts','projects/lib/constants/story-video-exclusions.constants.ts','projects/lib/constants/story-page-sources.constants.ts','projects/common/quests','projects/middleware/src/modules/content-review','projects/guides-app/src/app/features/global/content-review','projects/middleware/src/modules/documents','projects/middleware/scripts/migrations'],['DP-EVD-010'],`
+Define content snapshot and delta identity | Inventory the existing discovery registry, managed source registries and review collections. Separate captures, comparisons and approved deltas. Record source scope, extraction version and identity rules without personal data. Historical scan counts are dated evidence.
+Generate field-level additions updates and unchanged sets | Build true field-level deltas beyond the existing missing-URL comparisons. Preserve wiki zone fragments and distinct Findings fragments where configured. Compare Game8 mission and chapter URLs without profile/navigation links. Do not infer cross-wiki equivalence from titles.
+Represent missing source records as retirement candidates | Never clear catalog content because a source is absent, blocked or partially paginated. Keep YouTube Videos-only exclusions and ignored-video decisions. Scan patch-gated collectibles only after confirmed releases. Retain unmapped and unlinked evidence for review.
+Provide a review and apply workflow | Extend the existing editor-only global Content Review screen. Add explicit game assignment, ignore, restore and approve actions. Persist decisions across weekly rescans. Require checksum and base-revision validation before imports. A source promotion is not a catalog import.
 Preserve editor overrides and merge conflicts | Locked/manual fields survive; competing source/editor updates create reviewable conflicts instead of last-writer-wins overwrites.
 Link patch changes to affected content and plans | Impact reports enumerate shared references and derived calculations while preserving user quantities and completion.
 Store bounded delta history and rollback metadata | Applied run IDs, old/new values and schema versions support audited recovery with explicit retention limits.
-Add atomic or resumable import batches | Failures cannot leave a partially applied capability silently successful; retry/resume semantics are tested.
+Add atomic or resumable import batches | Preserve channel-specific incremental and full-history checkpoints. Bound history jobs and retain completed captures for recovery. Test interruption before save, partial imports and retry idempotence. Promote raw sources only after saved comparisons are verified.
 Test identical stale conflicting and interrupted deltas | Fixtures and disposable DB checks prove no-op reruns, revision failures and safe recovery without duplicate records.
 GATE export a shared-data-only release package | A manifest, schema version, record counts and asset checksums can be consumed by NAS-to-remote publication without account collections.
 `);

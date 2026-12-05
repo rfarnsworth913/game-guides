@@ -204,7 +204,7 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     const outputs = new Map();
     const snapshot=gitSnapshot(root);
     const files=inventory(root);
-    const expected=['README.md','progress.json','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
+    const expected=['README.md','progress.json','full-task-list.md','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
     for(const name of expected) {
         const path=`${outputDirectory}/${name}`;
         if(!files.some(file=>file.path===path)) files.push({path,bytes:0,mtime:0,...classify(path),symlink:false});
@@ -227,6 +227,23 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     outputs.set('documentation-migration.md',renderMigrationMap(references,root));
     for(const source of references.sources.filter(source=>source.path.endsWith('.csv'))) outputs.set('reference-data/'+source.path.split('/').at(-1),source.content);
     outputs.set('progress.json',json(state));
+    outputs.set('full-task-list.md', [
+        '# Full task checklist', '',
+        `Generated ${date}. **${tasks.length} tasks; ${tasks.filter(task => state.tasks[task.id].completed).length} completed; ${tasks.filter(task => !state.tasks[task.id].completed).length} unfinished.**`, '',
+        'This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.', '',
+        ...tasks.flatMap((task, index) => {
+            const record = state.tasks[task.id];
+            const master = documents.find(doc => doc.id === task.document).file;
+            return [
+                `- [${record.completed ? 'x' : ' '}] **[${task.id}] ${task.title}**`,
+                `  - Sequence: ${index + 1}. Priority: p${task.priority}.`,
+                `  - After: ${task.after.join(', ') || 'Start here'}.`,
+                `  - Master and individual files: [${task.phase}](${master}#files-${task.section.toLowerCase()}).`,
+                ...actionsFor(task).map(action => `  - ${action}`),
+                ...(record.completed ? [`  - Completion recorded: ${record.completedAt}. See the master for evidence.`] : []), '',
+            ];
+        }),
+    ].join('\n'));
     outputs.set('active-250.md',[
         '# Combined active work queue','',`Generated ${date}. **${activeTasks.length} unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.`,
         '', 'Read in queue order. After/dependency IDs are instructions, not enforced Todoist dependencies. Complete/check evidence in the owning master, then regenerate. This file is a generated view; edits here are not a source of completion state.', '',
@@ -395,6 +412,7 @@ Repeat flags for multiple IDs. Definition changes under completed tasks are flag
 
 - Upload [active-250-todoist.csv](active-250-todoist.csv) into an empty project.
 - Use [active-250.md](active-250.md) to inspect execution order and file-list links.
+- Use [full-task-list.md](full-task-list.md) for the complete checklist, including completed tasks and work outside the active batch.
 - The batch contains at most 250 unfinished tasks across all four masters.
 - Dependencies are descriptive. Todoist does not enforce them through this CSV.
 - Copy completed IDs and evidence back to the masters before regeneration.

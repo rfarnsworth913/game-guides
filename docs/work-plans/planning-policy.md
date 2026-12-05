@@ -1,6 +1,6 @@
 # Planning policy and accepted baseline
 
-Updated 2026-11-29. Checkout: dev @ 09633bde9828f71d6bd8671723457f634aa1b39b.
+Updated 2026-12-04. Checkout: dev @ a0418d56eae0b67312423f9b85fb352e0b3ad535.
 
 ## Execution order
 
@@ -28,9 +28,10 @@ All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010.
 | ai | 53acebd | origin/ai | [behind 13] |
 | ai-test | 53acebd | origin/ai-test | - |
 | backup/ai-before-pipeline-20261019 | 53acebd | origin/ai-test | - |
-| backup/dev-before-pipeline-20261019 | bbba64e | origin/dev | [behind 94] |
+| backup/dev-before-pipeline-20261019 | bbba64e | origin/dev | [behind 124] |
 | backup/main-before-pipeline-20261019 | 737a0a1 | origin/main | [behind 114] |
-| dev | 09633bd | origin/dev | [ahead 25] |
+| delta-manager | e5b5370 | origin/delta-manager | - |
+| dev | a0418d5 | origin/dev | - |
 | main | b7e49bf | origin/main | [ahead 7] |
 | master | 9070581 | origin/master | - |
 | setup/ci-review | c93e9a3 | origin/setup/ci-review | [gone] |
@@ -41,13 +42,15 @@ All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010.
 | origin | d20adb6 | - | - |
 | origin/ai | 716189d | - | - |
 | origin/ai-test | 53acebd | - | - |
+| origin/delta-manager | e5b5370 | - | - |
 | origin/dependabot/github_actions/actions-c1b28bbcaa | e08be0a | - | - |
 | origin/dependabot/npm_and_yarn/angular-eslint/eslint-plugin-22.8.0 | a0ed6b2 | - | - |
 | origin/dependabot/npm_and_yarn/angular-fa15ab1621 | aa51ccb | - | - |
 | origin/dependabot/npm_and_yarn/bootstrap-5.3.9 | f133a10 | - | - |
 | origin/dependabot/npm_and_yarn/rxjs-7.8.2 | db16ca5 | - | - |
+| origin/dependabot/npm_and_yarn/vitest-42f2e69636 | 78fcec0 | - | - |
 | origin/dependabot/npm_and_yarn/vitest-a1640b2dbb | 745ae4c | - | - |
-| origin/dev | f19477d | - | - |
+| origin/dev | a0418d5 | - | - |
 | origin/main | d20adb6 | - | - |
 | origin/master | 9070581 | - | - |
 

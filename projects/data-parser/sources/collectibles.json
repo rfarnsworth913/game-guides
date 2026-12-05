@@ -13,6 +13,27 @@
             "sectionHeading": "List of Audio Records",
             "updatePolicy": "released-patch",
             "matchBy": "url"
+        },
+        {
+            "id": "endfield-findings",
+            "gameId": "endfield",
+            "url": "https://endfield.wiki.gg/wiki/Findings",
+            "description": "Endfield collectible Findings",
+            "category": {
+                "id": "findings",
+                "name": "Findings",
+                "description": "E-Files, Manuscripts and Peculiars"
+            },
+            "sectionHeading": "List of Findings",
+            "sectionHeadings": [
+                "E-Files",
+                "Manuscripts",
+                "Peculiars"
+            ],
+            "listOnly": true,
+            "preserveFragments": true,
+            "updatePolicy": "released-patch",
+            "matchBy": "url"
         }
     ]
 }

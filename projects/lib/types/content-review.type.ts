@@ -49,7 +49,7 @@ export type YouTubeStoryReview = {
     fullHistoryScannedAt?: string;
     previousScanAt?: string;
     listingVideoIds?: Record<string, Array<string>>;
-    contentPolicy?: "videos-only";
+    contentPolicy?: "videos-only" | "videos-and-shorts";
     comparisonPerformed: boolean;
     videos: Array<{ videoId: string; title: string; url: string; firstSeenAt: string; matched: boolean | null }>;
 };

@@ -20,8 +20,8 @@ export type Cell = { text: string; links: Array<Link> };
 export type YouTubeListingScan = { mode: "incremental" | "full"; knownVideoIds: Array<string> };
 export type SourcePage = { url: string; title: string; text: string; links: Array<Link>;
     youtubeListing?: { mode: "incremental" | "full"; reachedEnd: boolean; stoppedAtKnown: boolean };
-    sections?: Array<{heading: string; level?: number; anchor?: string; text: string; links: Array<Link>; unlinkedTitles?: Array<string>}>; tables: Array<{
-    heading: string; headers: Array<string>; rows: Array<Array<Cell>>; periods?: Array<string>;
+    sections?: Array<{heading: string; level?: number; anchor?: string; text: string; links: Array<Link>; listLinks?: Array<Link>; unlinkedTitles?: Array<string>}>; tables: Array<{
+    heading: string; headers: Array<string>; rows: Array<Array<Cell>>; periods?: Array<string>; headerLinks?: Array<Link>;
 }> };
 export type SkippedRow = {title: string; period: string; reason: string};
 export type SourceOutcome = { id: string; url: string; status: "ok" | "failed"; count: number; error?: string; skipped?: Array<SkippedRow> };

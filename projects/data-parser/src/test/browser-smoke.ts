@@ -29,8 +29,9 @@ const server = createServer((request, response) => {
       <h2><a href="/campaign">Current campaign (US)</a></h2><p>Duration: November 20, 2026 ~ December 3, 2026 PST</p>
       <h2>Past campaign (US)</h2><p>Duration: June 12, 2026 ~ July 2, 2026 PDT</p>
       <h2>Stage inventory</h2><div><b><span class="redlink-removed">Unlinked stage</span></b></div>
+      <h2>Mission headers</h2><table><tr><th colspan="2"><a href="/chapter">Chapter title</a></th></tr><tr><td><a href="/mission">Mission</a></td><td>Other</td></tr></table>
       <h2><span class="mw-headline" id="Zones">Zones</span></h2>
-      <h3><span class="mw-headline" id="Zone_1">Zone 1</span></h3><p>Zone details</p>
+      <h3><span class="mw-headline" id="Zone_1">Zone 1</span></h3><p>Zone details <a href="/not-a-list">Navigation</a></p><ul><li><a href="/collectible">A collectible</a></li></ul>
       </main>`);
 });
 await new Promise<void>((resolve) => { server.listen(0, "127.0.0.1", resolve); });
@@ -46,9 +47,11 @@ try {
     assert.deepEqual(page.sections?.find(section => section.heading === "Version History")?.links.map(link => link.url), [`${origin}/version`],
         "Section extraction includes following body links but excludes the next section.");
     assert.deepEqual(page.sections?.find(section => section.heading === "Stage inventory")?.unlinkedTitles, ["Unlinked stage"]);
+    assert.deepEqual(page.tables.find(table => table.heading === "Mission headers")?.headerLinks?.map(link => link.url), [`${origin}/chapter`]);
     assert.equal(page.sections?.find(section => section.heading === "Zones")?.level, 2);
     assert.equal(page.sections?.find(section => section.heading === "Zone 1")?.level, 3);
     assert.equal(page.sections?.find(section => section.heading === "Zone 1")?.anchor, "Zone_1");
+    assert.deepEqual(page.sections?.find(section => section.heading === "Zone 1")?.listLinks?.map(link => link.url), [`${origin}/collectible`]);
     const now = new Date("2026-11-21T18:00:00Z");
     assert.equal(extractVersion(page, now).title, "Current version");
     const { events } = extractEvents({...page, tables: page.tables.slice(0, 2)}, "Events", now);

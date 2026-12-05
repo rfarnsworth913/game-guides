@@ -10,6 +10,29 @@ const link = { text: "A Recording", title: "", url: "https://endfield.wiki.gg/wi
 const page: SourcePage = { url: source.url, title: "Audio Records", text: "", tables: [], links: [{ ...link, text: "Navigation" }],
     sections: [{ heading: source.sectionHeading, text: "", links: [link, { ...link, url: link.url + "#section" }, { ...link, url: "bad-url" }, { ...link, url: "https://other.test/wiki/Noise" }, { ...link, url: "https://endfield.wiki.gg/wiki/File:Noise" }] }] };
 describe("patch-triggered collectible review", () => {
+    it("scans all Findings lists once per patch, retaining distinct anchored entries and excluding navigation", async () => {
+        const findings = (await collectibleSources()).find(source => source.id === "endfield-findings")!;
+        const article = "https://endfield.wiki.gg/wiki/Yvonne%27s_Message";
+        const first = { ...link, text: "Yvonne's Message", url: article };
+        const second = { ...first, url: article + "#Note_2-0" };
+        const sections = findings.sectionHeadings!.map((heading, index) => ({ heading, text: "", links: [{ ...link, text: "Navigation" }],
+            listLinks: index === 0 ? [first, second, second, { ...first, url: "https://endfield.wiki.gg/wiki/File%3ANoise.png" }]
+                : [{ ...link, text: heading, url: link.url + "_" + index }],
+        }));
+        const read = vi.fn(async () => ({ ...page, sections }));
+        const catalog = async () => [{ ...findings.category, collectibles: [{ id: "existing", name: first.text, url: article + "?tracking=true" }] }];
+        const result = await reviewCollectibles(findings, version, now, { read, catalog });
+        expect(result.review.items).toHaveLength(4);
+        expect(result.review.items.slice(0, 2).map(item => item.matched)).toEqual([true, false]);
+        expect(new Set(result.review.items.map(item => item.id)).size).toBe(4);
+        expect(result.review.items.some(item => item.name === "Navigation")).toBe(false);
+        const secondRun = await reviewCollectibles(findings, version, now, { read, previous: async () => result.review, catalog });
+        expect(secondRun.fetched).toBe(false);
+        expect(read).toHaveBeenCalledOnce();
+        const save = vi.fn();
+        await expect(reviewCollectibles(findings, version, now, { read: async () => ({ ...page, sections: sections.slice(0, 2) }), catalog, save })).rejects.toThrow("Peculiars");
+        expect(save).not.toHaveBeenCalled();
+    });
     it("loads configurable categories without a category enum", async () => {
         expect((await collectibleSources())[0].category.name).toBe("Audio Logs");
     });

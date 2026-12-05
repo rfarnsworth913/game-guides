@@ -16,6 +16,26 @@ const page: SourcePage = { url: source.url, title: "Echoes of War", text: "", ta
         { heading: "Gallery", text: "", links: [{ ...stage, url: "https://endfield.wiki.gg/wiki/Gameplay_Intro" }] },
     ] };
 describe("weekly story stage inventory", () => {
+    it("compares Game8 mission rows and chapter headers while excluding operator profiles and unrelated guides", async () => {
+        const source = STORY_PAGE_SOURCES.find(source => source.id === "endfield-game8-missions")!;
+        const article = (id: number, text: string) => ({ text, title: text, url: `https://game8.co/games/Arknights-Endfield/archives/${id}` });
+        const chapter = article(604621, "Prologue"), mission = article(604567, "Cold Start"), operator = article(523665, "Laevatain"), story = article(575165, "Ashen Past");
+        const capture: SourcePage = { url: source.url, title: "Missions", text: "", links: [], tables: [
+            { heading: "All Main Mission Chapters and Processes", headers: [], headerLinks: [chapter], rows: [[{ text: mission.text, links: [mission, { ...mission, url: mission.url + "#notes" }] }]] },
+            { heading: "All Operator Side Missions", headers: ["Operator", "Narrative Event & Date"], rows: [[{ text: operator.text, links: [operator] }, { text: story.text, links: [story] }]] },
+            { heading: "Related Guides", headers: [], rows: [[{ text: "Other", links: [article(123456, "Other")] }]] },
+        ] };
+        const save = vi.fn();
+        const result = await reviewStorySource(source, new Date(), { read: async () => capture, story: async () => ({
+            group: { contentUrl: chapter.url + "/?utm_source=test" }, notes: `[mission](${mission.url}#steps)`,
+        }), save });
+        expect(result.items.map(item => item.title)).toEqual(["Prologue", "Cold Start", "Ashen Past"]);
+        expect(result.items.map(item => item.matched)).toEqual([true, true, false]);
+        expect(save).toHaveBeenCalledExactlyOnceWith(result);
+        const failureSave = vi.fn();
+        await expect(reviewStorySource(source, new Date(), { read: async () => ({ ...capture, tables: capture.tables.slice(0, 1) }), save: failureSave })).rejects.toThrow("Required mission table");
+        expect(failureSave).not.toHaveBeenCalled();
+    });
     it("inventories only Zones child headings and matches their distinct anchor URLs", async () => {
         const zones = STORY_PAGE_SOURCES.find(source => source.id === "endfield-etchspace-salvage-zones")!;
         const capture: SourcePage = { url: zones.url, title: "Etchspace Salvage", text: "", tables: [], links: [], sections: [
