@@ -188,7 +188,7 @@
                 </h2>
                 <button [disabled]="imageUploads.busy()" (click)="editor = null" aria-label="Close editor">×</button>
             </div>
-            <form (ngSubmit)="save()">
+            <form #editorForm="ngForm" (ngSubmit)="save()">
                 <label
                     >Name<input
                         name="name"
@@ -233,14 +233,55 @@
                     /></label>
                 }
                 @if (e.kind === 'events') {
-                    <label>Event type<select ggSelect name="eventType" [(ngModel)]="e.eventType">
-                        <option value="">Other</option>
-                        @for (type of eventTypes; track type) { <option [value]="type">{{ type }}</option> }
-                    </select></label>
-                    <div class="form-grid">
-                        <label>Start date<input name="startDate" type="date" [(ngModel)]="e.startDate" /></label>
-                        <label>End date<input name="endDate" type="date" [(ngModel)]="e.endDate" [min]="e.startDate ?? ''" /></label>
+                    @if (e.eventDefinition; as definition) {
+                        <div class="form-grid">
+                            <label>Event type<select ggSelect name="eventType" [(ngModel)]="definition.classification.type">
+                                @for (type of eventTypes; track type) { <option [value]="type">{{ type }}</option> }
+                            </select></label>
+                            <label>Sub-type<input name="eventSubType" [(ngModel)]="definition.classification.subType" maxlength="160" /></label>
+                            <label>Availability<select ggSelect name="eventAvailability" [(ngModel)]="definition.classification.availability">
+                                @for (value of eventAvailabilities; track value) { <option [value]="value">{{ value }}</option> }
+                            </select></label>
+                            <label>Recurrence<select ggSelect name="eventRecurrence" [ngModel]="definition.schedule.recurrence" (ngModelChange)="setEventRecurrence($event)">
+                                @for (value of eventRecurrences; track value) { <option [value]="value">{{ value }}</option> }
+                            </select></label>
+                        </div>
+                        @if (definition.schedule.recurrence === 'weekly' || definition.schedule.recurrence === 'weekly-linked') {
+                            <label>Reset weekday (0 = Sunday)<input name="resetWeekday" required type="number" min="0" max="6" step="1" [(ngModel)]="definition.schedule.resetDayOfWeek" /></label>
+                        }
+                        @if (definition.schedule.recurrence === 'monthly') {
+                            <label>Reset day of month<input name="resetMonthday" required type="number" min="1" max="31" step="1" [(ngModel)]="definition.schedule.resetDayOfMonth" /></label>
+                        }
+                        @if (definition.schedule.recurrence === 'weekly-linked') {
+                            <label>Linked weekly event<select ggSelect name="linkedWeeklyEvent" required [(ngModel)]="definition.linkedEventId">
+                                <option [ngValue]="undefined">Select an event...</option>
+                                @for (target of eventLinkOptions(); track target.id) { <option [value]="target.id">{{ target.name }}</option> }
+                            </select></label>
+                            <small>Both activities must share the same weekly reset and occurrence dates. Completing either completes both for that week.</small>
+                        }
+                        @if (definition.schedule.recurrence !== 'none') {
+                            @if (definition.schedule.recurrence === 'custom') {
+                                <label class="check"><input name="useResetClock" type="checkbox" [ngModel]="!!definition.schedule.resetClock" (ngModelChange)="setEventResetClock($event)" /> Use server clock for date boundaries</label>
+                            } @else {
+                                <p>Reset clock (required)</p>
+                                @if (!definition.schedule.resetClock) { <button type="button" (click)="setEventResetClock(true)">Configure reset clock</button> }
+                            }
+                            @if (definition.schedule.resetClock; as clock) {
+                                <div class="form-grid">
+                                    <label>Reset hour<input name="resetHour" required step="1" type="number" min="0" max="23" [(ngModel)]="clock.hour" /></label>
+                                    <label>Minute<input name="resetMinute" required step="1" type="number" min="0" max="59" [(ngModel)]="clock.minute" /></label>
+                                    <label>Second<input name="resetSecond" required step="1" type="number" min="0" max="59" [(ngModel)]="clock.second" /></label>
+                                    <label>UTC offset (minutes)<input name="resetOffset" required step="1" type="number" min="-840" max="840" [(ngModel)]="clock.utcOffset" /></label>
+                                </div>
+                            }
+                        }
+                        @if (definition.schedule.recurrence === 'custom') {<small>Custom occurrences require explicit start and end dates. The parser or editor must update each occurrence; dates do not advance automatically.</small>}
+                    }
+                    @if (e.eventDefinition; as definition) {<div class="form-grid">
+                        <label>Start date<input name="startDate" [required]="definition.schedule.recurrence === 'custom'" type="date" [(ngModel)]="definition.schedule.startDate" /></label>
+                        <label>End date<input name="endDate" [required]="definition.schedule.recurrence === 'custom'" type="date" [(ngModel)]="definition.schedule.endDate" [min]="definition.schedule.startDate ?? ''" /></label>
                     </div>
+                    }
                     <label>Event URL<input name="eventUrl" type="url" [(ngModel)]="e.wikiUrl" placeholder="https://" /></label>
                 }
                 @if (e.kind === 'characters') {
@@ -357,12 +398,15 @@
                         placeholder="Build details, farming locations, or guide instructions…"
                     ></textarea>
                 </label>
+                @if (e.kind === 'events' && eventEditorIssues().length) {
+                    <ul class="error" role="alert">@for (issue of eventEditorIssues(); track issue) { <li>{{ issue }}</li> }</ul>
+                }
                 @if (formError) {
                     <p role="alert" class="error">{{ formError }}</p>
                 }
                 <div class="modal-actions">
                     <button type="button" [disabled]="imageUploads.busy()" (click)="editor = null">Cancel</button
-                    ><button type="submit" class="primary" [disabled]="imageUploads.busy()">Save changes</button>
+                    ><button type="submit" class="primary" [disabled]="imageUploads.busy() || editorForm.invalid || (e.kind === 'events' && eventEditorIssues().length > 0)">Save changes</button>
                 </div>
             </form>
         </section>

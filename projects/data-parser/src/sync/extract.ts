@@ -1,4 +1,6 @@
-import { EventType } from "@lib/enums";
+import { EventAvailability, EventType } from "@lib/enums/event-types.enum";
+import type { EventClassification } from "@lib/types/events.type";
+import { sourceEvent } from "./event-source";
 import type { Event, Version } from "@lib/types";
 import type { Link, SkippedRow, SourcePage } from "./types";
 
@@ -41,13 +43,13 @@ export function datesIn (text: string, year: number): Array<string> {
 }
 
 const articleLink = (links: Array<Link>): Link | undefined => links.find(link => (/^https?:\/\//).test(link.url) && link.text.trim() && !(/[?&]action=/i).test(link.url) && !(/(?:\/wiki\/|[?&]title=)(?:File|Image|Category|Special):/i).test(link.url));
-const classify = (text: string, source: string): EventType => {
-    if ((/\b(?:banners?|wishes|wish|warps?|summon(?:ing)?|channels?|procurement|boards?|arc research|limited.*(?:class character|class arc)|character rerun|arc rerun)\b/i).test(`${source} ${text}`)) { return EventType.Banner; }
-    if ((/battle pass|miliastra pass|circle bounty|voyage logs|arclight logs/i).test(text)) { return EventType.BattlePass; }
-    if ((/apocalyptic|pure fiction|forgotten hall|memory of chaos|anomaly arbitration|shiyu|deadly assault|tower of adversity|whimpering wastes|doubled pawns|endstate matrix|stygian onslaught/i).test(`${source} ${text}`)) { return EventType.EndGame; }
-    if ((/heated battle|forge realm|genius invokation|\bTCG\b/i).test(text)) {return EventType.TCG;}
-    if ((/web event|fan creation|fanart|community event/i).test(text)) { return EventType.Web; }
-    return EventType.Temporary;
+const classify = (text: string, source: string): EventClassification => {
+    if ((/\b(?:banners?|wishes|wish|warps?|summon(?:ing)?|channels?|procurement|boards?|arc research|limited.*(?:class character|class arc)|character rerun|arc rerun)\b/i).test(`${source} ${text}`)) { return { type: EventType.Banner, availability: EventAvailability.Limited }; }
+    if ((/battle pass|miliastra pass|circle bounty|voyage logs|arclight logs/i).test(text)) { return { type: EventType.BattlePass, availability: EventAvailability.Limited }; }
+    if ((/apocalyptic|pure fiction|forgotten hall|memory of chaos|anomaly arbitration|shiyu|deadly assault|tower of adversity|whimpering wastes|doubled pawns|endstate matrix|stygian onslaught/i).test(`${source} ${text}`)) { return { type: EventType.EndGame, availability: EventAvailability.Permanent }; }
+    if ((/heated battle|forge realm|genius invokation|\bTCG\b/i).test(text)) {return { type: EventType.Activity, availability: EventAvailability.Limited, subType: "tcg" };}
+    if ((/web event|fan creation|fanart|community event/i).test(text)) { return { type: EventType.Activity, availability: EventAvailability.Limited, subType: "web" }; }
+    return { type: EventType.Activity, availability: EventAvailability.Limited };
 };
 
 /** Selects the latest released version, never a future announcement or the first arbitrary link. */
@@ -79,7 +81,7 @@ export function extractVersion (page: SourcePage, now: Date): Version {
 export type EventExtraction = { events: Array<Event>; undated: number; recognizedTables: number; skipped?: Array<SkippedRow> };
 
 /** FGO's ongoing US events are heading cards, not the historical tables below them. */
-export function extractFgoEvents(page: SourcePage, now: Date): EventExtraction {
+export function extractFgoEvents(page: SourcePage, now: Date, game = "fgo"): EventExtraction {
     const result: EventExtraction = {events: [], undated: 0, recognizedTables: 0};
     for (const section of page.sections ?? []) {
         const period = section.text.split("\n").find(line => (/^\s*Duration\s*:/i).test(line));
@@ -91,13 +93,13 @@ export function extractFgoEvents(page: SourcePage, now: Date): EventExtraction {
             result.undated++; (result.skipped ??= []).push({title, period, reason: "Missing or invalid start/end dates"});continue;
         }
         if (dates[1] < now.toISOString().slice(0, 10)) {continue;}
-        result.events.push({title, url: articleLink(section.links)?.url ?? page.url, startDate: dates[0], endDate: dates[1], eventType: classify(title, "Events")});
+        result.events.push(sourceEvent(game, title, articleLink(section.links)?.url ?? page.url, dates[0], dates[1], classify(title, "Events")));
     }
     return result;
 }
 
 /** IOP's banner history uses dated text cards, with separate CN and EN sections. */
-export function extractGf2Banners(page: SourcePage, now: Date): EventExtraction {
+export function extractGf2Banners(page: SourcePage, now: Date, game = "gf2"): EventExtraction {
     const result: EventExtraction = {events: [], undated: 0, recognizedTables: 0};
     const lines = page.text.split("\n").map(line => line.trim()).filter(Boolean);
     const english = lines.indexOf("EN");
@@ -123,17 +125,17 @@ export function extractGf2Banners(page: SourcePage, now: Date): EventExtraction 
         }
         if (dates[1] < now.toISOString().slice(0, 10)) {continue;}
         const name = (/Custom Procurement/i).test(details.join(" ")) ? "Custom Procurement" : `${dolls.split(",")[0]} Procurement`;
-        result.events.push({title: name, startDate: dates[0], endDate: dates[1], eventType: EventType.Banner, url: page.url});
+        result.events.push(sourceEvent(game, name, page.url, dates[0], dates[1], { type: EventType.Banner, availability: EventAvailability.Limited }));
     }
     return result;
 }
 /** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
-export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN"): EventExtraction {
+export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = ""): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
     const today = now.toISOString().slice(0, 10);
     const recognized = /\b(?:dates?|duration|period|window|schedule|starts?|ends?|starting|ending)\b/i;
     // Historical version windows can encompass several rotations. Prefer the published current cycle.
-    const hasCurrentCycle = classify('', source) === EventType.EndGame && page.tables.some(table =>
+    const hasCurrentCycle = classify('', source).type === EventType.EndGame && page.tables.some(table =>
         !(/\bhistory\b/i).test(table.heading) && table.headers.some(header => recognized.test(header)) && table.rows.some(row => {
             const dates = datesIn(row.map(cell => cell.text).join(' '), now.getUTCFullYear());
             return dates.length >= 2 && dates[0] <= dates[1] && dates[1] >= today;
@@ -152,7 +154,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (serverIndex >= 0 && !new RegExp(`\\b(?:${server}|Global|Worldwide|All)\\b`, "i").test(row[serverIndex]?.text ?? "")) { continue; }
             const cell = row[titleIndex >= 0 ? titleIndex : 0];
             const link = articleLink(cell?.links ?? []);
-            let title = classify("", source) === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
+            let title = classify("", source).type === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
             // Broken wiki thumbnails can contribute a literal File: caption before
             // the real event title, even when the cell has no usable article link.
             title = title.replace(/^File:[\s\S]*?\.(?:png|webp|jpe?g|gif|svg)\s*/i, '').trim();
@@ -172,10 +174,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (dates[1] < today) { continue; }
             const banners = (/banners/i).test(source) ? (cell?.links.filter(item => articleLink([item])) ?? []) : [];
             for (const entry of banners.length ? banners : [{text: title, url: link?.url ?? page.url}]) {
-                result.events.push({
-                    title: entry.text, url: entry.url, startDate: dates[0], endDate: dates[1],
-                    eventType: classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source)
-                });
+                result.events.push(sourceEvent(game, entry.text, entry.url, dates[0], dates[1], classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source)));
             }
         }
     }
@@ -183,7 +182,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
 }
 
 /** Extracts published duration blocks in official patch notices (NTE and Steam publisher notes). */
-export function extractNoticeEvents (text: string, url: string, published: Date, now: Date): EventExtraction {
+export function extractNoticeEvents (text: string, url: string, published: Date, now: Date, game = "nte"): EventExtraction {
     if ((/^(?:server |asia.*?server )?maintenance notice/i).test(text.trim())) {
         return {events: [], undated: 0, recognizedTables: 0};
     }
@@ -206,7 +205,7 @@ export function extractNoticeEvents (text: string, url: string, published: Date,
             undated++; skipped.push({title, period: duration, reason: "Missing or invalid start/end dates"}); continue;
         }
         if (dates[1] < now.toISOString().slice(0, 10)) { continue; }
-        events.push({ title, url, startDate: dates[0], endDate: dates[1], eventType: classify(title, "Events") });
+        events.push(sourceEvent(game, title, url, dates[0], dates[1], classify(title, "Events")));
     }
     return { events, undated, recognizedTables: recognized, skipped };
 }

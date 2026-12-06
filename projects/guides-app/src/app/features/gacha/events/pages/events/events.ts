@@ -97,7 +97,7 @@ export class Events {
         (!this.selectedGame() || entry.game === this.selectedGame()) &&
         (this.status() === 'all' || (this.status() === 'active' ? eventStatus(entry, this.now()) === 'Active' : eventStatus(entry, this.now()) !== 'Ended')) &&
         entry.name.toLowerCase().includes(this.search().trim().toLowerCase()),
-    ).sort((a, b) => (eventDate(a.endDate, true, a.eventSchedule)?.getTime() ?? Infinity) - (eventDate(b.endDate, true, b.eventSchedule)?.getTime() ?? Infinity) || a.order - b.order || a.name.localeCompare(b.name)));
+    ).sort((a, b) => (eventDate(a.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) - (eventDate(b.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) || a.order - b.order || a.name.localeCompare(b.name)));
     readonly typeCandidates = computed(() => this.viewCandidates().filter(entry => this.inDisplayedRange(entry)));
     readonly scopedEvents = computed(() => this.viewCandidates().filter(entry => this.game()
         ? !this.type() || eventType(entry) === this.type()
@@ -148,7 +148,7 @@ export class Events {
     }));
     readonly dayEvents = computed(() => this.days().find(day => day.key === this.selectedDay())?.events ?? []);
     readonly pinnedEvents = computed(() => this.entries().filter(entry => !!this.manualPins()[balanceKey(entry)]));
-    readonly undated = computed(() => this.filtered().filter(entry => !eventDate(entry.startDate, false, entry.eventSchedule) && !eventDate(entry.endDate, true, entry.eventSchedule)));
+    readonly undated = computed(() => this.filtered().filter(entry => !eventDate(entry.eventDefinition?.schedule.startDate, false) && !eventDate(entry.eventDefinition?.schedule.endDate, true)));
     readonly weeks = computed(() => Array.from({ length: 6 }, (_, index) => this.days().slice(index * 7, index * 7 + 7)));
     readonly monthLabel = computed(() => this.month().toLocaleDateString([], { month: 'long', year: 'numeric' }));
     readonly busy = computed(() => this.inFlight() || this.store.saving() || this.store.loading() || !this.store.initialized());
@@ -240,7 +240,7 @@ export class Events {
         // An empty array means All in the existing filter contract; use a sentinel for None.
         this.selectedGroups.set(next.length === this.types().length ? [] : next.length ? next : ['__none__']);
     }
-    deadlineTime(entry: Entry): number {return (eventStatus(entry, this.now()) === 'Upcoming' ? eventDate(entry.startDate, false, entry.eventSchedule) : eventDate(entry.endDate, true, entry.eventSchedule))?.getTime() ?? Infinity;}
+    deadlineTime(entry: Entry): number {return (eventStatus(entry, this.now()) === 'Upcoming' ? eventDate(entry.eventDefinition?.schedule.startDate, false) : eventDate(entry.eventDefinition?.schedule.endDate, true))?.getTime() ?? Infinity;}
     deadlineLabel(entry: Entry): string {
         const label = this.availability(entry);
         return ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(eventType(entry)) ? label.replace('Ends in', 'Resets in') : label;
@@ -263,14 +263,14 @@ export class Events {
     availability(entry: Entry): string {
         const status = eventStatus(entry, this.now());
         if (status === 'Undated') {return 'Unknown availability';}
-        if (status === 'Ended') {return 'Ended ' + (eventDate(entry.endDate, false, entry.eventSchedule)?.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) ?? '');}
-        return eventDate(entry.endDate, true, entry.eventSchedule) ? this.timing(entry).label : status === 'Upcoming' ? this.timing(entry).label : 'No end date';
+        if (status === 'Ended') {return 'Ended ' + (eventDate(entry.eventDefinition?.schedule.endDate, false)?.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) ?? '');}
+        return eventDate(entry.eventDefinition?.schedule.endDate, true) ? this.timing(entry).label : status === 'Upcoming' ? this.timing(entry).label : 'No end date';
     }
     gameColor(id: string): string {return this.games().find(game => game.gameId === id)?.color || 'var(--muted)';}
     tooltip(entry: Entry): string {
         const progress = this.progress(entry);
         return [entry.name, this.gameName(entry.game), this.plannedDate(entry) ? 'Suggested: ' + this.plannedDateLabel(entry) : 'Dates: ' + this.dateRange(entry),
-            'Deadline: ' + (entry.endDate || 'Not specified'), progress.total ? `${progress.completed} / ${progress.total} required objectives` : entry.completed ? 'Completed' : 'Incomplete',
+            'Deadline: ' + (entry.eventDefinition?.schedule.endDate || 'Not specified'), progress.total ? `${progress.completed} / ${progress.total} required objectives` : entry.completed ? 'Completed' : 'Incomplete',
             ...(progress.optionalTotal ? [`${progress.optionalCompleted} / ${progress.optionalTotal} optional objectives`] : [])].join('\n');
     }
     pinInput(entry: Entry): string {return (this.pinDrafts()[balanceKey(entry)] ?? this.manualPins()[balanceKey(entry)] ?? this.plannedDate(entry)) || balanceDay(new Date(this.now()));}
@@ -278,9 +278,9 @@ export class Events {
     pinEvent(entry: Entry): void {
         const value = this.pinInput(entry), day = eventDate(value);
         const today = eventDate(balanceDay(new Date(this.now())))!;
-        const start = eventDate(entry.startDate, false, entry.eventSchedule), end = eventDate(entry.endDate, true, entry.eventSchedule);
+        const start = eventDate(entry.eventDefinition?.schedule.startDate, false), end = eventDate(entry.eventDefinition?.schedule.endDate, true);
         const next = day ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1) : null;
-        if (!day || !next || day < today || (entry.startDate && !start) || (entry.endDate && !end) || (start && start >= next) || (end && (day >= end || end.getTime() <= this.now()))) {this.error.set('Choose a date during the event availability and before its deadline.'); return;}
+        if (!day || !next || day < today || (entry.eventDefinition?.schedule.startDate && !start) || (entry.eventDefinition?.schedule.endDate && !end) || (start && start >= next) || (end && (day >= end || end.getTime() <= this.now()))) {this.error.set('Choose a date during the event availability and before its deadline.'); return;}
         const bounds = this.planningRange();
         if (day < bounds.start || day >= bounds.end) {this.error.set('Choose a date within the next 30 days.'); return;}
         const load = this.entries().filter(other => balanceKey(other) !== balanceKey(entry) && !other.completed && this.plannedDate(other) === value).length;
@@ -338,8 +338,8 @@ export class Events {
     }
     imageFailed(id: string): void { this.failedImages.update(ids => new Set([...ids, id])); }
     dateRange(entry: Entry): string {
-        const format = (value?: string) => eventDate(value)?.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
-        const start = format(entry.startDate), end = format(entry.endDate);
+        const format = (value?: string | Date | null) => eventDate(value)?.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+        const start = format(entry.eventDefinition?.schedule.startDate), end = format(entry.eventDefinition?.schedule.endDate);
         return start && end ? `${start} – ${end}` : start ? `From ${start}` : end ? `Until ${end}` : 'Dates unavailable';
     }
     async toggle(entry: Entry, event?: Event): Promise<void> {

@@ -1,3 +1,4 @@
+import type { GearSourceReview } from "@lib/types/gear-source.type";
 import { createDatabaseClient } from '../core/database/connection';
 import { Auth0Security } from '../core/auth/providers/auth0.provider';
 import { ProgressRepository, ProgressDocument } from "../modules/progress/progress.repository";
@@ -23,7 +24,8 @@ try {
     const server = createApi(repository, config.origins, () => db.command({ ping: 1 }), globalThis.undefined, auth, progress, library,
         async () => db.collection<YouTubeStoryReview>(`${config.collection}_content_review`).find({}, { projection: { _id: 0 } }).toArray(),
         async () => db.collection<CollectibleSourceReview>(`${config.collection}_collectible_review`).find({}, { projection: { _id: 0 } }).toArray(),
-        async () => db.collection<StorySourceReview>(`${config.collection}_story_source_review`).find({}, { projection: { _id: 0 } }).toArray());
+        async () => db.collection<StorySourceReview>(`${config.collection}_story_source_review`).find({}, { projection: { _id: 0 } }).toArray(),
+        async () => db.collection<GearSourceReview>(`${config.collection}_gear_source_review`).find({}, { projection: { _id: 0 } }).toArray());
     server.on('error', () => {
         console.error('Middleware could not listen. Check MIDDLEWARE_PORT.');
         client.close().catch(error => console.error('Could not close MongoDB:', error));

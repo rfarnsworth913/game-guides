@@ -1,3 +1,6 @@
+import { currentEventState } from '@common/events/event-definition';
+import { linkedEventCompletionChanges, linkedEventDisplayStates } from '@common/events/linked-events';
+import {eventStateFromHistory} from '@common/events/event-progress-migration';
 import { collectionEdit, characterDetailsEdits } from './services/character-edits';
 import { storyTemplateFor } from '@common/quests/story-guide';
 import { reconcilePreservedFieldRemovals } from '@common/quests/story-preservation';
@@ -26,7 +29,7 @@ import type { PlayerState, Entry, GameSnapshot } from "@lib/types/workspace.type
 import { GAMES } from "@lib/constants/workspace.constants";
 import { validEntries, parseBackup, toCatalog, fromCatalog } from "@common/workspace/workspace";
 import { resolveCharacterReferences, editCharacterStory, migrateStoryCharacters, characterStoryProfile } from '@common/characters/character-story';
-import { resolveEventReferences, editEventStory, migrateStoryEvents } from '@common/events/event-story';
+import { resolveEventReferences, editEventStory, linkStoryEvents } from '@common/events/event-story';
 import { sharedEventState, setEventCompletion } from '@common/events/event-progress';
 import { defaultGameOverview, validGameOverview } from '@common/workspace/game-overview';
 import type { GameRegistration } from '@lib/types/games.type';
@@ -66,8 +69,9 @@ export class WorkspaceStore {
         this.entries.set(
             [...this.snapshots.values()].flatMap((game) => {
                 const entries = resolveEventReferences(resolveCharacterReferences(game.entries));
-                const events = new Map(entries.filter(entry => entry.kind === 'events').map(event => [event.id, sharedEventState(event, this.player[this.playerKey(event)],
-                    entries.filter(entry => entry.eventId === event.id).flatMap(entry => this.player[`${entry.game}/${entry.id}`] ? [this.player[`${entry.game}/${entry.id}`]] : []))]));
+                const events = linkedEventDisplayStates(entries, new Map(entries.filter(entry => entry.kind === 'events').map(event => [event.id, sharedEventState(event,
+                    eventStateFromHistory(event.eventDefinition,event.game,this.player,this.player[this.playerKey(event)],game.eventProgressAliases),
+                    entries.filter(entry => entry.eventId === event.id).flatMap(entry => this.player[`${entry.game}/${entry.id}`] ? [this.player[`${entry.game}/${entry.id}`]] : []))])));
                 return entries.map(entry => fromCatalog(entry, events.get(entry.eventId ?? (entry.kind === 'events' ? entry.id : '')) ?? this.player[this.playerKey(entry)]));
             }),
         );
@@ -151,6 +155,7 @@ export class WorkspaceStore {
                 for (const entry of legacy) {
                     this.player[this.playerKey(entry)] ??= {
                         completed: entry.completed,
+                    ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}),
                         quantity: entry.quantity,
                         target: entry.target,
                         ...(entry.storyRowCompletion
@@ -187,7 +192,7 @@ export class WorkspaceStore {
             if (signedIn) {
                 const progress = await this.readProgress();
                 this.player = progress.state; this.progressRevision = progress.revision;
-            }
+            } else {this.player=this.guestStorage.migrateEventKeys([...this.snapshots.values()]);}
             this.showSnapshots();
             this.initialized.set(true);
             return true;
@@ -222,6 +227,7 @@ export class WorkspaceStore {
             for (const entry of entries) {
                 player[this.playerKey(entry)] = {
                     completed: entry.completed,
+                    ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}),
                     quantity: entry.quantity,
                     target: entry.target,
                     ...(entry.storyRowCompletion
@@ -231,6 +237,8 @@ export class WorkspaceStore {
                     ...(entry.equipmentInstances ? {equipmentInstances:entry.equipmentInstances} : {}),
                 };
             }
+            const progressChanges = Object.fromEntries(Object.entries(player).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(this.player[key])));
+            Object.assign(player, linkedEventCompletionChanges(entries, progressChanges, this.player));
             for (const game of new Set(entries.map(entry => entry.game))) {
                 const issues = equipmentAccountIssues(entries.filter(entry => entry.game === game).map(toCatalog),player,this.characterRules()[game]);
                 if (issues.length) {throw new Error(issues.join(' '));}
@@ -376,11 +384,12 @@ export class WorkspaceStore {
                 .flatMap(placement => guestState[`${entry.game}/${placement.id}`] ? [guestState[`${entry.game}/${placement.id}`]] : []) : [];
             const guest = entry.kind === 'events' && (guestState[key] || legacy.length) ? sharedEventState(entry, guestState[key], legacy) : guestState[key];
             if (!guest) {continue;}
-            const account = this.player[key];
+            const account = entry.kind === 'events' ? currentEventState(entry.eventDefinition, this.player[key]) : this.player[key];
             // Include historical cycle keys and old row IDs; importing must not erase earlier tracking.
             const completion = Object.fromEntries([...new Set([...Object.keys(guest.storyRowCompletion ?? {}), ...Object.keys(account?.storyRowCompletion ?? {})])]
                 .filter(key => guest.storyRowCompletion?.[key] || account?.storyRowCompletion?.[key]).map(key => [key, true]));
             result[key] = { completed: guest.completed || account?.completed || false,
+                ...(guest.eventCycle ? { eventCycle: guest.eventCycle } : {}),
                 quantity: Math.max(guest.quantity, account?.quantity ?? 0), target: Math.max(guest.target, account?.target ?? 0), storyRowCompletion: completion };
             // Explicit account builds take precedence; never combine two different equipment sets.
             const collection = account?.characterCollection ?? guest.characterCollection;
@@ -416,12 +425,19 @@ export class WorkspaceStore {
         const sharedEvent = entry.kind === 'events' ? entry : entry.eventId ? this.entries().find(item => item.kind === 'events' && item.id === entry.eventId && item.game === entry.game) : null;
         if (sharedEvent) {
             const previous = this.entries().find(item => item.id === entry.id);
-            let state: PlayerState = { completed: entry.completed, quantity: entry.quantity, target: entry.target, ...(entry.storyRowCompletion ? { storyRowCompletion: entry.storyRowCompletion } : {}) };
+            let state: PlayerState = { completed: entry.completed,
+                    ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}), quantity: entry.quantity, target: entry.target, ...(entry.storyRowCompletion ? { storyRowCompletion: entry.storyRowCompletion } : {}) };
             if (entry.kind === 'events' && previous && entry.completed !== previous.completed) {
                 try {state = setEventCompletion(sharedEvent, entry.completed, state);} catch (error) {this.error.set(error instanceof Error ? error.message : 'Invalid event progress.'); return false;}
             }
             state = sharedEventState(sharedEvent, state);
-            entries = entries.map(item => item.game === sharedEvent.game && (item.id === sharedEvent.id || item.eventId === sharedEvent.id) ? { ...item, ...state } : item);
+            let linked: Record<string, PlayerState>;
+            try { linked = linkedEventCompletionChanges(entries, { [`${sharedEvent.game}/${sharedEvent.id}`]: state }, this.player); }
+            catch (error) { this.error.set(error instanceof Error ? error.message : 'Invalid linked event progress.'); return false; }
+            entries = entries.map(item => {
+                const updated = linked[`${item.game}/${item.eventId ?? item.id}`];
+                return updated ? { ...item, ...updated } : item;
+            });
         }
         if (entry.kind === 'story' && entry.characterId && entry.storyContent) {
             entries = entries.map(item => item.kind === 'characters' && item.game === entry.game && item.id === entry.characterId ? editCharacterStory(item, entry.storyContent!) : item);
@@ -449,7 +465,7 @@ export class WorkspaceStore {
                 }
             } else if (!entry.eventId) {
                 try {
-                    const migrated = migrateStoryEvents(entries.map(toCatalog));
+                    const migrated = linkStoryEvents(entries.map(toCatalog));
                     const drafts = new Map(entries.map(item => [item.id, item]));
                     entries = resolveEventReferences(resolveCharacterReferences(migrated.entries)).map(item => fromCatalog(item, drafts.get(item.id) ?? this.player[this.playerKey(item)]));
                 } catch (error) {this.error.set(error instanceof Error ? error.message : 'Could not create the shared event.'); return false;}

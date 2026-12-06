@@ -1,26 +1,16 @@
+import {isDeepStrictEqual} from 'node:util';
+import {mergeEventDefinitions} from '@common/events/event-import';
+import {validEventDefinition} from '@common/events/event-definition';
+import type { GearSourceReview } from "@lib/types/gear-source.type";
 import * as dotenv from "dotenv";
 import * as mongoDB from "mongodb";
 
 import type { Event, RootDocument, Version } from '@lib/types';
 import { Logger } from "./logger";
-import { EventType } from '@lib/enums';
 import type { CollectibleCategory } from "@lib/types/collectibles.type";
 import type { CollectibleSourceReview, StorySourceReview, YouTubeStoryReview } from "@lib/types/content-review.type";
 
-// Retain limited-time history. Only explicit reset-based activities can expire out of storage.
-const repeatingTypes = [EventType.Daily, EventType.Weekly, EventType.WeeklyLinked, EventType.Monthly, EventType.EndGame];
-const mongoEventIdentity = (variable: string) => [
-    { $ifNull: [`${variable}.title`, `${variable}.name`] },
-    ...['startDate', 'endDate'].map(field => ({ $convert: { input: `${variable}.${field}`, to: 'date', onError: null, onNull: null } })),
-];
-function eventIdentity(record: { title: string }): string {
-    const fields = record as { title?: string; name?: string; startDate?: string | Date | null; endDate?: string | Date | null };
-    const date = (value?: string | Date | null) => {
-        const time = value ? new Date(value).getTime() : NaN;
-        return Number.isFinite(time) ? new Date(time).toISOString() : null;
-    };
-    return JSON.stringify([fields.title ?? fields.name, date(fields.startDate), date(fields.endDate)]);
-}
+
 
 
 export class DataService {
@@ -126,6 +116,33 @@ export class DataService {
         await collection.updateOne({ gameId: review.gameId, sourceId: review.sourceId }, { $set: review }, { upsert: true });
     }
 
+    async inventoryForGearReview(): Promise<unknown> {
+        const document = await this.getRootDocument(this.gameId ?? "");
+        const content = document["content"] as Record<string, unknown> | undefined;
+        return content?.["inventory"] ?? document["inventory"] ?? [];
+    }
+
+    async previousGearReview(sourceId: string): Promise<GearSourceReview | null> {
+        const document = await this.db.collection<GearSourceReview>(`${process.env["DB_COLLECTION"]}_gear_source_review`).findOne({ gameId: this.gameId, sourceId });
+        if (!document) { return null; }
+        const { _id: _ignored, ...review } = document;
+        return review;
+    }
+
+    async saveGearReview(review: GearSourceReview): Promise<void> {
+        if (review.gameId !== this.gameId) { throw new Error("Gear review game mismatch."); }
+        const collection = this.db.collection<GearSourceReview>(`${process.env["DB_COLLECTION"]}_gear_source_review`);
+        await collection.createIndex({ gameId: 1, sourceId: 1 }, { unique: true });
+        await collection.updateOne({ gameId: this.gameId, sourceId: review.sourceId }, { $set: review }, { upsert: true });
+    }
+
+    async previousStorySourceReview(sourceId: string): Promise<StorySourceReview | null> {
+        const document = await this.db.collection<StorySourceReview>(`${process.env["DB_COLLECTION"]}_story_source_review`).findOne({ gameId: this.gameId, sourceId });
+        if (!document) { return null; }
+        const { _id: _ignored, ...review } = document;
+        return review;
+    }
+
     async saveStorySourceReview(review: StorySourceReview): Promise<void> {
         if (review.gameId !== this.gameId || !review.comparisonPerformed) { throw new Error("Invalid story source comparison."); }
         const collection = this.db.collection<StorySourceReview>(`${process.env["DB_COLLECTION"]}_story_source_review`);
@@ -203,55 +220,6 @@ export class DataService {
     // Common Data Handlers ---------------------------------------------------
 
     /**
-     * Cleans up expired items from a specified document and topic based on the provided filter function.
-     *
-     * @param documentName - The name of the document to clean.
-     * @param topic        - The topic within the document to clean.
-     * @param filterFn     - A function that determines whether an item should be retained (returns true) or removed (returns false).
-     */
-    async cleanupExpiredItems (documentName: string, topic: string, filterFn: (item: Event) => boolean): Promise<void> {
-        try {
-
-            // Get document to be cleaned -------------------------------------
-            const collection = this.db.collection(process.env["DB_COLLECTION"] ?? "");
-            const document = await collection.findOne(this.documentFilter(documentName));
-
-            if (!document) {
-                Logger.warn(`No document found for '${documentName}'.`);
-                return;
-            }
-
-            // Extract topic data ---------------------------------------------
-            const path = document['content'] ? `content.${topic}` : topic;
-            const items: Array<Event> = ((document['content'] as Record<string, unknown> | undefined)?.[topic] ?? document[topic] ?? []) as Array<Event>;
-            const removedItems = items.filter(item => !("kind" in item) && repeatingTypes.includes(item.eventType) && !filterFn(item));
-
-            // Update database if any items were removed ----------------------
-            if (removedItems.length > 0) {
-                await collection.updateOne(
-                    this.documentFilter(documentName),
-                    {
-                        $pull: { [path]: { kind: { $exists: false }, $or: removedItems.map(item => ({ title: item.title, eventType: item.eventType, startDate: item.startDate, endDate: item.endDate })) } } as mongoDB.PullOperator<mongoDB.Document>,
-                        $inc: { _revision: 1 },
-                    }
-                );
-
-                removedItems.forEach((item) => {
-                    Logger.info(`Removed event: ${item.title}`);
-                });
-
-            } else {
-                Logger.info(`No changes to '${documentName}' ${topic}.`);
-            }
-
-
-        } catch (err) {
-            Logger.error(`Error cleaning up expired items for ${documentName} - ${topic}: `, err);
-            throw err;
-        }
-    }
-
-    /**
      * Adds only new records to the specified sub-document of the root document.
      *
      * @param rootDocumentName - The name of the root document (e.g., "Genshin Impact").
@@ -259,13 +227,18 @@ export class DataService {
      * @param records          - The array of records to add.
      */
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    async addRecords<T extends { title: string }>(
+    async addRecords<T extends { title: string } | Event>(
         rootDocumentName: string,
         subDocumentName: string,
         records: Array<T>
     ): Promise<void> {
         try {
             const collection = this.db.collection(process.env["DB_COLLECTION"] ?? "");
+            if (subDocumentName === 'events') {
+                if (!records.every(validEventDefinition)) { throw new Error('Invalid parsed event definition.'); }
+                await this.upsertEvents(rootDocumentName, records.map(record => { if (!validEventDefinition(record)) { throw new Error('Invalid parsed event definition.'); } return record; }));
+                return;
+            }
             let rootDocument = await this.getRootDocument(rootDocumentName, subDocumentName);
             rootDocument = this.getSubDocument(rootDocument, subDocumentName);
             const path = rootDocument['content'] ? `content.${subDocumentName}` : subDocumentName;
@@ -273,14 +246,14 @@ export class DataService {
             // Add only new records to the sub-document -----------------------
             const existingRecords: Array<T> = rootDocument[subDocumentName] as Array<T>;
             const newRecords: Array<T> = [];
-            const identity = (record: T) => subDocumentName === 'events' ? eventIdentity(record) : record.title;
+            const identity = (record: T) => 'title' in record ? record.title : record.id;
             const knownRecords = new Set(existingRecords.map(identity));
 
             records.forEach((record: T) => {
                 if (!knownRecords.has(identity(record))) {
                     knownRecords.add(identity(record));
                     newRecords.push(record);
-                    Logger.info(`Added new record: ${record.title}`);
+                    Logger.info(`Added new record: ${identity(record)}`);
                 }
             });
 
@@ -302,8 +275,8 @@ export class DataService {
                                     return shared;
                                 }) },
                                 as: "record",
-                                cond: { $not: [{ $in: [subDocumentName === 'events' ? mongoEventIdentity('$$record') : "$$record.title", { $map: {
-                                    input: { $ifNull: [`$${path}`, []] }, as: "existing", in: subDocumentName === 'events' ? mongoEventIdentity('$$existing') : "$$existing.title",
+                                cond: { $not: [{ $in: ["$$record.title", { $map: {
+                                    input: { $ifNull: [`$${path}`, []] }, as: "existing", in: "$$existing.title",
                                 } }] }] },
                             } },
                         ] },
@@ -317,6 +290,23 @@ export class DataService {
             Logger.error("Error adding records: ", err);
             throw err;
         }
+    }
+
+    /** Store one current occurrence per recurrence. Never clear unrelated or editor-authored events. */
+    private async upsertEvents(name: string, records: Array<Event>): Promise<void> {
+        const collection = this.db.collection(process.env["DB_COLLECTION"] ?? "");
+        for (let attempt=0; attempt<3; attempt++) {
+            const document=await this.getRootDocument(name, 'events');
+            const before = (document['events'] ?? []) as Event[];
+            const identity: unknown = document['gameId'] ?? document['_gameId'];
+            const game = typeof identity === 'string' ? identity : this.gameId ?? name;
+            const events = mergeEventDefinitions(before, records, game);
+            const path=document['content'] ? 'content.events' : 'events';
+            if (isDeepStrictEqual(before, events)) {return;}
+            const result=await collection.updateOne({_id:document._id,_revision:document['_revision'] ?? {$exists:false}},{$set:{[path]:events},$inc:{_revision:1}});
+            if (result.matchedCount === 1) {return;}
+        }
+        throw new Error('Events changed during import; retry after concurrent edits finish.');
     }
 
     /**

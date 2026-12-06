@@ -104,7 +104,7 @@ export class DashboardPage {
     supports(feature: string): boolean {return this.games().some(game => (!this.context() || this.context()!.gameId === game.gameId) && this.supportsGame(game.gameId, feature));}
     link(feature: string, game = this.context()?.gameId): string {return game ? `/games/${game}/${feature}` : feature === 'events' ? '/events' : '/games';}
     gameName(id: string): string {return this.games().find(game => game.gameId === id)?.name ?? id;}
-    end(entry: Entry): number {return eventDate(entry.endDate, true, entry.eventSchedule)?.getTime() ?? Infinity;}
+    end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(value?: Progress): string {return value?.total ? `${Math.round(value.completed / value.total * 100)}%` : 'N/A';}

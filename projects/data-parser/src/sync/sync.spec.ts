@@ -23,8 +23,8 @@ describe("server calendar recurrence", () => {
     it.each(GAME_PROFILES)("generates unique occurrences for $name", profile => {
         const events = recurringEvents(profile, now);
         expect(events.length).toBeGreaterThan(60);
-        expect(new Set(events.map(event => JSON.stringify([event.title, event.startDate, event.endDate]))).size).toBe(events.length);
-        expect(events.every(event => String(event.endDate) >= String(event.startDate))).toBe(true);
+        expect(new Set(events.map(event => JSON.stringify([event.name, event.schedule.startDate, event.schedule.endDate]))).size).toBe(events.length);
+        expect(events.every(event => String(event.schedule.endDate) >= String(event.schedule.startDate))).toBe(true);
     });
     it("clamps month ends and supports leap years", () => {
         expect(addCalendarMonths(new Date("2028-01-31T00:00:00Z"), 1).toISOString()).toBe("2028-02-29T00:00:00.000Z");
@@ -32,23 +32,23 @@ describe("server calendar recurrence", () => {
     });
     it("generates the current cycle and two calendar months independently of versions", () => {
         const events = recurringEvents(GAME_PROFILES.find(profile => profile.id === "genshin")!, now);
-        const abyss = events.filter(event => event.title === "Spiral Abyss");
-        expect(abyss.map(event => [event.startDate, event.endDate])).toEqual([
+        const abyss = events.filter(event => event.name === "Spiral Abyss");
+        expect(abyss.map(event => [event.schedule.startDate, event.schedule.endDate])).toEqual([
             ["2026-11-16", "2026-12-15"], ["2026-12-16", "2027-01-15"], ["2027-01-16", "2027-02-15"],
         ]);
-        expect(events.filter(event => event.title === "Daily Commissions")).toHaveLength(61);
-        expect(events.find(event => event.title === "Trounce Domain")?.startDate).toBe("2026-11-16");
+        expect(events.filter(event => event.name === "Daily Commissions")).toHaveLength(61);
+        expect(events.find(event => event.name === "Trounce Domain")?.schedule.startDate).toBe("2026-11-16");
         expect(events.every(event => !("completed" in event))).toBe(true);
         expect(recurringEvents(GAME_PROFILES[2], now)).toEqual(events);
     });
     it("uses the previous server day before reset without depending on host timezone", () => {
-        const daily = recurringEvents(GAME_PROFILES[2], new Date("2026-11-23T08:59:00Z")).find(event => event.title === "Daily Commissions");
-        expect(daily?.startDate).toBe("2026-11-22");
-        const after = recurringEvents(GAME_PROFILES[2], new Date("2026-11-23T09:00:00Z")).find(event => event.title === "Daily Commissions");
-        expect(after?.startDate).toBe("2026-11-23");
+        const daily = recurringEvents(GAME_PROFILES[2], new Date("2026-11-23T08:59:00Z")).find(event => event.name === "Daily Commissions");
+        expect(daily?.schedule.startDate).toBe("2026-11-22");
+        const after = recurringEvents(GAME_PROFILES[2], new Date("2026-11-23T09:00:00Z")).find(event => event.name === "Daily Commissions");
+        expect(after?.schedule.startDate).toBe("2026-11-23");
     });
     it("includes the active monthly cycle when its reset is later this month", () => {
-        expect(recurringEvents(GAME_PROFILES[2], new Date("2026-11-01T18:00:00Z")).find(event => event.title === "Spiral Abyss")?.startDate).toBe("2026-10-16");
+        expect(recurringEvents(GAME_PROFILES[2], new Date("2026-11-01T18:00:00Z")).find(event => event.name === "Spiral Abyss")?.schedule.startDate).toBe("2026-10-16");
     });
     it.each([0, -1, 13, 1.5])("rejects invalid horizons %s", (months) => {
         expect(() => recurringEvents(GAME_PROFILES[0], now, months)).toThrow();
@@ -61,8 +61,8 @@ describe("dated source extraction", () => {
             text: 'File:Event Repair! Drifting Art.pngRepair! Drifting Art',
             links: [{ text: 'File:Event Repair! Drifting Art.pngRepair! Drifting Art', title: '', url: 'https://zenless-zone-zero.fandom.com/wiki/Special:Upload?wpDestFile=Event_Repair.png' }],
         }, cell('November 16, 2026 - November 30, 2026')]]);
-        expect(extractEvents(source, 'Events', now).events).toEqual([
-            expect.objectContaining({ title: 'Repair! Drifting Art', url: source.url }),
+        expect(extractEvents(source, 'Events', now).events).toMatchObject([
+            expect.objectContaining({ name: 'Repair! Drifting Art', url: source.url }),
         ]);
     });
     it("uses article links rather than file placeholders and removes a displayed rotation date from event titles", () => {
@@ -74,8 +74,8 @@ describe("dated source extraction", () => {
                 { text: 'The Final Callback 2026-11-11', title: '', url },
             ],
         }, cell('November 11, 2026 - December 1, 2026')]]);
-        expect(extractEvents(source, 'Events', now).events).toEqual([
-            expect.objectContaining({ title: 'The Final Callback', url, startDate: '2026-11-11', endDate: '2026-12-01' }),
+        expect(extractEvents(source, 'Events', now).events).toMatchObject([
+            { url, name: 'The Final Callback', schedule: { startDate: '2026-11-11', endDate: '2026-12-01' } },
         ]);
     });
     it("reads FGO's current duration cards instead of declaring an empty historical table successful", () => {
@@ -85,7 +85,7 @@ describe("dated source extraction", () => {
             {heading: "Upcoming", text: "ETA December 2026", links: []},
         ]};
         const result = extractFgoEvents(source, now);
-        expect(result.events).toEqual([{title: "Current campaign (US)", url: "https://example.com/campaign", startDate: "2026-11-20", endDate: "2026-12-03", eventType: "temporary"}]);
+        expect(result.events).toMatchObject([{ url: "https://example.com/campaign", name: "Current campaign (US)", schedule: { startDate: "2026-11-20", endDate: "2026-12-03" }, classification: { type: 'activity' } }]);
         expect(result.recognizedTables).toBe(2);
         expect(extractFgoEvents(page(["Date"], []), now).recognizedTables).toBe(0);
     });
@@ -93,7 +93,7 @@ describe("dated source extraction", () => {
         const source = {...page([], []), text: "CN\n2026/11/01 ~ 2026/12/01\nDolls: CN Character, Other\nEN\n2025\nNov 5 - Dec 2\nDolls: Old Character, Other\n2026\nNov 5, 09:00 - Dec 2, 16:59\nDolls: EN Character, Other\n2026/10/01 ~ 2026/10/20\nDolls: Expired, Other"};
         const result = extractGf2Banners(source, now);
         expect(result.undated).toBe(0);
-        expect(result.events).toEqual([{title: "EN Character Procurement", startDate: "2026-11-05", endDate: "2026-12-02", eventType: "banner", url: source.url}]);
+        expect(result.events).toMatchObject([{ url: source.url, name: "EN Character Procurement", schedule: { startDate: "2026-11-05", endDate: "2026-12-02" }, classification: { type: 'banner' } }]);
     });
     it.each([
         ["November 1–12, 2026", ["2026-11-01", "2026-11-12"]],
@@ -129,7 +129,7 @@ describe("dated source extraction", () => {
             [cell("Expired"), cell("2026-10-01 – 2026-10-12"), cell("EN")],
             [cell("Unannounced"), cell("TBA"), cell("EN")],
         ]), "Events", now);
-        expect(result.events.map(event => event.title)).toEqual(["Global"]);
+        expect(result.events.map(event => event.name)).toEqual(["Global"]);
         expect(result.undated).toBe(1);
         expect(result.recognizedTables).toBe(1);
     });
@@ -147,33 +147,33 @@ describe("dated source extraction", () => {
     });
     it("classifies summoning and endgame separately", () => {
         const source = page(["Name", "Duration"], [[cell("A cycle"), cell("2026-11-01 – 2026-12-01")]]);
-        expect(extractEvents(source, "Banners", now).events[0].eventType).toBe("banner");
-        expect(extractEvents(source, "Pure Fiction", now).events[0].eventType).toBe("end-game");
+        expect(extractEvents(source, "Banners", now).events[0].classification.type).toBe("banner");
+        expect(extractEvents(source, "Pure Fiction", now).events[0].classification.type).toBe("end-game");
     });
     it('prefers current endgame rotations over overlapping historical version windows and ignores maintenance links', () => {
         const source = page(['Duration', 'Effect'], [[cell('November 2, 2026 - December 14, 2026', 'https://example.com/events?action=purge'), cell('Current buff')]], 'Memory of Chaos');
         source.tables.push({ heading: 'History', headers: ['Cycle', 'Start', 'End'], rows: [[cell('4.6'), cell('September 28, 2026'), cell('December 14, 2026')]] });
         const result = extractEvents(source, 'Forgotten Hall', now);
-        expect(result.events).toEqual([{title: 'Forgotten Hall', startDate: '2026-11-02', endDate: '2026-12-14', url: source.url, eventType: 'end-game'}]);
+        expect(result.events).toMatchObject([{ url: source.url, name: 'Forgotten Hall', schedule: { startDate: '2026-11-02', endDate: '2026-12-14' }, classification: { type: 'end-game' } }]);
     });
     it.each([
         ["Stygian Onslaught", "end-game"],
-        ["Heated Battle Mode", "tcg"],
-        ["The Forge Realm's Temper", "tcg"],
+        ["Heated Battle Mode", "activity"],
+        ["The Forge Realm's Temper", "activity"],
         ["Miliastra Pass", "battle-pass"],
-        ["Glittering Starwish", "temporary"],
+        ["Glittering Starwish", "activity"],
     ])("classifies %s using its activity type", (title, expected) => {
-        expect(extractEvents(page(["Name", "Duration"], [[cell(title), cell("2026-11-04 – 2026-12-15")]]), "Events", now).events[0].eventType).toBe(expected);
+        expect(extractEvents(page(["Name", "Duration"], [[cell(title), cell("2026-11-04 – 2026-12-15")]]), "Events", now).events[0].classification.type).toBe(expected);
     });
     it("reads official duration blocks while excluding maintenance", () => {
         const result = extractNoticeEvents("● Maintenance Period: Nov 11, 2026, 06:00 – 11:00\n● New Event: City Lights\nEvent Duration: Nov 20 – Dec 2, 2026\n● Mystery\nEvent Duration: TBA", "https://example.com/notice", now, now);
         expect(result.events).toHaveLength(1);
-        expect(result.events[0].title).toBe("New Event: City Lights");
+        expect(result.events[0].name).toBe("New Event: City Lights");
         expect(result.undated).toBe(1);
     });
     it("uses contest submission windows and ignores maintenance-only notices", () => {
         const contest = extractNoticeEvents("Fan Creation Contest\n[Event Duration]\nSubmission: November 5, 2026 – December 13, 2026\nJudging: December 14 – December 30, 2026", "https://example.com/contest", now, now);
-        expect(contest.events[0]).toMatchObject({endDate: "2026-12-13", eventType: "web"});
+        expect(contest.events[0]).toMatchObject({ schedule: { endDate: "2026-12-13" }, classification: { type: 'activity', subType: 'web' } });
         const maintenance = extractNoticeEvents("Server Maintenance Notice: October 21\n● Duration: October 21, 2026, 06:00 – 11:00", "https://example.com/maintenance", now, now);
         expect(maintenance.undated).toBe(0);
         expect(maintenance.events).toEqual([]);
@@ -188,7 +188,7 @@ describe("weekly synchronization", () => {
         const report = await new GameSync(GAME_PROFILES[2], config, { read, json: vi.fn() }).run(now);
         expect(report.status).toBe("ok");
         expect(report.dynamic).toBe(1);
-        expect(report.events?.find(event => event.title === "A festival")?.endDate).toBe("2026-12-02");
+        expect(report.events?.find(event => event.name === "A festival")?.schedule.endDate).toBe("2026-12-02");
         expect(report.version?.title).toBe("Current");
     });
     it("continues other sources after a failure and never clears stored records", async () => {
@@ -215,11 +215,11 @@ describe("weekly synchronization", () => {
             [cell('Imaginarium Theater'), cell('2026-12-01 – 2027-01-01')],
         ]);
         const report = await new GameSync(GAME_PROFILES[2], config, { read: async url => url.endsWith('/version') ? versions : source, json: vi.fn() }).run(now);
-        const theater = report.events!.filter(event => event.title === 'Imaginarium Theater');
-        expect(theater.filter(event => event.startDate === '2026-11-01')).toHaveLength(1);
-        expect(theater.find(event => event.startDate === '2026-11-01')).toMatchObject({ endDate: '2026-11-30', eventSchedule: { resetHour: 4 } });
-        expect(theater.filter(event => event.startDate === '2026-12-01')).toHaveLength(1);
-        expect(theater.find(event => event.startDate === '2026-12-01')?.endDate).toBe('2026-12-31');
+        const theater = report.events!.filter(event => event.name === 'Imaginarium Theater');
+        expect(theater.filter(event => event.schedule.startDate === '2026-11-01')).toHaveLength(1);
+        expect(theater.find(event => event.schedule.startDate === '2026-11-01')).toMatchObject({ schedule: { endDate: '2026-11-30', resetClock: { hour: 4 } } });
+        expect(theater.filter(event => event.schedule.startDate === '2026-12-01')).toHaveLength(1);
+        expect(theater.find(event => event.schedule.startDate === '2026-12-01')?.schedule.endDate).toBe('2026-12-31');
         expect(report.dynamic).toBe(0);
     });
     it("has exactly one profile for every config, excludes FFXIV and requires version sources", async () => {
@@ -291,6 +291,6 @@ describe("weekly synchronization", () => {
         expect(report.status).toBe("ok");
         expect(report.version).toEqual({title: "Version 1.5 Patch Notes", releaseDate: "2026-11-11", url});
         expect(report.dynamic).toBe(2);
-        expect(report.events?.find(event => event.title.includes("S-Class"))?.eventType).toBe("banner");
+        expect(report.events?.find(event => event.name.includes("S-Class"))?.classification.type).toBe("banner");
     });
 });

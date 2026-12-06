@@ -1,3 +1,4 @@
+import { eventFixture } from '@common/testing/event-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Entry, EventCatalogEntry, CharacterCatalogEntry } from '@lib/types/workspace.type';
@@ -6,7 +7,7 @@ import { storyTemplateFor, storyRowDone, storyCompletionKey } from '@common/ques
 import { emptyPatchOverview, validPatchOverview } from '@common/quests/story-template';
 import { StoryTrackingMode } from '@lib/enums/story-tracking.enum';
 import { fromCatalog, toCatalog, validCatalog } from '@common/workspace/workspace';
-import { resolveEventReferences, migrateStoryEvents } from '@common/events/event-story';
+import { resolveEventReferences, linkStoryEvents } from '@common/events/event-story';
 import { resolveCharacterReferences } from '@common/characters/character-story';
 import { validateStoryProgress } from './story-progress.service';
 import { encodeStory, decodeStory } from './story-document';
@@ -56,8 +57,7 @@ await test('distinct legacy drafts and unsupported attributes are retained, and 
 
 await test('shared event/character references survive conversion and cycle changes retain historical progress', () => {
     const event = toCatalog({ ...entry, id: 'event', kind: 'events', category: 'end-game' }) as EventCatalogEntry;
-    event.startDate = '2026-11-01T23:00:00-05:00';
-    event.endDate = '2026-12-01T23:00:00-05:00';
+    event.eventDefinition = eventFixture(event.name, { startDate: '2026-11-01T23:00:00-05:00', endDate: '2026-12-01T23:00:00-05:00' });
     const linked = { ...entry, eventId: event.id };
     for (const target of ['endgame-activity', 'main-story', 'lore', 'world-quests']) {
         const result = convertStoryTemplate(linked, target).entry;
@@ -67,7 +67,7 @@ await test('shared event/character references survive conversion and cycle chang
         assert.equal(validCatalog([toCatalog(base), event, saved], 'genshin'), true);
         const projected = resolveEventReferences([event, saved]).find(item => item.id === entry.id)!;
         assert.deepEqual(storyTemplateFor(projected)?.rows, data.rows);
-        assert.equal(storyTemplateFor(projected)?.context?.endDate, event.endDate);
+        assert.equal(storyTemplateFor(projected)?.context?.endDate, event.eventDefinition?.schedule.endDate);
         assert.equal(validPatchOverview(storyTemplateFor(projected)), true);
         assert.equal(storyRowDone(fromCatalog(projected, linked), data.rows[0]), true);
     }
@@ -83,7 +83,7 @@ await test('shared event/character references survive conversion and cycle chang
     assert.equal(storyCompletionKey(recurring, data.rows[0]), 'cycle:second:objective');
     assert.equal(storyRowDone({ ...recurring, storyRowCompletion: history }, data.rows[0]), false);
     assert.deepEqual(history, { objective: true, 'cycle:first:objective': true });
-    const migrated = migrateStoryEvents([toCatalog(base), toCatalog(convertStoryTemplate({ ...entry, eventId: globalThis.undefined }, 'endgame-activity').entry)], () => 'new-event');
+    const migrated = linkStoryEvents([toCatalog(base), toCatalog(convertStoryTemplate({ ...entry, eventId: globalThis.undefined }, 'endgame-activity').entry)], () => 'new-event');
     assert.equal(migrated.created, 0);
     assert.equal(migrated.entries.some(item => item.kind === 'events'), false);
     assert.deepEqual(migrated.entries.find(item => item.id === entry.id)?.storyContent?.rows, data.rows);

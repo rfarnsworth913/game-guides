@@ -1,10 +1,10 @@
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
-import { EventType } from "@lib/enums";
+import { EventType } from "@lib/enums/event-types.enum";
 import type { GameProfile, Recurrence } from "./types";
 
-const daily = (title: string, url: string): Recurrence => ({ title, url, cadence: "daily", eventType: EventType.Daily });
-const weekly = (title: string, url: string): Recurrence => ({ title, url, cadence: "weekly", eventType: EventType.Weekly });
-const monthly = (title: string, url: string, day = 1, eventType = EventType.Monthly): Recurrence => ({ title, url, day, cadence: "monthly", eventType });
+const daily = (title: string, url: string): Recurrence => ({ title, url, cadence: "daily", type: EventType.Activity });
+const weekly = (title: string, url: string): Recurrence => ({ title, url, cadence: "weekly", type: EventType.Activity });
+const monthly = (title: string, url: string, day = 1, type = EventType.Shop): Recurrence => ({ title, url, day, cadence: "monthly", type });
 
 // Fixed game-server offsets, deliberately independent of the machine's timezone/DST.
 // Dates remain server-calendar dates, matching the current application's inclusive end-date model.
@@ -12,7 +12,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "endfield",
         name: "Arknights: Endfield",
-        ...EVENT_SCHEDULES["endfield"],
+        resetClock: EVENT_SCHEDULES["endfield"],
         recurring: [
             daily("Stock Redistribution", "https://endfield.wiki.gg/wiki/Stock_Redistribution"),
             daily("Daily Routine", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
@@ -23,7 +23,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "fgo",
         name: "Fate Grand Order",
-        ...EVENT_SCHEDULES["fgo"],
+        resetClock: EVENT_SCHEDULES["fgo"],
         recurring: [
             daily("Daily Quests", "https://fategrandorder.fandom.com/wiki/Daily_Event_Quests"),
             weekly("Weekly Master Missions", "https://fategrandorder.fandom.com/wiki/Master_Missions"),
@@ -33,7 +33,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "genshin",
         name: "Genshin Impact",
-        ...EVENT_SCHEDULES["genshin"],
+        resetClock: EVENT_SCHEDULES["genshin"],
         recurring: [
             daily("Daily Commissions", "https://genshin-impact.fandom.com/wiki/Commission"),
             weekly("Trounce Domain", "https://genshin-impact.fandom.com/wiki/Trounce_Domain"),
@@ -45,7 +45,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "gf2",
         name: "Girls Frontline 2",
-        ...EVENT_SCHEDULES["gf2"],
+        resetClock: EVENT_SCHEDULES["gf2"],
         recurring: [
             daily("Daily Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Daily_Missions"),
             weekly("Weekly Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Weekly_Missions"),
@@ -54,19 +54,19 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "hsr",
         name: "Honkai Star Rail",
-        ...EVENT_SCHEDULES["hsr"],
+        resetClock: EVENT_SCHEDULES["hsr"],
         recurring: [
             daily("Daily Training", "https://honkai-star-rail.fandom.com/wiki/Interastral_Peace_Guide/Daily_Training"),
             weekly("Echo of War", "https://honkai-star-rail.fandom.com/wiki/Echo_of_War"),
-            { ...weekly("Currency Wars", "https://honkai-star-rail.fandom.com/wiki/Currency_Wars"), eventType: EventType.WeeklyLinked },
-            { ...weekly("Simulated Universe", "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe"), eventType: EventType.WeeklyLinked },
+            { ...weekly("Currency Wars", "https://honkai-star-rail.fandom.com/wiki/Currency_Wars"), linked: true },
+            { ...weekly("Simulated Universe", "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe"), linked: true },
             monthly("Embers Exchange", "https://honkai-star-rail.fandom.com/wiki/Embers_Exchange"),
         ]
     },
     {
         id: "nte",
         name: "Neverness to Everness",
-        ...EVENT_SCHEDULES["nte"],
+        resetClock: EVENT_SCHEDULES["nte"],
         recurring: [
             daily("Daily Quests", "https://nte.perfectworld.com/en/index.html"),
             weekly("City Stamina", "https://nte.perfectworld.com/en/index.html"),
@@ -76,7 +76,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "wuwa",
         name: "Wuthering Waves",
-        ...EVENT_SCHEDULES["wuwa"],
+        resetClock: EVENT_SCHEDULES["wuwa"],
         recurring: [
             daily("Daily Activities", "https://wutheringwaves.fandom.com/wiki/Guidebook/Activity"),
             weekly("Weekly Challenge", "https://wutheringwaves.fandom.com/wiki/Weekly_Challenge"),
@@ -87,7 +87,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
     {
         id: "zzz",
         name: "Zenless Zone Zero",
-        ...EVENT_SCHEDULES["zzz"],
+        resetClock: EVENT_SCHEDULES["zzz"],
         recurring: [
             daily("Errands", "https://zenless-zone-zero.fandom.com/wiki/Compendium#Errands"),
             weekly("Notorious Hunt", "https://zenless-zone-zero.fandom.com/wiki/Notorious_Hunt"),

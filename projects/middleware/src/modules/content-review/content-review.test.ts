@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ContentReviewRepository } from "./content-review.repository";
-import { contentReviewRoutes, withCollectibleReviews, withManagedVideoSources, withStorySourceReviews, withVideoReviews } from "./content-review.routes";
+import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManagedVideoSources, withStorySourceReviews, withVideoReviews } from "./content-review.routes";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
 
@@ -131,7 +131,10 @@ await test("review API requires editor authorization before reading scan files",
 
 await test("review GET accepts an editor without Origin while denying non-editors", async () => {
     let editor = false;
-    const dependencies = { security: {
+    const dependencies = { repository: {
+        list: async () => { assert.ok(editor); return [{ gameId: 'genshin', name: 'Genshin' }]; },
+        parsed: async (id: string) => { assert.equal(id, 'genshin'); return { events: [{ id: 'review-event', name: 'Needs classification', classification: { type: 'activity', subType: 'temporary', availability: 'limited' }, schedule: { recurrence: 'none' } }] }; },
+    }, security: {
         requireUser: async (_request: IncomingMessage, write?: boolean) => {
             assert.notEqual(write, true, "Read must not apply write-only Origin validation");
             return { id: "test", name: "Test", editor, csrf: "" };
@@ -150,8 +153,9 @@ await test("review GET accepts an editor without Origin while denying non-editor
     } as unknown as ServerResponse;
     assert.equal(await contentReviewRoutes(request, response, url, dependencies), true);
     assert.equal(status, 200);
-    const data = JSON.parse(body) as { sources: Array<unknown> };
+    const data = JSON.parse(body) as { sources: Array<unknown>; items: Array<{ id: string; category: string }> };
     assert.ok(data.sources.length > 0);
+    assert.ok(data.items.some(item => item.id === 'event-classification:genshin:review-event' && item.category === 'Events / Classification'));
 });
 
 
@@ -209,4 +213,18 @@ await test("stage comparison keeps pending sources visible and replaces raw cand
     assert.match(result.items[1].detail, /without an article URL/);
     assert.equal(result.items[0].status, "needs-review");
     assert.equal(raw.items.length, 1);
+});
+
+await test("gear review exposes unmatched and incomplete equipment without changing inventory", () => {
+    const raw = { available: false, scannedAt: "", games: [{ id: "genshin", name: "Genshin Impact" }], sources: [], items: [] };
+    const result = withGearReviews(raw, [{ sourceId: "genshin-artifacts", gameId: "genshin", sourceUrl: "https://genshin-impact.fandom.com/wiki/Artifact",
+        description: "Artifacts", version: { title: "7.2", url: "" }, patchKey: "patch", scannedAt: "2026-12-06", comparedAt: "2026-12-06",
+        items: [false, true].map((matched, index) => ({ id: String(index), name: `Artifact ${index}`, url: `https://genshin-impact.fandom.com/wiki/Artifact_${index}`,
+            slot: "Flower of Life", rarityMax: 5, icon: "", sourceIconUrl: "", setName: "Set", setUrl: "", setBonuses: [], missingFields: index ? [] : ["icon"], matched })),
+    }]);
+    assert.deepEqual(result.items.map(item => item.title), ["Artifact 0"]);
+    assert.match(result.items[0].detail, /Max rarity: 5/);
+    assert.match(result.items[0].detail, /Missing: icon/);
+    assert.ok(!result.sources.some(source => source.url === "https://genshin-impact.fandom.com/wiki/Artifact"));
+    assert.equal(raw.items.length, 0);
 });

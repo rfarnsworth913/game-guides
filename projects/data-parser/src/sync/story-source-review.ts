@@ -3,10 +3,12 @@ import { game8ArticleUrl } from "@common/quests/game8-article-url";
 import { storyArticleUrls, wikiArticleUrl, wikiSectionUrl } from "@common/quests/wiki-article-url";
 import type { StoryPageSource } from "@lib/constants/story-page-sources.constants";
 import type { StorySourceReview } from "@lib/types/content-review.type";
+import type { Version } from "@lib/types/version.type";
 import type { SourcePage } from "./types";
 
 type Dependencies = {
     read: (url: string) => Promise<SourcePage>;
+    previous?: () => Promise<StorySourceReview | null>;
     story?: () => Promise<unknown>;
     save?: (review: StorySourceReview) => Promise<void>;
 };
@@ -41,9 +43,42 @@ async function reviewMissionTables(source: StoryPageSource, page: SourcePage, no
     return review;
 }
 
+/** Extract named acts, not chapter overview links, prerequisite quests or character tables. */
+async function reviewArchonQuests(source: StoryPageSource, page: SourcePage, now: Date, dependencies: Dependencies): Promise<StorySourceReview> {
+    const items = new Map<string, StorySourceReview["items"][number]>();
+    const normalize = (text: string) => text.replace(/\[.*?\]/g, "").replace(/\s+/g, " ").trim();
+    for (const heading of ["Teyvat Storyline", "Interludes"]) {
+        const tables = page.tables.filter(table => normalize(table.heading) === heading);
+        if (!tables.length) { throw new Error(`Required Archon Quest table '${heading}' missing; checkpoint retained.`); }
+        const before = items.size;
+        for (const table of tables) {
+            if (!table.headers.some(header => /Acts and Requirements/i.test(header))) { throw new Error("Archon Quest table columns changed; checkpoint retained."); }
+            for (const row of table.rows) {
+                const cell = row[1];
+                if (!cell) { continue; }
+                for (const line of cell.text.split("\n")) {
+                    const act = /^(?:Act\s+[IVXLCDM?]+(?:\s*-\s*Prelude)?|Prologue|Prelude|Interlude)\s*:\s*(.+)$/.exec(normalize(line));
+                    if (!act) { continue; }
+                    const title = act[1].trim();
+                    const link = cell.links.find(link => normalize(link.text) === title);
+                    if (!link) { continue; }
+                    const url = new URL(link.url);
+                    const key = wikiArticleUrl(link.url);
+                    if (!key || url.hostname !== new URL(source.url).hostname || url.searchParams.has("redlink") || url.searchParams.get("action") === "edit" || /\/wiki\/(?:File|Category|Template|Special):/i.test(url.pathname)) { continue; }
+                    items.set(key, { id: createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), title, url: link.url, matched: null });
+                }
+            }
+        }
+        if (items.size === before) { throw new Error(`No named acts in '${heading}'; checkpoint retained.`); }
+    }
+    return { sourceId: source.id, gameId: source.gameId, sourceUrl: source.url, description: source.description, system: source.system,
+        category: source.category, sectionHeading: source.sectionHeading, scannedAt: now.toISOString(), comparisonPerformed: !!dependencies.story, items: [...items.values()] };
+}
+
 /** Weekly inventory of the configured section only; an unreadable/empty section never replaces a successful review. */
-export async function reviewStorySource(source: StoryPageSource, now: Date, dependencies: Dependencies): Promise<StorySourceReview> {
+async function extractStorySource(source: StoryPageSource, now: Date, dependencies: Dependencies): Promise<StorySourceReview> {
     const page = await dependencies.read(source.url);
+    if (source.itemKind === "archon-quest-tables") { return reviewArchonQuests(source, page, now, dependencies); }
     if (source.itemKind === "mission-tables") { return reviewMissionTables(source, page, now, dependencies); }
     const section = page.sections?.find(section => section.heading.trim().toLowerCase() === source.sectionHeading.toLowerCase());
     if (!section) { throw new Error(`Required section '${source.sectionHeading}' was not found; previous review retained.`); }
@@ -79,3 +114,27 @@ export async function reviewStorySource(source: StoryPageSource, now: Date, depe
     if (review.comparisonPerformed) { await dependencies.save?.(review); }
     return review;
 }
+
+/** Patch-gated sources reuse successful captures; URL comparisons still reflect current guide edits. */
+export async function reviewStorySource(source: StoryPageSource, now: Date, dependencies: Dependencies, version?: Version): Promise<StorySourceReview> {
+    if (source.updatePolicy !== "released-patch") { return extractStorySource(source, now, dependencies); }
+    const released = version?.releaseDate ? new Date(version.releaseDate) : null;
+    if (!version?.title.trim() || !released || !Number.isFinite(released.getTime()) || released > now) {
+        throw new Error("Story source requires a confirmed released patch; checkpoint retained.");
+    }
+    const patchKey = JSON.stringify([wikiArticleUrl(version.url) ?? version.title.trim(), released.toISOString().slice(0, 10)]);
+    const previous = await dependencies.previous?.();
+    if (previous && (previous.sourceId !== source.id || previous.gameId !== source.gameId || previous.sourceUrl !== source.url)) {
+        throw new Error("Story checkpoint belongs to another source.");
+    }
+    const { save, ...extraction } = dependencies;
+    const cached = previous?.patchKey === patchKey && previous.comparisonPerformed && previous.items.length > 0;
+    const review = cached ? { ...previous } : await extractStorySource(source, now, extraction);
+    const known = storyArticleUrls(await dependencies.story?.());
+    const result: StorySourceReview = { ...review, patchKey, version, comparedAt: now.toISOString(), comparisonPerformed: !!dependencies.story,
+        items: review.items.map(item => ({ ...item, matched: dependencies.story ? known.has(wikiArticleUrl(item.url)!) : null })),
+    };
+    if (result.comparisonPerformed) { await save?.(result); }
+    return result;
+}
+

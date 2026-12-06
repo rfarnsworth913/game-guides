@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { readEventSchedule } from './event-schedule-preferences';
 import { eventPlanning } from './event-planning';
 import type { Entry } from '@lib/types/workspace.type';
@@ -18,8 +20,7 @@ describe('Weekday scheduling preferences', () => {
     });
     it('reuses existing plans with the preference off and shares the weekday plan with dashboard previews', () => {
         const now = new Date(2026, 10, 20, 12);
-        const entries: Entry[] = Array.from({ length: 4 }, (_, index) => ({ id: String(index), game: 'genshin', kind: 'events', name: 'Event',
-            startDate: '2026-11-20', endDate: '2026-11-23', notes: '', category: '', rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0 }));
+        const entries: Entry[] = Array.from({ length: 4 }, (_, index) => ({ id: String(index), game: 'genshin', kind: 'events', name: 'Event', notes: '', category: '', rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0, eventDefinition: eventFixture('Event', { startDate: '2026-11-20', endDate: '2026-11-23' }, { id: String(index), classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }));
         const original = eventPlanning(entries, now, 'alice', '', { maxPerDay: 2 }).resolve();
         const completed = entries.map(entry => ({ ...entry, completed: true }));
         expect(eventPlanning(completed, now, 'alice', '', { maxPerDay: 2, preferWeekdays: false }).resolve()).toEqual(original);

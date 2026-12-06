@@ -1,4 +1,4 @@
-/** Section-scoped weekly URL comparisons against each game's story collection. */
+/** Section-scoped URL comparisons against each game's story collection. */
 export const STORY_PAGE_SOURCES = [
     { id: "endfield-echoes-of-war-stages", gameId: "endfield", url: "https://endfield.wiki.gg/wiki/Echoes_of_War",
         description: "Endfield: Echoes of War stages", system: "wiki-gg", category: "End-Game Activities / Echoes of War stages",
@@ -9,5 +9,8 @@ export const STORY_PAGE_SOURCES = [
     { id: "endfield-game8-missions", gameId: "endfield", url: "https://game8.co/games/Arknights-Endfield/archives/526121",
         description: "Endfield: Game8 mission inventory", system: "game8", category: "Missions / Game8",
         sectionHeading: "All Main Mission Chapters and Processes; All Operator Side Missions", itemKind: "mission-tables", updatePolicy: "weekly", matchBy: "url" },
+    { id: "genshin-archon-quests", gameId: "genshin", url: "https://genshin-impact.fandom.com/wiki/Archon_Quest",
+        description: "Genshin Impact: primary story quests", system: "fandom", category: "Main Story / Archon Quests",
+        sectionHeading: "Teyvat Storyline; Interludes", itemKind: "archon-quest-tables", updatePolicy: "released-patch", matchBy: "url" },
 ] as const;
 export type StoryPageSource = typeof STORY_PAGE_SOURCES[number];

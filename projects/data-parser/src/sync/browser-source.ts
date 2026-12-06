@@ -147,7 +147,13 @@ export class BrowserSource {
                         };
                         for (const cell of [...row.cells]) {
                             carry();
-                            const value = { text: cell.innerText.trim(), links: links(cell) };
+                            const images = [...cell.querySelectorAll<HTMLImageElement>("img")].map(image => {
+                                const src = image.getAttribute("data-src") || image.currentSrc || image.src;
+                                const tier = image.closest("[data-tier]")?.getAttribute("data-tier") ?? /--rarity-(\d)-color/.exec(cell.innerHTML)?.[1];
+                                return { url: src ? new URL(src, location.href).href : "", alt: image.alt,
+                                    ...(tier && /^\d$/.test(tier) ? { rarity: Number(tier) } : {}) };
+                            });
+                            const value = { text: cell.innerText.trim(), links: links(cell), images };
                             for (let i = 0; i < cell.colSpan; i++) {
                                 values.push(value);
                                 if (cell.rowSpan > 1) { spans.set(column, { remaining: cell.rowSpan - 1, cell: value }); }
@@ -177,7 +183,11 @@ export class BrowserSource {
                         anchor: heading.id || heading.querySelector("[id]")?.id || "",
                         text: text.join("\n"), links: sectionLinks, listLinks, unlinkedTitles: [...new Set(missingTitles)]};
                 });
-                return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections };
+                const infobox = [...root.querySelectorAll(".pi-data")].map(field => ({
+                    label: field.querySelector(".pi-data-label")?.textContent?.trim() ?? "",
+                    value: field.querySelector(".pi-data-value")?.textContent?.trim() ?? "",
+                }));
+                return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections, infobox };
             });
             if (youtubeListing) {
                 Object.assign(data, { youtubeListing, links: [...listingLinks.values()] });

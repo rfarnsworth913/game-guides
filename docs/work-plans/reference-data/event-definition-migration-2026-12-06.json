@@ -1,0 +1,930 @@
+{
+  "migration": "event-definitions-v1",
+  "mode": "apply",
+  "createdAt": "2026-12-06T19:30:29.427Z",
+  "backupCollection": "games_schema_v1_backup",
+  "written": 8,
+  "games": [
+    {
+      "game": "genshin",
+      "before": 135,
+      "after": 48,
+      "consolidated": 87,
+      "changed": true,
+      "issues": [
+        {
+          "name": "The Grand Defense: Defy the Unjust Judgment",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Stress Block Smashing Project",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Frames of Fierce Splendor",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Ley Line Overflow",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Artifact Extraction",
+          "reason": "Legacy category 'crafting' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Artifact Definition",
+          "reason": "Legacy category 'crafting' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "To Temper Thyself and Journey Far Cycle 6",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Test Run - Mitya, Furina, Valeriy, Charlotte, Rosaria",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Forge Realm's Temper: Endless Swarm",
+          "reason": "Legacy category 'tcg' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Encounter: Interlude of the Long Journey",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Hour of Ruin",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Raiment Collection: Radiance Ablaze",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Where Kristall Roots Run Deep",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Stygian Onslaught: Battle Amid the Great Waves",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Starlight Voyage: Spontaneous Composition",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Across the Frozen Wilds, Honing One's Edge",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trial of the Usurper",
+          "reason": "Legacy category 'web' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Heated Battle Mode: Sprinting Stratagems",
+          "reason": "Legacy category 'tcg' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Ley Line Overflow 2026-12-07",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Test Run - Zibai, Linnea, Illuga, Aino, Ningguang",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Miliastra Wonderland: Moments to Treasure",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Silverwing in Pursuit of the Moon",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Serenitea Pot",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Serenitea Pot",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Mutual Aid in Bloom: Into the Frostlands",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Chalk Prince and the Dragon",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Chalk Prince and the Dragon",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Wishful Drops",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Unreconciled Stars",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Unreconciled Stars",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Trial of the Bastion",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Predictive Victory Dynamics",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Miliastra Wonderland",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Miliastra Wonderland",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Great Expeditionist Challenge",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Genius Invokation TCG",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Genius Invokation TCG",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Carefree Snowball Fight",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "before": 119,
+      "after": 19,
+      "consolidated": 100,
+      "changed": true,
+      "issues": [
+        {
+          "name": "Forgotten Hall",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Pure Fiction",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Anomaly Arbitration",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Apocalyptic Shadow",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Currency Wars",
+          "reason": "Weekly-linked reset has no recorded link target. Weekly cadence retained; select a linked event explicitly if needed."
+        },
+        {
+          "name": "Simulated Universe",
+          "reason": "Weekly-linked reset has no recorded link target. Weekly cadence retained; select a linked event explicitly if needed."
+        },
+        {
+          "name": "The Fluffy Movie: Overheated",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Interastral Peace Gala: Road to Fame",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "before": 151,
+      "after": 60,
+      "consolidated": 91,
+      "changed": true,
+      "issues": [
+        {
+          "name": "File:Gifts of Solsworn.jpgGifts of Solsworn",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "File:Soar to the Beat.jpgSoar to the Beat",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Wuthering Waves Fan Creation Event \"Resolution to Illuminate the Shadows\"",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Speed Up! F.U.E.L. Instrumentality Project!",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Flaming Red in Memory",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Wuthering Waves Battle Rush 2026-02-05",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Wuthering Waves Fan Creation Event \"For You Who Walk in Snow\"",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Wuthering Waves Battle Rush 2026-03-19",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Bountiful Crescendo 2026-04-02",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Somnium Labyrinth",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Footprints on Frostlands",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Old Man and the Whale",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Cube, Cubic n Cubie",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Dreaming Deep",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Your Summer Will Never Wither",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "All Out! Towards the Peaks of Prestige",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Phantasma Dreamland",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Tidal Defense Simulator",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Stranger Things in Honami",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Capturing Starlight",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Peaks of Prestige: Rekindled Duel",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Endstate Matrix: Doomsday Cycle",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Doubled Pawns Matrix",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Whimpering Wastes",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Glamour Couture",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "endfield",
+      "before": 275,
+      "after": 67,
+      "consolidated": 208,
+      "changed": true,
+      "issues": [
+        {
+          "name": "Shroomy Gathering",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Stars Are With Me",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Back to the Rustics",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Sanity Supply",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Season of Fervor",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Yuanyuan's Blazing Stoves",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "I Dream of Honey Waffles",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Endmin! Let's Sort the Prezzies!",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Workers' Guard: Roll Call\nFile:Workers' Guard Roll Call event.png",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "RISE! MEGA ARENA!",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Lucky Carrot's Games of Wonder",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Season of Wariness",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Caps! Shrooms! FUNGI!",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Array Building: Mend the Old Gash",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Season of Scattering",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Roaming Wilderpaw",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Contingency Contract",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Contingency Contract",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Sanity Supply",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Lucky Carrot's Games of Wonder",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Contingency Contract: Indigo Experimental Operation",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Delver of the Cryptic",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Delver of the Cryptic",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Arena of Games",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Arena of Games",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Roaming Wilderpaw Sign-In",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Roaming Wilderpaw Sign-In",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "RISE! MEGA ARENA!",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Caps! Shrooms! FUNGI!",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "New Era for the Myriad Souls",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "New Era for the Myriad Souls",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Endmin! Let's Sort the Prezzies!",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Array Building: Mending the Old Gash",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Array Building: Mending the Old Gash",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Combat Drills",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Combat Drills",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Echoes of War",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Echoes of War",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Worker's Guards: Roll Call",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Worker's Guards: Roll Call",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Umbral Monument",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Umbral Monument",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Monumental Revelation: Tyranny",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Monumental Revelation: Tyranny",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Runners' Steeplechase",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Runners' Steeplechase",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Curious Use of Xiranite",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Curious Use of Xiranite",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Umbral Monument: Searing Scars",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Umbral Monument: Searing Scars",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Supply Exploration Day",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trial of the Bow",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trial of the Bow",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Etchspace Salvage",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Etchspace Salvage",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Purry Big Feline! RAWR!",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Purry Big Feline! RAWR!",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Supply: Wuling Super Chef",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Etchings of Our Cosmic Dreams",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trial of Swordmancy",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trial of Swordmancy",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Survival Training",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Rooted Realm",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Carly's Fairytale of the Valley",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Carly's Fairytale of the Valley",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Carly's Fairytale of Wuling",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Carly's Fairytale of Wuling",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Cleanse and Rinse",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Carly's Verdant Anthology",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Contingency Contract: Re-Ignition Experimental Operation",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Contingency Contract: Re-Ignition Experimental Operation",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "AIC Support: Palm-Top Savior",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "AIC Support: Chubby Lung Attacks",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "AIC Support: Chubby Lung Attacks",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "before": 120,
+      "after": 30,
+      "consolidated": 90,
+      "changed": true,
+      "issues": [
+        {
+          "name": "Myriad Endgame",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Angels Support Operation",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "New Eridu City Fund",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "All-New Program",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Spooky Funhouse Tales",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Deadly Assault",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Data Bounty: Combat Simulation",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Trails of the Hobbling Crow",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"En-Nah\" Into Your Lap",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Final Callback",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "ChaPanda × Zenless Zone Zero",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Battle Trial: Tidal Wave",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Repair! Drifting Art",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Zenless Zone Zero x Honkai: Star Rail",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Shiyu Defense: Critical Node",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Annihilation Simulacrum",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Enigma of the Labyrinth: Spooky Trial",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "The Final Battle Before Dawn",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Deadly Assault",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Watch Your Step",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Watch Your Step",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Shiyu Defense",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Shiyu Defense",
+          "reason": "Undated legacy temporary event: limited availability retained; verify whether this activity is permanent."
+        },
+        {
+          "name": "Shiyu Defense: Critical Node",
+          "reason": "End-game reset interval is not configured. Explicit parser dates retained (Custom); no interval guessed."
+        },
+        {
+          "name": "Lost in a Theatrical Dream",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "nte",
+      "before": 105,
+      "after": 19,
+      "consolidated": 86,
+      "changed": true,
+      "issues": [
+        {
+          "name": "New Elyms Outfit \"Y2K Mystique\" Added to Shop",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "New Accessory \"Eagle Eye\"",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Circle Gifts\" Login Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"City Logistics\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Hunter's Crucible: Breakthrough\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Full Tank Ahead\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Fishing Frenzy\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Pixel Surge\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Gold Clash\" Limited-Time Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "\"Fortune's Bounty\" Event",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "NTE V1.5 Fan Creation Event: Enter to Win $1,000 + Annulith x6,480!",
+          "reason": "Legacy category 'web' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "ffxiv",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    },
+    {
+      "game": "fgo",
+      "before": 93,
+      "after": 14,
+      "consolidated": 79,
+      "changed": true,
+      "issues": [
+        {
+          "name": "Mystery House Crafters",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Interlude Campaign 21 (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "FGO Thanksgiving Special 2026 (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Lostbelt No.6 Clear Support Campaign (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Mystery House Crafters (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Space Phantasmoon (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Christmas 2026 Event (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Lostbelt No.7 Clear Support Campaign (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Another Christmas Countdown Calendar 2026 (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "FGO Advent Calendar 2026 (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Winter Reinforcements & Story Clear Support Campaign 2026 (US)",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "gf2",
+      "before": 87,
+      "after": 11,
+      "consolidated": 76,
+      "changed": true,
+      "issues": [
+        {
+          "name": "Iliad - Part 1",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Iliad - Part 1.5",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Iliad - Part 2",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Glittering Starwish",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        },
+        {
+          "name": "Glittering Starwish: Stargazing Pilgrimage",
+          "reason": "Legacy category 'temporary' does not determine a main type; mapped to Activity with original subtype retained."
+        }
+      ]
+    },
+    {
+      "game": "kuroinu-redux",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    },
+    {
+      "game": "final-fantasy-resonance",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    },
+    {
+      "game": "ace-combat-2",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    },
+    {
+      "game": "silver-palace",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    },
+    {
+      "game": "ace-combat-3-electrosphere",
+      "before": 0,
+      "after": 0,
+      "consolidated": 0,
+      "changed": false,
+      "issues": []
+    }
+  ],
+  "verification": {
+    "events": 268,
+    "gameBackups": 8,
+    "accountBackups": 1,
+    "storyReferences": 72,
+    "preservedCompletedEvents": 54,
+    "canonicalRecordsValid": true,
+    "storyLinksValid": true,
+    "editorRoundtripValid": true,
+    "idempotent": true,
+    "knownOccurrencesCurrent": true,
+    "newerAccountActivityPreserved": true
+  }
+}

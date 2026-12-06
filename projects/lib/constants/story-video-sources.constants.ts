@@ -14,6 +14,7 @@ export const YOUTUBE_STORY_SOURCES = [
     { id: "genshin-subutai-production", gameId: "genshin", url: "https://www.youtube.com/@SubutaiProduction", description: "Genshin Impact community videos: @SubutaiProduction", category: "Community videos" },
     { id: "genshin-branonline", gameId: "genshin", url: "https://www.youtube.com/@BranOnline", description: "Genshin Impact community videos: @BranOnline", category: "Community videos" },
     { id: "genshin-jordinary", gameId: "genshin", url: "https://www.youtube.com/@JordinaryYT", description: "Genshin Impact community videos: @JordinaryYT", category: "Community videos" },
+    { id: "genshin-1paimon", includeShorts: true, shortsOnly: true, gameId: "genshin", url: "https://www.youtube.com/@1paimon", description: "Genshin Impact Shorts: @1paimon", category: "Community videos" },
     { id: "variety-eizentv", gameId: "global", url: "https://www.youtube.com/@eizenTV", description: "Various Games: @eizenTV", category: "Community videos" },
     { id: "variety-findingpurposes", gameId: "global", url: "https://www.youtube.com/@FindingPurposes", description: "Multi-game story content: @FindingPurposes", category: "Community videos" },
     { id: "variety-gachagamer", gameId: "global", url: "https://www.youtube.com/@GachaGamerYouTube", description: "Variety of games: @GachaGamerYouTube", category: "Community videos" },

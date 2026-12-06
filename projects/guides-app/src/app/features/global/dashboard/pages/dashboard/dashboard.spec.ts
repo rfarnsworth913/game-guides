@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -32,9 +34,7 @@ describe('Scoped dashboard projections', () => {
         page.now.set(new Date(2026, 10, 26, 12).getTime()); fixture.detectChanges();
         return { fixture, page, data, store, preferences, root: fixture.nativeElement as HTMLElement };
     }
-    const event = (id: string, end = '2026-11-27', completed = false): Entry => ({ id, game: 'genshin', kind: 'events', name: id,
-        startDate: '2026-11-01', endDate: end, completed, category: 'temporary', eventType: 'temporary', order: 0, quantity: 0, target: 0,
-        rarity: 1, day: '', notes: '', members: [], requirements: [] });
+    const event = (id: string, end = '2026-11-27', completed = false): Entry => ({ id, game: 'genshin', kind: 'events', name: id, completed, category: 'temporary', order: 0, quantity: 0, target: 0, rarity: 1, day: '', notes: '', members: [], requirements: [], eventDefinition: eventFixture(id, { startDate: '2026-11-01', endDate: end || null, recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
     it('uses weighted eligible totals, N/A for empty progress, and a compact statistics bar', () => {
         const { page, data, fixture, root } = setup();
         expect(page.storyProgress()).toEqual({ completed: 1, total: 10 });
@@ -82,7 +82,7 @@ describe('Scoped dashboard projections', () => {
     it('uses actual expiration dates for Ending Soon and excludes completed, expired and upcoming events', () => {
         const { page, data } = setup();
         data.events.set({ entries: [event('later', '2026-11-28'), event('soon', '2026-11-26'), event('done', '2026-11-26', true), event('expired', '2026-11-25'),
-            { ...event('upcoming'), startDate: '2026-11-27' }], errors: [] });
+            { ...event('upcoming'), eventDefinition: eventFixture('upcoming', { startDate: '2026-11-27' }) }], errors: [] });
         expect(page.endingSoon().map(entry => entry.id)).toEqual(['soon', 'later']);
         page.now.set(new Date(2026, 10, 27).getTime());
         expect(page.endingSoon().some(entry => entry.id === 'soon')).toBe(false);

@@ -16,6 +16,33 @@ const page: SourcePage = { url: source.url, title: "Echoes of War", text: "", ta
         { heading: "Gallery", text: "", links: [{ ...stage, url: "https://endfield.wiki.gg/wiki/Gameplay_Intro" }] },
     ] };
 describe("weekly story stage inventory", () => {
+    it("extracts only listed Archon acts, caches by released patch and recomputes URL matches", async () => {
+        const source = STORY_PAGE_SOURCES.find(source => source.id === "genshin-archon-quests")!;
+        const link = (title: string) => ({ text: title, title, url: `https://genshin-impact.fandom.com/wiki/${title.replaceAll(" ", "_")}` });
+        const act = link("First Act"), interlude = link("Interlude Act"), requirement = link("Prerequisite");
+        const table = (heading: string, title: string) => ({ heading, headers: ["Chapter", "Acts and Requirements"], rows: [[
+            { text: "Chapter I", links: [link("Chapter I")] },
+            { text: `Act I: ${title}\nAdventure Rank 30 and Prerequisite`, links: [link(title), requirement, link("Adventure Rank")] },
+        ]] });
+        const capture: SourcePage = { url: source.url, title: "Archon Quest", text: "", links: [], tables: [
+            table("Teyvat Storyline[]", act.text), table("Interludes[]", interlude.text), table("Character Appearances[]", "Not a quest"),
+        ] };
+        const read = vi.fn(async () => capture), save = vi.fn();
+        const version = { title: "7.0", url: "https://genshin-impact.fandom.com/wiki/Version/7.0", releaseDate: "2026-08-12" };
+        const first = await reviewStorySource(source, new Date("2026-12-05"), { read, save, story: async () => ({ url: act.url + "#steps" }) }, version);
+        expect(first.items.map(item => item.title)).toEqual([act.text, interlude.text]);
+        expect(first.items.map(item => item.matched)).toEqual([true, false]);
+        const second = await reviewStorySource(source, new Date("2026-12-06"), { read, save, previous: async () => first, story: async () => ({ url: interlude.url }) }, version);
+        expect(read).toHaveBeenCalledTimes(1);
+        expect(second.scannedAt).toBe(first.scannedAt);
+        expect(second.items.map(item => item.matched)).toEqual([false, true]);
+        await reviewStorySource(source, new Date("2026-12-06"), { read, previous: async () => first, story: async () => [] }, { ...version, title: "7.1", url: version.url + "1", releaseDate: "2026-12-01" });
+        expect(read).toHaveBeenCalledTimes(2);
+        save.mockClear();
+        await expect(reviewStorySource(source, new Date("2026-12-05"), { read, save }, { ...version, releaseDate: "2027-01-01" })).rejects.toThrow("confirmed released patch");
+        await expect(reviewStorySource(source, new Date("2026-12-05"), { read: async () => ({ ...capture, tables: [] }), save }, version)).rejects.toThrow("Required Archon Quest table");
+        expect(save).not.toHaveBeenCalled();
+    });
     it("compares Game8 mission rows and chapter headers while excluding operator profiles and unrelated guides", async () => {
         const source = STORY_PAGE_SOURCES.find(source => source.id === "endfield-game8-missions")!;
         const article = (id: number, text: string) => ({ text, title: text, url: `https://game8.co/games/Arknights-Endfield/archives/${id}` });

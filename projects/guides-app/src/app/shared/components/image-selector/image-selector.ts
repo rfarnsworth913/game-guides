@@ -65,7 +65,8 @@ export class ImageSelector implements ControlValueAccessor, Validator {
     readonly sourceHost = computed(() => { try { return new URL(this.sourceUrl() || this.actualImage()?.details?.sourceUrl || "").hostname; } catch { return ""; } });
     readonly restrictions = computed(() => `PNG, JPEG, WebP, GIF · Max ${this.effectiveConfig().maxFileSizeMB ?? 10} MB`);
     readonly value = model("");
-    readonly banner = input(false);    readonly compact = input(false);
+    readonly banner = input(false);
+    readonly compact = input(false);
     readonly imagePurpose = input<keyof typeof imageRecommendations>();
     readonly preferredImageType = input<ImageCategory>();
     readonly allowedImageTypes = input<ReadonlyArray<ImageCategory>>();

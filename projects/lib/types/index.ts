@@ -1,6 +1,7 @@
 export type * from "@lib/types/achievements.type";
 export type * from "@lib/types/character.type";
 export type * from "@lib/types/data-collections.type";
+export type * from "@lib/types/events.type";
 export type * from "@lib/types/data-file.type";
 export type * from "@lib/types/farming-config.type";
 export type * from "@lib/types/farming.type";
@@ -18,3 +19,4 @@ export type * from "@lib/types/game-library.type";
 export type * from "@lib/types/version.type";
 export type * from "@lib/types/dashboard.type";
 export type * from "@lib/types/collectibles.type";
+export type * from "@lib/types/gear-source.type";

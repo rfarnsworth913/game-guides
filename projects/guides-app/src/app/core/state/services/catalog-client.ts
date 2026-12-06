@@ -1,3 +1,4 @@
+import {validEventProgressAliases} from '@common/events/event-progress-migration';
 import { RequestError, type WorkspaceApi } from './workspace-api';
 import { mergeUpdates } from '../merge-updates';
 import type { GameSnapshot } from '@lib/types/workspace.type';
@@ -42,6 +43,7 @@ export class CatalogClient {
             !('entries' in value) ||
             !validCatalog(value.entries, value.id)
             || ('characterRules' in value && !validCharacterRules(value.characterRules))
+            || ('eventProgressAliases' in value && !validEventProgressAliases(value.eventProgressAliases))
             || ('overview' in value && (!validGameOverview(value.overview) || value.overview.gameId !== value.id))
         ) {
             throw new Error('Invalid game data received from middleware.');
@@ -51,6 +53,7 @@ export class CatalogClient {
             name: 'overview' in value ? (value.overview as GameRegistration).name : GAMES.find((g) => g.id === value.id)?.name ?? value.id,
             revision: Number(value.revision),
             entries: value.entries,
+            ...('eventProgressAliases' in value ? {eventProgressAliases:value.eventProgressAliases as NonNullable<GameSnapshot['eventProgressAliases']>} : {}),
             ...('characterRules' in value ? { characterRules: value.characterRules as CharacterRules } : {}),
             overview: 'overview' in value ? value.overview as GameRegistration : defaultGameOverview(value.id),
         };

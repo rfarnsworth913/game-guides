@@ -1,3 +1,4 @@
+import { eventFixture } from '@common/testing/event-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
@@ -15,8 +16,8 @@ const entry = (id: string, kind: Entry['kind'], extra: Partial<Entry> = {}): Ent
     completed: false, quantity: 0, target: 0, order: 0, rarity: 1, day: '', members: [], requirements: [], ...extra });
 const snapshot = (): GameSnapshot => ({ id: 'genshin', name: 'Genshin Impact', revision: 0, overview: defaultGameOverview('genshin'), entries: [
     entry('region', 'story-category'), entry('quest', 'story', { storySection: 'region' }),
-    entry('secret', 'characters'), entry('active', 'events', { startDate: '2020-01-01', endDate: '2099-01-01' }),
-    entry('old', 'events', { startDate: '2020-01-01', endDate: '2020-02-01' }), entry('achievement', 'achievements'),
+    entry('secret', 'characters'), entry('active', 'events', { eventDefinition: eventFixture('active', { startDate: '2020-01-01', endDate: '2099-01-01' }) }),
+    entry('old', 'events', { eventDefinition: eventFixture('old', { startDate: '2020-01-01', endDate: '2020-02-01' }) }), entry('achievement', 'achievements'),
 ].map(toCatalog) });
 
 await test('dashboard summary and event projections enforce scope, visibility and account isolation without exposing catalogs', async t => {

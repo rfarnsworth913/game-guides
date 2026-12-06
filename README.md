@@ -212,3 +212,50 @@ The existing released-patch checkpoint controls fetching: one successful capture
 `https://www.youtube.com/@GachaGamerYouTube` is a weekly multi-game source (`variety-gachagamer`) using the standard Videos-only crawler. It has one independent global checkpoint and compares video IDs across all stored story guides and their referenced shared records. Shorts, live listings and explicitly ignored videos are excluded. Run `npm run parser:videos -- --video-source=variety-gachagamer --initial-history --headed` for onboarding; omit `--initial-history` for incremental scans. Unmatched videos remain editor review candidates under **Various Games / Community videos**, without automatic game assignment or catalog imports.
 
 `https://www.youtube.com/@GachaHubs` is a weekly multi-game source (`variety-gachahubs`). It uses the standard crawler with one global channel checkpoint and URL comparison across stored story guides. This channel explicitly includes both Videos and Shorts; live listings and explicitly ignored videos remain excluded. Videos and Shorts keep separate pagination checkpoints. Other channels retain the Videos-only default. Run `npm run parser:videos -- --video-source=variety-gachahubs --initial-history --headed` for initial history; omit `--initial-history` for incremental scans. Unmatched uploads appear under **Various Games / Community videos** for editor review.
+
+`https://www.youtube.com/@1paimon/shorts` is registered as `genshin-1paimon` for Genshin Impact. Only its Shorts listing is scanned, with URL/video-ID comparison against story content. Live content remains excluded. Use `npm run parser:videos -- --video-source=genshin-1paimon --initial-history` for initial history; omit `--initial-history` for weekly incremental updates.
+
+The Genshin Archon Quest index (`genshin-archon-quests`) compares named acts from the Teyvat Storyline and Interludes tables with stored story URLs. It fetches the index once per confirmed released patch, then reuses the saved list for subsequent comparisons. Character appearances, prerequisites and navigation tables are excluded. Run `npm run parser:story-sources -- --game=genshin --headed` to check it independently of event and video parsing. Failed captures retain the previous successful comparison.
+
+### Character gear data sources
+
+- `npm run parser:gear -- --game=endfield,genshin --headed` scans only equipment sources and checks released versions.
+- The regular weekly parser also checks these sources. Gear pages are fetched once per released patch; later runs reuse the saved inventory and compare URLs again.
+- Endfield: Gear ? Armor, Gloves and Kit lists. Genshin: Artifact ? Artifact/Sets, plus detail pages for pieces whose slot is not established by the set list.
+- Shared records contain name, URL, maximum rarity, slot, original icon URL, local icon path, set membership and piece-count bonuses.
+- Data is stored in `<DB_COLLECTION>_gear_source_review`, keyed by game/source. Missing or incomplete equipment appears in editor Content Review. This does not import items into inventory or change personal equipment/counts.
+- Icons use `<PARSER_IMAGES_PATH>/<game-name-slug>/icons`. The default root is `projects/guides-app/src/assets`; the game folders are `arknights-endfield` and `genshin-impact`.
+- Icons are converted to WebP with stable URL-based IDs. Existing downloaded icons are reused. Failed downloads are flagged in `missingFields` and retried on subsequent runs without repeating a same-patch page crawl.
+- Use `--capture-sources=<folder>` to retain raw page JSON/HTML. `--replay-sources=<folder> --dry-run` tests extraction without database or image writes.
+- Source failures preserve the last successful patch checkpoint. Unknown metadata is flagged rather than guessed. Set bonuses can be empty for equipment that has no set effect.
+
+If Windows-trusted HTTPS sources fail with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`, set `NODE_USE_SYSTEM_CA=1` in the parser scheduler environment (Node 26), then rerun. TLS verification stays enabled; do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`. Saved same-patch gear data retries missing icons without a new gear crawl.
+
+Endfield image downloads are paced and respect HTTP 429 `Retry-After`. A rate-limited host is held for the run rather than repeatedly requested. Existing icons remain usable; missing icons stay flagged for a later retry.
+
+### Event definitions and imports
+
+- `Event` in `projects/lib/types/events.type.ts` is the single shared event contract.
+- Parsers emit `classification`, `schedule`, and optional `content` directly. Calendar/editor code reads that same definition; flat event-type/date/reset projections are no longer supported.
+- Imports validate the complete result before an optimistic-concurrency write. Invalid schedules or completion links leave existing records untouched.
+- Repeating activities keep a stable ID and one current occurrence. Daily, weekly and monthly resets advance on catalog reads/imports; monthly reset days clamp to the last day when necessary.
+- `Custom` periods use explicit source/editor dates. They do not advance automatically. One-time history and editor-authored objectives are retained.
+- HSR Currency Wars and Simulated Universe use reciprocal weekly completion links. Links only apply within the same game and matching cycle.
+- The completed event migration/cleanup commands and unused pre-sync parsers have been retired. Existing database backups and migration reports remain available for recovery; they are not runtime dependencies. Restore older data into a separate database for investigation rather than feeding old event shapes into the application.
+- Read-only `_eventProgressAliases` remain outside event definitions to recover current-cycle progress from older browser profiles. Account completion does not depend on these mappings. Recovery preserves activity timestamps and never restores a previous cycle.
+- Content Review → Individual Content → Events / Classification lists classifications and schedules requiring editor review.
+
+Event schedule validation is shared by the editor, middleware catalog writes and parser imports:
+
+| Recurrence | Required settings |
+| --- | --- |
+| None | No reset clock, weekday, month day or linked-event reference. Dates may be unset. |
+| Daily | Reset clock, including integer hour, minute, second and UTC offset in minutes. |
+| Weekly | Reset clock and weekday (0 = Sunday through 6 = Saturday). |
+| Weekly linked | Weekly settings plus an existing, different weekly-linked event in the same game. Reset clock, weekday and occurrence dates must match. Reciprocal completion links are allowed. |
+| Monthly | Reset clock and month day 1?31. Days absent from a month clamp to that month's final day. |
+| Custom | Explicit start and end dates, maintained by the parser/editor. An optional clock interprets date-only boundaries; it never triggers automatic rollover. |
+
+Fields incompatible with the selected recurrence are rejected. Server offsets describe the configured game server, independently of the browser timezone. The event editor prefills automatic clocks only from existing game configuration, shows actionable errors and disables saving incomplete schedules. Parser imports validate the full result before writing; invalid input retains existing events.
+
+Run `npm run middleware:event-schedule-audit` for a read-only audit of all stored schedules and completion links. The command reports per-game issues and exits unsuccessfully when any are found. The December 6, 2026 audit is recorded in `docs/work-plans/reference-data/event-schedule-audit-2026-12-06.json`: 268 events, 31 automatic schedules, 11 source-managed Custom schedules, and no issues or data repairs required.

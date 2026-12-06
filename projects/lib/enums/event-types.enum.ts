@@ -1,14 +1,23 @@
 export enum EventType {
+    Activity = "activity",
     Banner = "banner",
     BattlePass = "battle-pass",
-    Crafting = "crafting",
-    Daily = "daily",
+    Combat = "combat",
     EndGame = "end-game",
-    Monthly = "monthly",
-    Permanent = "permanent",
-    TCG = "tcg",
-    Temporary = "temporary",
-    Web = "web",
+    Shop = "shop",
+    Story = "story"
+}
+
+export enum EventRecurrence {
+    Daily = "daily",
     Weekly = "weekly",
-    WeeklyLinked = "weekly-linked"      // Special weekly event linked to another event of the same type
+    WeeklyLinked = "weekly-linked",
+    Monthly = "monthly",
+    None = "none",
+    Custom = "custom"
+}
+
+export enum EventAvailability {
+    Limited = "limited",
+    Permanent = "permanent"
 }

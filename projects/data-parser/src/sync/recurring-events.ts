@@ -1,3 +1,5 @@
+import { eventDefinitionId } from '@common/events/event-definition';
+import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import type { Event } from "@lib/types";
 import type { GameProfile } from "./types";
 
@@ -15,7 +17,7 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
     if (!Number.isFinite(now.getTime()) || !Number.isInteger(months) || months < 1 || months > 12) {
         throw new Error("Supply a valid date and a horizon of 1–12 months.");
     }
-    const serverClock = new Date(now.getTime() + (profile.offsetMinutes - profile.resetHour * 60) * 60_000);
+    const serverClock = new Date(now.getTime() + (profile.resetClock.utcOffset - profile.resetClock.hour * 60 - profile.resetClock.minute) * 60_000);
     const today = new Date(Date.UTC(serverClock.getUTCFullYear(), serverClock.getUTCMonth(), serverClock.getUTCDate()));
     const horizon = addCalendarMonths(today, months);
     const events: Array<Event> = [];
@@ -32,12 +34,15 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
             const next = rule.cadence === "monthly" ? addCalendarMonths(start, 1)
                 : new Date(start.getTime() + DAY * (rule.cadence === "weekly" ? 7 : 1));
             events.push({
-                title: rule.title,
+                id: eventDefinitionId(profile.id, rule.title, rule.url),
+                name: rule.title, version: "0", source: "parser",
                 url: rule.url,
-                eventType: rule.eventType,
-                eventSchedule: { offsetMinutes: profile.offsetMinutes, resetHour: profile.resetHour },
-                startDate: dateOnly(start),
-                endDate: dateOnly(new Date(next.getTime() - DAY))
+                classification: { type: rule.type, availability: EventAvailability.Permanent },
+                schedule: { startDate: dateOnly(start), endDate: dateOnly(new Date(next.getTime() - DAY)),
+                    recurrence: rule.linked ? EventRecurrence.WeeklyLinked : rule.cadence as EventRecurrence,
+                    resetClock: { ...profile.resetClock },
+                    ...(rule.cadence === "weekly" ? { resetDayOfWeek: 1 } : {}),
+                    ...(rule.cadence === "monthly" ? { resetDayOfMonth: rule.day ?? 1 } : {}) }
             });
             start = next;
         }

@@ -1,3 +1,4 @@
+import { eventFixture } from '@common/testing/event-fixture';
 import type { AchievementCategory } from '@lib/types/achievements.type';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -103,7 +104,7 @@ await test('custom games support catalog writes and keep stable IDs across overv
     const { repository } = registryRepository();
     const game = await repository.saveOverview({ ...defaultGameOverview('custom-rpg'), name: 'Custom RPG', features: { events: { feature: 'events', visibility: 'public' } } }, true);
     await assert.rejects(repository.saveOverview(game, true), { status: 409 });
-    const entry = { id: 'event', game: game.gameId, kind: 'events' as const, name: 'New event', category: '', notes: '', rarity: 1,
+    const entry = { id: 'event', game: game.gameId, kind: 'events' as const, eventDefinition: eventFixture('New event', {}, {id:'event'}), name: 'New event', category: '', notes: '', rarity: 1,
         order: 0, day: '', members: [], requirements: [] };
     await repository.write(game.gameId, [entry], 0);
     await repository.saveOverview({ ...game, name: 'Renamed RPG', features: {} });

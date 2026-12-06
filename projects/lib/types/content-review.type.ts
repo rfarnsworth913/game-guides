@@ -65,6 +65,9 @@ export type StorySourceReview = {
     category: string;
     sectionHeading: string;
     unlinkedItems?: Array<{ title: string }>;
+    patchKey?: string;
+    version?: Version;
+    comparedAt?: string;
     scannedAt: string;
     comparisonPerformed: boolean;
     items: Array<{ id: string; title: string; url: string; matched: boolean | null }>;

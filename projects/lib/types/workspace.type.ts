@@ -1,6 +1,7 @@
+import type {EventProgressAliases} from './event-progress-migration.type';
 import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
 import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
-import type { EventSchedule } from '@lib/types/event-schedule.type';
+import type { Event } from '@lib/types/events.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import type { Team } from '@lib/types/team.type';
 import type { CharacterCollection, CharacterDefinition, CharacterRules } from '@lib/types/character.type';
@@ -27,10 +28,8 @@ export type Entry = {
     equipmentInstances?: EquipmentInstance[];
     region?: string;
     maxStack?: number;
-    startDate?: string;
-    endDate?: string;
-    eventType?: string;
-    eventSchedule?: EventSchedule;
+    eventDefinition?: Event;
+    eventCycle?: string;
     characterDefinition?: CharacterDefinition;
     characterCollection?: CharacterCollection;
     patchOverview?: PatchOverview;
@@ -71,6 +70,7 @@ export type Entry = {
 };
 /** Player-owned state is stored separately; these fields never enter the shared catalog. */
 export type PlayerState = {
+    eventCycle?: string;
     completed: boolean;
     quantity: number;
     target: number;
@@ -94,4 +94,4 @@ export type StoryCatalogEntry = CatalogFields & DomainFields<'patchOverview' | '
 export type InventoryCatalogEntry = CatalogFields & DomainFields<'inventoryMetadata' | 'equipmentDefinition' | 'maxStack'> & { kind: 'inventory' };
 type OtherCatalogEntry = { [K in Exclude<Kind, 'characters' | 'events' | 'story' | 'inventory'>]: CatalogFields & DomainFields<never> & { kind: K } }[Exclude<Kind, 'characters' | 'events' | 'story' | 'inventory'>];
 export type CatalogEntry = CharacterCatalogEntry | EventCatalogEntry | StoryCatalogEntry | InventoryCatalogEntry | OtherCatalogEntry;
-export type GameSnapshot = { id: string; name: string; revision: number; entries: CatalogEntry[]; characterRules?: CharacterRules; overview?: GameRegistration };
+export type GameSnapshot = { eventProgressAliases?:EventProgressAliases; id: string; name: string; revision: number; entries: CatalogEntry[]; characterRules?: CharacterRules; overview?: GameRegistration };

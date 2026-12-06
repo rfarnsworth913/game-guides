@@ -167,7 +167,7 @@
         @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
         @if (balanceEnabled()) {<p class="events-help">Unscheduled tasks across the planning window. The display date range does not hide Backlog items.</p>}
         <div class="event-list" role="list">@for (entry of backlog(); track eventKey(entry)) {
-            <section class="event-backlog-item"><ng-container *ngTemplateOutlet="eventRow; context: { $implicit: entry }" /><p class="events-help">{{ entry.completed ? 'Completed event. Uncheck to return it to the workload.' : balanceEnabled() ? balanceReason(entry) : 'No suggested completion day assigned. Enable Balance events or pin a date.' }}</p><p class="events-help">Deadline: {{ entry.endDate || 'Not specified' }}</p><ng-container *ngTemplateOutlet="pinControls; context: { $implicit: entry }" /></section>
+            <section class="event-backlog-item"><ng-container *ngTemplateOutlet="eventRow; context: { $implicit: entry }" /><p class="events-help">{{ entry.completed ? 'Completed event. Uncheck to return it to the workload.' : balanceEnabled() ? balanceReason(entry) : 'No suggested completion day assigned. Enable Balance events or pin a date.' }}</p><p class="events-help">Deadline: {{ entry.eventDefinition?.schedule.endDate || 'Not specified' }}</p><ng-container *ngTemplateOutlet="pinControls; context: { $implicit: entry }" /></section>
         } @empty { <p class="events-empty">No unscheduled events match your filters.</p> }</div>
     </aside>
 }

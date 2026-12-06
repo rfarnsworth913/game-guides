@@ -1,3 +1,4 @@
+import type { GearSourceReview } from "@lib/types/gear-source.type";
 import type { GameRepository } from '../modules/games/games.repository';
 import type { ProgressRepository } from '../modules/progress/progress.repository';
 import type { Security } from '../core/auth/auth.types';
@@ -7,6 +8,7 @@ import type { CollectibleSourceReview, StorySourceReview, YouTubeStoryReview } f
 export type CatalogRepository = Pick<GameRepository, 'read' | 'write' | 'parsed'> & Partial<Pick<GameRepository, 'list' | 'saveOverview' | 'archive'>>;
 export type AccountProgressRepository = Pick<ProgressRepository, 'read' | 'patch'>;
 export type ApiDependencies = {
+    gearReviews?: () => Promise<Array<GearSourceReview>>;
     storySourceReviews?: () => Promise<Array<StorySourceReview>>;
     collectibleReviews?: () => Promise<Array<CollectibleSourceReview>>;
     videoReviews?: () => Promise<Array<YouTubeStoryReview>>;

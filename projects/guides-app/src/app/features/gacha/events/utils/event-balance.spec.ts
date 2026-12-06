@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import type { Entry } from '@lib/types/workspace.type';
 import { balanceDay, balanceEvents, balanceKey } from './event-balance';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
@@ -5,10 +7,7 @@ import { occursOn } from './event-calendar';
 
 const now = new Date(2026, 10, 17, 12);
 const range = { start: new Date(2026, 10, 17), end: new Date(2026, 10, 20) };
-const event = (id: string, startDate = '2026-11-17', endDate = '2026-11-19'): Entry => ({
-    id, game: 'genshin', kind: 'events', name: id, notes: '', category: '', eventType: 'temporary', startDate, endDate,
-    rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0,
-});
+const event = (id: string, startDate = '2026-11-17', endDate = '2026-11-19'): Entry => ({ id, game: 'genshin', kind: 'events', name: id, notes: '', category: '', rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0, eventDefinition: eventFixture(id, { startDate: startDate || null, endDate: endDate || null, recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
 
 describe('Balanced event scheduling', () => {
     const weekendRange = { start: new Date(2026, 10, 20), end: new Date(2026, 10, 24) };
@@ -55,14 +54,12 @@ describe('Balanced event scheduling', () => {
     });
     it('keeps each game’s daily task on its labeled day instead of balancing it past midnight', () => {
         const current = new Date(2026, 10, 23, 0, 30);
-        const entries = Object.entries(EVENT_SCHEDULES).flatMap(([game, eventSchedule]) => ['2026-11-23', '2026-11-24'].map(date => ({
-            ...event(`${game}-${date}`, date, date), game, eventType: 'daily', eventSchedule,
-        })));
+        const entries = Object.entries(EVENT_SCHEDULES).flatMap(([game, eventSchedule]) => ['2026-11-23', '2026-11-24'].map(date => ({ ...event(`${game}-${date}`, date, date), game, eventDefinition: eventFixture(event(`${game}-${date}`, date, date).name, { ...event(`${game}-${date}`, date, date).eventDefinition?.schedule, recurrence: 'daily' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) })));
         const before = structuredClone(entries);
         const plan = balanceEvents(entries, current);
         for (const entry of entries) {
-            expect(plan.assignments[balanceKey(entry)]).toBe(entry.startDate);
-            expect(occursOn(entry, new Date(2026, 10, 23))).toBe(entry.startDate === '2026-11-23');
+            expect(plan.assignments[balanceKey(entry)]).toBe(entry.eventDefinition?.schedule.startDate);
+            expect(occursOn(entry, new Date(2026, 10, 23))).toBe(entry.eventDefinition?.schedule.startDate === '2026-11-23');
         }
         expect(entries).toEqual(before);
     });

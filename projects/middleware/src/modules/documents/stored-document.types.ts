@@ -1,6 +1,7 @@
+import type { PatchOverview } from '@lib/types/story-template.type';
 import type { AchievementCategory } from '@lib/types/achievements.type';
 import type { CatalogEntry } from '@lib/types/workspace.type';
-import type { PatchOverview } from '@lib/types/story-template.type';
+import type { Event } from '@lib/types/events.type';
 import type { GameDocument } from '@lib/types/games.type';
 
 export type StoredStory = {
@@ -21,12 +22,7 @@ export type StoredStory = {
     };
 };
 
-export type StoredEvent = Record<string, unknown> & {
-    title?: string;
-    url?: string;
-    icon?: string;
-    eventType?: string;
-};
+export type StoredEvent = Event;
 
 export type StoredGameDocument = Record<string, unknown> & {
     gameId?: GameDocument['gameId'];

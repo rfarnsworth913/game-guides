@@ -22,9 +22,10 @@ export function validPlayerState(value: unknown): value is PlayerState {
     const state = value as PlayerState;
     return (
         Object.keys(state).every((key) =>
-            ['completed', 'quantity', 'target', 'storyRowCompletion', 'characterCollection', 'teams', 'equipmentInstances'].includes(key),
+            ['completed', 'quantity', 'target', 'storyRowCompletion', 'characterCollection', 'teams', 'equipmentInstances', 'eventCycle'].includes(key),
         ) &&
         typeof state.completed === 'boolean' &&
+        (state.eventCycle === globalThis.undefined || typeof state.eventCycle === 'string' && state.eventCycle.length <= 100 && safeId(state.eventCycle)) &&
         (state.equipmentInstances === globalThis.undefined || validEquipmentInstances(state.equipmentInstances)) &&
         (typeof state.teams === 'undefined' || validTeams(state.teams)) &&
         [state.quantity, state.target].every(

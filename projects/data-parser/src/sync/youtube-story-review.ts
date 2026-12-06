@@ -23,7 +23,9 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
     let allReachedEnd = true;
     const listingVideoIds = { ...allowedPrevious?.listingVideoIds };
     const includeShorts = includesYouTubeShorts(source.url);
-    for (const tab of includeShorts ? ["videos", "shorts"] : ["videos"]) {
+    const shortsOnly = "shortsOnly" in source && source.shortsOnly;
+    if (shortsOnly) { listingVideoIds["videos"] = []; }
+    for (const tab of shortsOnly ? ["shorts"] : includeShorts ? ["videos", "shorts"] : ["videos"]) {
         const knownVideoIds = allowedPrevious?.listingVideoIds?.[tab] ?? [];
         const page = await dependencies.read(`${source.url}/${tab}`, { mode, knownVideoIds });
         if (!page.youtubeListing || page.youtubeListing.mode !== mode || mode === "full" && !page.youtubeListing.reachedEnd) {
@@ -36,6 +38,7 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
             const id = youtubeVideoId(link.url);
             const title = (link.title || link.text).trim();
             if (!id || !title || excludedYouTubeFormat(link.url, source.url)) { continue; }
+            if (shortsOnly && !new URL(link.url).pathname.startsWith("/shorts/")) { continue; }
             tabVideos++;
             tabIds.add(id);
             // Keep discovery/checkpoint evidence even for intentionally ignored uploads.

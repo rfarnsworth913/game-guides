@@ -1,3 +1,6 @@
+import { withEventClassificationReviews } from "./event-classification-review";
+import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
+import type { GearSourceReview } from "@lib/types/gear-source.type";
 import { excludedYouTubeFormat, ignoredYouTubeVideo, videosOnlyReview } from "@common/quests/youtube-review-policy";
 import { STORY_PAGE_SOURCES } from "@lib/constants/story-page-sources.constants";
 import { YOUTUBE_STORY_SOURCES } from "@lib/constants/story-video-sources.constants";
@@ -78,7 +81,7 @@ export function withStorySourceReviews(data: ContentReviewData, reviews: Array<S
                 result.sources.push({ id: `story-source:${source.gameId}:${source.id}`, gameId: source.gameId,
                     gameName: data.games.find(game => game.id === source.gameId)?.name ?? source.gameId,
                     title: source.description, url: source.url, sourceUrl: source.url, system: source.system, category: source.category,
-                    status: "pending", capturedAt: "", detail: "Weekly story URL comparison. Initial section scan has not succeeded yet." });
+                    status: "pending", capturedAt: "", detail: `${source.updatePolicy === "released-patch" ? "Once per released patch" : "Weekly"} story URL comparison. Initial section scan has not succeeded yet.` });
             }
             continue;
         }
@@ -105,12 +108,41 @@ export function withStorySourceReviews(data: ContentReviewData, reviews: Array<S
 }
 
 const repository = new ContentReviewRepository();
+/** Gear discoveries stay separate from the live inventory catalog and personal counts. */
+export function withGearReviews(data: ContentReviewData, reviews: Array<GearSourceReview>): ContentReviewData {
+    const result = { ...data, sources: [...data.sources], items: [...data.items] };
+    for (const source of GEAR_SOURCES) {
+        const review = reviews.find(review => review.sourceId === source.id && review.gameId === source.gameId && review.sourceUrl === source.url);
+        const gameName = data.games.find(game => game.id === source.gameId)?.name ?? source.gameId;
+        if (!review) {
+            if (!result.sources.some(row => row.gameId === source.gameId && row.url === source.url)) {
+                result.sources.push({ id: `gear:${source.id}`, gameId: source.gameId, gameName, title: source.description, url: source.url,
+                    sourceUrl: source.url, system: source.system, category: "Equipment / Gear", status: "pending", capturedAt: "", detail: "Once per released patch. Initial equipment extraction has not succeeded yet." });
+            }
+            continue;
+        }
+        result.sources = result.sources.filter(row => row.gameId !== source.gameId || row.url !== source.url);
+        result.items = result.items.filter(row => row.gameId !== source.gameId || row.sourceUrl !== source.url);
+        result.items.push(...review.items.filter(item => !item.matched || item.missingFields.length).map(item => ({
+            id: `gear:${source.id}:${item.id}`, gameId: source.gameId, gameName, title: item.name, url: item.url, sourceUrl: source.url,
+            system: source.system, category: `Equipment / ${item.slot || "Unknown slot"}`, status: "needs-review" as const, capturedAt: review.scannedAt,
+            detail: `Max rarity: ${item.rarityMax ?? "unknown"}. Slot: ${item.slot || "unknown"}. Set: ${item.setName || "None"}. ${item.setBonuses.map(bonus => `${bonus.pieces}-piece: ${bonus.description}`).join(" ")} Icon: ${item.icon || "not downloaded"}.${item.missingFields.length ? " Missing: " + item.missingFields.join(", ") : ""}`,
+        })));
+        result.available = true;
+        if (review.scannedAt > result.scannedAt) { result.scannedAt = review.scannedAt; }
+    }
+    return result;
+}
+
 export async function contentReviewRoutes(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: ApiDependencies): Promise<boolean> {
     if (url.pathname !== "/api/content-review" || request.method !== "GET") { return false; }
     // Same-origin GETs may omit Origin. Authenticate the read without applying
     // write-only origin requirements, then enforce editor authorization.
     const user = await dependencies.security.requireUser(request);
     if (!user.editor) { throw new ApiError(403, "An editor account is required."); }
-    respond(response, 200, withStorySourceReviews(withCollectibleReviews(withVideoReviews(withManagedVideoSources(await repository.read()), await dependencies.videoReviews?.() ?? []), await dependencies.collectibleReviews?.() ?? []), await dependencies.storySourceReviews?.() ?? []));
+    const data = withGearReviews(withStorySourceReviews(withCollectibleReviews(withVideoReviews(withManagedVideoSources(await repository.read()), await dependencies.videoReviews?.() ?? []), await dependencies.collectibleReviews?.() ?? []), await dependencies.storySourceReviews?.() ?? []), await dependencies.gearReviews?.() ?? []);
+    const games = await dependencies.repository.list?.(true) ?? [];
+    const snapshots = await Promise.all(games.map(async game => ({ id: game.gameId, name: game.name, events: (await dependencies.repository.parsed(game.gameId))['events'] })));
+    respond(response, 200, withEventClassificationReviews(data, snapshots));
     return true;
 }

@@ -69,7 +69,7 @@
         <fieldset><legend>Event Details</legend>
             <label>Shared Event<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
                 <option value="" [disabled]="!!entry().eventId">Create an event from this section on save</option>
-                @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.startDate) { ({{ event.startDate | date: 'MMM d, y' }}) }</option> }
+                @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.eventDefinition?.schedule.startDate) { ({{ event.eventDefinition!.schedule.startDate | date: 'MMM d, y' }}) }</option> }
             </select></label>
             <p class="guide-help">Event details and content groups are shared with the event catalog. Guide order and player completion remain separate.</p>
             <div class="patch-fields">

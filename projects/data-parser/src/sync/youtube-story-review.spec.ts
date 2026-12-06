@@ -46,6 +46,19 @@ describe("Managed story videos", () => {
         expect(videosOnlyReview(result)).toEqual(result);
         expect(videosOnlyReview({ ...result, sourceUrl: ENDFIELD_CHANNEL }).videos.map(video => video.videoId)).toEqual([id]);
     });
+    it("scans only the requested 1paimon Shorts listing and retains its history checkpoint", async () => {
+        const source = YOUTUBE_STORY_SOURCES.find(source => source.id === "genshin-1paimon")!;
+        const read = vi.fn(async () => ({ ...page([other]), youtubeListing: { mode: "full" as const, reachedEnd: true, stoppedAtKnown: false }, links: [
+            ...page([other]).links,
+            { url: `https://youtube.com/shorts/${id}`, title: "Paimon Short", text: "" },
+            { url: `https://youtube.com/live/livestream1`, title: "Live", text: "" },
+        ] }));
+        const result = await reviewEndfieldVideos({ read, story: async () => [] }, new Date("2026-12-05"), "full", source);
+        expect(read).toHaveBeenCalledExactlyOnceWith(`${source.url}/shorts`, { mode: "full", knownVideoIds: [] });
+        expect(result.videos.map(video => video.videoId)).toEqual([id]);
+        expect(result.listingVideoIds).toEqual({ videos: [], shorts: [id] });
+        expect(videosOnlyReview(result)).toEqual(result);
+    });
     it("keeps ignored uploads out of review on subsequent scans without losing checkpoints", async () => {
         const ignored = "dVGsEeKX1BI";
         expect(ignoredYouTubeVideo(`https://youtu.be/${ignored}?t=42`)).toBe(true);
@@ -83,12 +96,12 @@ describe("Managed story videos", () => {
         expect(Object.keys(result.listingVideoIds!)).toEqual(["videos"]);
         expect(read).toHaveBeenCalledExactlyOnceWith(`${ENDFIELD_CHANNEL}/videos`, { mode: "incremental", knownVideoIds: [id] });
     });
-    it("registers 11 unique Genshin channels and isolates their checkpoints from Endfield", async () => {
+    it("registers 12 unique Genshin channels and isolates their checkpoints from Endfield", async () => {
         const sources = YOUTUBE_STORY_SOURCES.filter(source => source.gameId === "genshin");
-        expect(sources).toHaveLength(11);
-        expect(new Set(sources.map(source => source.url)).size).toBe(11);
+        expect(sources).toHaveLength(12);
+        expect(new Set(sources.map(source => source.url)).size).toBe(12);
         expect(new Set(YOUTUBE_STORY_SOURCES.map(source => source.id)).size).toBe(YOUTUBE_STORY_SOURCES.length);
-        const read = vi.fn(async () => page([id]));
+        const read = vi.fn(async (url: string) => url.endsWith("/shorts") ? { ...page([id]), links: [{ url: `https://youtube.com/shorts/${id}`, title: "Short", text: "" }] } : page([id]));
         const save = vi.fn();
         for (const source of sources) {
             const result = await reviewEndfieldVideos({ read, save, story: async () => ({ url: `https://youtu.be/${id}` }) }, new Date("2026-12-03"), "incremental", source);
@@ -96,7 +109,7 @@ describe("Managed story videos", () => {
             expect(result.videos[0].matched).toBe(true);
             await expect(reviewEndfieldVideos({ read, previous: async () => ({ ...result, gameId: "endfield" }) }, new Date(), "incremental", source)).rejects.toThrow("another source");
         }
-        expect(save).toHaveBeenCalledTimes(11);
+        expect(save).toHaveBeenCalledTimes(12);
     });
     it("registers Draknus as an incremental Endfield lore source and compares story URLs", async () => {
         const source = YOUTUBE_STORY_SOURCES.find(source => source.id === "endfield-draknus2009")!;

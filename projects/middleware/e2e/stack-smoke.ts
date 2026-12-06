@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -18,7 +20,7 @@ import { AUTH0_PUBLIC } from './auth0-config';
 import { defaultGameOverview } from '@common/workspace/game-overview';
 import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game-library/game-library.repository';
 import { migrateStoryCharacters } from '@common/characters/character-story';
-import { migrateStoryEvents } from '@common/events/event-story';
+import { linkStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
 import type { CharacterRules } from '@lib/types/character.type';
 import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
@@ -83,8 +85,7 @@ async function api(path: string, token?: string, method = 'GET', body?: unknown)
         method,
         headers: { Origin: origin, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
         ...(body ? { body: JSON.stringify(body) } : {}),
-        signal: AbortSignal.timeout(10000),
-    });
+        signal: AbortSignal.timeout(10000) });
 }
 
 // Serve the real Angular build, proxying API calls to the real createApi server.
@@ -152,8 +153,7 @@ async function newPage(subject?: string, invalidRefresh = false): Promise<{ page
             const decodedToken = { user: { sub: subject, name: subject }, claims: { sub: subject, name: subject, iss: issuer, aud: config.clientId, exp: expiresAt, __raw: idToken } };
             localStorage.setItem(`@@auth0spajs@@::${config.clientId}::${config.audience}::${scope}`, JSON.stringify({
                 body: { client_id: config.clientId, audience: config.audience, scope, access_token: accessToken, id_token: idToken, decodedToken, expires_in: 3600, token_type: 'Bearer', ...(invalidRefresh ? { refresh_token: 'e2e-invalid-refresh-token' } : {}) },
-                expiresAt: invalidRefresh ? Math.floor(Date.now() / 1000) - 60 : expiresAt,
-            }));
+                expiresAt: invalidRefresh ? Math.floor(Date.now() / 1000) - 60 : expiresAt }));
             localStorage.setItem(`@@auth0spajs@@::${config.clientId}::@@user@@`, JSON.stringify({ id_token: idToken, decodedToken }));
             document.cookie = `auth0.${config.clientId}.is.authenticated=true; path=/; SameSite=Lax`;
         }, { config: AUTH0_PUBLIC, subject, accessToken, idToken, issuer, invalidRefresh });
@@ -223,8 +223,7 @@ try {
     bootstrap = spawn(process.execPath, ['--import', 'tsx', 'projects/middleware/src/app/app.ts'], {
         env: { ...process.env, NODE_ENV: 'test', DB_CONN_STRING: process.env['E2E_MONGODB_URI'] ?? 'mongodb://127.0.0.1:27017',
             DB_NAME: databaseName, DB_COLLECTION: 'games', MIDDLEWARE_PORT: new URL(bootstrapOrigin).port, APP_ORIGIN: origin },
-        windowsHide: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
-    });
+        windowsHide: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
     let startupLog = '';
     bootstrap.stdout?.on('data', chunk => { startupLog = (startupLog + String(chunk)).slice(-2000); });
     bootstrap.stderr?.on('data', chunk => { startupLog = (startupLog + String(chunk)).slice(-2000); });
@@ -586,7 +585,7 @@ try {
         { ...baseEntry, id: 'nav-event', kind: 'story', name: 'Curious Use of Xiranite', category: 'events', storySection: 'e2e-section', order: 5, eventStory: { ...sampleTemplate('Event Objective'), rows: [{ ...sampleTemplate('Event Objective').rows[0], context: { requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Complete the introductory quest' }] } }], imageUrl: image.url, sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
         { ...baseEntry, id: 'nav-patch', kind: 'story', name: 'Patch 7.1 Overview', category: 'patch-overview', storySection: 'e2e-section', order: 6, patchOverview: sampleTemplate('Patch Notes') },
     ];
-    const sharedCharacterEntries = migrateStoryEvents(migrateStoryCharacters(navigationEntries, () => 'shared-fischl').entries, () => 'shared-event').entries;
+    const sharedCharacterEntries = linkStoryEvents(migrateStoryCharacters(navigationEntries, () => 'shared-fischl').entries, () => 'shared-event').entries;
     assert.equal((await update(editorToken, beforeNavigation.revision, sharedCharacterEntries)).status, 200);
     await guest.reload({ waitUntil: 'networkidle' });
     assert.equal(await guest.$eval('.region-artwork', target => target.getAttribute('src')), image.url);
@@ -857,8 +856,8 @@ try {
     const afterRemoval = await repository.read('genshin');
     assert.ok(afterRemoval.entries.find(item => item.id === 'nav-event')?.removedPreservedFields?.includes('context.availability'));
     const eventAfterRemoval = afterRemoval.entries.find(item => item.id === 'shared-event')!;
-    assert.equal(eventAfterRemoval.eventType, eventBeforeRemoval.eventType);
-    assert.equal(eventAfterRemoval.startDate, eventBeforeRemoval.startDate); assert.equal(eventAfterRemoval.endDate, eventBeforeRemoval.endDate);
+    assert.equal(eventAfterRemoval.eventDefinition?.classification.type, eventBeforeRemoval.eventDefinition?.classification.type);
+    assert.equal(eventAfterRemoval.eventDefinition?.schedule.startDate, eventBeforeRemoval.eventDefinition?.schedule.startDate); assert.equal(eventAfterRemoval.eventDefinition?.schedule.endDate, eventBeforeRemoval.eventDefinition?.schedule.endDate);
     assert.deepEqual(eventAfterRemoval.eventStory?.rows, eventBeforeRemoval.eventStory?.rows);
     console.log('PASS removed preserved fields stay removed through repeated save/reload without changing Event scheduling or objectives.');
     const afterNavigation = await repository.read('genshin');
@@ -881,12 +880,12 @@ try {
     const beforeBalance = await repository.read('genshin');
     const balanceStart = new Date(), balanceEnd = new Date(balanceStart.getFullYear(), balanceStart.getMonth(), balanceStart.getDate() + 2);
     const localDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    const balanceFixtures: CatalogEntry[] = Array.from({ length: 6 }, (_, index) => ({ ...baseEntry, id: `balance-event-${index}`, game: 'genshin', kind: 'events', category: 'temporary', eventType: 'temporary', name: `Balanced event ${index}`, startDate: localDate(balanceStart), endDate: localDate(balanceEnd) }));
-    const backlogFixture: CatalogEntry = { ...baseEntry, id: 'balance-backlog', game: 'genshin', kind: 'events', category: 'temporary', eventType: 'temporary', name: 'Unscheduled objective event', eventStory: { ...emptyPatchOverview(), rows: [
+    const balanceFixtures: CatalogEntry[] = Array.from({ length: 6 }, (_, index) => ({ ...baseEntry, id: `balance-event-${index}`, game: 'genshin', kind: 'events', category: 'temporary', name: `Balanced event ${index}`, eventDefinition: eventFixture(`Balanced event ${index}`, { startDate: localDate(balanceStart) || null, endDate: localDate(balanceEnd) || null, recurrence: 'none' as EventRecurrence }, { id: `balance-event-${index}`, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }));
+    const backlogFixture: CatalogEntry = { ...baseEntry, id: 'balance-backlog', game: 'genshin', kind: 'events', category: 'temporary', name: 'Unscheduled objective event', eventStory: { ...emptyPatchOverview(), rows: [
         { id: 'required-one', content: 'First objective', contentType: '', patch: '', notes: '' },
         { id: 'required-two', content: 'Second objective', contentType: '', patch: '', notes: '' },
         { id: 'optional', content: 'Optional objective', contentType: '', patch: '', notes: '', optional: true },
-    ] } };
+    ] }, eventDefinition: eventFixture('Unscheduled objective event', { recurrence: 'none' as EventRecurrence }, { id: 'balance-backlog', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
     assert.equal((await update(editorToken, beforeBalance.revision, [...beforeBalance.entries, ...balanceFixtures, backlogFixture])).status, 200);
     await editor.goto(origin + '/events', { waitUntil: 'networkidle' });
     await editor.waitForSelector('gg-events .event-calendar');
@@ -1019,10 +1018,7 @@ try {
     const beforeDashboard = await repository.read('genshin');
     const today = new Date();
     const dashboardDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    await repository.write('genshin', [...beforeDashboard.entries, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({
-        ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily',
-        eventType: 'daily', startDate: dashboardDay, endDate: dashboardDay,
-    }))], beforeDashboard.revision);
+    await repository.write('genshin', [...beforeDashboard.entries, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({ ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily', eventDefinition: eventFixture(`Dashboard daily ${index + 1}`, { startDate: dashboardDay || null, endDate: dashboardDay || null, recurrence: 'daily' as EventRecurrence }, { id: `dashboard-daily-${index}`, classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }))], beforeDashboard.revision);
     const dashboardRequests: string[] = [];
     const dashboardRequest = (request: { url(): string }) => {dashboardRequests.push(new URL(request.url()).pathname);};
     editor.on('request', dashboardRequest);
@@ -1431,14 +1427,10 @@ try {
     assert.equal(await editor.$('gg-workspace-sidebar a[href$="/story"]'), null);
     assert.equal(await editor.$('gg-dashboard .story-panel'), null);
     assert.equal(await editor.$('gg-dashboard .summary-characters'), null);
-    assert.equal((await api(`/api/games/${customId}/catalog`, editorToken, 'PUT', { revision: 0, entries: [{
-        id: 'custom-event', game: customId, kind: 'events', name: 'Custom event', notes: '', category: 'temporary', rarity: 1,
-        day: '', order: 0, members: [], requirements: [], startDate: '2026-01-01', endDate: '2099-12-31',
-    }] })).status, 200);
+    assert.equal((await api(`/api/games/${customId}/catalog`, editorToken, 'PUT', { revision: 0, entries: [{ id: 'custom-event', game: customId, kind: 'events', name: 'Custom event', notes: '', category: 'temporary', rarity: 1, day: '', order: 0, members: [], requirements: [], eventDefinition: eventFixture('Custom event', { startDate: '2026-01-01', endDate: '2099-12-31' }, { id: 'custom-event', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }] })).status, 200);
     const customProgress = await (await api('/api/me/progress', editorToken)).json();
     assert.equal((await api('/api/me/progress', editorToken, 'PATCH', { revision: customProgress.revision, changes: {
-        [`${customId}/custom-event`]: { completed: true, quantity: 0, target: 0 },
-    } })).status, 200);
+        [`${customId}/custom-event`]: { completed: true, quantity: 0, target: 0 } } })).status, 200);
     await editor.goto(origin + `/games/${customId}/story`, { waitUntil: 'networkidle' });
     await editor.waitForFunction(id => location.pathname === `/games/${id}/dashboard`, customId, {});
     await editor.waitForSelector('gg-game-dashboard .events-panel details summary');
@@ -1626,11 +1618,11 @@ try {
         { ...baseEntry, id: 'lore-region', kind: 'story-category', name: 'Lore regression' },
         { ...baseEntry, id: 'lore-guide', kind: 'story', category: 'lore', storySection: 'lore-region', name: 'Lore references', lore: { ...emptyPatchOverview(), groups: [{ id: 'lore-media', title: 'Audiobooks' }], rows: loreRows } },
     ])).status, 200);
-    await editor.route('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', route => route.fulfill({ status: 200, contentType: 'image/png', body: png }));
+    await editor.route('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg', route => route.fulfill({ status: 200, contentType: 'image/png', body: png }));
     await editor.goto(origin + '/games/genshin/story?section=lore-region', { waitUntil: 'networkidle' });
     const loreVideoSelector = '#story-row-lore-guide-lore-video';
     await editor.waitForSelector(`${loreVideoSelector} img`);
-    assert.equal(await editor.getAttribute(`${loreVideoSelector} img`, 'src'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+    assert.equal(await editor.getAttribute(`${loreVideoSelector} img`, 'src'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
     assert.equal(await editor.getAttribute('#story-row-lore-guide-lore-wiki img', 'src'), image.url);
     assert.equal((await editor.textContent('#story-row-lore-guide-lore-plain .patch-media-provider'))?.trim(), 'Wiki');
     assert.equal(await editor.$('#story-row-lore-guide-lore-plain img'), null);
@@ -1696,8 +1688,7 @@ try {
         console.error('Browser layout at failure:', await page.evaluate(() => ({
             path: location.pathname, scrollY, viewport: innerHeight,
             headerBottom: document.querySelector('.story-header-expanded')?.getBoundingClientRect().bottom,
-            toolbar: document.querySelector('.compact-story-toolbar')?.className,
-        })).catch(() => null));
+            toolbar: document.querySelector('.compact-story-toolbar')?.className })).catch(() => null));
     }
     await mkdir(artifacts, { recursive: true });
     for (const [index, page] of pages.entries()) {

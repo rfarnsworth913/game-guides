@@ -33,12 +33,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://endfield.wiki.gg/wiki/Gear",
-          "system": "wiki-gg",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://endfield.wiki.gg/wiki/Item",
           "system": "wiki-gg",
           "kind": "page",
@@ -378,12 +372,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://genshin-impact.fandom.com/wiki/Archon_Quest",
-          "system": "fandom",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://genshin-impact.fandom.com/wiki/Story_Quest",
           "system": "fandom",
           "kind": "page",
@@ -475,12 +463,6 @@
         },
         {
           "url": "https://genshin-impact.fandom.com/wiki/Sword",
-          "system": "fandom",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://genshin-impact.fandom.com/wiki/Artifact",
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
@@ -600,12 +582,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://www.youtube.com/@HanabiNetwork",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://www.youtube.com/@roozeveltfox",
           "system": "youtube",
           "kind": "channel",
@@ -720,12 +696,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://www.youtube.com/@judefornothing7253",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://www.youtube.com/@RedVelvetVA",
           "system": "youtube",
           "kind": "channel",
@@ -787,12 +757,6 @@
         },
         {
           "url": "https://www.youtube.com/@otsuucurry",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://www.youtube.com/@GenshinNoir",
           "system": "youtube",
           "kind": "channel",
           "verificationStatus": "unverified"

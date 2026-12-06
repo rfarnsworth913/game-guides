@@ -81,7 +81,7 @@ export class GameDashboard {
     supports(feature: string): boolean {return canAccessFeature(this.game(), feature, this.store.canEdit());}
     link(feature: string): string {return `/games/${this.game().gameId}/${feature}`;}
     query(item?: DashboardLink): Record<string, string> | null {return item?.section ? { section: item.section } : null;}
-    end(entry: Entry): number {return eventDate(entry.endDate, true, entry.eventSchedule)?.getTime() ?? Infinity;}
+    end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(progress: Progress): string {return `${Math.round(progress.completed / progress.total * 100)}%`;}

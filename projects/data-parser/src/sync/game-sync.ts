@@ -55,9 +55,9 @@ export class GameSync {
         if (!version) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
         // Configured reset cycles own their boundaries. Source pages often give the
         // next reset date as the end, while our calendar uses inclusive end dates.
-        const cycleKey = (event: Event) => JSON.stringify([event.title.trim().toLowerCase(), event.startDate]);
+        const cycleKey = (event: Event) => JSON.stringify([event.name.trim().toLowerCase(), event.schedule.startDate]);
         const resetCycles = new Set(scheduled.map(cycleKey));
-        const events = [...new Map([...scheduled, ...dynamic.filter(event => !resetCycles.has(cycleKey(event)))].map(event => [JSON.stringify([event.title, event.startDate, event.endDate]), event])).values()];
+        const events = [...new Map([...scheduled, ...dynamic.filter(event => !resetCycles.has(cycleKey(event)))].map(event => [JSON.stringify([event.name, event.schedule.startDate, event.schedule.endDate]), event])).values()];
         report.recurring = scheduled.length;
         report.dynamic = events.length - scheduled.length;
         report.version = version ?? globalThis.undefined;

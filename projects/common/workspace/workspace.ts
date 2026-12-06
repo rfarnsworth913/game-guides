@@ -1,6 +1,6 @@
 import { validAchievement, validAchievementCategory } from '@common/achievements/achievements';
 import { normalizeAchievementEntry, validLegacyAchievementFields } from '@common/achievements/legacy-achievements';
-import { validEventSchedule } from '@common/events/event-dates';
+import { currentEventState, eventFromCatalog, validEventDefinition } from '@common/events/event-definition';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
 import { isStoryDivider, storyRowDone, storyTemplateFor } from '@common/quests/story-guide';
@@ -72,7 +72,6 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                 (e.maxStack === globalThis.undefined || (e.kind === 'inventory' && Number.isSafeInteger(e.maxStack) && e.maxStack >= 1 && e.maxStack <= 1e9)) &&
                 (e.inventoryMetadata === globalThis.undefined || (e.kind === 'inventory' && validInventoryMetadata(e.inventoryMetadata))) &&
                 (e.kind !== 'inventory' || (Number.isSafeInteger(e.quantity) && e.quantity <= (e.maxStack ?? 1e9))) &&
-                [e.startDate, e.endDate, e.eventType].every((field) => typeof field === 'undefined' || (typeof field === 'string' && field.length <= 160)) &&
                 (e.achievement === globalThis.undefined || e.kind === 'achievements' && validAchievement(e.achievement) && e.achievement.id === e.id && e.achievement.name === e.name) &&
                 (e.achievementCategory === globalThis.undefined || e.kind === 'achievement-category' && validAchievementCategory({...e.achievementCategory, achievements: []}) && e.achievementCategory.id === e.id && e.achievementCategory.name === e.name) &&
                 validLegacyAchievementFields(e) &&
@@ -121,12 +120,14 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
 
 /** Legacy combined editor projection; shared persistence must use catalog/player contracts separately. */
 export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
+    player = currentEventState(entry.eventDefinition, player);
     const template = storyTemplateFor(entry);
     const sharedEvent = entry.kind === 'events' || (entry.kind === 'story' && !!entry.eventId);
     const quests = template?.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional));
     const groupProgress = hasGroupTracking(template) ? storyTemplateProgress({ ...entry, ...player } as Entry, template).progression : null;
     return {
         ...entry,
+        ...(player?.eventCycle ? {eventCycle:player.eventCycle} : {}),
         completed:
             isStoryDivider(entry) ? false : groupProgress ? groupProgress.total > 0 && groupProgress.completed === groupProgress.total : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
                 ? quests!.length > 0 &&
@@ -144,6 +145,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
 /** Whitelist catalog fields to keep player state and arbitrary imported properties out of shared content. */
 export function toCatalog(entry: Entry): CatalogEntry {
     entry = normalizeAchievementEntry(entry);
+    if (entry.kind === 'events' && entry.eventDefinition) {entry = {...entry, eventDefinition:eventFromCatalog(entry)};}
     return {
         id: entry.id,
         game: entry.game,
@@ -161,10 +163,7 @@ export function toCatalog(entry: Entry): CatalogEntry {
         ...(entry.region !== globalThis.undefined ? { region: entry.region } : {}),
         ...(entry.maxStack !== globalThis.undefined ? { maxStack: entry.maxStack } : {}),
         ...(entry.inventoryMetadata !== globalThis.undefined ? { inventoryMetadata: entry.inventoryMetadata } : {}),
-        ...(entry.startDate !== globalThis.undefined ? { startDate: entry.startDate } : {}),
-        ...(entry.endDate !== globalThis.undefined ? { endDate: entry.endDate } : {}),
-        ...(entry.eventType !== globalThis.undefined ? { eventType: entry.eventType } : {}),
-        ...(entry.eventSchedule ? { eventSchedule: entry.eventSchedule } : {}),
+        ...(entry.kind === 'events' && entry.eventDefinition ? {eventDefinition:entry.eventDefinition} : {}),
         ...(entry.characterDefinition !== globalThis.undefined ? { characterDefinition: entry.characterDefinition } : {}),
         ...(entry.equipmentDefinition !== globalThis.undefined ? {equipmentDefinition:entry.equipmentDefinition} : {}),
         ...(entry.characterInformation !== globalThis.undefined && !(entry.kind === 'story' && entry.characterId) ? { characterInformation: entry.characterInformation } : {}),
@@ -205,10 +204,7 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
         'region',
         'maxStack',
         'inventoryMetadata',
-        'startDate',
-        'endDate',
-        'eventType',
-        'eventSchedule',
+        'eventDefinition',
         'icon',
         'sectionImageUrl',
         'wikiUrl',
@@ -241,7 +237,8 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
     ) {
         return false;
     }
-    if (!value.every((entry: unknown) => !!entry && typeof entry === 'object' && (!('eventSchedule' in entry) || validEventSchedule(entry.eventSchedule)))) {return false;}
+    if (!value.every((entry: unknown) => !!entry && typeof entry === 'object' &&
+        (!('eventDefinition' in entry) || entry.eventDefinition === globalThis.undefined || validEventDefinition(entry.eventDefinition)))) { return false; }
     const entries = (value as CatalogEntry[]).map((e) => fromCatalog(e));
     if (entries.some((entry) => !Number.isSafeInteger(entry.order))) {
         return false;

@@ -1,3 +1,6 @@
+import { eventCycle } from '@common/events/event-definition';
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { Injector, runInInjectionContext, signal } from '@angular/core';
 
 import { WorkspaceStore, GAMES } from "../../../../core/state/workspace.store";
@@ -5,9 +8,7 @@ import { AuthStore } from "../../../../core/auth/auth.store";
 import type { CatalogEntry, PlayerState } from "@lib/types/workspace.type";
 import { emptyPatchOverview } from "@common/quests/story-template";
 
-const event: CatalogEntry = { id: 'parsed-event-test', game: 'genshin', kind: 'events', name: 'Daily Commissions',
-    notes: '', category: 'daily', eventType: 'daily', startDate: '2026-10-29', endDate: '2026-10-29',
-    wikiUrl: 'https://example.com/commissions', rarity: 1, members: [], requirements: [], order: 0, day: '' };
+const event: CatalogEntry = { id: 'parsed-event-test', game: 'genshin', kind: 'events', name: 'Daily Commissions', notes: '', category: 'daily', wikiUrl: 'https://example.com/commissions', rarity: 1, members: [], requirements: [], order: 0, day: '', eventDefinition: eventFixture('Daily Commissions', { startDate: '2026-10-29', endDate: '2026-10-29', recurrence: 'daily' as EventRecurrence }, { id: 'parsed-event-test', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) };
 
 describe('Event completion persistence', () => {
     const accounts = new Map<string, Record<string, PlayerState>>();
@@ -41,7 +42,7 @@ describe('Event completion persistence', () => {
     afterEach(() => vi.unstubAllGlobals());
     it('resolves shared event rows and saves guide completion without attempting a catalog write', async () => {
         const shared = { ...event, notes: 'Shared description', eventStory: { ...emptyPatchOverview(), rows: [{ id: 'quest', content: 'Event quest', contentType: '', patch: '1.0', notes: '' }] } };
-        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id }];
+        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id, eventDefinition: globalThis.undefined }];
         const alice = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore());
         expect(await alice.initialize()).toBe(true);
         const placement = alice.entries().find(entry => entry.id === 'placement')!;
@@ -60,7 +61,7 @@ describe('Event completion persistence', () => {
         const restored = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore());
         await restored.initialize();
         expect(restored.entries()[0].completed).toBe(true);
-        expect(restored.entries()[0].startDate).toBe(event.startDate);
+        expect(restored.entries()[0].eventDefinition?.schedule.startDate).toBe(event.eventDefinition?.schedule.startDate);
         const bob = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('bob') }] }), () => new WorkspaceStore()); await bob.initialize();
         expect(bob.entries()[0].completed).toBe(false);
         expect(methods).not.toContain('PUT');
@@ -69,7 +70,7 @@ describe('Event completion persistence', () => {
     it('merges legacy guide progress once, shares objective state across views and preserves optional objectives', async () => {
         const row = { content: 'Objective', contentType: '', patch: '', notes: '' };
         const shared = { ...event, eventStory: { ...emptyPatchOverview(), rows: [{ ...row, id: 'first' }, { ...row, id: 'second' }, { ...row, id: 'bonus', optional: true }] } };
-        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id }];
+        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id, eventDefinition: globalThis.undefined }];
         accounts.set('alice', { 'genshin/placement': { completed: false, quantity: 0, target: 0, storyRowCompletion: { first: true, bonus: true } } });
         const create = async (account = 'alice') => {
             const store = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth(account) }] }), () => new WorkspaceStore());
@@ -95,14 +96,15 @@ describe('Event completion persistence', () => {
     });
     it('imports legacy guest event objectives under the canonical ID without duplicating placement progress', async () => {
         const shared = { ...event, eventStory: { ...emptyPatchOverview(), rows: [{ id: 'quest', content: 'Quest', contentType: '', patch: '', notes: '' }] } };
-        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id }];
-        storage.set('gg-player-v1', JSON.stringify({ version: 1, state: { 'genshin/placement': { completed: true, quantity: 0, target: 0, storyRowCompletion: { quest: true } } } }));
+        catalog = [shared, { ...event, id: 'placement', kind: 'story', category: 'events', eventId: event.id, eventDefinition: globalThis.undefined }];
+        storage.set('gg-player-v1', JSON.stringify({ version: 1, state: { 'genshin/placement': { completed: true, quantity: 0, target: 0, eventCycle: eventCycle(event.eventDefinition!), storyRowCompletion: { quest: true } } } }));
         const alice = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore());
         await alice.initialize();
         expect(await alice.importGuestProgress()).toBe(true);
         expect(accounts.get('alice')?.[`genshin/${event.id}`].storyRowCompletion).toEqual({ quest: true });
         expect(accounts.get('alice')?.['genshin/placement']).toBeUndefined();
         expect(alice.entries().every(entry => entry.completed)).toBe(true);
+        expect(methods).not.toContain('PUT');
     });
     it('saves guest completion in the existing browser progress record', async () => {
         const guest = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: null }] }), () => new WorkspaceStore()); await guest.initialize();

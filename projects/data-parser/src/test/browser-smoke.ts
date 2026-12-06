@@ -18,7 +18,7 @@ const server = createServer((request, response) => {
       <tr><td><a href="/version" title="Current version">Current version</a></td><td>2026-11-11</td></tr>
       <tr><td>Unreleased</td><td>2026-12-11</td></tr></table>
       <h2>Events</h2><table><tr><th>Title</th><th>Period</th><th>Server</th></tr>
-      <tr><td><a href="/festival">Lantern Festival</a></td><td rowspan="2">2026-11-20 – 2026-12-02</td><td>EN</td></tr>
+      <tr><td><a href="/festival">Lantern Festival</a><span style="color:var(--rarity-5-color)"><img alt="Festival icon" data-src="/festival.png" src="/tiny.png"></span></td><td rowspan="2">2026-11-20 – 2026-12-02</td><td>EN</td></tr>
       <tr><td>Other region</td><td>CN</td></tr>
       <tr><td>Next event</td><td>2026-12-10 – 2026-12-18</td><td>EN</td></tr></table>
       <h2>Current Banners</h2><table><tr><th>Type</th><th>Warps</th></tr>
@@ -43,6 +43,8 @@ const browser = new BrowserSource(true, 45_000, {pause: async milliseconds => {w
 try {
     let capturedHtml = '';
     const page = await browser.read(origin, async (_data, html) => {capturedHtml = html;});
+    const festivalImage = page.tables.find(table => table.heading === "Events")?.rows[0][0].images?.[0];
+    assert.deepEqual(festivalImage, { url: `${origin}/festival.png`, alt: "Festival icon", rarity: 5 });
     assert.ok(capturedHtml.includes('Lantern Festival'), 'Capture preserves the rendered source HTML.');
     assert.deepEqual(page.sections?.find(section => section.heading === "Version History")?.links.map(link => link.url), [`${origin}/version`],
         "Section extraction includes following body links but excludes the next section.");
@@ -55,14 +57,14 @@ try {
     const now = new Date("2026-11-21T18:00:00Z");
     assert.equal(extractVersion(page, now).title, "Current version");
     const { events } = extractEvents({...page, tables: page.tables.slice(0, 2)}, "Events", now);
-    assert.deepEqual(events.map(event => event.title), ["Lantern Festival", "Next event"]);
+    assert.deepEqual(events.map(event => event.name), ["Lantern Festival", "Next event"]);
     assert.equal(events[0].url, `${origin}/festival`);
     assert.equal(page.tables[1].rows[1][1].text, "2026-11-20 – 2026-12-02");
     assert.equal(page.tables[1].rows[1][2].text, "CN");
     const banners = extractEvents({...page, tables: [page.tables[2]]}, "Banners", now);
-    assert.deepEqual(banners.events.map(event => event.title), ["Banner One", "Banner Two"]);
+    assert.deepEqual(banners.events.map(event => event.name), ["Banner One", "Banner Two"]);
     assert.equal(banners.undated, 0);
-    assert.deepEqual(extractFgoEvents(page, now).events.map(event => event.title), ["Current campaign (US)"]);
+    assert.deepEqual(extractFgoEvents(page, now).events.map(event => event.name), ["Current campaign (US)"]);
     let replayedCapture = '';
     assert.equal(await browser.read(origin, async (_data, html) => {replayedCapture = html;}), page);
     assert.equal(replayedCapture, capturedHtml, 'Shared/cached sources remain available to per-game captures.');

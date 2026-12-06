@@ -49,7 +49,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
             const page = await dependencies.read(link.url);
             const publishedText = link.url.match(/\/(20\d{2})(\d{2})(\d{2})\//);
             const published = publishedText ? new Date(`${publishedText[1]}-${publishedText[2]}-${publishedText[3]}T00:00:00Z`) : now;
-            parsed.push(extractNoticeEvents(page.text, page.url, published, now));
+            parsed.push(extractNoticeEvents(page.text, page.url, published, now, profile.id));
             const title = page.title.match(/(?:Version|Ver\.)\s+\d+\.\d+[^\n]*/i)?.[0]?.split(/-NTE\s*\(/)[0].trim();
             const maintenance = page.text.split("\n").find(line => (/maintenance period:|will undergo maintenance/i).test(line));
             const releaseDate = datesIn(maintenance ?? "", published.getUTCFullYear())[0];
@@ -63,9 +63,9 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
     } else {
         const page = await dependencies.read(source.url.replace("{year}", String(now.getUTCFullYear())));
         if (source.id === "Version") { version = extractVersion(page, now); }
-        else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now);}
-        else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now);}
-        else { events = extractEvents(page, source.id, now); }
+        else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now, profile.id);}
+        else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now, profile.id);}
+        else { events = extractEvents(page, source.id, now, "EN", profile.id); }
     }
     return { version, events };
 }
