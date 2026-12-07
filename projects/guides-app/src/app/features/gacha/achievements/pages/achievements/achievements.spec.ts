@@ -1,4 +1,5 @@
 import {TestBed} from '@angular/core/testing';
+import {AchievementType} from '@lib/enums/achievements.enum';
 import {signal} from '@angular/core';
 import {Achievements} from './achievements';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
@@ -7,7 +8,7 @@ import type {Entry} from '@lib/types/workspace.type';
 const base:Entry={id:'category',game:'genshin',kind:'achievement-category',name:'Milestones',notes:'',category:'',rarity:1,members:[],requirements:[],order:0,day:'',completed:false,quantity:0,target:0,
     achievementCategory:{id:'category',name:'Milestones',icon:'',url:'',description:'',rewards:[{name:'Gems',amount:10}]}};
 const achievement:Entry={...base,id:'achievement',kind:'achievements',name:'Secret path',category:base.id,achievementCategory:globalThis.undefined,
-    achievement:{id:'achievement',name:'Secret path',description:'A hidden location',url:'https://example.com/quest',requirements:['Find the entrance','Open the door'],hidden:true,type:'Exploration',version:'1.6',rewards:[{name:'Gems',amount:5}]}};
+    achievement:{id:'achievement',name:'Secret path',description:'A hidden location',url:'https://example.com/quest',requirements:['Find the entrance','Open the door'],hidden:true,type:AchievementType.Exploration,version:'1.6',rewards:[{name:'Gems',amount:5}]}};
 function setup(editor=false){
     const entries=signal([structuredClone(base),structuredClone(achievement)]);
     const save=vi.fn().mockResolvedValue(true);

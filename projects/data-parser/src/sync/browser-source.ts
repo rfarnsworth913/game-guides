@@ -117,7 +117,15 @@ export class BrowserSource {
                 const links = (element: Element) => [...element.querySelectorAll<HTMLAnchorElement>("a[href]:not(.image)")]
                     .map(link => ({ text: link.textContent?.trim() ?? "", title: link.title, url: link.href }));
                 const headings = [...root.querySelectorAll("h1,h2,h3,h4")];
+                const tableHeadings = [...root.querySelectorAll("h1,h2,h3,h4,h5,h6")];
                 const tables = [...root.querySelectorAll("table")].map((table) => {
+                    const ancestors: Array<Element> = [];
+                    for (const item of tableHeadings) {
+                        if (!(item.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING)) { continue; }
+                        while (ancestors.length && ancestors.at(-1)!.tagName >= item.tagName) { ancestors.pop(); }
+                        ancestors.push(item);
+                    }
+                    const sectionPath = ancestors.map(item => item.textContent?.trim() ?? "");
                     const heading = headings.filter(item => item.compareDocumentPosition(table) % 8 >= Node.DOCUMENT_POSITION_FOLLOWING).at(-1)?.textContent ?? "";
                     let headers: Array<string> = [];
                     const headerLinks = [...table.querySelectorAll("th")].filter(cell => cell.closest("table") === table).flatMap(links);
@@ -163,7 +171,7 @@ export class BrowserSource {
                         carry();
                         if (values.length) { rows.push(values); periods.push(period); }
                     }
-                    return { heading, headers, headerLinks, rows, periods };
+                    return { heading, headers, headerLinks, rows, periods, sectionPath };
                 });
                 const unlinkedTitles = (element: Element) => [...element.querySelectorAll(".redlink-removed, a.new")].map(node => node.textContent?.trim() ?? "").filter(Boolean);
                 const sections = headings.map(heading => {

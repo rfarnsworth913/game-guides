@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-06 (America/New_York), checkout dev @ 6fc53db21e936e74114d0b099dbf8f9b602fce24. **1/80 complete**; 69 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ d37778b431827f403421b6877858ed3bf1bca1d3. **1/80 complete**; 69 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -25,7 +25,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 03 - Weapons data parsing | 0/10 | [37 paths](#files-dp-wpn) |
 | 04 - Equipment data parsing | 0/10 | [29 paths](#files-dp-eqp) |
 | 05 - Character data parsing | 0/10 | [38 paths](#files-dp-chr) |
-| 06 - Detailed events and recurring activities | 0/10 | [14 paths](#files-dp-evd) |
+| 06 - Detailed events and recurring activities | 0/10 | [15 paths](#files-dp-evd) |
 | 07 - Content deltas and safe publication | 0/10 | [76 paths](#files-dp-del) |
 | 08 - Per-game rollout and proposed next capabilities | 0/10 | [11 paths](#files-dp-ext) |
 
@@ -860,10 +860,11 @@ _Add evidence or decisions here._
 ### 06 - Detailed events and recurring activities
 
 <a id="files-dp-evd"></a>
-<details><summary>Individual files for DP-EVD (14)</summary>
+<details><summary>Individual files for DP-EVD (15)</summary>
 
 - [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-classification.ts](../../projects/common/events/event-classification.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-definition.ts](../../projects/common/events/event-definition.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-import.ts](../../projects/common/events/event-import.ts) — Planned edit / compatibility check.
@@ -1342,10 +1343,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-06; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-06; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-06; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-06; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-07; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-07; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-07; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-07; recheck before implementation).
 
 <!-- reference-material:start -->
 

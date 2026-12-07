@@ -7,7 +7,8 @@
  * check when rolling back; do not replace unrelated content or personal progress.
  * Legacy notes are intentionally discarded; missing version becomes "0", missing URL "".
  */
-import type { Achievement, AchievementCategory, AchievementReward, AchievementType } from '@lib/types/achievements.type';
+import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
+import { AchievementType } from '@lib/enums/achievements.enum';
 import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
 import { validAchievement, validAchievementCategory } from './achievements';
 import type { Entry } from '@lib/types/workspace.type';
@@ -40,7 +41,7 @@ export function normalizeAchievement(input: unknown): Achievement {
         id: identity(value), name: text(value['name'] ?? value['title']), description: text(value['description']), url: text(value['url']),
         requirements: Array.isArray(conditions) ? [...conditions] as string[] : text(conditions) ? [text(conditions)] : [],
         hidden: value['hidden'] === globalThis.undefined ? false : value['hidden'] as boolean,
-        type: value['type'] === globalThis.undefined ? 'Other' : value['type'] as AchievementType,
+        type: value['type'] === globalThis.undefined ? AchievementType.Other : value['type'] as AchievementType,
         version: value['version'] === globalThis.undefined || value['version'] === null || value['version'] === '' ? '0' : text(value['version']) || (typeof value['version'] === 'number' ? String(value['version']) : ''),
         ...(rewards(value) ? { rewards: rewards(value) } : {}),
     };

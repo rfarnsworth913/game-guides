@@ -1,6 +1,6 @@
 # Full task checklist
 
-Generated 2026-12-06. **320 tasks; 10 completed; 310 unfinished.**
+Generated 2026-12-07. **320 tasks; 10 completed; 310 unfinished.**
 
 This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.
 

@@ -24,7 +24,7 @@ export type SourcePage = { url: string; title: string; text: string; links: Arra
     infobox?: Array<{ label: string; value: string }>;
     youtubeListing?: { mode: "incremental" | "full"; reachedEnd: boolean; stoppedAtKnown: boolean };
     sections?: Array<{heading: string; level?: number; anchor?: string; text: string; links: Array<Link>; listLinks?: Array<Link>; unlinkedTitles?: Array<string>}>; tables: Array<{
-    heading: string; headers: Array<string>; rows: Array<Array<Cell>>; periods?: Array<string>; headerLinks?: Array<Link>;
+    heading: string; headers: Array<string>; rows: Array<Array<Cell>>; periods?: Array<string>; headerLinks?: Array<Link>; sectionPath?: Array<string>;
 }> };
 export type SkippedRow = {title: string; period: string; reason: string};
 export type SourceOutcome = { id: string; url: string; status: "ok" | "failed"; count: number; error?: string; skipped?: Array<SkippedRow> };

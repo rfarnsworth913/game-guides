@@ -1,7 +1,7 @@
 import { EventType } from '@lib/enums/event-types.enum';
 import type { Event } from '@lib/types/events.type';
 
-/** Review hints only. A title is not enough evidence to reclassify an event automatically. */
+/** Review hints only. Automatic title mappings require a separate editor-approved rule. */
 export function eventClassificationIssues(event: Event): string[] {
     const issues: string[] = [];
     const subtype = event.classification.subType?.trim().toLowerCase();

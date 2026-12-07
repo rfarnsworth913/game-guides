@@ -16,7 +16,7 @@ await test("source-specific ignored sections remove references while retaining o
         const other = "https://endfield.wiki.gg/wiki/Other";
         const registry = join(directory, "registry.json");
         await writeFile(registry, JSON.stringify({ games: [{ gameId: "endfield", name: "Endfield", sources: [
-            { url, system: "wiki-gg", kind: "page", ignoredSections: ["References"] },
+            { url, system: "wiki-gg", kind: "page", ignoredSections: ["References", "Space Anchors"] },
             { url: other, system: "wiki-gg", kind: "page" },
         ] }] }));
         await writeFile(join(directory, "report.json"), JSON.stringify({ updatedAt: "2026-12-04", results: [url, other].map(url => ({ gameId: "endfield", url, status: "captured", finishedAt: "2026-12-04" })) }));
@@ -24,10 +24,12 @@ await test("source-specific ignored sections remove references while retaining o
         const table = (heading: string, title: string) => ({ heading, rows: [[{ text: title, links: [{ text: title, url: `https://endfield.wiki.gg/wiki/${title}` }] }]] });
         for (const pageUrl of [url, other]) {
             const path = join(directory, "endfield", `page-endfield.wiki.gg-${createHash("sha256").update(pageUrl).digest("hex").slice(0, 24)}.json`);
-            await writeFile(path, JSON.stringify({ data: { tables: [table(" References ", pageUrl === url ? "Ignored" : "RetainedReference"), table("Zones", "RetainedZone")] } }));
+            await writeFile(path, JSON.stringify({ data: { tables: [table(" References ", pageUrl === url ? "Ignored" : "RetainedReference"),
+                { ...table('An individual area[]', 'Anchor'), sectionPath: ['Space Anchors[]', 'Dawn[]', 'An individual area[]'] },
+                table("Zones", "RetainedZone")] } }));
         }
         const result = await new ContentReviewRepository(directory, registry).read();
-        assert.deepEqual(result.items.map(item => item.title), ["RetainedZone", "RetainedReference"]);
+        assert.deepEqual(result.items.map(item => item.title), ["RetainedZone", "RetainedReference", "Anchor"]);
         assert.equal(result.sources.length, 2);
     } finally {
         assert.ok(resolve(directory).startsWith(resolve(tmpdir(), "gg-review-")));

@@ -370,6 +370,11 @@
         "exists": true
       },
       {
+        "path": "projects/lib/enums/achievements.enum.ts",
+        "role": "Review exported declaration; update affected contracts",
+        "exists": true
+      },
+      {
         "path": "projects/lib/enums/event-types.enum.ts",
         "role": "Review exported declaration; update affected contracts",
         "exists": true
@@ -657,6 +662,11 @@
         "exists": true
       },
       {
+        "path": "projects/common/events/event-classification.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/common/events/event-dates.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -937,6 +947,11 @@
         "exists": true
       },
       {
+        "path": "projects/lib/enums/achievements.enum.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/lib/enums/event-types.enum.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -1092,6 +1107,11 @@
       },
       {
         "path": "projects/common/events/event-classification-review.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/common/events/event-classification.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -1429,6 +1449,11 @@
       },
       {
         "path": "projects/common/events/event-classification-review.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/common/events/event-classification.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -5510,6 +5535,11 @@
         "exists": true
       },
       {
+        "path": "projects/common/events/event-classification.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/common/events/event-dates.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -6766,6 +6796,11 @@
       },
       {
         "path": "projects/common/events/event-classification-review.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/common/events/event-classification.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -8545,6 +8580,11 @@
         "exists": true
       },
       {
+        "path": "projects/lib/enums/achievements.enum.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/lib/enums/event-types.enum.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -10228,6 +10268,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10312,6 +10353,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10396,6 +10438,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10480,6 +10523,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10564,6 +10608,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10648,6 +10693,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10732,6 +10778,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10816,6 +10863,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10900,6 +10948,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -10984,6 +11033,7 @@
         "projects/lib/constants/gear-sources.constants.ts",
         "projects/lib/constants/story-page-sources.constants.ts",
         "projects/lib/constants/story-video-sources.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11046,6 +11096,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11102,6 +11153,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11130,6 +11182,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11186,6 +11239,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11214,6 +11268,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11270,6 +11325,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11298,6 +11354,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11354,6 +11411,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11382,6 +11440,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11438,6 +11497,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11466,6 +11526,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11522,6 +11583,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11550,6 +11612,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11606,6 +11669,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11634,6 +11698,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11690,6 +11755,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11718,6 +11784,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11774,6 +11841,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -11802,6 +11870,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -11858,6 +11927,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -12547,6 +12617,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -12902,6 +12973,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -13049,6 +13121,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -13404,6 +13477,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -13551,6 +13625,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -13906,6 +13981,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -14053,6 +14129,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -14408,6 +14485,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -14555,6 +14633,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -14910,6 +14989,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -15057,6 +15137,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -15412,6 +15493,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -15559,6 +15641,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -15914,6 +15997,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -16061,6 +16145,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -16416,6 +16501,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -16563,6 +16649,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -16918,6 +17005,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -17065,6 +17153,7 @@
         "projects/common/dashboard/story-progress.ts",
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17420,6 +17509,7 @@
         "projects/lib/constants/team.constants.ts",
         "projects/lib/constants/workspace.constants.ts",
         "projects/lib/constants/world-quest.constants.ts",
+        "projects/lib/enums/achievements.enum.ts",
         "projects/lib/enums/event-types.enum.ts",
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
@@ -17552,6 +17642,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17624,6 +17715,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17696,6 +17788,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17768,6 +17861,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17840,6 +17934,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17912,6 +18007,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -17984,6 +18080,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -18056,6 +18153,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -18128,6 +18226,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -18200,6 +18299,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19062,6 +19162,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19109,6 +19210,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19156,6 +19258,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19203,6 +19306,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19250,6 +19354,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19297,6 +19402,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19344,6 +19450,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19391,6 +19498,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19438,6 +19546,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -19485,6 +19594,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -23942,6 +24052,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -23961,6 +24072,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -23980,6 +24092,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -23999,6 +24112,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24018,6 +24132,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24037,6 +24152,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24056,6 +24172,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24075,6 +24192,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24094,6 +24212,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",
@@ -24113,6 +24232,7 @@
       "files": [
         "projects/common/events/event-catalog-validation.ts",
         "projects/common/events/event-classification-review.ts",
+        "projects/common/events/event-classification.ts",
         "projects/common/events/event-dates.ts",
         "projects/common/events/event-definition.ts",
         "projects/common/events/event-import.ts",

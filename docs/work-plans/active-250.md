@@ -1,6 +1,6 @@
 # Combined active work queue
 
-Generated 2026-12-06. **250 unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.
+Generated 2026-12-07. **250 unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.
 
 Read in queue order. After/dependency IDs are instructions, not enforced Todoist dependencies. Complete/check evidence in the owning master, then regenerate. This file is a generated view; edits here are not a source of completion state.
 
@@ -15,26 +15,26 @@ Read in queue order. After/dependency IDs are instructions, not enforced Todoist
 | 7 | [AR-T01-008] Design a reversible game-document migration | [application](01-application-refactoring.md) | AR-T01-007 | [35 paths](01-application-refactoring.md#files-ar-t01) |
 | 8 | [AR-T01-009] Align game document runtime validation and serialization | [application](01-application-refactoring.md) | AR-T01-008 | [35 paths](01-application-refactoring.md#files-ar-t01) |
 | 9 | [AR-T01-010] GATE review every Game Overview contract consumer | [application](01-application-refactoring.md) | AR-T01-009 | [35 paths](01-application-refactoring.md#files-ar-t01) |
-| 10 | [AR-T02-001] Inventory every shared type and declaration export | [application](01-application-refactoring.md) | AR-T01-010 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 11 | [AR-T02-002] Split shared definitions from personal instances | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-001 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 12 | [AR-T02-003] Name canonical material and inventory contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-002 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 13 | [AR-T02-004] Name weapon and equipment definition and instance contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-003 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 14 | [AR-T02-005] Normalize character definition and collection contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-004 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 15 | [AR-T02-006] Normalize event definition and occurrence contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-005 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 16 | [AR-T02-007] Normalize quest group route and completion contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-006 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 17 | [AR-T02-008] Normalize team plan farming and dashboard contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-007 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 18 | [AR-T02-009] Validate account revision and conflict response contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-008 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 19 | [AR-T02-010] GATE publish the shared content contract map | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-009 | [79 paths](01-application-refactoring.md#files-ar-t02) |
-| 20 | [AR-T03-001] Agree domain folder and naming conventions | [application](01-application-refactoring.md) | AR-T02-010 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 21 | [AR-T03-002] Move declarations into owned lib domains incrementally | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-001 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 22 | [AR-T03-003] Separate compatibility Entry from canonical models | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-002 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 23 | [AR-T03-004] Consolidate duplicate constants and enum terminology | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-003 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 24 | [AR-T03-005] Review type barrels and import cycles | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-004 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 25 | [AR-T03-006] Make boundary validation authoritative | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-005 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 26 | [AR-T03-007] Replace unsafe any and misleading unknown casts | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-006 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 27 | [AR-T03-008] Keep per-game rules data-driven | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-007 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 28 | [AR-T03-009] Update aliases build configs and type-check scopes | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-008 | [79 paths](01-application-refactoring.md#files-ar-t03) |
-| 29 | [AR-T03-010] GATE close the declaration and constants pass | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-009 | [79 paths](01-application-refactoring.md#files-ar-t03) |
+| 10 | [AR-T02-001] Inventory every shared type and declaration export | [application](01-application-refactoring.md) | AR-T01-010 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 11 | [AR-T02-002] Split shared definitions from personal instances | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-001 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 12 | [AR-T02-003] Name canonical material and inventory contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-002 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 13 | [AR-T02-004] Name weapon and equipment definition and instance contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-003 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 14 | [AR-T02-005] Normalize character definition and collection contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-004 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 15 | [AR-T02-006] Normalize event definition and occurrence contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-005 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 16 | [AR-T02-007] Normalize quest group route and completion contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-006 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 17 | [AR-T02-008] Normalize team plan farming and dashboard contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-007 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 18 | [AR-T02-009] Validate account revision and conflict response contracts | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-008 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 19 | [AR-T02-010] GATE publish the shared content contract map | [application](01-application-refactoring.md) | AR-T01-010, AR-T02-009 | [80 paths](01-application-refactoring.md#files-ar-t02) |
+| 20 | [AR-T03-001] Agree domain folder and naming conventions | [application](01-application-refactoring.md) | AR-T02-010 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 21 | [AR-T03-002] Move declarations into owned lib domains incrementally | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-001 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 22 | [AR-T03-003] Separate compatibility Entry from canonical models | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-002 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 23 | [AR-T03-004] Consolidate duplicate constants and enum terminology | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-003 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 24 | [AR-T03-005] Review type barrels and import cycles | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-004 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 25 | [AR-T03-006] Make boundary validation authoritative | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-005 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 26 | [AR-T03-007] Replace unsafe any and misleading unknown casts | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-006 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 27 | [AR-T03-008] Keep per-game rules data-driven | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-007 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 28 | [AR-T03-009] Update aliases build configs and type-check scopes | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-008 | [81 paths](01-application-refactoring.md#files-ar-t03) |
+| 29 | [AR-T03-010] GATE close the declaration and constants pass | [application](01-application-refactoring.md) | AR-T02-010, AR-T03-009 | [81 paths](01-application-refactoring.md#files-ar-t03) |
 | 30 | [AR-LNT-001] Record the shared ESLint package as the primary rule source | [application](01-application-refactoring.md) | AR-T03-010 | [22 paths](01-application-refactoring.md#files-ar-lnt) |
 | 31 | [AR-LNT-002] Make shared-config installation reproducible | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-001 | [22 paths](01-application-refactoring.md#files-ar-lnt) |
 | 32 | [AR-LNT-003] Update shared package dependencies and compatibility | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-002 | [22 paths](01-application-refactoring.md#files-ar-lnt) |
@@ -70,23 +70,23 @@ Read in queue order. After/dependency IDs are instructions, not enforced Todoist
 | 62 | [GL-CI-008] Verify automation trigger and token behavior | [launch](03-go-live.md) | GL-ID-010, AR-LNT-010, GL-CI-007 | [8 paths](03-go-live.md#files-gl-ci) |
 | 63 | [GL-CI-009] Build scan and publish immutable release artifacts | [launch](03-go-live.md) | GL-ID-010, AR-LNT-010, GL-CI-008 | [8 paths](03-go-live.md#files-gl-ci) |
 | 64 | [GL-CI-010] GATE rehearse success failure hotfix and rollback promotion | [launch](03-go-live.md) | GL-ID-010, AR-LNT-010, GL-CI-009 | [8 paths](03-go-live.md#files-gl-ci) |
-| 65 | [AI-LEG-002] Create reviewed AI-sized implementation briefs | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-001 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 66 | [AI-LEG-003] Create safe branch and checkpoint practices | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-002 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 67 | [AI-LEG-004] Map every legacy module to consumers and replacements | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-003 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 68 | [AI-LEG-005] Move misplaced runtime and declaration code incrementally | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-004 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 69 | [AI-LEG-006] Replace monolithic feature entry points with owned modules | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-005 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 70 | [AI-LEG-007] Remove unused files and dependencies with evidence | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-006 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 71 | [AI-LEG-008] Mark remaining compatibility code with exit criteria | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-007 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 72 | [AI-LEG-009] Require behavioral tests and reviewable diffs | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-008 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 73 | [AI-LEG-010] GATE accept the cleanup foundation | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-009 | [497 paths](04-ai-feature-implementation.md#files-ai-leg) |
-| 74 | [AR-PAR-002] Centralize parser configuration and capability schemas | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-001 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 75 | [AR-PAR-003] Separate browser acquisition from extraction | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-002 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 76 | [AR-PAR-004] Separate normalization reconciliation and persistence | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-003 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 77 | [AR-PAR-005] Unify version and release-date extraction | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-004 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 78 | [AR-PAR-006] Make recurring generation deterministic | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-005 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 79 | [AR-PAR-007] Protect catalog and personal data during imports | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-006 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 80 | [AR-PAR-008] Make partial source coverage visible | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-007 | [67 paths](01-application-refactoring.md#files-ar-par) |
-| 81 | [AR-PAR-010] GATE review every parser file and script | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-009 | [67 paths](01-application-refactoring.md#files-ar-par) |
+| 65 | [AI-LEG-002] Create reviewed AI-sized implementation briefs | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-001 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 66 | [AI-LEG-003] Create safe branch and checkpoint practices | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-002 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 67 | [AI-LEG-004] Map every legacy module to consumers and replacements | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-003 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 68 | [AI-LEG-005] Move misplaced runtime and declaration code incrementally | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-004 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 69 | [AI-LEG-006] Replace monolithic feature entry points with owned modules | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-005 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 70 | [AI-LEG-007] Remove unused files and dependencies with evidence | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-006 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 71 | [AI-LEG-008] Mark remaining compatibility code with exit criteria | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-007 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 72 | [AI-LEG-009] Require behavioral tests and reviewable diffs | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-008 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 73 | [AI-LEG-010] GATE accept the cleanup foundation | [features](04-ai-feature-implementation.md) | AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-009 | [499 paths](04-ai-feature-implementation.md#files-ai-leg) |
+| 74 | [AR-PAR-002] Centralize parser configuration and capability schemas | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-001 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 75 | [AR-PAR-003] Separate browser acquisition from extraction | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-002 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 76 | [AR-PAR-004] Separate normalization reconciliation and persistence | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-003 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 77 | [AR-PAR-005] Unify version and release-date extraction | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-004 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 78 | [AR-PAR-006] Make recurring generation deterministic | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-005 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 79 | [AR-PAR-007] Protect catalog and personal data during imports | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-006 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 80 | [AR-PAR-008] Make partial source coverage visible | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-007 | [68 paths](01-application-refactoring.md#files-ar-par) |
+| 81 | [AR-PAR-010] GATE review every parser file and script | [application](01-application-refactoring.md) | AR-T03-010, AR-LNT-010, AR-PAR-009 | [68 paths](01-application-refactoring.md#files-ar-par) |
 | 82 | [DP-CON-002] Create a game by capability coverage matrix | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-001 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
 | 83 | [DP-CON-003] Define canonical ingest records and provenance | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-002 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
 | 84 | [DP-CON-004] Define stable external-to-canonical ID mapping | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-003 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
@@ -96,16 +96,16 @@ Read in queue order. After/dependency IDs are instructions, not enforced Todoist
 | 88 | [DP-CON-008] Add selective capability CLI and validation | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-007 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
 | 89 | [DP-CON-009] Extend runtime validation and storage adapters | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-008 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
 | 90 | [DP-CON-010] GATE prove additive import isolation | [parsers](02-data-parser-expansion.md) | AR-PAR-010, AR-LNT-010, DP-CON-009 | [74 paths](02-data-parser-expansion.md#files-dp-con) |
-| 91 | [AR-EVT-001] Map event definitions occurrences and story references | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 92 | [AR-EVT-002] Centralize date precision and server-day semantics | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-001 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 93 | [AR-EVT-003] Unify event classification and source normalization | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-002 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 94 | [AR-EVT-004] Make balanced scheduling a shared pure service | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-003 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 95 | [AR-EVT-005] Stabilize completion updates and conflict recovery | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-004 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 96 | [AR-EVT-006] Normalize filter and calendar preference persistence | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-005 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 97 | [AR-EVT-007] Separate event view models from account write models | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-006 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 98 | [AR-EVT-008] Harden event reconciliation migrations | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-007 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 99 | [AR-EVT-009] Consolidate event tests and browser scenarios | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-008 | [42 paths](01-application-refactoring.md#files-ar-evt) |
-| 100 | [AR-EVT-010] GATE review every events-management file | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-009 | [42 paths](01-application-refactoring.md#files-ar-evt) |
+| 91 | [AR-EVT-001] Map event definitions occurrences and story references | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 92 | [AR-EVT-002] Centralize date precision and server-day semantics | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-001 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 93 | [AR-EVT-003] Unify event classification and source normalization | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-002 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 94 | [AR-EVT-004] Make balanced scheduling a shared pure service | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-003 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 95 | [AR-EVT-005] Stabilize completion updates and conflict recovery | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-004 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 96 | [AR-EVT-006] Normalize filter and calendar preference persistence | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-005 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 97 | [AR-EVT-007] Separate event view models from account write models | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-006 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 98 | [AR-EVT-008] Harden event reconciliation migrations | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-007 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 99 | [AR-EVT-009] Consolidate event tests and browser scenarios | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-008 | [43 paths](01-application-refactoring.md#files-ar-evt) |
+| 100 | [AR-EVT-010] GATE review every events-management file | [application](01-application-refactoring.md) | AR-PAR-010, AR-LNT-010, AR-EVT-009 | [43 paths](01-application-refactoring.md#files-ar-evt) |
 | 101 | [GL-NAS-001] Inspect the existing NAS MongoDB deployment | [launch](03-go-live.md) | GL-CI-010, AR-LNT-010 | [11 paths](03-go-live.md#files-gl-nas) |
 | 102 | [GL-NAS-002] Package a production app and API runtime | [launch](03-go-live.md) | GL-CI-010, AR-LNT-010, GL-NAS-001 | [11 paths](03-go-live.md#files-gl-nas) |
 | 103 | [GL-NAS-003] Move uploads outside the source checkout | [launch](03-go-live.md) | GL-CI-010, AR-LNT-010, GL-NAS-002 | [11 paths](03-go-live.md#files-gl-nas) |
@@ -226,16 +226,16 @@ Read in queue order. After/dependency IDs are instructions, not enforced Todoist
 | 218 | [AI-CHR-008] Harden details dialog accessibility drafts and performance | [features](04-ai-feature-implementation.md) | AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-007 | [53 paths](04-ai-feature-implementation.md#files-ai-chr) |
 | 219 | [AI-CHR-009] Test existing saves rule changes and cross-account behavior | [features](04-ai-feature-implementation.md) | AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-008 | [53 paths](04-ai-feature-implementation.md#files-ai-chr) |
 | 220 | [AI-CHR-010] GATE accept character workflows on supported games | [features](04-ai-feature-implementation.md) | AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-009 | [53 paths](04-ai-feature-implementation.md#files-ai-chr) |
-| 221 | [DP-EVD-001] Inventory event details required by current consumers | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 222 | [DP-EVD-002] Extract event summaries artwork and source references | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-001 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 223 | [DP-EVD-003] Extract objectives stages and progression units | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-002 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 224 | [DP-EVD-004] Extract access requirements and related quests | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-003 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 225 | [DP-EVD-005] Extract rewards and participation metadata where supported | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-004 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 226 | [DP-EVD-006] Separate announced unknown and withdrawn dates | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-005 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 227 | [DP-EVD-007] Audit summoning banners and permanent modes per game | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-006 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 228 | [DP-EVD-008] Fix documented dynamic-source layout gaps with fixtures | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-007 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 229 | [DP-EVD-009] Test deduplication of file links titles and repeated cycles | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-008 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
-| 230 | [DP-EVD-010] GATE validate two-month recurrence and dynamic coverage | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-009 | [14 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 221 | [DP-EVD-001] Inventory event details required by current consumers | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 222 | [DP-EVD-002] Extract event summaries artwork and source references | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-001 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 223 | [DP-EVD-003] Extract objectives stages and progression units | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-002 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 224 | [DP-EVD-004] Extract access requirements and related quests | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-003 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 225 | [DP-EVD-005] Extract rewards and participation metadata where supported | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-004 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 226 | [DP-EVD-006] Separate announced unknown and withdrawn dates | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-005 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 227 | [DP-EVD-007] Audit summoning banners and permanent modes per game | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-006 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 228 | [DP-EVD-008] Fix documented dynamic-source layout gaps with fixtures | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-007 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 229 | [DP-EVD-009] Test deduplication of file links titles and repeated cycles | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-008 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
+| 230 | [DP-EVD-010] GATE validate two-month recurrence and dynamic coverage | [parsers](02-data-parser-expansion.md) | DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-009 | [15 paths](02-data-parser-expansion.md#files-dp-evd) |
 | 231 | [AI-TEAM-001] Verify existing team state editor and persistence | [features](04-ai-feature-implementation.md) | AI-CHR-010, AR-LNT-010 | [8 paths](04-ai-feature-implementation.md#files-ai-team) |
 | 232 | [AI-TEAM-002] Define game-specific team composition rules | [features](04-ai-feature-implementation.md) | AI-CHR-010, AR-LNT-010, AI-TEAM-001 | [8 paths](04-ai-feature-implementation.md#files-ai-team) |
 | 233 | [AI-TEAM-003] Use canonical character references and owned status | [features](04-ai-feature-implementation.md) | AI-CHR-010, AR-LNT-010, AI-TEAM-002 | [8 paths](04-ai-feature-implementation.md#files-ai-team) |

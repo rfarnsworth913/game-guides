@@ -3,11 +3,21 @@ import assert from 'node:assert/strict';
 import {validAchievement, validAchievementCategory} from '@common/achievements/achievements';
 import {normalizeAchievementCategories} from '@common/achievements/legacy-achievements';
 import {decodeEntries,encodeEntries} from './game-document';
+import {AchievementType} from '@lib/enums/achievements.enum';
 
 const legacy = [{_id:'category',title:'Milestones',order:'3',reward:'Category reward',notes:'remove',achievements:[
     {_id:'b',title:'Second',order:'2',requirements:'Win a battle',notes:'Remove me',reward:'5 gems'},
     {_id:'a',title:'First',order:'1',description:'Explore',url:'https://example.com/a',hidden:true,type:'Exploration',version:'1.6'},
 ]}];
+await test('achievement enum accepts existing serialized values and rejects unknown classifications',()=>{
+    const definition=normalizeAchievementCategories(legacy)[0].achievements[0];
+    assert.deepEqual(Object.values(AchievementType), ['Collection','Combat','Exploration','Other','Quest']);
+    for (const type of Object.values(AchievementType)) {
+        assert.equal(validAchievement(JSON.parse(JSON.stringify({...definition,type}))),true);
+    }
+    assert.equal(validAchievement({...definition,type:'Invalid'}),false);
+    assert.equal(validAchievement({...definition,type:0}),false);
+});
 await test('migration preserves identity and rewards, converts requirements, defaults fields, and removes legacy notes/order/icons',()=>{
     const [category]=normalizeAchievementCategories(legacy);
     assert.equal(category.id,'category'); assert.equal(category.name,'Milestones');

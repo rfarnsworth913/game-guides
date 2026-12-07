@@ -1,6 +1,7 @@
-import type { Achievement, AchievementCategory, AchievementReward, AchievementType } from '@lib/types/achievements.type';
+import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
+import { AchievementType } from '@lib/enums/achievements.enum';
 
-export const ACHIEVEMENT_TYPES: readonly AchievementType[] = ['Collection', 'Combat', 'Exploration', 'Other', 'Quest'];
+export const ACHIEVEMENT_TYPES: readonly AchievementType[] = Object.values(AchievementType);
 
 function validUrl(value: unknown): boolean {
     if (value === '') {return true;}

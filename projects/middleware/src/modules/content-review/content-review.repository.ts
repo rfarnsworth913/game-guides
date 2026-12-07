@@ -6,9 +6,10 @@ import type { ContentReviewData, ContentReviewRow } from "@lib/types/content-rev
 
 type Registry = { games: Array<{ gameId: string; name: string; sources: Array<{ url: string; system: string; kind: string; ignoredSections?: Array<string> }> }> };
 type Scan = { updatedAt: string; results: Array<{ gameId: string; url: string; status: string; title?: string; finishedAt: string; error?: string; links?: number; tables?: number }> };
-type Capture = { data: { tables: Array<{ heading: string; rows: Array<Array<{ text: string; links: Array<{ text: string; url: string }> }>> }> } };
+type Capture = { data: { tables: Array<{ heading: string; sectionPath?: Array<string>; rows: Array<Array<{ text: string; links: Array<{ text: string; url: string }> }>> }> } };
 const root = fileURLToPath(new URL("../../../../../", import.meta.url));
 const hash = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 24);
+const sectionName = (heading: string) => heading.replace(/\[\s*(?:edit)?\s*\]/gi, "").trim().replace(/\s+/g, " ").toLowerCase();
 
 /** Serve summaries only; raw HTML and local filesystem paths never leave the server. */
 export class ContentReviewRepository {
@@ -46,7 +47,7 @@ export class ContentReviewRepository {
                 try { capture = JSON.parse(await readFile(file, "utf8")) as Capture; }
                 catch { row.status = "failed"; row.detail = "Capture file is unavailable or unreadable."; continue; }
                 for (const table of capture.data.tables) {
-                    if (source.ignoredSections?.some(heading => heading.trim().toLowerCase() === table.heading.trim().toLowerCase())) { continue; }
+                    if (source.ignoredSections?.some(heading => [table.heading, ...table.sectionPath ?? []].some(parent => sectionName(parent) === sectionName(heading)))) { continue; }
                     for (const cells of table.rows) {
                         const link = cells.flatMap(cell => cell.links).find(item => item.text.trim() && /^https?:\/\//.test(item.url) && !/(?:\/wiki\/)(?:File|Category|Template|Special):/i.test(item.url));
                         if (!link) { continue; }

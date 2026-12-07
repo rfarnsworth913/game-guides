@@ -1,11 +1,12 @@
 import { EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import type { Event, EventClassification } from '@lib/types/events.type';
 import { eventDefinitionId } from '@common/events/event-definition';
+import { classifyGameEvent } from '@common/events/event-classification';
 
 /** Source adapters supply confirmed dates; only configured reset rules repeat. */
 export function sourceEvent(game: string, name: string, url: string, startDate: string, endDate: string, classification: EventClassification, banner?: string): Event {
     const recurrence = classification.type === EventType.EndGame ? EventRecurrence.Custom : EventRecurrence.None;
     return { id: eventDefinitionId(game, name, recurrence === EventRecurrence.None ? `${url}#${startDate}/${endDate}` : url),
-        name, url, version: '0', source: 'parser', classification,
+        name, url, version: '0', source: 'parser', classification: classifyGameEvent(game, name, classification),
         schedule: { startDate, endDate, recurrence }, ...(banner ? { banner } : {}) };
 }

@@ -1089,6 +1089,7 @@
           "url": "https://honkai-star-rail.fandom.com/wiki/Amphoreus",
           "system": "fandom",
           "kind": "page",
+          "ignoredSections": ["Space Anchors", "Space Anchor"],
           "verificationStatus": "unverified"
         },
         {

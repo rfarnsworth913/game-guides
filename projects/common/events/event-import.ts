@@ -4,6 +4,7 @@ import { eventDateText, validEventDefinition } from './event-definition';
 import { currentEventOccurrence } from './event-occurrence';
 import { configureWeeklyEventLinks } from './linked-events';
 import { eventCollectionIssues } from './event-catalog-validation';
+import { classifyGameEvent } from './event-classification';
 
 /** Merge canonical source definitions without replacing authored content or stable progress IDs. */
 export function mergeEventDefinitions(existing: readonly Event[], incoming: readonly Event[], game: string, now = new Date()): Event[] {
@@ -31,7 +32,8 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
             ...(previous.linkedEventId ? { linkedEventId: previous.linkedEventId } : {}) };
     }
     if (new Set(result.map(event => event.id)).size !== result.length) { throw new Error('Duplicate event IDs; existing records retained.'); }
-    const events = configureWeeklyEventLinks(result.map(event => currentEventOccurrence(event, now)), game);
+    const events = configureWeeklyEventLinks(result.map(event => currentEventOccurrence({ ...event,
+        classification: classifyGameEvent(game, event.name, event.classification) }, now)), game);
     const errors = eventCollectionIssues(events);
     if (errors.length) { throw new Error(`Invalid event schedules: ${errors.join(' ')} Existing records retained.`); }
     return events;

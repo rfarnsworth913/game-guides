@@ -1,3 +1,5 @@
+import type { AchievementType } from "@lib/enums/achievements.enum";
+
 export type AchievementCategory = {
     name: string;                                // Human-readable label for the achievement category
     icon: string;                                // Icon representing the achievement category
@@ -26,23 +28,8 @@ export type Achievement = {
     rewards?: Array<AchievementReward>;          // List of rewards given upon completing the achievement
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 export type AchievementReward = {
     name: string;                                // Human-readable label for the achievement reward
     icon?: string;                               // Icon representing the achievement reward
     amount?: number;                             // Amount of the achievement reward
 };
-
-export type AchievementType = "Collection" | "Combat" | "Exploration" | "Other" | "Quest";

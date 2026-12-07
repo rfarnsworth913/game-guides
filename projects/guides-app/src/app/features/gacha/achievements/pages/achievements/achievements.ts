@@ -1,4 +1,5 @@
 import { ACHIEVEMENT_TYPES, validAchievement, validAchievementCategory } from '@common/achievements/achievements';
+import { AchievementType } from '@lib/enums/achievements.enum';
 import { achievementDefinition, achievementCategoryDefinition, normalizeAchievementEntry } from '@common/achievements/legacy-achievements';
 import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
@@ -234,7 +235,7 @@ export class Achievements {
         const draft = this.editor!;
         if (!entry) {
             const definition = {id:draft.id, name:'', description:'', url:''};
-            if (draft.kind === 'achievements') {draft.achievement = {...definition, requirements:[], hidden:false, type:'Other', version:'0'};}
+            if (draft.kind === 'achievements') {draft.achievement = {...definition, requirements:[], hidden:false, type:AchievementType.Other, version:'0'};}
             else {draft.achievementCategory = {...definition, icon:''};}
         }
     }

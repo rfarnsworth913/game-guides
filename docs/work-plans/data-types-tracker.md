@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-06 (America/New_York). **88 files; 211 declarations.**
+Generated 2026-12-07 (America/New_York). **89 files; 211 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -53,9 +53,10 @@ Generated 2026-12-06 (America/New_York). **88 files; 211 declarations.**
 | [projects/lib/constants/gear-sources.constants.ts](#types-projects-lib-constants-gear-sources-constants-ts) | 1 |
 | [projects/lib/constants/story-page-sources.constants.ts](#types-projects-lib-constants-story-page-sources-constants-ts) | 1 |
 | [projects/lib/constants/story-video-sources.constants.ts](#types-projects-lib-constants-story-video-sources-constants-ts) | 1 |
+| [projects/lib/enums/achievements.enum.ts](#types-projects-lib-enums-achievements-enum-ts) | 1 |
 | [projects/lib/enums/event-types.enum.ts](#types-projects-lib-enums-event-types-enum-ts) | 3 |
 | [projects/lib/enums/story-tracking.enum.ts](#types-projects-lib-enums-story-tracking-enum-ts) | 3 |
-| [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 4 |
+| [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 3 |
 | [projects/lib/types/character-display.type.ts](#types-projects-lib-types-character-display-type-ts) | 1 |
 | [projects/lib/types/character-extension.type.ts](#types-projects-lib-types-character-extension-type-ts) | 10 |
 | [projects/lib/types/character.type.ts](#types-projects-lib-types-character-type-ts) | 7 |
@@ -530,6 +531,16 @@ Generated 2026-12-06 (America/New_York). **88 files; 211 declarations.**
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | YouTubeStorySource | type | exported | 1 | [23](../../projects/lib/constants/story-video-sources.constants.ts#L23) |
 
+<!-- type-file:projects/lib/enums/achievements.enum.ts -->
+<a id="types-projects-lib-enums-achievements-enum-ts"></a>
+## [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | AchievementType | enum | exported | 10 | [1](../../projects/lib/enums/achievements.enum.ts#L1) |
+
 <!-- type-file:projects/lib/enums/event-types.enum.ts -->
 <a id="types-projects-lib-enums-event-types-enum-ts"></a>
 ## [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts)
@@ -562,10 +573,9 @@ Generated 2026-12-06 (America/New_York). **88 files; 211 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementCategory | type | exported | 12 | [1](../../projects/lib/types/achievements.type.ts#L1) |
-| ☐ | Achievement | type | exported | 9 | [14](../../projects/lib/types/achievements.type.ts#L14) |
-| ☐ | AchievementReward | type | exported | 5 | [42](../../projects/lib/types/achievements.type.ts#L42) |
-| ☐ | AchievementType | type | exported | 4 | [48](../../projects/lib/types/achievements.type.ts#L48) |
+| ☐ | AchievementCategory | type | exported | 12 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☐ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☐ | AchievementReward | type | exported | 5 | [31](../../projects/lib/types/achievements.type.ts#L31) |
 
 <!-- type-file:projects/lib/types/character-display.type.ts -->
 <a id="types-projects-lib-types-character-display-type-ts"></a>
@@ -704,7 +714,7 @@ Generated 2026-12-06 (America/New_York). **88 files; 211 declarations.**
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | Event | type | exported | 45 | [5](../../projects/lib/types/events.type.ts#L5) |
-| ☐ | EventClassification | type | exported | 3 | [22](../../projects/lib/types/events.type.ts#L22) |
+| ☐ | EventClassification | type | exported | 5 | [22](../../projects/lib/types/events.type.ts#L22) |
 | ☐ | EventSchedule | type | exported | 2 | [29](../../projects/lib/types/events.type.ts#L29) |
 
 <!-- type-file:projects/lib/types/farming-config.type.ts -->

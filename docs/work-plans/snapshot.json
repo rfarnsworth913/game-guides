@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "git": {
-    "sha": "6fc53db21e936e74114d0b099dbf8f9b602fce24",
+    "sha": "d37778b431827f403421b6877858ed3bf1bca1d3",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "6fc53db",
+        "sha": "d37778b",
         "upstream": "origin/dev",
-        "tracking": ""
+        "tracking": "[ahead 1]"
       },
       {
         "name": "main",
@@ -429,12 +429,12 @@
     "DP-DEL-009",
     "DP-DEL-010"
   ],
-  "files": 9610,
+  "files": 9678,
   "kinds": {
-    "generated-or-cache": 2130,
-    "maintained": 624,
+    "generated-or-cache": 2134,
+    "maintained": 626,
     "environment-contract": 2,
-    "vcs-metadata": 5368,
+    "vcs-metadata": 5430,
     "database-or-backup": 192,
     "planning-output": 23,
     "asset-or-sidecar": 1271
@@ -482,8 +482,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 742,
-      "mtime": 1795761118969.9612
+      "bytes": 784,
+      "mtime": 1796612160994.8394
     },
     {
       "path": ".node-version",
@@ -542,13 +542,13 @@
     },
     {
       "path": "projects/common/achievements/achievements.ts",
-      "bytes": 2927,
-      "mtime": 1796140930130.9602
+      "bytes": 2948,
+      "mtime": 1796645560063.6304
     },
     {
       "path": "projects/common/achievements/legacy-achievements.ts",
-      "bytes": 7417,
-      "mtime": 1796140964488.4346
+      "bytes": 7479,
+      "mtime": 1796645560615.4607
     },
     {
       "path": "projects/common/characters/character-catalog.ts",
@@ -617,8 +617,13 @@
     },
     {
       "path": "projects/common/events/event-classification-review.ts",
-      "bytes": 934,
-      "mtime": 1796592130844.362
+      "bytes": 931,
+      "mtime": 1796612344085.162
+    },
+    {
+      "path": "projects/common/events/event-classification.ts",
+      "bytes": 462,
+      "mtime": 1796612342894.2346
     },
     {
       "path": "projects/common/events/event-dates.ts",
@@ -632,8 +637,8 @@
     },
     {
       "path": "projects/common/events/event-import.ts",
-      "bytes": 3030,
-      "mtime": 1796592130845.8672
+      "bytes": 3182,
+      "mtime": 1796612343681.4768
     },
     {
       "path": "projects/common/events/event-occurrence.ts",
@@ -907,8 +912,8 @@
     },
     {
       "path": "projects/data-parser/src/sync/browser-source.ts",
-      "bytes": 15672,
-      "mtime": 1796583158145.327
+      "bytes": 16289,
+      "mtime": 1796615867987.2676
     },
     {
       "path": "projects/data-parser/src/sync/collectible-review.spec.ts",
@@ -927,8 +932,8 @@
     },
     {
       "path": "projects/data-parser/src/sync/event-source.ts",
-      "bytes": 876,
-      "mtime": 1796592654532.8347
+      "bytes": 997,
+      "mtime": 1796612343297.091
     },
     {
       "path": "projects/data-parser/src/sync/extract.ts",
@@ -1017,13 +1022,13 @@
     },
     {
       "path": "projects/data-parser/src/sync/sync.spec.ts",
-      "bytes": 22636,
-      "mtime": 1796592025943.466
+      "bytes": 23201,
+      "mtime": 1796612370846.4387
     },
     {
       "path": "projects/data-parser/src/sync/types.ts",
-      "bytes": 2440,
-      "mtime": 1796591076920.9277
+      "bytes": 2469,
+      "mtime": 1796615867612.7632
     },
     {
       "path": "projects/data-parser/src/sync/youtube-sources.ts",
@@ -1292,13 +1297,13 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
-      "bytes": 3511,
-      "mtime": 1796591810373.3035
+      "bytes": 3588,
+      "mtime": 1796645583056.2383
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
-      "bytes": 12922,
-      "mtime": 1796591151709.274
+      "bytes": 13001,
+      "mtime": 1796645561187.8113
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -2786,14 +2791,19 @@
       "mtime": 1795761637861.4275
     },
     {
+      "path": "projects/lib/enums/achievements.enum.ts",
+      "bytes": 167,
+      "mtime": 1796645458070.8005
+    },
+    {
       "path": "projects/lib/enums/event-types.enum.ts",
       "bytes": 486,
       "mtime": 1796580988844.0457
     },
     {
       "path": "projects/lib/enums/index.ts",
-      "bytes": 95,
-      "mtime": 1795761637862.4148
+      "bytes": 142,
+      "mtime": 1796645465864.4297
     },
     {
       "path": "projects/lib/enums/story-tracking.enum.ts",
@@ -2812,8 +2822,8 @@
     },
     {
       "path": "projects/lib/types/achievements.type.ts",
-      "bytes": 2056,
-      "mtime": 1796611022407.686
+      "bytes": 2008,
+      "mtime": 1796645584155.767
     },
     {
       "path": "projects/lib/types/character-display.type.ts",
@@ -3187,8 +3197,8 @@
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.repository.ts",
-      "bytes": 5159,
-      "mtime": 1796396126076.4944
+      "bytes": 5355,
+      "mtime": 1796615868368.7944
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.routes.ts",
@@ -3197,8 +3207,8 @@
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.test.ts",
-      "bytes": 17689,
-      "mtime": 1796591426178.6765
+      "bytes": 17866,
+      "mtime": 1796615868750.8025
     },
     {
       "path": "projects/middleware/src/modules/content-review/event-classification-review.ts",
@@ -3217,8 +3227,8 @@
     },
     {
       "path": "projects/middleware/src/modules/documents/achievements.test.ts",
-      "bytes": 3291,
-      "mtime": 1796591426179.6755
+      "bytes": 3961,
+      "mtime": 1796645583501.8186
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.test.ts",
@@ -3297,8 +3307,8 @@
     },
     {
       "path": "projects/middleware/src/modules/events/event-import.test.ts",
-      "bytes": 3589,
-      "mtime": 1796592092133.7024
+      "bytes": 4449,
+      "mtime": 1796612344470.4265
     },
     {
       "path": "projects/middleware/src/modules/events/event-schedule-validation.test.ts",

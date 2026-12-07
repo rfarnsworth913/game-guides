@@ -44,3 +44,14 @@ await test('catalog editor projections round trip without restoring removed sche
     assert.deepEqual(saved, definition);
     assert.equal('banner' in saved, false);
 });
+
+await test('approved Endfield AIC Support rule updates retained events without changing identity or other metadata', () => {
+    const events = ['AIC Support: Chubby Lung Attacks', 'AIC Support: Palm-Top Savior', 'AIC Production Guide', 'Other AIC Support: Quest', 'AIC Supporter'].map(name => eventFixture(name));
+    const before = structuredClone(events);
+    const updated = mergeEventDefinitions(events, [], 'endfield', now);
+    assert.deepEqual(updated.slice(0, 2), events.slice(0, 2).map(event => ({ ...event, classification: { ...event.classification, subType: 'AIC Production' } })));
+    assert.deepEqual(updated.slice(2), events.slice(2));
+    assert.deepEqual(events, before);
+    assert.deepEqual(mergeEventDefinitions(updated, [], 'endfield', now), updated);
+    assert.deepEqual(mergeEventDefinitions(events, [], 'genshin', now), events);
+});

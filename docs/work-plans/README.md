@@ -1,11 +1,11 @@
 # Game Guides working plans
 
-Updated 2026-12-06 (America/New_York).
+Updated 2026-12-07 (America/New_York).
 
 - Master tasks: **320**.
 - Completed tasks: **10**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **9610 files**, excluding node_modules.
+- Repository coverage: **9678 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
