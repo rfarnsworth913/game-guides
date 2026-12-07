@@ -1,10 +1,10 @@
 import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
 import type { Entry } from '@lib/types/workspace.type';
-import { validAchievement, validAchievementCategory } from './achievements';
+import { isValidAchievement, isValidAchievementCategory } from './achievements';
 
 /** Read canonical stored arrays without converting IDs, fields or order. */
 export function readAchievementCategories(input: unknown): AchievementCategory[] {
-    if (!Array.isArray(input) || !input.every(validAchievementCategory)) {
+    if (!Array.isArray(input) || !input.every(isValidAchievementCategory)) {
         throw new Error('Invalid achievement data. Only current AchievementCategory definitions are supported; convert older data separately before importing.');
     }
     const ids = input.flatMap(category => [category.id, ...category.achievements.map(achievement => achievement.id)]);
@@ -29,11 +29,11 @@ export function validAchievementEntry(input: unknown): boolean {
     const entry: { kind: unknown; achievement?: unknown; achievementCategory?: unknown; id?: unknown; name?: unknown } = input;
     if (['reward', 'rewardIcon', 'requirementText'].some(field => field in entry)) { return false; }
     if (entry.kind === 'achievements') {
-        return !entry.achievementCategory && validAchievement(entry.achievement) && entry.achievement.id === entry.id && entry.achievement.name === entry.name;
+        return !entry.achievementCategory && isValidAchievement(entry.achievement) && entry.achievement.id === entry.id && entry.achievement.name === entry.name;
     }
     if (entry.kind === 'achievement-category') {
         return !entry.achievement && !!entry.achievementCategory && typeof entry.achievementCategory === 'object' && 'id' in entry.achievementCategory && 'name' in entry.achievementCategory && !('achievements' in entry.achievementCategory) &&
-            validAchievementCategory({ ...entry.achievementCategory, achievements: [] }) && entry.achievementCategory.id === entry.id && entry.achievementCategory.name === entry.name;
+            isValidAchievementCategory({ ...entry.achievementCategory, achievements: [] }) && entry.achievementCategory.id === entry.id && entry.achievementCategory.name === entry.name;
     }
     return entry.achievement === globalThis.undefined && entry.achievementCategory === globalThis.undefined;
 }

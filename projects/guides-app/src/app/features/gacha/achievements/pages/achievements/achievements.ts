@@ -1,4 +1,4 @@
-import { ACHIEVEMENT_TYPES, validAchievement, validAchievementCategory } from '@common/achievements/achievements';
+import { ACHIEVEMENT_TYPES, isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
 import { AchievementType } from '@lib/enums/achievements.enum';
 import { achievementDefinition, achievementCategoryDefinition } from '@common/achievements/achievement-catalog';
 import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
@@ -248,7 +248,7 @@ export class Achievements {
         const definition = this.editorDefinition!;
         definition.name = definition.name.trim(); definition.url = definition.url.trim(); definition.description = definition.description.trim();
         if (entry.achievement) {entry.achievement.version = entry.achievement.version.trim() || '0';}
-        const valid = entry.achievement ? validAchievement(entry.achievement) : validAchievementCategory({...entry.achievementCategory, achievements:[]});
+        const valid = entry.achievement ? isValidAchievement(entry.achievement) : isValidAchievementCategory({...entry.achievementCategory, achievements:[]});
         if (!valid) {this.error = 'Check the title, HTTP/HTTPS URL, requirements, type, version, and reward names/amounts.'; return;}
         entry.name = definition.name;
         entry.notes = '';

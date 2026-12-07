@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validAchievement, validAchievementCategory } from '@common/achievements/achievements';
+import { isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
 import { readAchievementCategories, achievementDefinition, achievementCategoryDefinition } from '@common/achievements/achievement-catalog';
 import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { decodeEntries, encodeEntries } from './game-document';
@@ -13,9 +13,9 @@ const category = { ...achievementCategoryFixture(), rewards: [{ name: 'Category 
 
 await test('achievement enum accepts existing serialized values and rejects unknown classifications', () => {
     assert.deepEqual(Object.values(AchievementType), ['Collection', 'Combat', 'Exploration', 'Other', 'Quest']);
-    for (const type of Object.values(AchievementType)) {assert.equal(validAchievement(JSON.parse(JSON.stringify({ ...achievementFixture(), type }))), true);}
-    assert.equal(validAchievement({ ...achievementFixture(), type: 'Invalid' }), false);
-    assert.equal(validAchievement({ ...achievementFixture(), type: 0 }), false);
+    for (const type of Object.values(AchievementType)) {assert.equal(isValidAchievement(JSON.parse(JSON.stringify({ ...achievementFixture(), type }))), true);}
+    assert.equal(isValidAchievement({ ...achievementFixture(), type: 'Invalid' }), false);
+    assert.equal(isValidAchievement({ ...achievementFixture(), type: 0 }), false);
 });
 await test('canonical arrays preserve IDs, rewards, order and completion keys across repeated saves', () => {
     const before = structuredClone(category);
@@ -44,8 +44,11 @@ await test('canonical boundaries reject old fields, missing definitions, duplica
 });
 await test('validators reject unsafe links, mixed requirements, invalid rewards and shared completion', () => {
     const achievement = category.achievements[0];
+    for (const url of ['', 'https://example.com/achievement', 'http://example.com/achievement']) {
+        assert.equal(isValidAchievement({ ...achievement, url }), true);
+    }
     for (const change of [{ url: 'javascript' + ':alert(1)' }, { hidden: 'yes' }, { requirements: [42] },
         { rewards: [{ name: 'Gems', amount: -1 }] }, { rewards: [{ name: 'Gems', amount: Infinity }] },
-        { completed: true }, { notes: 'obsolete' }, { version: 1.6 }]) {assert.equal(validAchievement({ ...achievement, ...change }), false);}
-    assert.equal(validAchievementCategory(category), true);
+        { completed: true }, { notes: 'obsolete' }, { version: 1.6 }]) {assert.equal(isValidAchievement({ ...achievement, ...change }), false);}
+    assert.equal(isValidAchievementCategory(category), true);
 });
