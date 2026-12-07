@@ -2,7 +2,7 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ d37778b431827f403421b6877858ed3bf1bca1d3. **4/70 complete**; 46 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ f300311272227a66ca4df8070f3b04b6d7b4c370. **4/70 complete**; 46 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 

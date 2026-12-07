@@ -1,4 +1,5 @@
 import { eventFixture } from '@common/testing/event-fixture';
+import { achievementFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
@@ -13,7 +14,9 @@ import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/char
 import { editorFixture } from '../../tests/helpers/test-support';
 
 const entry = (id: string, kind: Entry['kind'], extra: Partial<Entry> = {}): Entry => ({ id, kind, game: 'genshin', name: id, notes: '', category: '',
-    completed: false, quantity: 0, target: 0, order: 0, rarity: 1, day: '', members: [], requirements: [], ...extra });
+    completed: false, quantity: 0, target: 0, order: 0, rarity: 1, day: '', members: [], requirements: [],
+    ...(kind === 'achievements' ? {achievement:achievementFixture(id, extra.name ?? id)} : {}),
+    ...(kind === 'achievement-category' ? {achievementCategory:{id,name:extra.name ?? id,description:'',url:'',icon:''}} : {}), ...extra });
 const snapshot = (): GameSnapshot => ({ id: 'genshin', name: 'Genshin Impact', revision: 0, overview: defaultGameOverview('genshin'), entries: [
     entry('region', 'story-category'), entry('quest', 'story', { storySection: 'region' }),
     entry('secret', 'characters'), entry('active', 'events', { eventDefinition: eventFixture('active', { startDate: '2020-01-01', endDate: '2099-01-01' }) }),

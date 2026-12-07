@@ -1,6 +1,6 @@
 import { ACHIEVEMENT_TYPES, validAchievement, validAchievementCategory } from '@common/achievements/achievements';
 import { AchievementType } from '@lib/enums/achievements.enum';
-import { achievementDefinition, achievementCategoryDefinition, normalizeAchievementEntry } from '@common/achievements/legacy-achievements';
+import { achievementDefinition, achievementCategoryDefinition } from '@common/achievements/achievement-catalog';
 import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -209,7 +209,7 @@ export class Achievements {
     open(category?: Entry, entry?: Entry): void {
         this.error = '';
         this.editor = entry
-            ? normalizeAchievementEntry(structuredClone(entry))
+            ? structuredClone(entry)
             : {
                   id: crypto.randomUUID(),
                   game: this.game(),

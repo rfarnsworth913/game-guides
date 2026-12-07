@@ -1,5 +1,4 @@
 import type {EventProgressAliases} from './event-progress-migration.type';
-import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
 import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
 import type { Event } from '@lib/types/events.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
@@ -81,7 +80,7 @@ export type PlayerState = {
 };
 
 /** @deprecated Flat legacy wire shape, accepted only by compatibility adapters and editor projections. */
-export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState> & LegacyAchievementFields;
+export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState>;
 
 /** Flat persisted compatibility fields. Domain contracts preserve the existing wire format. */
 type DomainField = 'characterDefinition' | 'characterInformation' | 'inventoryMetadata' | 'equipmentDefinition' | 'maxStack' |

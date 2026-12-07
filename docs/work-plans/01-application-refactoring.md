@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ d37778b431827f403421b6877858ed3bf1bca1d3. **4/110 complete**; 86 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ f300311272227a66ca4df8070f3b04b6d7b4c370. **4/110 complete**; 86 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -21,8 +21,8 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
 | 01 - Data Types: Game Overview first | 1/10 | [35 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [80 paths](#files-ar-t02) |
-| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [81 paths](#files-ar-t03) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [78 paths](#files-ar-t02) |
+| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [82 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 1/10 | [22 paths](#files-ar-lnt) |
 | 05 - Data Parsers: refactor the existing pipeline | 2/10 | [68 paths](#files-ar-par) |
 | 06 - Events Management | 0/10 | [43 paths](#files-ar-evt) |
@@ -30,9 +30,9 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 08 - Story Guides: contracts and progression | 0/10 | [24 paths](#files-ar-st1) |
 | 09 - Story Guides: templates and editors | 0/10 | [81 paths](#files-ar-st2) |
 | 10 - Remaining runtime and UI | 0/10 | [301 paths](#files-ar-oth) |
-| 11 - Remaining files, tooling and operations | 0/10 | [128 paths](#files-ar-ops) |
+| 11 - Remaining files, tooling and operations | 0/10 | [125 paths](#files-ar-ops) |
 
-Repository coverage: **9678 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **9731 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -230,7 +230,7 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (80)</summary>
+<details><summary>Individual files for AR-T02 (78)</summary>
 
 - [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
@@ -294,7 +294,6 @@ _Add evidence or decisions here._
 - [projects/lib/types/gear-source.type.ts](../../projects/lib/types/gear-source.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Review exported declaration; update affected contracts.
-- [projects/lib/types/legacy-achievements.type.ts](../../projects/lib/types/legacy-achievements.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Review exported declaration; update affected contracts.
@@ -307,7 +306,6 @@ _Add evidence or decisions here._
 - [projects/lib/types/world-quest.type.ts](../../projects/lib/types/world-quest.type.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/app/app.types.ts](../../projects/middleware/src/app/app.types.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Review exported declaration; update affected contracts.
-- [projects/middleware/src/modules/achievements/achievement-migration.ts](../../projects/middleware/src/modules/achievements/achievement-migration.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/modules/game-library/game-library.repository.ts](../../projects/middleware/src/modules/game-library/game-library.repository.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/modules/images/image-category-migration.ts](../../projects/middleware/src/modules/images/image-category-migration.ts) — Review exported declaration; update affected contracts.
@@ -452,10 +450,10 @@ _Add evidence or decisions here._
 ### 03 - Data Types: location, constants and runtime boundaries
 
 <a id="files-ar-t03"></a>
-<details><summary>Individual files for AR-T03 (81)</summary>
+<details><summary>Individual files for AR-T03 (82)</summary>
 
+- [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/achievements.ts](../../projects/common/achievements/achievements.ts) — Planned edit / compatibility check.
-- [projects/common/achievements/legacy-achievements.ts](../../projects/common/achievements/legacy-achievements.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-equipment.ts](../../projects/common/characters/character-equipment.ts) — Planned edit / compatibility check.
@@ -503,6 +501,7 @@ _Add evidence or decisions here._
 - [projects/common/quests/world-quest.ts](../../projects/common/quests/world-quest.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-review-policy.ts](../../projects/common/quests/youtube-review-policy.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-video.ts](../../projects/common/quests/youtube-video.ts) — Planned edit / compatibility check.
+- [projects/common/testing/achievement-fixture.ts](../../projects/common/testing/achievement-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/testing/event-fixture.ts](../../projects/common/testing/event-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Planned edit / compatibility check.
 - [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
@@ -2115,7 +2114,7 @@ _Add evidence or decisions here._
 ### 11 - Remaining files, tooling and operations
 
 <a id="files-ar-ops"></a>
-<details><summary>Individual files for AR-OPS (128)</summary>
+<details><summary>Individual files for AR-OPS (125)</summary>
 
 - [.env.example](../../.env.example) — Review contract only.
 - [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
@@ -2134,7 +2133,6 @@ _Add evidence or decisions here._
 - [projects/middleware/scripts/audits/story-link-sources.ts](../../projects/middleware/scripts/audits/story-link-sources.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/database.mjs](../../projects/middleware/scripts/database.mjs) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrate.ts](../../projects/middleware/scripts/migrate.ts) — Planned edit / compatibility check.
-- [projects/middleware/scripts/migrations/achievement-migration.ts](../../projects/middleware/scripts/migrations/achievement-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/event-schedule-audit.ts](../../projects/middleware/scripts/migrations/event-schedule-audit.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) — Planned edit / compatibility check.
@@ -2159,8 +2157,6 @@ _Add evidence or decisions here._
 - [projects/middleware/src/core/http/rate-limit.ts](../../projects/middleware/src/core/http/rate-limit.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/http/request-body.ts](../../projects/middleware/src/core/http/request-body.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/http/response.ts](../../projects/middleware/src/core/http/response.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/achievements/achievement-migration.test.ts](../../projects/middleware/src/modules/achievements/achievement-migration.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/achievements/achievement-migration.ts](../../projects/middleware/src/modules/achievements/achievement-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/auth/auth.routes.ts](../../projects/middleware/src/modules/auth/auth.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-extension.test.ts](../../projects/middleware/src/modules/characters/character-extension.test.ts) — Planned edit / compatibility check.

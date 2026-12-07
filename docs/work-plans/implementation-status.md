@@ -1,13 +1,13 @@
 # Current implementation status
 
-Source review: 2026-12-06. Plan generated: 2026-12-07 (America/New_York).
+Source review: 2026-12-07. Plan generated: 2026-12-07 (America/New_York).
 
 This is evidence of implemented work, not blanket completion of the remaining refactor. Task IDs, recorded completions and notes remain authoritative.
 
 ## Completed changes
 
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
-- AchievementCategory, Achievement, AchievementReward and AchievementType are the shared achievement contracts. Flat achievement projection and migration code still exist; do not describe all achievement compatibility work as removed.
+- AchievementCategory, Achievement, AchievementReward and the AchievementType enum are the shared achievement contracts. Workspace/API projections require canonical nested definitions. Legacy types, converters, startup migration and migration commands were removed; IDs, completion keys and array order are preserved.
 - Events use Event, EventClassification and EventSchedule from events.type.ts. EventType, EventAvailability and EventRecurrence have one enum authority.
 - Active source adapters, recurrence generation, parser persistence, calendar readers and editor saves use canonical event definitions. Story placements reference shared events.
 - Unused legacy parsers, flat event date/type/reset contracts, old converters and completed event migration/reconciliation commands were removed.
@@ -16,6 +16,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 ## Verification evidence
 
+- 2026-12-07: achievement compatibility cleanup passed npm test (163 middleware, 586 UI and 186 parser tests, plus tooling tests and type checks), production UI build and lint of affected files. Stored achievement data was already canonical; no database rewrite was needed.
 - 2026-12-06: 953 unit tests passed; production UI build and lint of changed TypeScript/templates passed.
 - 2026-12-06: browser integration assertions and disposable database cleanup passed. The temporary local launcher reported exit status 1 after cleanup; this is not evidence of a passing CI job.
 - 2026-12-06: read-only schedule/link audit covered 268 stored events without reported issues. Database backups and migration reports were preserved.
@@ -24,7 +25,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 - Stabilize the remaining unknown[] fields in GameDocument.content: characters, inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.
 - Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.
-- Review achievement projection/migration consumers in legacy-achievements.ts and legacy-achievements.type.ts before retiring them. Preserve account progress, import and reorder behavior.
+- Older achievement backups require separate conversion before import. Keep recovery backups; do not reintroduce automatic legacy achievement conversion into runtime readers.
 - Complete event classification/content review in Content Review. Generic activity subtypes and source mappings still require editorial decisions; structural validation does not verify source accuracy.
 - Retain read-only guest-progress aliases until a deliberate retirement strategy protects dormant browser saves. Do not restore old event payload adapters or remove recovery backups as routine cleanup.
 - Verify fresh parser sync/replay, scheduling stability, editor ownership and current-cycle progress after future contract changes. Resolve the temporary browser launcher exit status before treating it as a required green gate.

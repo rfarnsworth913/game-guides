@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-07",
   "git": {
-    "sha": "d37778b431827f403421b6877858ed3bf1bca1d3",
+    "sha": "f300311272227a66ca4df8070f3b04b6d7b4c370",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "d37778b",
+        "sha": "f300311",
         "upstream": "origin/dev",
-        "tracking": "[ahead 1]"
+        "tracking": "[ahead 2]"
       },
       {
         "name": "main",
@@ -429,15 +429,15 @@
     "DP-DEL-009",
     "DP-DEL-010"
   ],
-  "files": 9678,
+  "files": 9731,
   "kinds": {
-    "generated-or-cache": 2134,
-    "maintained": 626,
+    "generated-or-cache": 2147,
+    "maintained": 623,
     "environment-contract": 2,
-    "vcs-metadata": 5430,
+    "vcs-metadata": 5471,
     "database-or-backup": 192,
     "planning-output": 23,
-    "asset-or-sidecar": 1271
+    "asset-or-sidecar": 1273
   },
   "maintainedFiles": [
     {
@@ -537,18 +537,18 @@
     },
     {
       "path": "package.json",
-      "bytes": 5518,
-      "mtime": 1796591343879.6943
+      "bytes": 5311,
+      "mtime": 1796646489755.1055
+    },
+    {
+      "path": "projects/common/achievements/achievement-catalog.ts",
+      "bytes": 2854,
+      "mtime": 1796647212638.8506
     },
     {
       "path": "projects/common/achievements/achievements.ts",
       "bytes": 2948,
       "mtime": 1796645560063.6304
-    },
-    {
-      "path": "projects/common/achievements/legacy-achievements.ts",
-      "bytes": 7479,
-      "mtime": 1796645560615.4607
     },
     {
       "path": "projects/common/characters/character-catalog.ts",
@@ -786,6 +786,11 @@
       "mtime": 1796396126038.8728
     },
     {
+      "path": "projects/common/testing/achievement-fixture.ts",
+      "bytes": 536,
+      "mtime": 1796646566234.6296
+    },
+    {
       "path": "projects/common/testing/event-fixture.ts",
       "bytes": 1118,
       "mtime": 1796591912865.1477
@@ -812,8 +817,8 @@
     },
     {
       "path": "projects/common/workspace/workspace.ts",
-      "bytes": 18007,
-      "mtime": 1796592445453.7769
+      "bytes": 16935,
+      "mtime": 1796646566722.5298
     },
     {
       "path": "projects/data-parser/config/arknights-endfield.json",
@@ -1272,8 +1277,8 @@
     },
     {
       "path": "projects/guides-app/src/app/core/state/workspace.store.spec.ts",
-      "bytes": 24668,
-      "mtime": 1796591810376.489
+      "bytes": 24741,
+      "mtime": 1796647162200.057
     },
     {
       "path": "projects/guides-app/src/app/core/state/workspace.store.ts",
@@ -1302,8 +1307,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
-      "bytes": 13001,
-      "mtime": 1796645561187.8113
+      "bytes": 12947,
+      "mtime": 1796646489755.1055
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -2921,11 +2926,6 @@
       "mtime": 1795761119437.8943
     },
     {
-      "path": "projects/lib/types/legacy-achievements.type.ts",
-      "bytes": 204,
-      "mtime": 1796140930132.465
-    },
-    {
       "path": "projects/lib/types/player-progress.type.ts",
       "bytes": 340,
       "mtime": 1795761637864.3767
@@ -2967,8 +2967,8 @@
     },
     {
       "path": "projects/lib/types/workspace.type.ts",
-      "bytes": 5061,
-      "mtime": 1796591151630.6936
+      "bytes": 4950,
+      "mtime": 1796646489753.5989
     },
     {
       "path": "projects/lib/types/world-quest.type.ts",
@@ -3009,11 +3009,6 @@
       "path": "projects/middleware/scripts/migrate.ts",
       "bytes": 706,
       "mtime": 1795760945666.0476
-    },
-    {
-      "path": "projects/middleware/scripts/migrations/achievement-migration.ts",
-      "bytes": 1613,
-      "mtime": 1796140964580.095
     },
     {
       "path": "projects/middleware/scripts/migrations/character-story-migration.ts",
@@ -3136,16 +3131,6 @@
       "mtime": 1795760945672.1118
     },
     {
-      "path": "projects/middleware/src/modules/achievements/achievement-migration.test.ts",
-      "bytes": 3448,
-      "mtime": 1796591426175.376
-    },
-    {
-      "path": "projects/middleware/src/modules/achievements/achievement-migration.ts",
-      "bytes": 3140,
-      "mtime": 1796140964538.312
-    },
-    {
       "path": "projects/middleware/src/modules/auth/auth.routes.ts",
       "bytes": 433,
       "mtime": 1795760945672.1118
@@ -3222,13 +3207,13 @@
     },
     {
       "path": "projects/middleware/src/modules/dashboard/dashboard.test.ts",
-      "bytes": 9270,
-      "mtime": 1796591426304.589
+      "bytes": 9571,
+      "mtime": 1796646768055.2764
     },
     {
       "path": "projects/middleware/src/modules/documents/achievements.test.ts",
-      "bytes": 3961,
-      "mtime": 1796645583501.8186
+      "bytes": 4259,
+      "mtime": 1796647166584.2366
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.test.ts",
@@ -3237,18 +3222,18 @@
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.ts",
-      "bytes": 4467,
-      "mtime": 1796396126081.3555
+      "bytes": 4457,
+      "mtime": 1796646489753.5989
     },
     {
       "path": "projects/middleware/src/modules/documents/game-document.test.ts",
-      "bytes": 4325,
-      "mtime": 1796591810380.7412
+      "bytes": 4219,
+      "mtime": 1796647162201.0771
     },
     {
       "path": "projects/middleware/src/modules/documents/game-document.ts",
-      "bytes": 6662,
-      "mtime": 1796591151629.6953
+      "bytes": 6647,
+      "mtime": 1796646489752.7498
     },
     {
       "path": "projects/middleware/src/modules/documents/main-quests/main-quest-document.ts",
@@ -3347,8 +3332,8 @@
     },
     {
       "path": "projects/middleware/src/modules/games/game-registry.test.ts",
-      "bytes": 13345,
-      "mtime": 1796591810380.7412
+      "bytes": 12744,
+      "mtime": 1796647166584.2366
     },
     {
       "path": "projects/middleware/src/modules/games/games.controller.ts",
@@ -3357,8 +3342,8 @@
     },
     {
       "path": "projects/middleware/src/modules/games/games.repository.ts",
-      "bytes": 16271,
-      "mtime": 1796590517176.5923
+      "bytes": 15924,
+      "mtime": 1796646567214.8162
     },
     {
       "path": "projects/middleware/src/modules/games/games.routes.ts",
@@ -3487,8 +3472,8 @@
     },
     {
       "path": "projects/middleware/src/tests/integration/games.integration.test.ts",
-      "bytes": 4255,
-      "mtime": 1796591426173.8706
+      "bytes": 4519,
+      "mtime": 1796647162201.0771
     },
     {
       "path": "projects/middleware/src/tests/integration/images.integration.test.ts",
@@ -3507,8 +3492,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 27212,
-      "mtime": 1796592026010.152
+      "bytes": 27571,
+      "mtime": 1796647213145.156
     },
     {
       "path": "tooling/eslint/project-boundaries.mjs",
@@ -3527,8 +3512,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 3418,
-      "mtime": 1796593020201.1206
+      "bytes": 3767,
+      "mtime": 1796647747122.466
     },
     {
       "path": "tooling/planning/data-types.mjs",

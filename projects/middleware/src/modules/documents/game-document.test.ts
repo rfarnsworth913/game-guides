@@ -1,5 +1,5 @@
 import { eventFixture } from '@common/testing/event-fixture';
-import type { LegacyAchievementFields } from '@lib/types/legacy-achievements.type';
+import { achievementFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { CatalogEntry } from "@lib/types/workspace.type";
@@ -12,7 +12,7 @@ import {
     GAME_ARRAYS,
 } from "./game-document";
 
-const category: CatalogEntry & LegacyAchievementFields = {
+const category: CatalogEntry = {
     id: 'category',
     game: 'genshin',
     kind: 'achievement-category',
@@ -24,31 +24,27 @@ const category: CatalogEntry & LegacyAchievementFields = {
     requirements: [],
     order: 10,
     day: '',
-    icon: 'https://example.com/category.png',
-    reward: '20',
-    rewardIcon: 'gem',
-    description: 'Category description',
-    wikiUrl: 'https://example.com/category',
+    achievementCategory: { id:'category', name:'Exploration', icon:'https://example.com/category.png', rewards:[{name:'20'}], description:'Category description', url:'https://example.com/category' },
 };
-const achievement: CatalogEntry & LegacyAchievementFields = {
+const achievement: CatalogEntry = {
     ...category,
     id: 'achievement',
     kind: 'achievements',
     category: category.id,
     name: 'Discover a region',
-    notes: 'Legacy notes',
-    requirementText: 'Explore the region',
+    notes: '',
+    achievementCategory: globalThis.undefined,
+    achievement: {...achievementFixture('achievement', 'Discover a region'), requirements:['Explore the region'], url:'https://example.com/achievement'},
     order: 2,
 };
 
-await test('legacy array order migrates without changing IDs or revision', () => {
-    const migrated = migrateDocument({ achievements: [{_id:'category',title:'Exploration',order:'10',achievements:[{_id:'achievement',title:'Discover a region',order:'2',requirements:'Explore the region',notes:'Removed'}]}], _schemaVersion:2, _revision:7 });
-    assert.equal(migrated.achievements[0].id, 'category');
-    assert.equal(migrated.achievements[0].achievements[0].id, 'achievement');
-    assert.equal('order' in migrated.achievements[0], false);
-    assert.equal('notes' in migrated.achievements[0].achievements[0], false);
-    assert.equal(migrated._revision, 7);
-    assert.equal(validCatalog([{ ...category, order: 1.5 }], 'genshin'), false);
+await test('canonical achievement arrays retain IDs and revision without conversion', () => {
+    const original=encodeEntries([category,achievement]).achievements;
+    const migrated=migrateDocument({achievements:original,_schemaVersion:2,_revision:7});
+    assert.deepEqual(migrated.achievements,original);
+    assert.equal(migrated._revision,7);
+    assert.equal(validCatalog([{...category,order:1.5}],'genshin'),false);
+    assert.throws(()=>migrateDocument({achievements:[{_id:'old',title:'Old',achievements:[]}]}),/Only current/);
 });
 
 await test('migration refuses orphaned achievements instead of silently losing them', () => {
@@ -80,8 +76,8 @@ await test('nested achievement documents map to stable browser IDs, references, 
     assert.equal('order' in encoded['achievements'][0], false);
     const saved = encoded['achievements'][0].achievements[0];
     assert.equal(saved.id, achievement.id);
-    assert.deepEqual(saved.requirements, [achievement.requirementText]);
-    assert.equal(saved.url, achievement.wikiUrl);
+    assert.deepEqual(saved.requirements, ['Explore the region']);
+    assert.equal(saved.url, achievement.achievement!.url);
     assert.equal('notes' in saved, false);
     assert.equal(saved.version, '0');
     assert.ok(!('completed' in saved) && !('game' in saved) && !('category' in saved));

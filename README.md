@@ -75,6 +75,10 @@ are calculated against owned quantities.
 Achievements support categories, reference links, descriptions, icon URLs, reward icons,
 live search, collapse/expand, and drag ordering. Categories and achievements can be reordered
 using drag handles or arrow keys; achievements can move between categories within a game.
+Stored achievement categories and achievements use the current shared definitions, with
+stable IDs and array order. Workspace/API entries carry these definitions explicitly.
+Older achievement import formats are rejected and require separate conversion. The retired
+achievement migration command is no longer run at startup; existing backups are retained.
 Completing a plan removes its farming requirements without consuming inventory.
 
 ## Development and checks

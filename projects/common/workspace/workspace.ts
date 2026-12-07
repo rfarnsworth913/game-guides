@@ -1,5 +1,4 @@
-import { validAchievement, validAchievementCategory } from '@common/achievements/achievements';
-import { normalizeAchievementEntry, validLegacyAchievementFields } from '@common/achievements/legacy-achievements';
+import { validAchievementEntry } from '@common/achievements/achievement-catalog';
 import { currentEventState, eventFromCatalog, validEventDefinition } from '@common/events/event-definition';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
@@ -72,9 +71,7 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                 (e.maxStack === globalThis.undefined || (e.kind === 'inventory' && Number.isSafeInteger(e.maxStack) && e.maxStack >= 1 && e.maxStack <= 1e9)) &&
                 (e.inventoryMetadata === globalThis.undefined || (e.kind === 'inventory' && validInventoryMetadata(e.inventoryMetadata))) &&
                 (e.kind !== 'inventory' || (Number.isSafeInteger(e.quantity) && e.quantity <= (e.maxStack ?? 1e9))) &&
-                (e.achievement === globalThis.undefined || e.kind === 'achievements' && validAchievement(e.achievement) && e.achievement.id === e.id && e.achievement.name === e.name) &&
-                (e.achievementCategory === globalThis.undefined || e.kind === 'achievement-category' && validAchievementCategory({...e.achievementCategory, achievements: []}) && e.achievementCategory.id === e.id && e.achievementCategory.name === e.name) &&
-                validLegacyAchievementFields(e) &&
+                validAchievementEntry(e) &&
                 validPatchOverview(e.patchOverview) &&
                 validPatchOverview(e.mainStory) &&
                 validPatchOverview(e.sideStories) &&
@@ -144,7 +141,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
 }
 /** Whitelist catalog fields to keep player state and arbitrary imported properties out of shared content. */
 export function toCatalog(entry: Entry): CatalogEntry {
-    entry = normalizeAchievementEntry(entry);
+    if (!validAchievementEntry(entry)) { throw new Error('Invalid achievement entry. Current definitions are required; older achievement formats are not supported.'); }
     if (entry.kind === 'events' && entry.eventDefinition) {entry = {...entry, eventDefinition:eventFromCatalog(entry)};}
     return {
         id: entry.id,
@@ -208,10 +205,7 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
         'icon',
         'sectionImageUrl',
         'wikiUrl',
-        'reward',
-        'rewardIcon',
         'description',
-        'requirementText',
         'storySection',
         'patchOverview',
         'mainStory',
@@ -263,44 +257,6 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
             e.requirements.every((r) => ids.get(r.item)?.kind === 'inventory'),
     );
 }
-/** Legacy compatibility: preserve earlier standalone achievements by placing them into categories. */
-export function migrateAchievements(entries: Entry[]): Entry[] {
-    const result = entries.map((e) => ({ ...e }));
-    for (const achievement of result.filter((e) => e.kind === 'achievements')) {
-        if (
-            result.some(
-                (e) =>
-                    e.kind === 'achievement-category' &&
-                    e.id === achievement.category &&
-                    e.game === achievement.game,
-            )
-        ) {
-            continue;
-        }
-        const title =
-            achievement.category && achievement.category !== 'Materials'
-                ? achievement.category
-                : 'General';
-        const id = `achievement-category:${achievement.game}:${encodeURIComponent(title)}`;
-        if (!result.some((e) => e.id === id)) {
-            result.push({
-                ...achievement,
-                id,
-                kind: 'achievement-category',
-                name: title,
-                icon: '\u2606',
-                wikiUrl: '',
-                notes: '',
-                category: '',
-                completed: false,
-                members: [],
-                requirements: [],
-            });
-        }
-        achievement.category = id;
-    }
-    return result.map(normalizeAchievementEntry);
-}
 export function parseBackup(raw: string, gameIds: readonly string[] | null = GAMES.map(game => game.id)): Entry[] {
     const data: unknown = JSON.parse(raw);
     if (
@@ -313,7 +269,16 @@ export function parseBackup(raw: string, gameIds: readonly string[] | null = GAM
         ('characterRules' in data && (!data.characterRules || typeof data.characterRules !== 'object' || Array.isArray(data.characterRules) ||
             !Object.entries(data.characterRules).every(([game, rules]) => validGameId(game) && (gameIds === null || gameIds.includes(game)) && validCharacterRules(rules))))
     ) {
+        const achievements = data && typeof data === 'object' && 'entries' in data && Array.isArray(data.entries)
+            ? data.entries.filter((entry: unknown) => !!entry && typeof entry === 'object' && 'kind' in entry && ['achievements', 'achievement-category'].includes(String(entry.kind))) : [];
+        if (achievements.some(entry => !validAchievementEntry(entry))) {
+            throw new Error('Invalid achievement backup. Current achievement definitions are required; older achievement formats must be converted separately.');
+        }
         throw new Error('Invalid workspace backup');
     }
-    return migrateStory(migrateAchievements(data.entries));
+    const entries = data.entries;
+    if (entries.some(entry => entry.kind === 'achievements' && !entries.some(category => category.game === entry.game && category.kind === 'achievement-category' && category.id === entry.category))) {
+        throw new Error('Invalid achievement backup: an achievement references a missing category.');
+    }
+    return migrateStory(entries);
 }

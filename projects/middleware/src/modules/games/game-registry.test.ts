@@ -1,5 +1,5 @@
 import { eventFixture } from '@common/testing/event-fixture';
-import type { AchievementCategory } from '@lib/types/achievements.type';
+import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ObjectId, type Collection, type Document } from 'mongodb';
@@ -152,18 +152,15 @@ await test('game management endpoints reject guests and players and require curr
     assert.equal((await request('/api/games/new-game/workspace?feature=events', 'GET', 'editor')).status, 404);
     assert.equal((await request('/api/games/new-game/parsed', 'GET')).status, 200);
 });
-await test('achievement startup migration backs up original data and rewrites only nested achievements', async () => {
-    const original = {_id:new ObjectId(),gameId:'genshin',_gameId:'genshin',_schemaVersion:3,_revision:4,content:{achievements:[{_id:'category',title:'Milestones',order:3,achievements:[{_id:'achievement',title:'First',notes:'remove',requirements:'Explore'}]}],story:[{id:'untouched'}]}};
-    type MigrationUpdate = { $set: {'content.achievements':AchievementCategory[]}; $inc:{_revision:number} };
-    const writes: MigrationUpdate[]=[]; const backups:{$setOnInsert:{original:Document}}[]=[];
+await test('startup leaves canonical achievements and their revisions untouched', async () => {
+    const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+    const original={_id:new ObjectId(),gameId:'genshin',_gameId:'genshin',_schemaVersion:3,_revision:4,content:{achievements:categories,story:[{id:'untouched'}]}};
+    const before=structuredClone(original.content);
+    const writes:Document[]=[];const backups:Document[]=[];
     const collection={createIndex:async()=>'',find:(filter:Document)=>({async *[Symbol.asyncIterator](){if(filter['_schemaVersion']===3&&!filter['$or']) {yield original;}}}),
-        updateOne:async(filter:Document,update:Document)=>{if(filter['_id']) {writes.push(update as MigrationUpdate);}return {matchedCount:1};}} as unknown as Collection<Document>;
-    const backupCollection={updateOne:async(_filter:Document,update:Document)=>{backups.push(update as {$setOnInsert:{original:Document}});return {matchedCount:1};}} as unknown as Collection<Document>;
+        updateOne:async(filter:Document,update:Document)=>{if(filter['_id']) {writes.push(update);}return {matchedCount:1};}} as unknown as Collection<Document>;
+    const backupCollection={updateOne:async(_filter:Document,update:Document)=>{backups.push(update);return {matchedCount:1};}} as unknown as Collection<Document>;
     await new GameRepository(collection,backupCollection).initialize();
-    assert.equal(writes.length,1);assert.equal(backups.length,1);
-    assert.deepEqual(backups[0]['$setOnInsert'].original,original);
-    assert.deepEqual(Object.keys(writes[0]['$set']),['content.achievements']);assert.deepEqual(writes[0]['$inc'],{_revision:1});
-    const categories=writes[0]['$set']['content.achievements'];
-    assert.equal(categories[0].id,'category');assert.equal(categories[0].achievements[0].id,'achievement');assert.equal(categories[0].achievements[0].version,'0');
-    assert.deepEqual(original.content.story,[{id:'untouched'}]);
+    assert.deepEqual(writes,[]);assert.deepEqual(backups,[]);
+    assert.deepEqual(original.content,before);assert.equal(original._revision,4);
 });

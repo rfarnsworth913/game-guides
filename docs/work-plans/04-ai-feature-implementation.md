@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ d37778b431827f403421b6877858ed3bf1bca1d3. **1/60 complete**; 49 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ f300311272227a66ca4df8070f3b04b6d7b4c370. **1/60 complete**; 49 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 1/10 | [499 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 1/10 | [497 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
 | 03 - Weapons and equipment tracking: domain/API only | 0/10 | [23 paths](#files-ai-eqp) |
 | 04 - Character management completion | 0/10 | [53 paths](#files-ai-chr) |
@@ -34,11 +34,11 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (499)</summary>
+<details><summary>Individual files for AI-LEG (497)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+- [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/achievements.ts](../../projects/common/achievements/achievements.ts) — Planned edit / compatibility check.
-- [projects/common/achievements/legacy-achievements.ts](../../projects/common/achievements/legacy-achievements.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-equipment.ts](../../projects/common/characters/character-equipment.ts) — Planned edit / compatibility check.
@@ -86,6 +86,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/quests/world-quest.ts](../../projects/common/quests/world-quest.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-review-policy.ts](../../projects/common/quests/youtube-review-policy.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-video.ts](../../projects/common/quests/youtube-video.ts) — Planned edit / compatibility check.
+- [projects/common/testing/achievement-fixture.ts](../../projects/common/testing/achievement-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/testing/event-fixture.ts](../../projects/common/testing/event-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Planned edit / compatibility check.
 - [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
@@ -435,7 +436,6 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/types/gear-source.type.ts](../../projects/lib/types/gear-source.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Planned edit / compatibility check.
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/legacy-achievements.type.ts](../../projects/lib/types/legacy-achievements.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Planned edit / compatibility check.
@@ -463,8 +463,6 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/core/http/rate-limit.ts](../../projects/middleware/src/core/http/rate-limit.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/http/request-body.ts](../../projects/middleware/src/core/http/request-body.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/http/response.ts](../../projects/middleware/src/core/http/response.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/achievements/achievement-migration.test.ts](../../projects/middleware/src/modules/achievements/achievement-migration.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/achievements/achievement-migration.ts](../../projects/middleware/src/modules/achievements/achievement-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/auth/auth.routes.ts](../../projects/middleware/src/modules/auth/auth.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-extension.test.ts](../../projects/middleware/src/modules/characters/character-extension.test.ts) — Planned edit / compatibility check.

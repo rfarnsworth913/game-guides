@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-07 (America/New_York). **89 files; 211 declarations.**
+Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -76,7 +76,6 @@ Generated 2026-12-07 (America/New_York). **89 files; 211 declarations.**
 | [projects/lib/types/gear-source.type.ts](#types-projects-lib-types-gear-source-type-ts) | 2 |
 | [projects/lib/types/index.ts](#types-projects-lib-types-index-ts) | 0 |
 | [projects/lib/types/inventory.type.ts](#types-projects-lib-types-inventory-type-ts) | 5 |
-| [projects/lib/types/legacy-achievements.type.ts](#types-projects-lib-types-legacy-achievements-type-ts) | 1 |
 | [projects/lib/types/player-progress.type.ts](#types-projects-lib-types-player-progress-type-ts) | 2 |
 | [projects/lib/types/story-content.type.ts](#types-projects-lib-types-story-content-type-ts) | 1 |
 | [projects/lib/types/story-context.type.ts](#types-projects-lib-types-story-context-type-ts) | 1 |
@@ -91,14 +90,12 @@ Generated 2026-12-07 (America/New_York). **89 files; 211 declarations.**
 | [projects/middleware/scripts/migrations/main-quest-migration.ts](#types-projects-middleware-scripts-migrations-main-quest-migration-ts) | 3 |
 | [projects/middleware/src/app/app.types.ts](#types-projects-middleware-src-app-app-types-ts) | 3 |
 | [projects/middleware/src/core/auth/auth.types.ts](#types-projects-middleware-src-core-auth-auth-types-ts) | 6 |
-| [projects/middleware/src/modules/achievements/achievement-migration.ts](#types-projects-middleware-src-modules-achievements-achievement-migration-ts) | 1 |
 | [projects/middleware/src/modules/content-review/content-review.repository.ts](#types-projects-middleware-src-modules-content-review-content-review-repository-ts) | 3 |
 | [projects/middleware/src/modules/content-review/event-classification-review.ts](#types-projects-middleware-src-modules-content-review-event-classification-review-ts) | 1 |
 | [projects/middleware/src/modules/documents/game-document.ts](#types-projects-middleware-src-modules-documents-game-document-ts) | 2 |
 | [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](#types-projects-middleware-src-modules-documents-main-quests-main-quest-document-ts) | 1 |
 | [projects/middleware/src/modules/documents/stored-document.types.ts](#types-projects-middleware-src-modules-documents-stored-document-types-ts) | 4 |
 | [projects/middleware/src/modules/game-library/game-library.repository.ts](#types-projects-middleware-src-modules-game-library-game-library-repository-ts) | 1 |
-| [projects/middleware/src/modules/games/game-registry.test.ts](#types-projects-middleware-src-modules-games-game-registry-test-ts) | 1 |
 | [projects/middleware/src/modules/images/image-category-migration.ts](#types-projects-middleware-src-modules-images-image-category-migration-ts) | 1 |
 | [projects/middleware/src/modules/images/images.repository.ts](#types-projects-middleware-src-modules-images-images-repository-ts) | 1 |
 | [projects/middleware/src/modules/progress/progress.repository.ts](#types-projects-middleware-src-modules-progress-progress-repository-ts) | 1 |
@@ -573,9 +570,9 @@ Generated 2026-12-07 (America/New_York). **89 files; 211 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementCategory | type | exported | 12 | [3](../../projects/lib/types/achievements.type.ts#L3) |
-| ☐ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
-| ☐ | AchievementReward | type | exported | 5 | [31](../../projects/lib/types/achievements.type.ts#L31) |
+| ☐ | AchievementCategory | type | exported | 10 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☐ | Achievement | type | exported | 8 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☐ | AchievementReward | type | exported | 4 | [31](../../projects/lib/types/achievements.type.ts#L31) |
 
 <!-- type-file:projects/lib/types/character-display.type.ts -->
 <a id="types-projects-lib-types-character-display-type-ts"></a>
@@ -846,16 +843,6 @@ Re-exports:
 | ☐ | InventoryMetadata | type | exported | 2 | [4](../../projects/lib/types/inventory.type.ts#L4) |
 | ☐ | CraftRequest | type | exported | 6 | [5](../../projects/lib/types/inventory.type.ts#L5) |
 
-<!-- type-file:projects/lib/types/legacy-achievements.type.ts -->
-<a id="types-projects-lib-types-legacy-achievements-type-ts"></a>
-## [projects/lib/types/legacy-achievements.type.ts](../../projects/lib/types/legacy-achievements.type.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | LegacyAchievementFields | type | exported | 7 | [2](../../projects/lib/types/legacy-achievements.type.ts#L2) |
-
 <!-- type-file:projects/lib/types/player-progress.type.ts -->
 <a id="types-projects-lib-types-player-progress-type-ts"></a>
 ## [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts)
@@ -947,20 +934,20 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Kind | type | exported | 4 | [12](../../projects/lib/types/workspace.type.ts#L12) |
-| ☐ | Entry | type | exported | 381 | [23](../../projects/lib/types/workspace.type.ts#L23) |
-| ☐ | PlayerState | type | exported | 80 | [72](../../projects/lib/types/workspace.type.ts#L72) |
-| ☐ | LegacyCatalogEntry | type | exported | 6 | [84](../../projects/lib/types/workspace.type.ts#L84) |
-| ☐ | DomainField | type | local / ambient | 3 | [87](../../projects/lib/types/workspace.type.ts#L87) |
-| ☐ | CatalogFields | type | local / ambient | 5 | [89](../../projects/lib/types/workspace.type.ts#L89) |
-| ☐ | DomainFields | type | local / ambient | 5 | [90](../../projects/lib/types/workspace.type.ts#L90) |
-| ☐ | CharacterCatalogEntry | type | exported | 3 | [91](../../projects/lib/types/workspace.type.ts#L91) |
-| ☐ | EventCatalogEntry | type | exported | 3 | [92](../../projects/lib/types/workspace.type.ts#L92) |
-| ☐ | StoryCatalogEntry | type | exported | 1 | [93](../../projects/lib/types/workspace.type.ts#L93) |
-| ☐ | InventoryCatalogEntry | type | exported | 1 | [94](../../projects/lib/types/workspace.type.ts#L94) |
-| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [95](../../projects/lib/types/workspace.type.ts#L95) |
-| ☐ | CatalogEntry | type | exported | 77 | [96](../../projects/lib/types/workspace.type.ts#L96) |
-| ☐ | GameSnapshot | type | exported | 21 | [97](../../projects/lib/types/workspace.type.ts#L97) |
+| ☐ | Kind | type | exported | 4 | [11](../../projects/lib/types/workspace.type.ts#L11) |
+| ☐ | Entry | type | exported | 377 | [22](../../projects/lib/types/workspace.type.ts#L22) |
+| ☐ | PlayerState | type | exported | 80 | [71](../../projects/lib/types/workspace.type.ts#L71) |
+| ☐ | LegacyCatalogEntry | type | exported | 6 | [83](../../projects/lib/types/workspace.type.ts#L83) |
+| ☐ | DomainField | type | local / ambient | 3 | [86](../../projects/lib/types/workspace.type.ts#L86) |
+| ☐ | CatalogFields | type | local / ambient | 5 | [88](../../projects/lib/types/workspace.type.ts#L88) |
+| ☐ | DomainFields | type | local / ambient | 5 | [89](../../projects/lib/types/workspace.type.ts#L89) |
+| ☐ | CharacterCatalogEntry | type | exported | 3 | [90](../../projects/lib/types/workspace.type.ts#L90) |
+| ☐ | EventCatalogEntry | type | exported | 3 | [91](../../projects/lib/types/workspace.type.ts#L91) |
+| ☐ | StoryCatalogEntry | type | exported | 1 | [92](../../projects/lib/types/workspace.type.ts#L92) |
+| ☐ | InventoryCatalogEntry | type | exported | 1 | [93](../../projects/lib/types/workspace.type.ts#L93) |
+| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [94](../../projects/lib/types/workspace.type.ts#L94) |
+| ☐ | CatalogEntry | type | exported | 77 | [95](../../projects/lib/types/workspace.type.ts#L95) |
+| ☐ | GameSnapshot | type | exported | 21 | [96](../../projects/lib/types/workspace.type.ts#L96) |
 
 <!-- type-file:projects/lib/types/world-quest.type.ts -->
 <a id="types-projects-lib-types-world-quest-type-ts"></a>
@@ -1024,16 +1011,6 @@ Re-exports:
 | ☐ | LoginDocument | type | exported | 2 | [20](../../projects/middleware/src/core/auth/auth.types.ts#L20) |
 | ☐ | Security | type | exported | 8 | [28](../../projects/middleware/src/core/auth/auth.types.ts#L28) |
 | ☐ | Auth0Config | type | exported | 2 | [33](../../projects/middleware/src/core/auth/auth.types.ts#L33) |
-
-<!-- type-file:projects/middleware/src/modules/achievements/achievement-migration.ts -->
-<a id="types-projects-middleware-src-modules-achievements-achievement-migration-ts"></a>
-## [projects/middleware/src/modules/achievements/achievement-migration.ts](../../projects/middleware/src/modules/achievements/achievement-migration.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementMigrationPlan | type | exported | 3 | [7](../../projects/middleware/src/modules/achievements/achievement-migration.ts#L7) |
 
 <!-- type-file:projects/middleware/src/modules/content-review/content-review.repository.ts -->
 <a id="types-projects-middleware-src-modules-content-review-content-review-repository-ts"></a>
@@ -1100,16 +1077,6 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | LibraryDocument | type | exported | 7 | [5](../../projects/middleware/src/modules/game-library/game-library.repository.ts#L5) |
-
-<!-- type-file:projects/middleware/src/modules/games/game-registry.test.ts -->
-<a id="types-projects-middleware-src-modules-games-game-registry-test-ts"></a>
-## [projects/middleware/src/modules/games/game-registry.test.ts](../../projects/middleware/src/modules/games/game-registry.test.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | MigrationUpdate | type | local / ambient | 2 | [157](../../projects/middleware/src/modules/games/game-registry.test.ts#L157) |
 
 <!-- type-file:projects/middleware/src/modules/images/image-category-migration.ts -->
 <a id="types-projects-middleware-src-modules-images-image-category-migration-ts"></a>
