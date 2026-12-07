@@ -84,7 +84,7 @@ export class Characters {
             Object.entries(this.attributeFilters()).every(([id, value]) => !value || card.attributeValues[id]?.includes(value)));
         return cards.slice().sort((a, b) => {
             const order = this.sort() === 'name-desc' ? b.name.localeCompare(a.name) : this.sort() === 'rarity-desc' ? b.rarity - a.rarity : this.sort() === 'rarity-asc' ? a.rarity - b.rarity : this.sort() === 'level-desc' ? (b.currentLevel ?? -1) - (a.currentLevel ?? -1) : this.sort() === 'favorites' ? Number(b.favorite) - Number(a.favorite) : 0;
-            return order || a.name.localeCompare(b.name) || a.characterId.localeCompare(b.characterId);
+            return order || a.name.localeCompare(b.name) || a.entry.id.localeCompare(b.entry.id);
         });
     });
     readonly visible = computed(() => this.filteredCards().map(card => card.entry));

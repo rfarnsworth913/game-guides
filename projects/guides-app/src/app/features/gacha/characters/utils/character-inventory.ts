@@ -7,7 +7,8 @@ import {hasEquipmentGoal} from '@common/characters/character-equipment';
 
 export function characterCard(entry: Entry, rules?: CharacterRules, inventory:Entry[] = []): CharacterCardViewModel {
     const definition = entry.characterDefinition, collection = entry.characterCollection;
-    const values = { damageType: definition?.damageType || entry.characterInformation?.damageType || '', weaponType: definition?.weaponType ?? '', roles: definition?.roles ?? [], ...definition?.attributes };
+    // Older stored characters still need this fallback; an explicit canonical value takes precedence.
+    const values = { damageType: definition?.damageType ?? entry.characterInformation?.damageType ?? '', weaponType: definition?.weaponType ?? '', roles: definition?.roles ?? [], ...definition?.attributes };
     const attributeValues = Object.fromEntries(Object.entries(values).map(([id, value]) => [id, (Array.isArray(value) ? value : [String(value)]).filter(value => !!value.trim())]));
     const registry = rules?.attributes?.slice().sort((a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id));
     const headers = registry?.length ? registry.filter(attribute => attribute.visibleInHeader).map(attribute => ({ id: attribute.id, label: attribute.label })) : [{ id: 'damageType', label: 'Damage type' }, { id: 'weaponType', label: 'Weapon' }];
@@ -31,7 +32,7 @@ export function characterCard(entry: Entry, rules?: CharacterRules, inventory:En
     // Older story migrations sometimes placed full artwork in icon; never use it as a headshot fallback.
     const icon = entry.icon && entry.icon !== entry.characterInformation?.imageUrl && !/(?:splash|full[-_ ]?(?:art|body))/i.test(entry.icon) ? entry.icon : null;
     const image = definition?.headshot || icon;
-    return { entry, characterId: entry.id, gameId: entry.game, name: entry.name, rarity: entry.rarity, rarityLabel: rules?.rarityLabels?.[String(entry.rarity)] ?? (entry.rarity ? `${entry.rarity} ★` : 'Rarity not set'),
+    return { entry, name: entry.name, rarity: entry.rarity, rarityLabel: rules?.rarityLabels?.[String(entry.rarity)] ?? (entry.rarity ? `${entry.rarity} ★` : 'Rarity not set'),
         headshotUrl: image && characterHeadshotUrl(image) ? image : null, attributes, attributeValues,
         searchText: [entry.name, ...(definition?.alternateNames ?? []), ...Object.entries(attributeValues).filter(([id]) => registry?.find(attribute => attribute.id === id)?.searchable !== false).flatMap(([, values]) => values)].join(' ').toLocaleLowerCase(),
         owned: collection?.owned ?? false, planned: !collection?.owned && !!collection?.target, favorite: collection?.favorite ?? false, hasGoal: !!target || equipmentGoal, unfinished,

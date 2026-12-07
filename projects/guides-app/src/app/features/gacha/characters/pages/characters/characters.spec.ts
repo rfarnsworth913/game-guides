@@ -223,7 +223,7 @@ describe('Character management', () => {
         expect(component.filteredCards()).toHaveLength(15); expect(component.activeFilterCount()).toBe(2); expect(component.currentPage()).toBe(1);
         component.rarity.set('4'); fixture.detectChanges(); expect(component.filteredCards()).toHaveLength(0);
         component.clearFilters(); component.search.set('  hidden ALIAS  '); fixture.detectChanges();
-        expect(component.pageCards().map(card => card.characterId)).toEqual(['character-29']);
+        expect(component.pageCards().map(card => card.entry.id)).toEqual(['character-29']);
         component.search.set(''); component.pageSize.set(0); fixture.detectChanges(); expect(component.pageCards()).toHaveLength(30);
         expect(entries()[0].id).toBe('character-0');
     });
@@ -272,6 +272,15 @@ describe('Character management', () => {
         const tall = root.querySelector<HTMLImageElement>('.character-portrait img')!;
         Object.defineProperty(tall, 'naturalWidth', { value: 100 }); Object.defineProperty(tall, 'naturalHeight', { value: 300 });
         tall.dispatchEvent(new Event('load')); fixture.detectChanges(); expect(root.querySelector('.character-portrait img')).toBeNull();
+    });
+    it('preserves older display data while respecting intentionally empty canonical fields', () => {
+        const older = { ...structuredClone(character), icon: '/assets/portrait.webp', characterInformation: { ...emptyPatchOverview(), damageType: 'Cryo' } };
+        delete older.characterDefinition;
+        const legacyCard = characterCard(older);
+        expect(legacyCard.attributeValues['damageType']).toEqual(['Cryo']);
+        expect(legacyCard.headshotUrl).toBe('/assets/portrait.webp');
+        const currentCard = characterCard({ ...older, characterDefinition: { ...emptyCharacterDefinition(), damageType: '' } });
+        expect(currentCard.attributeValues['damageType']).toEqual([]);
     });
     it.each(['endfield', 'genshin', 'hsr', 'fgo'])('builds cards from the same registry and profile contracts for %s', async game => {
         const rules: CharacterRules = { levelCap: 100, rarities: [4, 5], rarityLabels: { '5': 'SSR' }, weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [],
