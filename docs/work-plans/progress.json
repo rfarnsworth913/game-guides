@@ -492,11 +492,11 @@
       "completedDefinitionHash": null
     },
     "AR-PAR-001": {
-      "completed": false,
-      "notes": "",
-      "completedAt": null,
+      "completed": true,
+      "notes": "2026-12-06: main.ts delegates to sync/runner.ts. Active adapters emit canonical Event definitions. The unused legacy parser directory was removed after reference checks.",
+      "completedAt": "2026-12-06",
       "initialBaseline": false,
-      "completedDefinitionHash": null
+      "completedDefinitionHash": "c1fed9e83fddbca49f0042f909c7fecc59bb7ddac701e91662e3d2648186e31e"
     },
     "AR-PAR-002": {
       "completed": false,
@@ -548,11 +548,11 @@
       "completedDefinitionHash": null
     },
     "AR-PAR-009": {
-      "completed": false,
-      "notes": "",
-      "completedAt": null,
+      "completed": true,
+      "notes": "2026-12-06: Removed unused legacy parser implementations and tests. Kept Puppeteer because active browser executable discovery still imports it. Unit suites pass; canonical parser coverage remains active.",
+      "completedAt": "2026-12-06",
       "initialBaseline": false,
-      "completedDefinitionHash": null
+      "completedDefinitionHash": "bf3ce533c7fedb41d368fea782855db4390b73d56d69383780181c989455b45d"
     },
     "AR-PAR-010": {
       "completed": false,

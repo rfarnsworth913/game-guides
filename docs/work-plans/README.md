@@ -1,11 +1,11 @@
 # Game Guides working plans
 
-Updated 2026-12-04 (America/New_York).
+Updated 2026-12-06 (America/New_York).
 
 - Master tasks: **320**.
-- Completed tasks: **8**.
+- Completed tasks: **10**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **9018 files**, excluding node_modules.
+- Repository coverage: **9610 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
@@ -20,13 +20,15 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 | Master | Tasks | Active batch |
 | --- | ---: | ---: |
-| [Application Refactoring](01-application-refactoring.md) | 110 | 88 |
-| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 67 |
+| [Application Refactoring](01-application-refactoring.md) | 110 | 86 |
+| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 69 |
 | [Go-Live and Maintenance](03-go-live.md) | 70 | 46 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 49 |
 
 ## Individual files
 
+- [Current implementation status](implementation-status.md) records recent schema work, validation evidence and remaining gaps.
+- [Data types tracker](data-types-tracker.md) lists each declaration file and its type aliases, interfaces and enums. File checkmarks survive regeneration.
 - Expand the file list at the start of each phase.
 - Each task links to that list.
 - [File modification plan](file-modification-plan.json) maps every task ID to exact paths.

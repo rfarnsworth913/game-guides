@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { documents, sections } from './catalog.mjs';
 import { loadReferences, referenceTarget, renderMigrationMap, renderReferences } from './reference-material.mjs';
 import { actionsFor, phaseFileLists, renderFileList } from './plan-details.mjs';
+import { renderDataTypes } from './data-types.mjs';
 
 export const outputDirectory = 'docs/work-plans';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -148,6 +149,8 @@ function renderMaster(doc, tasks, state, active, snapshot, files, date, referenc
         'This checkout and its existing branches are the accepted starting point. No branch synchronization, reset or recreation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See GL-BAS-003.', '',
         'Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR-LNT. Then continue with parsers, events, games and story guides. Other masters wait for the shared lint gate.', '',
         'Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.', '',
+        'See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.', '',
+        'See the [data types tracker](data-types-tracker.md) for declarations in each source file.', '',
         '## Sequence and files', '', '| Phase | Complete | Individual files |', '| --- | ---: | --- |'];
     for (const section of sections.filter(section=>section.document===doc.id)) {
         lines.push(`| ${section.title} | ${section.tasks.filter(task=>state.tasks[task.id].completed).length}/${section.tasks.length} | [${fileLists[section.key].length} paths](#files-${section.key.toLowerCase()}) |`);
@@ -204,7 +207,7 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     const outputs = new Map();
     const snapshot=gitSnapshot(root);
     const files=inventory(root);
-    const expected=['README.md','progress.json','full-task-list.md','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
+    const expected=['README.md','progress.json','full-task-list.md','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md','data-types-tracker.md','implementation-status.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
     for(const name of expected) {
         const path=`${outputDirectory}/${name}`;
         if(!files.some(file=>file.path===path)) files.push({path,bytes:0,mtime:0,...classify(path),symlink:false});
@@ -277,6 +280,14 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
         files:files.length,kinds:counts,maintainedFiles:files.filter(file=>file.kind==='maintained').map(({path,bytes,mtime})=>({path,bytes,mtime})),
         changedUnderCompleted:state.followups}));
     outputs.set('README.md',renderReadme(tasks,state,activeTasks,files,date,references));
+    const trackerPath = join(output, 'data-types-tracker.md');
+    outputs.set('data-types-tracker.md', renderDataTypes(root, files, date, existsSync(trackerPath) ? readFileSync(trackerPath, 'utf8') : ''));
+    const current = JSON.parse(readFileSync(new URL('./current-state.json', import.meta.url), 'utf8'));
+    outputs.set('implementation-status.md', ['# Current implementation status', '', `Source review: ${current.reviewedAt}. Plan generated: ${date} (America/New_York).`, '',
+        'This is evidence of implemented work, not blanket completion of the remaining refactor. Task IDs, recorded completions and notes remain authoritative.', '',
+        ...[['Completed changes', current.completed], ['Verification evidence', current.verification], ['Next steps and retained compatibility', current.remaining]]
+            .flatMap(([title, items]) => [`## ${title}`, '', ...items.map(item => `- ${item}`), '']),
+        'Maintain tooling/planning/current-state.json and regenerate with `npm run plans:generate`. No migration, parser run, branch change or deployment is executed by this report.', ''].join('\n'));
     if(check) {
         const stale=[...outputs].filter(([name,text])=>!existsSync(join(output,name)) || readFileSync(join(output,name),'utf8').replaceAll('\r\n','\n')!==text.replaceAll('\r\n','\n')).map(([name])=>name);
         if(stale.length) throw new Error(`Regenerate working plans; stale outputs: ${stale.join(', ')}`);
@@ -370,6 +381,8 @@ ${documents.map(doc=>`| [${doc.title}](${doc.file}) | ${tasks.filter(task=>task.
 
 ## Individual files
 
+- [Current implementation status](implementation-status.md) records recent schema work, validation evidence and remaining gaps.
+- [Data types tracker](data-types-tracker.md) lists each declaration file and its type aliases, interfaces and enums. File checkmarks survive regeneration.
 - Expand the file list at the start of each phase.
 - Each task links to that list.
 - [File modification plan](file-modification-plan.json) maps every task ID to exact paths.

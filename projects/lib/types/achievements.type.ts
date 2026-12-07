@@ -26,6 +26,19 @@ export type Achievement = {
     rewards?: Array<AchievementReward>;          // List of rewards given upon completing the achievement
 };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 export type AchievementReward = {
     name: string;                                // Human-readable label for the achievement reward
     icon?: string;                               // Icon representing the achievement reward

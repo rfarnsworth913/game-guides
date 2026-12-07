@@ -98,7 +98,7 @@ Tasks:
 - Review every listed Game Overview consumer.
 - Run relevant migration and compatibility tests.
 - Run project type checks.
-- Record contract decisions in the consolidated type checklist.
+- Record decisions in the type tracker and current implementation status.
 Individual files: 01-application-refactoring.md#files-ar-t01
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-T01-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
@@ -162,12 +162,12 @@ Master: 01-application-refactoring.md
 Phase: 02 - Data Types: shared content and account contracts
 After: AR-T01-010, AR-T02-005
 Tasks:
-- Audit proposed events.type.ts against the active data-collections Event export.
+- Review canonical events.type.ts, enum authority and current consumers.
 - Separate broad type, subtype, recurrence, availability and retention.
 - Specify definitions, occurrences, server reset clocks and personal assignments.
 - Define per-game classification labels and source mappings.
 - Reuse stable content groups and row IDs for event objectives.
-- Plan a backed-up migration before replacing consumers.
+- Preserve migration backups and read-only guest-progress recovery.
 Individual files: 01-application-refactoring.md#files-ar-t02
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-T02-006
 Record completion by stable ID in the master.","1","1","","","","","","",""
@@ -762,17 +762,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-leg
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-LEG-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-PAR-001] Record active sync versus legacy parser entry points","Queue: 74
-Master: 01-application-refactoring.md
-Phase: 05 - Data Parsers: refactor the existing pipeline
-After: AR-T03-010, AR-LNT-010
-Tasks:
-- main.ts delegates to sync/runner.ts.
-- legacy/parsers is a compatibility area and its remaining callers are listed before removal.
-Individual files: 01-application-refactoring.md#files-ar-par
-Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-001
-Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-002] Centralize parser configuration and capability schemas","Queue: 75
+"task","[AR-PAR-002] Centralize parser configuration and capability schemas","Queue: 74
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-001
@@ -782,7 +772,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-003] Separate browser acquisition from extraction","Queue: 76
+"task","[AR-PAR-003] Separate browser acquisition from extraction","Queue: 75
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-002
@@ -791,7 +781,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-004] Separate normalization reconciliation and persistence","Queue: 77
+"task","[AR-PAR-004] Separate normalization reconciliation and persistence","Queue: 76
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-003
@@ -801,7 +791,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-005] Unify version and release-date extraction","Queue: 78
+"task","[AR-PAR-005] Unify version and release-date extraction","Queue: 77
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-004
@@ -811,7 +801,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-006] Make recurring generation deterministic","Queue: 79
+"task","[AR-PAR-006] Make recurring generation deterministic","Queue: 78
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-005
@@ -820,7 +810,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-007] Protect catalog and personal data during imports","Queue: 80
+"task","[AR-PAR-007] Protect catalog and personal data during imports","Queue: 79
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-006
@@ -830,7 +820,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-007
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-PAR-008] Make partial source coverage visible","Queue: 81
+"task","[AR-PAR-008] Make partial source coverage visible","Queue: 80
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-007
@@ -839,17 +829,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-009] Retire legacy parser code only after parity evidence","Queue: 82
-Master: 01-application-refactoring.md
-Phase: 05 - Data Parsers: refactor the existing pipeline
-After: AR-T03-010, AR-LNT-010, AR-PAR-008
-Tasks:
-- Each legacy file has a mapped replacement, fixture parity or explicit retirement reason.
-- remove unused dependencies only after reference checks.
-Individual files: 01-application-refactoring.md#files-ar-par
-Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-009
-Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-PAR-010] GATE review every parser file and script","Queue: 83
+"task","[AR-PAR-010] GATE review every parser file and script","Queue: 81
 Master: 01-application-refactoring.md
 Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-009
@@ -859,7 +839,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-CON-002] Create a game by capability coverage matrix","Queue: 84
+"task","[DP-CON-002] Create a game by capability coverage matrix","Queue: 82
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-001
@@ -870,7 +850,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-003] Define canonical ingest records and provenance","Queue: 85
+"task","[DP-CON-003] Define canonical ingest records and provenance","Queue: 83
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-002
@@ -879,7 +859,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-004] Define stable external-to-canonical ID mapping","Queue: 86
+"task","[DP-CON-004] Define stable external-to-canonical ID mapping","Queue: 84
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-003
@@ -888,7 +868,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-005] Define per-field import ownership and editor locks","Queue: 87
+"task","[DP-CON-005] Define per-field import ownership and editor locks","Queue: 85
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-004
@@ -898,7 +878,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-006] Define run manifests and reviewable change sets","Queue: 88
+"task","[DP-CON-006] Define run manifests and reviewable change sets","Queue: 86
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-005
@@ -907,7 +887,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-007] Version source schemas and extraction fixtures","Queue: 89
+"task","[DP-CON-007] Version source schemas and extraction fixtures","Queue: 87
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-006
@@ -919,7 +899,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-008] Add selective capability CLI and validation","Queue: 90
+"task","[DP-CON-008] Add selective capability CLI and validation","Queue: 88
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-007
@@ -929,7 +909,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-009] Extend runtime validation and storage adapters","Queue: 91
+"task","[DP-CON-009] Extend runtime validation and storage adapters","Queue: 89
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-008
@@ -938,7 +918,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CON-010] GATE prove additive import isolation","Queue: 92
+"task","[DP-CON-010] GATE prove additive import isolation","Queue: 90
 Master: 02-data-parser-expansion.md
 Phase: 01 - Ingestion contracts and source capabilities
 After: AR-PAR-010, AR-LNT-010, DP-CON-009
@@ -947,7 +927,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-con
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CON-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-EVT-001] Map event definitions occurrences and story references","Queue: 93
+"task","[AR-EVT-001] Map event definitions occurrences and story references","Queue: 91
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010
@@ -956,7 +936,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-002] Centralize date precision and server-day semantics","Queue: 94
+"task","[AR-EVT-002] Centralize date precision and server-day semantics","Queue: 92
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-001
@@ -968,7 +948,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-003] Unify event classification and source normalization","Queue: 95
+"task","[AR-EVT-003] Unify event classification and source normalization","Queue: 93
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-002
@@ -980,7 +960,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-004] Make balanced scheduling a shared pure service","Queue: 96
+"task","[AR-EVT-004] Make balanced scheduling a shared pure service","Queue: 94
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-003
@@ -989,7 +969,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-005] Stabilize completion updates and conflict recovery","Queue: 97
+"task","[AR-EVT-005] Stabilize completion updates and conflict recovery","Queue: 95
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-004
@@ -999,7 +979,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-006] Normalize filter and calendar preference persistence","Queue: 98
+"task","[AR-EVT-006] Normalize filter and calendar preference persistence","Queue: 96
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-005
@@ -1008,7 +988,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-007] Separate event view models from account write models","Queue: 99
+"task","[AR-EVT-007] Separate event view models from account write models","Queue: 97
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-006
@@ -1017,19 +997,19 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-008] Harden event reconciliation migrations","Queue: 100
+"task","[AR-EVT-008] Harden event reconciliation migrations","Queue: 98
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-007
 Tasks:
-- Back up event definitions, occurrences and referenced progress before migration.
-- Preserve canonical IDs, aliases and story links.
-- Prune only eligible expired parser-managed occurrences after successful scans.
-- Default to retaining definitions and history.
+- Completed event migration commands are retired.
+- Preserve backups, canonical IDs and read-only guest-progress aliases.
+- Test current-cycle rollover and retain non-repeating definitions.
+- do not recreate pruning of one-time events.
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-008
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-EVT-009] Consolidate event tests and browser scenarios","Queue: 101
+"task","[AR-EVT-009] Consolidate event tests and browser scenarios","Queue: 99
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-008
@@ -1038,7 +1018,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-EVT-010] GATE review every events-management file","Queue: 102
+"task","[AR-EVT-010] GATE review every events-management file","Queue: 100
 Master: 01-application-refactoring.md
 Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-009
@@ -1048,7 +1028,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-NAS-001] Inspect the existing NAS MongoDB deployment","Queue: 103
+"task","[GL-NAS-001] Inspect the existing NAS MongoDB deployment","Queue: 101
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010
@@ -1060,7 +1040,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-NAS-002] Package a production app and API runtime","Queue: 104
+"task","[GL-NAS-002] Package a production app and API runtime","Queue: 102
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-001
@@ -1070,7 +1050,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-NAS-003] Move uploads outside the source checkout","Queue: 105
+"task","[GL-NAS-003] Move uploads outside the source checkout","Queue: 103
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-002
@@ -1079,7 +1059,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-NAS-004] Define a reproducible private container stack","Queue: 106
+"task","[GL-NAS-004] Define a reproducible private container stack","Queue: 104
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-003
@@ -1089,7 +1069,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-NAS-005] Protect NAS and MongoDB network access","Queue: 107
+"task","[GL-NAS-005] Protect NAS and MongoDB network access","Queue: 105
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-004
@@ -1098,7 +1078,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-005
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-NAS-006] Verify existing NAS data and prepare app connectivity","Queue: 108
+"task","[GL-NAS-006] Verify existing NAS data and prepare app connectivity","Queue: 106
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-005
@@ -1111,7 +1091,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-006
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-NAS-007] Implement simple pull-based deployment and rollback","Queue: 109
+"task","[GL-NAS-007] Implement simple pull-based deployment and rollback","Queue: 107
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-006
@@ -1120,7 +1100,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-007
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-NAS-008] Rehearse updates without a staging environment","Queue: 110
+"task","[GL-NAS-008] Rehearse updates without a staging environment","Queue: 108
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-007
@@ -1130,7 +1110,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-NAS-009] Document NAS patching backups and resource limits","Queue: 111
+"task","[GL-NAS-009] Document NAS patching backups and resource limits","Queue: 109
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-008
@@ -1139,7 +1119,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-009
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-NAS-010] GATE operate one stable private NAS deployment","Queue: 112
+"task","[GL-NAS-010] GATE operate one stable private NAS deployment","Queue: 110
 Master: 03-go-live.md
 Phase: 04 - Private NAS deployment and controlled data
 After: GL-CI-010, AR-LNT-010, GL-NAS-009
@@ -1149,7 +1129,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-nas
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-NAS-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-GAM-001] Consolidate game registry and configuration adapters","Queue: 113
+"task","[AR-GAM-001] Consolidate game registry and configuration adapters","Queue: 111
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010
@@ -1158,7 +1138,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-002] Audit editor-only publication configuration","Queue: 114
+"task","[AR-GAM-002] Audit editor-only publication configuration","Queue: 112
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-001
@@ -1168,7 +1148,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-003] Separate personal library state from shared game state","Queue: 115
+"task","[AR-GAM-003] Separate personal library state from shared game state","Queue: 113
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-002
@@ -1177,7 +1157,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-004] Unify feature-aware navigation and route guards","Queue: 116
+"task","[AR-GAM-004] Unify feature-aware navigation and route guards","Queue: 114
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-003
@@ -1186,7 +1166,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-005] Remove duplicate game metadata projections","Queue: 117
+"task","[AR-GAM-005] Remove duplicate game metadata projections","Queue: 115
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-004
@@ -1195,7 +1175,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-006] Refactor game editor validation and upload save boundaries","Queue: 118
+"task","[AR-GAM-006] Refactor game editor validation and upload save boundaries","Queue: 116
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-005
@@ -1204,7 +1184,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-007] Serialize personal library saves across tabs","Queue: 119
+"task","[AR-GAM-007] Serialize personal library saves across tabs","Queue: 117
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-006
@@ -1214,7 +1194,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-008] Audit game lifecycle reference preservation","Queue: 120
+"task","[AR-GAM-008] Audit game lifecycle reference preservation","Queue: 118
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-007
@@ -1223,7 +1203,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-009] Align game collection list search and sorting models","Queue: 121
+"task","[AR-GAM-009] Align game collection list search and sorting models","Queue: 119
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-008
@@ -1232,7 +1212,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-GAM-010] GATE review every game-management consumer","Queue: 122
+"task","[AR-GAM-010] GATE review every game-management consumer","Queue: 120
 Master: 01-application-refactoring.md
 Phase: 07 - Games Management
 After: AR-EVT-010, AR-LNT-010, AR-GAM-009
@@ -1241,7 +1221,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-gam
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-GAM-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-ST1-001] Map canonical content and story placement identities","Queue: 123
+"task","[AR-ST1-001] Map canonical content and story placement identities","Queue: 121
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010
@@ -1250,7 +1230,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-002] Consolidate template-to-domain adapters","Queue: 124
+"task","[AR-ST1-002] Consolidate template-to-domain adapters","Queue: 122
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-001
@@ -1259,7 +1239,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-003] Centralize completion totals and eligibility","Queue: 125
+"task","[AR-ST1-003] Centralize completion totals and eligibility","Queue: 123
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-002
@@ -1268,7 +1248,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-004] Make requirements lookup use canonical references","Queue: 126
+"task","[AR-ST1-004] Make requirements lookup use canonical references","Queue: 124
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-003
@@ -1278,7 +1258,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-005] Specify branching route rules and reversibility","Queue: 127
+"task","[AR-ST1-005] Specify branching route rules and reversibility","Queue: 125
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-004
@@ -1287,7 +1267,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-006] Isolate template conversion and preserved-content logic","Queue: 128
+"task","[AR-ST1-006] Isolate template conversion and preserved-content logic","Queue: 126
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-005
@@ -1297,7 +1277,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-007] Unify character and event reference editing","Queue: 129
+"task","[AR-ST1-007] Unify character and event reference editing","Queue: 127
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-006
@@ -1306,7 +1286,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-008] Remove obsolete sub-quest and split-note behavior safely","Queue: 130
+"task","[AR-ST1-008] Remove obsolete sub-quest and split-note behavior safely","Queue: 128
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-007
@@ -1316,7 +1296,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-009] Validate catalog reference graphs on the server","Queue: 131
+"task","[AR-ST1-009] Validate catalog reference graphs on the server","Queue: 129
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-008
@@ -1325,7 +1305,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST1-010] GATE close story contract and progression migration","Queue: 132
+"task","[AR-ST1-010] GATE close story contract and progression migration","Queue: 130
 Master: 01-application-refactoring.md
 Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-009
@@ -1334,7 +1314,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AR-ST2-001] Split the oversized story editor by responsibility","Queue: 133
+"task","[AR-ST2-001] Split the oversized story editor by responsibility","Queue: 131
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010
@@ -1343,7 +1323,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-002] Share content row and header presentation consistently","Queue: 134
+"task","[AR-ST2-002] Share content row and header presentation consistently","Queue: 132
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-001
@@ -1352,7 +1332,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-003] Keep shared selector configuration centralized","Queue: 135
+"task","[AR-ST2-003] Keep shared selector configuration centralized","Queue: 133
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-002
@@ -1362,7 +1342,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-004] Make navigation reflect page order and hash links","Queue: 136
+"task","[AR-ST2-004] Make navigation reflect page order and hash links","Queue: 134
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-003
@@ -1371,7 +1351,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-005] Stabilize scroll position and active-section detection","Queue: 137
+"task","[AR-ST2-005] Stabilize scroll position and active-section detection","Queue: 135
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-004
@@ -1380,7 +1360,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-006] Preserve DOM identity during completion saves","Queue: 138
+"task","[AR-ST2-006] Preserve DOM identity during completion saves","Queue: 136
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-005
@@ -1389,7 +1369,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-007] Consolidate story search and completion filters","Queue: 139
+"task","[AR-ST2-007] Consolidate story search and completion filters","Queue: 137
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-006
@@ -1398,7 +1378,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-008] Audit light dark and responsive template styling","Queue: 140
+"task","[AR-ST2-008] Audit light dark and responsive template styling","Queue: 138
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-007
@@ -1407,7 +1387,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-009] Replace brittle browser selectors with behavior contracts","Queue: 141
+"task","[AR-ST2-009] Replace brittle browser selectors with behavior contracts","Queue: 139
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-008
@@ -1417,7 +1397,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AR-ST2-010] GATE review every story UI and associated style file","Queue: 142
+"task","[AR-ST2-010] GATE review every story UI and associated style file","Queue: 140
 Master: 01-application-refactoring.md
 Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-009
@@ -1426,7 +1406,7 @@ Tasks:
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-MAT-001] Select and record authoritative material sources","Queue: 143
+"task","[DP-MAT-001] Select and record authoritative material sources","Queue: 141
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010
@@ -1435,7 +1415,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-002] Extract material identities and metadata","Queue: 144
+"task","[DP-MAT-002] Extract material identities and metadata","Queue: 142
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-001
@@ -1444,7 +1424,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-003] Extract material artwork and attribution references","Queue: 145
+"task","[DP-MAT-003] Extract material artwork and attribution references","Queue: 143
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-002
@@ -1453,7 +1433,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-004] Extract currency and experience material semantics","Queue: 146
+"task","[DP-MAT-004] Extract currency and experience material semantics","Queue: 144
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-003
@@ -1462,7 +1442,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-005] Extract acquisition source mappings","Queue: 147
+"task","[DP-MAT-005] Extract acquisition source mappings","Queue: 145
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-004
@@ -1472,7 +1452,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-006] Extract crafting and conversion recipes","Queue: 148
+"task","[DP-MAT-006] Extract crafting and conversion recipes","Queue: 146
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-005
@@ -1481,7 +1461,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-007] Extract availability and reset metadata","Queue: 149
+"task","[DP-MAT-007] Extract availability and reset metadata","Queue: 147
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-006
@@ -1490,7 +1470,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-008] Stage material additions and updates for review","Queue: 150
+"task","[DP-MAT-008] Stage material additions and updates for review","Queue: 148
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-007
@@ -1499,7 +1479,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-009] Test material parsing across supported layouts","Queue: 151
+"task","[DP-MAT-009] Test material parsing across supported layouts","Queue: 149
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-008
@@ -1508,7 +1488,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-MAT-010] GATE import materials without changing inventory counts","Queue: 152
+"task","[DP-MAT-010] GATE import materials without changing inventory counts","Queue: 150
 Master: 02-data-parser-expansion.md
 Phase: 02 - Materials data parsing
 After: DP-CON-010, AR-LNT-010, DP-MAT-009
@@ -1518,7 +1498,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-mat
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-MAT-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-INV-001] Verify current inventory workflows against acceptance criteria","Queue: 153
+"task","[AI-INV-001] Verify current inventory workflows against acceptance criteria","Queue: 151
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010
@@ -1528,7 +1508,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-002] Connect canonical parsed material definitions","Queue: 154
+"task","[AI-INV-002] Connect canonical parsed material definitions","Queue: 152
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-001
@@ -1537,7 +1517,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-003] Enforce personal quantity and shared catalog separation","Queue: 155
+"task","[AI-INV-003] Enforce personal quantity and shared catalog separation","Queue: 153
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-002
@@ -1547,7 +1527,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-004] Harden optimistic quantity writes and retry recovery","Queue: 156
+"task","[AI-INV-004] Harden optimistic quantity writes and retry recovery","Queue: 154
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-003
@@ -1556,7 +1536,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-005] Harden import preview and reset semantics","Queue: 157
+"task","[AI-INV-005] Harden import preview and reset semantics","Queue: 155
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-004
@@ -1565,7 +1545,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-006] Harden recipes and atomic crafting calculations","Queue: 158
+"task","[AI-INV-006] Harden recipes and atomic crafting calculations","Queue: 156
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-005
@@ -1574,7 +1554,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-007] Make requirements provenance and double-counting explicit","Queue: 159
+"task","[AI-INV-007] Make requirements provenance and double-counting explicit","Queue: 157
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-006
@@ -1584,7 +1564,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-008] Complete category rarity and item editor integration","Queue: 160
+"task","[AI-INV-008] Complete category rarity and item editor integration","Queue: 158
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-007
@@ -1593,7 +1573,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-009] Test large inventories accessibility and offline recovery","Queue: 161
+"task","[AI-INV-009] Test large inventories accessibility and offline recovery","Queue: 159
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-008
@@ -1602,7 +1582,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-INV-010] GATE sign off inventory end to end","Queue: 162
+"task","[AI-INV-010] GATE sign off inventory end to end","Queue: 160
 Master: 04-ai-feature-implementation.md
 Phase: 02 - Inventory management completion and hardening
 After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-009
@@ -1612,7 +1592,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-inv
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-INV-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-CRON-001] Validate the parser container on the actual NAS","Queue: 163
+"task","[GL-CRON-001] Validate the parser container on the actual NAS","Queue: 161
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010
@@ -1621,7 +1601,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-002] Validate headed browser requirements honestly","Queue: 164
+"task","[GL-CRON-002] Validate headed browser requirements honestly","Queue: 162
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-001
@@ -1631,7 +1611,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-003] Create one Monday scheduler for a two-month horizon","Queue: 165
+"task","[GL-CRON-003] Create one Monday scheduler for a two-month horizon","Queue: 163
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-002
@@ -1641,7 +1621,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-004] Prevent overlapping crawler and deployment runs","Queue: 166
+"task","[GL-CRON-004] Prevent overlapping crawler and deployment runs","Queue: 164
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-003
@@ -1650,7 +1630,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-005] Store secrets reports and browser state safely","Queue: 167
+"task","[GL-CRON-005] Store secrets reports and browser state safely","Queue: 165
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-004
@@ -1659,7 +1639,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-006] Handle partial source failures and protection pages","Queue: 168
+"task","[GL-CRON-006] Handle partial source failures and protection pages","Queue: 166
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-005
@@ -1669,7 +1649,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-006
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[GL-CRON-007] Add run health alerts and freshness checks","Queue: 169
+"task","[GL-CRON-007] Add run health alerts and freshness checks","Queue: 167
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-006
@@ -1678,7 +1658,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-008] Test replay retry and idempotence on NAS","Queue: 170
+"task","[GL-CRON-008] Test replay retry and idempotence on NAS","Queue: 168
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-007
@@ -1688,7 +1668,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-009] Document scheduler maintenance and source review","Queue: 171
+"task","[GL-CRON-009] Document scheduler maintenance and source review","Queue: 169
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-008
@@ -1697,7 +1677,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[GL-CRON-010] GATE observe scheduled runs and recovery evidence","Queue: 172
+"task","[GL-CRON-010] GATE observe scheduled runs and recovery evidence","Queue: 170
 Master: 03-go-live.md
 Phase: 05 - NAS crawler scheduling and operational reports
 After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-009
@@ -1706,7 +1686,7 @@ Tasks:
 Individual files: 03-go-live.md#files-gl-cron
 Machine-readable file list: file-modification-plan.json -> tasks -> GL-CRON-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-WPN-001] Map per-game weapon systems and terminology","Queue: 173
+"task","[DP-WPN-001] Map per-game weapon systems and terminology","Queue: 171
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010
@@ -1716,7 +1696,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-002] Extract weapon identity rarity and allowed types","Queue: 174
+"task","[DP-WPN-002] Extract weapon identity rarity and allowed types","Queue: 172
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-001
@@ -1725,7 +1705,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-003] Extract level promotion and enhancement limits","Queue: 175
+"task","[DP-WPN-003] Extract level promotion and enhancement limits","Queue: 173
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-002
@@ -1735,7 +1715,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-004] Extract base and scaling stats by level","Queue: 176
+"task","[DP-WPN-004] Extract base and scaling stats by level","Queue: 174
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-003
@@ -1745,7 +1725,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-005] Extract passive effects and enhancement descriptions","Queue: 177
+"task","[DP-WPN-005] Extract passive effects and enhancement descriptions","Queue: 175
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-004
@@ -1755,7 +1735,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-006] Extract upgrade material and currency costs","Queue: 178
+"task","[DP-WPN-006] Extract upgrade material and currency costs","Queue: 176
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-005
@@ -1764,7 +1744,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-007] Resolve weapon restrictions and character compatibility","Queue: 179
+"task","[DP-WPN-007] Resolve weapon restrictions and character compatibility","Queue: 177
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-006
@@ -1774,7 +1754,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-008] Review weapon diff and editor-override behavior","Queue: 180
+"task","[DP-WPN-008] Review weapon diff and editor-override behavior","Queue: 178
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-007
@@ -1783,7 +1763,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-009] Test weapon fixture and identity edge cases","Queue: 181
+"task","[DP-WPN-009] Test weapon fixture and identity edge cases","Queue: 179
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-008
@@ -1792,7 +1772,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-WPN-010] GATE import weapon definitions without personal side effects","Queue: 182
+"task","[DP-WPN-010] GATE import weapon definitions without personal side effects","Queue: 180
 Master: 02-data-parser-expansion.md
 Phase: 03 - Weapons data parsing
 After: DP-MAT-010, AR-LNT-010, DP-WPN-009
@@ -1802,7 +1782,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-wpn
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-WPN-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-EQP-001] Map equipment families and slot models per game","Queue: 183
+"task","[DP-EQP-001] Map equipment families and slot models per game","Queue: 181
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010
@@ -1811,7 +1791,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-002] Extract equipment and set identities","Queue: 184
+"task","[DP-EQP-002] Extract equipment and set identities","Queue: 182
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-001
@@ -1820,7 +1800,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-003] Extract set bonuses and effect text","Queue: 185
+"task","[DP-EQP-003] Extract set bonuses and effect text","Queue: 183
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-002
@@ -1829,7 +1809,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-004] Extract permitted main and substat pools","Queue: 186
+"task","[DP-EQP-004] Extract permitted main and substat pools","Queue: 184
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-003
@@ -1839,7 +1819,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-005] Extract equipment progression rules","Queue: 187
+"task","[DP-EQP-005] Extract equipment progression rules","Queue: 185
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-004
@@ -1848,7 +1828,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-006] Extract upgrade and salvage rules where verified","Queue: 188
+"task","[DP-EQP-006] Extract upgrade and salvage rules where verified","Queue: 186
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-005
@@ -1858,7 +1838,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-007] Extract equipment acquisition sources","Queue: 189
+"task","[DP-EQP-007] Extract equipment acquisition sources","Queue: 187
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-006
@@ -1867,7 +1847,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-008] Stage conflicting set and stat changes","Queue: 190
+"task","[DP-EQP-008] Stage conflicting set and stat changes","Queue: 188
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-007
@@ -1876,7 +1856,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-009] Test equipment source variants and missing tables","Queue: 191
+"task","[DP-EQP-009] Test equipment source variants and missing tables","Queue: 189
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-008
@@ -1885,7 +1865,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EQP-010] GATE import shared equipment only","Queue: 192
+"task","[DP-EQP-010] GATE import shared equipment only","Queue: 190
 Master: 02-data-parser-expansion.md
 Phase: 04 - Equipment data parsing
 After: DP-WPN-010, AR-LNT-010, DP-EQP-009
@@ -1894,7 +1874,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EQP-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-EQP-001] Define the no-new-UI equipment delivery boundary","Queue: 193
+"task","[AI-EQP-001] Define the no-new-UI equipment delivery boundary","Queue: 191
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010
@@ -1904,7 +1884,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-002] Unify weapon and equipment shared definition lookups","Queue: 194
+"task","[AI-EQP-002] Unify weapon and equipment shared definition lookups","Queue: 192
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-001
@@ -1913,7 +1893,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-003] Validate multiple owned copies and stable instance IDs","Queue: 195
+"task","[AI-EQP-003] Validate multiple owned copies and stable instance IDs","Queue: 193
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-002
@@ -1923,7 +1903,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-004] Enforce valid character slot assignments atomically","Queue: 196
+"task","[AI-EQP-004] Enforce valid character slot assignments atomically","Queue: 194
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-003
@@ -1933,7 +1913,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-005] Track current and target progression independently","Queue: 197
+"task","[AI-EQP-005] Track current and target progression independently","Queue: 195
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-004
@@ -1943,7 +1923,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-006] Compute upgrade costs from verified canonical recipes","Queue: 198
+"task","[AI-EQP-006] Compute upgrade costs from verified canonical recipes","Queue: 196
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-005
@@ -1953,7 +1933,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-007] Add idempotent upgrade application and concurrency checks","Queue: 199
+"task","[AI-EQP-007] Add idempotent upgrade application and concurrency checks","Queue: 197
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-006
@@ -1962,7 +1942,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-008] Migrate legacy equipment names without data loss","Queue: 200
+"task","[AI-EQP-008] Migrate legacy equipment names without data loss","Queue: 198
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-007
@@ -1971,7 +1951,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-EQP-009] Test account isolation transfer unequip and deletion constraints","Queue: 201
+"task","[AI-EQP-009] Test account isolation transfer unequip and deletion constraints","Queue: 199
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-008
@@ -1980,7 +1960,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-009
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-EQP-010] GATE publish the tracking service contract","Queue: 202
+"task","[AI-EQP-010] GATE publish the tracking service contract","Queue: 200
 Master: 04-ai-feature-implementation.md
 Phase: 03 - Weapons and equipment tracking: domain/API only
 After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-009
@@ -1990,7 +1970,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-eqp
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-EQP-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-CHR-001] Map shared character IDs to existing story references","Queue: 203
+"task","[DP-CHR-001] Map shared character IDs to existing story references","Queue: 201
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010
@@ -1999,7 +1979,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-002] Extract character name rarity and classification","Queue: 204
+"task","[DP-CHR-002] Extract character name rarity and classification","Queue: 202
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-001
@@ -2008,7 +1988,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-003] Extract character release version and date precision","Queue: 205
+"task","[DP-CHR-003] Extract character release version and date precision","Queue: 203
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-002
@@ -2017,7 +1997,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-004] Extract icon splash art and banner references","Queue: 206
+"task","[DP-CHR-004] Extract icon splash art and banner references","Queue: 204
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-003
@@ -2026,7 +2006,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-005] Extract skills and passive descriptions","Queue: 207
+"task","[DP-CHR-005] Extract skills and passive descriptions","Queue: 205
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-004
@@ -2035,7 +2015,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-006] Extract progression profiles and game-rule links","Queue: 208
+"task","[DP-CHR-006] Extract progression profiles and game-rule links","Queue: 206
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-005
@@ -2044,7 +2024,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-007] Extract character upgrade costs and unlock requirements","Queue: 209
+"task","[DP-CHR-007] Extract character upgrade costs and unlock requirements","Queue: 207
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-006
@@ -2054,7 +2034,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-008] Preserve resources and manually curated guide links","Queue: 210
+"task","[DP-CHR-008] Preserve resources and manually curated guide links","Queue: 208
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-007
@@ -2063,7 +2043,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-009] Test character variants aliases and incomplete pages","Queue: 211
+"task","[DP-CHR-009] Test character variants aliases and incomplete pages","Queue: 209
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-008
@@ -2072,7 +2052,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-CHR-010] GATE unify parsed characters across consumers","Queue: 212
+"task","[DP-CHR-010] GATE unify parsed characters across consumers","Queue: 210
 Master: 02-data-parser-expansion.md
 Phase: 05 - Character data parsing
 After: DP-EQP-010, AR-LNT-010, DP-CHR-009
@@ -2082,7 +2062,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-CHR-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-CHR-001] Verify the existing shared catalog and collection baseline","Queue: 213
+"task","[AI-CHR-001] Verify the existing shared catalog and collection baseline","Queue: 211
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010
@@ -2091,7 +2071,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-002] Connect parsed shared characters without duplicate story records","Queue: 214
+"task","[AI-CHR-002] Connect parsed shared characters without duplicate story records","Queue: 212
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-001
@@ -2100,7 +2080,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-003] Complete per-game attribute and progression validation","Queue: 215
+"task","[AI-CHR-003] Complete per-game attribute and progression validation","Queue: 213
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-002
@@ -2109,7 +2089,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-004] Harden collection add remove favorite and target semantics","Queue: 216
+"task","[AI-CHR-004] Harden collection add remove favorite and target semantics","Queue: 214
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-003
@@ -2118,7 +2098,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-005] Integrate domain equipment tracking into existing build state","Queue: 217
+"task","[AI-CHR-005] Integrate domain equipment tracking into existing build state","Queue: 215
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-004
@@ -2128,7 +2108,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-006] Keep shared editing and personal build saves separate","Queue: 218
+"task","[AI-CHR-006] Keep shared editing and personal build saves separate","Queue: 216
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-005
@@ -2138,7 +2118,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-007] Unify material cost and missing-data feedback","Queue: 219
+"task","[AI-CHR-007] Unify material cost and missing-data feedback","Queue: 217
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-006
@@ -2147,7 +2127,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-008] Harden details dialog accessibility drafts and performance","Queue: 220
+"task","[AI-CHR-008] Harden details dialog accessibility drafts and performance","Queue: 218
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-007
@@ -2156,7 +2136,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-009] Test existing saves rule changes and cross-account behavior","Queue: 221
+"task","[AI-CHR-009] Test existing saves rule changes and cross-account behavior","Queue: 219
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-008
@@ -2165,7 +2145,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-CHR-010] GATE accept character workflows on supported games","Queue: 222
+"task","[AI-CHR-010] GATE accept character workflows on supported games","Queue: 220
 Master: 04-ai-feature-implementation.md
 Phase: 04 - Character management completion
 After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-009
@@ -2174,7 +2154,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-chr
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-CHR-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-EVD-001] Inventory event details required by current consumers","Queue: 223
+"task","[DP-EVD-001] Inventory event details required by current consumers","Queue: 221
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010
@@ -2183,7 +2163,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-002] Extract event summaries artwork and source references","Queue: 224
+"task","[DP-EVD-002] Extract event summaries artwork and source references","Queue: 222
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-001
@@ -2192,7 +2172,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-003] Extract objectives stages and progression units","Queue: 225
+"task","[DP-EVD-003] Extract objectives stages and progression units","Queue: 223
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-002
@@ -2204,7 +2184,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-004] Extract access requirements and related quests","Queue: 226
+"task","[DP-EVD-004] Extract access requirements and related quests","Queue: 224
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-003
@@ -2214,7 +2194,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-005] Extract rewards and participation metadata where supported","Queue: 227
+"task","[DP-EVD-005] Extract rewards and participation metadata where supported","Queue: 225
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-004
@@ -2223,7 +2203,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-006] Separate announced unknown and withdrawn dates","Queue: 228
+"task","[DP-EVD-006] Separate announced unknown and withdrawn dates","Queue: 226
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-005
@@ -2233,7 +2213,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-007] Audit summoning banners and permanent modes per game","Queue: 229
+"task","[DP-EVD-007] Audit summoning banners and permanent modes per game","Queue: 227
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-006
@@ -2242,7 +2222,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-008] Fix documented dynamic-source layout gaps with fixtures","Queue: 230
+"task","[DP-EVD-008] Fix documented dynamic-source layout gaps with fixtures","Queue: 228
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-007
@@ -2251,7 +2231,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-009] Test deduplication of file links titles and repeated cycles","Queue: 231
+"task","[DP-EVD-009] Test deduplication of file links titles and repeated cycles","Queue: 229
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-008
@@ -2260,7 +2240,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-009
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-EVD-010] GATE validate two-month recurrence and dynamic coverage","Queue: 232
+"task","[DP-EVD-010] GATE validate two-month recurrence and dynamic coverage","Queue: 230
 Master: 02-data-parser-expansion.md
 Phase: 06 - Detailed events and recurring activities
 After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-009
@@ -2269,7 +2249,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-evd
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-EVD-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-TEAM-001] Verify existing team state editor and persistence","Queue: 233
+"task","[AI-TEAM-001] Verify existing team state editor and persistence","Queue: 231
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010
@@ -2278,7 +2258,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-002] Define game-specific team composition rules","Queue: 234
+"task","[AI-TEAM-002] Define game-specific team composition rules","Queue: 232
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-001
@@ -2287,7 +2267,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-003] Use canonical character references and owned status","Queue: 235
+"task","[AI-TEAM-003] Use canonical character references and owned status","Queue: 233
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-002
@@ -2297,7 +2277,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-004] Keep team plans independent of character ownership mutations","Queue: 236
+"task","[AI-TEAM-004] Keep team plans independent of character ownership mutations","Queue: 234
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-003
@@ -2306,7 +2286,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-005] Define build and equipment reference semantics","Queue: 237
+"task","[AI-TEAM-005] Define build and equipment reference semantics","Queue: 235
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-004
@@ -2316,7 +2296,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-006] Add team validation with actionable diagnostics","Queue: 238
+"task","[AI-TEAM-006] Add team validation with actionable diagnostics","Queue: 236
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-005
@@ -2325,7 +2305,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-007] Harden rename reorder duplicate and deletion behavior","Queue: 239
+"task","[AI-TEAM-007] Harden rename reorder duplicate and deletion behavior","Queue: 237
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-006
@@ -2334,7 +2314,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-008] Integrate team goals with planner requirements carefully","Queue: 240
+"task","[AI-TEAM-008] Integrate team goals with planner requirements carefully","Queue: 238
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-007
@@ -2343,7 +2323,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[AI-TEAM-009] Test account isolation rule changes and unsupported systems","Queue: 241
+"task","[AI-TEAM-009] Test account isolation rule changes and unsupported systems","Queue: 239
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-008
@@ -2352,7 +2332,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-009
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[AI-TEAM-010] GATE accept configurable team workflows","Queue: 242
+"task","[AI-TEAM-010] GATE accept configurable team workflows","Queue: 240
 Master: 04-ai-feature-implementation.md
 Phase: 05 - Team management completion
 After: AI-CHR-010, AR-LNT-010, AI-TEAM-009
@@ -2361,7 +2341,7 @@ Tasks:
 Individual files: 04-ai-feature-implementation.md#files-ai-team
 Machine-readable file list: file-modification-plan.json -> tasks -> AI-TEAM-010
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-DEL-001] Define content snapshot and delta identity","Queue: 243
+"task","[DP-DEL-001] Define content snapshot and delta identity","Queue: 241
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010
@@ -2373,7 +2353,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-002] Generate field-level additions updates and unchanged sets","Queue: 244
+"task","[DP-DEL-002] Generate field-level additions updates and unchanged sets","Queue: 242
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-001
@@ -2385,7 +2365,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-003] Represent missing source records as retirement candidates","Queue: 245
+"task","[DP-DEL-003] Represent missing source records as retirement candidates","Queue: 243
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-002
@@ -2397,7 +2377,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-004] Provide a review and apply workflow","Queue: 246
+"task","[DP-DEL-004] Provide a review and apply workflow","Queue: 244
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-003
@@ -2410,7 +2390,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-005] Preserve editor overrides and merge conflicts","Queue: 247
+"task","[DP-DEL-005] Preserve editor overrides and merge conflicts","Queue: 245
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-004
@@ -2420,7 +2400,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-005
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-006] Link patch changes to affected content and plans","Queue: 248
+"task","[DP-DEL-006] Link patch changes to affected content and plans","Queue: 246
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-005
@@ -2429,7 +2409,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
-"task","[DP-DEL-007] Store bounded delta history and rollback metadata","Queue: 249
+"task","[DP-DEL-007] Store bounded delta history and rollback metadata","Queue: 247
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-006
@@ -2438,7 +2418,7 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-007
 Record completion by stable ID in the master.","1","1","","","","","","",""
-"task","[DP-DEL-008] Add atomic or resumable import batches","Queue: 250
+"task","[DP-DEL-008] Add atomic or resumable import batches","Queue: 248
 Master: 02-data-parser-expansion.md
 Phase: 07 - Content deltas and safe publication
 After: DP-EVD-010, AR-LNT-010, DP-DEL-007
@@ -2450,3 +2430,21 @@ Tasks:
 Individual files: 02-data-parser-expansion.md#files-dp-del
 Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-008
 Record completion by stable ID in the master.","2","1","","","","","","",""
+"task","[DP-DEL-009] Test identical stale conflicting and interrupted deltas","Queue: 249
+Master: 02-data-parser-expansion.md
+Phase: 07 - Content deltas and safe publication
+After: DP-EVD-010, AR-LNT-010, DP-DEL-008
+Tasks:
+- Fixtures and disposable DB checks prove no-op reruns, revision failures and safe recovery without duplicate records.
+Individual files: 02-data-parser-expansion.md#files-dp-del
+Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-009
+Record completion by stable ID in the master.","2","1","","","","","","",""
+"task","[DP-DEL-010] GATE export a shared-data-only release package","Queue: 250
+Master: 02-data-parser-expansion.md
+Phase: 07 - Content deltas and safe publication
+After: DP-EVD-010, AR-LNT-010, DP-DEL-009
+Tasks:
+- A manifest, schema version, record counts and asset checksums can be consumed by NAS-to-remote publication without account collections.
+Individual files: 02-data-parser-expansion.md#files-dp-del
+Machine-readable file list: file-modification-plan.json -> tasks -> DP-DEL-010
+Record completion by stable ID in the master.","1","1","","","","","","",""

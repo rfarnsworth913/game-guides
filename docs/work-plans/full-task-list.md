@@ -1,6 +1,6 @@
 # Full task checklist
 
-Generated 2026-12-04. **320 tasks; 8 completed; 312 unfinished.**
+Generated 2026-12-06. **320 tasks; 10 completed; 310 unfinished.**
 
 This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.
 
@@ -85,7 +85,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - Review every listed Game Overview consumer.
   - Run relevant migration and compatibility tests.
   - Run project type checks.
-  - Record contract decisions in the consolidated type checklist.
+  - Record decisions in the type tracker and current implementation status.
 
 - [ ] **[AR-T02-001] Inventory every shared type and declaration export**
   - Sequence: 11. Priority: p1.
@@ -131,12 +131,12 @@ This is a generated view of all four masters in dependency order. Record complet
   - Sequence: 16. Priority: p1.
   - After: AR-T01-010, AR-T02-005.
   - Master and individual files: [02 - Data Types: shared content and account contracts](01-application-refactoring.md#files-ar-t02).
-  - Audit proposed events.type.ts against the active data-collections Event export.
+  - Review canonical events.type.ts, enum authority and current consumers.
   - Separate broad type, subtype, recurrence, availability and retention.
   - Specify definitions, occurrences, server reset clocks and personal assignments.
   - Define per-game classification labels and source mappings.
   - Reuse stable content groups and row IDs for event objectives.
-  - Plan a backed-up migration before replacing consumers.
+  - Preserve migration backups and read-only guest-progress recovery.
 
 - [ ] **[AR-T02-007] Normalize quest group route and completion contracts**
   - Sequence: 17. Priority: p1.
@@ -608,12 +608,14 @@ This is a generated view of all four masters in dependency order. Record complet
   - Human review and clean-checkout checks prove boundaries and recovery.
   - unresolved legacy debt remains as stable-ID tasks rather than disappearing from the plan.
 
-- [ ] **[AR-PAR-001] Record active sync versus legacy parser entry points**
+- [x] **[AR-PAR-001] Record active sync versus legacy parser entry points**
   - Sequence: 81. Priority: p2.
   - After: AR-T03-010, AR-LNT-010.
   - Master and individual files: [05 - Data Parsers: refactor the existing pipeline](01-application-refactoring.md#files-ar-par).
   - main.ts delegates to sync/runner.ts.
-  - legacy/parsers is a compatibility area and its remaining callers are listed before removal.
+  - Unused legacy/parsers has been removed.
+  - record the active adapters, fixture coverage and retained browser executable dependencies.
+  - Completion recorded: 2026-12-06. See the master for evidence.
 
 - [ ] **[AR-PAR-002] Centralize parser configuration and capability schemas**
   - Sequence: 82. Priority: p2.
@@ -661,12 +663,13 @@ This is a generated view of all four masters in dependency order. Record complet
   - Master and individual files: [05 - Data Parsers: refactor the existing pipeline](01-application-refactoring.md#files-ar-par).
   - Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
 
-- [ ] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
+- [x] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
   - Sequence: 89. Priority: p2.
   - After: AR-T03-010, AR-LNT-010, AR-PAR-008.
   - Master and individual files: [05 - Data Parsers: refactor the existing pipeline](01-application-refactoring.md#files-ar-par).
   - Each legacy file has a mapped replacement, fixture parity or explicit retirement reason.
   - remove unused dependencies only after reference checks.
+  - Completion recorded: 2026-12-06. See the master for evidence.
 
 - [ ] **[AR-PAR-010] GATE review every parser file and script**
   - Sequence: 90. Priority: p1.
@@ -679,7 +682,8 @@ This is a generated view of all four masters in dependency order. Record complet
   - Sequence: 91. Priority: p2.
   - After: AR-PAR-010, AR-LNT-010.
   - Master and individual files: [01 - Ingestion contracts and source capabilities](02-data-parser-expansion.md#files-dp-con).
-  - Source inspection records runner, profiles, version/events/recurrence commands and legacy separation.
+  - Source inspection records runner, profiles and canonical version/events/recurrence commands.
+  - Unused legacy parsers are removed.
   - historical live reports remain dated evidence, not current success claims.
   - Completion recorded: 2026-11-29. See the master for evidence.
 
@@ -797,10 +801,10 @@ This is a generated view of all four masters in dependency order. Record complet
   - Sequence: 108. Priority: p1.
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-007.
   - Master and individual files: [06 - Events Management](01-application-refactoring.md#files-ar-evt).
-  - Back up event definitions, occurrences and referenced progress before migration.
-  - Preserve canonical IDs, aliases and story links.
-  - Prune only eligible expired parser-managed occurrences after successful scans.
-  - Default to retaining definitions and history.
+  - Completed event migration commands are retired.
+  - Preserve backups, canonical IDs and read-only guest-progress aliases.
+  - Test current-cycle rollover and retain non-repeating definitions.
+  - do not recreate pruning of one-time events.
 
 - [ ] **[AR-EVT-009] Consolidate event tests and browser scenarios**
   - Sequence: 109. Priority: p2.

@@ -7,6 +7,7 @@ import { documents, sections } from './catalog.mjs';
 import { classify, generate, inventory, masterEdits, taskGraph } from './generate-plans.mjs';
 import { captureReferences, loadReferences, rehashReferences, referenceStore, referenceTarget, relocateMarkdown } from './reference-material.mjs';
 import { actionsFor } from './plan-details.mjs';
+import { declarationUsages, typeDeclarations } from './data-types.mjs';
 
 function sandbox(run) {
     const root=mkdtempSync(join(tmpdir(),'game-guides-plans-'));
@@ -15,6 +16,46 @@ function sandbox(run) {
 }
 const options=root=>({root,date:'2026-11-29'});
 const output=(root,name)=>join(root,'docs/work-plans',name);
+
+test('type tracker parses real declarations and preserves file review state',()=>sandbox(root=>{
+    const folder='projects/lib/types';
+    mkdirSync(join(root,folder),{recursive:true});
+    const source='// type Fake = string;\nexport type Actual<T> = { value: T };\ninterface Local { id: string }\nexport enum Mode { One }\nexport namespace Nested { export type Child = string; }\nfunction helper() { type Draft = number; }';
+    writeFileSync(join(root,folder,'example.type.ts'),source);
+    writeFileSync(join(root,folder,'index.ts'),'export type { Actual } from "./example.type";');
+    mkdirSync(join(root,'dist'),{recursive:true});
+    writeFileSync(join(root,'dist/generated.ts'),'type Ignored = string;');
+    const parsed=typeDeclarations('example.type.ts',source);
+    assert.deepEqual(parsed.declarations.map(item=>[item.name,item.kind,item.exported]),[
+        ['Actual','type',true],['Local','interface',false],['Mode','enum',true],['Nested.Child','type',true],['helper.Draft','type',false],
+    ]);
+    generate(options(root));
+    const trackerPath=output(root,'data-types-tracker.md');
+    let tracker=readFileSync(trackerPath,'utf8');
+    assert.match(tracker,/2 files; 5 declarations/);
+    assert.match(tracker,/export type \{ Actual \}/);
+    assert.doesNotMatch(tracker,/Ignored|Fake/);
+    assert.match(tracker,/## \[projects\/lib\/types\/example.type.ts\]/);
+    tracker=tracker.replace('- [ ] Reviewed this file.', '- [x] Reviewed this file.').replace('| ☐ | Actual |', '| ☑ | Actual |');
+    writeFileSync(trackerPath,tracker);
+    generate(options(root));
+    assert.match(readFileSync(trackerPath,'utf8'),/- \[x\] Reviewed this file\./);
+    assert.match(readFileSync(trackerPath,'utf8'),/\| ☑ \| Actual \|/);
+    assert.doesNotThrow(()=>generate({...options(root),check:true}));
+}));
+
+test('type usage counts resolve aliases and barrels while excluding import-only and same-name symbols',()=>sandbox(root=>{
+    const paths=['definitions.ts','barrel.ts','consumer.ts','other.ts'];
+    writeFileSync(join(root,paths[0]),'export type Used = string;\nexport interface Unused { id: string }\nexport enum Mode { One }');
+    writeFileSync(join(root,paths[1]),'export { Used as Renamed, Unused, Mode } from "./definitions";');
+    writeFileSync(join(root,paths[2]),'import { Renamed as Item, Unused, Mode } from "./barrel";\nconst value: Item = "value";\nconst selected = Mode.One;\n// Used Mode Unused\nconst label = "Unused";');
+    writeFileSync(join(root,paths[3]),'type Used = number;\nconst value: Used = 1;');
+    const counts=declarationUsages(root,paths);
+    assert.equal(counts.get('definitions.ts:1:Used'),1);
+    assert.equal(counts.get('definitions.ts:2:Unused'),0);
+    assert.equal(counts.get('definitions.ts:3:Mode'),1);
+    assert.equal(counts.get('other.ts:1:Used'),1);
+}));
 
 /** Parse RFC-style quoted CSV, including commas, escaped quotes and embedded line breaks. */
 function parseCsv(text) {

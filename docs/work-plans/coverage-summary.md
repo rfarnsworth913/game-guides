@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-12-04: 9018 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-12-06: 9610 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -8,13 +8,13 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 
 | Kind | Files |
 | --- | ---: |
-| asset-or-sidecar | 900 |
+| asset-or-sidecar | 1271 |
 | database-or-backup | 192 |
 | environment-contract | 2 |
-| generated-or-cache | 2868 |
-| maintained | 618 |
-| planning-output | 19 |
-| vcs-metadata | 4419 |
+| generated-or-cache | 2130 |
+| maintained | 624 |
+| planning-output | 23 |
+| vcs-metadata | 5368 |
 
 | Root | Files |
 | --- | ---: |
@@ -23,7 +23,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 4419 |
+| .git | 5368 |
 | .github | 6 |
 | .gitignore | 1 |
 | .node-version | 1 |
@@ -33,19 +33,19 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | angular.json | 1 |
 | backups | 85 |
 | coverage | 526 |
-| dist | 73 |
-| docs | 20 |
+| dist | 76 |
+| docs | 24 |
 | eslint.config.js | 1 |
 | package-lock.json | 1 |
 | package.json | 1 |
-| projects/common | 45 |
-| projects/data-parser | 58 |
+| projects/common | 54 |
+| projects/data-parser | 54 |
 | projects/database | 107 |
-| projects/guides-app | 1220 |
-| projects/lib | 53 |
-| projects/middleware | 112 |
-| tmp | 2223 |
-| tooling | 8 |
+| projects/guides-app | 1594 |
+| projects/lib | 54 |
+| projects/middleware | 106 |
+| tmp | 1482 |
+| tooling | 11 |
 | tsconfig.json | 1 |
 
 ## Changes under completed review owners

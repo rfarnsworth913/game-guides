@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-04 (America/New_York), checkout dev @ a0418d56eae0b67312423f9b85fb352e0b3ad535. **2/110 complete**; 88 tasks in the current combined active batch.
+Generated 2026-12-06 (America/New_York), checkout dev @ 6fc53db21e936e74114d0b099dbf8f9b602fce24. **4/110 complete**; 86 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -12,23 +12,27 @@ Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR
 
 Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
 
+See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
+
+See the [data types tracker](data-types-tracker.md) for declarations in each source file.
+
 ## Sequence and files
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
 | 01 - Data Types: Game Overview first | 1/10 | [35 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [77 paths](#files-ar-t02) |
-| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [70 paths](#files-ar-t03) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [79 paths](#files-ar-t02) |
+| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [79 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 1/10 | [22 paths](#files-ar-lnt) |
-| 05 - Data Parsers: refactor the existing pipeline | 0/10 | [63 paths](#files-ar-par) |
-| 06 - Events Management | 0/10 | [40 paths](#files-ar-evt) |
+| 05 - Data Parsers: refactor the existing pipeline | 2/10 | [67 paths](#files-ar-par) |
+| 06 - Events Management | 0/10 | [42 paths](#files-ar-evt) |
 | 07 - Games Management | 0/10 | [24 paths](#files-ar-gam) |
 | 08 - Story Guides: contracts and progression | 0/10 | [24 paths](#files-ar-st1) |
 | 09 - Story Guides: templates and editors | 0/10 | [81 paths](#files-ar-st2) |
-| 10 - Remaining runtime and UI | 0/10 | [298 paths](#files-ar-oth) |
-| 11 - Remaining files, tooling and operations | 0/10 | [131 paths](#files-ar-ops) |
+| 10 - Remaining runtime and UI | 0/10 | [301 paths](#files-ar-oth) |
+| 11 - Remaining files, tooling and operations | 0/10 | [128 paths](#files-ar-ops) |
 
-Repository coverage: **9018 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **9610 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -217,7 +221,7 @@ _Add evidence or decisions here._
     - Review every listed Game Overview consumer.
     - Run relevant migration and compatibility tests.
     - Run project type checks.
-    - Record contract decisions in the consolidated type checklist.
+    - Record decisions in the type tracker and current implementation status.
   - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-010 -->
 _Add evidence or decisions here._
@@ -226,9 +230,9 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (77)</summary>
+<details><summary>Individual files for AR-T02 (79)</summary>
 
-- [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
+- [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
 - [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Review exported declaration; update affected contracts.
 - [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts) — Review exported declaration; update affected contracts.
@@ -263,6 +267,7 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.models.ts) — Review exported declaration; update affected contracts.
 - [projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts) — Review exported declaration; update affected contracts.
 - [projects/guides-app/src/app/shared/components/select/select.models.ts](../../projects/guides-app/src/app/shared/components/select/select.models.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/constants/gear-sources.constants.ts](../../projects/lib/constants/gear-sources.constants.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/constants/story-page-sources.constants.ts](../../projects/lib/constants/story-page-sources.constants.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/constants/story-video-sources.constants.ts](../../projects/lib/constants/story-video-sources.constants.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Review exported declaration; update affected contracts.
@@ -278,13 +283,14 @@ _Add evidence or decisions here._
 - [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/data-file.type.ts](../../projects/lib/types/data-file.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) — Review exported declaration; update affected contracts.
-- [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/event-progress-migration.type.ts](../../projects/lib/types/event-progress-migration.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/farming-config.type.ts](../../projects/lib/types/farming-config.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/farming.type.ts](../../projects/lib/types/farming.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/game-image.type.ts](../../projects/lib/types/game-image.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/game-library.type.ts](../../projects/lib/types/game-library.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/gear-source.type.ts](../../projects/lib/types/gear-source.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/legacy-achievements.type.ts](../../projects/lib/types/legacy-achievements.type.ts) — Review exported declaration; update affected contracts.
@@ -378,12 +384,12 @@ _Add evidence or decisions here._
   - Priority: p1.
   - Active queue: 15.
   - Tasks:
-    - Audit proposed events.type.ts against the active data-collections Event export.
+    - Review canonical events.type.ts, enum authority and current consumers.
     - Separate broad type, subtype, recurrence, availability and retention.
     - Specify definitions, occurrences, server reset clocks and personal assignments.
     - Define per-game classification labels and source mappings.
     - Reuse stable content groups and row IDs for event objectives.
-    - Plan a backed-up migration before replacing consumers.
+    - Preserve migration backups and read-only guest-progress recovery.
   - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-006 -->
 _Add evidence or decisions here._
@@ -445,7 +451,7 @@ _Add evidence or decisions here._
 ### 03 - Data Types: location, constants and runtime boundaries
 
 <a id="files-ar-t03"></a>
-<details><summary>Individual files for AR-T03 (70)</summary>
+<details><summary>Individual files for AR-T03 (79)</summary>
 
 - [projects/common/achievements/achievements.ts](../../projects/common/achievements/achievements.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/legacy-achievements.ts](../../projects/common/achievements/legacy-achievements.ts) — Planned edit / compatibility check.
@@ -461,9 +467,17 @@ _Add evidence or decisions here._
 - [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-definition.ts](../../projects/common/events/event-definition.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-import.ts](../../projects/common/events/event-import.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-occurrence.ts](../../projects/common/events/event-occurrence.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress-migration.ts](../../projects/common/events/event-progress-migration.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
 - [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Planned edit / compatibility check.
@@ -487,6 +501,7 @@ _Add evidence or decisions here._
 - [projects/common/quests/world-quest.ts](../../projects/common/quests/world-quest.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-review-policy.ts](../../projects/common/quests/youtube-review-policy.ts) — Planned edit / compatibility check.
 - [projects/common/quests/youtube-video.ts](../../projects/common/quests/youtube-video.ts) — Planned edit / compatibility check.
+- [projects/common/testing/event-fixture.ts](../../projects/common/testing/event-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Planned edit / compatibility check.
 - [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
 - [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Planned edit / compatibility check.
@@ -495,7 +510,7 @@ _Add evidence or decisions here._
 - [projects/lib/constants/auth0-config.constants.ts](../../projects/lib/constants/auth0-config.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/date.constants.ts](../../projects/lib/constants/date.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/event-schedules.constants.ts](../../projects/lib/constants/event-schedules.constants.ts) — Planned edit / compatibility check.
-- [projects/lib/constants/events.constants.ts](../../projects/lib/constants/events.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/gear-sources.constants.ts](../../projects/lib/constants/gear-sources.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/image-category.constants.ts](../../projects/lib/constants/image-category.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/image-recommendations.constants.ts](../../projects/lib/constants/image-recommendations.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/index.ts](../../projects/lib/constants/index.ts) — Planned edit / compatibility check.
@@ -818,11 +833,19 @@ _Add evidence or decisions here._
 ### 05 - Data Parsers: refactor the existing pipeline
 
 <a id="files-ar-par"></a>
-<details><summary>Individual files for AR-PAR (63)</summary>
+<details><summary>Individual files for AR-PAR (67)</summary>
 
+- [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-definition.ts](../../projects/common/events/event-definition.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-import.ts](../../projects/common/events/event-import.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-occurrence.ts](../../projects/common/events/event-occurrence.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress-migration.ts](../../projects/common/events/event-progress-migration.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/genshin-impact.json](../../projects/data-parser/config/genshin-impact.json) — Planned edit / compatibility check.
@@ -833,15 +856,6 @@ _Add evidence or decisions here._
 - [projects/data-parser/config/zenless-zone-zero.json](../../projects/data-parser/config/zenless-zone-zero.json) — Planned edit / compatibility check.
 - [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile) — Planned edit / compatibility check.
 - [projects/data-parser/sources/collectibles.json](../../projects/data-parser/sources/collectibles.json) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/abstract-data-parser.spec.ts](../../projects/data-parser/src/legacy/parsers/abstract-data-parser.spec.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/abstract-data-parser.ts](../../projects/data-parser/src/legacy/parsers/abstract-data-parser.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/genshin-impact.spec.ts](../../projects/data-parser/src/legacy/parsers/genshin-impact.spec.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/genshin-impact.ts](../../projects/data-parser/src/legacy/parsers/genshin-impact.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/honkai-star-rail.spec.ts](../../projects/data-parser/src/legacy/parsers/honkai-star-rail.spec.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/honkai-star-rail.ts](../../projects/data-parser/src/legacy/parsers/honkai-star-rail.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/wuthering-waves.spec.ts](../../projects/data-parser/src/legacy/parsers/wuthering-waves.spec.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/parsers/wuthering-waves.ts](../../projects/data-parser/src/legacy/parsers/wuthering-waves.ts) — Planned edit / compatibility check.
-- [projects/data-parser/src/legacy/README.md](../../projects/data-parser/src/legacy/README.md) — Planned edit / compatibility check.
 - [projects/data-parser/src/main.ts](../../projects/data-parser/src/main.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/data-service.spec.ts](../../projects/data-parser/src/services/data-service.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/data-service.ts](../../projects/data-parser/src/services/data-service.ts) — Planned edit / compatibility check.
@@ -855,9 +869,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/event-dates.spec.ts](../../projects/data-parser/src/sync/event-dates.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/event-source.ts](../../projects/data-parser/src/sync/event-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/game-profiles.ts](../../projects/data-parser/src/sync/game-profiles.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/game-sync.ts](../../projects/data-parser/src/sync/game-sync.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/gear-icons.spec.ts](../../projects/data-parser/src/sync/gear-icons.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/gear-icons.ts](../../projects/data-parser/src/sync/gear-icons.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/gear-review.spec.ts](../../projects/data-parser/src/sync/gear-review.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/gear-review.ts](../../projects/data-parser/src/sync/gear-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
@@ -886,22 +905,24 @@ _Add evidence or decisions here._
 
 </details>
 
-- [ ] **[AR-PAR-001] Record active sync versus legacy parser entry points**
+- [x] **[AR-PAR-001] Record active sync versus legacy parser entry points**
   - After: AR-T03-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 74.
+  - Active queue: not in current batch.
   - Tasks:
     - main.ts delegates to sync/runner.ts.
-    - legacy/parsers is a compatibility area and its remaining callers are listed before removal.
+    - Unused legacy/parsers has been removed.
+    - record the active adapters, fixture coverage and retained browser executable dependencies.
   - Individual files: [AR-PAR file list](#files-ar-par).
+  - Completion recorded: 2026-12-06. See evidence/decisions below.
   <!-- notes:AR-PAR-001 -->
-_Add evidence or decisions here._
+2026-12-06: main.ts delegates to sync/runner.ts. Active adapters emit canonical Event definitions. The unused legacy parser directory was removed after reference checks.
   <!-- /notes:AR-PAR-001 -->
 
 - [ ] **[AR-PAR-002] Centralize parser configuration and capability schemas**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-001.
   - Priority: p2.
-  - Active queue: 75.
+  - Active queue: 74.
   - Tasks:
     - Every configuration file maps to a registered game, source list and declared supported capabilities.
     - unknown games fail explicitly.
@@ -913,7 +934,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-003] Separate browser acquisition from extraction**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-002.
   - Priority: p2.
-  - Active queue: 76.
+  - Active queue: 75.
   - Tasks:
     - Saved source documents can be parsed without network access and extraction functions return structured outcomes.
   - Individual files: [AR-PAR file list](#files-ar-par).
@@ -924,7 +945,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-004] Separate normalization reconciliation and persistence**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-003.
   - Priority: p2.
-  - Active queue: 77.
+  - Active queue: 76.
   - Tasks:
     - Adapters emit canonical candidates.
     - reconciliation produces a reviewable change set before import applies it.
@@ -936,7 +957,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-005] Unify version and release-date extraction**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-004.
   - Priority: p2.
-  - Active queue: 78.
+  - Active queue: 77.
   - Tasks:
     - Configured adapters preserve source meaning, region and precision.
     - absence is reported instead of substituting another version kind silently.
@@ -948,7 +969,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-006] Make recurring generation deterministic**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-005.
   - Priority: p2.
-  - Active queue: 79.
+  - Active queue: 78.
   - Tasks:
     - A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
   - Individual files: [AR-PAR file list](#files-ar-par).
@@ -959,7 +980,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-007] Protect catalog and personal data during imports**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-006.
   - Priority: p1.
-  - Active queue: 80.
+  - Active queue: 79.
   - Tasks:
     - Parser writes cannot modify personal progress, manually owned fields or unrelated shared features.
     - recurring retention is explicitly bounded.
@@ -971,7 +992,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-008] Make partial source coverage visible**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-007.
   - Priority: p2.
-  - Active queue: 81.
+  - Active queue: 80.
   - Tasks:
     - Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
   - Individual files: [AR-PAR file list](#files-ar-par).
@@ -979,22 +1000,23 @@ _Add evidence or decisions here._
 _Add evidence or decisions here._
   <!-- /notes:AR-PAR-008 -->
 
-- [ ] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
+- [x] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-008.
   - Priority: p2.
-  - Active queue: 82.
+  - Active queue: not in current batch.
   - Tasks:
     - Each legacy file has a mapped replacement, fixture parity or explicit retirement reason.
     - remove unused dependencies only after reference checks.
   - Individual files: [AR-PAR file list](#files-ar-par).
+  - Completion recorded: 2026-12-06. See evidence/decisions below.
   <!-- notes:AR-PAR-009 -->
-_Add evidence or decisions here._
+2026-12-06: Removed unused legacy parser implementations and tests. Kept Puppeteer because active browser executable discovery still imports it. Unit suites pass; canonical parser coverage remains active.
   <!-- /notes:AR-PAR-009 -->
 
 - [ ] **[AR-PAR-010] GATE review every parser file and script**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-009.
   - Priority: p1.
-  - Active queue: 83.
+  - Active queue: 81.
   - Tasks:
     - All assigned parser/config/Docker/test files are reviewed.
     - fixtures, type checks, parser browser checks and dry-run preservation tests pass.
@@ -1006,11 +1028,19 @@ _Add evidence or decisions here._
 ### 06 - Events Management
 
 <a id="files-ar-evt"></a>
-<details><summary>Individual files for AR-EVT (40)</summary>
+<details><summary>Individual files for AR-EVT (42)</summary>
 
+- [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-dates.ts](../../projects/common/events/event-dates.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-definition.ts](../../projects/common/events/event-definition.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-import.ts](../../projects/common/events/event-import.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-occurrence.ts](../../projects/common/events/event-occurrence.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-progress-migration.ts](../../projects/common/events/event-progress-migration.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-progress.ts](../../projects/common/events/event-progress.ts) — Planned edit / compatibility check.
+- [projects/common/events/event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
+- [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss) — Planned edit / compatibility check.
@@ -1032,29 +1062,23 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/event-schedules.constants.ts](../../projects/lib/constants/event-schedules.constants.ts) — Planned edit / compatibility check.
-- [projects/lib/constants/events.constants.ts](../../projects/lib/constants/events.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/event-schedule.type.ts](../../projects/lib/types/event-schedule.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-template.type.ts](../../projects/lib/types/story-template.type.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/event-story-migration.ts](../../projects/middleware/src/modules/events/event-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-import.test.ts](../../projects/middleware/src/modules/events/event-import.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-schedule-validation.test.ts](../../projects/middleware/src/modules/events/event-schedule-validation.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/events/event-story.test.ts](../../projects/middleware/src/modules/events/event-story.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/final-callback-reconciliation.test.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/final-callback-reconciliation.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/theater-cycle-reconciliation.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/zzz-event-reconciliation.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/linked-events.test.ts](../../projects/middleware/src/modules/events/linked-events.test.ts) — Planned edit / compatibility check.
 
 </details>
 
 - [ ] **[AR-EVT-001] Map event definitions occurrences and story references**
   - After: AR-PAR-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 93.
+  - Active queue: 91.
   - Tasks:
     - A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1065,7 +1089,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-002] Centralize date precision and server-day semantics**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-001.
   - Priority: p2.
-  - Active queue: 94.
+  - Active queue: 92.
   - Tasks:
     - Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates.
     - Document current 23:59 date-only display behavior.
@@ -1079,7 +1103,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-003] Unify event classification and source normalization**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-002.
   - Priority: p2.
-  - Active queue: 95.
+  - Active queue: 93.
   - Tasks:
     - Choose one canonical enum authority for stable classifications.
     - Map per-game and per-source labels without guessing unknown subtypes.
@@ -1093,7 +1117,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-004] Make balanced scheduling a shared pure service**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-003.
   - Priority: p2.
-  - Active queue: 96.
+  - Active queue: 94.
   - Tasks:
     - Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1104,7 +1128,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-005] Stabilize completion updates and conflict recovery**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-004.
   - Priority: p2.
-  - Active queue: 97.
+  - Active queue: 95.
   - Tasks:
     - Checking one item preserves other rows, schedule assignments and component identity.
     - concurrent account writes recover without retry loops.
@@ -1116,7 +1140,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-006] Normalize filter and calendar preference persistence**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-005.
   - Priority: p2.
-  - Active queue: 98.
+  - Active queue: 96.
   - Tasks:
     - Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1127,7 +1151,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-007] Separate event view models from account write models**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-006.
   - Priority: p2.
-  - Active queue: 99.
+  - Active queue: 97.
   - Tasks:
     - Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1138,12 +1162,12 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-008] Harden event reconciliation migrations**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-007.
   - Priority: p1.
-  - Active queue: 100.
+  - Active queue: 98.
   - Tasks:
-    - Back up event definitions, occurrences and referenced progress before migration.
-    - Preserve canonical IDs, aliases and story links.
-    - Prune only eligible expired parser-managed occurrences after successful scans.
-    - Default to retaining definitions and history.
+    - Completed event migration commands are retired.
+    - Preserve backups, canonical IDs and read-only guest-progress aliases.
+    - Test current-cycle rollover and retain non-repeating definitions.
+    - do not recreate pruning of one-time events.
   - Individual files: [AR-EVT file list](#files-ar-evt).
   <!-- notes:AR-EVT-008 -->
 _Add evidence or decisions here._
@@ -1152,7 +1176,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-009] Consolidate event tests and browser scenarios**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-008.
   - Priority: p2.
-  - Active queue: 101.
+  - Active queue: 99.
   - Tasks:
     - Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1163,7 +1187,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-010] GATE review every events-management file**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-009.
   - Priority: p1.
-  - Active queue: 102.
+  - Active queue: 100.
   - Tasks:
     - All assigned shared/backend/frontend event files have owners and evidence.
     - current regression suites and calendar browser checks pass.
@@ -1207,7 +1231,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-001] Consolidate game registry and configuration adapters**
   - After: AR-EVT-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 113.
+  - Active queue: 111.
   - Tasks:
     - Game creation/update/read paths use the canonical contracts while retaining stable gameId and old document compatibility.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1218,7 +1242,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-002] Audit editor-only publication configuration**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-001.
   - Priority: p2.
-  - Active queue: 114.
+  - Active queue: 112.
   - Tasks:
     - Editors control game/feature visibility.
     - shared data remains public as intended and route visibility is not mistaken for data confidentiality.
@@ -1230,7 +1254,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-003] Separate personal library state from shared game state**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-002.
   - Priority: p2.
-  - Active queue: 115.
+  - Active queue: 113.
   - Tasks:
     - Pins, favorites, collections, recently visited and last progression position update only their owning account records.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1241,7 +1265,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-004] Unify feature-aware navigation and route guards**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-003.
   - Priority: p2.
-  - Active queue: 116.
+  - Active queue: 114.
   - Tasks:
     - Enabled visible features consistently determine sidebar links, library shortcuts, dashboard sections and unsupported-route behavior.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1252,7 +1276,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-005] Remove duplicate game metadata projections**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-004.
   - Priority: p2.
-  - Active queue: 117.
+  - Active queue: 115.
   - Tasks:
     - Names, genres, icon, banner and highlight colors resolve from one registry through explicit read models.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1263,7 +1287,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-006] Refactor game editor validation and upload save boundaries**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-005.
   - Priority: p2.
-  - Active queue: 118.
+  - Active queue: 116.
   - Tasks:
     - Create/edit, deferred media, fixed-height tabs and retry/cancel behavior remain consistent and tested.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1274,7 +1298,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-007] Serialize personal library saves across tabs**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-006.
   - Priority: p2.
-  - Active queue: 119.
+  - Active queue: 117.
   - Tasks:
     - Visits and preferences merge by intent and revision.
     - repeated 409 writes and stale full-snapshot overwrites are prevented.
@@ -1286,7 +1310,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-008] Audit game lifecycle reference preservation**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-007.
   - Priority: p2.
-  - Active queue: 120.
+  - Active queue: 118.
   - Tasks:
     - Removing or disabling a game/feature has documented reversible behavior for catalogs, images, favorites and personal progress.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1297,7 +1321,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-009] Align game collection list search and sorting models**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-008.
   - Priority: p2.
-  - Active queue: 121.
+  - Active queue: 119.
   - Tasks:
     - Shared selectors, alpha ordering, accessible keyboard switching and bounded recent lists use one tested navigation contract.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1308,7 +1332,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-010] GATE review every game-management consumer**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-009.
   - Priority: p1.
-  - Active queue: 122.
+  - Active queue: 120.
   - Tasks:
     - Assigned game registry, navigation, manager, library and persistence files have passing account-isolation and feature-visibility evidence.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1351,7 +1375,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-001] Map canonical content and story placement identities**
   - After: AR-GAM-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 123.
+  - Active queue: 121.
   - Tasks:
     - Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1362,7 +1386,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-002] Consolidate template-to-domain adapters**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-001.
   - Priority: p2.
-  - Active queue: 124.
+  - Active queue: 122.
   - Tasks:
     - Main, character, world, patch, lore, event, endgame and divider templates project shared contracts without duplicating editable records.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1373,7 +1397,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-003] Centralize completion totals and eligibility**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-002.
   - Priority: p2.
-  - Active queue: 125.
+  - Active queue: 123.
   - Tasks:
     - Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1384,7 +1408,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-004] Make requirements lookup use canonical references**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-003.
   - Priority: p2.
-  - Active queue: 126.
+  - Active queue: 124.
   - Tasks:
     - Main quest/group headers and individual quests are searchable by title.
     - unresolved IDs preserve readable fallback text.
@@ -1396,7 +1420,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-005] Specify branching route rules and reversibility**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-004.
   - Priority: p2.
-  - Active queue: 127.
+  - Active queue: 125.
   - Tasks:
     - Header/route metadata, any/all rules, optional objectives and disabling tracking preserve saved history and traditional defaults.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1407,7 +1431,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-006] Isolate template conversion and preserved-content logic**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-005.
   - Priority: p2.
-  - Active queue: 128.
+  - Active queue: 126.
   - Tasks:
     - Switching and undoing templates preserve incompatible fields deliberately.
     - explicit removals stay removed after repeated save/reload.
@@ -1419,7 +1443,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-007] Unify character and event reference editing**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-006.
   - Priority: p2.
-  - Active queue: 129.
+  - Active queue: 127.
   - Tasks:
     - Editing a referenced shared record updates the canonical definition while placement order and account completion remain independent.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1430,7 +1454,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-008] Remove obsolete sub-quest and split-note behavior safely**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-007.
   - Priority: p2.
-  - Active queue: 130.
+  - Active queue: 128.
   - Tasks:
     - Legacy fields are inventoried and adapted.
     - removal follows fixtures and backups rather than dropping historical data.
@@ -1442,7 +1466,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-009] Validate catalog reference graphs on the server**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-008.
   - Priority: p2.
-  - Active queue: 131.
+  - Active queue: 129.
   - Tasks:
     - Cross-game links, missing targets and invalid requirement cycles are reported without inventing access conditions.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1453,7 +1477,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-010] GATE close story contract and progression migration**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-009.
   - Priority: p1.
-  - Active queue: 132.
+  - Active queue: 130.
   - Tasks:
     - Every assigned shared story/validator/migration file is reviewed and old/new fixture totals, IDs and completion histories agree.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1553,7 +1577,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-001] Split the oversized story editor by responsibility**
   - After: AR-ST1-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 133.
+  - Active queue: 131.
   - Tasks:
     - Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1564,7 +1588,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-002] Share content row and header presentation consistently**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-001.
   - Priority: p2.
-  - Active queue: 134.
+  - Active queue: 132.
   - Tasks:
     - Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1575,7 +1599,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-003] Keep shared selector configuration centralized**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-002.
   - Priority: p2.
-  - Active queue: 135.
+  - Active queue: 133.
   - Tasks:
     - Image and dropdown presets replace local variants.
     - pending uploads survive panel switches and failed saves.
@@ -1587,7 +1611,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-004] Make navigation reflect page order and hash links**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-003.
   - Priority: p2.
-  - Active queue: 136.
+  - Active queue: 134.
   - Tasks:
     - Top-level patch/main quests and ordered secondary content support right-click/new-window links and no empty expand controls.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1598,7 +1622,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-005] Stabilize scroll position and active-section detection**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-004.
   - Priority: p2.
-  - Active queue: 137.
+  - Active queue: 135.
   - Tasks:
     - Viewport-based highlighting and drag/drop centering coexist with collapsed navigation and the compact header.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1609,7 +1633,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-006] Preserve DOM identity during completion saves**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-005.
   - Priority: p2.
-  - Active queue: 138.
+  - Active queue: 136.
   - Tasks:
     - Stable keys and targeted state updates prevent unrelated header/row flicker across templates and routes.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1620,7 +1644,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-007] Consolidate story search and completion filters**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-006.
   - Priority: p2.
-  - Active queue: 139.
+  - Active queue: 137.
   - Tasks:
     - Current-game search, incomplete-only rules, suggestions and keyboard handling preserve the same eligibility model.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1631,7 +1655,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-008] Audit light dark and responsive template styling**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-007.
   - Priority: p2.
-  - Active queue: 140.
+  - Active queue: 138.
   - Tasks:
     - Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1642,7 +1666,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-009] Replace brittle browser selectors with behavior contracts**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-008.
   - Priority: p2.
-  - Active queue: 141.
+  - Active queue: 139.
   - Tasks:
     - E2E scenarios use accessible names or stable test hooks.
     - visual assertions target meaningful layout behavior.
@@ -1654,7 +1678,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-010] GATE review every story UI and associated style file**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-009.
   - Priority: p1.
-  - Active queue: 142.
+  - Active queue: 140.
   - Tasks:
     - All assigned template/component/spec/style files pass legacy-save, keyboard, mobile, cancellation and completion regression scenarios.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1665,7 +1689,7 @@ _Add evidence or decisions here._
 ### 10 - Remaining runtime and UI
 
 <a id="files-ar-oth"></a>
-<details><summary>Individual files for AR-OTH (298)</summary>
+<details><summary>Individual files for AR-OTH (301)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -1695,12 +1719,14 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/core/state/game-registry.store.spec.ts](../../projects/guides-app/src/app/core/state/game-registry.store.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/game-switcher-control.spec.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/game-switcher-control.ts](../../projects/guides-app/src/app/core/state/game-switcher-control.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/linked-events.spec.ts](../../projects/guides-app/src/app/core/state/linked-events.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/merge-updates.ts](../../projects/guides-app/src/app/core/state/merge-updates.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/account-progress-client.ts](../../projects/guides-app/src/app/core/state/services/account-progress-client.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/character-edits.ts](../../projects/guides-app/src/app/core/state/services/character-edits.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/game-library-merge.ts](../../projects/guides-app/src/app/core/state/services/game-library-merge.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/services/guest-progress-storage-migration.spec.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage-migration.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/state/services/inventory-edits.ts](../../projects/guides-app/src/app/core/state/services/inventory-edits.ts) — Planned edit / compatibility check.
@@ -1930,6 +1956,7 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/layouts/main-layout/event-schedule-editor.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/event-schedule-editor.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/layouts/main-layout/workspace.html](../../projects/guides-app/src/app/layouts/main-layout/workspace.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/layouts/main-layout/workspace.scss](../../projects/guides-app/src/app/layouts/main-layout/workspace.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/layouts/main-layout/workspace.ts](../../projects/guides-app/src/app/layouts/main-layout/workspace.ts) — Planned edit / compatibility check.
@@ -2083,7 +2110,7 @@ _Add evidence or decisions here._
 ### 11 - Remaining files, tooling and operations
 
 <a id="files-ar-ops"></a>
-<details><summary>Individual files for AR-OPS (131)</summary>
+<details><summary>Individual files for AR-OPS (128)</summary>
 
 - [.env.example](../../.env.example) — Review contract only.
 - [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
@@ -2104,12 +2131,9 @@ _Add evidence or decisions here._
 - [projects/middleware/scripts/migrate.ts](../../projects/middleware/scripts/migrate.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/achievement-migration.ts](../../projects/middleware/scripts/migrations/achievement-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) — Planned edit / compatibility check.
-- [projects/middleware/scripts/migrations/event-story-migration.ts](../../projects/middleware/scripts/migrations/event-story-migration.ts) — Planned edit / compatibility check.
-- [projects/middleware/scripts/migrations/final-callback-reconciliation.ts](../../projects/middleware/scripts/migrations/final-callback-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/event-schedule-audit.ts](../../projects/middleware/scripts/migrations/event-schedule-audit.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) — Planned edit / compatibility check.
-- [projects/middleware/scripts/migrations/theater-cycle-reconciliation.ts](../../projects/middleware/scripts/migrations/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
-- [projects/middleware/scripts/migrations/zzz-event-reconciliation.ts](../../projects/middleware/scripts/migrations/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/stack-smoke.mjs](../../projects/middleware/scripts/stack-smoke.mjs) — Planned edit / compatibility check.
 - [projects/middleware/scripts/start.mjs](../../projects/middleware/scripts/start.mjs) — Planned edit / compatibility check.
 - [projects/middleware/scripts/test.mjs](../../projects/middleware/scripts/test.mjs) — Planned edit / compatibility check.
@@ -2145,6 +2169,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/content-review/content-review.repository.ts](../../projects/middleware/src/modules/content-review/content-review.repository.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/content-review/content-review.routes.ts](../../projects/middleware/src/modules/content-review/content-review.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/content-review/content-review.test.ts](../../projects/middleware/src/modules/content-review/content-review.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/content-review/event-classification-review.ts](../../projects/middleware/src/modules/content-review/event-classification-review.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/dashboard/dashboard.routes.ts](../../projects/middleware/src/modules/dashboard/dashboard.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Planned edit / compatibility check.
@@ -2163,14 +2188,10 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/event-story-migration.ts](../../projects/middleware/src/modules/events/event-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-import.test.ts](../../projects/middleware/src/modules/events/event-import.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/event-schedule-validation.test.ts](../../projects/middleware/src/modules/events/event-schedule-validation.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/events/event-story.test.ts](../../projects/middleware/src/modules/events/event-story.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/final-callback-reconciliation.test.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/final-callback-reconciliation.ts](../../projects/middleware/src/modules/events/final-callback-reconciliation.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/theater-cycle-reconciliation.ts](../../projects/middleware/src/modules/events/theater-cycle-reconciliation.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/events/zzz-event-reconciliation.ts](../../projects/middleware/src/modules/events/zzz-event-reconciliation.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/events/linked-events.test.ts](../../projects/middleware/src/modules/events/linked-events.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/farming/farming.test.ts](../../projects/middleware/src/modules/farming/farming.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/game-library/game-library.repository.ts](../../projects/middleware/src/modules/game-library/game-library.repository.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/game-library/game-library.routes.ts](../../projects/middleware/src/modules/game-library/game-library.routes.ts) — Planned edit / compatibility check.
@@ -2210,11 +2231,14 @@ _Add evidence or decisions here._
 - [tooling/eslint/project-boundaries.mjs](../../tooling/eslint/project-boundaries.mjs) — Planned edit / compatibility check.
 - [tooling/eslint/project-boundaries.test.mjs](../../tooling/eslint/project-boundaries.test.mjs) — Planned edit / compatibility check.
 - [tooling/planning/catalog.mjs](../../tooling/planning/catalog.mjs) — Planned edit / compatibility check.
+- [tooling/planning/current-state.json](../../tooling/planning/current-state.json) — Planned edit / compatibility check.
+- [tooling/planning/data-types.mjs](../../tooling/planning/data-types.mjs) — Planned edit / compatibility check.
 - [tooling/planning/generate-plans.mjs](../../tooling/planning/generate-plans.mjs) — Planned edit / compatibility check.
 - [tooling/planning/generate-plans.test.mjs](../../tooling/planning/generate-plans.test.mjs) — Planned edit / compatibility check.
 - [tooling/planning/plan-details.mjs](../../tooling/planning/plan-details.mjs) — Planned edit / compatibility check.
 - [tooling/planning/reference-material.json](../../tooling/planning/reference-material.json) — Planned edit / compatibility check.
 - [tooling/planning/reference-material.mjs](../../tooling/planning/reference-material.mjs) — Planned edit / compatibility check.
+- [tooling/README.md](../../tooling/README.md) — Planned edit / compatibility check.
 - [tsconfig.json](../../tsconfig.json) — Planned edit / compatibility check.
 
 </details>
@@ -2342,10 +2366,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-04; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-04; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-04; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-04; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-06; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-06; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-06; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-06; recheck before implementation).
 
 <!-- reference-material:start -->
 

@@ -1,6 +1,6 @@
 # Planning policy and accepted baseline
 
-Updated 2026-12-04. Checkout: dev @ a0418d56eae0b67312423f9b85fb352e0b3ad535.
+Updated 2026-12-06. Checkout: dev @ 6fc53db21e936e74114d0b099dbf8f9b602fce24.
 
 ## Execution order
 
@@ -28,10 +28,10 @@ All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010.
 | ai | 53acebd | origin/ai | [behind 13] |
 | ai-test | 53acebd | origin/ai-test | - |
 | backup/ai-before-pipeline-20261019 | 53acebd | origin/ai-test | - |
-| backup/dev-before-pipeline-20261019 | bbba64e | origin/dev | [behind 124] |
+| backup/dev-before-pipeline-20261019 | bbba64e | origin/dev | [behind 126] |
 | backup/main-before-pipeline-20261019 | 737a0a1 | origin/main | [behind 114] |
 | delta-manager | e5b5370 | origin/delta-manager | - |
-| dev | a0418d5 | origin/dev | - |
+| dev | 6fc53db | origin/dev | - |
 | main | b7e49bf | origin/main | [ahead 7] |
 | master | 9070581 | origin/master | - |
 | setup/ci-review | c93e9a3 | origin/setup/ci-review | [gone] |
@@ -50,7 +50,7 @@ All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010.
 | origin/dependabot/npm_and_yarn/rxjs-7.8.2 | db16ca5 | - | - |
 | origin/dependabot/npm_and_yarn/vitest-42f2e69636 | 78fcec0 | - | - |
 | origin/dependabot/npm_and_yarn/vitest-a1640b2dbb | 745ae4c | - | - |
-| origin/dev | a0418d5 | - | - |
+| origin/dev | 6fc53db | - | - |
 | origin/main | d20adb6 | - | - |
 | origin/master | 9070581 | - | - |
 

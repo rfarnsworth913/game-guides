@@ -25,13 +25,13 @@ const typeActions = {
     'AR-T01-007': ['Keep version identifiers as strings.', 'Test 1.0, 1.10 and named versions.', 'Preserve unknown release dates without inventing a value.'],
     'AR-T01-008': ['Specify old-to-new field mappings.', 'Create dry-run and rollback fixtures.', 'Preserve game IDs, content IDs and personal progress.', 'Require a verified backup before applying real data changes.'],
     'AR-T01-009': ['Align runtime validation with the agreed types.', 'Reject invalid feature keys and visibility values.', 'Round-trip persistence and API payloads.'],
-    'AR-T01-010': ['Review every listed Game Overview consumer.', 'Run relevant migration and compatibility tests.', 'Run project type checks.', 'Record contract decisions in the consolidated type checklist.'],
+    'AR-T01-010': ['Review every listed Game Overview consumer.', 'Run relevant migration and compatibility tests.', 'Run project type checks.', 'Record decisions in the type tracker and current implementation status.'],
     'AR-T02-001': ['List exported declarations in every type file.', 'Record consumers and supporting validators.', 'Identify duplicate names and mixed responsibilities.'],
     'AR-T02-002': ['Separate shared definitions from account instances.', 'Document the owner of every stored field.', 'Test that shared imports cannot overwrite personal state.'],
     'AR-T02-003': ['Define material identities, quantities and categories.', 'Separate catalog definitions from owned counts.', 'Document any temporary Entry adapters.'],
     'AR-T02-004': ['Reuse existing equipment definitions and owned-copy IDs.', 'Separate weapon definitions from equipped instances.', 'Express game-specific slot and progression rules.'],
     'AR-T02-005': ['Separate shared character definitions from personal builds.', 'Define artwork, skills and attribute contracts.', 'Preserve story and planner character references.'],
-    'AR-T02-006': ['Audit proposed events.type.ts against the active data-collections Event export.', 'Separate broad type, subtype, recurrence, availability and retention.', 'Specify definitions, occurrences, server reset clocks and personal assignments.', 'Define per-game classification labels and source mappings.', 'Reuse stable content groups and row IDs for event objectives.', 'Plan a backed-up migration before replacing consumers.'],
+    'AR-T02-006': ['Review canonical events.type.ts, enum authority and current consumers.', 'Separate broad type, subtype, recurrence, availability and retention.', 'Specify definitions, occurrences, server reset clocks and personal assignments.', 'Define per-game classification labels and source mappings.', 'Reuse stable content groups and row IDs for event objectives.', 'Preserve migration backups and read-only guest-progress recovery.'],
     'AR-T02-007': ['Define row, header and route identities.', 'Define requirements and progression roles.', 'Preserve stored completion keys through adapters.'],
     'AR-T02-008': ['Separate team definitions, plans and farming projections.', 'Identify editable account goals.', 'Keep calculated shortages out of authoritative inventory counts.'],
     'AR-T02-009': ['Define revision fields on write requests.', 'Define recoverable conflict responses.', 'Keep ownership authority on the server.'],
@@ -64,6 +64,10 @@ export function phaseFileLists(root, sections, files, references) {
         const paths=new Map();
         const add=(path,role)=>paths.set(path,{path,role,exists:existsSync(resolve(root,path))});
         for(const scope of phase.scopes) {
+            if (scope.startsWith('docs/work-plans/') && files.some(file => file.path === scope && file.kind === 'planning-output')) {
+                paths.set(scope, { path: scope, role: 'Review generated tracker', exists: true });
+                continue;
+            }
             const replacement=referenceTarget(scope,references);
             if(replacement){add('docs/work-plans/'+replacement.split('#')[0],'Regenerate reference chapter');continue;}
             if(scope.startsWith('../')){add(scope,'Update shared package');continue;}

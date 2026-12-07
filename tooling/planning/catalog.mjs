@@ -31,17 +31,17 @@ Specify revision and schema version meanings | Configuration revision, content r
 Keep game version values as strings | Tests preserve 1.0, 1.10, named updates and unavailable release dates without numeric coercion or invented values.
 Design a reversible game-document migration | A dry-run report, backup manifest, identifier map, rollback path and idempotence test cover old/new representations before any real database write.
 Align game document runtime validation and serialization | Validators reject malformed feature keys, IDs and visibility; persistence and API fixtures round-trip the same typed document.
-GATE review every Game Overview contract consumer | All assigned file-coverage rows are reviewed, generated types compile, migration fixtures pass and application-type-checklist.md records evidence for the agreed contracts.
+GATE review every Game Overview contract consumer | All assigned file-coverage rows are reviewed, generated types compile, migration fixtures pass and data-types-tracker.md records review status for the agreed contracts.
 `,[1]);
 
 section('application','AR-T02','02 - Data Types: shared content and account contracts',20,
-    ['projects/lib/types','projects/lib/enums','projects/common/player','docs/application-type-checklist.md'],['AR-T01-010'],`
+    ['projects/lib/types','projects/lib/enums','projects/common/player','docs/work-plans/data-types-tracker.md'],['AR-T01-010'],`
 Inventory every shared type and declaration export | The type checklist lists every type file and exported declaration, its owner, supporting constants/validators and known consumers.
 Split shared definitions from personal instances | Character, equipment, inventory, team, plan and event contracts identify public shared fields versus account-owned values and prohibit mixed-owner persistence.
 Name canonical material and inventory contracts | Stable material definitions, quantities, currencies, categories and recipes have explicit types; legacy Entry projections are documented as adapters.
 Name weapon and equipment definition and instance contracts | Shared weapon/equipment types reuse existing EquipmentDefinition and owned-copy identities while allowing game-specific progression rules.
 Normalize character definition and collection contracts | Shared identity, attributes, artwork and skills are distinct from ownership, current/target progression and equipment assignments.
-Normalize event definition and occurrence contracts | Separate broad type, configurable subtype, recurrence, availability and retention. Distinguish shared definitions, cycles, reset clocks and personal assignments. Replace the legacy barrel-exported Event through a reversible adapter. Reuse canonical content groups and rows.
+Normalize event definition and occurrence contracts | Separate broad type, configurable subtype, recurrence, availability and retention. Distinguish shared definitions, cycles, reset clocks and personal assignments. Canonical Event migration is implemented. Review remaining classification mappings and guest-progress recovery without reintroducing flat event adapters. Reuse canonical content groups and rows.
 Normalize quest group route and completion contracts | Row, header and route IDs, requirements, progression roles and optional completion fields retain existing saved identifiers.
 Normalize team plan farming and dashboard contracts | Each model explicitly distinguishes editable data, account goals and derived projections; computed shortages/progress are not new authoritative quantities.
 Validate account revision and conflict response contracts | Request/response types include revision semantics and recoverable conflicts without accepting user-supplied ownership as authority.
@@ -64,7 +64,7 @@ GATE close the declaration and constants pass | All assigned declaration/constan
 
 section('application','AR-PAR','04 - Data Parsers: refactor the existing pipeline',50,
     ['projects/data-parser','projects/common/events','projects/lib/types/data-file.type.ts','projects/lib/types/data-collections.type.ts'],['AR-T03-010'],`
-Record active sync versus legacy parser entry points | main.ts delegates to sync/runner.ts; legacy/parsers is a compatibility area and its remaining callers are listed before removal.
+Record active sync versus legacy parser entry points | main.ts delegates to sync/runner.ts. Unused legacy/parsers has been removed; record the active adapters, fixture coverage and retained browser executable dependencies.
 Centralize parser configuration and capability schemas | Every configuration file maps to a registered game, source list and declared supported capabilities; unknown games fail explicitly.
 Separate browser acquisition from extraction | Saved source documents can be parsed without network access and extraction functions return structured outcomes.
 Separate normalization reconciliation and persistence | Adapters emit canonical candidates; reconciliation produces a reviewable change set before import applies it.
@@ -77,7 +77,7 @@ GATE review every parser file and script | All assigned parser/config/Docker/tes
 `);
 
 section('application','AR-EVT','05 - Events Management',60,
-    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/events.constants.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/lib/types/event-schedule.type.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
+    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
 Map event definitions occurrences and story references | A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
 Centralize date precision and server-day semantics | Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates. Document current 23:59 date-only display behavior. Test DST, server offsets and inclusive boundaries. Renaming EventSchedule must preserve serialized metadata.
 Unify event classification and source normalization | Choose one canonical enum authority for stable classifications. Map per-game and per-source labels without guessing unknown subtypes. Keep recurrence and deletion policy independent. Preserve ZZZ aliases and distinct event occurrences.
@@ -85,7 +85,7 @@ Make balanced scheduling a shared pure service | Dashboard and calendar use the 
 Stabilize completion updates and conflict recovery | Checking one item preserves other rows, schedule assignments and component identity; concurrent account writes recover without retry loops.
 Normalize filter and calendar preference persistence | Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
 Separate event view models from account write models | Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
-Harden event reconciliation migrations | Back up event definitions, occurrences and referenced progress before migration. Preserve canonical IDs, aliases and story links. Prune only eligible expired parser-managed occurrences after successful scans. Default to retaining definitions and history.
+Harden event reconciliation migrations | Completed event migration commands are retired. Preserve backups, canonical IDs and read-only guest-progress aliases. Test current-cycle rollover and retain non-repeating definitions; do not recreate pruning of one-time events.
 Consolidate event tests and browser scenarios | Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
 GATE review every events-management file | All assigned shared/backend/frontend event files have owners and evidence; current regression suites and calendar browser checks pass.
 `);
@@ -162,7 +162,7 @@ GATE rebuild the whole application from a clean checkout | npm ci, lint, full te
 
 section('parsers','DP-CON','01 - Ingestion contracts and source capabilities',51,
     ['projects/data-parser/src/sync','projects/data-parser/config','projects/data-parser/src/services','projects/lib/types'],['AR-PAR-010'],`
-Record the active eight-game parser baseline | Source inspection records runner, profiles, version/events/recurrence commands and legacy separation; historical live reports remain dated evidence, not current success claims.
+Record the active eight-game parser baseline | Source inspection records runner, profiles and canonical version/events/recurrence commands. Unused legacy parsers are removed; historical live reports remain dated evidence, not current success claims.
 Create a game by capability coverage matrix | Record version, recurrence, materials, weapons, equipment, characters, collectibles, video discovery, event details and delta support. Distinguish captured evidence, URL comparison and approved imports. Scope variety channels globally without duplicating scans per game.
 Define canonical ingest records and provenance | Imported candidates carry game ID, source ID/URL, region/language, fetched time, source revision and transformation version outside personal progress.
 Define stable external-to-canonical ID mapping | Renames, punctuation changes, aliases and localized titles resolve to stable identities instead of generating new records on each scrape.
