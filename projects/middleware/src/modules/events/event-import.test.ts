@@ -4,8 +4,33 @@ import { EventRecurrence } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
 import { mergeEventDefinitions } from '@common/events/event-import';
+import { classifyGameEvent } from '@common/events/event-classification';
+import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('reviewed Endfield classifications and duplicate identities survive parser refresh', () => {
+    const classification = eventFixture('Example').classification;
+    for (const [name, subType] of [['Arena of Games', 'Challenge'], ['Array Building: Mend the Old Gash', 'Building'], ['Caps! Shrooms! FUNGI!', 'Guide'], ['Back to the Rustics', 'Narrative']]) {
+        assert.equal(classifyGameEvent('endfield', name, classification).subType, subType);
+        assert.deepEqual(classifyGameEvent('genshin', name, classification), classification);
+    }
+    assert.equal(classifyGameEvent('endfield', 'Array Building: Mending the Old Gash', classification).availability, 'permanent');
+    assert.equal(classifyGameEvent('endfield', 'Back to the Rustics', classification).availability, 'limited');
+    for (const name of ['Array Building: Mend the Old Gash', 'Caps! Shrooms! FUNGI!']) {
+        const existing = eventFixture(name.replace('Mend the', 'Mending the'), {}, {id:'retained', source:'editor'});
+        const incoming = eventFixture(name, {startDate:'2026-12-01',endDate:'2026-12-31'}, {id:'parsed'});
+        const result = mergeEventDefinitions([existing], [incoming], 'endfield', now);
+        assert.equal(result.length, 1);
+        assert.equal(result[0].id, 'retained');
+    }
+});
+await test('merged nonrecurring progress restores once without undoing a subsequent uncheck', () => {
+    const event = eventFixture('Guide', {}, {id:'retained'});
+    const state = {completed:true, quantity:0, target:1};
+    const aliases = {retained:[{id:'parsed'}]};
+    assert.equal(eventStateFromHistory(event, 'endfield', {'endfield/parsed':state}, globalThis.undefined, aliases)?.completed, true);
+    assert.equal(eventStateFromHistory(event, 'endfield', {'endfield/parsed':state}, {...state,completed:false}, aliases)?.completed, false);
+});
 await test('canonical imports preserve stable IDs, authored objectives, banners and introduced version', () => {
     const content = { imageUrl: '', imageAlt: '', sourceName: '', sourceUrl: '', rows: [], summary: 'Keep this' };
     const existing = eventFixture('Daily', { recurrence: EventRecurrence.Daily, startDate: '2026-12-05', endDate: '2026-12-05' }, { id: 'stable', version: '1.6', banner: '/assets/banner.webp', content });

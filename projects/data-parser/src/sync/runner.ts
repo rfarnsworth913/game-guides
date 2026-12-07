@@ -22,7 +22,7 @@ import type { GameReport } from "./types";
 import { writeRunReport } from "./run-report";
 import { reviewEndfieldVideos } from "./youtube-story-review";
 
-export type Options = { gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
+export type Options = { skipGearIcons?: boolean; gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
 export function parseOptions (args: Array<string>): Options {
     const mode = process.env["PARSER_HEADLESS"] ?? "true";
     if (!["true", "false"].includes(mode)) {throw new Error("PARSER_HEADLESS must be true or false.");}
@@ -30,6 +30,7 @@ export function parseOptions (args: Array<string>): Options {
     for (let index = 0; index < args.length; index++) {
         const [key, inline] = args[index].split("=", 2);
         if (key === "--gear-only") { options.gearOnly = true; continue; }
+        if (key === "--skip-gear-icons") { options.skipGearIcons = true; continue; }
         if (key === "--story-sources-only") { options.storySourcesOnly = true; continue; }
         if (key === "--collectibles-only") { options.collectiblesOnly = true; continue; }
         if (key === "--initial-history") { options.initialHistory = true; options.videoMode = "full"; continue; }
@@ -111,6 +112,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             dryRun: options.dryRun,
             captureSources: options.captureSources,
             replaySources: options.replaySources,
+            skipGearIcons: !!options.skipGearIcons,
             headless: options.headless,
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
             success: complete && success,
@@ -180,7 +182,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                             const outcome = await reviewGear(source, report.version, options.now, {
                                 read: sources.read,
                                 ...(service ? { previous: () => service!.previousGearReview(source.id), catalog: () => service!.inventoryForGearReview(), save: review => service!.saveGearReview(review) } : {}),
-                                ...(!options.dryRun ? { icon: (url, item) => downloadGearIcon(source, url, item) } : {}),
+                                ...(!options.dryRun && !options.skipGearIcons ? { icon: (url, item) => downloadGearIcon(source, url, item) } : {}),
                             });
                             (report.gearReviews ??= []).push(outcome);
                             report.sources.push({ id: source.id, url: source.url, status: "ok", count: outcome.review.items.length });

@@ -1,7 +1,26 @@
 import type { EventClassification } from '@lib/types/events.type';
+import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
+
+/** Only these reviewed titles represent one enduring definition across source listings. */
+export function reviewedEventIdentity(game: string, name: string): string | undefined {
+    if (game !== 'endfield') { return globalThis.undefined; }
+    const title = name.trim().replace(/\s+/g, ' ');
+    if (/^Array Building: Mend(?:ing)? the Old Gash$/i.test(title)) { return 'Array Building: Mend the Old Gash'; }
+    if (/^Caps! Shrooms! FUNGI!$/i.test(title)) { return 'Caps! Shrooms! FUNGI!'; }
+    return globalThis.undefined;
+}
 
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
+    if (game === 'endfield') {
+        const title = name.trim();
+        if (/^Arena of Games$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
+        if (reviewedEventIdentity(game, title) === 'Array Building: Mend the Old Gash') {
+            return { type: EventType.Activity, subType: 'Building', availability: EventAvailability.Permanent };
+        }
+        if (/^Back to the Rustics$/i.test(title)) { return { type: EventType.Story, subType: 'Narrative', availability: EventAvailability.Limited }; }
+        if (reviewedEventIdentity(game, title) === 'Caps! Shrooms! FUNGI!') { return { ...classification, type: EventType.Activity, subType: 'Guide' }; }
+    }
     if (game === 'endfield' && /^AIC Support\b/i.test(name.trim())) {
         return { ...classification, subType: 'AIC Production' };
     }

@@ -240,6 +240,8 @@ describe("weekly synchronization", () => {
         expect(parseOptions(["--videos-only", "--video-source=genshin-branonline"]).videoSource).toBe("genshin-branonline");
         expect(parseOptions(["--videos-only", "--video-source=variety-eizentv"]).videoSource).toBe("variety-eizentv");
         expect(parseOptions([]).browser).toBe("chrome");
+        expect(parseOptions(["--skip-gear-icons"]).skipGearIcons).toBe(true);
+        expect(parseOptions([]).skipGearIcons).toBeUndefined();
         expect(parseOptions(["--browser=chromium"]).browser).toBe("chromium");
         expect(() => parseOptions(["--browser=invalid"])).toThrow("--browser");
         expect(parseOptions(["--dry-run", "--game=genshin,hsr", "--months", "2", "--at=2026-11-21"]).games).toEqual(["genshin", "hsr"]);

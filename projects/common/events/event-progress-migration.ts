@@ -11,16 +11,17 @@ export function validEventProgressAliases(value:unknown):value is EventProgressA
             !!alias && typeof alias==='object' && 'id' in alias && id(alias.id) && (!('cycle' in alias) || typeof alias.cycle==='string' && alias.cycle.length<=100)));
 }
 
-/** Read only current-cycle mappings. Never restore a completed prior occurrence. */
+/** Restore merged IDs or current-cycle mappings without overriding later completion edits. */
 export function eventStateFromHistory(event:Event|undefined,game:string,states:Record<string,PlayerState>,current?:PlayerState,aliases:EventProgressAliases={}) {
     const cycle=event && eventCycle(event);
-    if (!event || !cycle || current?.eventCycle===cycle) {return current;}
+    if (!event || (!cycle && current) || (cycle && current?.eventCycle===cycle)) {return current;}
     const matches=(aliases[event.id] ?? []).filter(alias=>alias.cycle===cycle).flatMap(alias=>{
         const state=states[`${game}/${alias.id}`];
-        return state && (!state.eventCycle || state.eventCycle===cycle) ? [{...state,eventCycle:cycle}] : [];
+        return state && (!state.eventCycle || state.eventCycle===cycle) ? [{...state,...(cycle ? {eventCycle:cycle} : {})}] : [];
     });
     if (!matches.length) {return current;}
-    const selected=matches.find(state=>state.completed) ?? matches[0];
+    if (current) {matches.push(current);}
+    const selected=matches.find(state=>state.completed) ?? current ?? matches[0];
     const rows:Record<string,boolean>={};
     for (const state of matches) {for (const [id,done] of Object.entries(state.storyRowCompletion ?? {})) {rows[id]=rows[id] || done;}}
     return {...selected,...(Object.keys(rows).length ? {storyRowCompletion:rows} : {})};

@@ -1,13 +1,33 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ContentReviewRepository } from "./content-review.repository";
 import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManagedVideoSources, withStorySourceReviews, withVideoReviews } from "./content-review.routes";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
+
+await test('Penacony ignores Space Anchors and nested anchor sections in existing captures', async () => {
+    const url = 'https://honkai-star-rail.fandom.com/wiki/Penacony';
+    const registryPath = resolve('docs/work-plans/reference-data/delta-indexing-sources.json');
+    const registry = JSON.parse(await readFile(registryPath, 'utf8')) as {games:Array<{gameId:string;sources:Array<{url:string;ignoredSections?:string[]}>}>};
+    assert.deepEqual(registry.games.flatMap(game=>game.sources).find(source=>source.url===url)?.ignoredSections, ['Space Anchors','Space Anchor']);
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'hsr'));
+        await writeFile(join(directory, 'report.json'), JSON.stringify({updatedAt:'2026-12-07',results:[{gameId:'hsr',url,status:'captured',finishedAt:'2026-12-07'}]}));
+        const table = (heading:string,title:string,sectionPath:string[]=[])=>({heading,sectionPath,rows:[[{text:title,links:[{text:title,url:`https://honkai-star-rail.fandom.com/wiki/${title}`}]}]]});
+        const path = join(directory, 'hsr', `page-honkai-star-rail.fandom.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+        await writeFile(path, JSON.stringify({data:{tables:[table('Space Anchors[]','DirectAnchor'),table('Dreamscape[]','NestedAnchor',['Space Anchors[]','Dreamscape[]']),table('Space Anchor','SingularAnchor'),table('Zones','RetainedZone')]}}));
+        const result = await new ContentReviewRepository(directory, registryPath).read();
+        assert.deepEqual(result.items.filter(item=>item.sourceUrl===url).map(item=>item.title), ['RetainedZone']);
+    } finally {
+        assert.ok(resolve(directory).startsWith(resolve(tmpdir(), 'gg-review-')));
+        await rm(directory,{recursive:true,force:true});
+    }
+});
 
 await test("source-specific ignored sections remove references while retaining other content and sources", async () => {
     const directory = await mkdtemp(join(tmpdir(), "gg-review-"));

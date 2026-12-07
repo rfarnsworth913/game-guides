@@ -4,7 +4,7 @@ import { eventDateText, validEventDefinition } from './event-definition';
 import { currentEventOccurrence } from './event-occurrence';
 import { configureWeeklyEventLinks } from './linked-events';
 import { eventCollectionIssues } from './event-catalog-validation';
-import { classifyGameEvent } from './event-classification';
+import { classifyGameEvent, reviewedEventIdentity } from './event-classification';
 
 /** Merge canonical source definitions without replacing authored content or stable progress IDs. */
 export function mergeEventDefinitions(existing: readonly Event[], incoming: readonly Event[], game: string, now = new Date()): Event[] {
@@ -12,7 +12,7 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         if (!validEventDefinition(event)) { throw new Error(`Invalid event definition: ${String(Reflect.get(event, "name"))}. Existing records retained.`); }
     }
     const result = structuredClone([...existing]);
-    const identity = (event: Event) => JSON.stringify([event.name.normalize('NFKC').trim().toLowerCase(), event.url, event.classification.type,
+    const identity = (event: Event) => reviewedEventIdentity(game, event.name) ?? JSON.stringify([event.name.normalize('NFKC').trim().toLowerCase(), event.url, event.classification.type,
         ...(event.schedule.recurrence === EventRecurrence.None ? [eventDateText(event.schedule.startDate), eventDateText(event.schedule.endDate)] : [])]);
     for (const candidate of incoming) {
         const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate));

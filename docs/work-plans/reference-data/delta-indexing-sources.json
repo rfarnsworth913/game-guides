@@ -1081,6 +1081,7 @@
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/Penacony",
+          "ignoredSections": ["Space Anchors", "Space Anchor"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
