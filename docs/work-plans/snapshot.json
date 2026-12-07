@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-07",
   "git": {
-    "sha": "f300311272227a66ca4df8070f3b04b6d7b4c370",
+    "sha": "cbc6d67da796d1a5098dcce4c5a85de4de650118",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "f300311",
+        "sha": "cbc6d67",
         "upstream": "origin/dev",
-        "tracking": "[ahead 2]"
+        "tracking": "[ahead 4]"
       },
       {
         "name": "main",
@@ -429,12 +429,12 @@
     "DP-DEL-009",
     "DP-DEL-010"
   ],
-  "files": 9731,
+  "files": 9852,
   "kinds": {
-    "generated-or-cache": 2147,
+    "generated-or-cache": 2154,
     "maintained": 623,
     "environment-contract": 2,
-    "vcs-metadata": 5471,
+    "vcs-metadata": 5585,
     "database-or-backup": 192,
     "planning-output": 23,
     "asset-or-sidecar": 1273
@@ -542,13 +542,13 @@
     },
     {
       "path": "projects/common/achievements/achievement-catalog.ts",
-      "bytes": 2854,
-      "mtime": 1796647212638.8506
+      "bytes": 2864,
+      "mtime": 1796667055241.5237
     },
     {
       "path": "projects/common/achievements/achievements.ts",
-      "bytes": 2948,
-      "mtime": 1796645560063.6304
+      "bytes": 3985,
+      "mtime": 1796667056652.3723
     },
     {
       "path": "projects/common/characters/character-catalog.ts",
@@ -1307,8 +1307,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
-      "bytes": 12947,
-      "mtime": 1796646489755.1055
+      "bytes": 12955,
+      "mtime": 1796667055242.5261
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -3212,8 +3212,8 @@
     },
     {
       "path": "projects/middleware/src/modules/documents/achievements.test.ts",
-      "bytes": 4259,
-      "mtime": 1796647166584.2366
+      "bytes": 4451,
+      "mtime": 1796667055242.0234
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.test.ts",
@@ -3512,8 +3512,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 3767,
-      "mtime": 1796647747122.466
+      "bytes": 4592,
+      "mtime": 1796667459927.4658
     },
     {
       "path": "tooling/planning/data-types.mjs",

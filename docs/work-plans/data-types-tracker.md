@@ -532,11 +532,11 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 <a id="types-projects-lib-enums-achievements-enum-ts"></a>
 ## [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementType | enum | exported | 10 | [1](../../projects/lib/enums/achievements.enum.ts#L1) |
+| ☑ | AchievementType | enum | exported | 10 | [1](../../projects/lib/enums/achievements.enum.ts#L1) |
 
 <!-- type-file:projects/lib/enums/event-types.enum.ts -->
 <a id="types-projects-lib-enums-event-types-enum-ts"></a>
@@ -566,13 +566,13 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 <a id="types-projects-lib-types-achievements-type-ts"></a>
 ## [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementCategory | type | exported | 10 | [3](../../projects/lib/types/achievements.type.ts#L3) |
-| ☐ | Achievement | type | exported | 8 | [16](../../projects/lib/types/achievements.type.ts#L16) |
-| ☐ | AchievementReward | type | exported | 4 | [31](../../projects/lib/types/achievements.type.ts#L31) |
+| ☑ | AchievementCategory | type | exported | 10 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☑ | Achievement | type | exported | 8 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☑ | AchievementReward | type | exported | 3 | [31](../../projects/lib/types/achievements.type.ts#L31) |
 
 <!-- type-file:projects/lib/types/character-display.type.ts -->
 <a id="types-projects-lib-types-character-display-type-ts"></a>

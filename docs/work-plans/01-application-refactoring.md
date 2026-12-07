@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ f300311272227a66ca4df8070f3b04b6d7b4c370. **4/110 complete**; 86 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ cbc6d67da796d1a5098dcce4c5a85de4de650118. **4/110 complete**; 86 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -32,7 +32,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 10 - Remaining runtime and UI | 0/10 | [301 paths](#files-ar-oth) |
 | 11 - Remaining files, tooling and operations | 0/10 | [125 paths](#files-ar-ops) |
 
-Repository coverage: **9731 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **9852 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 

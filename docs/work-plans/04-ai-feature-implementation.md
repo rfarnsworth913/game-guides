@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ f300311272227a66ca4df8070f3b04b6d7b4c370. **1/60 complete**; 49 tasks in the current combined active batch.
+Generated 2026-12-07 (America/New_York), checkout dev @ cbc6d67da796d1a5098dcce4c5a85de4de650118. **1/60 complete**; 49 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 

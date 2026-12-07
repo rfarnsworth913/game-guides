@@ -8,6 +8,8 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
 - AchievementCategory, Achievement, AchievementReward and the AchievementType enum are the shared achievement contracts. Workspace/API projections require canonical nested definitions. Legacy types, converters, startup migration and migration commands were removed; IDs, completion keys and array order are preserved.
+- Achievement validators use predicate names: isValidAchievement, isValidAchievementCategory, isValidOptionalHttpUrl, isValidAchievementRewards and hasValidAchievementBaseFields. Imports and calls were updated throughout their consumers and tests.
+- Reward validation inspects unknown fields before accepting a reward, rejects arrays, and preserves existing name, amount and icon constraints. Validator comments describe contract constraints. HTTP/HTTPS URL validation includes the protocol colon and has regression coverage.
 - Events use Event, EventClassification and EventSchedule from events.type.ts. EventType, EventAvailability and EventRecurrence have one enum authority.
 - Active source adapters, recurrence generation, parser persistence, calendar readers and editor saves use canonical event definitions. Story placements reference shared events.
 - Unused legacy parsers, flat event date/type/reset contracts, old converters and completed event migration/reconciliation commands were removed.
@@ -16,6 +18,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 ## Verification evidence
 
+- 2026-12-07: validator renaming and reward-check improvements passed all 163 middleware tests, middleware TypeScript checks, the production UI build and affected-file ESLint checks. Achievement types and the AchievementType enum were reviewed; broader type refactoring remains open.
 - 2026-12-07: achievement compatibility cleanup passed npm test (163 middleware, 586 UI and 186 parser tests, plus tooling tests and type checks), production UI build and lint of affected files. Stored achievement data was already canonical; no database rewrite was needed.
 - 2026-12-06: 953 unit tests passed; production UI build and lint of changed TypeScript/templates passed.
 - 2026-12-06: browser integration assertions and disposable database cleanup passed. The temporary local launcher reported exit status 1 after cleanup; this is not evidence of a passing CI job.
