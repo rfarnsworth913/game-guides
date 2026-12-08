@@ -11,7 +11,8 @@ export function parseAchievementCategories (input: unknown): Array<AchievementCa
     }
 
     const categories: Array<AchievementCategory> = [];
-    const ids = new Set<string>();
+    const ids: Set<string> = new Set();
+
     for (const [index, category] of (input as Array<unknown>).entries()) {
         if (!isValidAchievementCategory(category)) {
             throw new Error(`Invalid achievement category at index ${index}. Only current AchievementCategory definitions are supported; convert older data separately before importing.`);
