@@ -9,20 +9,40 @@ import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManag
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
 
-await test('Penacony ignores Space Anchors and nested anchor sections in existing captures', async () => {
+await test('Penacony ignores reviewed sections and their nested tables in existing captures', async () => {
     const url = 'https://honkai-star-rail.fandom.com/wiki/Penacony';
     const registryPath = resolve('docs/work-plans/reference-data/delta-indexing-sources.json');
     const registry = JSON.parse(await readFile(registryPath, 'utf8')) as {games:Array<{gameId:string;sources:Array<{url:string;ignoredSections?:string[]}>}>};
-    assert.deepEqual(registry.games.flatMap(game=>game.sources).find(source=>source.url===url)?.ignoredSections, ['Space Anchors','Space Anchor']);
+    assert.deepEqual(registry.games.flatMap(game=>game.sources).find(source=>source.url===url)?.ignoredSections, ['Space Anchors','Space Anchor',"A Child's Dream"]);
     const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
     try {
         await mkdir(join(directory, 'hsr'));
         await writeFile(join(directory, 'report.json'), JSON.stringify({updatedAt:'2026-12-07',results:[{gameId:'hsr',url,status:'captured',finishedAt:'2026-12-07'}]}));
         const table = (heading:string,title:string,sectionPath:string[]=[])=>({heading,sectionPath,rows:[[{text:title,links:[{text:title,url:`https://honkai-star-rail.fandom.com/wiki/${title}`}]}]]});
         const path = join(directory, 'hsr', `page-honkai-star-rail.fandom.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
-        await writeFile(path, JSON.stringify({data:{tables:[table('Space Anchors[]','DirectAnchor'),table('Dreamscape[]','NestedAnchor',['Space Anchors[]','Dreamscape[]']),table('Space Anchor','SingularAnchor'),table('Zones','RetainedZone')]}}));
+        await writeFile(path, JSON.stringify({data:{tables:[table('Space Anchors[]','DirectAnchor'),table('Dreamscape[]','NestedAnchor',['Space Anchors[]','Dreamscape[]']),table('Space Anchor','SingularAnchor'),table("A Child's Dream[]",'IgnoredDreamItem'),table('Collectibles[]','IgnoredNestedDreamItem',["A Child's Dream[]",'Collectibles[]']),table('Zones','RetainedZone')]}}));
         const result = await new ContentReviewRepository(directory, registryPath).read();
         assert.deepEqual(result.items.filter(item=>item.sourceUrl===url).map(item=>item.title), ['RetainedZone']);
+    } finally {
+        assert.ok(resolve(directory).startsWith(resolve(tmpdir(), 'gg-review-')));
+        await rm(directory,{recursive:true,force:true});
+    }
+});
+
+await test('Simulated Universe excludes Abilities and nested character tables from review', async () => {
+    const url = 'https://honkai-star-rail.fandom.com/wiki/Simulated_Universe';
+    const registryPath = resolve('docs/work-plans/reference-data/delta-indexing-sources.json');
+    const registry = JSON.parse(await readFile(registryPath, 'utf8')) as {games:Array<{sources:Array<{url:string;ignoredSections?:string[]}>}>};
+    assert.deepEqual(registry.games.flatMap(game=>game.sources).find(source=>source.url===url)?.ignoredSections, ['Abilities']);
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'hsr'));
+        await writeFile(join(directory, 'report.json'), JSON.stringify({updatedAt:'2026-12-08',results:[{gameId:'hsr',url,status:'captured',finishedAt:'2026-12-08'}]}));
+        const table = (heading:string,title:string,sectionPath:string[]=[])=>({heading,sectionPath,rows:[[{text:title,links:[{text:title,url:`https://honkai-star-rail.fandom.com/wiki/${title}`}]}]]});
+        const path = join(directory, 'hsr', `page-honkai-star-rail.fandom.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+        await writeFile(path,JSON.stringify({data:{tables:[table('Abilities[]','Topaz and Numby'),table('Techniques','Other character',['Abilities[]','Techniques']),table('Worlds','Retained world')]}}));
+        const result = await new ContentReviewRepository(directory,registryPath).read();
+        assert.deepEqual(result.items.filter(item=>item.sourceUrl===url).map(item=>item.title),['Retained world']);
     } finally {
         assert.ok(resolve(directory).startsWith(resolve(tmpdir(), 'gg-review-')));
         await rm(directory,{recursive:true,force:true});

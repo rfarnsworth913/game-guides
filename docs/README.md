@@ -1,5 +1,19 @@
 # Documentation
 
+## Shared function naming convention
+
+Apply these conventions across frontend, middleware, parsers and shared code when adding or refactoring functions:
+
+| Prefix | Contract |
+| --- | --- |
+| `get…` | Retrieve a value. Document whether an absent value returns `undefined` or `null`. |
+| `require…` | Retrieve a required value; throw if it is absent. Presence alone does not imply full validation. |
+| `isValid…` | Return a validation boolean without throwing for invalid input. |
+| `validate…` | Check a value and report validation issues or throw. Document which behavior applies. |
+| `parse…` | Accept raw or unknown input and return validated, typed data. Document transformations and failure behavior. |
+
+Keep names specific to the domain. Document side effects and preserve existing behavior when renaming. Update all callers and tests together; avoid deprecated aliases for internal-only renames. Apply this convention as each area is reviewed rather than mechanically renaming unrelated functions.
+
 The [working-plan index](work-plans/README.md) is the main documentation entry point. The four masters contain the active checklists and the complete consolidated reference chapters from the previous guides.
 
 | Master | Contents |

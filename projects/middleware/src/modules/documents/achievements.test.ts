@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
-import { readAchievementCategories, achievementDefinition, achievementCategoryDefinition } from '@common/achievements/achievement-catalog';
+import { parseAchievementCategories, requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
 import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { decodeEntries, encodeEntries } from './game-document';
 import { AchievementType } from '@lib/enums/achievements.enum';
@@ -19,7 +19,7 @@ await test('achievement enum accepts existing serialized values and rejects unkn
 });
 await test('canonical arrays preserve IDs, rewards, order and completion keys across repeated saves', () => {
     const before = structuredClone(category);
-    const categories = readAchievementCategories([category]);
+    const categories = parseAchievementCategories([category]);
     const entries = decodeEntries({ achievements: categories }, 'genshin');
     assert.deepEqual(entries.filter(item => item.kind === 'achievements').map(item => item.id), ['b', 'a']);
     const player = { completed: true, quantity: 0, target: 90 };
@@ -32,9 +32,9 @@ await test('canonical arrays preserve IDs, rewards, order and completion keys ac
 await test('canonical boundaries reject old fields, missing definitions, duplicate IDs and orphaned imports', () => {
     for (const data of [[{ _id: 'category', title: 'Old', achievements: [] }], [{ ...category, order: '1' }],
         [{ ...category, achievements: [category.achievements[0], category.achievements[0]] }],
-        [{ ...category, achievements: [{ ...category.achievements[0], id: category.id }] }]]) {assert.throws(() => readAchievementCategories(data));}
-    assert.throws(() => achievementDefinition({}), /Missing current achievement/);
-    assert.throws(() => achievementCategoryDefinition({}), /Missing current achievement category/);
+        [{ ...category, achievements: [{ ...category.achievements[0], id: category.id }] }]]) {assert.throws(() => parseAchievementCategories(data));}
+    assert.throws(() => requireAchievementDefinition({}), /Missing current achievement/);
+    assert.throws(() => requireAchievementCategoryDefinition({}), /Missing current achievement category/);
     const entries = decodeEntries({ achievements: [category] }, 'genshin');
     const achievement = fromCatalog(entries[1]);
     assert.equal(validCatalog([{ ...entries[1], achievement: globalThis.undefined }], 'genshin'), false);

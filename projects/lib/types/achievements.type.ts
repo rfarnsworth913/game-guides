@@ -1,10 +1,10 @@
-import type { AchievementType } from "@lib/enums/achievements.enum";
+import { AchievementType } from "@lib/enums";
 
 export type AchievementCategory = {
     name: string;                                // Human-readable label for the achievement category
-    icon: string;                                // Icon representing the achievement category
-    url: string;                                 // URL for the achievement category
+    icon?: string;                               // Icon representing the achievement category
     description: string;                         // Description of the achievement category
+    url: string;                                 // URL for the achievement category
 
     id: string;                                  // Unique identifier for the achievement category
 
@@ -14,9 +14,10 @@ export type AchievementCategory = {
 };
 
 export type Achievement = {
-    name: string;                                // Human-readable label for the achievement
-    description: string;                         // Description of the achievement
-    url: string;                                 // URL for the achievement
+    name: string;                                // Human-readable label for the achievement category
+    icon?: string;                               // Icon representing the achievement category
+    description: string;                         // Description of the achievement category
+    url: string;                                 // URL for the achievement category
 
     id: string;                                  // Unique identifier for the achievement
 

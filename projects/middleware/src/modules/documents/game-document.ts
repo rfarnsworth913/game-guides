@@ -1,6 +1,6 @@
 import {eventCatalogProjection, eventFromCatalog, validEventDefinition} from '@common/events/event-definition';
 import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
-import { achievementDefinition, achievementCategoryDefinition, readAchievementCategories } from '@common/achievements/achievement-catalog';
+import { requireAchievementDefinition, requireAchievementCategoryDefinition, parseAchievementCategories } from '@common/achievements/achievement-catalog';
 import type { StoredGameDocument, StoredEvent, StoredStory } from './stored-document.types';
 type Document = Record<string, unknown>;
 type GameArrays = { story: StoredStory[]; achievements: AchievementCategory[]; events: StoredEvent[]; characters: CatalogEntry[]; inventory: CatalogEntry[]; plans: CatalogEntry[]; teams: CatalogEntry[] };
@@ -31,9 +31,9 @@ export function encodeEntries(entries: CatalogEntry[]): GameArrays {
     result['achievements'] = entries
         .filter(entry => entry.kind === 'achievement-category').sort((a,b) => a.order - b.order)
         .map(category => ({
-            ...achievementCategoryDefinition(category), id: category.id, name: category.name,
+            ...requireAchievementCategoryDefinition(category), id: category.id, name: category.name,
             achievements: entries.filter(entry => entry.kind === 'achievements' && entry.category === category.id).sort((a,b) => a.order - b.order)
-                .map(entry => ({ ...achievementDefinition(entry), id: entry.id, name: entry.name })),
+                .map(entry => ({ ...requireAchievementDefinition(entry), id: entry.id, name: entry.name })),
         }));
     return result;
 }
@@ -58,7 +58,7 @@ export function decodeEntries(input: Document, game: string): CatalogEntry[] {
         if (validEventDefinition(event)) {entries.push(eventCatalogProjection(event, game, order) as CatalogEntry);}
     }
     entries.push(...decodeStory(document['story'] ?? [], game));
-    for (const [index, category] of readAchievementCategories(document['achievements'] ?? []).entries()) {
+    for (const [index, category] of parseAchievementCategories(document['achievements'] ?? []).entries()) {
         entries.push(decodeAchievement(category, game, index));
         for (const [order, entry] of category.achievements.entries()) {
             entries.push(decodeAchievement(entry, game, order, category.id));
@@ -123,7 +123,7 @@ export function migrateDocument(input: Document) {
             decodeStory(arrays['story'], legacyStory.game ?? ''),
         );
     }
-    arrays['achievements'] = readAchievementCategories(arrays['achievements']);
+    arrays['achievements'] = parseAchievementCategories(arrays['achievements']);
     return {
         ...arrays,
         version: { title: '', releaseDate: '', url: '', ...document['version'] },

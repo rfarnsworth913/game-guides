@@ -39,12 +39,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://endfield.wiki.gg/wiki/Intel_Gathering",
-          "system": "wiki-gg",
-          "kind": "page",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://endfield.wiki.gg/wiki/Nexus_Files",
           "system": "wiki-gg",
           "kind": "page",
@@ -157,12 +151,6 @@
         },
         {
           "url": "https://www.youtube.com/@Rockettor",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://www.youtube.com/@IxanAnim",
           "system": "youtube",
           "kind": "channel",
           "verificationStatus": "unverified"
@@ -1081,7 +1069,7 @@
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/Penacony",
-          "ignoredSections": ["Space Anchors", "Space Anchor"],
+          "ignoredSections": ["Space Anchors", "Space Anchor", "A Child's Dream"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
@@ -1179,6 +1167,7 @@
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe",
+          "ignoredSections": ["Abilities"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"

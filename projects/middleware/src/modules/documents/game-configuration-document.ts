@@ -1,4 +1,4 @@
-import { readAchievementCategories } from '@common/achievements/achievement-catalog';
+import { parseAchievementCategories } from '@common/achievements/achievement-catalog';
 import type { Document } from 'mongodb';
 import type { GameDocument, GameRegistration } from '@lib/types/games.type';
 import { legacyGameRegistration, validGameOverview, validGameId } from '@common/workspace/game-overview';
@@ -43,7 +43,7 @@ export function configurationFields(document: Document, id: string): GameDocumen
     const content = { ...document['content'] as GameDocument['content'] | undefined };
     for (const key of GAME_CONTENT_FIELDS) {
         if (content[key] !== globalThis.undefined && !Array.isArray(content[key])) {throw new Error(`Invalid content.${key}; original document preserved.`);}
-        if (content[key] === globalThis.undefined && Array.isArray(document[key])) {Object.assign(content, {[key]: key === 'achievements' ? readAchievementCategories(document[key]) : document[key]});}
+        if (content[key] === globalThis.undefined && Array.isArray(document[key])) {Object.assign(content, {[key]: key === 'achievements' ? parseAchievementCategories(document[key]) : document[key]});}
     }
     return { gameId: identity, gameConfiguration, content,
         version: document['version'] as GameDocument['version'] ?? { title: '', url: '', releaseDate: null } };

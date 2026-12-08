@@ -219,7 +219,7 @@
                 <label>Reference URL<input name="url" type="url" [(ngModel)]="data.url" placeholder="https://..." maxlength="2048" /></label>
                 <label>Description<textarea name="description" [(ngModel)]="data.description" rows="3" maxlength="10000"></textarea></label>
                 @if (entry.achievementCategory; as category) {
-                    <gg-image-selector preset="attribute-icon" [game]="entry.game" label="Category Icon" [(value)]="category.icon" />
+                    <gg-image-selector preset="attribute-icon" [game]="entry.game" label="Category Icon" [value]="category.icon ?? ''" (valueChange)="category.icon = $event" />
                 }
                 @if (editorAchievement; as achievement) {
                     <label>Category<select ggSelect name="category" [(ngModel)]="entry.category" required>

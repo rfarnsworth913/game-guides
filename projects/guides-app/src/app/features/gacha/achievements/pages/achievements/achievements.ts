@@ -1,6 +1,6 @@
 import { ACHIEVEMENT_TYPES, isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
 import { AchievementType } from '@lib/enums/achievements.enum';
-import { achievementDefinition, achievementCategoryDefinition } from '@common/achievements/achievement-catalog';
+import { requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
 import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -56,8 +56,8 @@ export class Achievements {
         });
     }
     readonly achievementTypes = ACHIEVEMENT_TYPES;
-    readonly definition = achievementDefinition;
-    readonly categoryDefinition = achievementCategoryDefinition;
+    readonly definition = requireAchievementDefinition;
+    readonly categoryDefinition = requireAchievementCategoryDefinition;
     isHidden(entry: Entry): boolean { return this.definition(entry).hidden && !entry.completed && !this.canEdit(); }
     displayName(entry: Entry): string { return this.isHidden(entry) ? 'Hidden achievement' : entry.name; }
     get editorDefinition(): Achievement | Omit<AchievementCategory, 'achievements'> | null { return this.editor?.achievement ?? this.editor?.achievementCategory ?? null; }

@@ -155,6 +155,10 @@ describe("dated source extraction", () => {
         expect(extractEvents(source, 'Events', now, 'EN', 'endfield').events[0].classification).toEqual({ type: 'activity', availability: 'limited', subType: 'AIC Production' });
         expect(extractEvents(source, 'Events', now, 'EN', 'genshin').events[0].classification.subType).toBeUndefined();
     });
+    it.each(['Umbral Monument: Searing Scars', 'Umbral Monument: Inorganic Construct'])("maps %s to Combat without changing its limited reward window", title => {
+        const source = page(['Name', 'Duration'], [[cell(title), cell('2026-11-04 – 2026-12-15')]]);
+        expect(extractEvents(source, 'Events', now, 'EN', 'endfield').events[0].classification).toEqual({ type: 'activity', availability: 'limited', subType: 'Combat' });
+    });
     it('prefers current endgame rotations over overlapping historical version windows and ignores maintenance links', () => {
         const source = page(['Duration', 'Effect'], [[cell('November 2, 2026 - December 14, 2026', 'https://example.com/events?action=purge'), cell('Current buff')]], 'Memory of Chaos');
         source.tables.push({ heading: 'History', headers: ['Cycle', 'Start', 'End'], rows: [[cell('4.6'), cell('September 28, 2026'), cell('December 14, 2026')]] });

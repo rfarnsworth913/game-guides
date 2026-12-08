@@ -1,4 +1,4 @@
-import { validAchievementEntry } from '@common/achievements/achievement-catalog';
+import { isValidAchievementEntry } from '@common/achievements/achievement-catalog';
 import { currentEventState, eventFromCatalog, validEventDefinition } from '@common/events/event-definition';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
@@ -71,7 +71,7 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                 (e.maxStack === globalThis.undefined || (e.kind === 'inventory' && Number.isSafeInteger(e.maxStack) && e.maxStack >= 1 && e.maxStack <= 1e9)) &&
                 (e.inventoryMetadata === globalThis.undefined || (e.kind === 'inventory' && validInventoryMetadata(e.inventoryMetadata))) &&
                 (e.kind !== 'inventory' || (Number.isSafeInteger(e.quantity) && e.quantity <= (e.maxStack ?? 1e9))) &&
-                validAchievementEntry(e) &&
+                isValidAchievementEntry(e) &&
                 validPatchOverview(e.patchOverview) &&
                 validPatchOverview(e.mainStory) &&
                 validPatchOverview(e.sideStories) &&
@@ -141,7 +141,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
 }
 /** Whitelist catalog fields to keep player state and arbitrary imported properties out of shared content. */
 export function toCatalog(entry: Entry): CatalogEntry {
-    if (!validAchievementEntry(entry)) { throw new Error('Invalid achievement entry. Current definitions are required; older achievement formats are not supported.'); }
+    if (!isValidAchievementEntry(entry)) { throw new Error('Invalid achievement entry. Current definitions are required; older achievement formats are not supported.'); }
     if (entry.kind === 'events' && entry.eventDefinition) {entry = {...entry, eventDefinition:eventFromCatalog(entry)};}
     return {
         id: entry.id,
@@ -271,7 +271,7 @@ export function parseBackup(raw: string, gameIds: readonly string[] | null = GAM
     ) {
         const achievements = data && typeof data === 'object' && 'entries' in data && Array.isArray(data.entries)
             ? data.entries.filter((entry: unknown) => !!entry && typeof entry === 'object' && 'kind' in entry && ['achievements', 'achievement-category'].includes(String(entry.kind))) : [];
-        if (achievements.some(entry => !validAchievementEntry(entry))) {
+        if (achievements.some(entry => !isValidAchievementEntry(entry))) {
             throw new Error('Invalid achievement backup. Current achievement definitions are required; older achievement formats must be converted separately.');
         }
         throw new Error('Invalid workspace backup');

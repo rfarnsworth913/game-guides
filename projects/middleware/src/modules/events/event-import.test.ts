@@ -8,6 +8,25 @@ import { classifyGameEvent } from '@common/events/event-classification';
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('Umbral Monument combat subtype preserves event lifecycle and existing metadata', () => {
+    const original = eventFixture('Umbral Monument: Searing Scars');
+    const [saved] = mergeEventDefinitions([original], [], 'endfield', now);
+    assert.deepEqual(saved, { ...original, classification: { ...original.classification, subType: 'Combat' } });
+    assert.deepEqual(classifyGameEvent('genshin', original.name, original.classification), original.classification);
+    assert.deepEqual(classifyGameEvent('endfield', 'Other Umbral Monument', original.classification), original.classification);
+});
+await test('Endfield camera, leisure and daily labels survive imports without changing schedules or other games', () => {
+    for (const [name, subType] of [["Carly's Fairytale of the Valley", 'Camera'], ["Carly's Fairytale of Wuling", 'Camera'], ["Carly's Verdant Anthology", 'Camera'], ['Carly’s Future Album', 'Camera'], ['Cleanse and Rinse', 'Fun & Games'], ['Daily Routine', 'Daily']]) {
+        const event = eventFixture(name, name === 'Daily Routine' ? {recurrence:EventRecurrence.Daily,startDate:'2026-12-06',endDate:'2026-12-06'} : {});
+        const [saved] = mergeEventDefinitions([event], [], 'endfield', now);
+        assert.equal(saved.classification.subType, subType);
+        assert.deepEqual(saved.schedule, event.schedule);
+        assert.equal(saved.id, event.id);
+        assert.deepEqual(classifyGameEvent('genshin',name,event.classification),event.classification);
+    }
+    const unrelated=eventFixture('Carlyle Adventure');
+    assert.deepEqual(classifyGameEvent('endfield',unrelated.name,unrelated.classification),unrelated.classification);
+});
 await test('reviewed Endfield classifications and duplicate identities survive parser refresh', () => {
     const classification = eventFixture('Example').classification;
     for (const [name, subType] of [['Arena of Games', 'Challenge'], ['Array Building: Mend the Old Gash', 'Building'], ['Caps! Shrooms! FUNGI!', 'Guide'], ['Back to the Rustics', 'Narrative']]) {

@@ -16,6 +16,29 @@ const page: SourcePage = { url: source.url, title: "Echoes of War", text: "", ta
         { heading: "Gallery", text: "", links: [{ ...stage, url: "https://endfield.wiki.gg/wiki/Gameplay_Intro" }] },
     ] };
 describe("weekly story stage inventory", () => {
+    it('scans Intel Gathering once per released patch and refreshes story matches from the cached inventory', async () => {
+        const source = STORY_PAGE_SOURCES.find(source => source.id === 'endfield-intel-gathering')!;
+        const intel = {title:'Murder of a Landbreaker',text:'Murder of a Landbreaker',url:'https://endfield.wiki.gg/wiki/Murder_of_a_Landbreaker'};
+        const capture: SourcePage = {url:source.url,title:'Intel Gathering',text:'',links:[],tables:[],sections:[
+            {heading:'List of Intel Gathering',text:'',links:[intel,{...intel,url:intel.url+'#notes'}]},
+            {heading:'Related collectibles',text:'',links:[{...intel,url:'https://endfield.wiki.gg/wiki/Findings'}]},
+        ]};
+        const version = {title:'1.6',url:'https://endfield.wiki.gg/wiki/Version/1.6',releaseDate:'2026-11-25'};
+        const read = vi.fn(async()=>capture),save=vi.fn();
+        const first = await reviewStorySource(source,new Date('2026-12-07'),{read,save,story:async()=>[]},version);
+        expect(first.items.map(item=>item.title)).toEqual([intel.title]);
+        expect(first.items[0].matched).toBe(false);
+        const second = await reviewStorySource(source,new Date('2026-12-08'),{read,save,previous:async()=>first,story:async()=>({url:intel.url+'#details'})},version);
+        expect(read).toHaveBeenCalledTimes(1);
+        expect(second.scannedAt).toBe(first.scannedAt);
+        expect(second.items[0].matched).toBe(true);
+        await reviewStorySource(source,new Date('2026-12-09'),{read,previous:async()=>second,story:async()=>[]},{...version,url:version.url+'1',title:'1.7',releaseDate:'2026-12-09'});
+        expect(read).toHaveBeenCalledTimes(2);
+        save.mockClear();
+        await expect(reviewStorySource(source,new Date('2026-12-07'),{read,save}, {...version,releaseDate:'2027-01-01'})).rejects.toThrow('confirmed released patch');
+        await expect(reviewStorySource(source,new Date('2026-12-07'),{read:async()=>({...capture,sections:[]}),save},version)).rejects.toThrow('Required section');
+        expect(save).not.toHaveBeenCalled();
+    });
     it("extracts only listed Archon acts, caches by released patch and recomputes URL matches", async () => {
         const source = STORY_PAGE_SOURCES.find(source => source.id === "genshin-archon-quests")!;
         const link = (title: string) => ({ text: title, title, url: `https://genshin-impact.fandom.com/wiki/${title.replaceAll(" ", "_")}` });

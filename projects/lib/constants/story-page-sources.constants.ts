@@ -12,5 +12,8 @@ export const STORY_PAGE_SOURCES = [
     { id: "genshin-archon-quests", gameId: "genshin", url: "https://genshin-impact.fandom.com/wiki/Archon_Quest",
         description: "Genshin Impact: primary story quests", system: "fandom", category: "Main Story / Archon Quests",
         sectionHeading: "Teyvat Storyline; Interludes", itemKind: "archon-quest-tables", updatePolicy: "released-patch", matchBy: "url" },
+    { id: "endfield-intel-gathering", gameId: "endfield", url: "https://endfield.wiki.gg/wiki/Intel_Gathering",
+        description: "Endfield: Intel Gathering collection items", system: "wiki-gg", category: "Collectibles / Intel Gathering",
+        sectionHeading: "List of Intel Gathering", itemKind: "links", updatePolicy: "released-patch", matchBy: "url" },
 ] as const;
 export type StoryPageSource = typeof STORY_PAGE_SOURCES[number];
