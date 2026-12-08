@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
-import { parseAchievementCategories, requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
+import { parseAchievementCategories, requireAchievementDefinition, requireAchievementCategoryDefinition, isValidAchievementEntry } from '@common/achievements/achievement-catalog';
 import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { decodeEntries, encodeEntries } from './game-document';
 import { AchievementType } from '@lib/enums/achievements.enum';
@@ -10,6 +10,50 @@ import { fromCatalog, parseBackup, toCatalog, validCatalog } from '@common/works
 const category = { ...achievementCategoryFixture(), rewards: [{ name: 'Category reward' }],
     achievements: [{ ...achievementFixture('b'), requirements: ['Win a battle'], rewards: [{ name: 'Gems', amount: 5 }] },
         { ...achievementFixture('a'), type: AchievementType.Exploration, hidden: true, version: '1.6' }] };
+
+await test('optional achievement and category icons validate and survive document round trips', () => {
+    for (const icon of [globalThis.undefined, '', '/assets/icon.webp', '★']) {
+        const achievement = { ...achievementFixture(), icon };
+        const definition = { ...achievementCategoryFixture(), icon, achievements: [achievement] };
+        assert.equal(isValidAchievement(achievement), true);
+        assert.equal(isValidAchievementCategory(definition), true);
+        const stored = JSON.parse(JSON.stringify([definition])) as unknown;
+        assert.deepEqual(encodeEntries(decodeEntries({ achievements: stored }, 'genshin')).achievements, stored);
+    }
+    for (const icon of [null, false, 42, {}]) {
+        assert.equal(isValidAchievement({ ...achievementFixture(), icon }), false);
+        assert.equal(isValidAchievementCategory({ ...category, icon }), false);
+    }
+});
+
+await test('achievement entry validation rejects malformed opposite definitions and preserves unrelated kinds', () => {
+    const entries = decodeEntries({ achievements: [category] }, 'genshin');
+    assert.ok(entries.every(isValidAchievementEntry));
+    for (const invalid of [null, false, 0, '', {}]) {
+        assert.equal(isValidAchievementEntry({ ...entries[0], achievement: invalid }), false);
+        assert.equal(isValidAchievementEntry({ ...entries[1], achievementCategory: invalid }), false);
+    }
+    assert.equal(isValidAchievementEntry({ kind: 'story' }), true);
+    assert.equal(isValidAchievementEntry({ kind: 'story', achievement: category.achievements[0] }), false);
+});
+
+await test('category parsing reports invalid positions and duplicate IDs across categories without mutating input', () => {
+    assert.throws(() => parseAchievementCategories(null), /expected an array/);
+    assert.throws(() => parseAchievementCategories([category, {}]), /index 1/);
+    const other = { ...category, id: 'other-category' };
+    const before = structuredClone([category, other]);
+    assert.throws(() => parseAchievementCategories([category, other]), /Duplicate achievement ID "b".*index 1/);
+    assert.deepEqual([category, other], before);
+});
+
+await test('parsed categories are deeply independent from their source', () => {
+    const source = structuredClone([category]);
+    const parsed = parseAchievementCategories(source);
+    parsed[0].achievements[0].requirements.push('Another requirement');
+    parsed[0].achievements[0].rewards![0].name = 'Changed';
+    parsed[0].rewards![0].name = 'Changed category reward';
+    assert.deepEqual(source, [category]);
+});
 
 await test('achievement enum accepts existing serialized values and rejects unknown classifications', () => {
     assert.deepEqual(Object.values(AchievementType), ['Collection', 'Combat', 'Exploration', 'Other', 'Quest']);

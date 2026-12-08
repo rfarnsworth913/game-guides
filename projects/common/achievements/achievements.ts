@@ -50,6 +50,7 @@ function hasValidAchievementBaseFields (value: Record<string, unknown>): boolean
         && value["name"].length <= 500
         && typeof value["description"] === "string"
         && value["description"].length <= 10000
+        && (value["icon"] === globalThis.undefined || typeof value["icon"] === "string")
         && isValidOptionalHttpUrl(value["url"])
         && isValidAchievementRewards(value["rewards"]);
 }
@@ -61,7 +62,7 @@ export function isValidAchievement (input: unknown): input is Achievement {
     }
 
     const value = input as Record<string, unknown>;
-    return Object.keys(value).every(key => ["id", "name", "description", "url", "requirements", "hidden", "type", "version", "rewards"].includes(key))
+    return Object.keys(value).every(key => ["id", "name", "icon", "description", "url", "requirements", "hidden", "type", "version", "rewards"].includes(key))
         && hasValidAchievementBaseFields(value)
         && typeof value["hidden"] === "boolean"
         && ACHIEVEMENT_TYPES.includes(value["type"] as AchievementType)
@@ -82,7 +83,6 @@ export function isValidAchievementCategory (input: unknown): input is Achievemen
     const value = input as Record<string, unknown>;
     return Object.keys(value).every(key => ["id", "name", "icon", "url", "description", "rewards", "achievements"].includes(key))
         && hasValidAchievementBaseFields(value)
-        && typeof value["icon"] === "string"
         && Array.isArray(value["achievements"])
         && value["achievements"].length <= 20000
         && value["achievements"].every(isValidAchievement);
