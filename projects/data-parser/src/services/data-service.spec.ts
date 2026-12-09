@@ -119,7 +119,7 @@ describe("DataService manages database connections and stored game data", () => 
     });
 
     it("reads collectible categories from nested content without changing the catalog", async () => {
-        const categories = [{ id: "audio", name: "Audio Logs", collectibles: [{ id: "record", name: "Recording", url: "https://example.com/record" }] }];
+        const categories = [{ id: "audio", name: "Audio Logs", url: "https://example.com/audio", collectibles: [{ id: "record", name: "Recording", url: "https://example.com/record" }] }];
         mockFindOne.mockResolvedValue(createRoot({ content: { collectibles: categories } }));
         expect(await new DataService("endfield").collectiblesForReview()).toEqual(categories);
         expect(mockFindOne).toHaveBeenCalledWith({ _gameId: "endfield" });
@@ -128,7 +128,7 @@ describe("DataService manages database connections and stored game data", () => 
 
     it("saves collectible checkpoints independently per game and source", async () => {
         const review = { sourceId: "audio", gameId: "endfield", sourceUrl: "https://example.com/audio", description: "Audio",
-            patchKey: "patch", version, scannedAt: "2026-12-03", comparedAt: "2026-12-03", category: { id: "audio", name: "Audio Logs" }, items: [] };
+            patchKey: "patch", version, scannedAt: "2026-12-03", comparedAt: "2026-12-03", category: { id: "audio", name: "Audio Logs", url: "https://example.com/audio" }, items: [] };
         const bound = new DataService("endfield");
         await bound.saveCollectibleReview(review);
         expect(mockDb.collection).toHaveBeenCalledWith("game-guides_collectible_review");

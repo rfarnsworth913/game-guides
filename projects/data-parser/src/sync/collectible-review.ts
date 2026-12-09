@@ -5,19 +5,6 @@ import type { CollectibleSourceReview } from "@lib/types/content-review.type";
 import type { Version } from "@lib/types/version.type";
 import type { SourcePage } from "./types";
 
-export type CollectibleSource = { id: string; gameId: string; url: string; description: string; category: Omit<CollectibleCategory, "collectibles">; sectionHeading: string; sectionHeadings?: Array<string>; listOnly?: boolean; preserveFragments?: boolean; updatePolicy: "released-patch"; matchBy: "url" };
-export async function collectibleSources(): Promise<Array<CollectibleSource>> {
-    const config = JSON.parse(await readFile(new URL("../../sources/collectibles.json", import.meta.url), "utf8")) as { sources: Array<CollectibleSource> };
-    const ids = new Set<string>();
-    for (const source of config.sources) {
-        if (!source.id || ids.has(source.id) || !/^[a-z][a-z0-9-]*$/.test(source.gameId) || !source.category?.id || !source.category.name || !source.sectionHeading || source.updatePolicy !== "released-patch" || source.matchBy !== "url" || new URL(source.url).protocol !== "https:") { throw new Error("Invalid collectible source configuration."); }
-        ids.add(source.id);
-        if (source.sectionHeadings && (!Array.isArray(source.sectionHeadings) || !source.sectionHeadings.length || source.sectionHeadings.some(heading => typeof heading !== "string" || !heading.trim()))) { throw new Error("Invalid collectible section configuration."); }
-        if ([source.listOnly, source.preserveFragments].some(value => value !== globalThis.undefined && typeof value !== "boolean")) { throw new Error("Invalid collectible extraction options."); }
-    }
-    return config.sources;
-}
-
 /** Article URLs are case-sensitive; fragments, encodings and tracking do not create new items. */
 export function collectibleUrl(value: string, preserveFragments = false): string | null {
     try {
@@ -26,6 +13,20 @@ export function collectibleUrl(value: string, preserveFragments = false): string
         return `${url.hostname.toLowerCase()}${decodeURIComponent(url.pathname).replace(/\/$/, "")}${preserveFragments && url.hash ? "#" + decodeURIComponent(url.hash.slice(1)).replaceAll(" ", "_") : ""}`;
     } catch { return null; }
 }
+
+export type CollectibleSource = { id: string; gameId: string; url: string; description: string; category: Omit<CollectibleCategory, "collectibles">; sectionHeading: string; sectionHeadings?: Array<string>; listOnly?: boolean; preserveFragments?: boolean; updatePolicy: "released-patch"; matchBy: "url" };
+export async function collectibleSources(): Promise<Array<CollectibleSource>> {
+    const config = JSON.parse(await readFile(new URL("../../sources/collectibles.json", import.meta.url), "utf8")) as { sources: Array<CollectibleSource> };
+    const ids = new Set<string>();
+    for (const source of config.sources) {
+        if (!source.id || ids.has(source.id) || !/^[a-z][a-z0-9-]*$/.test(source.gameId) || !source.category?.id || !source.category.name || !collectibleUrl(source.category.url) || !source.sectionHeading || source.updatePolicy !== "released-patch" || source.matchBy !== "url" || new URL(source.url).protocol !== "https:") { throw new Error("Invalid collectible source configuration."); }
+        ids.add(source.id);
+        if (source.sectionHeadings && (!Array.isArray(source.sectionHeadings) || !source.sectionHeadings.length || source.sectionHeadings.some(heading => typeof heading !== "string" || !heading.trim()))) { throw new Error("Invalid collectible section configuration."); }
+        if ([source.listOnly, source.preserveFragments].some(value => value !== globalThis.undefined && typeof value !== "boolean")) { throw new Error("Invalid collectible extraction options."); }
+    }
+    return config.sources;
+}
+
 
 type Dependencies = {
     read: (url: string) => Promise<SourcePage>;
@@ -53,9 +54,11 @@ export async function reviewCollectibles(source: CollectibleSource, version: Ver
             return section;
         });
         const host = new URL(source.url).hostname;
+        // A listing refresh does not establish introduced versions or replace previously captured metadata.
+        const previousItems = new Map(items.map(item => [identity(item.url), item]));
         items = [...new Map(sections.flatMap(section => source.listOnly ? section.listLinks! : section.links).filter(link => identity(link.url) && link.text.trim() && new URL(link.url).hostname === host && new URL(link.url).pathname.startsWith("/wiki/") && !/^\/wiki\/(File|Image|Category|Template|Special):/i.test(decodeURIComponent(new URL(link.url).pathname)) && !new URL(link.url).searchParams.has("redlink") && new URL(link.url).searchParams.get("action") !== "edit" && collectibleUrl(link.url) !== collectibleUrl(source.url)).map(link => {
             const key = identity(link.url)!;
-            return [key, { id: createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), name: link.text.trim(), url: link.url, matched: false }];
+            return [key, { ...previousItems.get(key), id: previousItems.get(key)?.id ?? createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), name: link.text.trim(), url: link.url, matched: false }];
         })).values()];
         if (!items.length) { throw new Error("No collectible entries recognized; checkpoint retained."); }
     }

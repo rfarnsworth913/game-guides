@@ -207,7 +207,7 @@ await test("managed collectibles replace raw evidence and project only unmatched
     const raw = { available: true, scannedAt: "2026-12-02", games: [{ id: "endfield", name: "Endfield" }], sources: [row], items: [row] };
     const result = withCollectibleReviews(raw, [{ sourceId: "audio", gameId: "endfield", sourceUrl: row.url, description: "Audio logs",
         patchKey: "patch", version: { title: "Patch 1", url: "", releaseDate: "2026-11-25" }, scannedAt: "2026-12-03", comparedAt: "2026-12-03",
-        category: { id: "custom-category", name: "Audio Logs" }, items: [
+        category: { id: "custom-category", name: "Audio Logs", url: row.url }, items: [
             { id: "new", name: "New recording", url: row.url + "/new", matched: false },
             { id: "known", name: "Known recording", url: row.url + "/known", matched: true },
         ] }]);

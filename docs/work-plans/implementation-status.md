@@ -16,8 +16,12 @@ This is evidence of implemented work, not blanket completion of the remaining re
 - Recurring events retain stable definition IDs and expose the current occurrence. HSR Currency Wars and Simulated Universe share weekly completion through validated links. Custom schedules retain explicit dates.
 - Event imports retain authored content, stable IDs and non-repeating history. Validation rejects malformed schedules, duplicate IDs and invalid weekly links before persistence.
 
+- Collectibles type review completed: CollectibleCategory requires a reference URL. Collectible supports optional icon, location and introduced version. Source configurations and fixtures match the contract; source loading validates category URLs.
+- Collectible patch refreshes preserve existing item IDs and optional metadata by URL. The scan patch is not assigned as the introduced version.
+
 ## Verification evidence
 
+- 2026-12-09: Collectibles contract updates passed 217 parser tests, 15 Content Review tests, parser/middleware type checks and affected-file ESLint. No parser crawl or database migration was performed for this change.
 - 2026-12-09: Completed the achievements.type.ts review. AchievementCategory, Achievement and AchievementReward are marked reviewed in data-types-tracker.md. Achievement.type uses the shared AchievementType enum; shared definitions do not store per-user completion. This records file review completion; the broader shared-type inventory and refactoring gates remain open.
 - 2026-12-07: validator renaming and reward-check improvements passed all 163 middleware tests, middleware TypeScript checks, the production UI build and affected-file ESLint checks. Achievement types and the AchievementType enum were reviewed; broader type refactoring remains open.
 - 2026-12-07: achievement compatibility cleanup passed npm test (163 middleware, 586 UI and 186 parser tests, plus tooling tests and type checks), production UI build and lint of affected files. Stored achievement data was already canonical; no database rewrite was needed.

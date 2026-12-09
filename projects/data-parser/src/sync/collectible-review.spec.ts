@@ -3,7 +3,7 @@ import { collectibleSources, collectibleUrl, reviewCollectibles, type Collectibl
 import type { SourcePage } from "./types";
 
 const source: CollectibleSource = { id: "audio", gameId: "endfield", url: "https://endfield.wiki.gg/wiki/Audio_Records",
-    description: "Audio", category: { id: "audio-logs", name: "Audio Logs" }, sectionHeading: "List of Audio Records", updatePolicy: "released-patch", matchBy: "url" };
+    description: "Audio", category: { id: "audio-logs", name: "Audio Logs", url: "https://endfield.wiki.gg/wiki/Audio_Records" }, sectionHeading: "List of Audio Records", updatePolicy: "released-patch", matchBy: "url" };
 const version = { title: "Patch One", url: "https://endfield.wiki.gg/wiki/Patch_One", releaseDate: "2026-11-25" };
 const now = new Date("2026-12-03T12:00:00Z");
 const link = { text: "A Recording", title: "", url: "https://endfield.wiki.gg/wiki/A_Recording" };
@@ -34,12 +34,14 @@ describe("patch-triggered collectible review", () => {
         expect(save).not.toHaveBeenCalled();
     });
     it("loads configurable categories without a category enum", async () => {
-        expect((await collectibleSources())[0].category.name).toBe("Audio Logs");
+        const sources = await collectibleSources();
+        expect(sources[0].category.name).toBe("Audio Logs");
+        for (const entry of sources) { expect(collectibleUrl(entry.category.url)).not.toBeNull(); }
     });
     it("extracts only the configured section, deduplicates URLs and compares catalog records", async () => {
         const save = vi.fn();
         const result = await reviewCollectibles(source, version, now, { read: vi.fn().mockResolvedValue(page),
-            catalog: async () => [{ id: "custom", name: "Custom", collectibles: [{ id: "saved", name: "Existing", url: link.url + "#anchor" }] }], save });
+            catalog: async () => [{ id: "custom", name: "Custom", url: source.url, collectibles: [{ id: "saved", name: "Existing", url: link.url + "#anchor" }] }], save });
         expect(result.fetched).toBe(true);
         expect(result.review.items).toHaveLength(1);
         expect(result.review.items[0]).toMatchObject({ name: "A Recording", matched: true });
@@ -78,6 +80,18 @@ describe("patch-triggered collectible review", () => {
     it("rejects checkpoints belonging to another source", async () => {
         const first = await reviewCollectibles(source, version, now, { read: async () => page });
         await expect(reviewCollectibles({ ...source, id: "other" }, version, now, { read: async () => page, previous: async () => first.review })).rejects.toThrow("another source");
+    });
+    it("retains item metadata and identity across patch scans without guessing introduced versions", async () => {
+        const first = await reviewCollectibles(source, version, now, { read: async () => page });
+        const saved = first.review.items[0];
+        Object.assign(saved, { id: "retained-id", icon: "/assets/record.webp", location: "Valley IV", description: "Existing details", version: "1.0" });
+        const nextLink = { ...link, text: "Another recording", url: link.url + "_2" };
+        const nextPage = { ...page, sections: [{ ...page.sections![0], links: [link, nextLink] }] };
+        const result = await reviewCollectibles(source, { ...version, title: "Patch Two", url: version.url + "_Two", releaseDate: "2026-12-01" }, now,
+            { read: async () => nextPage, previous: async () => first.review });
+        expect(result.review.items[0]).toMatchObject({ ...saved, url: link.url });
+        expect(result.review.items[1].version).toBeUndefined();
+        expect(result.review.category.url).toBe(source.category.url);
     });
     it("normalizes fragments and percent encodings while preserving article case", () => {
         expect(collectibleUrl(link.url + "#section")).toBe(collectibleUrl(link.url));

@@ -165,6 +165,7 @@ Personal collection/completion tracking and a collectible editing screen are not
 - Configure sources and category names in `projects/data-parser/sources/collectibles.json`.
 - Endfield Audio Records is configured as **Audio Logs**. No category enum is required.
 - Normal weekly runs verify the released patch, then fetch each collectible source only if its successful patch checkpoint differs. The first run establishes a baseline.
+- Collectible categories require a reference URL; configured categories use their source article. Item icons, locations and introduced versions are optional. A new patch scan retains previously captured item metadata and IDs by URL; it does not infer the introduced version from the scan patch.
 - `npm run parser:collectibles -- --game=endfield --headed` runs only the version check and collectible comparison. It does not update events or scan YouTube.
 - Unchanged patches reuse saved discoveries and recompute URL matches against the current collectible catalog without fetching the source again.
 - Missing release metadata, future releases, failed extraction and failed persistence do not advance the checkpoint.

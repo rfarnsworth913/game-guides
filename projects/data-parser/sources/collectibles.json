@@ -8,7 +8,8 @@
             "category": {
                 "id": "audio-logs",
                 "name": "Audio Logs",
-                "description": "Collectible audio records"
+                "description": "Collectible audio records",
+                "url": "https://endfield.wiki.gg/wiki/Audio_Records"
             },
             "sectionHeading": "List of Audio Records",
             "updatePolicy": "released-patch",
@@ -22,7 +23,8 @@
             "category": {
                 "id": "findings",
                 "name": "Findings",
-                "description": "E-Files, Manuscripts and Peculiars"
+                "description": "E-Files, Manuscripts and Peculiars",
+                "url": "https://endfield.wiki.gg/wiki/Findings"
             },
             "sectionHeading": "List of Findings",
             "sectionHeadings": [

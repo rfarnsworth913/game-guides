@@ -647,12 +647,12 @@ Generated 2026-12-09 (America/New_York). **88 files; 210 declarations.**
 <a id="types-projects-lib-types-collectibles-type-ts"></a>
 ## [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Collectible | type | exported | 2 | [2](../../projects/lib/types/collectibles.type.ts#L2) |
-| ☐ | CollectibleCategory | type | exported | 6 | [9](../../projects/lib/types/collectibles.type.ts#L9) |
+| ☑ | CollectibleCategory | type | exported | 6 | [1](../../projects/lib/types/collectibles.type.ts#L1) |
+| ☑ | Collectible | type | exported | 2 | [12](../../projects/lib/types/collectibles.type.ts#L12) |
 
 <!-- type-file:projects/lib/types/content-review.type.ts -->
 <a id="types-projects-lib-types-content-review-type-ts"></a>
