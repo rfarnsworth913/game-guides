@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "git": {
-    "sha": "7d476ce8f7f258395e99411be3ab95765445fc6b",
+    "sha": "29485c11ebc1f30aeb657aa555f6cecda2e197d4",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "7d476ce",
+        "sha": "29485c1",
         "upstream": "origin/dev",
-        "tracking": "[ahead 12]"
+        "tracking": "[ahead 13]"
       },
       {
         "name": "main",
@@ -429,12 +429,12 @@
     "DP-EVD-009",
     "DP-EVD-010"
   ],
-  "files": 10648,
+  "files": 10670,
   "kinds": {
     "generated-or-cache": 2444,
     "maintained": 629,
     "environment-contract": 2,
-    "vcs-metadata": 6054,
+    "vcs-metadata": 6076,
     "database-or-backup": 192,
     "planning-output": 32,
     "asset-or-sidecar": 1295
@@ -2992,8 +2992,8 @@
     },
     {
       "path": "projects/lib/types/version.type.ts",
-      "bytes": 137,
-      "mtime": 1795761119440.8638
+      "bytes": 425,
+      "mtime": 1796827589578.5215
     },
     {
       "path": "projects/lib/types/workspace.type.ts",

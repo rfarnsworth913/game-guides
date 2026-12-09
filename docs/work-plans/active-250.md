@@ -1,6 +1,6 @@
 # Combined active work queue
 
-Generated 2026-12-08. **250 unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.
+Generated 2026-12-09. **250 unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.
 
 Read in queue order. After/dependency IDs are instructions, not enforced Todoist dependencies. Complete/check evidence in the owning master, then regenerate. This file is a generated view; edits here are not a source of completion state.
 

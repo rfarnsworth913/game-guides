@@ -1,6 +1,6 @@
 # Game Guides working plans
 
-Updated 2026-12-08 (America/New_York).
+Updated 2026-12-09 (America/New_York).
 
 Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation facts remain documented; they do not automatically complete tasks.
 
@@ -8,7 +8,7 @@ Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Pr
 - Master tasks: **330**.
 - Completed tasks: **0**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **10648 files**, excluding node_modules.
+- Repository coverage: **10670 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here

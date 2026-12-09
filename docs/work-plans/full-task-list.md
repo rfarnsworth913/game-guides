@@ -1,6 +1,6 @@
 # Full task checklist
 
-Generated 2026-12-08. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-09. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 

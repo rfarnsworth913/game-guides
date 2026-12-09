@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-08 (America/New_York). **88 files; 210 declarations.**
+Generated 2026-12-09 (America/New_York). **88 files; 210 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -942,11 +942,11 @@ Re-exports:
 <a id="types-projects-lib-types-version-type-ts"></a>
 ## [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Version | type | exported | 19 | [1](../../projects/lib/types/version.type.ts#L1) |
+| ☑ | Version | type | exported | 19 | [4](../../projects/lib/types/version.type.ts#L4) |
 
 <!-- type-file:projects/lib/types/workspace.type.ts -->
 <a id="types-projects-lib-types-workspace-type-ts"></a>
