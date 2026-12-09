@@ -56,6 +56,14 @@ describe("server calendar recurrence", () => {
 });
 
 describe("dated source extraction", () => {
+    it('does not import the excluded Endfield giveaway or its broken image caption', () => {
+        const source = page(['Event','Duration'], [
+            [cell("Worker's Guards: Roll Call"), cell('2026-11-04 – 2026-12-15')],
+            [cell("Workers' Guard: Roll Call\nFile:Workers' Guard Roll Call event.png"), cell('2026-11-04 – 2026-12-15')],
+        ]);
+        expect(extractEvents(source, 'Events', now, 'EN', 'endfield').events).toEqual([]);
+        expect(extractEvents(source, 'Events', now, 'EN', 'genshin').events).toHaveLength(2);
+    });
     it('cleans broken thumbnail captions even when no article link exists', () => {
         const source = page(['Event', 'Duration'], [[{
             text: 'File:Event Repair! Drifting Art.pngRepair! Drifting Art',

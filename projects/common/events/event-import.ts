@@ -4,7 +4,7 @@ import { eventDateText, validEventDefinition } from './event-definition';
 import { currentEventOccurrence } from './event-occurrence';
 import { configureWeeklyEventLinks } from './linked-events';
 import { eventCollectionIssues } from './event-catalog-validation';
-import { classifyGameEvent, reviewedEventIdentity } from './event-classification';
+import { classifyGameEvent, reviewedEventIdentity, excludedReviewedEvent } from './event-classification';
 
 /** Merge canonical source definitions without replacing authored content or stable progress IDs. */
 export function mergeEventDefinitions(existing: readonly Event[], incoming: readonly Event[], game: string, now = new Date()): Event[] {
@@ -15,6 +15,7 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     const identity = (event: Event) => reviewedEventIdentity(game, event.name) ?? JSON.stringify([event.name.normalize('NFKC').trim().toLowerCase(), event.url, event.classification.type,
         ...(event.schedule.recurrence === EventRecurrence.None ? [eventDateText(event.schedule.startDate), eventDateText(event.schedule.endDate)] : [])]);
     for (const candidate of incoming) {
+        if (excludedReviewedEvent(game, candidate.name)) { continue; }
         const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate));
         if (index < 0) { result.push(structuredClone(candidate)); continue; }
         const previous = result[index];

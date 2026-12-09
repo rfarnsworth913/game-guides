@@ -1,0 +1,184 @@
+.achievement-reward-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.achievement-reward-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.modal.achievement-editor {
+    display: flex;
+    flex-direction: column;
+    width: min(820px, 100%);
+    max-height: 92dvh;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 16px;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    svg { display: block; width: 22px; height: 22px; flex-shrink: 0; }
+
+    .achievement-editor-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 24px;
+        border-bottom: 1px solid var(--line);
+        flex-shrink: 0;
+    }
+    .editor-emblem {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        color: var(--color-primary);
+        background: var(--color-accent-subtle);
+        svg { width: 26px; height: 26px; }
+    }
+    .editor-heading-text {
+        min-width: 0;
+        flex: 1;
+        h2 { margin: 0; font-size: 24px; overflow-wrap: anywhere; }
+        p { margin: 6px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+    }
+    .editor-icon-button {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 9px;
+        flex-shrink: 0;
+    }
+    .editor-close { align-self: flex-start; }
+    .editor-remove {
+        color: var(--color-error);
+        &:hover { border-color: currentColor; }
+    }
+    .achievement-editor-body {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        padding: 24px;
+    }
+    .editor-section {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+        h3 { margin: 0; font-size: 16px; }
+    }
+    .editor-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        button { padding: 7px 12px; }
+    }
+    label.editor-field {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 8px;
+        margin: 0;
+        font-size: 14px;
+        input, select, textarea { width: 100%; min-width: 0; margin: 0; }
+        textarea { resize: vertical; min-height: 80px; }
+    }
+    .editor-field-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 16px;
+    }
+    label.editor-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-size: 14px;
+        input { margin: 0; flex-shrink: 0; }
+    }
+    .editor-requirement-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 42px;
+        align-items: center;
+        gap: 12px;
+    }
+    .editor-reward-row {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 110px 42px;
+        align-items: start;
+        gap: 12px;
+        > .editor-remove { margin-top: 26px; }
+    }
+    .editor-reward-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        font-size: 14px;
+    }
+    .editor-empty { margin: 0; color: var(--muted); font-size: 14px; }
+    .editor-advanced {
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            list-style: none;
+            &::-webkit-details-marker { display: none; }
+            strong { font-size: 16px; }
+            small { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+        }
+        &[open] summary > svg { transform: rotate(180deg); }
+    }
+    .editor-advanced-fields { display: grid; gap: 18px; padding-top: 20px; }
+    .achievement-editor-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 24px;
+        border-top: 1px solid var(--line);
+        flex-shrink: 0;
+        > span { color: var(--muted); font-size: 12px; }
+        .error { flex-basis: 100%; order: -1; margin: 0; }
+    }
+    .editor-footer-actions { display: flex; gap: 10px; margin-left: auto; }
+
+    @media (max-width: 600px) {
+        .achievement-editor-header, .achievement-editor-body { padding: 18px; }
+        .achievement-editor-footer { padding: 16px 18px; }
+        .editor-heading-text h2 { font-size: 20px; }
+        .editor-emblem { display: none; }
+        .editor-field-pair { grid-template-columns: minmax(0, 1fr); }
+        .editor-reward-row { grid-template-columns: 64px minmax(0, 1fr) 78px 42px; gap: 8px; }
+    }
+    @media (max-width: 420px) {
+        .editor-reward-row {
+            grid-template-columns: 64px minmax(0, 1fr) 42px;
+            > label:nth-of-type(1) { grid-column: 2 / -1; }
+            > label:nth-of-type(2) { grid-column: 2; }
+            > .editor-remove { grid-column: 3; align-self: end; margin-top: 0; }
+        }
+        .editor-reward-icon { grid-row: 1 / 3; }
+    }
+}

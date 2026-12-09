@@ -8,6 +8,20 @@ import { classifyGameEvent } from '@common/events/event-classification';
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('reviewed Endfield leisure and challenge events retain identity and exclude Roll Call imports', () => {
+    for (const [name, subType] of [["Yuanyuan's Blazing Stoves", 'Fun & Games'], ['Trial of the Bow', 'Challenge']]) {
+        const original = eventFixture(name);
+        assert.equal(mergeEventDefinitions([original], [], 'endfield', now)[0].classification.subType, subType);
+        assert.deepEqual(classifyGameEvent('genshin', name, original.classification), original.classification);
+    }
+    const retained = eventFixture("Yuanyuan's Blazing Stoves", {}, {id:'retained', source:'editor'});
+    const incoming = eventFixture("Yuanyuan's Blazing Stoves", {startDate:'2026-10-15',endDate:'2026-11-24'}, {id:'parsed'});
+    assert.deepEqual(mergeEventDefinitions([retained], [incoming], 'endfield', now).map(event=>event.id), ['retained']);
+    const giveaway = eventFixture("Worker's Guards: Roll Call");
+    const broken = eventFixture("Workers' Guard: Roll Call\nFile:Workers' Guard Roll Call event.png");
+    assert.deepEqual(mergeEventDefinitions([], [giveaway, broken], 'endfield', now), []);
+    assert.equal(mergeEventDefinitions([], [giveaway], 'genshin', now).length, 1);
+});
 await test('Umbral Monument combat subtype preserves event lifecycle and existing metadata', () => {
     const original = eventFixture('Umbral Monument: Searing Scars');
     const [saved] = mergeEventDefinitions([original], [], 'endfield', now);

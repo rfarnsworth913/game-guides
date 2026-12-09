@@ -1,4 +1,6 @@
 import {TestBed} from '@angular/core/testing';
+import {By} from '@angular/platform-browser';
+import {ImageSelector} from '../../../../../shared/components/image-selector/image-selector';
 import {AchievementType} from '@lib/enums/achievements.enum';
 import {signal} from '@angular/core';
 import {Achievements} from './achievements';
@@ -38,6 +40,56 @@ describe('Achievement definitions',()=>{
     it('rejects invalid definitions before upload or saving',async()=>{
         const {component,save}=setup(true);component.open(base,achievement);component.editorAchievement!.url='javascript'+':alert(1)';
         await component.save();expect(save).not.toHaveBeenCalled();expect(component.error).toContain('HTTP/HTTPS');
+    });
+    it('edits individual requirements locally and keeps advanced fields collapsed',async()=>{
+        const {component,fixture,root,save}=setup(true);
+        root.querySelector<HTMLButtonElement>('[aria-label="Edit Secret path"]')!.click();await fixture.whenStable();fixture.detectChanges();
+        expect(root.querySelector('.editor-advanced')?.hasAttribute('open')).toBe(false);
+        expect(root.querySelectorAll('.editor-requirement-row')).toHaveLength(2);
+        root.querySelector<HTMLButtonElement>('.editor-section-heading button')!.click();await fixture.whenStable();fixture.detectChanges();
+        const input=root.querySelectorAll<HTMLInputElement>('.editor-requirement-row input')[2];
+        input.value='Defeat the guardian';input.dispatchEvent(new Event('input'));fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('[aria-label="Remove requirement 1"]')!.click();await fixture.whenStable();fixture.detectChanges();
+        expect(component.editorAchievement?.requirements).toEqual(['Open the door','Defeat the guardian']);
+        expect(achievement.achievement?.requirements).toEqual(['Find the entrance','Open the door']);
+        expect(save).not.toHaveBeenCalled();
+        await component.save();
+        expect((save.mock.calls[0][0] as Entry).achievement?.requirements).toEqual(['Open the door','Defeat the guardian']);
+    });
+    it('blocks invalid reward amounts in the form and shows save failures without closing',async()=>{
+        const {component,fixture,root,save}=setup(true);
+        root.querySelector<HTMLButtonElement>('[aria-label="Edit Secret path"]')!.click();await fixture.whenStable();fixture.detectChanges();
+        const input=root.querySelector<HTMLInputElement>('.editor-reward-row input[type="number"]')!;
+        input.value='-1';input.dispatchEvent(new Event('input'));fixture.detectChanges();await fixture.whenStable();
+        expect(root.querySelector<HTMLButtonElement>('.achievement-editor button[type="submit"]')?.disabled).toBe(true);
+        input.value='5';input.dispatchEvent(new Event('input'));fixture.detectChanges();await fixture.whenStable();
+        expect(root.querySelector<HTMLButtonElement>('.achievement-editor button[type="submit"]')?.disabled).toBe(false);
+        save.mockResolvedValueOnce(false);
+        await component.save();fixture.changeDetectorRef.markForCheck();fixture.detectChanges();
+        expect(component.editor).not.toBeNull();expect(component.saving).toBe(false);
+        expect(root.querySelector('[role="alert"]')?.textContent).toContain('Could not save changes');
+    });
+    it('selects a separate icon for each reward and saves it with the reward definition',async()=>{
+        const {component,fixture,root,save}=setup(true);
+        root.querySelector<HTMLButtonElement>('[aria-label="Edit Secret path"]')!.click();await fixture.whenStable();fixture.detectChanges();
+        const selector=fixture.debugElement.query(By.directive(ImageSelector)).componentInstance as ImageSelector;
+        expect(selector.preset()).toBe('attribute-icon');expect(selector.game()).toBe('genshin');
+        selector.value.set('/api/games/genshin/images/primogem.webp');
+        expect(component.editorDefinition?.rewards?.[0].icon).toBe('/api/games/genshin/images/primogem.webp');
+        expect(achievement.achievement?.rewards?.[0].icon).toBeUndefined();
+        await component.save();
+        expect((save.mock.calls[0][0] as Entry).achievement?.rewards?.[0])
+            .toEqual({name:'Gems',amount:5,icon:'/api/games/genshin/images/primogem.webp'});
+    });
+    it('keeps completion personal and preserves a completion change made while the editor was open',async()=>{
+        const {component,fixture,root,entries,save}=setup(true);
+        root.querySelector<HTMLButtonElement>('[aria-label="Edit Secret path"]')!.click();await fixture.whenStable();fixture.detectChanges();
+        expect(root.querySelector('.achievement-editor input[name="completed"]')).toBeNull();
+        expect(root.querySelectorAll('.achievement-editor input[type="checkbox"]')).toHaveLength(1);
+        entries.update(items=>items.map(item=>item.id===achievement.id?{...item,completed:true}:item));
+        await component.save();
+        const saved=save.mock.calls[0][0] as Entry;
+        expect(saved.completed).toBe(true);expect(saved.achievement).not.toHaveProperty('completed');
     });
 });
 

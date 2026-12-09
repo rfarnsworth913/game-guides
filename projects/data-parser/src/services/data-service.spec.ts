@@ -1,4 +1,6 @@
 import { eventFixture } from '@common/testing/event-fixture';
+import { achievementCategoryFixture, achievementFixture } from '@common/testing/achievement-fixture';
+import { GENSHIN_ACHIEVEMENT_SOURCE } from '../sync/achievement-source';
 import { EventRecurrence } from '@lib/enums/event-types.enum';
 /* eslint-disable no-undefined */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -89,6 +91,32 @@ function createRoot (fields: Record<string, unknown> = {}): RootDocument {
 describe("DataService manages database connections and stored game data", () => {
     let service: DataService;
     let originalEnv: NodeJS.ProcessEnv;
+
+    it('backs up achievement changes and stores the catalog and successful patch checkpoint together', async () => {
+        const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+        const document=createRoot({_revision:3,content:{achievements:[]}});
+        mockFindOne.mockResolvedValue(document);
+        const bound=new DataService('genshin');
+        await bound.importAchievementCategories(categories,'patch-7.2');
+        expect(mockDb.collection).toHaveBeenCalledWith('game-guides_achievement_import_backup');
+        expect(mockInsertOne).toHaveBeenCalledWith(expect.objectContaining({gameId:'genshin',revision:3,achievements:[]}));
+        expect(mockUpdateOne).toHaveBeenCalledWith({_id:document._id,_revision:3},{
+            $set:{'content.achievements':categories,_achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey:'patch-7.2',scannedAt:expect.any(String) as unknown}},$inc:{_revision:1},
+        });
+        mockFindOne.mockResolvedValue(createRoot({_achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey:'patch-7.2'}}));
+        expect(await bound.achievementPatchKey()).toBe('patch-7.2');
+        await expect(new DataService('hsr').importAchievementCategories(categories,'patch')).rejects.toThrow('Genshin');
+    });
+
+    it('does not advance an achievement checkpoint when validation or concurrent writes fail',async()=>{
+        const bound=new DataService('genshin');
+        mockFindOne.mockResolvedValue(createRoot({content:{achievements:[]}}));
+        await expect(bound.importAchievementCategories([{...achievementCategoryFixture(),name:''}],'patch')).rejects.toThrow('Invalid achievement');
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        mockUpdateOne.mockResolvedValue({matchedCount:0});
+        await expect(bound.importAchievementCategories([achievementCategoryFixture()],'patch')).rejects.toThrow('changed during import');
+        expect(mockUpdateOne).toHaveBeenCalledTimes(3);
+    });
 
     it("reads collectible categories from nested content without changing the catalog", async () => {
         const categories = [{ id: "audio", name: "Audio Logs", collectibles: [{ id: "record", name: "Recording", url: "https://example.com/record" }] }];

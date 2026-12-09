@@ -1130,7 +1130,7 @@ gg-workspace {
     }
     .category-heading {
         display: grid;
-        grid-template-columns: 24px 52px minmax(0, 1fr) auto 32px;
+        grid-template-columns: 44px 52px minmax(0, 1fr) auto 32px;
     }
     .category-toggle {
         display: grid;
@@ -1156,6 +1156,29 @@ gg-workspace {
     .drag-handle:active {
         cursor: grabbing;
     }
+    gg-achievements .drag-handle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+    }
+    gg-achievements .drag-handle[hidden] {
+        display: none;
+    }
+    gg-achievements .drag-handle:hover,
+    gg-achievements .drag-handle:focus-visible {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+        background: var(--color-accent-subtle);
+    }
+    gg-achievements .drag-handle svg {
+        display: block;
+        pointer-events: none;
+    }
     .dragging {
         opacity: 0.5;
     }
@@ -1164,7 +1187,7 @@ gg-workspace {
         outline-offset: 3px;
     }
     .achievement-row {
-        grid-template-columns: 24px 20px minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, 1fr) auto;
+        grid-template-columns: 44px 20px minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, 1fr) auto;
         align-items: center;
     }
     .achievement-row > input {
@@ -1173,7 +1196,7 @@ gg-workspace {
     }
     @media (max-width: 800px) {
         .category-heading {
-            grid-template-columns: 24px 40px minmax(0, 1fr) 32px;
+            grid-template-columns: 44px 40px minmax(0, 1fr) 32px;
             gap: 10px;
         }
         .category-heading .category-icon {
@@ -1190,7 +1213,7 @@ gg-workspace {
             grid-row: 1;
         }
         .achievement-row {
-            grid-template-columns: 24px 20px minmax(0, 1fr);
+            grid-template-columns: 44px 20px minmax(0, 1fr);
         }
         .achievement-requirements,
         .achievement-rewards,

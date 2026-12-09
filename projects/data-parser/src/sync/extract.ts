@@ -1,6 +1,7 @@
 import { EventAvailability, EventType } from "@lib/enums/event-types.enum";
 import type { EventClassification } from "@lib/types/events.type";
 import { sourceEvent } from "./event-source";
+import { excludedReviewedEvent } from '@common/events/event-classification';
 import type { Event, Version } from "@lib/types";
 import type { Link, SkippedRow, SourcePage } from "./types";
 
@@ -163,6 +164,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             const rotation = link?.url.match(/\/(20\d{2}-\d{2}-\d{2})(?:[?#]|$)/)?.[1];
             if (rotation && title.endsWith(' ' + rotation)) {title = title.slice(0, -rotation.length).trim();}
             if (!title) { continue; }
+            if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
             const dates = datesIn(period, now.getUTCFullYear());

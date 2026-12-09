@@ -1,6 +1,7 @@
 import { ACHIEVEMENT_TYPES, isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
 import { AchievementType } from '@lib/enums/achievements.enum';
 import { requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
+import { getAchievementRewardIcon } from '@common/achievements/achievement-rewards';
 import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -16,6 +17,7 @@ import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store
     providers: [ImageUploadScope],
     imports: [ImageSelector, SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective],
     templateUrl: "./achievements.html",
+    styleUrl: './achievements.scss',
 })
 export class Achievements {
     readonly imageUploads = inject(ImageUploadScope);
@@ -63,13 +65,23 @@ export class Achievements {
     get editorDefinition(): Achievement | Omit<AchievementCategory, 'achievements'> | null { return this.editor?.achievement ?? this.editor?.achievementCategory ?? null; }
     get editorAchievement(): Achievement | null { return this.editor?.achievement ?? null; }
     rewardText(rewards?: AchievementReward[]): string { return rewards?.map(reward => `${reward.amount === globalThis.undefined ? '' : reward.amount + ' \u00d7 '}${reward.name}`).join(', ') || 'Not specified'; }
+    rewardIconUrl(reward: AchievementReward): string | null {
+        const icon = getAchievementRewardIcon(this.game(), reward);
+        return icon?.startsWith('/api/games/') ? icon : this.wikiLink(icon);
+    }
     addReward(): void { const data = this.editorDefinition; if (data) {(data.rewards ??= []).push({name:''});} }
     removeReward(index: number): void { this.editorDefinition?.rewards?.splice(index, 1); }
     setRequirements(value: string): void { if (this.editorAchievement) {this.editorAchievement.requirements = value.split(/\r?\n/).filter(line => line.trim());} }
+    addRequirement(): void { this.editorAchievement?.requirements.push(''); }
+    removeRequirement(index: number): void { this.editorAchievement?.requirements.splice(index, 1); }
+    readonly editorGameName = computed(() => this.store.games?.().find(game => game.gameId === this.game())?.name ?? this.game());
+    get editorCategoryName(): string { return this.categories().find(category => category.id === this.editor?.category)?.name ?? ''; }
+    get editingExisting(): boolean { return this.store.entries().some(entry => entry.id === this.editor?.id); }
 
     editor: Entry | null = null;
     deleting: Entry | null = null;
     error = '';
+    saving = false;
     readonly dragId = signal('');
     readonly dropId = signal('');
     readonly moveNotice = signal('');
@@ -242,12 +254,17 @@ export class Achievements {
 
     async save(): Promise<void> {
         const entry = this.editor;
-        if (!entry) {
+        if (!entry || this.saving || this.imageUploads.busy()) {
             return;
         }
+        this.error = '';
         const definition = this.editorDefinition!;
         definition.name = definition.name.trim(); definition.url = definition.url.trim(); definition.description = definition.description.trim();
         if (entry.achievement) {entry.achievement.version = entry.achievement.version.trim() || '0';}
+        for (const reward of definition.rewards ?? []) {
+            const icon = getAchievementRewardIcon(entry.game, reward);
+            if (icon) { reward.icon = icon; }
+        }
         const valid = entry.achievement ? isValidAchievement(entry.achievement) : isValidAchievementCategory({...entry.achievementCategory, achievements:[]});
         if (!valid) {this.error = 'Check the title, HTTP/HTTPS URL, requirements, type, version, and reward names/amounts.'; return;}
         entry.name = definition.name;
@@ -259,10 +276,15 @@ export class Achievements {
             this.error = 'Choose a category in this game.';
             return;
         }
-        try { await this.imageUploads.commit(); } catch(error) { this.error = error instanceof Error ? error.message : 'Could not upload image.'; return; }
-        if (await this.store.save(entry)) {
-            this.editor = null;
-        }
+        this.saving = true;
+        try {
+            await this.imageUploads.commit();
+            const personal = this.store.entries().find(item => item.id === entry.id && item.game === entry.game);
+            if (await this.store.save({ ...entry, completed: personal?.completed ?? false })) { this.editor = null; }
+            else { this.error = 'Could not save changes. Please try again.'; }
+        } catch (error) {
+            this.error = error instanceof Error ? error.message : 'Could not save changes. Please try again.';
+        } finally { this.saving = false; }
     }
     async toggle(entry: Entry, event: Event): Promise<void> {
         const checkbox = event.target as HTMLInputElement;

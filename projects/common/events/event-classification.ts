@@ -5,15 +5,24 @@ import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 export function reviewedEventIdentity(game: string, name: string): string | undefined {
     if (game !== 'endfield') { return globalThis.undefined; }
     const title = name.trim().replace(/\s+/g, ' ');
+    if (/^Yuanyuan['’]s Blazing Stoves$/i.test(title)) { return "Yuanyuan's Blazing Stoves"; }
     if (/^Array Building: Mend(?:ing)? the Old Gash$/i.test(title)) { return 'Array Building: Mend the Old Gash'; }
     if (/^Caps! Shrooms! FUNGI!$/i.test(title)) { return 'Caps! Shrooms! FUNGI!'; }
     return globalThis.undefined;
+}
+
+/** Editor-requested exclusion of Endfield's Roll Call giveaway, including its broken image-caption variant. */
+export function excludedReviewedEvent(game: string, name: string): boolean {
+    return game === 'endfield' && /^Workers?\s+Guards?:\s*Roll Call$/i.test(name.split(/\s*File:/i)[0].replace(/['’]/g, '').trim());
 }
 
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
     if (game === 'endfield') {
         const title = name.trim();
+        if (reviewedEventIdentity(game, title) === "Yuanyuan's Blazing Stoves") { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
+        if (/^Trial of the Bow$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
+        if (excludedReviewedEvent(game, title)) { return { ...classification, type: EventType.Activity, subType: 'Giveaway', availability: EventAvailability.Limited }; }
         if (/^Umbral Monument\b/i.test(title)) { return { ...classification, subType: 'Combat' }; }
         if (/^Carly['’]s\b/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Camera' }; }
         if (/^Cleanse and Rinse$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
@@ -30,3 +39,4 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
     }
     return classification;
 }
+

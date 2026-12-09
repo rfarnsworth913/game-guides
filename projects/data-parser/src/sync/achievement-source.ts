@@ -1,0 +1,122 @@
+import { createHash } from 'node:crypto';
+import { parseAchievementCategories } from '@common/achievements/achievement-catalog';
+import { addAchievementRewardIcons } from '@common/achievements/achievement-rewards';
+import { AchievementType } from '@lib/enums/achievements.enum';
+import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
+import type { Version } from '@lib/types/version.type';
+import type { SourcePage, Cell } from './types';
+
+export const GENSHIN_ACHIEVEMENT_SOURCE = 'https://genshin-impact.fandom.com/wiki/Achievement';
+const heading = (text: string) => text.replace(/\[\s*(?:edit)?\s*\]/gi, '').trim().toLowerCase();
+const text = (value: string) => value.replace(/\s+/g, ' ').trim();
+const id = (kind: string, key: string) => `genshin-${kind}-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
+const article = (cell: Cell | undefined) => cell?.links.find(link => {
+    try {
+        const url = new URL(link.url);
+        return url.hostname === 'genshin-impact.fandom.com' && url.protocol === 'https:' && url.pathname.startsWith('/wiki/')
+            && !/^\/wiki\/(File|Image|Category|Special|Template):/i.test(decodeURIComponent(url.pathname)) && !url.search;
+    } catch { return false; }
+});
+type CategorySource = { name: string; url: string; icon?: string; count: number };
+
+/** Normalize article identity while retaining achievement anchors and tier descriptions separately. */
+export function achievementSourceUrl(value: string): string {
+    try {
+        const url = new URL(value);
+        return `${url.hostname.toLowerCase()}${decodeURIComponent(url.pathname).replaceAll(' ', '_')}${decodeURIComponent(url.hash).replaceAll(' ', '_')}`;
+    } catch { return value.trim(); }
+}
+
+/** Read category links only from the index table, excluding navigation and unrelated wiki links. */
+export function parseGenshinAchievementIndex(page: SourcePage): Array<CategorySource> {
+    const table = page.tables.find(table => heading(table.heading) === 'achievement categories');
+    if (!table) { throw new Error('Achievement Categories table missing; previous catalog and checkpoint retained.'); }
+    const category = table.headers.findIndex(header => /^category$/i.test(header.trim()));
+    const total = table.headers.findIndex(header => /^total achievements$/i.test(header.trim()));
+    const icon = table.headers.findIndex(header => /^icon$/i.test(header.trim()));
+    if (category < 0 || total < 0) { throw new Error('Achievement category columns changed.'); }
+    const result = new Map<string, CategorySource>();
+    for (const row of table.rows) {
+        const link = article(row[category]);
+        const count = Number(row[total]?.text.replaceAll(',', '').trim());
+        if (!link || !text(link.text) || !Number.isInteger(count) || count < 1) { throw new Error('Unrecognized achievement category row.'); }
+        const key = achievementSourceUrl(link.url);
+        if (result.has(key)) { throw new Error('Duplicate achievement category URL.'); }
+        result.set(key, { name: text(link.text), url: link.url, count, ...(row[icon]?.images?.[0]?.url ? { icon: row[icon].images![0].url } : {}) });
+    }
+    if (!result.size) { throw new Error('No achievement categories found.'); }
+    return [...result.values()];
+}
+
+/** Count every achievement tier; do not collapse rows sharing a name or article URL. */
+export function parseGenshinAchievementCategory(source: CategorySource, page: SourcePage): AchievementCategory {
+    const tables = page.tables.filter(table => heading(table.heading) === 'achievement list' || table.headers.some(header => /^achievement$/i.test(header.trim())) && !/navigation|other languages/i.test(table.heading));
+    const achievements: Array<Achievement> = [];
+    for (const table of tables) {
+        const name = table.headers.findIndex(header => /^achievement$/i.test(header.trim()));
+        const description = table.headers.findIndex(header => /^description$/i.test(header.trim()));
+        const requirements = table.headers.findIndex(header => /^requirements?$/i.test(header.trim()));
+        const hidden = table.headers.findIndex(header => /^hidden\??$/i.test(header.trim()));
+        const type = table.headers.findIndex(header => /^type$/i.test(header.trim()));
+        const version = table.headers.findIndex(header => /^version$/i.test(header.trim()));
+        if (name < 0 || description < 0) { throw new Error(`${source.name}: achievement columns changed.`); }
+        for (const row of table.rows) {
+            const link = article(row[name]);
+            const title = text(link?.text || row[name]?.text || '');
+            const detail = text(row[description]?.text ?? '');
+            if (!title || !detail) { throw new Error(`${source.name}: incomplete achievement row.`); }
+            const url = link?.url ?? `${source.url}#${encodeURIComponent(title.replaceAll(' ', '_'))}`;
+            const secret = hidden >= 0 ? text(row[hidden]?.text ?? '') : text(row[0]?.text ?? '');
+            if (hidden >= 0 && !/^(?:yes|no|true|false|hidden|visible|—|-)?$/i.test(secret)) { throw new Error(`${title}: unknown Hidden value.`); }
+            const rewardCell = row.at(-1);
+            const amount = Number(rewardCell?.text.trim());
+            const rewardName = rewardCell?.images?.[0]?.alt.replace(/^Item\s+/i, '') || 'Primogem';
+            achievements.push({ id: id('achievement', `${achievementSourceUrl(source.url)}/${achievementSourceUrl(url)}/${detail}`),
+                name: title, description: detail, url, requirements: requirements >= 0 && text(row[requirements]?.text ?? '') ? [text(row[requirements].text)] : [],
+                hidden: /^(yes|true|hidden)$/i.test(secret),
+                type: Object.values(AchievementType).find(value=>value.toLowerCase()===text(row[type]?.text??'').toLowerCase()) ?? AchievementType.Other,
+                version: version >= 0 && /^\d+(?:\.\d+)*$/.test(row[version]?.text.trim()??'') ? row[version].text.trim() : '0',
+                ...(rewardCell && /^\d+$/.test(rewardCell.text.trim()) && Number.isSafeInteger(amount) ? { rewards: [{ name: rewardName, amount }] } : {}) });
+        }
+    }
+    if (achievements.length !== source.count) { throw new Error(`${source.name}: expected ${source.count} achievements, parsed ${achievements.length}; previous catalog retained.`); }
+    return addAchievementRewardIcons('genshin', [{ id: id('category', achievementSourceUrl(source.url)), name: source.name, description: '', url: source.url,
+        ...(source.icon ? {icon:source.icon} : {}), achievements }])[0];
+}
+
+/** Add missing definitions without deleting or overwriting editor data, IDs, ordering or personal progress. */
+export function mergeAchievementCategories(existing: Array<AchievementCategory>, incoming: Array<AchievementCategory>): Array<AchievementCategory> {
+    const result = parseAchievementCategories(existing);
+    for (const category of parseAchievementCategories(incoming)) {
+        const matches = result.filter(item => item.url && achievementSourceUrl(item.url) === achievementSourceUrl(category.url) || item.name === category.name);
+        if (matches.length > 1) { throw new Error(`Ambiguous achievement category: ${category.name}.`); }
+        const current = matches[0];
+        if (!current) { result.push(structuredClone(category)); continue; }
+        for (const achievement of category.achievements) {
+            const matches = current.achievements.filter(item => item.id === achievement.id ||
+                (item.url && achievementSourceUrl(item.url) === achievementSourceUrl(achievement.url) || item.name === achievement.name) && item.description === achievement.description);
+            if (matches.length > 1) { throw new Error(`Ambiguous achievement: ${achievement.name}.`); }
+            if (!matches.length) { current.achievements.push(structuredClone(achievement)); }
+        }
+    }
+    return parseAchievementCategories(addAchievementRewardIcons('genshin', result));
+}
+
+type Dependencies = { read: (url: string) => Promise<SourcePage>; previous?: () => Promise<string | null>;
+    save?: (categories: Array<AchievementCategory>, patchKey: string) => Promise<void> };
+
+/** The weekly runner fetches all categories once per confirmed released patch. Failed scans never advance the checkpoint. */
+export async function syncGenshinAchievements(version: Version, now: Date, dependencies: Dependencies): Promise<{ fetched: boolean; categories: number; achievements: number }> {
+    const released = version.releaseDate ? new Date(version.releaseDate) : null;
+    if (!version.title.trim() || !released || !Number.isFinite(released.getTime()) || released > now) { throw new Error('Achievements require a confirmed released patch.'); }
+    const patchKey = JSON.stringify([achievementSourceUrl(version.url) || version.title.trim(), released.toISOString().slice(0,10)]);
+    if (await dependencies.previous?.() === patchKey) { return {fetched:false,categories:0,achievements:0}; }
+    const sources = parseGenshinAchievementIndex(await dependencies.read(GENSHIN_ACHIEVEMENT_SOURCE));
+    const categories: Array<AchievementCategory> = [];
+    for (const source of sources) {
+        categories.push(parseGenshinAchievementCategory(source, await dependencies.read(source.url)));
+    }
+    const validated = parseAchievementCategories(categories);
+    await dependencies.save?.(validated, patchKey);
+    return { fetched:true,categories:validated.length,achievements:validated.reduce((sum,category)=>sum+category.achievements.length,0) };
+}
