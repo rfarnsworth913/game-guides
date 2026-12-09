@@ -1,3 +1,4 @@
+import { GameVisibility } from '@lib/enums/games.enum';
 import { catalogEventScheduleIssues, eventCollectionIssues } from '@common/events/event-catalog-validation';
 import {validEventProgressAliases} from '@common/events/event-progress-migration';
 import {currentEventOccurrence} from '@common/events/event-occurrence';
@@ -168,7 +169,7 @@ export class GameRepository {
     /** Compatibility for old remove requests: restrict workspace access, never delete shared data. */
     async archive(id: string, revision: number): Promise<GameRegistration> {
         const document = await this.document(id);
-        return this.saveOverview({ ...this.overview(id, document), visibility: 'editors', revision });
+        return this.saveOverview({ ...this.overview(id, document), visibility: GameVisibility.Editors, revision });
     }
     async read(id: string): Promise<GameSnapshot> {
         const document = await this.document(id);

@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-08 (America/New_York), checkout dev @ 27ac420e9e3978eefaab329f7ac87d61ff257f2b. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-08 (America/New_York), checkout dev @ 7d476ce8f7f258395e99411be3ab95765445fc6b. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 

@@ -6,14 +6,14 @@ Planning baseline reset 2026-12-08: all tasks require fresh review. Previous com
 
 This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.
 
-- [x] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
+- [ ] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
   - Sequence: 1. Priority: p1.
   - After: Start here.
   - Master and individual files: [01 - Data Types: Game Overview first](01-application-refactoring.md#files-ar-t01).
   - Read the current GameDocument and GameRegistration declarations.
   - Record the existing fields without resetting their completed baseline.
 
-- [x] **[AR-T01-002] Document the game configuration ownership boundary**
+- [ ] **[AR-T01-002] Document the game configuration ownership boundary**
   - Sequence: 2. Priority: p1.
   - After: AR-T01-001.
   - Master and individual files: [01 - Data Types: Game Overview first](01-application-refactoring.md#files-ar-t01).

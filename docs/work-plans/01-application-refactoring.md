@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-08 (America/New_York), checkout dev @ 27ac420e9e3978eefaab329f7ac87d61ff257f2b. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-08 (America/New_York), checkout dev @ 7d476ce8f7f258395e99411be3ab95765445fc6b. **0/110 complete**; 90 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,9 +20,9 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Data Types: Game Overview first | 0/10 | [35 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [78 paths](#files-ar-t02) |
-| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [84 paths](#files-ar-t03) |
+| 01 - Data Types: Game Overview first | 0/10 | [42 paths](#files-ar-t01) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [79 paths](#files-ar-t02) |
+| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [85 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
 | 05 - Data Parsers: refactor the existing pipeline | 0/10 | [70 paths](#files-ar-par) |
 | 06 - Events Management | 0/10 | [43 paths](#files-ar-evt) |
@@ -32,7 +32,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 10 - Remaining runtime and UI | 0/10 | [302 paths](#files-ar-oth) |
 | 11 - Remaining files, tooling and operations | 0/10 | [125 paths](#files-ar-ops) |
 
-Repository coverage: **10532 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **10648 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -53,28 +53,33 @@ The primary rule source is ../eslint-config-personal. AR-LNT plans its package u
 ### 01 - Data Types: Game Overview first
 
 <a id="files-ar-t01"></a>
-<details><summary>Individual files for AR-T01 (35)</summary>
+<details><summary>Individual files for AR-T01 (42)</summary>
 
 - [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Update affected contract consumer.
 - [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/core/auth/game-workspace.guard.ts](../../projects/guides-app/src/app/core/auth/game-workspace.guard.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/core/state/game-registry.store.spec.ts](../../projects/guides-app/src/app/core/state/game-registry.store.spec.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/global/game-library/components/game-card.ts](../../projects/guides-app/src/app/features/global/game-library/components/game-card.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/features/global/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) — Update affected contract consumer.
+- [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts) — Update affected contract consumer.
 - [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) — Update affected contract consumer.
+- [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) — Update affected contract consumer.
 - [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) — Update affected contract consumer.
 - [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts) — Update affected contract consumer.
 - [projects/lib/types/version.type.ts](../../projects/lib/types/version.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) — Update affected contract consumer.
+- [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) — Update affected contract consumer.
 - [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Update affected contract consumer.
 - [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Update affected contract consumer.
 - [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) — Planned edit / compatibility check.
@@ -89,6 +94,8 @@ The primary rule source is ../eslint-config-personal. AR-LNT plans its package u
 - [projects/middleware/src/modules/documents/stories/story-redesign.test.ts](../../projects/middleware/src/modules/documents/stories/story-redesign.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/game-library/game-library.test.ts](../../projects/middleware/src/modules/game-library/game-library.test.ts) — Update affected contract consumer.
+- [projects/middleware/src/modules/games/game-registry.test.ts](../../projects/middleware/src/modules/games/game-registry.test.ts) — Update affected contract consumer.
 - [projects/middleware/src/modules/games/games.repository.ts](../../projects/middleware/src/modules/games/games.repository.ts) — Update affected contract consumer.
 
 </details>
@@ -102,7 +109,7 @@ The primary rule source is ../eslint-config-personal. AR-LNT plans its package u
     - Record the existing fields without resetting their completed baseline.
   - Individual files: [AR-T01 file list](#files-ar-t01).
   <!-- notes:AR-T01-001 -->
-_Add evidence or decisions here._
+Reviewed 2026-12-08: games.type.ts imports GameFeature and GameVisibility from games.enum.ts. Consumers, editor bindings, access checks and validators use the enum values. Farming remains supported. JSON/database values remain unchanged, so no data migration is required. Both files and their declarations are marked reviewed in data-types-tracker.md. Validation: 983 tests passed; middleware/parser type checks and UI production build passed; modified files have no lint errors. Repository lint has an unrelated no-bitwise error in projects/data-parser/src/sync/browser-source.ts:124. Remaining unknown content arrays and broader contract refactoring remain open; this review does not complete the Game Overview phase.
   <!-- /notes:AR-T01-001 -->
 
 - [ ] **[AR-T01-002] Document the game configuration ownership boundary**
@@ -228,7 +235,7 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (78)</summary>
+<details><summary>Individual files for AR-T02 (79)</summary>
 
 - [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
@@ -270,6 +277,7 @@ _Add evidence or decisions here._
 - [projects/lib/constants/story-video-sources.constants.ts](../../projects/lib/constants/story-video-sources.constants.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Review exported declaration; update affected contracts.
@@ -448,7 +456,7 @@ _Add evidence or decisions here._
 ### 03 - Data Types: location, constants and runtime boundaries
 
 <a id="files-ar-t03"></a>
-<details><summary>Individual files for AR-T03 (84)</summary>
+<details><summary>Individual files for AR-T03 (85)</summary>
 
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/achievement-rewards.ts](../../projects/common/achievements/achievement-rewards.ts) — Planned edit / compatibility check.
@@ -528,6 +536,7 @@ _Add evidence or decisions here._
 - [projects/lib/constants/world-quest.constants.ts](../../projects/lib/constants/world-quest.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Planned edit / compatibility check.

@@ -1,3 +1,4 @@
+import { GameVisibility } from '@lib/enums/games.enum';
 import { ImageUploadScope } from '../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
@@ -67,7 +68,7 @@ export class GameLibraryPage {
  beginCollections():void {this.editing.set(structuredClone(this.preferences.library().collections));this.collectionError.set('');}
  closeCollections():void {if(this.imageUploads.busy()) {return;}const editing=this.editing();if(editing && (this.imageUploads.hasPending() || JSON.stringify(editing)!==JSON.stringify(this.preferences.library().collections))) {this.confirmation.set({message:'Discard collection changes?'});return;}this.finishCloseCollections();}
  private finishCloseCollections():void {this.editing.set(null);if(this.url().includes('organize=true')) {this.router.navigateByUrl('/library').catch(()=>this.collectionError.set('Could not open library.'));}}
- async confirmAction():Promise<void> {const action=this.confirmation();this.confirmation.set(null);if(action?.game) {try{await this.store.saveGameOverview({...action.game,visibility:'editors'});}catch(error){this.collectionError.set(error instanceof Error?error.message:'Could not update game.');}}else{this.finishCloseCollections();}}
+ async confirmAction():Promise<void> {const action=this.confirmation();this.confirmation.set(null);if(action?.game) {try{await this.store.saveGameOverview({...action.game,visibility:GameVisibility.Editors});}catch(error){this.collectionError.set(error instanceof Error?error.message:'Could not update game.');}}else{this.finishCloseCollections();}}
  addCollection():void {this.editing.update(items=>[...items??[],this.preferences.addCollection()]);}
  removeCollection(index:number):void {this.editing.update(items=>items?.filter((_,i)=>i!==index)??[]);}
  moveCollection(index:number,direction:number,event?:Event):void {event?.preventDefault();const items=[...this.editing()??[]],target=index+direction;if(target<0||target>=items.length){return;}[items[index],items[target]]=[items[target],items[index]];this.editing.set(items);}

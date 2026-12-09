@@ -1,7 +1,22 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { configurationFields, documentConfiguration, flatGameDocument, storedGameId } from './game-configuration-document';
-import { canAccessFeature, canAccessGame, defaultGameOverview, validGameOverview } from '@common/workspace/game-overview';
+import { GAME_FEATURES, canAccessFeature, canAccessGame, defaultGameOverview, isGameFeature, validGameOverview } from '@common/workspace/game-overview';
+
+await test('enum configurations retain existing JSON values and support every registered feature', () => {
+    const game = defaultGameOverview('genshin');
+    assert.deepEqual([...GAME_FEATURES.map(feature => feature.id)].sort(), Object.values(GameFeature).sort());
+    const stored: unknown = JSON.parse(JSON.stringify(game));
+    assert.equal(validGameOverview(stored), true);
+    assert.deepEqual(documentConfiguration({ gameConfiguration: stored }, 'genshin'), game);
+    assert.equal(canAccessFeature(game, GameFeature.Farming), true);
+    assert.equal(isGameFeature('farming'), true);
+    assert.equal(isGameFeature('constructor'), false);
+    assert.equal(isGameFeature(null), false);
+    assert.equal(validGameOverview({ ...game, visibility: 'private' }), false);
+    assert.equal(validGameOverview({ ...game, features: { story: { feature: 'story', visibility: 'private' } } }), false);
+});
 
 await test('legacy game configuration conversion preserves content, IDs, disabled features and version', () => {
     const old = { name: 'Original parser name', _gameId: 'genshin', _revision: 18, custom: { keep: true },
@@ -15,7 +30,7 @@ await test('legacy game configuration conversion preserves content, IDs, disable
     assert.equal('id' in registration, false);
     assert.equal('gameId' in converted.gameConfiguration, false);
     assert.deepEqual(converted.gameConfiguration.genres, ['RPG']);
-    assert.deepEqual(converted.gameConfiguration.features, { story: { feature: 'story', visibility: 'public' } });
+    assert.deepEqual(converted.gameConfiguration.features, { story: { feature: GameFeature.Story, visibility: GameVisibility.Public } });
     assert.deepEqual(converted.content.story, old.story);
     assert.deepEqual(converted.content.characters, old.characters);
     assert.deepEqual(converted.version, old.version);
@@ -26,19 +41,19 @@ await test('legacy game configuration conversion preserves content, IDs, disable
 
 await test('game and feature access inherit restrictions without making shared definitions private', () => {
     const game = defaultGameOverview('genshin');
-    game.features.story = { feature: 'story', visibility: 'editors' };
+    game.features.story = { feature: GameFeature.Story, visibility: GameVisibility.Editors };
     assert.equal(validGameOverview(game), true);
     assert.equal(canAccessGame(game), true);
     assert.equal(canAccessFeature(game, 'story'), false);
     assert.equal(canAccessFeature(game, 'story', true), true);
     delete game.features.events;
     assert.equal(canAccessFeature(game, 'events', true), false);
-    game.visibility = 'editors';
+    game.visibility = GameVisibility.Editors;
     assert.equal(canAccessFeature(game, 'characters'), false);
     assert.equal(canAccessFeature(game, 'characters', true), true);
-    assert.equal(validGameOverview({ ...game, features: { story: { feature: 'events', visibility: 'public' } } }), false);
-    assert.equal(validGameOverview({ ...game, features: { story: { feature: 'story', visibility: true } } }), false);
-    assert.equal(validGameOverview({ ...game, features: { unsupported: { feature: 'unsupported', visibility: 'public' } } }), false);
+    assert.equal(validGameOverview({ ...game, features: { story: { feature: GameFeature.Events, visibility: GameVisibility.Public } } }), false);
+    assert.equal(validGameOverview({ ...game, features: { story: { feature: GameFeature.Story, visibility: true } } }), false);
+    assert.equal(validGameOverview({ ...game, features: { unsupported: { feature: 'unsupported', visibility: GameVisibility.Public } } }), false);
 });
 
 await test('stored genre conversion combines classifications and removes aliases without changing content or revision', () => {

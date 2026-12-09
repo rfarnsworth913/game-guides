@@ -3,8 +3,9 @@ import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkb
 import { afterNextRender, Component, ElementRef, inject, Injector, input, OnInit, output, signal, viewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { defaultGameOverview, GAME_FEATURES, gameColorHex, gameOverviewErrors, normalizeGameColor, type GameOverviewField } from '@common/workspace/game-overview';
-import type { GameFeature, GameRegistration, GameVisibility } from '@lib/types/games.type';
+import { defaultGameOverview, GAME_FEATURES, gameColorHex, gameOverviewErrors, isGameFeature, normalizeGameColor, type GameOverviewField } from '@common/workspace/game-overview';
+import type { GameRegistration } from '@lib/types/games.type';
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { WorkspaceStore } from '../../../../core/state/workspace.store';
 import { DialogFocusDirective } from '../../../../shared/directives/dialog-focus/dialog-focus';
 import { ImageSelector } from '../../../../shared/components/image-selector/image-selector';
@@ -34,6 +35,7 @@ export class GameManager implements OnInit {
     readonly tab = signal<EditorTab>('overview');
     readonly error = signal('');
     readonly features = [...GAME_FEATURES].sort((a, b) => a.title.localeCompare(b.title));
+    readonly gameVisibility = GameVisibility;
     readonly gameTypes = ['RPG', 'JRPG', 'Action RPG', 'MMORPG', 'Adventure', 'Strategy', 'Gacha', 'Other'].sort((a, b) => a.localeCompare(b));
     draft: GameRegistration | null = null;
     creating = false;
@@ -98,8 +100,11 @@ export class GameManager implements OnInit {
     }
     toggleFeature(id: GameFeature): void {
         if (!this.draft) {return;}
-        if (this.draft.features[id]) {this.draft.features = Object.fromEntries(Object.entries(this.draft.features).filter(([feature]) => feature !== id));}
-        else {this.draft.features[id] = { feature: id, visibility: 'public' };}
+        if (this.draft.features[id]) {
+            this.draft.features = Object.fromEntries(Object.entries(this.draft.features)
+                .filter(([feature]) => isGameFeature(feature) && feature !== id));
+        }
+        else {this.draft.features[id] = { feature: id, visibility: GameVisibility.Public };}
     }
     setFeatureVisibility(id: GameFeature, visibility: GameVisibility): void {
         const feature = this.draft?.features[id];

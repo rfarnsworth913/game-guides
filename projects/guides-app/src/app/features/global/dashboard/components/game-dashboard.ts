@@ -1,3 +1,4 @@
+import { GameFeature } from '@lib/enums/games.enum';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -58,12 +59,12 @@ export class GameDashboard {
     readonly statistics = computed(() => {
         const summary = this.summary();
         return [
-            ...(this.supports('characters') ? [{ key: 'characters', label: 'Characters', value: String(summary?.characters?.owned ?? 0), detail: 'In your collection', feature: 'characters' }] : []),
-            ...(this.supports('plans') || this.supports('characters') ? [{ key: 'plans', label: 'Plans', value: String(summary?.planCount ?? 0), detail: 'Active goals', feature: this.supports('plans') ? 'plans' : 'characters' }] : []),
-            ...(this.supports('story') && summary?.story?.total ? [{ key: 'story', label: 'Story Progress', value: this.percent(summary.story), detail: `${summary.story.completed} / ${summary.story.total} items`, feature: 'story' }] : []),
+            ...(this.supports('characters') ? [{ key: 'characters', label: 'Characters', value: String(summary?.characters?.owned ?? 0), detail: 'In your collection', feature: GameFeature.Characters }] : []),
+            ...(this.supports('plans') || this.supports('characters') ? [{ key: 'plans', label: 'Plans', value: String(summary?.planCount ?? 0), detail: 'Active goals', feature: this.supports('plans') ? GameFeature.Plans : GameFeature.Characters }] : []),
+            ...(this.supports('story') && summary?.story?.total ? [{ key: 'story', label: 'Story Progress', value: this.percent(summary.story), detail: `${summary.story.completed} / ${summary.story.total} items`, feature: GameFeature.Story }] : []),
             ...(this.supports('events') ? [{ key: 'events', label: 'Active Events', value: String(this.timedEvents().filter(item => eventStatus(item, this.now()) === 'Active').length),
-                detail: `${this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Active' && this.end(item) - this.now() <= 3 * 86400000).length} ending soon`, feature: 'events' }] : []),
-            ...(this.supports('achievements') && summary?.achievements?.total ? [{ key: 'achievements', label: 'Achievements', value: this.percent(summary.achievements), detail: `${summary.achievements.completed} / ${summary.achievements.total} complete`, feature: 'achievements' }] : []),
+                detail: `${this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Active' && this.end(item) - this.now() <= 3 * 86400000).length} ending soon`, feature: GameFeature.Events }] : []),
+            ...(this.supports('achievements') && summary?.achievements?.total ? [{ key: 'achievements', label: 'Achievements', value: this.percent(summary.achievements), detail: `${summary.achievements.completed} / ${summary.achievements.total} complete`, feature: GameFeature.Achievements }] : []),
         ];
     });
     readonly icons: Record<string, string> = {

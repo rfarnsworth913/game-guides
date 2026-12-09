@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-12-08: 10532 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-12-08: 10648 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -8,13 +8,13 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 
 | Kind | Files |
 | --- | ---: |
-| asset-or-sidecar | 1291 |
+| asset-or-sidecar | 1295 |
 | database-or-backup | 192 |
 | environment-contract | 2 |
 | generated-or-cache | 2444 |
-| maintained | 628 |
+| maintained | 629 |
 | planning-output | 32 |
-| vcs-metadata | 5943 |
+| vcs-metadata | 6054 |
 
 | Root | Files |
 | --- | ---: |
@@ -23,7 +23,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 5943 |
+| .git | 6054 |
 | .github | 6 |
 | .gitignore | 1 |
 | .node-version | 1 |
@@ -41,8 +41,8 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | projects/common | 57 |
 | projects/data-parser | 56 |
 | projects/database | 107 |
-| projects/guides-app | 1615 |
-| projects/lib | 55 |
+| projects/guides-app | 1619 |
+| projects/lib | 56 |
 | projects/middleware | 103 |
 | tmp | 1796 |
 | tooling | 11 |

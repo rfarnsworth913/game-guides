@@ -1,3 +1,4 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -48,7 +49,7 @@ describe('Scalable game navigation',()=>{
  });
  it('uses the shared feature registry and hides disabled/editor-only features from players',async()=>{
     const {fixture,component,root}=await setup('genshin');
-    const game={...defaultGameOverview('genshin'),features:{story:{feature:'story' as const,visibility:'editors' as const},characters:{feature:'characters' as const,visibility:'public' as const}}};
+    const game={...defaultGameOverview('genshin'),features:{story:{feature:GameFeature.Story as const,visibility:GameVisibility.Editors as const},characters:{feature:GameFeature.Characters as const,visibility:GameVisibility.Public as const}}};
     fixture.componentRef.setInput('catalog',[game]);fixture.detectChanges();
     expect(root.querySelector('a[href="/games/genshin/story"]')).toBeNull();expect(root.querySelector('a[href="/games/genshin/characters"]')).not.toBeNull();expect(component.workspaceLinks()).toHaveLength(1);
     expect(root.querySelectorAll('.game-nav-divider')).toHaveLength(1);
@@ -64,7 +65,7 @@ describe('Scalable game navigation',()=>{
  it('switches to the current feature when supported, falls back to the previous accessible feature, and retains the route on cancellation',async()=>{
     const {component,router,prefs}=await setup('genshin');
     const spy=vi.spyOn(router,'navigateByUrl').mockResolvedValue(true);await component.navigation.select('hsr');expect(spy).toHaveBeenCalledWith('/games/hsr/story');
-    component.navigation.store.games.set([{...defaultGameOverview('hsr'),features:{events:{feature:'events',visibility:'public'}}}]);
+    component.navigation.store.games.set([{...defaultGameOverview('hsr'),features:{events:{feature:GameFeature.Events,visibility:GameVisibility.Public}}}]);
     prefs.remember('hsr','events');await component.navigation.select('hsr');expect(spy).toHaveBeenLastCalledWith('/games/hsr/events');
     spy.mockResolvedValue(false);component.navigation.open();await component.navigation.select('hsr');expect(component.navigation.opened()).toBe(true);expect(component.navigation.error()).toContain('cancelled');
  });

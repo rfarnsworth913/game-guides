@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
+Generated 2026-12-08 (America/New_York). **88 files; 210 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -56,6 +56,7 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 | [projects/lib/constants/story-video-sources.constants.ts](#types-projects-lib-constants-story-video-sources-constants-ts) | 1 |
 | [projects/lib/enums/achievements.enum.ts](#types-projects-lib-enums-achievements-enum-ts) | 1 |
 | [projects/lib/enums/event-types.enum.ts](#types-projects-lib-enums-event-types-enum-ts) | 3 |
+| [projects/lib/enums/games.enum.ts](#types-projects-lib-enums-games-enum-ts) | 2 |
 | [projects/lib/enums/story-tracking.enum.ts](#types-projects-lib-enums-story-tracking-enum-ts) | 3 |
 | [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 3 |
 | [projects/lib/types/character-display.type.ts](#types-projects-lib-types-character-display-type-ts) | 1 |
@@ -73,7 +74,7 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 | [projects/lib/types/farming.type.ts](#types-projects-lib-types-farming-type-ts) | 4 |
 | [projects/lib/types/game-image.type.ts](#types-projects-lib-types-game-image-type-ts) | 3 |
 | [projects/lib/types/game-library.type.ts](#types-projects-lib-types-game-library-type-ts) | 6 |
-| [projects/lib/types/games.type.ts](#types-projects-lib-types-games-type-ts) | 6 |
+| [projects/lib/types/games.type.ts](#types-projects-lib-types-games-type-ts) | 4 |
 | [projects/lib/types/gear-source.type.ts](#types-projects-lib-types-gear-source-type-ts) | 2 |
 | [projects/lib/types/index.ts](#types-projects-lib-types-index-ts) | 0 |
 | [projects/lib/types/inventory.type.ts](#types-projects-lib-types-inventory-type-ts) | 5 |
@@ -150,7 +151,7 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | GameOverviewField | type | exported | 9 | [15](../../projects/common/workspace/game-overview.ts#L15) |
+| ☐ | GameOverviewField | type | exported | 9 | [16](../../projects/common/workspace/game-overview.ts#L16) |
 
 <!-- type-file:projects/data-parser/src/sync/achievement-source.ts -->
 <a id="types-projects-data-parser-src-sync-achievement-source-ts"></a>
@@ -439,8 +440,8 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | GameManagementRequest | type | exported | 5 | [12](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L12) |
-| ☐ | EditorTab | type | local / ambient | 3 | [13](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L13) |
+| ☐ | GameManagementRequest | type | exported | 5 | [13](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L13) |
+| ☐ | EditorTab | type | local / ambient | 3 | [14](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L14) |
 
 <!-- type-file:projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts -->
 <a id="types-projects-guides-app-src-app-layouts-main-layout-components-sidebar-workspace-sidebar-ts"></a>
@@ -561,6 +562,17 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 | ☐ | EventType | enum | exported | 84 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
 | ☐ | EventRecurrence | enum | exported | 89 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
 | ☐ | EventAvailability | enum | exported | 71 | [20](../../projects/lib/enums/event-types.enum.ts#L20) |
+
+<!-- type-file:projects/lib/enums/games.enum.ts -->
+<a id="types-projects-lib-enums-games-enum-ts"></a>
+## [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts)
+
+- [x] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☑ | GameFeature | enum | exported | 40 | [1](../../projects/lib/enums/games.enum.ts#L1) |
+| ☑ | GameVisibility | enum | exported | 49 | [12](../../projects/lib/enums/games.enum.ts#L12) |
 
 <!-- type-file:projects/lib/enums/story-tracking.enum.ts -->
 <a id="types-projects-lib-enums-story-tracking-enum-ts"></a>
@@ -784,16 +796,14 @@ Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 <a id="types-projects-lib-types-games-type-ts"></a>
 ## [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | GameDocument | type | exported | 6 | [10](../../projects/lib/types/games.type.ts#L10) |
-| ☐ | GameConfiguration | type | exported | 2 | [32](../../projects/lib/types/games.type.ts#L32) |
-| ☐ | GameFeatureConfig | type | exported | 1 | [52](../../projects/lib/types/games.type.ts#L52) |
-| ☐ | GameVisibility | type | exported | 3 | [59](../../projects/lib/types/games.type.ts#L59) |
-| ☐ | GameFeature | type | exported | 7 | [61](../../projects/lib/types/games.type.ts#L61) |
-| ☐ | GameRegistration | type | exported | 50 | [67](../../projects/lib/types/games.type.ts#L67) |
+| ☑ | GameDocument | type | exported | 6 | [12](../../projects/lib/types/games.type.ts#L12) |
+| ☑ | GameConfiguration | type | exported | 2 | [33](../../projects/lib/types/games.type.ts#L33) |
+| ☑ | GameFeatureConfig | type | exported | 1 | [52](../../projects/lib/types/games.type.ts#L52) |
+| ☑ | GameRegistration | type | exported | 50 | [61](../../projects/lib/types/games.type.ts#L61) |
 
 <!-- type-file:projects/lib/types/gear-source.type.ts -->
 <a id="types-projects-lib-types-gear-source-type-ts"></a>

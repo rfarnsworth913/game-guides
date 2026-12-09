@@ -1,3 +1,4 @@
+import { GameVisibility } from '@lib/enums/games.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { achievementFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
@@ -25,8 +26,8 @@ const snapshot = (): GameSnapshot => ({ id: 'genshin', name: 'Genshin Impact', r
 
 await test('dashboard summary and event projections enforce scope, visibility and account isolation without exposing catalogs', async t => {
     const game = snapshot();
-    game.overview!.features.characters!.visibility = 'editors';
-    const hidden = { ...defaultGameOverview('hsr'), visibility: 'editors' as const };
+    game.overview!.features.characters!.visibility = GameVisibility.Editors;
+    const hidden = { ...defaultGameOverview('hsr'), visibility: GameVisibility.Editors as const };
     const state: Record<string, PlayerState> = { 'genshin/quest': { completed: true, quantity: 0, target: 0 } };
     const owners: string[] = [];
     const server = createApi({
@@ -64,7 +65,7 @@ await test('dashboard summary and event projections enforce scope, visibility an
     const events = await (await request('events/genshin', {})).json() as DashboardEvents;
     assert.deepEqual(events.entries.map(item => item.id), ['active']);
     assert.equal(events.entries.some(item => item.kind !== 'events'), false);
-    game.overview!.features.events!.visibility = 'editors';
+    game.overview!.features.events!.visibility = GameVisibility.Editors;
     assert.deepEqual((await (await request('events', {})).json() as DashboardEvents).entries, []);
 });
 

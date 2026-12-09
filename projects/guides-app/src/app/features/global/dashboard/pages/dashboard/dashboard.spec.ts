@@ -1,3 +1,4 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { signal } from '@angular/core';
@@ -70,7 +71,7 @@ describe('Scoped dashboard projections', () => {
     });
     it('scopes game data and hides disabled/editor-only widgets', () => {
         const { page, fixture, data, store, root } = setup();
-        const game = { ...defaultGameOverview('genshin'), features: { events: { feature: 'events' as const, visibility: 'public' as const }, story: { feature: 'story' as const, visibility: 'editors' as const } } };
+        const game = { ...defaultGameOverview('genshin'), features: { events: { feature: GameFeature.Events as const, visibility: GameVisibility.Public as const }, story: { feature: GameFeature.Story as const, visibility: GameVisibility.Editors as const } } };
         store.games.set([game]); fixture.componentRef.setInput('context', game);
         data.events.set({ entries: [event('ours'), { ...event('other'), game: 'hsr' }], errors: [] }); fixture.detectChanges();
         expect(page.events().map(entry => entry.id)).toEqual(['ours']);

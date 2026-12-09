@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-08",
   "git": {
-    "sha": "27ac420e9e3978eefaab329f7ac87d61ff257f2b",
+    "sha": "7d476ce8f7f258395e99411be3ab95765445fc6b",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "27ac420",
+        "sha": "7d476ce",
         "upstream": "origin/dev",
-        "tracking": "[ahead 11]"
+        "tracking": "[ahead 12]"
       },
       {
         "name": "main",
@@ -429,15 +429,15 @@
     "DP-EVD-009",
     "DP-EVD-010"
   ],
-  "files": 10532,
+  "files": 10648,
   "kinds": {
     "generated-or-cache": 2444,
-    "maintained": 628,
+    "maintained": 629,
     "environment-contract": 2,
-    "vcs-metadata": 5943,
+    "vcs-metadata": 6054,
     "database-or-backup": 192,
     "planning-output": 32,
-    "asset-or-sidecar": 1291
+    "asset-or-sidecar": 1295
   },
   "maintainedFiles": [
     {
@@ -817,8 +817,8 @@
     },
     {
       "path": "projects/common/workspace/game-overview.ts",
-      "bytes": 9599,
-      "mtime": 1795761118999.9622
+      "bytes": 9976,
+      "mtime": 1796785306383.3215
     },
     {
       "path": "projects/common/workspace/workspace.ts",
@@ -1182,8 +1182,8 @@
     },
     {
       "path": "projects/guides-app/src/app/core/auth/game-workspace.guard.ts",
-      "bytes": 1201,
-      "mtime": 1796591151710.7327
+      "bytes": 1271,
+      "mtime": 1796785307376.3345
     },
     {
       "path": "projects/guides-app/src/app/core/state/game-library-account.spec.ts",
@@ -1212,8 +1212,8 @@
     },
     {
       "path": "projects/guides-app/src/app/core/state/game-registry.store.spec.ts",
-      "bytes": 3792,
-      "mtime": 1796591810375.488
+      "bytes": 3910,
+      "mtime": 1796785164919.7422
     },
     {
       "path": "projects/guides-app/src/app/core/state/game-switcher-control.spec.ts",
@@ -2267,8 +2267,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts",
-      "bytes": 8414,
-      "mtime": 1796591151662.5947
+      "bytes": 8527,
+      "mtime": 1796785164956.3884
     },
     {
       "path": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html",
@@ -2282,8 +2282,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts",
-      "bytes": 15175,
-      "mtime": 1796591810378.688
+      "bytes": 15290,
+      "mtime": 1796785164959.4197
     },
     {
       "path": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts",
@@ -2357,8 +2357,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/global/game-library/pages/game-library.ts",
-      "bytes": 9805,
-      "mtime": 1796591151658.1902
+      "bytes": 9874,
+      "mtime": 1796785164968.0437
     },
     {
       "path": "projects/guides-app/src/app/features/global/settings/pages/settings/settings.html",
@@ -2382,8 +2382,8 @@
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html",
-      "bytes": 11444,
-      "mtime": 1796591151649.9521
+      "bytes": 11538,
+      "mtime": 1796785205559.064
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss",
@@ -2392,13 +2392,13 @@
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts",
-      "bytes": 9668,
-      "mtime": 1796591810352.5916
+      "bytes": 9821,
+      "mtime": 1796785308236.3003
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts",
-      "bytes": 11073,
-      "mtime": 1796591151649.9521
+      "bytes": 11256,
+      "mtime": 1796785374911.422
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.html",
@@ -2412,13 +2412,13 @@
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts",
-      "bytes": 6812,
-      "mtime": 1796591810352.5916
+      "bytes": 6950,
+      "mtime": 1796785164973.0415
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts",
-      "bytes": 4013,
-      "mtime": 1796591151651.0366
+      "bytes": 4050,
+      "mtime": 1796785307784.4226
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/event-schedule-editor.spec.ts",
@@ -2831,9 +2831,14 @@
       "mtime": 1796580988844.0457
     },
     {
+      "path": "projects/lib/enums/games.enum.ts",
+      "bytes": 327,
+      "mtime": 1796785163685.5747
+    },
+    {
       "path": "projects/lib/enums/index.ts",
-      "bytes": 142,
-      "mtime": 1796645465864.4297
+      "bytes": 182,
+      "mtime": 1796785025804.4973
     },
     {
       "path": "projects/lib/enums/story-tracking.enum.ts",
@@ -2932,8 +2937,8 @@
     },
     {
       "path": "projects/lib/types/games.type.ts",
-      "bytes": 2683,
-      "mtime": 1796583288459.0798
+      "bytes": 2571,
+      "mtime": 1796785836579.733
     },
     {
       "path": "projects/lib/types/gear-source.type.ts",
@@ -3232,8 +3237,8 @@
     },
     {
       "path": "projects/middleware/src/modules/dashboard/dashboard.test.ts",
-      "bytes": 9571,
-      "mtime": 1796646768055.2764
+      "bytes": 9666,
+      "mtime": 1796785165035.0518
     },
     {
       "path": "projects/middleware/src/modules/documents/achievements.test.ts",
@@ -3242,8 +3247,8 @@
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.test.ts",
-      "bytes": 5992,
-      "mtime": 1796591426180.675
+      "bytes": 7096,
+      "mtime": 1796785321509.6602
     },
     {
       "path": "projects/middleware/src/modules/documents/game-configuration-document.ts",
@@ -3352,13 +3357,13 @@
     },
     {
       "path": "projects/middleware/src/modules/game-library/game-library.test.ts",
-      "bytes": 5607,
-      "mtime": 1796591426182.6736
+      "bytes": 5712,
+      "mtime": 1796785165040.8977
     },
     {
       "path": "projects/middleware/src/modules/games/game-registry.test.ts",
-      "bytes": 12744,
-      "mtime": 1796647166584.2366
+      "bytes": 12921,
+      "mtime": 1796785165042.8977
     },
     {
       "path": "projects/middleware/src/modules/games/games.controller.ts",
@@ -3367,8 +3372,8 @@
     },
     {
       "path": "projects/middleware/src/modules/games/games.repository.ts",
-      "bytes": 15924,
-      "mtime": 1796646567214.8162
+      "bytes": 15993,
+      "mtime": 1796785165044.8958
     },
     {
       "path": "projects/middleware/src/modules/games/games.routes.ts",
