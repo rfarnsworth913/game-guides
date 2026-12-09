@@ -7,6 +7,7 @@ import type { SourcePage, YouTubeListingScan, Link } from "./types";
 import { excludedYouTubeFormat, includesYouTubeShorts } from "@common/quests/youtube-review-policy";
 import { youtubeVideoId } from "@common/quests/youtube-video";
 import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
+import { extractInfobox } from './infobox';
 
 export type SourceCapture = (page: SourcePage, html: string) => Promise<void>;
 
@@ -121,7 +122,7 @@ export class BrowserSource {
                 const tables = [...root.querySelectorAll("table")].map((table) => {
                     const ancestors: Array<Element> = [];
                     for (const item of tableHeadings) {
-                        if (!(item.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING)) { continue; }
+                        if (!item.contains(table) && item.compareDocumentPosition(table) !== Node.DOCUMENT_POSITION_FOLLOWING) { continue; }
                         while (ancestors.length && ancestors.at(-1)!.tagName >= item.tagName) { ancestors.pop(); }
                         ancestors.push(item);
                     }
@@ -197,6 +198,7 @@ export class BrowserSource {
                 }));
                 return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections, infobox };
             });
+            Object.assign(data, await page.evaluate(extractInfobox));
             if (youtubeListing) {
                 Object.assign(data, { youtubeListing, links: [...listingLinks.values()] });
             }

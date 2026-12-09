@@ -23,13 +23,14 @@ import type { GameReport } from "./types";
 import { writeRunReport } from "./run-report";
 import { reviewEndfieldVideos } from "./youtube-story-review";
 
-export type Options = { achievementsOnly?: boolean; skipGearIcons?: boolean; gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
+export type Options = { eventsOnly?: boolean; achievementsOnly?: boolean; skipGearIcons?: boolean; gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
 export function parseOptions (args: Array<string>): Options {
     const mode = process.env["PARSER_HEADLESS"] ?? "true";
     if (!["true", "false"].includes(mode)) {throw new Error("PARSER_HEADLESS must be true or false.");}
     const options: Options = { games: [], dryRun: false, months: 2, now: new Date(), report: resolve("tmp/parser-sync/report.json"), headless: mode === "true", browser: "chrome" };
     for (let index = 0; index < args.length; index++) {
         const [key, inline] = args[index].split("=", 2);
+        if (key === '--events-only') { options.eventsOnly = true; continue; }
         if (key === '--achievements-only') { options.achievementsOnly = true; continue; }
         if (key === "--gear-only") { options.gearOnly = true; continue; }
         if (key === "--skip-gear-icons") { options.skipGearIcons = true; continue; }
@@ -64,7 +65,7 @@ export function parseOptions (args: Array<string>): Options {
     }
     if (options.captureSources && options.replaySources) {throw new Error('Choose capture or replay, not both.');}
     if (options.replaySources && !options.dryRun) {throw new Error('Source replay requires --dry-run; archived data must not overwrite live game data.');}
-    if ([options.achievementsOnly, options.gearOnly, options.collectiblesOnly, options.videosOnly, options.storySourcesOnly].filter(Boolean).length > 1) { throw new Error("Choose only one focused source mode."); }
+    if ([options.eventsOnly, options.achievementsOnly, options.gearOnly, options.collectiblesOnly, options.videosOnly, options.storySourcesOnly].filter(Boolean).length > 1) { throw new Error("Choose only one focused source mode."); }
     return options;
 }
 
@@ -87,7 +88,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
         } catch (error) { errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`); }
     }
     const collectibleRegistry = await collectibleSources();
-    const globalVideos = !options.games.length && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && YOUTUBE_STORY_SOURCES.some(source => source.gameId === "global" && (!options.videoSource || source.id === options.videoSource));
+    const globalVideos = !options.games.length && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && YOUTUBE_STORY_SOURCES.some(source => source.gameId === "global" && (!options.videoSource || source.id === options.videoSource));
     const profiles = [...GAME_PROFILES, ...(globalVideos ? [{ ...GAME_PROFILES[0], id: "global", name: "Various Games" }] : [])].filter(profile => (!options.games.length || options.games.includes(profile.id)) && (!options.achievementsOnly || profile.id === "genshin") && (!options.gearOnly || GEAR_SOURCES.some(source => source.gameId === profile.id)) && (!options.videosOnly || YOUTUBE_STORY_SOURCES.some(source => source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) && (!options.collectiblesOnly || collectibleRegistry.some(source => source.gameId === profile.id)) && (!options.storySourcesOnly || STORY_PAGE_SOURCES.some(source => source.gameId === profile.id)));
     await mkdir(dirname(options.report), { recursive: true });
     const lockPath = process.env["PARSER_LOCK_PATH"] ?? fileURLToPath(new URL("../../.weekly-sync.lock", import.meta.url));
@@ -114,6 +115,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             dryRun: options.dryRun,
             captureSources: options.captureSources,
             replaySources: options.replaySources,
+            eventsOnly: !!options.eventsOnly,
             skipGearIcons: !!options.skipGearIcons,
             headless: options.headless,
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
@@ -145,7 +147,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                     const parsed = await readSource(profile, versionSource, options.now, sources);
                     if (parsed.version) { report.version = parsed.version; }
                 }
-                if (profile.id === 'genshin' && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
+                if (profile.id === 'genshin' && !options.eventsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
                     try {
                         if (!report.version) { throw new Error('No confirmed released patch available for achievements.'); }
                         const outcome = await syncGenshinAchievements(report.version, options.now, {read:sources.read,
@@ -158,7 +160,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                         report.errors.push(`genshin-achievements: ${error instanceof Error ? error.message : String(error)}`);
                     }
                 }
-                if (profile.id !== "global" && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly) {
+                if (profile.id !== "global" && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly) {
                     for (const source of STORY_PAGE_SOURCES.filter(source => source.gameId === profile.id)) {
                         try {
                             const review = await reviewStorySource(source, options.now, { read: sources.read,
@@ -173,7 +175,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                         }
                     }
                 }
-                if (profile.id !== "global" && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.storySourcesOnly) {
+                if (profile.id !== "global" && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.storySourcesOnly) {
                     for (const source of collectibleRegistry.filter(source => source.gameId === profile.id)) {
                         try {
                             if (!report.version) { throw new Error("No confirmed released patch available."); }
@@ -190,7 +192,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                         }
                     }
                 }
-                if (!options.achievementsOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
+                if (!options.eventsOnly && !options.achievementsOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
                     for (const source of GEAR_SOURCES.filter(source => source.gameId === profile.id)) {
                         try {
                             if (!report.version) { throw new Error("No confirmed released patch available for gear."); }
@@ -208,7 +210,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                         }
                     }
                 }
-                for (const videoSource of YOUTUBE_STORY_SOURCES.filter(source => !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) {
+                for (const videoSource of YOUTUBE_STORY_SOURCES.filter(source => !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) {
                     if (interrupted) { break; }
                     try {
                         const savedReview = service ? await service.previousVideoReview(videoSource.url) : null;

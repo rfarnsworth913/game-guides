@@ -32,6 +32,11 @@ const server = createServer((request, response) => {
       <h2>Mission headers</h2><table><tr><th colspan="2"><a href="/chapter">Chapter title</a></th></tr><tr><td><a href="/mission">Mission</a></td><td>Other</td></tr></table>
       <h2><span class="mw-headline" id="Zones">Zones</span></h2>
       <h3><span class="mw-headline" id="Zone_1">Zone 1</span></h3><p>Zone details <a href="/not-a-list">Navigation</a></p><ul><li><a href="/collectible">A collectible</a></li></ul>
+      <table class="infobox"><tr><th colspan="2">Survival Training</th></tr>
+      <tr><td colspan="2"><img src="/banner.png" alt="Event banner"></td></tr>
+      <tr><th>Version</th><td><a href="/patch">Old Deep Water Dies</a></td></tr>
+      <tr><th>Type</th><td>Challenge</td></tr>
+      <tr><th colspan="2">Duration</th></tr><tr><td colspan="2">Americas / Europe Server<br>2026/04/09 12:00 – 2026/04/30 04:00 (UTC-5)</td></tr></table>
       </main>`);
 });
 await new Promise<void>((resolve) => { server.listen(0, "127.0.0.1", resolve); });
@@ -55,6 +60,10 @@ try {
     assert.equal(page.sections?.find(section => section.heading === "Zone 1")?.anchor, "Zone_1");
     assert.deepEqual(page.sections?.find(section => section.heading === "Zone 1")?.listLinks?.map(link => link.url), [`${origin}/collectible`]);
     const now = new Date("2026-11-21T18:00:00Z");
+    assert.equal(page.infobox?.find(field => field.label === 'Type')?.value, 'Challenge');
+    assert.equal(page.infobox?.find(field => field.label === 'Version')?.links?.[0].url, `${origin}/patch`);
+    assert.equal(page.infoboxImages?.[0].url, `${origin}/banner.png`);
+    assert.ok(page.infoboxText?.includes('(UTC-5)'));
     assert.equal(extractVersion(page, now).title, "Current version");
     const { events } = extractEvents({...page, tables: page.tables.slice(0, 2)}, "Events", now);
     assert.deepEqual(events.map(event => event.name), ["Lantern Festival", "Next event"]);

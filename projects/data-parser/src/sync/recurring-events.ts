@@ -1,4 +1,5 @@
 import { eventDefinitionId } from '@common/events/event-definition';
+import { classifyGameEvent } from '@common/events/event-classification';
 import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import type { Event } from "@lib/types";
 import type { GameProfile } from "./types";
@@ -37,7 +38,7 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
                 id: eventDefinitionId(profile.id, rule.title, rule.url),
                 name: rule.title, version: "0", source: "parser",
                 url: rule.url,
-                classification: { type: rule.type, availability: EventAvailability.Permanent },
+                classification: classifyGameEvent(profile.id, rule.title, { type: rule.type, availability: EventAvailability.Permanent }),
                 schedule: { startDate: dateOnly(start), endDate: dateOnly(new Date(next.getTime() - DAY)),
                     recurrence: rule.linked ? EventRecurrence.WeeklyLinked : rule.cadence as EventRecurrence,
                     resetClock: { ...profile.resetClock },

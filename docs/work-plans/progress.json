@@ -143,7 +143,7 @@
     },
     "AR-T02-001": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-09: Completed the achievements.type.ts review. AchievementCategory, Achievement and AchievementReward are marked reviewed in data-types-tracker.md. Achievement.type uses the shared AchievementType enum; shared definitions do not store per-user completion. This records file review completion; the broader shared-type inventory and refactoring gates remain open.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null

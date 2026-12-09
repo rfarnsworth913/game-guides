@@ -11,8 +11,9 @@ export function reviewedEventIdentity(game: string, name: string): string | unde
     return globalThis.undefined;
 }
 
-/** Editor-requested exclusion of Endfield's Roll Call giveaway, including its broken image-caption variant. */
+/** Editor-requested exclusions; other games and similarly named activities remain untouched. */
 export function excludedReviewedEvent(game: string, name: string): boolean {
+    if (game === 'endfield' && /^The Stars Are With Me$/i.test(name.trim())) { return true; }
     return game === 'endfield' && /^Workers?\s+Guards?:\s*Roll Call$/i.test(name.split(/\s*File:/i)[0].replace(/['’]/g, '').trim());
 }
 
@@ -20,6 +21,11 @@ export function excludedReviewedEvent(game: string, name: string): boolean {
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
     if (game === 'endfield') {
         const title = name.trim();
+        if (/^Weekly Routine$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Weekly Task' }; }
+        if (/^Trial of Swordmancy$/i.test(title)) { return { ...classification, subType: 'Combat' }; }
+        if (/^The Stars Are With Me$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Login' }; }
+        if (/^The Rooted Realm$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
+        if (/^Survival Training$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
         if (reviewedEventIdentity(game, title) === "Yuanyuan's Blazing Stoves") { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
         if (/^Trial of the Bow$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
         if (excludedReviewedEvent(game, title)) { return { ...classification, type: EventType.Activity, subType: 'Giveaway', availability: EventAvailability.Limited }; }

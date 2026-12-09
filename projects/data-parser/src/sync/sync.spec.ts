@@ -20,6 +20,11 @@ const versions = page(["Version", "Release Date"], [
 ], "Version History");
 
 describe("server calendar recurrence", () => {
+    it('classifies Endfield Weekly Routine as Weekly Task while retaining Monday resets', () => {
+        const events = recurringEvents(GAME_PROFILES[0], now).filter(event => event.name === 'Weekly Routine');
+        expect(events.length).toBeGreaterThan(0);
+        expect(events.every(event => event.classification.subType === 'Weekly Task' && event.schedule.resetDayOfWeek === 1)).toBe(true);
+    });
     it.each(GAME_PROFILES)("generates unique occurrences for $name", profile => {
         const events = recurringEvents(profile, now);
         expect(events.length).toBeGreaterThan(60);
@@ -56,6 +61,11 @@ describe("server calendar recurrence", () => {
 });
 
 describe("dated source extraction", () => {
+    it('excludes the reviewed Endfield login event from future imports', () => {
+        const source = page(['Event', 'Duration'], [[cell('The Stars Are With Me'), cell('November 16, 2026 - November 30, 2026')]]);
+        expect(extractEvents(source, 'Events', now, 'EN', 'endfield').events).toEqual([]);
+        expect(extractEvents(source, 'Events', now, 'EN', 'genshin').events).toHaveLength(1);
+    });
     it('does not import the excluded Endfield giveaway or its broken image caption', () => {
         const source = page(['Event','Duration'], [
             [cell("Worker's Guards: Roll Call"), cell('2026-11-04 – 2026-12-15')],
@@ -251,6 +261,10 @@ describe("weekly synchronization", () => {
         expect(parseOptions(["--videos-only", "--game=genshin", "--initial-history"])).toMatchObject({ videosOnly: true, games: ["genshin"], initialHistory: true, videoMode: "full" });
         expect(parseOptions(["--videos-only", "--video-source=genshin-branonline"]).videoSource).toBe("genshin-branonline");
         expect(parseOptions(["--videos-only", "--video-source=variety-eizentv"]).videoSource).toBe("variety-eizentv");
+        expect(parseOptions(["--events-only", "--game=endfield"])).toMatchObject({ eventsOnly: true, games: ["endfield"] });
+        for (const mode of ["--achievements-only", "--gear-only", "--collectibles-only", "--videos-only", "--story-sources-only"]) {
+            expect(() => parseOptions(["--events-only", mode])).toThrow("focused source mode");
+        }
         expect(parseOptions([]).browser).toBe("chrome");
         expect(parseOptions(["--skip-gear-icons"]).skipGearIcons).toBe(true);
         expect(parseOptions([]).skipGearIcons).toBeUndefined();

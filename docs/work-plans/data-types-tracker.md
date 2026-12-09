@@ -590,13 +590,13 @@ Generated 2026-12-09 (America/New_York). **88 files; 210 declarations.**
 <a id="types-projects-lib-types-achievements-type-ts"></a>
 ## [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AchievementCategory | type | exported | 21 | [3](../../projects/lib/types/achievements.type.ts#L3) |
-| ☐ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
-| ☐ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
+| ☑ | AchievementCategory | type | exported | 21 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☑ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☑ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
 
 <!-- type-file:projects/lib/types/character-display.type.ts -->
 <a id="types-projects-lib-types-character-display-type-ts"></a>

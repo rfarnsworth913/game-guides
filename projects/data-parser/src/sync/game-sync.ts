@@ -3,6 +3,7 @@ import type { EventExtraction } from "./extract";
 import { readSource } from "./source-adapters";
 import { recurringEvents } from "./recurring-events";
 import type { GameProfile, GameReport, ImportService, SourcePage } from "./types";
+import { enrichEndfieldEvents } from './endfield-event-details';
 
 type Dependencies = {
     read: (url: string) => Promise<SourcePage>;
@@ -33,12 +34,14 @@ export class GameSync {
         const scheduled = recurringEvents(this.profile, now, months);
         const dynamic: Array<Event> = [];
         let version: Version | null = null;
+        let versionPage: SourcePage | undefined;
         const sources = [...new Map(this.config.sourceList.map(source => [`${source.id}\n${source.url}`, source])).values()];
         for (const source of sources) {
             let events: EventExtraction | null = null;
             try {
                 const result = await readSource(this.profile, source, now, this.dependencies);
                 if (result.version) {version = result.version;}
+                if (result.versionPage) { versionPage = result.versionPage; }
                 events = result.events;
                 if (events) {
                     if (!events.recognizedTables) { throw new Error("No event schedule recognized; stored events were not cleared."); }
@@ -53,6 +56,16 @@ export class GameSync {
             }
         }
         if (!version) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
+        const failedDetailIds = new Set<string>();
+        if (this.profile.id === 'endfield') {
+            const details = await enrichEndfieldEvents(dynamic, this.dependencies.read, this.profile.resetClock.utcOffset, versionPage);
+            dynamic.splice(0, dynamic.length, ...details.events);
+            report.sources.push(...details.outcomes);
+            for (const outcome of details.outcomes.filter(item => item.status === 'failed')) {
+                report.status = 'failed'; report.errors.push(`${outcome.id}: ${outcome.error}`);
+            }
+            for (const id of details.failedIds) { failedDetailIds.add(id); }
+        }
         // Configured reset cycles own their boundaries. Source pages often give the
         // next reset date as the end, while our calendar uses inclusive end dates.
         const cycleKey = (event: Event) => JSON.stringify([event.name.trim().toLowerCase(), event.schedule.startDate]);
@@ -65,7 +78,8 @@ export class GameSync {
         if (this.dependencies.service) {
             try {
                 if (version) { await this.dependencies.service.updateVersion(this.profile.name, version); }
-                if (events.length) { await this.dependencies.service.addRecords(this.profile.name, "events", events); }
+                const verifiedEvents = events.filter(event => !failedDetailIds.has(event.id));
+                if (verifiedEvents.length) { await this.dependencies.service.addRecords(this.profile.name, "events", verifiedEvents); }
             } catch (error) {
                 report.status = "failed"; report.errors.push(error instanceof Error ? error.message : String(error));
             }

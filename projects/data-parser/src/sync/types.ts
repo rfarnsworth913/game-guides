@@ -21,7 +21,9 @@ export type SourceImage = { url: string; alt: string; rarity?: number };
 export type Cell = { text: string; links: Array<Link>; images?: Array<SourceImage> };
 export type YouTubeListingScan = { mode: "incremental" | "full"; knownVideoIds: Array<string> };
 export type SourcePage = { url: string; title: string; text: string; links: Array<Link>;
-    infobox?: Array<{ label: string; value: string }>;
+    infobox?: Array<{ label: string; value: string; links?: Array<Link> }>;
+    infoboxText?: string;
+    infoboxImages?: Array<SourceImage>;
     youtubeListing?: { mode: "incremental" | "full"; reachedEnd: boolean; stoppedAtKnown: boolean };
     sections?: Array<{heading: string; level?: number; anchor?: string; text: string; links: Array<Link>; listLinks?: Array<Link>; unlinkedTitles?: Array<string>}>; tables: Array<{
     heading: string; headers: Array<string>; rows: Array<Array<Cell>>; periods?: Array<string>; headerLinks?: Array<Link>; sectionPath?: Array<string>;

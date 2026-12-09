@@ -4,10 +4,37 @@ import { EventRecurrence } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
 import { mergeEventDefinitions } from '@common/events/event-import';
-import { classifyGameEvent } from '@common/events/event-classification';
+import { classifyGameEvent, excludedReviewedEvent } from '@common/events/event-classification';
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('Endfield infobox timestamps refine a date-only occurrence without duplicating it or changing its ID', () => {
+    const existing = eventFixture('Survival Training', {startDate:'2026-04-09',endDate:'2026-04-30'}, {id:'stable'});
+    const detailed = {...existing,id:'source-id',version:'1.1',banner:'https://endfield.wiki.gg/images/banner.png',
+        schedule:{...existing.schedule,startDate:'2026-04-09T17:00:00.000Z',endDate:'2026-04-30T09:00:00.000Z'}};
+    const updated = mergeEventDefinitions([existing],[detailed],'endfield',now);
+    assert.equal(updated.length,1);
+    assert.equal(updated[0].id,'stable');
+    assert.equal(updated[0].version,'1.1');
+    assert.deepEqual(updated[0].schedule,detailed.schedule);
+    assert.deepEqual(mergeEventDefinitions(updated,[detailed],'endfield',now),updated);
+    const next = {...detailed,id:'next',schedule:{...detailed.schedule,startDate:'2026-05-01T17:00:00.000Z',endDate:'2026-05-30T09:00:00.000Z'}};
+    assert.equal(mergeEventDefinitions(updated,[next],'endfield',now).length,2);
+});
+await test('reviewed Endfield subtypes preserve identity, schedules, content and other games', () => {
+    for (const [name, subType] of [['Weekly Routine', 'Weekly Task'], ['Trial of Swordmancy', 'Combat'], ['The Stars Are With Me', 'Login'], ['The Rooted Realm', 'Fun & Games'], ['Survival Training', 'Challenge']]) {
+        const original = eventFixture(name, name === 'Weekly Routine' ? { recurrence: EventRecurrence.Weekly, resetDayOfWeek: 1, startDate: '2026-11-30', endDate: '2026-12-06' } : {});
+        const before = structuredClone(original);
+        const [saved] = mergeEventDefinitions([original], [], 'endfield', now);
+        assert.deepEqual(saved, { ...original, classification: { ...original.classification, subType } });
+        assert.deepEqual(original, before);
+        assert.deepEqual(classifyGameEvent('genshin', name, original.classification), original.classification);
+    }
+    assert.equal(excludedReviewedEvent('endfield', 'The Stars Are With Me'), true);
+    assert.equal(excludedReviewedEvent('genshin', 'The Stars Are With Me'), false);
+    assert.equal(excludedReviewedEvent('endfield', 'The Stars Are With Me Again'), false);
+    assert.deepEqual(mergeEventDefinitions([], [eventFixture('The Stars Are With Me')], 'endfield', now), []);
+});
 await test('reviewed Endfield leisure and challenge events retain identity and exclude Roll Call imports', () => {
     for (const [name, subType] of [["Yuanyuan's Blazing Stoves", 'Fun & Games'], ['Trial of the Bow', 'Challenge']]) {
         const original = eventFixture(name);
@@ -112,4 +139,26 @@ await test('approved Endfield AIC Support rule updates retained events without c
     assert.deepEqual(events, before);
     assert.deepEqual(mergeEventDefinitions(updated, [], 'endfield', now), updated);
     assert.deepEqual(mergeEventDefinitions(events, [], 'genshin', now), events);
+});
+
+await test('Endfield Asia listing dates refine to Americas timestamps without creating duplicate events', () => {
+    const original = eventFixture('Roaming Wilderpaw', {startDate:'2026-11-25',endDate:'2027-01-06'}, {id:'stable'});
+    const enriched = {...original,id:'source',schedule:{...original.schedule,startDate:'2026-11-25T04:00:00.000Z',endDate:'2027-01-06T22:00:00.000Z'}};
+    const updated = mergeEventDefinitions([original],[enriched],'endfield',now);
+    assert.equal(updated.length,1);
+    assert.equal(updated[0].id,'stable');
+    assert.deepEqual(updated[0].schedule,enriched.schedule);
+    assert.equal(mergeEventDefinitions([original],[enriched],'genshin',now).length,2);
+    const next = {...enriched,schedule:{...enriched.schedule,startDate:'2027-02-01T04:00:00.000Z',endDate:'2027-03-01T22:00:00.000Z'}};
+    assert.equal(mergeEventDefinitions([original],[next],'endfield',now).length,2);
+});
+
+await test('Endfield season duration refinements preserve the existing ID despite a stale listing end date', () => {
+    const original = eventFixture('Season of Scattering', {startDate:'2026-11-25',endDate:'2026-12-14'}, {id:'stable'});
+    const enriched = {...original,id:'source',schedule:{...original.schedule,startDate:'2026-11-25T04:00:00.000Z',endDate:'2026-12-15T22:00:00.000Z'}};
+    const updated = mergeEventDefinitions([original],[enriched],'endfield',now);
+    assert.equal(updated.length,1);
+    assert.equal(updated[0].id,'stable');
+    const nextDay = eventFixture('Season of Scattering', {startDate:'2026-12-15T04:00:00.000Z',endDate:'2026-12-16T22:00:00.000Z'}, {id:'next'});
+    assert.equal(mergeEventDefinitions([original],[nextDay],'endfield',now).length,2);
 });

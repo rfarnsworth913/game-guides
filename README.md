@@ -127,6 +127,16 @@ See the [documentation index](docs/README.md) for maintained feature and operati
 Use the [deployment roadmap](docs/work-plans/03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) for protected dev-to-main promotion, private NAS deployment, parser scheduling, friend review and eventual cloud launch. The [combined active Todoist CSV](docs/work-plans/active-250-todoist.csv) contains the current 250-task batch; the imported older roadmap is historical reference. These are planned steps, not claims that deployment automation is already configured.
 
 
+Endfield event imports now visit each listed event's wiki article and read its Druid infobox:
+
+- `Type` supplies the event subtype; reviewed overrides and exclusions still apply.
+- `Version` resolves through the version index when possible, then the linked release's explicit `Version number` field. Patch pages are cached across events.
+- The infobox supplies banner artwork and the duration matching Endfield's configured server UTC offset. Published local times are converted to UTC without guessing dates.
+- Recurring daily/weekly tasks retain their configured reset rules. Other games do not use this detail-page step.
+- Run only event imports with `npm run parser:weekly -- --game=endfield --events-only --headed`. This skips achievements, story-source reviews, collectibles, gear and YouTube channels. Resolved event classification issues disappear from Content Review when it reloads the catalog.
+- Blocked pages, unresolved versions and invalid durations are reported. Failed detail records are excluded from writes, preserving existing records for retry.
+- Normal browser pacing and cache apply. `--capture-sources` includes event and release pages; offline `--replay-sources` needs those captures too.
+
 The weekly parser now incrementally reviews regular uploads from the Videos tab of
 `https://www.youtube.com/@arknightsendfieldEN` (official content),
 `https://www.youtube.com/@Adsik-Slake` and `https://www.youtube.com/@draknus2009` (Endfield lore). It compares YouTube video IDs against Endfield story
