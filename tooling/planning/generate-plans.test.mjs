@@ -72,12 +72,15 @@ function parseCsv(text) {
 
 test('catalog has four masters and an acyclic dependency-first rebuild flow',()=>{
     const ordered=taskGraph(),position=new Map(ordered.map((task,index)=>[task.id,index]));
-    assert.equal(ordered.length,320);assert.equal(documents.length,4);
+    assert.equal(ordered.length,330);assert.equal(documents.length,4);
     for(const task of ordered)for(const id of task.after)assert.ok(position.get(id)<position.get(task.id));
     for(const [before,after] of [['AR-T01-010','AR-T02-001'],['AR-T03-010','AR-PAR-001'],['AR-PAR-010','AR-EVT-001'],['AR-EVT-010','AR-GAM-001'],['AR-GAM-010','AR-ST1-001'],['AR-ST2-010','AR-OTH-001']])assert.ok(position.get(before)<position.get(after));
     assert.ok(position.get('AR-T03-010')<position.get('AR-LNT-001'));
     for(const task of ordered.filter(task=>!task.section.startsWith('AR-T')&&task.section!=='AR-LNT'))assert.ok(position.get('AR-LNT-010')<position.get(task.id));
     assert.ok(ordered.filter(task=>task.section.startsWith('AR-T')).every(task=>task.priority===1));
+    assert.equal(ordered.filter(task=>task.section==='GL-REL').length,10);
+    assert.ok(position.get('GL-CI-010')<position.get('GL-REL-001'));
+    assert.ok(position.get('GL-REL-010')<position.get('GL-NAS-001'));
 });
 
 test('missing references and dependency cycles fail before output',()=>{
@@ -249,7 +252,7 @@ test('type-first planning has short actions and exact consumer file manifests',(
     writeFileSync(join(root,'projects/data-parser/src/sync/types.ts'),'export interface ParserCandidate { id: string }');
     generate(options(root));
     const manifest=JSON.parse(readFileSync(output(root,'file-modification-plan.json'),'utf8'));
-    assert.equal(Object.keys(manifest.tasks).length,320);
+    assert.equal(Object.keys(manifest.tasks).length,330);
     assert.ok(manifest.tasks['AR-T01-003'].files.includes('projects/lib/types/games.type.ts'));
     assert.ok(manifest.tasks['AR-T01-003'].files.includes('projects/guides-app/src/app/consumer.ts'));
     assert.ok(manifest.tasks['AR-T02-001'].files.includes('projects/data-parser/src/sync/types.ts'));

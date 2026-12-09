@@ -1,5 +1,15 @@
 # Documentation
 
+## Story-first application rebuild
+
+The [application rebuild plan](work-plans/05-application-rebuild.md) is a separate checklist for rebuilding the entire application. Start with Story contracts, readers, editors and personal progress, then rebuild the remaining domains in dependency order. The existing incremental refactoring plans and their progress remain intact.
+
+- [Individual source files and assets](work-plans/rebuild/source-files.md) lists exact existing paths, assigned phases and review dispositions.
+- [Full filename inventory](work-plans/rebuild/all-files.csv) also accounts for ignored runtime output, backups and local configuration without reading sensitive contents.
+- Run `node docs/work-plans/rebuild/generate.mjs` to refresh the plan and inventory. Checked tasks and marked evidence are preserved.
+- Run `node --test docs/work-plans/rebuild/generate.test.mjs` to validate the generator.
+- The rebuild checklist does not change the existing active Todoist batch or authorize database deletion, branch reconciliation or deployment.
+
 ## Shared function naming convention
 
 Apply these conventions across frontend, middleware, parsers and shared code when adding or refactoring functions:

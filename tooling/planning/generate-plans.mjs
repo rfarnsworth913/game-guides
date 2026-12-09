@@ -233,6 +233,7 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     outputs.set('full-task-list.md', [
         '# Full task checklist', '',
         `Generated ${date}. **${tasks.length} tasks; ${tasks.filter(task => state.tasks[task.id].completed).length} completed; ${tasks.filter(task => !state.tasks[task.id].completed).length} unfinished.**`, '',
+        ...(state.planningReset ? [`Planning baseline reset ${state.planningReset.date}: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](${state.planningReset.archive}). Existing implementation is reference material, not proof that a task is complete.`, ''] : []),
         'This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.', '',
         ...tasks.flatMap((task, index) => {
             const record = state.tasks[task.id];
@@ -358,6 +359,8 @@ function renderReadme(tasks,state,active,files,date,references) {
     return `# Game Guides working plans
 
 Updated ${date} (America/New_York).
+
+${state.planningReset ? `Planning baseline reset ${state.planningReset.date}. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](${state.planningReset.archive}). Existing implementation facts remain documented; they do not automatically complete tasks.\n` : ''}
 
 - Master tasks: **${tasks.length}**.
 - Completed tasks: **${tasks.filter(task=>state.tasks[task.id].completed).length}**.

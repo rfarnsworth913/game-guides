@@ -11,6 +11,7 @@ const newFiles = {
         'tooling/eslint/shared-config.test.mjs',
     ],
     'GL-NAS': ['deploy/nas/compose.yml','deploy/nas/.env.example','projects/middleware/Dockerfile'],
+    'GL-REL': ['CHANGELOG.md', '.github/release.yml', '.github/workflows/release.yml', 'docs/operations/release-policy.md', 'docs/operations/release-manifest.schema.json'],
     'GL-CRON': ['deploy/nas/run-parsers.sh'],
     'GL-SYNC': ['projects/middleware/scripts/publish-shared-catalog.ts'],
 };

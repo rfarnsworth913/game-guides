@@ -577,6 +577,11 @@
         "exists": true
       },
       {
+        "path": "projects/common/achievements/achievement-rewards.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/common/achievements/achievements.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -848,6 +853,11 @@
       },
       {
         "path": "projects/common/workspace/workspace.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/lib/constants/achievement-rewards.constants.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -1247,6 +1257,16 @@
       },
       {
         "path": "projects/data-parser/src/services/utils.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -2532,6 +2552,11 @@
       },
       {
         "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -4520,6 +4545,16 @@
         "exists": true
       },
       {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/data-parser/src/sync/browser-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -4832,6 +4867,16 @@
         "exists": true
       },
       {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/data-parser/src/sync/browser-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -5019,6 +5064,16 @@
         "exists": true
       },
       {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/data-parser/src/sync/browser-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -5160,6 +5215,16 @@
       }
     ],
     "DP-EQP": [
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
       {
         "path": "projects/data-parser/src/sync/browser-source.ts",
         "role": "Planned edit / compatibility check",
@@ -5349,6 +5414,16 @@
       },
       {
         "path": "projects/common/characters/characters.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -5648,6 +5723,16 @@
       },
       {
         "path": "projects/data-parser/src/services/data-service.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -6135,6 +6220,73 @@
         "exists": true
       }
     ],
+    "GL-REL": [
+      {
+        "path": ".github/release.yml",
+        "role": "Proposed new file",
+        "exists": false
+      },
+      {
+        "path": ".github/rulesets/protected-branches.json",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": ".github/workflows/auto-merge.yml",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": ".github/workflows/browser-integration.yml",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": ".github/workflows/dependency-audit.yml",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "role": "Proposed new file",
+        "exists": false
+      },
+      {
+        "path": "CHANGELOG.md",
+        "role": "Proposed new file",
+        "exists": false
+      },
+      {
+        "path": "docs/operations/release-manifest.schema.json",
+        "role": "Proposed new file",
+        "exists": false
+      },
+      {
+        "path": "docs/operations/release-policy.md",
+        "role": "Proposed new file",
+        "exists": false
+      },
+      {
+        "path": "docs/work-plans/01-application-refactoring.md",
+        "role": "Regenerate reference chapter",
+        "exists": true
+      },
+      {
+        "path": "package-lock.json",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "package.json",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      }
+    ],
     "GL-NAS": [
       {
         "path": "deploy/nas/.env.example",
@@ -6223,6 +6375,16 @@
       {
         "path": "docs/work-plans/01-application-refactoring.md",
         "role": "Regenerate reference chapter",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/data-parser/src/sync/achievement-source.ts",
+        "role": "Planned edit / compatibility check",
         "exists": true
       },
       {
@@ -6695,6 +6857,11 @@
         "exists": true
       },
       {
+        "path": "projects/common/achievements/achievement-rewards.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
         "path": "projects/common/achievements/achievements.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -7156,6 +7323,11 @@
       },
       {
         "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -8461,6 +8633,11 @@
       },
       {
         "path": "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/lib/constants/achievement-rewards.constants.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -11021,6 +11198,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11076,6 +11254,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11108,6 +11287,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11163,6 +11343,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11195,6 +11376,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11250,6 +11432,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11282,6 +11465,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11337,6 +11521,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11369,6 +11554,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11424,6 +11610,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11456,6 +11643,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11511,6 +11699,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11543,6 +11732,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11598,6 +11788,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11630,6 +11821,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11685,6 +11877,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11717,6 +11910,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11772,6 +11966,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -11804,6 +11999,7 @@
       "phase": "AR-T03",
       "files": [
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -11859,6 +12055,7 @@
         "projects/common/workspace/game-library.ts",
         "projects/common/workspace/game-overview.ts",
         "projects/common/workspace/workspace.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -12552,6 +12749,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -12645,6 +12843,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -12906,6 +13105,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -13054,6 +13254,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -13147,6 +13348,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -13408,6 +13610,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -13556,6 +13759,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -13649,6 +13853,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -13910,6 +14115,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -14058,6 +14264,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -14151,6 +14358,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -14412,6 +14620,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -14560,6 +14769,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -14653,6 +14863,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -14914,6 +15125,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -15062,6 +15274,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -15155,6 +15368,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -15416,6 +15630,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -15564,6 +15779,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -15657,6 +15873,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -15918,6 +16135,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -16066,6 +16284,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -16159,6 +16378,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -16420,6 +16640,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -16568,6 +16789,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -16661,6 +16883,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -16922,6 +17145,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -17070,6 +17294,7 @@
       "files": [
         "docs/work-plans/01-application-refactoring.md",
         "projects/common/achievements/achievement-catalog.ts",
+        "projects/common/achievements/achievement-rewards.ts",
         "projects/common/achievements/achievements.ts",
         "projects/common/characters/character-catalog.ts",
         "projects/common/characters/character-details.ts",
@@ -17163,6 +17388,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -17424,6 +17650,7 @@
         "projects/guides-app/src/app/shared/directives/select/select.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts",
         "projects/guides-app/src/app/shared/pipes/markdown/markdown.ts",
+        "projects/lib/constants/achievement-rewards.constants.ts",
         "projects/lib/constants/auth0-config.constants.ts",
         "projects/lib/constants/date.constants.ts",
         "projects/lib/constants/event-schedules.constants.ts",
@@ -17601,6 +17828,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -17674,6 +17903,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -17747,6 +17978,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -17820,6 +18053,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -17893,6 +18128,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -17966,6 +18203,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18039,6 +18278,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18112,6 +18353,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18185,6 +18428,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18258,6 +18503,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18297,6 +18544,186 @@
         "projects/lib/types/data-file.type.ts"
       ]
     },
+    "GL-REL-001": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-002": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-003": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-004": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-005": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-006": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-007": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-008": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-009": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "GL-REL-010": {
+      "phase": "GL-REL",
+      "files": [
+        ".github/release.yml",
+        ".github/rulesets/protected-branches.json",
+        ".github/workflows/auto-merge.yml",
+        ".github/workflows/browser-integration.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/dependency-audit.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "docs/operations/release-manifest.schema.json",
+        "docs/operations/release-policy.md",
+        "docs/work-plans/01-application-refactoring.md",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
     "DP-CON-001": {
       "phase": "DP-CON",
       "files": [
@@ -18316,6 +18743,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18394,6 +18823,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18472,6 +18903,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18550,6 +18983,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18628,6 +19063,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18706,6 +19143,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18784,6 +19223,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18862,6 +19303,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -18940,6 +19383,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -19018,6 +19463,8 @@
         "projects/data-parser/src/services/schema-validator.ts",
         "projects/data-parser/src/services/utils.spec.ts",
         "projects/data-parser/src/services/utils.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21165,6 +21612,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21203,6 +21652,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21241,6 +21692,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21279,6 +21732,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21317,6 +21772,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21355,6 +21812,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21393,6 +21852,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21431,6 +21892,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21469,6 +21932,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21507,6 +21972,8 @@
         "projects/common/inventory/inventory-config.ts",
         "projects/common/inventory/inventory-crafting.ts",
         "projects/common/inventory/inventory-requirements.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21929,6 +22396,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -21971,6 +22440,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22013,6 +22484,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22055,6 +22528,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22097,6 +22572,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22139,6 +22616,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22181,6 +22660,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22223,6 +22704,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22265,6 +22748,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22307,6 +22792,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22340,6 +22827,8 @@
     "DP-EQP-001": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22374,6 +22863,8 @@
     "DP-EQP-002": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22408,6 +22899,8 @@
     "DP-EQP-003": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22442,6 +22935,8 @@
     "DP-EQP-004": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22476,6 +22971,8 @@
     "DP-EQP-005": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22510,6 +23007,8 @@
     "DP-EQP-006": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22544,6 +23043,8 @@
     "DP-EQP-007": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22578,6 +23079,8 @@
     "DP-EQP-008": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22612,6 +23115,8 @@
     "DP-EQP-009": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22646,6 +23151,8 @@
     "DP-EQP-010": {
       "phase": "DP-EQP",
       "files": [
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -22969,6 +23476,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23012,6 +23521,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23055,6 +23566,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23098,6 +23611,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23141,6 +23656,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23184,6 +23701,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23227,6 +23746,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23270,6 +23791,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23313,6 +23836,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -23356,6 +23881,8 @@
         "projects/common/characters/character-rules.ts",
         "projects/common/characters/character-story.ts",
         "projects/common/characters/characters.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24315,6 +24842,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24395,6 +24924,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24475,6 +25006,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24555,6 +25088,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24635,6 +25170,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24715,6 +25252,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24795,6 +25334,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24875,6 +25416,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -24955,6 +25498,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25035,6 +25580,8 @@
         "projects/common/quests/youtube-video.ts",
         "projects/data-parser/sources/collectibles.json",
         "projects/data-parser/src/services/data-service.ts",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25101,6 +25648,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25151,6 +25700,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25201,6 +25752,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25251,6 +25804,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25301,6 +25856,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25351,6 +25908,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25401,6 +25960,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25451,6 +26012,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25501,6 +26064,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25551,6 +26116,8 @@
       "phase": "GL-SYNC",
       "files": [
         "docs/work-plans/01-application-refactoring.md",
+        "projects/data-parser/src/sync/achievement-source.spec.ts",
+        "projects/data-parser/src/sync/achievement-source.ts",
         "projects/data-parser/src/sync/browser-source.ts",
         "projects/data-parser/src/sync/collectible-review.spec.ts",
         "projects/data-parser/src/sync/collectible-review.ts",
@@ -25836,6 +26403,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -26142,6 +26710,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -26448,6 +27017,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -26754,6 +27324,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -27060,6 +27631,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -27366,6 +27938,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -27672,6 +28245,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -27978,6 +28552,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -28284,6 +28859,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",
@@ -28590,6 +29166,7 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html",
+        "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts",
         "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts",
         "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html",

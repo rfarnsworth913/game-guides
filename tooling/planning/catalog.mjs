@@ -314,8 +314,22 @@ Build scan and publish immutable release artifacts | App/parser images, SBOM, ch
 GATE rehearse success failure hotfix and rollback promotion | Failed dev stays unmerged, passing reviewed dev promotes, a main hotfix returns to dev and the previous tested artifact remains deployable.
 `,[1]);
 
-section('launch','GL-NAS','04 - Private NAS deployment and controlled data',65,
-    ['projects/data-parser/Dockerfile','projects/middleware/src/app','projects/middleware/src/config','docs/environment.md'],['GL-CI-010'],`
+section('launch','GL-REL','04 - Release management and changelog lifecycle',50,
+    ['package.json','package-lock.json','CHANGLOG.md','.github/workflows','.github/rulesets/protected-branches.json','docs/work-plans'],['GL-CI-010'],`
+Define application and data release version policies | Choose version rules for web/API/parser artifacts, schema migrations and shared catalog publication. Keep application versions separate from game patch versions. Record ownership and compatibility guarantees.
+Establish the canonical changelog and preserve history | Adopt CHANGELOG.md as the canonical file. Migrate CHANGLOG.md without dropping dated entries. Define Unreleased, Added, Changed, Fixed, Deprecated, Removed and Security sections and a reviewer.
+Collect reviewed change notes with each pull request | Select one notes workflow such as changesets, release-please or reviewed PR fragments. Require meaningful user-facing changes, migration impact and issue links without exposing secrets or private data.
+Maintain Unreleased entries during development | Add notes before merge, review them for accuracy and deduplicate related changes. Keep internal maintenance separate from user-facing changes. An empty release must not fabricate notes.
+Create immutable version tags and release manifests | A release links its version and tag to the exact tested SHA, image digests, checksums, schema compatibility, source/data release IDs and CI evidence. Never reuse a published version or mutable artifact identity.
+Draft review and publish release notes | Generate a draft from approved notes and changelog entries, obtain human approval, then publish the release. Move Unreleased entries into a dated version section and record migration and rollback requirements.
+Track deployment promotion separately from releases | Promote the same verified artifact through approved destinations without rebuilding. Record environment, version, digest, migration result and health verification. A released artifact is not automatically a successful deployment.
+Document hotfix rollback and withdrawn-release handling | Define emergency review, hotfix versioning, merge-back to dev and rollback to a compatible artifact/data state. Record withdrawn releases and corrective notes; never erase published history.
+Expose release identity and changelog to reviewers | The app identifies its version/build and links maintained changes. Feedback includes a redacted release identifier. Changelog publication is independent of game content or personal progress.
+GATE rehearse the complete release lifecycle | A sample PR supplies notes, passes required checks, produces a reviewed changelog/tag/manifest, deploys one immutable artifact and demonstrates rollback and a subsequent hotfix without rewriting history.
+`);
+
+section('launch','GL-NAS','05 - Private NAS deployment and controlled data',65,
+    ['projects/data-parser/Dockerfile','projects/middleware/src/app','projects/middleware/src/config','docs/environment.md'],['GL-REL-010'],`
 Inventory Synology hardware DSM and Container Manager | Verify DS1522-series model, CPU features, RAM/storage, DSM version, supported MongoDB image and actual current volumes before writing deployment values.
 Package a production app and API runtime | A same-origin Angular/API image has configurable listen host/port, static serving, health/readiness checks and graceful shutdown; developer npm start is not the production command.
 Move uploads outside the source checkout | Durable media storage preserves existing public URLs and metadata with permissions, backup/restore and upgrade-safe mounts.
@@ -328,7 +342,7 @@ Document NAS patching backups and resource limits | OS/container updates, logs, 
 GATE operate one stable private NAS deployment | Local/VPN clients can authenticate, edit, upload and restore data; no router forwarding or public NAS endpoint is required.
 `);
 
-section('launch','GL-CRON','05 - NAS crawler scheduling and operational reports',85,
+section('launch','GL-CRON','06 - NAS crawler scheduling and operational reports',85,
     ['projects/data-parser/Dockerfile','projects/data-parser/src/sync/runner.ts','projects/data-parser/src/sync/run-report.ts','docs/data-parsers.md'],['GL-NAS-010','DP-CON-010'],`
 Validate the parser container on the actual NAS | Match supported browser/runtime versions, non-root browser sandbox settings, resource limits and required fonts/libraries with a real source smoke test.
 Validate headed browser requirements honestly | If headed mode is required, test Xvfb/display setup and unattended behavior; desktop browser success or Cloudflare access is not assumed to transfer to NAS.
@@ -342,7 +356,7 @@ Document scheduler maintenance and source review | Updating browser versions, ex
 GATE observe scheduled runs and recovery evidence | Multiple scheduled/manual rehearsals meet coverage and freshness targets, with verified locks, alert delivery and report retention.
 `);
 
-section('launch','GL-SYNC','06 - Shared catalog publication from NAS to remote DB',135,
+section('launch','GL-SYNC','07 - Shared catalog publication from NAS to remote DB',135,
     ['projects/middleware/src/modules/documents','projects/data-parser/src/sync','projects/guides-app/src/assets','docs/shared-story-characters.md','docs/shared-story-events.md'],['GL-CRON-010','DP-DEL-010'],`
 Define publishable shared data and account exclusions | An explicit allowlist includes canonical game catalogs/rules and referenced media; auth, users, progress, personal libraries/builds and secret/local settings are excluded.
 Choose the authoritative writer for each shared field | NAS editor/parser ownership and remote edits have a conflict policy; avoid an undefined bidirectional full-DB synchronization design.
@@ -356,7 +370,7 @@ Test remote account isolation during catalog refresh | Two synthetic remote user
 GATE prove selective NAS-to-remote promotion | Signed-off manifest, audit report and restore evidence show only allowed shared records/assets moved; no whole local DB replacement is used for routine publishing.
 `);
 
-section('launch','GL-PUB','07 - External hosting, friend review and ongoing go-live',170,
+section('launch','GL-PUB','08 - External hosting, friend review and ongoing go-live',170,
     ['.github/workflows','docs/deployment-roadmap-2026-11-24.md','projects/middleware/src/core','projects/guides-app/src/app/core'],['GL-SYNC-010','AI-GAP-010'],`
 Compare self-hosting with managed external deployment | Record cost, uptime, patching, bandwidth, TLS, backups and ops burden; keep public hosting separate from the private NAS plan and choose an owner-approved option.
 Configure public origins DNS TLS and production authentication | Validate real provider callback/logout/origins, cookie/token settings, HTTPS redirects and least-privilege CORS for the chosen host.

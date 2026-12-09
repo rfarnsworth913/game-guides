@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ cbc6d67da796d1a5098dcce4c5a85de4de650118. **1/60 complete**; 49 tasks in the current combined active batch.
+Generated 2026-12-08 (America/New_York), checkout dev @ 27ac420e9e3978eefaab329f7ac87d61ff257f2b. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 1/10 | [497 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 0/10 | [500 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
 | 03 - Weapons and equipment tracking: domain/API only | 0/10 | [23 paths](#files-ai-eqp) |
 | 04 - Character management completion | 0/10 | [53 paths](#files-ai-chr) |
@@ -34,10 +34,11 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (497)</summary>
+<details><summary>Individual files for AI-LEG (500)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
+- [projects/common/achievements/achievement-rewards.ts](../../projects/common/achievements/achievement-rewards.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/achievements.ts](../../projects/common/achievements/achievements.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -131,6 +132,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/core/theme/theme.service.spec.ts](../../projects/guides-app/src/app/core/theme/theme.service.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/core/theme/theme.service.ts](../../projects/guides-app/src/app/core/theme/theme.service.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) — Planned edit / compatibility check.
@@ -392,6 +394,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/shared/directives/select/select.ts](../../projects/guides-app/src/app/shared/directives/select/select.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/achievement-rewards.constants.ts](../../projects/lib/constants/achievement-rewards.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/auth0-config.constants.ts](../../projects/lib/constants/auth0-config.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/date.constants.ts](../../projects/lib/constants/date.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/event-schedules.constants.ts](../../projects/lib/constants/event-schedules.constants.ts) — Planned edit / compatibility check.
@@ -536,16 +539,14 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 
 </details>
 
-- [x] **[AI-LEG-001] Record existing feature implementations before extending them**
+- [ ] **[AI-LEG-001] Record existing feature implementations before extending them**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: not in current batch.
+  - Active queue: 71.
   - Tasks:
     - Inventory, character catalog/builds, owned equipment, teams and farming are mapped to their current code/docs.
     - no working feature is scheduled for blind replacement.
   - Individual files: [AI-LEG file list](#files-ai-leg).
-  - Completion recorded: 2026-11-29. Existing source baseline only; no live deployment or full feature acceptance is implied.
-  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:AI-LEG-001 -->
 _Add evidence or decisions here._
   <!-- /notes:AI-LEG-001 -->
@@ -553,7 +554,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-002] Create reviewed AI-sized implementation briefs**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-001.
   - Priority: p2.
-  - Active queue: 65.
+  - Active queue: 72.
   - Tasks:
     - Each feature slice names allowed files, contracts, invariants, acceptance fixtures, prohibited changes and a human reviewer.
   - Individual files: [AI-LEG file list](#files-ai-leg).
@@ -564,7 +565,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-003] Create safe branch and checkpoint practices**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-002.
   - Priority: p2.
-  - Active queue: 66.
+  - Active queue: 73.
   - Tasks:
     - AI changes use an isolated scoped branch/PR, preserve user edits, declare assistance and avoid committing credentials, data files or generated output.
   - Individual files: [AI-LEG file list](#files-ai-leg).
@@ -575,7 +576,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-004] Map every legacy module to consumers and replacements**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-003.
   - Priority: p2.
-  - Active queue: 67.
+  - Active queue: 74.
   - Tasks:
     - Active imports, migrations, compatibility shims and retained historical evidence are distinguished before code deletion.
   - Individual files: [AI-LEG file list](#files-ai-leg).
@@ -586,7 +587,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-005] Move misplaced runtime and declaration code incrementally**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-004.
   - Priority: p2.
-  - Active queue: 68.
+  - Active queue: 75.
   - Tasks:
     - Domain contracts go to lib, pure helpers to common, transport/persistence to middleware and presentation/state to Angular features.
   - Individual files: [AI-LEG file list](#files-ai-leg).
@@ -597,7 +598,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-006] Replace monolithic feature entry points with owned modules**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-005.
   - Priority: p2.
-  - Active queue: 69.
+  - Active queue: 76.
   - Tasks:
     - Small slices reduce workspace/editor/parser coupling while preserving public imports and route behavior through adapters.
   - Individual files: [AI-LEG file list](#files-ai-leg).
@@ -608,7 +609,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-007] Remove unused files and dependencies with evidence**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-006.
   - Priority: p2.
-  - Active queue: 70.
+  - Active queue: 77.
   - Tasks:
     - Reference checks, asset/database checks and regression results justify each removal.
     - migration/backup code is retained when recovery still depends on it.
@@ -620,7 +621,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-008] Mark remaining compatibility code with exit criteria**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-007.
   - Priority: p2.
-  - Active queue: 71.
+  - Active queue: 78.
   - Tasks:
     - Every deprecated/legacy item has a replacement owner and removal condition.
     - ordinary working code is not labelled legacy merely because AI generated it.
@@ -632,7 +633,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-009] Require behavioral tests and reviewable diffs**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-008.
   - Priority: p2.
-  - Active queue: 72.
+  - Active queue: 79.
   - Tasks:
     - Tests target data preservation, ownership, domain rules and failure modes.
     - no blanket lint suppression or repository-wide formatting is included.
@@ -644,7 +645,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-LEG-010] GATE accept the cleanup foundation**
   - After: AR-T03-010, GL-ID-010, AR-LNT-010, AI-LEG-009.
   - Priority: p1.
-  - Active queue: 73.
+  - Active queue: 80.
   - Tasks:
     - Human review and clean-checkout checks prove boundaries and recovery.
     - unresolved legacy debt remains as stable-ID tasks rather than disappearing from the plan.
@@ -687,7 +688,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-001] Verify current inventory workflows against acceptance criteria**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 151.
+  - Active queue: 171.
   - Tasks:
     - Existing search/categories/quantities/import/reset/crafting/editor workflows are retained.
     - evidence identifies concrete gaps before implementing changes.
@@ -699,7 +700,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-002] Connect canonical parsed material definitions**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-001.
   - Priority: p2.
-  - Active queue: 152.
+  - Active queue: 172.
   - Tasks:
     - Imported materials resolve current item IDs/categories/icons and preserve manual overrides, deactivated records and historical quantities.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -710,7 +711,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-003] Enforce personal quantity and shared catalog separation**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-002.
   - Priority: p2.
-  - Active queue: 153.
+  - Active queue: 173.
   - Tasks:
     - Shared changes cannot alter account counts.
     - updates reject foreign-game IDs, invalid stacks and non-integer amounts.
@@ -722,7 +723,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-004] Harden optimistic quantity writes and retry recovery**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-003.
   - Priority: p2.
-  - Active queue: 154.
+  - Active queue: 174.
   - Tasks:
     - Two-tab revisions, rapid edits and failed requests preserve intended values without duplicate writes, layout redraw or silent lost updates.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -733,7 +734,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-005] Harden import preview and reset semantics**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-004.
   - Priority: p2.
-  - Active queue: 155.
+  - Active queue: 175.
   - Tasks:
     - Imports are validated as a whole, omitted items stay untouched, reset is confirmed and equipped owned copies cannot disappear.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -744,7 +745,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-006] Harden recipes and atomic crafting calculations**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-005.
   - Priority: p2.
-  - Active queue: 156.
+  - Active queue: 176.
   - Tasks:
     - Cycles, alternative recipes, currency, unlocks, reservations and stack limits share server-authoritative calculations and idempotent application.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -755,7 +756,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-007] Make requirements provenance and double-counting explicit**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-006.
   - Priority: p2.
-  - Active queue: 157.
+  - Active queue: 177.
   - Tasks:
     - Character/equipment goals and manual plans contribute once per intended source.
     - unknown costs are shown as unknown rather than free.
@@ -767,7 +768,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-008] Complete category rarity and item editor integration**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-007.
   - Priority: p2.
-  - Active queue: 158.
+  - Active queue: 178.
   - Tasks:
     - Shared selectors, deferred images, local drafts and validation use common components without exposing editor actions to normal users.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -778,7 +779,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-009] Test large inventories accessibility and offline recovery**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-008.
   - Priority: p2.
-  - Active queue: 159.
+  - Active queue: 179.
   - Tasks:
     - Incremental rendering, keyboard quantity edits, disabled/loading states and guest/account persistence meet agreed performance and accessibility limits.
   - Individual files: [AI-INV file list](#files-ai-inv).
@@ -789,7 +790,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-INV-010] GATE sign off inventory end to end**
   - After: AI-LEG-010, AR-GAM-010, DP-MAT-010, AR-LNT-010, AI-INV-009.
   - Priority: p1.
-  - Active queue: 160.
+  - Active queue: 180.
   - Tasks:
     - Synthetic multi-user browser and API scenarios pass without modifying live quantities.
     - verified gaps and implemented fixes are linked to the release.
@@ -832,7 +833,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-001] Define the no-new-UI equipment delivery boundary**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 191.
+  - Active queue: 211.
   - Tasks:
     - Work changes contracts, services, endpoints, migrations and tests.
     - existing equipment UI behavior remains supported through adapters.
@@ -844,7 +845,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-002] Unify weapon and equipment shared definition lookups**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-001.
   - Priority: p2.
-  - Active queue: 192.
+  - Active queue: 212.
   - Tasks:
     - Parsed definitions resolve canonical type, set, stat and progression rule references without conflating owned copies.
   - Individual files: [AI-EQP file list](#files-ai-eqp).
@@ -855,7 +856,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-003] Validate multiple owned copies and stable instance IDs**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-002.
   - Priority: p2.
-  - Active queue: 193.
+  - Active queue: 213.
   - Tasks:
     - Same-definition duplicates can differ in level/stats/targets.
     - all instance IDs remain account-local and stable.
@@ -867,7 +868,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-004] Enforce valid character slot assignments atomically**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-003.
   - Priority: p2.
-  - Active queue: 194.
+  - Active queue: 214.
   - Tasks:
     - One copy cannot be assigned incompatibly or to multiple characters.
     - server checks current game rules and ownership.
@@ -879,7 +880,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-005] Track current and target progression independently**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-004.
   - Priority: p2.
-  - Active queue: 195.
+  - Active queue: 215.
   - Tasks:
     - Setting targets does not spend inventory or change current state.
     - invalid transitions/caps are rejected per game.
@@ -891,7 +892,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-006] Compute upgrade costs from verified canonical recipes**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-005.
   - Priority: p2.
-  - Active queue: 196.
+  - Active queue: 216.
   - Tasks:
     - Equipped and unequipped goals aggregate once by copy ID.
     - missing costs produce explicit diagnostics.
@@ -903,7 +904,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-007] Add idempotent upgrade application and concurrency checks**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-006.
   - Priority: p2.
-  - Active queue: 197.
+  - Active queue: 217.
   - Tasks:
     - Explicit confirmed upgrades revalidate costs, ownership and revision and cannot double-spend or partially assign state.
   - Individual files: [AI-EQP file list](#files-ai-eqp).
@@ -914,7 +915,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-008] Migrate legacy equipment names without data loss**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-007.
   - Priority: p2.
-  - Active queue: 198.
+  - Active queue: 218.
   - Tasks:
     - A reversible mapping keeps unresolved names and old builds visible rather than fabricating matching owned copies.
   - Individual files: [AI-EQP file list](#files-ai-eqp).
@@ -925,7 +926,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-009] Test account isolation transfer unequip and deletion constraints**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-008.
   - Priority: p1.
-  - Active queue: 199.
+  - Active queue: 219.
   - Tasks:
     - API/domain fixtures cover two users, two copies, stale revisions, wrong-game IDs and referenced instance deletion.
   - Individual files: [AI-EQP file list](#files-ai-eqp).
@@ -936,7 +937,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-EQP-010] GATE publish the tracking service contract**
   - After: AI-INV-010, DP-EQP-010, AR-LNT-010, AI-EQP-009.
   - Priority: p1.
-  - Active queue: 200.
+  - Active queue: 220.
   - Tasks:
     - API examples, migration evidence and tests are complete.
     - no new weapon/equipment screen is required for acceptance.
@@ -1009,7 +1010,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-001] Verify the existing shared catalog and collection baseline**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 211.
+  - Active queue: 231.
   - Tasks:
     - Catalog ownership, details, shared editor, rules, images and personal progression have an acceptance matrix with observed gaps.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1020,7 +1021,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-002] Connect parsed shared characters without duplicate story records**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-001.
   - Priority: p2.
-  - Active queue: 212.
+  - Active queue: 232.
   - Tasks:
     - Existing characterId references resolve one definition across story, catalog and planner while retaining curated resources.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1031,7 +1032,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-003] Complete per-game attribute and progression validation**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-002.
   - Priority: p2.
-  - Active queue: 213.
+  - Active queue: 233.
   - Tasks:
     - Configured rarities, types, roles, caps, skills and exception profiles determine valid values in client and server.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1042,7 +1043,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-004] Harden collection add remove favorite and target semantics**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-003.
   - Priority: p2.
-  - Active queue: 214.
+  - Active queue: 234.
   - Tasks:
     - Removing ownership retains or removes personal builds according to an explicit reversible policy and never deletes shared definitions.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1053,7 +1054,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-005] Integrate domain equipment tracking into existing build state**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-004.
   - Priority: p2.
-  - Active queue: 215.
+  - Active queue: 235.
   - Tasks:
     - Current slots and target goals reference stable owned copies.
     - no second name-only equipment authority is introduced.
@@ -1065,7 +1066,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-006] Keep shared editing and personal build saves separate**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-005.
   - Priority: p2.
-  - Active queue: 216.
+  - Active queue: 236.
   - Tasks:
     - Editor-only definition changes do not overwrite account state.
     - personal updates cannot mutate shared skills/artwork/rules.
@@ -1077,7 +1078,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-007] Unify material cost and missing-data feedback**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-006.
   - Priority: p2.
-  - Active queue: 217.
+  - Active queue: 237.
   - Tasks:
     - Character upgrade views use inventory/farming calculators and distinguish complete, partial-known and unavailable costs.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1088,7 +1089,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-008] Harden details dialog accessibility drafts and performance**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-007.
   - Priority: p2.
-  - Active queue: 218.
+  - Active queue: 238.
   - Tasks:
     - Tab navigation, image fallbacks, close/discard, failure retry and large catalogs preserve drafts without unnecessary redraw.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1099,7 +1100,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-009] Test existing saves rule changes and cross-account behavior**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-008.
   - Priority: p2.
-  - Active queue: 219.
+  - Active queue: 239.
   - Tasks:
     - Fixtures cover old profiles, changed game rules, alternate forms and independent two-user ownership/builds.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1110,7 +1111,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-CHR-010] GATE accept character workflows on supported games**
   - After: AI-EQP-010, DP-CHR-010, AR-LNT-010, AI-CHR-009.
   - Priority: p1.
-  - Active queue: 220.
+  - Active queue: 240.
   - Tasks:
     - Synthetic browser/API acceptance and source coverage evidence establish which games/progression systems are actually ready.
   - Individual files: [AI-CHR file list](#files-ai-chr).
@@ -1137,7 +1138,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-001] Verify existing team state editor and persistence**
   - After: AI-CHR-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 231.
+  - Active queue: not in current batch.
   - Tasks:
     - Current team features are documented and gaps distinguish missing rules from missing UI or API support.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1148,7 +1149,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-002] Define game-specific team composition rules**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-001.
   - Priority: p2.
-  - Active queue: 232.
+  - Active queue: not in current batch.
   - Tasks:
     - Slot counts, required/support roles and duplicate allowances reference configured game rules, not a universal hard-coded team size.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1159,7 +1160,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-003] Use canonical character references and owned status**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-002.
   - Priority: p2.
-  - Active queue: 233.
+  - Active queue: not in current batch.
   - Tasks:
     - Team members resolve shared definitions and the current user's collection.
     - optional borrowed/support characters are explicit when supported.
@@ -1171,7 +1172,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-004] Keep team plans independent of character ownership mutations**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-003.
   - Priority: p2.
-  - Active queue: 234.
+  - Active queue: not in current batch.
   - Tasks:
     - Adding/removing a member cannot silently add ownership, spend items or change character current progression.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1182,7 +1183,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-005] Define build and equipment reference semantics**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-004.
   - Priority: p2.
-  - Active queue: 235.
+  - Active queue: not in current batch.
   - Tasks:
     - Teams reference live builds or explicit snapshots by policy.
     - incompatible or removed equipment produces a visible unresolved state.
@@ -1194,7 +1195,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-006] Add team validation with actionable diagnostics**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-005.
   - Priority: p2.
-  - Active queue: 236.
+  - Active queue: not in current batch.
   - Tasks:
     - Missing members, wrong-game references, rule violations and stale builds are reported without fabricated optimization advice.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1205,7 +1206,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-007] Harden rename reorder duplicate and deletion behavior**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-006.
   - Priority: p2.
-  - Active queue: 237.
+  - Active queue: not in current batch.
   - Tasks:
     - Local drafts, stable IDs and account revisions preserve membership and ordering through retries and concurrent edits.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1216,7 +1217,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-008] Integrate team goals with planner requirements carefully**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-007.
   - Priority: p2.
-  - Active queue: 238.
+  - Active queue: not in current batch.
   - Tasks:
     - Combined material needs deduplicate the same character/build/copy and retain contribution provenance.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1227,7 +1228,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-009] Test account isolation rule changes and unsupported systems**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-008.
   - Priority: p1.
-  - Active queue: 239.
+  - Active queue: not in current batch.
   - Tasks:
     - Multi-user API/domain/browser cases cover invalid composition, missing definitions and backwards-compatible existing teams.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1238,7 +1239,7 @@ _Add evidence or decisions here._
 - [ ] **[AI-TEAM-010] GATE accept configurable team workflows**
   - After: AI-CHR-010, AR-LNT-010, AI-TEAM-009.
   - Priority: p1.
-  - Active queue: 240.
+  - Active queue: not in current batch.
   - Tasks:
     - Supported games, borrowed-character limits and deferred strategy recommendations are documented with passing acceptance evidence.
   - Individual files: [AI-TEAM file list](#files-ai-team).
@@ -1386,10 +1387,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-07; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-07; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-07; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-07; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-08; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-08; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-08; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-08; recheck before implementation).
 
 <!-- reference-material:start -->
 

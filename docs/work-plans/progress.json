@@ -2,25 +2,25 @@
   "schemaVersion": 1,
   "tasks": {
     "GL-BAS-001": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": true,
-      "completedDefinitionHash": "5a878026b409ace77683a733143addd40a94d87f60ce22e37c1d1471be779138"
+      "completedDefinitionHash": null
     },
     "GL-BAS-002": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": false,
-      "completedDefinitionHash": "d44a139b24f73242051d8b278d27857d9176fe3de1d7636d0f6a4ec87e83a70d"
+      "completedDefinitionHash": null
     },
     "GL-BAS-003": {
-      "completed": true,
+      "completed": false,
       "notes": "MongoDB is deployed on the NAS. The application, data parsers and deployment automation have not been deployed. Preserve the existing database and its data.",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": false,
-      "completedDefinitionHash": "ad0be074bbf4766803591525cb254a43d5551225eb7feaaa001b7f20bfcbfe1e"
+      "completedDefinitionHash": null
     },
     "GL-BAS-004": {
       "completed": false,
@@ -72,11 +72,11 @@
       "completedDefinitionHash": null
     },
     "AR-T01-001": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": true,
-      "completedDefinitionHash": "8684a1f6ebbe598023888752d6e9c2cc24fe61de740d105362c6929ff4850ff0"
+      "completedDefinitionHash": null
     },
     "AR-T01-002": {
       "completed": false,
@@ -352,11 +352,11 @@
       "completedDefinitionHash": null
     },
     "GL-CI-001": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": true,
-      "completedDefinitionHash": "5643afb619523efc1edc0a193909f9803b9acf4e273a391538f1a33052b00b6f"
+      "completedDefinitionHash": null
     },
     "GL-CI-002": {
       "completed": false,
@@ -422,11 +422,11 @@
       "completedDefinitionHash": null
     },
     "AI-LEG-001": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": true,
-      "completedDefinitionHash": "b595ce71d0e8ab7ec477d03073db3aabca1231fa635b7ba13c3613143030424f"
+      "completedDefinitionHash": null
     },
     "AI-LEG-002": {
       "completed": false,
@@ -492,11 +492,11 @@
       "completedDefinitionHash": null
     },
     "AR-PAR-001": {
-      "completed": true,
+      "completed": false,
       "notes": "2026-12-06: main.ts delegates to sync/runner.ts. Active adapters emit canonical Event definitions. The unused legacy parser directory was removed after reference checks.",
-      "completedAt": "2026-12-06",
+      "completedAt": null,
       "initialBaseline": false,
-      "completedDefinitionHash": "c1fed9e83fddbca49f0042f909c7fecc59bb7ddac701e91662e3d2648186e31e"
+      "completedDefinitionHash": null
     },
     "AR-PAR-002": {
       "completed": false,
@@ -548,11 +548,11 @@
       "completedDefinitionHash": null
     },
     "AR-PAR-009": {
-      "completed": true,
+      "completed": false,
       "notes": "2026-12-06: Removed unused legacy parser implementations and tests. Kept Puppeteer because active browser executable discovery still imports it. Unit suites pass; canonical parser coverage remains active.",
-      "completedAt": "2026-12-06",
+      "completedAt": null,
       "initialBaseline": false,
-      "completedDefinitionHash": "bf3ce533c7fedb41d368fea782855db4390b73d56d69383780181c989455b45d"
+      "completedDefinitionHash": null
     },
     "AR-PAR-010": {
       "completed": false,
@@ -562,11 +562,11 @@
       "completedDefinitionHash": null
     },
     "DP-CON-001": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-11-29",
+      "completedAt": null,
       "initialBaseline": true,
-      "completedDefinitionHash": "0edf7f5df1b319fd86b1c9e5aa926240dabf488526c017146d7f84ccddef1a06"
+      "completedDefinitionHash": null
     },
     "DP-CON-002": {
       "completed": false,
@@ -2221,11 +2221,11 @@
       "completedDefinitionHash": null
     },
     "AR-LNT-008": {
-      "completed": true,
+      "completed": false,
       "notes": "",
-      "completedAt": "2026-12-04",
+      "completedAt": null,
       "initialBaseline": false,
-      "completedDefinitionHash": "afd132da41406950f114ce2c4a311b912c85fa2216adb5d4943feac59ac51f73"
+      "completedDefinitionHash": null
     },
     "AR-LNT-009": {
       "completed": false,
@@ -2240,7 +2240,82 @@
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null
+    },
+    "GL-REL-001": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-002": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-003": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-004": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-005": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-006": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-007": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-008": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-009": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
+    },
+    "GL-REL-010": {
+      "completed": false,
+      "notes": "",
+      "completedAt": null,
+      "initialBaseline": false,
+      "completedDefinitionHash": null
     }
   },
-  "followups": []
+  "followups": [],
+  "planningReset": {
+    "date": "2026-12-08",
+    "archive": "reference-data/progress-before-reset-2026-12-08.json",
+    "reason": "All tasks reopened at user request."
+  }
 }

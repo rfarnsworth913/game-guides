@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-07 (America/New_York), checkout dev @ cbc6d67da796d1a5098dcce4c5a85de4de650118. **1/80 complete**; 69 tasks in the current combined active batch.
+Generated 2026-12-08 (America/New_York), checkout dev @ 27ac420e9e3978eefaab329f7ac87d61ff257f2b. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,13 +20,13 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Ingestion contracts and source capabilities | 1/10 | [73 paths](#files-dp-con) |
-| 02 - Materials data parsing | 0/10 | [33 paths](#files-dp-mat) |
-| 03 - Weapons data parsing | 0/10 | [37 paths](#files-dp-wpn) |
-| 04 - Equipment data parsing | 0/10 | [29 paths](#files-dp-eqp) |
-| 05 - Character data parsing | 0/10 | [38 paths](#files-dp-chr) |
+| 01 - Ingestion contracts and source capabilities | 0/10 | [75 paths](#files-dp-con) |
+| 02 - Materials data parsing | 0/10 | [35 paths](#files-dp-mat) |
+| 03 - Weapons data parsing | 0/10 | [39 paths](#files-dp-wpn) |
+| 04 - Equipment data parsing | 0/10 | [31 paths](#files-dp-eqp) |
+| 05 - Character data parsing | 0/10 | [40 paths](#files-dp-chr) |
 | 06 - Detailed events and recurring activities | 0/10 | [15 paths](#files-dp-evd) |
-| 07 - Content deltas and safe publication | 0/10 | [75 paths](#files-dp-del) |
+| 07 - Content deltas and safe publication | 0/10 | [77 paths](#files-dp-del) |
 | 08 - Per-game rollout and proposed next capabilities | 0/10 | [11 paths](#files-dp-ext) |
 
 Supported source scope starts with every parser configuration: Endfield, FGO, Genshin, GF2, Star Rail, NTE, Wuthering Waves and ZZZ. Final Fantasy XIV is excluded by the existing parser scope; new game configurations must be added to the capability matrix. Unsupported systems are explicit, not fabricated universal weapon/equipment rules.
@@ -36,7 +36,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 ### 01 - Ingestion contracts and source capabilities
 
 <a id="files-dp-con"></a>
-<details><summary>Individual files for DP-CON (73)</summary>
+<details><summary>Individual files for DP-CON (75)</summary>
 
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
@@ -54,6 +54,8 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/services/schema-validator.ts](../../projects/data-parser/src/services/schema-validator.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/utils.spec.ts](../../projects/data-parser/src/services/utils.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/utils.ts](../../projects/data-parser/src/services/utils.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -114,17 +116,15 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 
 </details>
 
-- [x] **[DP-CON-001] Record the active eight-game parser baseline**
+- [ ] **[DP-CON-001] Record the active eight-game parser baseline**
   - After: AR-PAR-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: not in current batch.
+  - Active queue: 101.
   - Tasks:
     - Source inspection records runner, profiles and canonical version/events/recurrence commands.
     - Unused legacy parsers are removed.
     - historical live reports remain dated evidence, not current success claims.
   - Individual files: [DP-CON file list](#files-dp-con).
-  - Completion recorded: 2026-11-29. Existing source baseline only; no live deployment or full feature acceptance is implied.
-  - **Definition changed since completion.** Keep historical completion and add/reopen a follow-up after reviewing the new scope.
   <!-- notes:DP-CON-001 -->
 _Add evidence or decisions here._
   <!-- /notes:DP-CON-001 -->
@@ -132,7 +132,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-002] Create a game by capability coverage matrix**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-001.
   - Priority: p2.
-  - Active queue: 82.
+  - Active queue: 102.
   - Tasks:
     - Record version, recurrence, materials, weapons, equipment, characters, collectibles, video discovery, event details and delta support.
     - Distinguish captured evidence, URL comparison and approved imports.
@@ -145,7 +145,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-003] Define canonical ingest records and provenance**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-002.
   - Priority: p2.
-  - Active queue: 83.
+  - Active queue: 103.
   - Tasks:
     - Imported candidates carry game ID, source ID/URL, region/language, fetched time, source revision and transformation version outside personal progress.
   - Individual files: [DP-CON file list](#files-dp-con).
@@ -156,7 +156,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-004] Define stable external-to-canonical ID mapping**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-003.
   - Priority: p2.
-  - Active queue: 84.
+  - Active queue: 104.
   - Tasks:
     - Renames, punctuation changes, aliases and localized titles resolve to stable identities instead of generating new records on each scrape.
   - Individual files: [DP-CON file list](#files-dp-con).
@@ -167,7 +167,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-005] Define per-field import ownership and editor locks**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-004.
   - Priority: p2.
-  - Active queue: 85.
+  - Active queue: 105.
   - Tasks:
     - Source-owned, manually curated and derived fields have explicit merge precedence.
     - parser reruns preserve editor overrides.
@@ -179,7 +179,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-006] Define run manifests and reviewable change sets**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-005.
   - Priority: p2.
-  - Active queue: 86.
+  - Active queue: 106.
   - Tasks:
     - Dry runs produce adds, updates, unchanged, unresolved and retirement candidates with counts, reasons and affected references.
   - Individual files: [DP-CON file list](#files-dp-con).
@@ -190,7 +190,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-007] Version source schemas and extraction fixtures**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-006.
   - Priority: p2.
-  - Active queue: 87.
+  - Active queue: 107.
   - Tasks:
     - Retain dated raw captures and fixture schemas.
     - Test wiki headings, anchored zones, collectible list links and Game8 chapter headers.
@@ -204,7 +204,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-008] Add selective capability CLI and validation**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-007.
   - Priority: p2.
-  - Active queue: 88.
+  - Active queue: 108.
   - Tasks:
     - Commands can target games/capabilities and validate config before network or DB access.
     - unsupported selections fail clearly.
@@ -216,7 +216,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-009] Extend runtime validation and storage adapters**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-008.
   - Priority: p2.
-  - Active queue: 89.
+  - Active queue: 109.
   - Tasks:
     - Schema validation rejects malformed candidates and imports through canonical game contracts rather than unknown arrays.
   - Individual files: [DP-CON file list](#files-dp-con).
@@ -227,7 +227,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CON-010] GATE prove additive import isolation**
   - After: AR-PAR-010, AR-LNT-010, DP-CON-009.
   - Priority: p1.
-  - Active queue: 90.
+  - Active queue: 110.
   - Tasks:
     - Fixture and disposable-DB runs show idempotence, no personal writes, preservation of unrelated fields and safe rollback manifests for each capability.
   - Individual files: [DP-CON file list](#files-dp-con).
@@ -238,13 +238,15 @@ _Add evidence or decisions here._
 ### 02 - Materials data parsing
 
 <a id="files-dp-mat"></a>
-<details><summary>Individual files for DP-MAT (33)</summary>
+<details><summary>Individual files for DP-MAT (35)</summary>
 
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
 - [projects/common/inventory/inventory-config.ts](../../projects/common/inventory/inventory-config.ts) — Planned edit / compatibility check.
 - [projects/common/inventory/inventory-crafting.ts](../../projects/common/inventory/inventory-crafting.ts) — Planned edit / compatibility check.
 - [projects/common/inventory/inventory-requirements.ts](../../projects/common/inventory/inventory-requirements.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -279,7 +281,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-001] Select and record authoritative material sources**
   - After: DP-CON-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 141.
+  - Active queue: 161.
   - Tasks:
     - Each game has reviewed source/licensing/locale coverage and an explicit unsupported status where no reliable source is available.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -290,7 +292,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-002] Extract material identities and metadata**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-001.
   - Priority: p2.
-  - Active queue: 142.
+  - Active queue: 162.
   - Tasks:
     - Canonical IDs, English names, descriptions, rarity, category, stack rules and source URLs are validated without inventing absent values.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -301,7 +303,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-003] Extract material artwork and attribution references**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-002.
   - Priority: p2.
-  - Active queue: 143.
+  - Active queue: 163.
   - Tasks:
     - Image URLs/credits link to existing asset infrastructure with a controlled download/cache policy and no personal media writes.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -312,7 +314,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-004] Extract currency and experience material semantics**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-003.
   - Priority: p2.
-  - Active queue: 144.
+  - Active queue: 164.
   - Tasks:
     - Currencies, EXP items and generic materials are distinguished with exact quantity/unit representations.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -323,7 +325,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-005] Extract acquisition source mappings**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-004.
   - Priority: p2.
-  - Active queue: 145.
+  - Active queue: 165.
   - Tasks:
     - Many-to-many material/source relationships include locations and URLs.
     - unknown locations remain visible as unknown.
@@ -335,7 +337,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-006] Extract crafting and conversion recipes**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-005.
   - Priority: p2.
-  - Active queue: 146.
+  - Active queue: 166.
   - Tasks:
     - Inputs, outputs, currency costs, quantities and unlock references use existing material IDs and reject cycles/ambiguous identities.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -346,7 +348,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-007] Extract availability and reset metadata**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-006.
   - Priority: p2.
-  - Active queue: 147.
+  - Active queue: 167.
   - Tasks:
     - Weekdays, server regions, reset calendars and exceptions retain provenance and do not use machine-local assumptions.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -357,7 +359,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-008] Stage material additions and updates for review**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-007.
   - Priority: p2.
-  - Active queue: 148.
+  - Active queue: 168.
   - Tasks:
     - Field diffs respect manual category overrides, stable IDs and currently referenced recipes and plans.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -368,7 +370,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-009] Test material parsing across supported layouts**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-008.
   - Priority: p2.
-  - Active queue: 149.
+  - Active queue: 169.
   - Tasks:
     - Saved fixtures cover pagination, missing rarity, renamed items, duplicate sources and unsupported schedules.
   - Individual files: [DP-MAT file list](#files-dp-mat).
@@ -379,7 +381,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-MAT-010] GATE import materials without changing inventory counts**
   - After: DP-CON-010, AR-LNT-010, DP-MAT-009.
   - Priority: p1.
-  - Active queue: 150.
+  - Active queue: 170.
   - Tasks:
     - Repeated disposable imports are no-ops after first application.
     - user quantities, equipment copies and recipe references remain intact.
@@ -391,7 +393,7 @@ _Add evidence or decisions here._
 ### 03 - Weapons data parsing
 
 <a id="files-dp-wpn"></a>
-<details><summary>Individual files for DP-WPN (37)</summary>
+<details><summary>Individual files for DP-WPN (39)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -402,6 +404,8 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -436,7 +440,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-001] Map per-game weapon systems and terminology**
   - After: DP-MAT-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 171.
+  - Active queue: 191.
   - Tasks:
     - Weapons, light cones, W-Engines and equivalent systems map through configured definitions.
     - non-applicable games are explicit.
@@ -448,7 +452,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-002] Extract weapon identity rarity and allowed types**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-001.
   - Priority: p2.
-  - Active queue: 172.
+  - Active queue: 192.
   - Tasks:
     - Definitions retain stable IDs, display labels, base metadata, artwork and source provenance without creating owned copies.
   - Individual files: [DP-WPN file list](#files-dp-wpn).
@@ -459,7 +463,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-003] Extract level promotion and enhancement limits**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-002.
   - Priority: p2.
-  - Active queue: 173.
+  - Active queue: 193.
   - Tasks:
     - Game rules and weapon rarity determine valid caps and transitions.
     - unavailable rules are reported as gaps.
@@ -471,7 +475,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-004] Extract base and scaling stats by level**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-003.
   - Priority: p2.
-  - Active queue: 174.
+  - Active queue: 194.
   - Tasks:
     - Curves/tables use validated units and precision.
     - mixed percentage/flat stats cannot be silently combined.
@@ -483,7 +487,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-005] Extract passive effects and enhancement descriptions**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-004.
   - Priority: p2.
-  - Active queue: 175.
+  - Active queue: 195.
   - Tasks:
     - Structured known effects retain original text and source links.
     - unsupported formulas remain descriptions.
@@ -495,7 +499,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-006] Extract upgrade material and currency costs**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-005.
   - Priority: p2.
-  - Active queue: 176.
+  - Active queue: 196.
   - Tasks:
     - Per-transition recipes use canonical material IDs and distinguish missing costs from verified zero-cost transitions.
   - Individual files: [DP-WPN file list](#files-dp-wpn).
@@ -506,7 +510,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-007] Resolve weapon restrictions and character compatibility**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-006.
   - Priority: p2.
-  - Active queue: 177.
+  - Active queue: 197.
   - Tasks:
     - Known type/slot restrictions reference game rules.
     - unverified best-in-slot recommendations are outside parser authority.
@@ -518,7 +522,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-008] Review weapon diff and editor-override behavior**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-007.
   - Priority: p2.
-  - Active queue: 178.
+  - Active queue: 198.
   - Tasks:
     - Source changes are staged per field and cannot overwrite curated descriptions or personal upgrade goals.
   - Individual files: [DP-WPN file list](#files-dp-wpn).
@@ -529,7 +533,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-009] Test weapon fixture and identity edge cases**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-008.
   - Priority: p2.
-  - Active queue: 179.
+  - Active queue: 199.
   - Tasks:
     - Fixtures cover renamed weapons, duplicated variants, regional differences and incomplete progression tables.
   - Individual files: [DP-WPN file list](#files-dp-wpn).
@@ -540,7 +544,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-WPN-010] GATE import weapon definitions without personal side effects**
   - After: DP-MAT-010, AR-LNT-010, DP-WPN-009.
   - Priority: p1.
-  - Active queue: 180.
+  - Active queue: 200.
   - Tasks:
     - No owned weapon, assignment, current level or target is created or changed.
     - all recipe references resolve.
@@ -552,8 +556,10 @@ _Add evidence or decisions here._
 ### 04 - Equipment data parsing
 
 <a id="files-dp-eqp"></a>
-<details><summary>Individual files for DP-EQP (29)</summary>
+<details><summary>Individual files for DP-EQP (31)</summary>
 
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -589,7 +595,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-001] Map equipment families and slot models per game**
   - After: DP-WPN-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 181.
+  - Active queue: 201.
   - Tasks:
     - Relics, artifacts, gear and equivalent systems have configured slots and supported applicability before extraction begins.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -600,7 +606,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-002] Extract equipment and set identities**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-001.
   - Priority: p2.
-  - Active queue: 182.
+  - Active queue: 202.
   - Tasks:
     - Pieces, sets, names, rarity, artwork and canonical source references remain stable across reruns.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -611,7 +617,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-003] Extract set bonuses and effect text**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-002.
   - Priority: p2.
-  - Active queue: 183.
+  - Active queue: 203.
   - Tasks:
     - Piece-count thresholds and descriptions are typed without assuming every game shares the same set model.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -622,7 +628,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-004] Extract permitted main and substat pools**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-003.
   - Priority: p2.
-  - Active queue: 184.
+  - Active queue: 204.
   - Tasks:
     - Slot, rarity, tier and unit restrictions are captured with provenance.
     - randomized personal rolls are never scraped as account data.
@@ -634,7 +640,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-005] Extract equipment progression rules**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-004.
   - Priority: p2.
-  - Active queue: 185.
+  - Active queue: 205.
   - Tasks:
     - Level/enhancement caps and allowed transitions map to the existing progression contracts.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -645,7 +651,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-006] Extract upgrade and salvage rules where verified**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-005.
   - Priority: p2.
-  - Active queue: 186.
+  - Active queue: 206.
   - Tasks:
     - Costs and outputs use canonical materials.
     - unsupported salvage systems are flagged rather than approximated.
@@ -657,7 +663,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-007] Extract equipment acquisition sources**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-006.
   - Priority: p2.
-  - Active queue: 187.
+  - Active queue: 207.
   - Tasks:
     - Set/piece/source links deduplicate materials and preserve source availability semantics.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -668,7 +674,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-008] Stage conflicting set and stat changes**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-007.
   - Priority: p2.
-  - Active queue: 188.
+  - Active queue: 208.
   - Tasks:
     - Reports identify existing character assignments or plans affected by changed rules without rewriting those assignments.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -679,7 +685,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-009] Test equipment source variants and missing tables**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-008.
   - Priority: p2.
-  - Active queue: 189.
+  - Active queue: 209.
   - Tasks:
     - Fixtures distinguish cosmetic variants, pieces, sets, base stats and unknown progression data.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -690,7 +696,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EQP-010] GATE import shared equipment only**
   - After: DP-WPN-010, AR-LNT-010, DP-EQP-009.
   - Priority: p1.
-  - Active queue: 190.
+  - Active queue: 210.
   - Tasks:
     - Imports preserve every personal EquipmentInstance ID, rolled stat, assignment and current/target progression value.
   - Individual files: [DP-EQP file list](#files-dp-eqp).
@@ -701,7 +707,7 @@ _Add evidence or decisions here._
 ### 05 - Character data parsing
 
 <a id="files-dp-chr"></a>
-<details><summary>Individual files for DP-CHR (38)</summary>
+<details><summary>Individual files for DP-CHR (40)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -712,6 +718,8 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -747,7 +755,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-001] Map shared character IDs to existing story references**
   - After: DP-EQP-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 201.
+  - Active queue: 221.
   - Tasks:
     - An alias/identity report resolves current story/catalog characters before new source candidates are admitted.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -758,7 +766,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-002] Extract character name rarity and classification**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-001.
   - Priority: p2.
-  - Active queue: 202.
+  - Active queue: 222.
   - Tasks:
     - Weapon/damage types, roles and affiliations use configured game-rule vocabularies with unresolved-value diagnostics.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -769,7 +777,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-003] Extract character release version and date precision**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-002.
   - Priority: p2.
-  - Active queue: 203.
+  - Active queue: 223.
   - Tasks:
     - Introduced patch, actual date and unknown dates remain separate and retain region/source meaning.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -780,7 +788,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-004] Extract icon splash art and banner references**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-003.
   - Priority: p2.
-  - Active queue: 204.
+  - Active queue: 224.
   - Tasks:
     - The three artwork roles reuse shared character fields and preserve editor-selected images and attribution.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -791,7 +799,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-005] Extract skills and passive descriptions**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-004.
   - Priority: p2.
-  - Active queue: 205.
+  - Active queue: 225.
   - Tasks:
     - Stable skill IDs, names, unlock conditions and level caps remain independent of personal skill levels.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -802,7 +810,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-006] Extract progression profiles and game-rule links**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-005.
   - Priority: p2.
-  - Active queue: 206.
+  - Active queue: 226.
   - Tasks:
     - Per-character exceptions reference shared profiles rather than copying universal limits into every character.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -813,7 +821,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-007] Extract character upgrade costs and unlock requirements**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-006.
   - Priority: p2.
-  - Active queue: 207.
+  - Active queue: 227.
   - Tasks:
     - Recipes use material IDs and valid transition keys.
     - missing costs remain visible warnings.
@@ -825,7 +833,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-008] Preserve resources and manually curated guide links**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-007.
   - Priority: p2.
-  - Active queue: 208.
+  - Active queue: 228.
   - Tasks:
     - Parser imports enrich source-owned fields while retaining existing lore/media/community links and descriptions.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -836,7 +844,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-009] Test character variants aliases and incomplete pages**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-008.
   - Priority: p2.
-  - Active queue: 209.
+  - Active queue: 229.
   - Tasks:
     - Fixtures cover protagonists, alternate forms, unreleased characters, duplicate names and missing artwork.
   - Individual files: [DP-CHR file list](#files-dp-chr).
@@ -847,7 +855,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-CHR-010] GATE unify parsed characters across consumers**
   - After: DP-EQP-010, AR-LNT-010, DP-CHR-009.
   - Priority: p1.
-  - Active queue: 210.
+  - Active queue: 230.
   - Tasks:
     - Catalog, planner and story references resolve the same shared definition.
     - ownership, equipment and user targets are unchanged.
@@ -882,7 +890,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-001] Inventory event details required by current consumers**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 221.
+  - Active queue: 241.
   - Tasks:
     - The matrix lists calendar/story/dashboard fields, known source coverage and deliberately unsupported reward/objective systems.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -893,7 +901,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-002] Extract event summaries artwork and source references**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-001.
   - Priority: p2.
-  - Active queue: 222.
+  - Active queue: 242.
   - Tasks:
     - Details enrich a shared event definition rather than generating duplicate story/calendar records.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -904,7 +912,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-003] Extract objectives stages and progression units**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-002.
   - Priority: p2.
-  - Active queue: 223.
+  - Active queue: 243.
   - Tasks:
     - Reuse standard content groups and rows for event objectives.
     - Preserve row, header and route identities across reordered source lists.
@@ -918,7 +926,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-004] Extract access requirements and related quests**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-003.
   - Priority: p2.
-  - Active queue: 224.
+  - Active queue: 244.
   - Tasks:
     - Searchable canonical references are resolved when possible.
     - plain-text conditions remain valid and uncertainty is explicit.
@@ -930,7 +938,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-005] Extract rewards and participation metadata where supported**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-004.
   - Priority: p2.
-  - Active queue: 225.
+  - Active queue: 245.
   - Tasks:
     - Reward quantities, eligibility and units are validated independently of owned inventory or claimed status.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -941,7 +949,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-006] Separate announced unknown and withdrawn dates**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-005.
   - Priority: p2.
-  - Active queue: 226.
+  - Active queue: 246.
   - Tasks:
     - Unpublished dates are not invented.
     - missing rows are reported and do not erase existing events.
@@ -953,7 +961,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-007] Audit summoning banners and permanent modes per game**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-006.
   - Priority: p2.
-  - Active queue: 227.
+  - Active queue: 247.
   - Tasks:
     - Dedicated coverage distinguishes banners, shops, battle passes, recurring endgame cycles and one-off limited events.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -964,7 +972,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-008] Fix documented dynamic-source layout gaps with fixtures**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-007.
   - Priority: p2.
-  - Active queue: 228.
+  - Active queue: 248.
   - Tasks:
     - Revalidate Endfield/Genshin/HSR/Wuwa/ZZZ and other configured adapters against fresh evidence rather than assuming November 21 findings still apply.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -975,7 +983,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-009] Test deduplication of file links titles and repeated cycles**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-008.
   - Priority: p2.
-  - Active queue: 229.
+  - Active queue: 249.
   - Tasks:
     - ZZZ File: candidates, Final Callback aliases and Theater overlap produce one canonical definition per actual occurrence.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -986,7 +994,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-EVD-010] GATE validate two-month recurrence and dynamic coverage**
   - After: DP-CHR-010, AR-EVT-010, AR-LNT-010, DP-EVD-009.
   - Priority: p1.
-  - Active queue: 230.
+  - Active queue: 250.
   - Tasks:
     - A fixed-clock expectation report proves configured coverage per game and lists every skipped/unsupported dynamic source separately.
   - Individual files: [DP-EVD file list](#files-dp-evd).
@@ -997,7 +1005,7 @@ _Add evidence or decisions here._
 ### 07 - Content deltas and safe publication
 
 <a id="files-dp-del"></a>
-<details><summary>Individual files for DP-DEL (75)</summary>
+<details><summary>Individual files for DP-DEL (77)</summary>
 
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
@@ -1014,6 +1022,8 @@ _Add evidence or decisions here._
 - [projects/common/quests/youtube-video.ts](../../projects/common/quests/youtube-video.ts) — Planned edit / compatibility check.
 - [projects/data-parser/sources/collectibles.json](../../projects/data-parser/sources/collectibles.json) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/data-service.ts](../../projects/data-parser/src/services/data-service.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
@@ -1080,7 +1090,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-001] Define content snapshot and delta identity**
   - After: DP-EVD-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 241.
+  - Active queue: not in current batch.
   - Tasks:
     - Inventory the existing discovery registry, managed source registries and review collections.
     - Separate captures, comparisons and approved deltas.
@@ -1094,7 +1104,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-002] Generate field-level additions updates and unchanged sets**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-001.
   - Priority: p2.
-  - Active queue: 242.
+  - Active queue: not in current batch.
   - Tasks:
     - Build true field-level deltas beyond the existing missing-URL comparisons.
     - Preserve wiki zone fragments and distinct Findings fragments where configured.
@@ -1108,7 +1118,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-003] Represent missing source records as retirement candidates**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-002.
   - Priority: p2.
-  - Active queue: 243.
+  - Active queue: not in current batch.
   - Tasks:
     - Never clear catalog content because a source is absent, blocked or partially paginated.
     - Keep YouTube Videos-only exclusions and ignored-video decisions.
@@ -1122,7 +1132,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-004] Provide a review and apply workflow**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-003.
   - Priority: p2.
-  - Active queue: 244.
+  - Active queue: not in current batch.
   - Tasks:
     - Extend the existing editor-only global Content Review screen.
     - Add explicit game assignment, ignore, restore and approve actions.
@@ -1137,7 +1147,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-005] Preserve editor overrides and merge conflicts**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-004.
   - Priority: p2.
-  - Active queue: 245.
+  - Active queue: not in current batch.
   - Tasks:
     - Locked/manual fields survive.
     - competing source/editor updates create reviewable conflicts instead of last-writer-wins overwrites.
@@ -1149,7 +1159,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-006] Link patch changes to affected content and plans**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-005.
   - Priority: p2.
-  - Active queue: 246.
+  - Active queue: not in current batch.
   - Tasks:
     - Impact reports enumerate shared references and derived calculations while preserving user quantities and completion.
   - Individual files: [DP-DEL file list](#files-dp-del).
@@ -1160,7 +1170,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-007] Store bounded delta history and rollback metadata**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-006.
   - Priority: p1.
-  - Active queue: 247.
+  - Active queue: not in current batch.
   - Tasks:
     - Applied run IDs, old/new values and schema versions support audited recovery with explicit retention limits.
   - Individual files: [DP-DEL file list](#files-dp-del).
@@ -1171,7 +1181,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-008] Add atomic or resumable import batches**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-007.
   - Priority: p2.
-  - Active queue: 248.
+  - Active queue: not in current batch.
   - Tasks:
     - Preserve channel-specific incremental and full-history checkpoints.
     - Bound history jobs and retain completed captures for recovery.
@@ -1185,7 +1195,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-009] Test identical stale conflicting and interrupted deltas**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-008.
   - Priority: p2.
-  - Active queue: 249.
+  - Active queue: not in current batch.
   - Tasks:
     - Fixtures and disposable DB checks prove no-op reruns, revision failures and safe recovery without duplicate records.
   - Individual files: [DP-DEL file list](#files-dp-del).
@@ -1196,7 +1206,7 @@ _Add evidence or decisions here._
 - [ ] **[DP-DEL-010] GATE export a shared-data-only release package**
   - After: DP-EVD-010, AR-LNT-010, DP-DEL-009.
   - Priority: p1.
-  - Active queue: 250.
+  - Active queue: not in current batch.
   - Tasks:
     - A manifest, schema version, record counts and asset checksums can be consumed by NAS-to-remote publication without account collections.
   - Individual files: [DP-DEL file list](#files-dp-del).
@@ -1341,10 +1351,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-07; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-07; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-07; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-07; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-08; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-08; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-08; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-08; recheck before implementation).
 
 <!-- reference-material:start -->
 

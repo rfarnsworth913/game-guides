@@ -1,11 +1,14 @@
 # Game Guides working plans
 
-Updated 2026-12-07 (America/New_York).
+Updated 2026-12-08 (America/New_York).
 
-- Master tasks: **320**.
-- Completed tasks: **10**.
+Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation facts remain documented; they do not automatically complete tasks.
+
+
+- Master tasks: **330**.
+- Completed tasks: **0**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **9852 files**, excluding node_modules.
+- Repository coverage: **10532 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
@@ -20,10 +23,10 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 | Master | Tasks | Active batch |
 | --- | ---: | ---: |
-| [Application Refactoring](01-application-refactoring.md) | 110 | 86 |
-| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 69 |
-| [Go-Live and Maintenance](03-go-live.md) | 70 | 46 |
-| [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 49 |
+| [Application Refactoring](01-application-refactoring.md) | 110 | 90 |
+| [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 60 |
+| [Go-Live and Maintenance](03-go-live.md) | 80 | 60 |
+| [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 40 |
 
 ## Individual files
 

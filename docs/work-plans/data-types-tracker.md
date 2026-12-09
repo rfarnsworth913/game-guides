@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
+Generated 2026-12-08 (America/New_York). **87 files; 210 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -18,6 +18,7 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 | [projects/common/images/image-categories.ts](#types-projects-common-images-image-categories-ts) | 1 |
 | [projects/common/inventory/inventory-requirements.ts](#types-projects-common-inventory-inventory-requirements-ts) | 2 |
 | [projects/common/workspace/game-overview.ts](#types-projects-common-workspace-game-overview-ts) | 1 |
+| [projects/data-parser/src/sync/achievement-source.ts](#types-projects-data-parser-src-sync-achievement-source-ts) | 2 |
 | [projects/data-parser/src/sync/browser-source.ts](#types-projects-data-parser-src-sync-browser-source-ts) | 2 |
 | [projects/data-parser/src/sync/collectible-review.ts](#types-projects-data-parser-src-sync-collectible-review-ts) | 2 |
 | [projects/data-parser/src/sync/extract.ts](#types-projects-data-parser-src-sync-extract-ts) | 1 |
@@ -151,6 +152,17 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | GameOverviewField | type | exported | 9 | [15](../../projects/common/workspace/game-overview.ts#L15) |
 
+<!-- type-file:projects/data-parser/src/sync/achievement-source.ts -->
+<a id="types-projects-data-parser-src-sync-achievement-source-ts"></a>
+## [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | CategorySource | type | local / ambient | 3 | [20](../../projects/data-parser/src/sync/achievement-source.ts#L20) |
+| ☐ | Dependencies | type | local / ambient | 1 | [105](../../projects/data-parser/src/sync/achievement-source.ts#L105) |
+
 <!-- type-file:projects/data-parser/src/sync/browser-source.ts -->
 <a id="types-projects-data-parser-src-sync-browser-source-ts"></a>
 ## [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts)
@@ -181,7 +193,7 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventExtraction | type | exported | 11 | [81](../../projects/data-parser/src/sync/extract.ts#L81) |
+| ☐ | EventExtraction | type | exported | 11 | [82](../../projects/data-parser/src/sync/extract.ts#L82) |
 
 <!-- type-file:projects/data-parser/src/sync/game-sync.ts -->
 <a id="types-projects-data-parser-src-sync-game-sync-ts"></a>
@@ -224,7 +236,7 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Options | type | exported | 2 | [25](../../projects/data-parser/src/sync/runner.ts#L25) |
+| ☐ | Options | type | exported | 2 | [26](../../projects/data-parser/src/sync/runner.ts#L26) |
 
 <!-- type-file:projects/data-parser/src/sync/source-adapters.ts -->
 <a id="types-projects-data-parser-src-sync-source-adapters-ts"></a>
@@ -269,9 +281,9 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 | ☐ | GameProfile | type | exported | 4 | [13](../../projects/data-parser/src/sync/types.ts#L13) |
 | ☐ | Link | type | exported | 8 | [19](../../projects/data-parser/src/sync/types.ts#L19) |
 | ☐ | SourceImage | type | exported | 1 | [20](../../projects/data-parser/src/sync/types.ts#L20) |
-| ☐ | Cell | type | exported | 5 | [21](../../projects/data-parser/src/sync/types.ts#L21) |
+| ☐ | Cell | type | exported | 7 | [21](../../projects/data-parser/src/sync/types.ts#L21) |
 | ☐ | YouTubeListingScan | type | exported | 2 | [22](../../projects/data-parser/src/sync/types.ts#L22) |
-| ☐ | SourcePage | type | exported | 39 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
+| ☐ | SourcePage | type | exported | 45 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
 | ☐ | SkippedRow | type | exported | 3 | [29](../../projects/data-parser/src/sync/types.ts#L29) |
 | ☐ | SourceOutcome | type | exported | 1 | [30](../../projects/data-parser/src/sync/types.ts#L30) |
 | ☐ | GameReport | type | exported | 4 | [31](../../projects/data-parser/src/sync/types.ts#L31) |
@@ -516,7 +528,7 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | StoryPageSource | type | exported | 4 | [16](../../projects/lib/constants/story-page-sources.constants.ts#L16) |
+| ☐ | StoryPageSource | type | exported | 4 | [19](../../projects/lib/constants/story-page-sources.constants.ts#L19) |
 
 <!-- type-file:projects/lib/constants/story-video-sources.constants.ts -->
 <a id="types-projects-lib-constants-story-video-sources-constants-ts"></a>
@@ -532,11 +544,11 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 <a id="types-projects-lib-enums-achievements-enum-ts"></a>
 ## [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts)
 
-- [x] Reviewed this file.
+- [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | AchievementType | enum | exported | 10 | [1](../../projects/lib/enums/achievements.enum.ts#L1) |
+| ☐ | AchievementType | enum | exported | 12 | [1](../../projects/lib/enums/achievements.enum.ts#L1) |
 
 <!-- type-file:projects/lib/enums/event-types.enum.ts -->
 <a id="types-projects-lib-enums-event-types-enum-ts"></a>
@@ -546,9 +558,9 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventType | enum | exported | 74 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
-| ☐ | EventRecurrence | enum | exported | 88 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
-| ☐ | EventAvailability | enum | exported | 68 | [20](../../projects/lib/enums/event-types.enum.ts#L20) |
+| ☐ | EventType | enum | exported | 84 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
+| ☐ | EventRecurrence | enum | exported | 89 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
+| ☐ | EventAvailability | enum | exported | 71 | [20](../../projects/lib/enums/event-types.enum.ts#L20) |
 
 <!-- type-file:projects/lib/enums/story-tracking.enum.ts -->
 <a id="types-projects-lib-enums-story-tracking-enum-ts"></a>
@@ -566,13 +578,13 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 <a id="types-projects-lib-types-achievements-type-ts"></a>
 ## [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts)
 
-- [x] Reviewed this file.
+- [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | AchievementCategory | type | exported | 10 | [3](../../projects/lib/types/achievements.type.ts#L3) |
-| ☑ | Achievement | type | exported | 8 | [16](../../projects/lib/types/achievements.type.ts#L16) |
-| ☑ | AchievementReward | type | exported | 3 | [31](../../projects/lib/types/achievements.type.ts#L31) |
+| ☐ | AchievementCategory | type | exported | 21 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☐ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☐ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
 
 <!-- type-file:projects/lib/types/character-display.type.ts -->
 <a id="types-projects-lib-types-character-display-type-ts"></a>
@@ -582,7 +594,7 @@ Generated 2026-12-07 (America/New_York). **86 files; 208 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | CharacterCardViewModel | type | exported | 2 | [2](../../projects/lib/types/character-display.type.ts#L2) |
+| ☐ | CharacterCardViewModel | type | exported | 2 | [4](../../projects/lib/types/character-display.type.ts#L4) |
 
 <!-- type-file:projects/lib/types/character-extension.type.ts -->
 <a id="types-projects-lib-types-character-extension-type-ts"></a>
@@ -924,7 +936,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Version | type | exported | 18 | [1](../../projects/lib/types/version.type.ts#L1) |
+| ☐ | Version | type | exported | 19 | [1](../../projects/lib/types/version.type.ts#L1) |
 
 <!-- type-file:projects/lib/types/workspace.type.ts -->
 <a id="types-projects-lib-types-workspace-type-ts"></a>
@@ -935,7 +947,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | Kind | type | exported | 4 | [11](../../projects/lib/types/workspace.type.ts#L11) |
-| ☐ | Entry | type | exported | 377 | [22](../../projects/lib/types/workspace.type.ts#L22) |
+| ☐ | Entry | type | exported | 380 | [22](../../projects/lib/types/workspace.type.ts#L22) |
 | ☐ | PlayerState | type | exported | 80 | [71](../../projects/lib/types/workspace.type.ts#L71) |
 | ☐ | LegacyCatalogEntry | type | exported | 6 | [83](../../projects/lib/types/workspace.type.ts#L83) |
 | ☐ | DomainField | type | local / ambient | 3 | [86](../../projects/lib/types/workspace.type.ts#L86) |

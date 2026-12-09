@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-08",
+  "branch": "dev",
+  "sha": "27ac420e9e3978eefaab329f7ac87d61ff257f2b",
+  "files": 10532,
+  "counts": {
+    "asset": 1294,
+    "configuration-or-reference": 53,
+    "git-metadata": 5943,
+    "local-secret": 1,
+    "maintained": 605,
+    "recovery-or-database": 192,
+    "runtime-output": 2444
+  },
+  "taskCount": 84,
+  "phases": [
+    {
+      "id": "ST0",
+      "tasks": [
+        "RB-ST0-001",
+        "RB-ST0-002",
+        "RB-ST0-003",
+        "RB-ST0-004",
+        "RB-ST0-005"
+      ],
+      "files": 31
+    },
+    {
+      "id": "STR",
+      "tasks": [
+        "RB-STR-001",
+        "RB-STR-002",
+        "RB-STR-003",
+        "RB-STR-004",
+        "RB-STR-005"
+      ],
+      "files": 81
+    },
+    {
+      "id": "STE",
+      "tasks": [
+        "RB-STE-001",
+        "RB-STE-002",
+        "RB-STE-003",
+        "RB-STE-004",
+        "RB-STE-005"
+      ],
+      "files": 25
+    },
+    {
+      "id": "FND",
+      "tasks": [
+        "RB-FND-001",
+        "RB-FND-002",
+        "RB-FND-003",
+        "RB-FND-004",
+        "RB-FND-005"
+      ],
+      "files": 144
+    },
+    {
+      "id": "RLS",
+      "tasks": [
+        "RB-RLS-001",
+        "RB-RLS-002",
+        "RB-RLS-003",
+        "RB-RLS-004",
+        "RB-RLS-005",
+        "RB-RLS-006",
+        "RB-RLS-007",
+        "RB-RLS-008"
+      ],
+      "files": 1
+    },
+    {
+      "id": "GAM",
+      "tasks": [
+        "RB-GAM-001",
+        "RB-GAM-002",
+        "RB-GAM-003",
+        "RB-GAM-004"
+      ],
+      "files": 20
+    },
+    {
+      "id": "EVT",
+      "tasks": [
+        "RB-EVT-001",
+        "RB-EVT-002",
+        "RB-EVT-003",
+        "RB-EVT-004",
+        "RB-EVT-005"
+      ],
+      "files": 40
+    },
+    {
+      "id": "PAR",
+      "tasks": [
+        "RB-PAR-001",
+        "RB-PAR-002",
+        "RB-PAR-003",
+        "RB-PAR-004",
+        "RB-PAR-005",
+        "RB-PAR-006"
+      ],
+      "files": 60
+    },
+    {
+      "id": "ACH",
+      "tasks": [
+        "RB-ACH-001",
+        "RB-ACH-002",
+        "RB-ACH-003",
+        "RB-ACH-004"
+      ],
+      "files": 11
+    },
+    {
+      "id": "INV",
+      "tasks": [
+        "RB-INV-001",
+        "RB-INV-002",
+        "RB-INV-003",
+        "RB-INV-004"
+      ],
+      "files": 24
+    },
+    {
+      "id": "CHR",
+      "tasks": [
+        "RB-CHR-001",
+        "RB-CHR-002",
+        "RB-CHR-003",
+        "RB-CHR-004"
+      ],
+      "files": 55
+    },
+    {
+      "id": "TEAM",
+      "tasks": [
+        "RB-TEAM-001",
+        "RB-TEAM-002",
+        "RB-TEAM-003"
+      ],
+      "files": 8
+    },
+    {
+      "id": "FARM",
+      "tasks": [
+        "RB-FARM-001",
+        "RB-FARM-002",
+        "RB-FARM-003",
+        "RB-FARM-004"
+      ],
+      "files": 15
+    },
+    {
+      "id": "DASH",
+      "tasks": [
+        "RB-DASH-001",
+        "RB-DASH-002",
+        "RB-DASH-003"
+      ],
+      "files": 23
+    },
+    {
+      "id": "REV",
+      "tasks": [
+        "RB-REV-001",
+        "RB-REV-002",
+        "RB-REV-003",
+        "RB-REV-004"
+      ],
+      "files": 15
+    },
+    {
+      "id": "ACC",
+      "tasks": [
+        "RB-ACC-001",
+        "RB-ACC-002",
+        "RB-ACC-003"
+      ],
+      "files": 16
+    },
+    {
+      "id": "OPS",
+      "tasks": [
+        "RB-OPS-001",
+        "RB-OPS-002",
+        "RB-OPS-003",
+        "RB-OPS-004",
+        "RB-OPS-005",
+        "RB-OPS-006",
+        "RB-OPS-007",
+        "RB-OPS-008"
+      ],
+      "files": 9935
+    },
+    {
+      "id": "CUT",
+      "tasks": [
+        "RB-CUT-001",
+        "RB-CUT-002",
+        "RB-CUT-003",
+        "RB-CUT-004"
+      ],
+      "files": 28
+    }
+  ]
+}
