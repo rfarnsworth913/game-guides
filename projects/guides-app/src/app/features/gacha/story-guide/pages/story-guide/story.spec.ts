@@ -1,3 +1,4 @@
+import { storyChecklistFixture } from '@common/testing/story-checklist-fixture';
 import { BehaviorSubject } from 'rxjs';
 import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
@@ -638,4 +639,15 @@ describe('Story tab persistence', () => {
         fixture.detectChanges();
         expect(fixture.componentInstance.active()?.id).toBe('second');
     });
+    it('keeps completed parents visible in incomplete-only mode until independent checklists are finished', () => {
+        const { fixture } = setup([section('first')]);
+        const component = fixture.componentInstance;
+        const {entry,checklist}=storyChecklistFixture();
+        entry.storyRowCompletion={'earth-shrine':true};
+        component.incompleteOnly.set(true);
+        expect(component.showEntry(entry)).toBe(true);
+        for (const item of checklist.entries) {entry.storyRowCompletion[item.id]=true;}
+        expect(component.showEntry(entry)).toBe(false);
+    });
+
 });

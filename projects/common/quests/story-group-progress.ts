@@ -1,3 +1,4 @@
+import { checklistTasks, rowChecklistTasks } from './story-checklist';
 import type { Entry } from '@lib/types/workspace.type';
 import type { StoryGroup, StoryRoute } from '@lib/types/story-group.type';
 import type { PatchOverview, StoryTableRow } from '@lib/types/story-template.type';
@@ -21,7 +22,7 @@ export const untrackedStoryRow = (row: StoryTableRow, data: PatchOverview): bool
 
 export function storyTasks(entry: Entry, data = storyTemplateFor(entry)): StoryTableRow[] {
     return [...(data?.rows ?? []).filter(row => (!row.rowType || row.rowType === 'quest') && storyRowRole(entry, row, data) !== 'untracked'),
-        ...(data?.groups ?? []).filter(manualGroupHeader).flatMap(group => groupHeaderTask(group) ?? []), ...manualRouteTasks(data)];
+        ...(data?.groups ?? []).filter(manualGroupHeader).flatMap(group => groupHeaderTask(group) ?? []), ...manualRouteTasks(data), ...checklistTasks(data, true)];
 }
 
 function count(entry: Entry, rows: StoryTableRow[]) {
@@ -77,7 +78,11 @@ export function storyGroupProgress(entry: Entry, group: StoryGroup & { rows: Sto
     const rows = groupRows(group, data, group.rows).filter(row => storyRowRole(entry, row, data) !== 'untracked');
     const header = manualGroupHeader(group) ? groupHeaderTask(group) : globalThis.undefined;
     const routeHeaders = group.trackHeaderCompletion && group.routesEnabled ? (group.routes ?? []).filter(manualRouteHeader).flatMap(route => routeHeaderTask(route, group) ?? []) : [];
-    const total = count(entry, [...rows, ...(header ? [header] : []), ...routeHeaders]);
+    const checklistParents = [...rows, ...[group.mainQuest, ...(group.trackHeaderCompletion ? [group.headerTask,
+        ...(group.routesEnabled ? (group.routes ?? []).filter(route => route.trackHeaderCompletion).map(route => route.headerTask) : [])] : [])]
+        .filter((row): row is StoryTableRow => !!row)];
+    const checklist = count(entry, rowChecklistTasks(checklistParents, true));
+    const total = count(entry, [...rows, ...(header ? [header] : []), ...routeHeaders, ...rowChecklistTasks(checklistParents, true)]);
     const required = rows.filter(row => storyRowRole(entry, row, data) === 'required');
     const alternatives = rows.filter(row => storyRowRole(entry, row, data) === 'alternative');
     let progression = count(entry, [...required, ...(header ? [header] : [])]);
@@ -93,6 +98,8 @@ export function storyGroupProgress(entry: Entry, group: StoryGroup & { rows: Sto
         const units = progression.total + 1;
         progression = { total: units, completed, percent: Math.round(completed / units * 100) };
     }
+    const combinedTotal = progression.total + checklist.total, combinedCompleted = progression.completed + checklist.completed;
+    progression = { total: combinedTotal, completed: combinedCompleted, percent: combinedTotal ? Math.round(combinedCompleted / combinedTotal * 100) : 0 };
     return { ...total, progression };
 }
 

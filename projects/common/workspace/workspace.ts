@@ -1,3 +1,4 @@
+import { checklistTasks } from '@common/quests/story-checklist';
 import { isValidAchievementEntry } from '@common/achievements/achievement-catalog';
 import { currentEventState, eventFromCatalog, validEventDefinition } from '@common/events/event-definition';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
@@ -120,7 +121,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
     player = currentEventState(entry.eventDefinition, player);
     const template = storyTemplateFor(entry);
     const sharedEvent = entry.kind === 'events' || (entry.kind === 'story' && !!entry.eventId);
-    const quests = template?.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional));
+    const quests = template ? [...template.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional)), ...checklistTasks(template, true)] : globalThis.undefined;
     const groupProgress = hasGroupTracking(template) ? storyTemplateProgress({ ...entry, ...player } as Entry, template).progression : null;
     return {
         ...entry,

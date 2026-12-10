@@ -20,3 +20,5 @@ export type * from "@lib/types/version.type";
 export type * from "@lib/types/dashboard.type";
 export type * from "@lib/types/collectibles.type";
 export type * from "@lib/types/gear-source.type";
+
+export type * from "@lib/types/story-checklist.type";

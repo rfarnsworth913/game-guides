@@ -1,9 +1,10 @@
+import { checklistTasks } from '@common/quests/story-checklist';
 import {currentEventState, eventCycle} from './event-definition';
 import type { Entry, PlayerState } from '@lib/types/workspace.type';
 import { storyCompletionKey, storyRowDone } from '@common/quests/story-guide';
 import { hasGroupTracking, storyTasks, storyTemplateProgress, storyRowRole } from '@common/quests/story-group-progress';
 
-export const eventObjectives = (entry: Omit<Entry, keyof PlayerState>) => hasGroupTracking(entry.eventStory) ? storyTasks(entry as Entry, entry.eventStory).filter(row => storyRowRole(entry as Entry, row, entry.eventStory) !== 'optional') : entry.eventStory?.rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional) ?? [];
+export const eventObjectives = (entry: Omit<Entry, keyof PlayerState>) => hasGroupTracking(entry.eventStory) ? storyTasks(entry as Entry, entry.eventStory).filter(row => storyRowRole(entry as Entry, row, entry.eventStory) !== 'optional') : [...entry.eventStory?.rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional) ?? [], ...checklistTasks(entry.eventStory, true)];
 export function eventProgress(entry: Entry) {
     const rows = eventObjectives(entry);
     if (hasGroupTracking(entry.eventStory)) {

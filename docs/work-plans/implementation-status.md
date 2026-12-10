@@ -6,6 +6,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 ## Completed changes
 
+- Checklist Grid sub-template delivered for story rows and tracked headers/routes. It supports independent private progress, optional parent totals, responsive columns, bulk entry creation, duplication, ordering, references and missable indicators. Existing content needs no migration.
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
 - AchievementCategory, Achievement, AchievementReward and the AchievementType enum are the shared achievement contracts. Workspace/API projections require canonical nested definitions. Legacy types, converters, startup migration and migration commands were removed; IDs, completion keys and array order are preserved.
 - Achievement validators use predicate names: isValidAchievement, isValidAchievementCategory, isValidOptionalHttpUrl, isValidAchievementRewards and hasValidAchievementBaseFields. Imports and calls were updated throughout their consumers and tests.
@@ -21,6 +22,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 ## Verification evidence
 
+- 2026-12-10: Recorded Checklist Grid implementation and follow-up fixes. Verified 188 middleware, 607 UI and 217 parser tests, type checks, repository lint and production build. Local browser fixtures passed responsive layouts, dark/light themes, collapse animation, reduced motion and busy-state opacity checks. Test examples were not seeded into game content.
 - 2026-12-09: Collectibles contract updates passed 217 parser tests, 15 Content Review tests, parser/middleware type checks and affected-file ESLint. No parser crawl or database migration was performed for this change.
 - 2026-12-09: Completed the achievements.type.ts review. AchievementCategory, Achievement and AchievementReward are marked reviewed in data-types-tracker.md. Achievement.type uses the shared AchievementType enum; shared definitions do not store per-user completion. This records file review completion; the broader shared-type inventory and refactoring gates remain open.
 - 2026-12-07: validator renaming and reward-check improvements passed all 163 middleware tests, middleware TypeScript checks, the production UI build and affected-file ESLint checks. Achievement types and the AchievementType enum were reviewed; broader type refactoring remains open.

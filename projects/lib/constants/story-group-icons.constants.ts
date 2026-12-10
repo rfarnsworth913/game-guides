@@ -17,6 +17,7 @@ export const STORY_GROUP_ICONS = [
     { id: 'route', label: 'Quest Chain', paths: ['M6 6v12m0-6c0-6 12 0 12-6', 'M8 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0m0 16a2 2 0 1 1-4 0 2 2 0 0 1 4 0m12-16a2 2 0 1 1-4 0 2 2 0 0 1 4 0'] },
     { id: 'side-stories', label: 'Story / Character Quests', paths: ['M5 3h14v18H5Zm4 0v8l3-2 3 2V3M9 15h6'] },
     { id: 'play', label: 'Trailers & Videos', paths: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0', 'm10 8 6 4-6 4Z'] },
+    { id: 'treasure-chest', label: 'Treasure Chest', paths: ['M3 10V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3M3 10h18v11H3ZM3 14h7m4 0h7M10 11h4v6h-4Z'] },
     { id: 'world-quests', label: 'World Quests', paths: ['m12 2 10 10-10 10L2 12Zm0 6 4 4-4 4-4-4Z'] },
 ] as const;
 

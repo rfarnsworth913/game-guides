@@ -274,3 +274,8 @@ Event schedule validation is shared by the editor, middleware catalog writes and
 Fields incompatible with the selected recurrence are rejected. Server offsets describe the configured game server, independently of the browser timezone. The event editor prefills automatic clocks only from existing game configuration, shows actionable errors and disables saving incomplete schedules. Parser imports validate the full result before writing; invalid input retains existing events.
 
 Run `npm run middleware:event-schedule-audit` for a read-only audit of all stored schedules and completion links. The command reports per-game issues and exits unsuccessfully when any are found. The December 6, 2026 audit is recorded in `docs/work-plans/reference-data/event-schedule-audit-2026-12-06.json`: 268 events, 31 automatic schedules, 11 source-managed Custom schedules, and no issues or data repairs required.
+
+
+### Story Checklist Grid
+
+Story content rows support optional Checklist Grid sub-templates with independent player completion, compact responsive columns and editor bulk entry tools. See the [usage and implementation report](docs/README.md#story-checklist-grid). Existing content requires no migration.

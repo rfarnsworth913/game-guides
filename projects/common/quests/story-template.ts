@@ -1,3 +1,4 @@
+import { isValidStoryChecklists, hasUniqueChecklistIds, checklistParentRows } from './story-checklist';
 import { trimStoryContext, validStoryContext } from '@common/quests/story-guide';
 import type { StoryGroup } from '@lib/types/story-group.type';
 import type { StoryTableRow, PatchOverview } from '@lib/types/story-template.type';
@@ -44,6 +45,7 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
     return (
                 Object.keys(row).every((key) =>
                     [
+                        'checklists',
                         'context',
                         'id',
                         'subQuest',
@@ -61,6 +63,8 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                         'duration',
                     ].includes(key),
                 ) &&
+                isValidStoryChecklists(row.checklists) &&
+                (!row.checklists?.length || !row.rowType || row.rowType === 'quest') &&
                 validStoryContext(row.context) &&
                 (row.progressionRole === globalThis.undefined || ['required', 'optional', 'alternative', 'untracked'].includes(row.progressionRole)) &&
                 (row.rowType === globalThis.undefined || ['quest', 'heading', 'note'].includes(row.rowType)) &&
@@ -120,8 +124,16 @@ export function trimPatchOverviewText(patch: PatchOverview): void {
         if (group.mainQuest) {trimStoryRow(group.mainQuest);}
         if (group.headerTask) {trimStoryRow(group.headerTask);}
     }
-    for (const row of patch.rows) {
+    for (const row of checklistParentRows(patch, true)) {
         trimStoryRow(row);
+        for (const section of row.checklists ?? []) {
+            section.title = section.title.trim();
+            for (const item of section.entries) {
+                item.title = item.title.trim();
+                if (item.notes !== globalThis.undefined) {item.notes = item.notes.trim();}
+                if (item.referenceUrl !== globalThis.undefined) {item.referenceUrl = item.referenceUrl.trim();}
+            }
+        }
     }
 }
 
@@ -261,6 +273,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                     (typeof row.groupId === 'string' &&
                         patch.groups?.some((group) => group.id === row.groupId))),
         ) &&
+        hasUniqueChecklistIds(patch) &&
         new Set([...patch.rows.map((row) => row.id), ...(patch.groups ?? []).flatMap(group => [group.mainQuest?.id, group.headerTask?.id, ...(group.routes ?? []).map(route => route.headerTask?.id)].filter((id): id is string => !!id))]).size === patch.rows.length + (patch.groups ?? []).reduce((sum, group) => sum + Number(!!group.mainQuest) + Number(!!group.headerTask) + (group.routes ?? []).filter(route => !!route.headerTask).length, 0)
     );
 }

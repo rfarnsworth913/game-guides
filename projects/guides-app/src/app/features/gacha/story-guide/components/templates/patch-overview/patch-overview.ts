@@ -1,3 +1,5 @@
+import { ChecklistEditor } from '../../checklist-grid/checklist-editor';
+import { checklistTasks } from '@common/quests/story-checklist';
 import { SelectDirective } from '../../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyContentName } from "@common/quests/story-content-types";
@@ -29,7 +31,7 @@ import { STORY_GROUP_ICONS, storyGroupIconPreset } from '@lib/constants/story-gr
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
+    imports: [ChecklistEditor, SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })
@@ -123,6 +125,7 @@ export class PatchOverviewTemplate {
         group.trackHeaderCompletion = enabled;
         if (enabled && !group.headerTask) {
             group.headerTask = { ...structuredClone(group.mainQuest ?? { contentType: '', content: group.title, patch: group.defaultPatch || '', notes: '', contentUrl: group.contentUrl || '' }), id: crypto.randomUUID() };
+            delete group.headerTask.checklists;
             delete group.headerTask.groupId;
             delete group.headerTask.progressionRole;
             delete group.headerTask.optional;
@@ -174,7 +177,7 @@ export class PatchOverviewTemplate {
     });
     readonly eventProgress = computed(() => {
         if (hasGroupTracking(this.data())) {return storyTemplateProgress(this.readingEntry(), this.data());}
-        const rows = this.data().rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional);
+        const rows = [...this.data().rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional), ...checklistTasks(this.data(), true)];
         return { total: rows.length, completed: rows.filter(this.done).length };
     });
     readonly eventGates = computed(() => worldQuestPrerequisites(this.data().context));

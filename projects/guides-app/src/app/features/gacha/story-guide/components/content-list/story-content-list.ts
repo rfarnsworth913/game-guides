@@ -1,3 +1,5 @@
+import { ChecklistGrid } from '../checklist-grid/checklist-grid';
+import { checklistTask, rowChecklistTasks } from '@common/quests/story-checklist';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { storyRequirementLinks } from '../../utils/story-requirement-links';
 import { Component, computed, HostListener, input, output, signal } from '@angular/core';
@@ -22,7 +24,7 @@ import { storyLinkSource } from '@common/quests/story-link-source';
 
 @Component({
     selector: 'gg-story-content-list',
-    imports: [CheckboxDirective, MarkdownPipe, NgTemplateOutlet, PatchBadge, StoryGroupIcon, StorySourceIcon],
+    imports: [ChecklistGrid, CheckboxDirective, MarkdownPipe, NgTemplateOutlet, PatchBadge, StoryGroupIcon, StorySourceIcon],
     templateUrl: "./story-content-list.html",
     styleUrls: ['./patch-reading.scss', './patch-media.scss', './primary-quest-reading.scss', './world-quest-reading.scss', './activity-subtype.scss', './group-tracking.scss', './routes.scss', './shared-thumbnails.scss', './shared-presentation.scss'],
 })
@@ -65,6 +67,7 @@ export class StoryContentList {
     readonly done = (row: StoryTableRow) => storyRowDone(this.entry(), row);
     readonly untracked = (row: StoryTableRow) => untrackedStoryRow(row, this.data());
     readonly canTrack = (row: StoryTableRow) => !this.untracked(row) && storyCompletionKey(this.entry(), row) !== null;
+    rowIncomplete(row: StoryTableRow): boolean { return !this.done(row) || !!row.checklists?.some(section => section.entries.some(item => !this.done(checklistTask(item, row)))); }
     readonly rows = computed(() => this.data().rows.filter(row => !row.rowType || row.rowType === 'quest'));
     readonly completed = computed(() => this.rows().filter(this.done).length);
     readonly reference = computed(() => ['patch-overview', 'lore', 'character-information'].includes(this.entry().category));
@@ -81,8 +84,8 @@ export class StoryContentList {
         const groups = patchGroups(this.data());
         if (!this.incompleteOnly()) {return groups;}
         return groups.map(group => ({ ...group, rows: group.rows.filter(row =>
-            row.rowType === 'heading' || row.rowType === 'note' || !this.done(row),
-        ) })).filter(group => group.rows.some(row => !row.rowType || row.rowType === 'quest') || this.visibleHeader(group.id));
+            row.rowType === 'heading' || row.rowType === 'note' || this.rowIncomplete(row),
+        ) })).filter(group => group.rows.some(row => !row.rowType || row.rowType === 'quest') || this.visibleHeader(group.id) || !!group.mainQuest?.checklists?.length);
     });
     private readonly mediaWords = /\b(trailers?|teasers?|media|music|eps?|soundtracks?|ost|videos?|cutscenes?|cinematics?|songs?|demos?|concerts?)\b/i;
     readonly mediaProvider = (row: StoryTableRow) => storyLinkSource(row.contentUrl || row.content);
@@ -122,10 +125,10 @@ export class StoryContentList {
         this.expandedNotes.update(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id]);
     }
     visibleRows(rows: StoryTableRow[]): StoryTableRow[] {
-        return this.incompleteOnly() ? rows.filter(row => row.rowType === 'heading' || row.rowType === 'note' || !this.done(row)) : rows;
+        return this.incompleteOnly() ? rows.filter(row => row.rowType === 'heading' || row.rowType === 'note' || this.rowIncomplete(row)) : rows;
     }
     visibleSection(section: WorldQuestSection): boolean {
-        return (!this.incompleteOnly() || worldQuestObjectives(section.rows).some(row => !this.done(row))) &&
+        return (!this.incompleteOnly() || worldQuestObjectives(section.rows).some(row => this.rowIncomplete(row))) &&
             section.rows.some(row => row.rowType === 'note' ? !!(row.notes.trim() || row.notesRight?.trim()) : row.rowType !== 'heading' || !!row.content.trim());
     }
     subtype(value?: string): string {
@@ -148,16 +151,24 @@ export class StoryContentList {
         return first?.id === groupId ? this.anchor(row) : `${this.anchor(row)}-membership-${groupId}`;
     }
     private countedRows(rows: StoryTableRow[]): StoryTableRow[] {return worldQuestObjectives(rows).filter(row => !this.untracked(row) && (!(this.eventTemplate() || this.activity()) || !row.optional || this.groupDefinition(row.groupId ?? '')?.trackHeaderCompletion && !!row.progressionRole));}
-    count(rows: StoryTableRow[]): number { return this.countedRows(rows).length; }
-    countDone(rows: StoryTableRow[]): number { return this.countedRows(rows).filter(this.done).length; }
+    count(rows: StoryTableRow[]): number { return [...this.countedRows(rows), ...rowChecklistTasks(this.countedRows(rows), true)].length; }
+    countDone(rows: StoryTableRow[]): number { return [...this.countedRows(rows), ...rowChecklistTasks(this.countedRows(rows), true)].filter(this.done).length; }
     groupProgress(id: string): { total: number; completed: number; percent: number } {
         const group = patchGroups(this.data()).find(group => group.id === id);
-        if (group?.trackHeaderCompletion) {return storyGroupProgress(this.entry(), group, this.data());}
+        if (group && (group.trackHeaderCompletion || group.mainQuest?.checklists?.some(section => section.includeInParentProgress))) {return storyGroupProgress(this.entry(), group, this.data());}
         const rows = group?.rows ?? [];
         return this.progressForRows(rows);
     }
     groupDefinition(id: string) {return this.data().groups?.find(group => group.id === id);}
-    headerOnly(id: string): boolean {return !this.routesEnabled(id) && !(this.worldQuest() ? this.worldGroups() : patchGroups(this.data())).find(group => group.id === id)?.rows.length;}
+    hasGroupChecklistEntries(id: string): boolean {
+        const group = this.groupDefinition(id);
+        return [...group?.mainQuest?.checklists ?? [], ...(group?.trackHeaderCompletion ? group.headerTask?.checklists ?? [] : [])]
+            .some(section => section.entries.length > 0);
+    }
+    headerOnly(id: string): boolean {
+        return !this.routesEnabled(id) && !this.hasGroupChecklistEntries(id)
+            && !(this.worldQuest() ? this.worldGroups() : patchGroups(this.data())).find(group => group.id === id)?.rows.length;
+    }
     hasHeaderDetails(id: string, routeTask?: StoryTableRow): boolean {const task = routeTask ?? this.headerTask(id); return !!task && !!(task.notes.trim() || task.notesRight?.trim() || this.worldNotes(task).length || this.visiblePrerequisites(task.context).length);}
     branchHint(id: string): string {
         if (this.headerManual(id)) {return '';}
@@ -193,7 +204,7 @@ export class StoryContentList {
     toggleRoute(key: string): void {this.collapsedRoutes.update(ids => ids.includes(key) ? ids.filter(id => id !== key) : [...ids, key]);}
     headerDone(id: string): boolean {const group = this.groupDefinition(id); return !!group && groupHeaderDone(this.entry(), group, this.data());}
     headerManual(id: string): boolean {const group = this.groupDefinition(id); return !!group && manualGroupHeader(group);}
-    visibleHeader(id: string): boolean {return !!this.groupDefinition(id)?.trackHeaderCompletion && (!this.incompleteOnly() || !this.headerDone(id));}
+    visibleHeader(id: string): boolean {const task = this.headerTask(id); return !!this.groupDefinition(id)?.trackHeaderCompletion && (!this.incompleteOnly() || !this.headerDone(id) || !!task?.checklists?.length && this.rowIncomplete(task));}
     toggleHeader(event: Event, id: string): void {
         const task = this.headerTask(id);
         if (this.headerManual(id) && task) {this.toggleRow(event, task);}

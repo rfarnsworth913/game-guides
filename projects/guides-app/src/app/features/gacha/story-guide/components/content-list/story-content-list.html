@@ -68,6 +68,7 @@
                 @if (group.trackHeaderCompletion) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group }" /> }
                 @if (group.description) { <div class="guide-group-description notes-markdown" [innerHTML]="group.description | ggMarkdown"></div> }
                 @if (group.mainQuest; as mainQuest) {
+                    @if (mainQuest.checklists?.length) { <gg-checklist-grid [parent]="mainQuest" [entry]="entry()" [disabled]="disabled()" [busy]="busy()" (toggled)="toggled.emit($event)" /> }
                     @if (mainQuest.notes || mainQuest.notesRight || mainQuest.context?.requirements?.length) {
                         <div class="guide-main-quest-details">
                             <div class="notes-markdown" [innerHTML]="mainQuest.notes | ggMarkdown"></div>
@@ -79,7 +80,7 @@
                 @if (routesEnabled(group.id)) { <ng-container *ngTemplateOutlet="routeList; context: { $implicit: group }" /> }
                 @for (row of outsideRouteRows(group.id, group.rows); track row.id) {
                     <ng-container *ngTemplateOutlet="objective; context: { $implicit: row }" />
-                } @empty { @if (!group.trackHeaderCompletion) { <p class="guide-empty">No content in this section yet.</p> } }
+                } @empty { @if (!group.trackHeaderCompletion && !hasGroupChecklistEntries(group.id)) { <p class="guide-empty">No content in this section yet.</p> } }
             </div>
             </div>
             </div>
@@ -108,6 +109,9 @@
     }
 </ng-template>
 <ng-template #headerDetails let-group let-routeTask="task">
+    @if (routeTask || headerTask(group.id); as checklistParent) {
+        @if (checklistParent.checklists?.length) { <gg-checklist-grid [parent]="checklistParent" [entry]="entry()" [disabled]="disabled()" [busy]="busy()" (toggled)="toggled.emit($event)" /> }
+    }
     @if (hasHeaderDetails(group.id, routeTask)) {
     <div class="guide-header-details">
         @if (routeTask || headerTask(group.id); as task) {
@@ -239,6 +243,7 @@
             @if (worldQuest() || eventTemplate() || activity() || (row.patch && row.patch !== sharedPatch())) { <gg-patch-badge [version]="row.patch" /> }
         }
     </article>
+    @if (row.checklists?.length) { <gg-checklist-grid [parent]="row" [entry]="entry()" [disabled]="disabled()" [busy]="busy()" (toggled)="toggled.emit($event)" /> }
 </ng-template>
 
 <ng-template #thumbnailImage let-source let-duration="duration">

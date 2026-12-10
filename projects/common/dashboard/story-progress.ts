@@ -1,3 +1,4 @@
+import { checklistTasks } from '@common/quests/story-checklist';
 import type { Entry } from "@lib/types/workspace.type";
 import { isStoryDivider, storyRowDone, storyTemplateFor } from "@common/quests/story-guide";
 import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
@@ -18,7 +19,7 @@ export function storyProgress(entries: Entry[]) {
             continue;
         }
         if (['patch-overview', 'main-story', 'side-stories', 'world-quests', 'lore', 'character-information', 'events', 'endgame-activity'].includes(entry.category)) {
-            for (const row of template?.rows ?? []) {
+            for (const row of [...template?.rows ?? [], ...checklistTasks(template, true)]) {
                 if (row.rowType === 'heading' || row.rowType === 'note' || (['events', 'endgame-activity'].includes(entry.category) && row.optional)) {continue;}
                 total++;
                 if (storyRowDone(entry, row)) {completed++;}

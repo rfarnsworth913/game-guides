@@ -857,7 +857,7 @@
     },
     "AR-ST1-003": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-10: Checklist Grid entries use existing private row-completion keys and recurring-cycle rules. Parent totals opt in; IDs survive edits and reordering. Shared validation/persistence and retired-history behavior have regression coverage. This feature does not complete the full progression consolidation task.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null
@@ -913,7 +913,7 @@
     },
     "AR-ST2-001": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-10: Added reusable Checklist Grid reader and editor components under the existing parent story draft/save boundary. Supports multiple sections, bulk add, duplicate, reorder and confirmed deletion. Broader story editor splitting remains open.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null
@@ -948,7 +948,7 @@
     },
     "AR-ST2-006": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-10: Checklist completion preserves DOM identity and collapse state during delayed successful/failed saves. Busy checkboxes retain normal opacity. Added header-only rendering and independent-checklist filtering regressions. This records Checklist Grid coverage, not completion of the cross-template refactoring task.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null

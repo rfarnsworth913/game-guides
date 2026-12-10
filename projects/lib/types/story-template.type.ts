@@ -1,7 +1,9 @@
+import type { StoryChecklist } from './story-checklist.type';
 import type { StoryContext } from '@lib/types/story-context.type';
 import type { StoryGroup } from '@lib/types/story-group.type';
 
 export type StoryTableRow = {
+    checklists?: StoryChecklist[];
     context?: StoryContext;
     id: string;
     subQuest?: boolean;

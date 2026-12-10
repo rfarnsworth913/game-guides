@@ -1,3 +1,4 @@
+import { checklistTasks } from '@common/quests/story-checklist';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
@@ -18,7 +19,7 @@ import { StoryDividerTemplate } from "../../components/templates/divider/divider
 import { WorldQuestsTemplate } from "../../components/templates/world-quests/world-quests";
 import { LoreTemplate } from "../../components/templates/lore/lore";
 import { storyProgress } from "../../utils/story-progress";
-import { isStoryDivider } from "@common/quests/story-guide";
+import { isStoryDivider, storyRowDone, storyTemplateFor } from "@common/quests/story-guide";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
 import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import { searchStoryGuides, StorySearchResult } from "../../utils/story-search";
@@ -183,7 +184,7 @@ export class Story {
         if (isStoryDivider(entry)) {return !this.incompleteOnly() || this.editMode();}
         if (!this.incompleteOnly() || this.editMode()) {return true;}
         const progress = storyProgress([entry]);
-        return progress.completed < progress.total;
+        return progress.completed < progress.total || checklistTasks(storyTemplateFor(entry)).some(row => !storyRowDone(entry, row));
     }
     async resetProgress(): Promise<void> {
         if (!this.confirmReset || this.busy()) {return;}

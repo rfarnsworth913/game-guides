@@ -201,6 +201,7 @@
                                 </div>
                                 <p class="editor-settings-help">Manual completion only changes this route header. Automatic completion follows the same required-row and alternative rules as a group header. Turn tracking off to restore the original derived route behavior; settings and history are retained.</p>
                                 <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="routeTask.notes" rows="2"></textarea></label>
+                                <gg-checklist-editor [row]="routeTask" />
                                 <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(routeTask)" [row]="true" [showSubtype]="false" [panels]="true" />
                             }
                             </div>
@@ -217,6 +218,7 @@
                     <p class="editor-settings-help">Manual completion only changes the header. Automatic completion uses required rows and required alternatives; it does not add an extra item to totals. With routes enabled, finish one route and all shared required objectives.</p>
                     <label>Header Content Link<input type="url" [ngModelOptions]="standalone" [(ngModel)]="task.contentUrl" placeholder="https://..." /></label>
                     <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="task.notes" rows="2"></textarea></label>
+                    <gg-checklist-editor [row]="task" />
                     <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(task)" [row]="true" [showSubtype]="false" [panels]="true" />
                 }
             </div>
@@ -242,6 +244,7 @@
                     <details class="guide-context-editor">
                         <summary>{{ questEditorLabel() }} details</summary>
                         <gg-story-subtype-editor [context]="rowContext(mainQuest)" />
+                        <gg-checklist-editor [row]="mainQuest" />
                         <label>{{ questEditorLabel() }} Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="mainQuest.notes" rows="2"></textarea></label>
                         @if (mainQuest.notesRight !== undefined) { <label>Additional {{ questEditorLabel() }} Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="mainQuest.notesRight" rows="2"></textarea></label> }
                         <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(mainQuest)" [row]="true" [showSubtype]="false" [panels]="true" />
@@ -324,6 +327,7 @@
                             }
                         </div>
                     }
+                    @if (!row.rowType || row.rowType === 'quest') { <gg-checklist-editor [row]="row" /> }
                     <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(row)" [row]="true" [showSubtype]="false" [panels]="true" [worldQuest]="entry().category === 'world-quests'" />
                     <div class="patch-row-actions">
                         @if (questGroup && row.groupId && (!row.rowType || row.rowType === 'quest')) { <button type="button" (click)="promoteMainQuest(row)">Use as {{ questEditorLabel() }}</button> }
