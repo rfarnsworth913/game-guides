@@ -32,7 +32,8 @@
         <label>Date range<select ggSelect aria-label="Filter events by date range" [ngModel]="period()" (ngModelChange)="selectPeriod($event)">
             <option value="all">All dates</option><option value="today">Today</option><option value="week">Current week</option><option value="next-7-days">Next 7 days</option><option value="month">Current month</option><option value="next-month">Next month</option><option value="year">Current year</option>
         </select></label>
-        <label>Status<select ggSelect aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">All events</option><option value="not-expired">Hide expired</option><option value="active">Active only</option></select></label>
+        <label>Status<select ggSelect aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">Any status</option><option value="active">Active only</option></select></label>
+        <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="showExpired()" (ngModelChange)="showExpired.set($event)" />Show expired</label>
         <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="showCompleted()" (ngModelChange)="showCompleted.set($event)" />Show completed</label>
     </section>
     <section class="events-secondary-filters events-scheduling-settings" id="events-scheduling-settings" aria-label="Scheduling settings">

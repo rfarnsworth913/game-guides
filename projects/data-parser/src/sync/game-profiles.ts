@@ -17,7 +17,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
             daily("Stock Redistribution", "https://endfield.wiki.gg/wiki/Stock_Redistribution"),
             daily("Daily Routine", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
             daily("Stamina Spend", "https://endfield.wiki.gg/wiki/Sanity"),
-            weekly("Weekly Routine", "https://endfield.wiki.gg/wiki/Operational_Manual#Weekly"),
+            weekly("Weekly Routine", "https://endfield.wiki.gg/wiki/Weekly_Routine"),
         ]
     },
     {

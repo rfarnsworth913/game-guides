@@ -38,18 +38,19 @@ export class Events {
     readonly store = inject(WorkspaceStore);
     readonly view = signal<'list' | 'calendar'>('list');
     readonly type = signal('');
-    readonly status = signal<'all' | 'not-expired' | 'active'>('all');
+    readonly status = signal<'all' | 'active'>('all');
     readonly period = signal<EventDateRange>('all');
     readonly periodBounds = computed(() => eventRange(this.period(), new Date(this.now())));
     readonly search = signal('');
     readonly showCompleted = signal(true);
+    readonly showExpired = signal(false);
     readonly now = signal(Date.now());
     readonly balanceEnabled = signal(false);
     readonly filtersOpen = signal(false);
     readonly settingsOpen = signal(false);
     readonly controlsOpen = computed(() => this.filtersOpen() || this.settingsOpen());
     readonly activeFilterCount = computed(() => Number(!!this.selectedGame()) + Number(this.game() ? !!this.type() : this.selectedGroups().length > 0)
-        + Number(this.period() !== 'all') + Number(this.status() !== 'all') + Number(!this.showCompleted()));
+        + Number(this.period() !== 'all') + Number(this.status() !== 'all') + Number(!this.showCompleted()) + Number(this.showExpired()));
     readonly summaryFilter = signal<'all' | 'scheduled' | 'completed'>('all');
     readonly collapsedGroups = signal<string[]>([]);
     readonly listSort = signal<'game' | 'deadline'>('game');
@@ -95,7 +96,8 @@ export class Events {
     }
     readonly viewCandidates = computed(() => this.entries().filter(entry =>
         (!this.selectedGame() || entry.game === this.selectedGame()) &&
-        (this.status() === 'all' || (this.status() === 'active' ? eventStatus(entry, this.now()) === 'Active' : eventStatus(entry, this.now()) !== 'Ended')) &&
+        (this.showExpired() || eventStatus(entry, this.now()) !== 'Ended') &&
+        (this.status() === 'all' || eventStatus(entry, this.now()) === 'Active') &&
         entry.name.toLowerCase().includes(this.search().trim().toLowerCase()),
     ).sort((a, b) => (eventDate(a.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) - (eventDate(b.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) || a.order - b.order || a.name.localeCompare(b.name)));
     readonly typeCandidates = computed(() => this.viewCandidates().filter(entry => this.inDisplayedRange(entry)));
@@ -162,10 +164,11 @@ export class Events {
             untracked(() => {
                 const today = new Date();
                 const saved = readEventView(scope, { view: game ? 'list' : 'calendar', selectedGame: '', groups: this.readGroups(), type: '', status: 'all', period: 'all', search: '',
-                    showCompleted: true, balanceEnabled: false, filtersOpen: false, month: balanceDay(today).slice(0, 7), backlogSort: 'deadline', settingsOpen: false, summaryFilter: 'all', collapsedGroups: [], listSort: 'game' });
+                    showCompleted: true, showExpired: false, balanceEnabled: false, filtersOpen: false, month: balanceDay(today).slice(0, 7), backlogSort: 'deadline', settingsOpen: false, summaryFilter: 'all', collapsedGroups: [], listSort: 'game' });
                 this.selectedGame.set(game ? '' : saved.selectedGame); this.selectedGroups.set(saved.groups); this.type.set(saved.type);
                 this.status.set(saved.status); this.period.set(this.route?.snapshot.queryParamMap.get('period') === 'today' ? 'today' : saved.period); this.view.set(this.route?.snapshot.queryParamMap.get('view') === 'list' ? 'list' : saved.view); this.search.set(saved.search);
                 this.showCompleted.set(saved.showCompleted); this.balanceEnabled.set(saved.balanceEnabled); this.filtersOpen.set(saved.filtersOpen); this.backlogSort.set(saved.backlogSort);
+                this.showExpired.set(saved.showExpired);
                 this.settingsOpen.set(saved.settingsOpen); this.summaryFilter.set(saved.summaryFilter); this.collapsedGroups.set(saved.collapsedGroups);
                 this.listSort.set(saved.listSort);
                 const [year, month] = saved.month.split('-').map(Number); this.month.set(new Date(year, month - 1, 1));
@@ -177,7 +180,7 @@ export class Events {
             const scope = this.viewScope();
             if (scope !== `gg-event-view-v1:${this.store.auth?.user()?.id ?? 'guest'}:${this.game() || 'global'}`) {return;}
             const saved = { version: 1, view: this.view(), selectedGame: this.selectedGame(), groups: this.selectedGroups(), type: this.type(), status: this.status(), period: this.period(), search: this.search(),
-                showCompleted: this.showCompleted(), balanceEnabled: this.balanceEnabled(), filtersOpen: this.filtersOpen(), month: balanceDay(this.month()).slice(0, 7), backlogSort: this.backlogSort(),
+                showCompleted: this.showCompleted(), showExpired: this.showExpired(), balanceEnabled: this.balanceEnabled(), filtersOpen: this.filtersOpen(), month: balanceDay(this.month()).slice(0, 7), backlogSort: this.backlogSort(),
                 settingsOpen: this.settingsOpen(), summaryFilter: this.summaryFilter(), collapsedGroups: this.collapsedGroups(), listSort: this.listSort() };
             try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Controls remain usable when browser storage is blocked. */ }
         });

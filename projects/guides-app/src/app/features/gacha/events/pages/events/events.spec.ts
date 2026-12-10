@@ -31,6 +31,7 @@ describe('Event tracking', () => {
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: store }] });
         const fixture = TestBed.createComponent(Events);
         fixture.componentRef.setInput('game', 'genshin');
+        fixture.componentInstance.now.set(new Date(2026, 9, 29, 12).getTime());
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
@@ -45,7 +46,7 @@ describe('Event tracking', () => {
         expect(panel.hidden).toBe(false); expect(toggle.getAttribute('aria-expanded')).toBe('true');
         expect(panel.querySelector('[aria-label="Event filters"]')).not.toBeNull();
         expect(panel.querySelector('[aria-label="Scheduling settings"]')).not.toBeNull();
-        component.period.set('today'); component.status.set('not-expired'); component.showCompleted.set(false);
+        component.period.set('today'); component.showExpired.set(true); component.showCompleted.set(false);
         component.setBalance(true); component.setDailyLimit(4); component.setPreferWeekdays(true);
         component.manualPins.set({ 'genshin/event': '2026-11-02' }); fixture.detectChanges();
         expect(component.activeFilterCount()).toBe(3);
@@ -81,7 +82,8 @@ describe('Event tracking', () => {
         expect(restored.componentInstance.selectedGroups()).toEqual(['daily', 'temporary']);
         restored.componentInstance.selectedGroups.set([]); restored.detectChanges();
         restored.destroy();
-        const allGroups = TestBed.createComponent(Events); allGroups.detectChanges();
+        const allGroups = TestBed.createComponent(Events);
+        allGroups.componentInstance.now.set(new Date(2026, 9, 29, 12).getTime()); allGroups.detectChanges();
         expect(allGroups.componentInstance.selectedGroups()).toEqual([]);
         expect(allGroups.componentInstance.filtered()).toHaveLength(3);
     });
@@ -145,6 +147,7 @@ describe('Event tracking', () => {
     it('groups events by game and keeps completion in place while sorting availability and deadlines', async () => {
         const { fixture, store, root } = setup();
         const component = fixture.componentInstance;
+        component.showExpired.set(true);
         component.now.set(new Date(2026, 9, 29, 12).getTime());
         const make = (id: string, startDate: string, endDate: string, completed = false): Entry => ({ ...event, id, name: id, completed, eventDefinition: eventFixture(id, { ...event.eventDefinition?.schedule, startDate: startDate || null, endDate: endDate || null }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
         store.entries.set([
@@ -227,6 +230,7 @@ describe('Event tracking', () => {
     });
     it('protects partial progress on cancellation and failure and allows recording ended events', async () => {
         const { fixture, store, root } = setup();
+        fixture.componentInstance.showExpired.set(true);
         const row = { content: 'Objective', contentType: '', patch: '', notes: '' };
         const partial: Entry = { ...event, eventStory: { ...emptyPatchOverview(), rows: [{ ...row, id: 'one' }, { ...row, id: 'two' }, { ...row, id: 'bonus', optional: true }] }, storyRowCompletion: { one: true, bonus: true } };
         store.entries.set([partial]); fixture.componentInstance.now.set(new Date(2026, 11, 1).getTime()); fixture.detectChanges();
@@ -349,7 +353,8 @@ describe('Event tracking', () => {
         ]);
         component.now.set(new Date(2026, 9, 29, 12).getTime());
         component.month.set(new Date(2026, 9, 1));
-        component.status.set('not-expired'); fixture.detectChanges();
+        fixture.detectChanges();
+        expect(component.showExpired()).toBe(false);
         expect(component.filtered().map(entry => entry.id)).not.toContain('expired');
         expect(component.filtered()).toHaveLength(4);
         component.status.set('active'); fixture.detectChanges();
@@ -363,8 +368,28 @@ describe('Event tracking', () => {
         component.search.set(''); component.selectedGroups.set([]);
         component.now.set(new Date(2026, 10, 3, 12).getTime()); fixture.detectChanges();
         expect(component.filtered().map(entry => entry.id)).toEqual(['upcoming', 'permanent']);
-        component.status.set('all'); fixture.detectChanges();
+        component.status.set('all'); component.showExpired.set(true); fixture.detectChanges();
         expect(component.filtered()).toHaveLength(5);
+    });
+
+    it('keeps expired events hidden for old saved filters and remembers an explicit opt-in', () => {
+        localStorage.setItem('gg-event-view-v1:guest:genshin', JSON.stringify({version: 1, status: 'all'}));
+        const {fixture, root} = setup();
+        const component = fixture.componentInstance;
+        component.now.set(new Date(2026, 11, 10, 12).getTime()); fixture.detectChanges();
+        expect(component.filtered().map(entry => entry.id)).toEqual(['daily']);
+        const checkbox = [...root.querySelectorAll<HTMLInputElement>('.events-check-filter input')]
+            .find(input => input.parentElement?.textContent?.includes('Show expired'))!;
+        expect(checkbox.checked).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(component.filtered().map(entry => entry.id)).toContain('event');
+        fixture.destroy();
+        const restored = TestBed.createComponent(Events);
+        restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
+        expect(restored.componentInstance.showExpired()).toBe(true);
+        expect(restored.componentInstance.filtered().map(entry => entry.id)).toContain('event');
+        restored.componentRef.setInput('game', 'hsr'); restored.detectChanges();
+        expect(restored.componentInstance.showExpired()).toBe(false);
     });
     it('filters overlapping periods in both views, clips calendar spillover and jumps to the selected month', () => {
         const { fixture, root } = setup();
