@@ -1,3 +1,6 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -32,9 +35,7 @@ describe('Scoped dashboard projections', () => {
         page.now.set(new Date(2026, 10, 26, 12).getTime()); fixture.detectChanges();
         return { fixture, page, data, store, preferences, root: fixture.nativeElement as HTMLElement };
     }
-    const event = (id: string, end = '2026-11-27', completed = false): Entry => ({ id, game: 'genshin', kind: 'events', name: id,
-        startDate: '2026-11-01', endDate: end, completed, category: 'temporary', eventType: 'temporary', order: 0, quantity: 0, target: 0,
-        rarity: 1, day: '', notes: '', members: [], requirements: [] });
+    const event = (id: string, end = '2026-11-27', completed = false): Entry => ({ id, game: 'genshin', kind: 'events', name: id, completed, category: 'temporary', order: 0, quantity: 0, target: 0, rarity: 1, day: '', notes: '', members: [], requirements: [], eventDefinition: eventFixture(id, { startDate: '2026-11-01', endDate: end || null, recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
     it('uses weighted eligible totals, N/A for empty progress, and a compact statistics bar', () => {
         const { page, data, fixture, root } = setup();
         expect(page.storyProgress()).toEqual({ completed: 1, total: 10 });
@@ -70,7 +71,7 @@ describe('Scoped dashboard projections', () => {
     });
     it('scopes game data and hides disabled/editor-only widgets', () => {
         const { page, fixture, data, store, root } = setup();
-        const game = { ...defaultGameOverview('genshin'), features: { events: { feature: 'events' as const, visibility: 'public' as const }, story: { feature: 'story' as const, visibility: 'editors' as const } } };
+        const game = { ...defaultGameOverview('genshin'), features: { events: { feature: GameFeature.Events as const, visibility: GameVisibility.Public as const }, story: { feature: GameFeature.Story as const, visibility: GameVisibility.Editors as const } } };
         store.games.set([game]); fixture.componentRef.setInput('context', game);
         data.events.set({ entries: [event('ours'), { ...event('other'), game: 'hsr' }], errors: [] }); fixture.detectChanges();
         expect(page.events().map(entry => entry.id)).toEqual(['ours']);
@@ -82,7 +83,7 @@ describe('Scoped dashboard projections', () => {
     it('uses actual expiration dates for Ending Soon and excludes completed, expired and upcoming events', () => {
         const { page, data } = setup();
         data.events.set({ entries: [event('later', '2026-11-28'), event('soon', '2026-11-26'), event('done', '2026-11-26', true), event('expired', '2026-11-25'),
-            { ...event('upcoming'), startDate: '2026-11-27' }], errors: [] });
+            { ...event('upcoming'), eventDefinition: eventFixture('upcoming', { startDate: '2026-11-27' }) }], errors: [] });
         expect(page.endingSoon().map(entry => entry.id)).toEqual(['soon', 'later']);
         page.now.set(new Date(2026, 10, 27).getTime());
         expect(page.endingSoon().some(entry => entry.id === 'soon')).toBe(false);
@@ -102,6 +103,34 @@ describe('Scoped dashboard projections', () => {
         expect([...root.querySelectorAll('.task-row')]).toEqual(original);
         expect(page.todayCompleted()).toBe(1);
         expect(root.querySelector('.task-row.is-completed')).not.toBeNull();
+    });
+    it('preserves a completed calendar day through dashboard loading, failures and returning to the calendar', () => {
+        const { page, fixture, data } = setup();
+        const entries = ['one', 'two', 'three', 'four'].map(id => event(id, '2026-12-20'));
+        const today = '2026-11-26', key = 'gg-event-plan-v1:guest:global';
+        localStorage.setItem('gg-event-view-v1:guest:global', JSON.stringify({ version: 1, balanceEnabled: true }));
+        const plan = eventPlanning(entries, new Date(page.now()), 'guest', '', {}).resolve();
+        const saved = localStorage.getItem(key);
+        const completed = entries.map(entry => ({ ...entry, completed: plan.assignments['genshin/' + entry.id] === today }));
+        expect(completed.some(entry => entry.completed)).toBe(true);
+        expect(completed.some(entry => !entry.completed)).toBe(true);
+
+        data.eventsLoading.set(true); page.calendarVersion.update(value => value + 1); fixture.detectChanges();
+        expect(page.todayTasks()).toEqual([]);
+        expect(localStorage.getItem(key)).toBe(saved);
+        // Even a partial/error response must not replace the calendar's complete plan.
+        data.eventsLoading.set(false); data.events.set({ entries: [completed[0]], errors: [{ gameId: 'hsr', message: 'Unavailable' }] });
+        fixture.detectChanges(); page.todayTasks();
+        expect(localStorage.getItem(key)).toBe(saved);
+        // A successful lightweight response with a different snapshot is also read-only.
+        data.events.set({ entries: [completed[0]], errors: [] }); fixture.detectChanges(); page.todayTasks();
+        expect(localStorage.getItem(key)).toBe(saved);
+
+        data.events.set({ entries: completed, errors: [] }); fixture.detectChanges();
+        expect(page.todayTasks().every(entry => entry.completed)).toBe(true);
+        expect(page.todayTasks().length).toBeGreaterThan(0);
+        expect(localStorage.getItem(key)).toBe(saved);
+        expect(eventPlanning(completed, new Date(page.now()), 'guest', '', {}).resolve()).toEqual(plan);
     });
     it('keeps summary widgets available when event loading fails and exposes a local retry', () => {
         const { root, data, fixture } = setup();

@@ -22,6 +22,200 @@ describe('Unified story reading view', () => {
         fixture.detectChanges();
         return { fixture, data, entry, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('renders an independently trackable group header in %s and restores the original header when disabled', category => {
+        const { fixture, data, entry, root } = setup(category);
+        const updated = structuredClone(data);
+        updated.groups![0].trackHeaderCompletion = true;
+        updated.groups![0].headerTask = { id: 'group-task', content: '', contentType: '', patch: '1.0', notes: 'Header notes' };
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        const emitted = vi.fn(); fixture.componentInstance.toggled.subscribe(emitted);
+        const checkbox = root.querySelector<HTMLInputElement>('[aria-label="Complete group: Existing area"]')!;
+        expect(checkbox).not.toBeNull(); expect(checkbox.disabled).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(emitted).toHaveBeenCalledOnce(); expect(emitted.mock.calls[0][0]).toMatchObject({ id: 'group-task', content: 'Existing area' });
+        expect(root.querySelectorAll('.guide-content-row input:checked')).toHaveLength(1);
+        const disabled = structuredClone(updated); disabled.groups![0].trackHeaderCompletion = false;
+        fixture.componentRef.setInput('data', disabled); fixture.componentRef.setInput('entry', { ...entry, storyContent: disabled }); fixture.detectChanges();
+        expect(root.querySelector('.guide-tracked-header')).toBeNull();
+        expect(disabled.groups![0].headerTask?.notes).toBe('Header notes');
+    });
+    it('animates only user toggles, waits for the pop to finish, and does not replay on data refresh', () => {
+        const { fixture, entry, root } = setup();
+        const checkbox = root.querySelector<HTMLInputElement>('#story-row-existing-next input')!;
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(true);
+        const finish = (name: string) => {
+            const event = new Event('animationend', { bubbles: true });
+            Object.defineProperty(event, 'animationName', { value: name });
+            checkbox.dispatchEvent(event);
+        };
+        finish('scoped_gg-checkbox-draw');
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(true);
+        fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { done: true, next: true } }); fixture.detectChanges();
+        finish('scoped_gg-checkbox-pop');
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { done: true, next: true } }); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-check')).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(checkbox.classList.contains('gg-checkbox-uncheck')).toBe(true);
+        finish('scoped_gg-checkbox-fade');
+        expect(checkbox.classList.contains('gg-checkbox-uncheck')).toBe(false);
+    });
+    it('respects reduced motion without preventing completion', () => {
+        vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
+        try {
+            const { fixture, root } = setup();
+            const emitted = vi.fn(); fixture.componentInstance.toggled.subscribe(emitted);
+            const checkbox = root.querySelector<HTMLInputElement>('#story-row-existing-next input')!;
+            checkbox.click(); fixture.detectChanges();
+            expect(emitted).toHaveBeenCalledOnce();
+            expect(checkbox.className).not.toContain('gg-checkbox-');
+        } finally { vi.unstubAllGlobals(); }
+    });
+    it('shows partial automatic group completion without changing independent manual header state', () => {
+        const { fixture, data, entry, root } = setup();
+        const updated = structuredClone(data);
+        Object.assign(updated.groups![0], { trackHeaderCompletion: true, headerCompletion: 'all-required', headerTask: { id: 'group-task', content: '', contentType: '', patch: '', notes: '' } });
+        fixture.componentRef.setInput('data', updated); fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        const checkbox = root.querySelector<HTMLInputElement>('.guide-tracked-header input')!;
+        expect(checkbox.indeterminate).toBe(true); expect(checkbox.checked).toBe(false); expect(checkbox.disabled).toBe(true);
+        const completed = { ...entry, storyContent: updated, storyRowCompletion: { done: true, next: true } };
+        fixture.componentRef.setInput('entry', completed); fixture.detectChanges();
+        expect(checkbox.indeterminate).toBe(false); expect(checkbox.checked).toBe(true);
+        updated.groups![0].headerCompletion = 'manual';
+        fixture.componentRef.setInput('data', structuredClone(updated)); fixture.detectChanges();
+        expect(checkbox.indeterminate).toBe(false); expect(checkbox.checked).toBe(false);
+    });
+    it('uses the world group classification instead of repeating the section title without modifying saved titles', () => {
+        const { fixture, data, entry, root } = setup('world-quests');
+        fixture.componentRef.setInput('entry', { ...entry, name: 'Existing area' }); fixture.detectChanges();
+        expect(root.querySelector('.world-group-heading h4')?.textContent?.trim()).toBe('Area Exploration');
+        expect(root.querySelector('.world-group-heading h4 small')).toBeNull();
+        expect(data.groups![0].title).toBe('Existing area');
+    });
+    it('shows header-only world quest groups and derives automatic route completion without a writable header', () => {
+        const { fixture, data, entry, root } = setup('world-quests');
+        const updated = structuredClone(data);
+        updated.rows = [];
+        updated.groups![0].trackHeaderCompletion = true;
+        updated.groups![0].headerTask = { id: 'group-task', content: '', contentType: '', patch: '', notes: '' };
+        fixture.componentRef.setInput('data', updated); fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        expect(root.querySelector('.guide-tracked-header')).not.toBeNull();
+        expect(root.querySelector('.guide-tracked-header button')).toBeNull();
+        expect(root.querySelector('.guide-tracked-header .guide-header-spacer')?.getAttribute('aria-hidden')).toBe('true');
+        expect(root.querySelector('.guide-world-section')).toBeNull();
+        expect(root.querySelector('.guide-header-details')).toBeNull();
+        expect(root.querySelector('.guide-tracked-header .guide-group-progress strong')?.textContent).toBe('0 / 1');
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated, storyRowCompletion: { 'group-task': true } });
+        fixture.detectChanges();
+        expect(root.querySelector('.guide-tracked-header .guide-group-progress strong')?.textContent).toBe('1 / 1');
+        const routes = structuredClone(updated);
+        routes.groups![0].headerCompletion = 'any-required';
+        routes.rows = [ { ...data.rows[1], progressionRole: 'alternative' }, { ...data.rows[2], progressionRole: 'alternative' } ];
+        fixture.componentRef.setInput('data', routes); fixture.componentRef.setInput('entry', { ...entry, storyContent: routes }); fixture.detectChanges();
+        const header = root.querySelector<HTMLInputElement>('.guide-tracked-header input')!;
+        expect(header.checked).toBe(true); expect(header.disabled).toBe(true);
+        expect(root.querySelector('.guide-tracked-header .guide-header-spacer')).toBeNull();
+        expect(root.querySelector('.guide-group-progression')).toBeNull();
+        expect(root.querySelector('.guide-branch-hint')?.textContent).toBe('Complete either route');
+    });
+    it('keeps automatic header appearance stable while another component saves completion', () => {
+        const { fixture, data, entry, root } = setup();
+        const updated = structuredClone(data);
+        updated.groups![0].trackHeaderCompletion = true;
+        updated.groups![0].headerCompletion = 'any-required';
+        updated.groups![0].headerTask = { id: 'automatic-header', content: '', contentType: '', patch: '', notes: '' };
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated });
+        fixture.detectChanges();
+        const header = root.querySelector<HTMLInputElement>('.guide-tracked-header input')!;
+        const parent = header.closest('header');
+        for (const busy of [true, false]) {
+            fixture.componentRef.setInput('busy', busy);
+            fixture.detectChanges();
+            expect(root.querySelector('.guide-tracked-header input')).toBe(header);
+            expect(header.closest('header')).toBe(parent);
+            expect(header.disabled).toBe(true);
+            expect(header.checked).toBe(true);
+            expect(header.hasAttribute('aria-busy')).toBe(false);
+        }
+    });
+    it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('renders reversible routes with independent collapse and original objective identities in %s', category => {
+        const { fixture, data, entry, root } = setup(category);
+        const updated = structuredClone(data);
+        const group = updated.groups![0];
+        group.trackHeaderCompletion = true;
+        group.headerCompletion = 'all-required';
+        group.headerTask = { id: 'header', content: '', contentType: '', patch: '', notes: '' };
+        group.routesEnabled = true;
+        group.routes = [{ id: 'a', title: 'Tin Castle', contentUrl: 'https://example.com/tin-castle', objectiveIds: ['done'] }, { id: 'b', title: 'Opera House', objectiveIds: ['next'] }];
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        const first = root.querySelector<HTMLInputElement>('[aria-label="Route complete: Tin Castle"]')!;
+        expect(first.checked).toBe(true); expect(first.disabled).toBe(true);
+        const titleLink = root.querySelector<HTMLAnchorElement>('.guide-route-heading h5 a')!;
+        expect(titleLink.href).toBe('https://example.com/tin-castle');
+        expect(titleLink.target).toBe('_blank');
+        expect(titleLink.rel).toBe('noopener noreferrer');
+        expect(root.querySelectorAll('.guide-route-heading h5 a')).toHaveLength(1);
+        expect(root.querySelector<HTMLInputElement>('[aria-label="Route complete: Opera House"]')!.checked).toBe(false);
+        expect(root.querySelectorAll('#story-row-existing-done')).toHaveLength(1);
+        const objective = root.querySelector('#story-row-existing-done');
+        root.querySelector<HTMLButtonElement>('[aria-label="Toggle route Tin Castle"]')!.click(); fixture.detectChanges();
+        expect(root.querySelector('#guide-route-existing-area-a')?.getAttribute('aria-hidden')).toBe('true');
+        expect(root.querySelector('#story-row-existing-done')).toBe(objective);
+        const disabled = structuredClone(updated); disabled.groups![0].routesEnabled = false;
+        fixture.componentRef.setInput('data', disabled); fixture.detectChanges();
+        expect(root.querySelector('.guide-route')).toBeNull();
+        expect(root.querySelector('#story-row-existing-done')).not.toBeNull();
+        expect(disabled.groups![0].routes?.[0].objectiveIds).toEqual(['done']);
+    });
+    it.each(['main-story', 'world-quests', 'events'])('renders an independent header-only route with its own task details in %s', category => {
+        const { fixture, data, entry, root } = setup(category);
+        const updated = structuredClone(data), group = updated.groups![0];
+        updated.rows = [];
+        group.trackHeaderCompletion = true;
+        group.headerCompletion = 'all-required';
+        group.headerTask = { id: 'group-header', content: '', contentType: '', patch: '', notes: '' };
+        group.routesEnabled = true;
+        group.routes = [{ id: 'a', title: 'Tin Castle', objectiveIds: [], trackHeaderCompletion: true, headerCompletion: 'manual', headerTask: { id: 'route-task', content: '', contentType: '', patch: '1.0', notes: 'Route notes', context: { subtype: 'Mission', requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Unlock route A' }] } } }];
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated }); fixture.detectChanges();
+        const input = root.querySelector<HTMLInputElement>('[aria-label="Route complete: Tin Castle"]')!;
+        expect(input.disabled).toBe(false);
+        expect(root.querySelector('.guide-route-heading .guide-group-progress strong')?.textContent).toBe('0 / 1');
+        expect(root.querySelector('.guide-route-heading .guide-activity-subtype')?.textContent).toBe('Mission');
+        expect(root.querySelector('.guide-route .guide-header-details')?.textContent).toContain('Unlock route A');
+        const emitted = vi.fn(); fixture.componentInstance.toggled.subscribe(emitted);
+        input.click(); fixture.detectChanges();
+        expect(emitted).toHaveBeenCalledWith(expect.objectContaining({ id: 'route-task', content: 'Tin Castle' }));
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated, storyRowCompletion: { 'route-task': true } }); fixture.detectChanges();
+        expect(input.checked).toBe(true);
+        expect(root.querySelector('.guide-route-heading .guide-group-progress strong')?.textContent).toBe('1 / 1');
+        fixture.componentRef.setInput('busy', true); fixture.detectChanges();
+        expect(input.getAttribute('aria-busy')).toBe('true');
+    });
+    it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('allows a custom group icon and restores the default in %s', category => {
+        const { fixture, data, root } = setup(category);
+        const updated = structuredClone(data);
+        if (category === 'main-story' || category === 'side-stories') {updated.groups![0].mainQuest = { ...updated.rows[1], content: 'Parent quest' };}
+        updated.groups![0].icon = '/api/games/genshin/images/group.webp';
+        fixture.componentRef.setInput('data', updated); fixture.detectChanges();
+        expect(root.querySelector('.guide-section-heading .custom-group-icon img')?.getAttribute('src')).toBe(updated.groups![0].icon);
+        const symbol = structuredClone(updated); symbol.groups![0].icon = '★';
+        fixture.componentRef.setInput('data', symbol); fixture.detectChanges();
+        expect(root.querySelector('.guide-section-heading .custom-group-icon')?.textContent?.trim()).toBe('★');
+        const preset = structuredClone(symbol); preset.groups![0].icon = 'preset:clipboard';
+        fixture.componentRef.setInput('data', preset); fixture.detectChanges();
+        expect(root.querySelector('.custom-group-icon svg path')?.getAttribute('d')).toContain('M9 5H6');
+        expect(getComputedStyle(root.querySelector('.custom-group-icon')!).marginInlineStart).not.toBe('auto');
+        const cleared = structuredClone(symbol); cleared.groups![0].icon = '';
+        fixture.componentRef.setInput('data', cleared); fixture.detectChanges();
+        expect(root.querySelector('.custom-group-icon')).toBeNull();
+        expect(root.querySelector('.guide-section-heading h4')).not.toBeNull();
+    });
     it.each(['patch-overview', 'main-story', 'side-stories', 'character-information', 'world-quests', 'lore', 'events', 'endgame-activity'])('renders the shared mission subtype badge in %s without duplicate context text', category => {
         const { fixture, data, root } = setup(category);
         const updated = structuredClone(data);
@@ -31,11 +225,11 @@ describe('Unified story reading view', () => {
         const row = root.querySelector('#story-row-existing-done')!;
         const badge = row.querySelector('.guide-activity-subtype')!;
         expect(badge.textContent).toBe('Important Mission');
-        expect(badge.previousElementSibling?.classList.contains('guide-row-title')).toBe(true);
+        expect(badge.parentElement?.classList.contains('guide-row-tags')).toBe(true);
         expect(row.querySelector('.guide-row-context')).toBeNull();
         expect(root.querySelector('#story-row-existing-next .guide-activity-subtype')).toBeNull();
     });
-    it.each(['main-story', 'side-stories'])('shows %s requirements beside the title and keeps notes separately collapsible', category => {
+    it.each(['main-story', 'side-stories', 'endgame-activity'])('shows %s requirements beside the title and keeps notes separately collapsible', category => {
         const { fixture, data, entry, root } = setup(category);
         const updated = structuredClone(data);
         updated.rows[1].context = { requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Complete the prologue', targetId: 'required-quest' }] };

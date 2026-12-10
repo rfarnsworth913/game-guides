@@ -1,3 +1,6 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
+import { eventFixture } from '@common/testing/event-fixture';
+import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ObjectId, type Collection, type Document } from 'mongodb';
@@ -83,26 +86,26 @@ await test('renaming and restricting games preserve public shared data and parse
     original['inventory'] = [{ id: 'material', kind: 'inventory', game: 'genshin', name: 'Material', category: '', notes: '',
         rarity: 1, order: 0, day: '', members: [], requirements: [] }];
     const before = await repository.read('genshin');
-    const edited = await repository.saveOverview({ ...before.overview!, name: 'A new display title', features: { inventory: { feature: 'inventory', visibility: 'public' } } });
+    const edited = await repository.saveOverview({ ...before.overview!, name: 'A new display title', features: { inventory: { feature: GameFeature.Inventory, visibility: GameVisibility.Public } } });
     assert.equal((await repository.read('genshin')).name, 'A new display title');
     assert.equal(original['name'], 'Genshin Impact');
     assert.deepEqual((await repository.read('genshin')).entries, before.entries);
     assert.equal((await repository.read('genshin')).revision, before.revision);
     await assert.rejects(repository.saveOverview(before.overview!), { status: 409 });
-    const restricted = await repository.saveOverview({ ...edited, visibility: 'editors' });
+    const restricted = await repository.saveOverview({ ...edited, visibility: GameVisibility.Editors });
     assert.equal((await repository.list()).some(game => game.gameId === 'genshin'), true);
     assert.equal((await repository.list(true)).some(game => game.gameId === 'genshin'), true);
     assert.deepEqual((await repository.read('genshin')).entries, before.entries);
-    await repository.saveOverview({ ...restricted, visibility: 'public' });
+    await repository.saveOverview({ ...restricted, visibility: GameVisibility.Public });
     assert.deepEqual((await repository.read('genshin')).entries, before.entries);
     assert.equal(documents.length, GAMES.length);
 });
 
 await test('custom games support catalog writes and keep stable IDs across overview edits', async () => {
     const { repository } = registryRepository();
-    const game = await repository.saveOverview({ ...defaultGameOverview('custom-rpg'), name: 'Custom RPG', features: { events: { feature: 'events', visibility: 'public' } } }, true);
+    const game = await repository.saveOverview({ ...defaultGameOverview('custom-rpg'), name: 'Custom RPG', features: { events: { feature: GameFeature.Events, visibility: GameVisibility.Public } } }, true);
     await assert.rejects(repository.saveOverview(game, true), { status: 409 });
-    const entry = { id: 'event', game: game.gameId, kind: 'events' as const, name: 'New event', category: '', notes: '', rarity: 1,
+    const entry = { id: 'event', game: game.gameId, kind: 'events' as const, eventDefinition: eventFixture('New event', {}, {id:'event'}), name: 'New event', category: '', notes: '', rarity: 1,
         order: 0, day: '', members: [], requirements: [] };
     await repository.write(game.gameId, [entry], 0);
     await repository.saveOverview({ ...game, name: 'Renamed RPG', features: {} });
@@ -143,10 +146,22 @@ await test('game management endpoints reject guests and players and require curr
     assert.equal((await request('/api/games/new-game/workspace', 'GET', 'player')).status, 403);
     assert.equal((await request('/api/games/new-game/workspace', 'GET', 'editor')).status, 200);
     const configuration = (await repository.read('new-game')).overview!;
-    await repository.saveOverview({ ...configuration, visibility: 'public', features: { story: { feature: 'story', visibility: 'editors' } } });
+    await repository.saveOverview({ ...configuration, visibility: GameVisibility.Public, features: { story: { feature: GameFeature.Story, visibility: GameVisibility.Editors } } });
     assert.equal((await request('/api/games/new-game/workspace', 'GET')).status, 200);
     assert.equal((await request('/api/games/new-game/workspace?feature=story', 'GET', 'player')).status, 403);
     assert.equal((await request('/api/games/new-game/workspace?feature=story', 'GET', 'editor')).status, 200);
     assert.equal((await request('/api/games/new-game/workspace?feature=events', 'GET', 'editor')).status, 404);
     assert.equal((await request('/api/games/new-game/parsed', 'GET')).status, 200);
+});
+await test('startup leaves canonical achievements and their revisions untouched', async () => {
+    const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+    const original={_id:new ObjectId(),gameId:'genshin',_gameId:'genshin',_schemaVersion:3,_revision:4,content:{achievements:categories,story:[{id:'untouched'}]}};
+    const before=structuredClone(original.content);
+    const writes:Document[]=[];const backups:Document[]=[];
+    const collection={createIndex:async()=>'',find:(filter:Document)=>({async *[Symbol.asyncIterator](){if(filter['_schemaVersion']===3&&!filter['$or']) {yield original;}}}),
+        updateOne:async(filter:Document,update:Document)=>{if(filter['_id']) {writes.push(update);}return {matchedCount:1};}} as unknown as Collection<Document>;
+    const backupCollection={updateOne:async(_filter:Document,update:Document)=>{backups.push(update);return {matchedCount:1};}} as unknown as Collection<Document>;
+    await new GameRepository(collection,backupCollection).initialize();
+    assert.deepEqual(writes,[]);assert.deepEqual(backups,[]);
+    assert.deepEqual(original.content,before);assert.equal(original._revision,4);
 });

@@ -5,7 +5,7 @@
                         placeholder="Search your collection…"
                         [ngModel]="search()"
                         (ngModelChange)="search.set($event)"
-                    /><select
+                    /><select ggSelect
                         aria-label="Filter category"
                         [ngModel]="category()"
                         (ngModelChange)="category.set($event)"
@@ -16,7 +16,7 @@
                         }
                     </select>
                     @if (page() === 'inventory' || page() === 'characters') {
-                        <select
+                        <select ggSelect
                             aria-label="Filter rarity"
                             [ngModel]="rarity()"
                             (ngModelChange)="rarity.set($event)"

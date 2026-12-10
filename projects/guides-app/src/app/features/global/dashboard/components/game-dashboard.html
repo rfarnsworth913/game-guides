@@ -50,7 +50,7 @@
                     @else {
                         @if (upcoming().length) {<div class="segmented" aria-label="Event status"><button [class.active]="eventView() === 'Active'" [attr.aria-pressed]="eventView() === 'Active'" (click)="eventView.set('Active')">Active</button><button [class.active]="eventView() === 'Upcoming'" [attr.aria-pressed]="eventView() === 'Upcoming'" (click)="eventView.set('Upcoming')">Upcoming</button></div>}
                         @for (entry of eventItems(); track entry.id) {
-                            <div class="event-row"><input #checkbox type="checkbox" class="dashboard-event-completion" [checked]="entry.completed" [disabled]="data.saving()" [attr.aria-label]="'Complete ' + entry.name" (change)="complete(entry,checkbox)" />
+                            <div class="event-row"><input ggCheckbox #checkbox type="checkbox" class="dashboard-event-completion" [checked]="entry.completed" [disabled]="data.saving()" [attr.aria-label]="'Complete ' + entry.name" (change)="complete(entry,checkbox)" />
                                 <a [routerLink]="link('events')" [fragment]="entry.id"><strong>{{ entry.name }}</strong><small>{{ typeLabel(entry) }}@if (entry.target > 0) { &middot; {{ entry.quantity }} / {{ entry.target }}}</small></a><span class="deadline">{{ timing(entry) }}</span>
                             </div>
                         } @empty {<p class="compact-empty">No incomplete {{ eventView() === 'Upcoming' && upcoming().length ? 'upcoming' : 'active' }} events outside today's schedule.</p>}

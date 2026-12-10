@@ -1,6 +1,7 @@
 import { inject, Injector } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
 import { RequestError } from '../state/services/workspace-api';
+import { GameVisibility } from '@lib/enums/games.enum';
 
 /** Protect workspace navigation; public catalog/global views retain their public data access. */
 export const gameWorkspaceGuard: CanActivateFn = async route => {
@@ -16,7 +17,7 @@ export const gameWorkspaceGuard: CanActivateFn = async route => {
         return true;
     } catch (error) {
         const game = store.games?.().find(game => game.gameId === id);
-        const fallback = game && (game.visibility === 'public' || store.canEdit()) ? `/games/${id}/dashboard` : '/games';
+        const fallback = game && (game.visibility === GameVisibility.Public || store.canEdit()) ? `/games/${id}/dashboard` : '/games';
         return router.parseUrl(error instanceof RequestError && [401, 403, 404].includes(error.status) ? fallback : '/error');
     }
 };

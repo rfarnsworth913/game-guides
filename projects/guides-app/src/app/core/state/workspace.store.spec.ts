@@ -1,3 +1,4 @@
+import { achievementFixture } from '@common/testing/achievement-fixture';
 import { AuthService } from '@auth0/auth0-angular';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { AuthStore } from "../auth/auth.store";
@@ -19,6 +20,8 @@ const item = (id: string, kind: Entry['kind'] = 'inventory'): Entry => ({
     completed: false,
     order: 1,
     day: 'Any day',
+    ...(kind === 'achievements' ? {achievement:achievementFixture(id)} : {}),
+    ...(kind === 'achievement-category' ? {achievementCategory:{id,name:id,description:'',url:'',icon:''}} : {}),
 });
 describe('WorkspaceStore', () => {
     let data: Map<string, string>;
@@ -180,21 +183,13 @@ describe('WorkspaceStore', () => {
         expect(await store.reorderAchievement('a1', 'missing', 'c1')).toBe(false);
         expect(store.entries()).toEqual(before);
     });
-    it('migrates standalone achievements without losing completion or requirements', async () => {
-        const old = {
-            ...item('first', 'achievements'),
-            notes: 'Find all waypoints',
-            completed: true,
-        };
-        const migrated = parseBackup(JSON.stringify({ version: 1, entries: [old] }));
-        const category = migrated.find((e) => e.kind === 'achievement-category');
-        expect(category?.name).toBe('General');
-        expect(migrated[0]).toMatchObject({
-            category: category?.id,
-            completed: true,
-            requirementText: 'Find all waypoints',
-        });
-        expect(parseBackup(JSON.stringify({ version: 1, entries: migrated }))).toEqual(migrated);
+    it('rejects old achievement backups and preserves canonical completion on import', () => {
+        const old={...item('first','achievements'),achievement:globalThis.undefined,completed:true};
+        expect(()=>parseBackup(JSON.stringify({version:1,entries:[old]}))).toThrow('older achievement formats');
+        const category=item('category','achievement-category');
+        const current={...item('first','achievements'),category:category.id,completed:true};
+        const backup={version:1,entries:[category,current]};
+        expect(parseBackup(JSON.stringify(backup))).toEqual(backup.entries);
     });
     it('deletes a category with its achievements while preserving other categories', async () => {
         const store = await readyStore();

@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -18,9 +20,10 @@ import { AUTH0_PUBLIC } from './auth0-config';
 import { defaultGameOverview } from '@common/workspace/game-overview';
 import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game-library/game-library.repository';
 import { migrateStoryCharacters } from '@common/characters/character-story';
-import { migrateStoryEvents } from '@common/events/event-story';
+import { linkStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
 import type { CharacterRules } from '@lib/types/character.type';
+import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 
 // Do not load .env: never inherit the application's database name, assets, or tenant.
 const databaseName = `game_guides_e2e_${randomUUID().replaceAll('-', '')}`;
@@ -82,8 +85,7 @@ async function api(path: string, token?: string, method = 'GET', body?: unknown)
         method,
         headers: { Origin: origin, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
         ...(body ? { body: JSON.stringify(body) } : {}),
-        signal: AbortSignal.timeout(10000),
-    });
+        signal: AbortSignal.timeout(10000) });
 }
 
 // Serve the real Angular build, proxying API calls to the real createApi server.
@@ -151,8 +153,7 @@ async function newPage(subject?: string, invalidRefresh = false): Promise<{ page
             const decodedToken = { user: { sub: subject, name: subject }, claims: { sub: subject, name: subject, iss: issuer, aud: config.clientId, exp: expiresAt, __raw: idToken } };
             localStorage.setItem(`@@auth0spajs@@::${config.clientId}::${config.audience}::${scope}`, JSON.stringify({
                 body: { client_id: config.clientId, audience: config.audience, scope, access_token: accessToken, id_token: idToken, decodedToken, expires_in: 3600, token_type: 'Bearer', ...(invalidRefresh ? { refresh_token: 'e2e-invalid-refresh-token' } : {}) },
-                expiresAt: invalidRefresh ? Math.floor(Date.now() / 1000) - 60 : expiresAt,
-            }));
+                expiresAt: invalidRefresh ? Math.floor(Date.now() / 1000) - 60 : expiresAt }));
             localStorage.setItem(`@@auth0spajs@@::${config.clientId}::@@user@@`, JSON.stringify({ id_token: idToken, decodedToken }));
             document.cookie = `auth0.${config.clientId}.is.authenticated=true; path=/; SameSite=Lax`;
         }, { config: AUTH0_PUBLIC, subject, accessToken, idToken, issuer, invalidRefresh });
@@ -163,14 +164,14 @@ async function newPage(subject?: string, invalidRefresh = false): Promise<{ page
 const checkbox = '#story-row-e2e-quest-e2e-row input[type=checkbox]';
 const activeEditSwitch = 'gg-story .story-header-expanded:not([inert]) .story-mode-toggle, gg-story .compact-story-toolbar.visible .story-mode-toggle';
 async function openStory(page: Page): Promise<void> {
-    await page.goto(origin + '/games/genshin/story', { waitUntil: 'networkidle' });
+    await page.goto(origin + '/games/genshin/story?section=e2e-section', { waitUntil: 'networkidle' });
     await page.waitForSelector(checkbox);
 }
 async function checked(page: Page, expected: boolean): Promise<void> {
     await page.waitForFunction(([selector, value]) => (document.querySelector(selector) as HTMLInputElement)?.checked === value, [checkbox,expected] as const, {});
 }
 async function clickButton(page: Page, label: string, scope = 'gg-story'): Promise<void> {
-    await page.waitForFunction(({scope,label})=>[...document.querySelectorAll(`${scope} button`)].some(item=>item.textContent?.trim()===label && (item as HTMLElement).offsetParent!==null),{scope,label},{});
+    await page.waitForFunction(({scope,label})=>[...document.querySelectorAll(`${scope} button`)].some(item=>item.textContent?.trim()===label && (item as HTMLElement).offsetParent!==null && !(item as HTMLButtonElement).disabled),{scope,label},{});
     await page.$$eval(`${scope} button`, (buttons, label) => {
         const button = buttons.find(item => item.textContent?.trim() === label && (item as HTMLElement).offsetParent !== null) as HTMLButtonElement | undefined;
         if (!button) throw new Error(`Missing button: ${label}`);
@@ -222,8 +223,7 @@ try {
     bootstrap = spawn(process.execPath, ['--import', 'tsx', 'projects/middleware/src/app/app.ts'], {
         env: { ...process.env, NODE_ENV: 'test', DB_CONN_STRING: process.env['E2E_MONGODB_URI'] ?? 'mongodb://127.0.0.1:27017',
             DB_NAME: databaseName, DB_COLLECTION: 'games', MIDDLEWARE_PORT: new URL(bootstrapOrigin).port, APP_ORIGIN: origin },
-        windowsHide: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
-    });
+        windowsHide: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
     let startupLog = '';
     bootstrap.stdout?.on('data', chunk => { startupLog = (startupLog + String(chunk)).slice(-2000); });
     bootstrap.stderr?.on('data', chunk => { startupLog = (startupLog + String(chunk)).slice(-2000); });
@@ -279,9 +279,33 @@ try {
     await editor.waitForSelector('gg-story .story-mode-toggle');
     await checked(editor, false);
     const revisionBeforeCompletion = (await repository.read('genshin')).revision;
+    let releaseCompletion!: () => void;
+    const completionGate = new Promise<void>(resolve => {releaseCompletion = resolve;});
+    await editor.route('**/api/me/progress', async route => {
+        if (route.request().method() === 'PATCH') {await completionGate;}
+        await route.fallback();
+    });
+    const originalCheckbox = (await editor.$(checkbox))!;
+    const originalStory = (await editor.$('#story-content-e2e-quest'))!;
     const saved = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
     await editor.click(checkbox);
+    let steadyCompletion = false;
+    try {
+        await editor.waitForFunction(selector => document.querySelector(selector)?.getAttribute('aria-busy') === 'true', checkbox);
+        steadyCompletion = await originalCheckbox.evaluate(async element => {
+            const input = element as HTMLInputElement;
+            for (let frame = 0; frame < 4; frame++) {
+                await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+                if (!input.isConnected || !input.checked || !input.disabled || getComputedStyle(input).opacity !== '1') {return false;}
+            }
+            return true;
+        });
+    } finally {releaseCompletion();}
     assert.equal((await saved).status(), 200);
+    await editor.unroute('**/api/me/progress');
+    assert.equal(steadyCompletion, true, 'Completion must stay checked without fading while saving.');
+    assert.equal(await originalCheckbox.evaluate(element => element.isConnected), true);
+    assert.equal(await originalStory.evaluate(element => element.isConnected), true);
     await checked(editor, true);
     await editor.reload({ waitUntil: 'networkidle' });
     await checked(editor, true);
@@ -362,6 +386,20 @@ try {
     await editor.$eval(`${workspace} .patch-edit-group:not([hidden]) input[name^=groupTitle-]`, element => {
         const input = element as HTMLInputElement; input.value = 'E2E Saved Media'; input.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    const groupSettings = `${workspace} .patch-edit-group:not([hidden]) .group-settings-body`;
+    await editor.getByRole('combobox', { name: 'Group Icon', exact: true }).click();
+    await editor.getByRole('option', { name: 'Events', exact: true }).click();
+    await editor.waitForFunction(() => document.querySelector('.group-icon-select gg-select [role=combobox]')?.getAttribute('aria-expanded') === 'false');
+    assert.equal(await editor.$eval(`${groupSettings} select[aria-label="Group Icon"]`, element => (element as HTMLSelectElement).value), 'preset:star');
+    const groupAlignment = await editor.$eval(groupSettings, element => {
+        const name = element.querySelector('input[name^=groupTitle-]')!.getBoundingClientRect();
+        const patch = element.querySelector('.group-default-patch input')!.getBoundingClientRect();
+        const icon = element.querySelector('.group-icon-select gg-select')!.getBoundingClientRect();
+        return { name: name.top, patch: patch.top, icon: icon.top, nameRight: name.right, patchLeft: patch.left, patchRight: patch.right, iconLeft: icon.left };
+    });
+    assert.ok(Math.abs(groupAlignment.name - groupAlignment.patch) < 2 && Math.abs(groupAlignment.name - groupAlignment.icon) < 2);
+    assert.ok(groupAlignment.patchLeft > groupAlignment.nameRight && groupAlignment.iconLeft > groupAlignment.patchRight);
+    await editor.screenshot({ path: join(artifacts, 'content-group-icon-settings.png') });
     await editor.focus(`${workspace} .editor-group-item.selected .editor-group-link`);
     await editor.keyboard.down('Alt'); await editor.keyboard.press('ArrowUp'); await editor.keyboard.up('Alt');
     await editor.click(`${workspace} .editor-overview-link`);
@@ -403,13 +441,19 @@ try {
     });
     const imagePath = join(temporary, 'e2e-pixel.png');
     const { writeFile } = await import('node:fs/promises');
-    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aHHsAAAAASUVORK5CYII=', 'base64');
+    const { default: sharp } = await import('sharp');
+    const png = await sharp({ create: { width: 12, height: 4, channels: 4, background: { r: 80, g: 120, b: 160, alpha: 1 } } }).png().toBuffer();
     await writeFile(imagePath, png);
     await editor.click(`${workspace} .editor-template-details-link`);
-    const upload = editor.waitForResponse(response => /\/api\/games\/genshin\/images/.test(response.url()) && response.request().method() === 'POST');
-    const fileInput = await editor.$('gg-story [role=dialog] gg-game-image-picker input[type=file]');
+    const fileInput = await editor.$('gg-story [role=dialog] .patch-image-editor gg-image-selector input[type=file]');
     assert.ok(fileInput);
     await fileInput.setInputFiles(imagePath);
+    await editor.waitForFunction(() => document.querySelector('gg-story [role=dialog] .patch-image-editor .pending-image, gg-story [role=dialog] .patch-image-editor .image-error'));
+    assert.equal(await editor.$eval('gg-story [role=dialog] .patch-image-editor', element => element.querySelector('.image-error')?.textContent ?? ''), '', 'The valid browser image must decode before saving.');
+    await editor.waitForSelector('gg-story [role=dialog] .pending-image');
+    const upload = editor.waitForResponse(response => /\/api\/games\/genshin\/images/.test(response.url()) && response.request().method() === 'POST');
+    const save = editor.waitForResponse(response => response.url().endsWith('/api/games/genshin/catalog') && response.request().method() === 'PUT');
+    await clickButton(editor, 'Save changes');
     const uploaded = await upload;
     assert.equal(uploaded.status(), 201);
     const image = (await (await api('/api/games/genshin/images')).json()).images.find((item: { name: string }) => item.name.startsWith('e2e-pixel-'));
@@ -418,8 +462,6 @@ try {
     const download = await api(image.url);
     assert.equal(download.status, 200);
     assert.deepEqual(Buffer.from(await download.arrayBuffer()), png);
-    const save = editor.waitForResponse(response => response.url().endsWith('/api/games/genshin/catalog') && response.request().method() === 'PUT');
-    await clickButton(editor, 'Save changes');
     assert.equal((await save).status(), 200);
     await editor.waitForSelector('gg-story [role=dialog]', { state: 'hidden' });
     await guest.reload({ waitUntil: 'networkidle' });
@@ -445,6 +487,7 @@ try {
     assert.equal(savedContext?.resetSchedule, 'Weekly');
     const savedGroups = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.groups;
     assert.deepEqual(savedGroups?.map(group => group.title), ['E2E Saved Media', 'E2E Quest Group']);
+    assert.equal(savedGroups?.[0].icon, 'preset:star');
     assert.equal((await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.rows[0].id, 'e2e-row');
     assert.equal((await api('/api/games/genshin/images', playerToken, 'POST')).status, 403);
     console.log('PASS shared UI edits, browser upload, image persistence/download, and upload permission denial.');
@@ -462,6 +505,13 @@ try {
     await editor.waitForSelector('.navigation-group-banner .game-image-dialog[open] .library-categories');
     await editor.locator('.navigation-group-banner .library-categories button').filter({ hasText: 'All' }).click();
     await editor.waitForSelector('.navigation-group-banner .image-library .image-select');
+    // CDK's popover must remain clickable above a native image-library dialog.
+    await editor.locator('.navigation-group-banner .library-sort gg-select button[role=combobox]').click();
+    await editor.getByRole('option', { name: 'Newest first', exact: true }).click();
+    assert.equal(await editor.$eval('.navigation-group-banner .library-sort select', element => (element as HTMLSelectElement).value), 'newest');
+    await editor.locator('.navigation-group-banner .library-sort gg-select button[role=combobox]').click();
+    await editor.keyboard.press('Home'); await editor.keyboard.press('Enter');
+    assert.equal(await editor.$eval('.navigation-group-banner .library-sort select', element => (element as HTMLSelectElement).value), 'name-asc');
     await editor.locator('.navigation-group-banner .image-preview-action').first().click();
     await editor.waitForSelector('.library-image-preview[open] .library-full-image');
     await editor.screenshot({ path: join(artifacts, 'image-library-preview.png') });
@@ -481,7 +531,7 @@ try {
     await editor.screenshot({ path: join(artifacts, 'image-library-mobile.png') });
     await editor.setViewportSize(libraryViewport);
     await editor.locator('.navigation-group-banner .use-selected').click();
-    await editor.waitForSelector('.navigation-group-banner .banner-preview');
+    await editor.waitForSelector('.navigation-group-banner img.image-preview');
     await editor.screenshot({ path: join(artifacts, 'navigation-group-desktop.png') });
     const navigationViewport = editor.viewportSize()!;
     await editor.setViewportSize({ width: 390, height: 844 });
@@ -532,10 +582,10 @@ try {
         ] } },
         { ...baseEntry, id: 'nav-character', kind: 'story', name: 'Fischl', category: 'character-information', storySection: 'e2e-section', order: 3, characterInformation: { ...sampleTemplate('Character Profile'), imageUrl: image.url, characterName: 'Fischl', damageType: 'Electro', faction: "Adventurers' Guild", patchVersion: '1.0', summary: 'A character profile with existing content rows.', sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
         { ...baseEntry, id: 'nav-side', kind: 'story', name: 'Wraith’s Nocturne', category: 'side-stories', storySection: 'e2e-section', order: 4, sideStories: sampleTemplate('Story Quest') },
-        { ...baseEntry, id: 'nav-event', kind: 'story', name: 'Curious Use of Xiranite', category: 'events', storySection: 'e2e-section', order: 5, eventStory: { ...sampleTemplate('Event Objective'), imageUrl: image.url, sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
+        { ...baseEntry, id: 'nav-event', kind: 'story', name: 'Curious Use of Xiranite', category: 'events', storySection: 'e2e-section', order: 5, eventStory: { ...sampleTemplate('Event Objective'), rows: [{ ...sampleTemplate('Event Objective').rows[0], context: { requirements: [{ type: StoryRequirementType.Prerequisite, text: 'Complete the introductory quest' }] } }], imageUrl: image.url, sourceName: 'Fixture artwork', sourceUrl: 'https://example.invalid/art' } },
         { ...baseEntry, id: 'nav-patch', kind: 'story', name: 'Patch 7.1 Overview', category: 'patch-overview', storySection: 'e2e-section', order: 6, patchOverview: sampleTemplate('Patch Notes') },
     ];
-    const sharedCharacterEntries = migrateStoryEvents(migrateStoryCharacters(navigationEntries, () => 'shared-fischl').entries, () => 'shared-event').entries;
+    const sharedCharacterEntries = linkStoryEvents(migrateStoryCharacters(navigationEntries, () => 'shared-fischl').entries, () => 'shared-event').entries;
     assert.equal((await update(editorToken, beforeNavigation.revision, sharedCharacterEntries)).status, 200);
     await guest.reload({ waitUntil: 'networkidle' });
     assert.equal(await guest.$eval('.region-artwork', target => target.getAttribute('src')), image.url);
@@ -546,6 +596,48 @@ try {
         return { width: bounds.width, height: bounds.height };
     }));
     assert.ok(navigationIcons.every(icon => icon.width > 0 && icon.width <= 24 && icon.height <= 24), 'Navigation SVGs must remain bounded.');
+    const previousAppearance = await guest.evaluate(() => {
+        const root = document.documentElement;
+        const saved = { theme: root.dataset['theme'], game: root.dataset['game'], classes: root.className, style: root.getAttribute('style') };
+        root.classList.remove('theme-dark'); root.classList.add('theme-light');
+        root.dataset['theme'] = 'light'; root.dataset['game'] = 'endfield';
+        root.style.removeProperty('--color-game-accent'); root.style.removeProperty('--color-on-primary');
+        return saved;
+    });
+    const lightAppearance = await guest.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.backgroundColor = 'var(--color-primary)'; probe.style.color = 'var(--color-on-primary)';
+        document.body.append(probe);
+        const accent = getComputedStyle(probe).backgroundColor, text = getComputedStyle(probe).color;
+        probe.remove();
+        const headings = [...document.querySelectorAll('#story-template-nav-patch .patch-group-heading, #story-template-nav-world .world-group-heading')];
+        const checkbox = document.querySelector<HTMLInputElement>('#story-template-nav-patch .guide-row-tracking input')!;
+        const original = { checked: checkbox.checked, disabled: checkbox.disabled };
+        checkbox.checked = false;
+        const unchecked = getComputedStyle(checkbox, '::before').opacity;
+        checkbox.checked = true;
+        const checked = getComputedStyle(checkbox, '::before').opacity;
+        const style = getComputedStyle(checkbox);
+        const control = { appearance: style.appearance, width: style.width, radius: style.borderRadius, background: style.backgroundColor, color: style.color, border: style.borderTopColor, unchecked, checked };
+        checkbox.checked = original.checked; checkbox.disabled = original.disabled;
+        return { accent, text, control, headings: headings.map(heading => ({ background: getComputedStyle(heading).backgroundColor,
+            image: getComputedStyle(heading).backgroundImage, row: getComputedStyle(heading.closest('.guide-content-section')!.querySelector('.guide-content-row')!).backgroundColor })) };
+    });
+    assert.equal(lightAppearance.accent, 'rgb(251, 240, 1)');
+    assert.equal(lightAppearance.text, 'rgb(11, 13, 18)');
+    assert.deepEqual(lightAppearance.control, { appearance: 'none', width: '20px', radius: '4px', background: 'rgba(0, 0, 0, 0)',
+        color: 'rgb(24, 123, 70)', border: 'rgb(24, 123, 70)', unchecked: '0', checked: '1' });
+    assert.ok(lightAppearance.headings.length >= 2);
+    assert.ok(lightAppearance.headings.every(heading => heading.image === 'none' && heading.background !== heading.row));
+    await (await guest.$('#story-template-nav-patch'))!.screenshot({ path: join(artifacts, 'story-light-section-headers.png') });
+    await guest.evaluate(saved => {
+        const root = document.documentElement;
+        root.className = saved.classes;
+        if (saved.theme) {root.dataset['theme'] = saved.theme;} else {delete root.dataset['theme'];}
+        if (saved.game) {root.dataset['game'] = saved.game;} else {delete root.dataset['game'];}
+        if (saved.style === null) {root.removeAttribute('style');} else {root.setAttribute('style', saved.style);}
+    }, previousAppearance);
+    console.log('PASS light appearance preserves the game accent and full-width story group header distinction.');
     // Component styles must keep the outline usable when global CSS is stale or unavailable.
     await guest.$$eval('link[rel=stylesheet]', links => links.forEach(link => { (link as HTMLLinkElement).disabled = true; }));
     assert.equal(await guest.$eval('.outline-chapter-heading', target => getComputedStyle(target).display), 'flex');
@@ -698,6 +790,20 @@ try {
     });
     assert.ok(Math.abs(activityLayout.headerTop - activityLayout.artTop) < 2);
     assert.ok(activityLayout.artLeft > activityLayout.headerRight);
+    const activityRequirements = await player.$eval('#story-row-nav-event-sample-objective', element => {
+        const requirements = element.querySelector('.guide-objective-requirements')!;
+        const icon = requirements.querySelector('svg')!.getBoundingClientRect();
+        const title = element.querySelector('.guide-row-title')!.getBoundingClientRect();
+        const details = requirements.getBoundingClientRect();
+        return { width: icon.width, height: icon.height, display: getComputedStyle(requirements).display,
+            rowHeight: element.getBoundingClientRect().height, titleTop: title.top, detailsTop: details.top, text: requirements.textContent };
+    });
+    assert.equal(activityRequirements.width, 14);
+    assert.equal(activityRequirements.height, 14);
+    assert.equal(activityRequirements.display, 'flex');
+    assert.ok(activityRequirements.rowHeight < 120);
+    assert.ok(Math.abs(activityRequirements.titleTop - activityRequirements.detailsTop) < 5);
+    assert.ok(activityRequirements.text?.includes('Complete the introductory quest'));
     await (await player.$('#story-template-nav-event'))!.screenshot({ path: join(artifacts, 'endgame-activity-desktop.png') });
     await player.setViewportSize({ width: 390, height: 844 });
     assert.ok(await player.$eval('#story-template-nav-event', element => element.querySelector('.endgame-art')!.getBoundingClientRect().top >= element.querySelector('gg-story-content-list')!.getBoundingClientRect().bottom));
@@ -750,8 +856,8 @@ try {
     const afterRemoval = await repository.read('genshin');
     assert.ok(afterRemoval.entries.find(item => item.id === 'nav-event')?.removedPreservedFields?.includes('context.availability'));
     const eventAfterRemoval = afterRemoval.entries.find(item => item.id === 'shared-event')!;
-    assert.equal(eventAfterRemoval.eventType, eventBeforeRemoval.eventType);
-    assert.equal(eventAfterRemoval.startDate, eventBeforeRemoval.startDate); assert.equal(eventAfterRemoval.endDate, eventBeforeRemoval.endDate);
+    assert.equal(eventAfterRemoval.eventDefinition?.classification.type, eventBeforeRemoval.eventDefinition?.classification.type);
+    assert.equal(eventAfterRemoval.eventDefinition?.schedule.startDate, eventBeforeRemoval.eventDefinition?.schedule.startDate); assert.equal(eventAfterRemoval.eventDefinition?.schedule.endDate, eventBeforeRemoval.eventDefinition?.schedule.endDate);
     assert.deepEqual(eventAfterRemoval.eventStory?.rows, eventBeforeRemoval.eventStory?.rows);
     console.log('PASS removed preserved fields stay removed through repeated save/reload without changing Event scheduling or objectives.');
     const afterNavigation = await repository.read('genshin');
@@ -774,12 +880,12 @@ try {
     const beforeBalance = await repository.read('genshin');
     const balanceStart = new Date(), balanceEnd = new Date(balanceStart.getFullYear(), balanceStart.getMonth(), balanceStart.getDate() + 2);
     const localDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    const balanceFixtures: CatalogEntry[] = Array.from({ length: 6 }, (_, index) => ({ ...baseEntry, id: `balance-event-${index}`, game: 'genshin', kind: 'events', category: 'temporary', eventType: 'temporary', name: `Balanced event ${index}`, startDate: localDate(balanceStart), endDate: localDate(balanceEnd) }));
-    const backlogFixture: CatalogEntry = { ...baseEntry, id: 'balance-backlog', game: 'genshin', kind: 'events', category: 'temporary', eventType: 'temporary', name: 'Unscheduled objective event', eventStory: { ...emptyPatchOverview(), rows: [
+    const balanceFixtures: CatalogEntry[] = Array.from({ length: 6 }, (_, index) => ({ ...baseEntry, id: `balance-event-${index}`, game: 'genshin', kind: 'events', category: 'temporary', name: `Balanced event ${index}`, eventDefinition: eventFixture(`Balanced event ${index}`, { startDate: localDate(balanceStart) || null, endDate: localDate(balanceEnd) || null, recurrence: 'none' as EventRecurrence }, { id: `balance-event-${index}`, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }));
+    const backlogFixture: CatalogEntry = { ...baseEntry, id: 'balance-backlog', game: 'genshin', kind: 'events', category: 'temporary', name: 'Unscheduled objective event', eventStory: { ...emptyPatchOverview(), rows: [
         { id: 'required-one', content: 'First objective', contentType: '', patch: '', notes: '' },
         { id: 'required-two', content: 'Second objective', contentType: '', patch: '', notes: '' },
         { id: 'optional', content: 'Optional objective', contentType: '', patch: '', notes: '', optional: true },
-    ] } };
+    ] }, eventDefinition: eventFixture('Unscheduled objective event', { recurrence: 'none' as EventRecurrence }, { id: 'balance-backlog', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
     assert.equal((await update(editorToken, beforeBalance.revision, [...beforeBalance.entries, ...balanceFixtures, backlogFixture])).status, 200);
     await editor.goto(origin + '/events', { waitUntil: 'networkidle' });
     await editor.waitForSelector('gg-events .event-calendar');
@@ -792,6 +898,22 @@ try {
         label.querySelector('input')!.click();
     });
     await editor.waitForSelector('[aria-label="Balanced event plan"]');
+    const combinedControls = await editor.$eval('#events-controls', element => {
+        const filters = element.querySelector('#events-secondary-filters')!.getBoundingClientRect();
+        const scheduling = element.querySelector('#events-scheduling-settings')!.getBoundingClientRect();
+        return { hidden: (element as HTMLElement).hidden, filtersTop: filters.top, schedulingTop: scheduling.top, filtersRight: filters.right, schedulingLeft: scheduling.left };
+    });
+    assert.equal(combinedControls.hidden, false);
+    assert.ok(Math.abs(combinedControls.filtersTop - combinedControls.schedulingTop) < 2 && combinedControls.schedulingLeft > combinedControls.filtersRight);
+    await editor.screenshot({ path: join(artifacts, 'events-combined-controls-desktop.png') });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#events-controls', element => {
+        const filters = element.querySelector('#events-secondary-filters')!.getBoundingClientRect();
+        const scheduling = element.querySelector('#events-scheduling-settings')!.getBoundingClientRect();
+        return scheduling.top >= filters.bottom && element.scrollWidth <= element.clientWidth + 1;
+    }), true, 'Combined controls stack and fit on mobile.');
+    await editor.screenshot({ path: join(artifacts, 'events-combined-controls-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
     assert.ok(await editor.$eval('.event-summary-stats', element => [...element.children].some(child => child.textContent?.includes('Tasks per day') && child.querySelector('strong')?.textContent === '2')));
     const placements = () => editor.$$eval('.calendar-event', elements => elements.map(element => ({ title: element.querySelector('a')?.textContent, day: element.closest('td')!.querySelector('time')!.getAttribute('datetime') })));
     const planned = await placements();
@@ -842,14 +964,35 @@ try {
     await editor.screenshot({ path: join(artifacts, 'event-groups-completed-desktop.png'), fullPage: true });
     await clickButton(editor, 'Show all events', 'gg-events');
     await clickButton(editor, 'Calendar', 'gg-events');
-    await editor.selectOption('[aria-label="Filter events by game"]', 'hsr');
-    assert.equal(await editor.$eval('[aria-label="Filter events by game"]', element => (element as HTMLSelectElement).value), 'hsr');
+
+    const eventGroupsSelect = editor.getByRole('combobox', { name: 'Filter event groups', exact: true });
+    await eventGroupsSelect.click();
+    const firstTypeLabel = (await editor.getByRole('option').first().locator('.select-option-copy > span').innerText()).trim();
+    await editor.getByRole('combobox', { name: 'Search event types...', exact: true }).fill(firstTypeLabel);
+    const eventTypeOption = editor.getByRole('option', { name: firstTypeLabel, exact: true });
+    const eventTypeSelected = await eventTypeOption.getAttribute('aria-selected');
+    await eventTypeOption.click();
+    assert.equal(await eventGroupsSelect.getAttribute('aria-expanded'), 'true');
+    await editor.waitForFunction(selected => document.querySelector('.select-option')?.getAttribute('aria-selected') !== selected, eventTypeSelected);
+    await eventTypeOption.click();
+    await editor.click('gg-events .events-search input');
+    await editor.waitForFunction(() => document.querySelector('gg-select [aria-label="Filter event groups"]')?.getAttribute('aria-expanded') === 'false');
+    console.log('PASS shared select: icon presets, keyboard selection, native dialog overlay, searchable multi-select and outside-click dismissal.');
+    await editor.selectOption('select[aria-label="Filter events by game"]', 'hsr');
+    assert.equal(await editor.$eval('select[aria-label="Filter events by game"]', element => (element as HTMLSelectElement).value), 'hsr');
     assert.ok(await editor.$('gg-workspace-sidebar a[href="/events"].active'));
     await editor.setViewportSize({ width: 390, height: 844 });
     assert.equal(await editor.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await editor.screenshot({ path: join(artifacts, 'global-events-mobile.png'), fullPage: true });
     await editor.setViewportSize({ width: 1440, height: 1000 });
     const afterBalance = await repository.read('genshin');
+    await editor.$eval('.event-summary-stats', element => { ([...element.querySelectorAll('button')].find(button => button.textContent?.includes('Tasks per day')) as HTMLButtonElement).click(); });
+    const weekdaySetting = editor.locator('.events-scheduling-settings label').filter({ hasText: 'Prefer weekdays' }).locator('input');
+    await weekdaySetting.check();
+    await editor.waitForFunction(() => Object.keys(localStorage).some(key => key.startsWith('gg-event-schedule-v1:') && JSON.parse(localStorage.getItem(key) ?? '{}').preferWeekdays === true));
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('gg-events .event-calendar');
+    assert.equal(await weekdaySetting.isChecked(), true, 'Weekday preference must survive a calendar refresh.');
     assert.equal((await update(editorToken, afterBalance.revision, beforeBalance.entries)).status, 200);
     console.log('PASS balanced calendar keeps assignments stable, preserves manual pins after reload, and confirms required-objective completion without changing optional objectives.');
     console.log('PASS global events calendar route, game filter, sidebar access and mobile layout.');
@@ -875,10 +1018,7 @@ try {
     const beforeDashboard = await repository.read('genshin');
     const today = new Date();
     const dashboardDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    await repository.write('genshin', [...beforeDashboard.entries, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({
-        ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily',
-        eventType: 'daily', startDate: dashboardDay, endDate: dashboardDay,
-    }))], beforeDashboard.revision);
+    await repository.write('genshin', [...beforeDashboard.entries, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({ ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily', eventDefinition: eventFixture(`Dashboard daily ${index + 1}`, { startDate: dashboardDay || null, endDate: dashboardDay || null, recurrence: 'daily' as EventRecurrence }, { id: `dashboard-daily-${index}`, classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }))], beforeDashboard.revision);
     const dashboardRequests: string[] = [];
     const dashboardRequest = (request: { url(): string }) => {dashboardRequests.push(new URL(request.url()).pathname);};
     editor.on('request', dashboardRequest);
@@ -1178,6 +1318,32 @@ try {
     await editor.setViewportSize({width:1440,height:1000});
     console.log('PASS scalable library: lightweight metadata, favorites, pins, collections, account isolation and feature-aware keyboard switching.');
 
+    const libraryTab = await editorContext.newPage();
+    let libraryWrites = 0, libraryConflicts = 0;
+    const countLibraryResponse = (response: import('playwright').Response) => {
+        if (response.url().endsWith('/api/me/game-library') && response.request().method() === 'PUT') {
+            libraryWrites++; if (response.status() === 409) {libraryConflicts++;}
+        }
+    };
+    editor.on('response', countLibraryResponse); libraryTab.on('response', countLibraryResponse);
+    await Promise.all([
+        editor.goto(origin + '/games/hsr/story', { waitUntil: 'networkidle' }),
+        libraryTab.goto(origin + '/games/genshin/story', { waitUntil: 'networkidle' }),
+    ]);
+    await Promise.all([editor.waitForLoadState('networkidle'), libraryTab.waitForLoadState('networkidle')]);
+    const visitsBeforeRefresh = libraryWrites;
+    await libraryTab.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: 'gg-game-library-v2:e2e-editor' })));
+    await libraryTab.waitForLoadState('networkidle');
+    assert.equal(libraryWrites, visitsBeforeRefresh, 'Refreshing another tab library must not create a new navigation write.');
+    assert.ok(libraryWrites <= 2, 'Each tab should record its visit once, without a save loop.');
+    assert.equal(libraryConflicts, 0, 'Same-browser tabs serialize personal library saves.');
+    const concurrentLibrary = await (await api('/api/me/game-library', editorToken)).json();
+    assert.ok(concurrentLibrary.games.find((game: { gameId: string; isFavorite: boolean }) => game.gameId === 'hsr')?.isFavorite);
+    assert.ok(concurrentLibrary.pinnedOrder.includes('hsr'));
+    editor.off('response', countLibraryResponse); libraryTab.off('response', countLibraryResponse);
+    await libraryTab.close();
+    console.log('PASS two-tab library visits preserve preferences without repeated saves or revision conflicts.');
+
     const customId = 'e2e-custom-rpg';
     assert.equal((await api('/api/games/registry')).status, 401);
     assert.equal((await api('/api/games/registry', playerToken)).status, 403);
@@ -1261,14 +1427,10 @@ try {
     assert.equal(await editor.$('gg-workspace-sidebar a[href$="/story"]'), null);
     assert.equal(await editor.$('gg-dashboard .story-panel'), null);
     assert.equal(await editor.$('gg-dashboard .summary-characters'), null);
-    assert.equal((await api(`/api/games/${customId}/catalog`, editorToken, 'PUT', { revision: 0, entries: [{
-        id: 'custom-event', game: customId, kind: 'events', name: 'Custom event', notes: '', category: 'temporary', rarity: 1,
-        day: '', order: 0, members: [], requirements: [], startDate: '2026-01-01', endDate: '2099-12-31',
-    }] })).status, 200);
+    assert.equal((await api(`/api/games/${customId}/catalog`, editorToken, 'PUT', { revision: 0, entries: [{ id: 'custom-event', game: customId, kind: 'events', name: 'Custom event', notes: '', category: 'temporary', rarity: 1, day: '', order: 0, members: [], requirements: [], eventDefinition: eventFixture('Custom event', { startDate: '2026-01-01', endDate: '2099-12-31' }, { id: 'custom-event', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }] })).status, 200);
     const customProgress = await (await api('/api/me/progress', editorToken)).json();
     assert.equal((await api('/api/me/progress', editorToken, 'PATCH', { revision: customProgress.revision, changes: {
-        [`${customId}/custom-event`]: { completed: true, quantity: 0, target: 0 },
-    } })).status, 200);
+        [`${customId}/custom-event`]: { completed: true, quantity: 0, target: 0 } } })).status, 200);
     await editor.goto(origin + `/games/${customId}/story`, { waitUntil: 'networkidle' });
     await editor.waitForFunction(id => location.pathname === `/games/${id}/dashboard`, customId, {});
     await editor.waitForSelector('gg-game-dashboard .events-panel details summary');
@@ -1324,7 +1486,7 @@ try {
     await editor.selectOption('gg-game-manager [name=game-visibility]', 'public');
     await clickButton(editor, 'Overview', 'gg-game-manager');
     await clickButton(editor, 'Features', 'gg-game-manager');
-    await editor.locator('gg-game-manager [aria-label="Events Visibility"]').selectOption('editors');
+    await editor.locator('gg-game-manager select[aria-label="Events Visibility"]').selectOption('editors');
     await clickButton(editor, 'Save Changes', 'gg-game-manager');
     await editor.waitForSelector('gg-game-manager .game-registry-list');
     assert.equal((await api(`/api/games/${customId}/workspace?feature=events`, playerToken)).status, 403);
@@ -1342,6 +1504,145 @@ try {
     assert.ok(restoredGame.overview?.icon.startsWith(`/api/games/${customId}/images/`));
     assert.equal((await api(restoredGame.overview!.icon)).status, 200);
     console.log('PASS game configuration/content storage, editor-only game and feature workspaces, public shared data and retained account progress.');
+
+    const beforeTracking = await repository.read('genshin');
+    const trackingRows = [
+        { id: 'tracking-bonus', groupId: 'manual', content: 'Bonus objective', contentType: '', patch: '1.0', notes: '', progressionRole: 'optional' as const, context: { subtype: 'Enemy Ace' } },
+        { id: 'tracking-route-a', groupId: 'branch', content: 'Route A', contentType: '', patch: '1.0', notes: '', progressionRole: 'alternative' as const },
+        { id: 'tracking-route-b', groupId: 'branch', content: 'Route B', contentType: '', patch: '1.0', notes: '', progressionRole: 'alternative' as const },
+    ];
+    const trackingTemplate = { ...emptyPatchOverview(), rows: trackingRows, groups: [
+        { id: 'manual', title: 'Manual Mission', trackHeaderCompletion: true, headerCompletion: 'manual' as const, headerTask: { id: 'manual-header', content: '', contentType: '', patch: '1.0', notes: 'The mission is independent of its bonus objective.' } },
+        { id: 'branch', title: 'Branch Mission', trackHeaderCompletion: true, headerCompletion: 'all-required' as const, headerTask: { id: 'branch-header', content: '', contentType: '', patch: '1.0', notes: '' }, routesEnabled: true,
+            routes: [{ id: 'a', title: 'Tin Castle', objectiveIds: ['tracking-route-a'] }, { id: 'b', title: 'Opera House', objectiveIds: ['tracking-route-b'], trackHeaderCompletion: true, headerCompletion: 'manual' as const,
+                headerTask: { id: 'route-b-header', content: '', contentType: '', patch: '1.0', notes: 'Route-specific notes', context: { subtype: 'Mission' } } }] },
+        { id: 'empty', title: 'Header-only Mission', trackHeaderCompletion: true, headerTask: { id: 'empty-header', content: '', contentType: '', patch: '', notes: '' } },
+    ] };
+    assert.equal((await update(editorToken, beforeTracking.revision, [...beforeTracking.entries,
+        { ...baseEntry, id: 'tracking-region', kind: 'story-category', name: 'Tracking regression' },
+        { ...baseEntry, id: 'tracking-mission', kind: 'story', category: 'main-story', storySection: 'tracking-region', name: 'Group tracking regression', mainStory: trackingTemplate },
+    ])).status, 200);
+    await editor.goto(origin + '/games/genshin/story?section=tracking-region', { waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Complete group: Manual Mission"]');
+    let releaseHeaderSave!: () => void;
+    const headerSaveGate = new Promise<void>(resolve => {releaseHeaderSave = resolve;});
+    await editor.route('**/api/me/progress', async route => {
+        if (route.request().method() === 'PATCH') {await headerSaveGate;}
+        await route.fallback();
+    });
+    const automaticHeader = await editor.$('[aria-label="Complete group: Branch Mission"]');
+    assert.ok(automaticHeader);
+    const automaticOpacity = await automaticHeader.evaluate(input => getComputedStyle(input).opacity);
+    const manualSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('[aria-label="Complete group: Manual Mission"]');
+    try {
+        await editor.waitForSelector('[aria-label="Complete group: Manual Mission"][aria-busy="true"]');
+        assert.equal(await automaticHeader.evaluate(async (input, opacity) => {
+            for (let frame = 0; frame < 4; frame++) {
+                await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+                if (!input.isConnected || getComputedStyle(input).opacity !== opacity || input.hasAttribute('aria-busy')) {return false;}
+            }
+            return true;
+        }, automaticOpacity), true, 'Saving a manual header must not flash an unrelated automatic header.');
+    } finally {releaseHeaderSave();}
+    assert.equal((await manualSave).status(), 200);
+    await editor.unroute('**/api/me/progress');
+    assert.equal(await automaticHeader.evaluate(input => getComputedStyle(input).opacity), automaticOpacity);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-bonus input', input => (input as HTMLInputElement).checked), false);
+    const routeSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('#story-row-tracking-mission-tracking-route-a input');
+    assert.equal((await routeSave).status(), 200);
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Complete group: Branch Mission"]:checked:disabled');
+    assert.equal(await editor.$$eval('.guide-route', elements => elements.length), 2);
+    assert.equal(await editor.$eval('[aria-label="Route complete: Tin Castle"]', input => (input as HTMLInputElement).checked), true);
+    assert.equal(await editor.$eval('[aria-label="Route complete: Opera House"]', input => (input as HTMLInputElement).checked), false);
+    const routeHeaderSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click('[aria-label="Route complete: Opera House"]');
+    assert.equal((await routeHeaderSave).status(), 200);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-b input', input => (input as HTMLInputElement).checked), false, 'Manual route completion must leave its objectives unchanged.');
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector('[aria-label="Route complete: Opera House"]:checked');
+    await editor.click('[aria-label="Toggle route Tin Castle"]');
+    await editor.waitForFunction(() => document.querySelector('#guide-route-tracking-mission-branch-a')?.getAttribute('aria-hidden') === 'true');
+    assert.equal(await editor.$eval('#guide-route-tracking-mission-branch-a', element => element.getAttribute('aria-hidden')), 'true');
+    await editor.click('[aria-label="Toggle route Tin Castle"]');
+    await editor.waitForFunction(() => document.querySelector('#guide-route-tracking-mission-branch-a')?.getAttribute('aria-hidden') === 'false');
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-b input', input => (input as HTMLInputElement).checked), false);
+    assert.equal(await editor.$$eval('.guide-tracked-header', elements => elements.length), 3);
+    assert.equal(await editor.$('.guide-group-progression'), null);
+    assert.equal(await editor.$('#patch-group-tracking-mission-empty .guide-section-content'), null);
+    assert.equal(await editor.$('#patch-group-tracking-mission-empty button'), null);
+    const inlineBadges = await editor.$eval('#story-row-tracking-mission-tracking-bonus', element => {
+        const title = element.querySelector('.guide-row-title strong')!.getBoundingClientRect();
+        const badges = [...element.querySelectorAll('.guide-row-tags .guide-activity-subtype, .guide-row-tags .guide-progression-role')].map(badge => badge.getBoundingClientRect());
+        return badges.length === 2 && badges.every(badge => badge.top >= title.bottom && Math.abs(badge.top + badge.height / 2 - badges[0].top - badges[0].height / 2) < 2);
+    });
+    assert.equal(inlineBadges, true, 'Subtype and role badges should share a compact line beneath the title on desktop.');
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-desktop.png'), fullPage: true });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#story-template-tracking-mission', element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.click(activeEditSwitch);
+    await clickButton(editor, 'Edit');
+    await editor.locator(`${workspace} .editor-group-link`).filter({ hasText: 'Branch Mission' }).click();
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-editor.png') });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval(`${workspace} .section-editor-main`, element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'group-header-tracking-editor-mobile.png') });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.click(`${workspace} .patch-edit-group:not([hidden]) .group-tracking-toggle:first-child input`);
+    await clickButton(editor, 'Save changes');
+    await editor.waitForSelector('gg-story [role=dialog]', { state: 'hidden' });
+    assert.equal(await editor.$('[aria-label="Complete group: Branch Mission"]'), null);
+    assert.equal(await editor.$eval('#story-row-tracking-mission-tracking-route-a input', input => (input as HTMLInputElement).checked), true);
+    await clickButton(editor, 'Edit');
+    await editor.locator(`${workspace} .editor-group-link`).filter({ hasText: 'Branch Mission' }).click();
+    await editor.click(`${workspace} .patch-edit-group:not([hidden]) .group-tracking-toggle:first-child input`);
+    await clickButton(editor, 'Save changes');
+    await editor.waitForSelector('gg-story [role=dialog]', { state: 'hidden' });
+    await editor.waitForSelector('[aria-label="Complete group: Branch Mission"]:checked:disabled');
+    await editor.waitForSelector('[aria-label="Route complete: Opera House"]:checked');
+    console.log('PASS opt-in group headers, independent completion, alternate routes, empty groups, saved progress and reversible tracking.');
+
+    const beforeLore = await repository.read('genshin');
+    const loreRows = [
+        { id: 'lore-video', groupId: 'lore-media', content: 'Lore video', contentUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', contentType: '', patch: '', notes: '' },
+        { id: 'lore-wiki', groupId: 'lore-media', content: 'Wiki book', contentUrl: 'https://genshin-impact.fandom.com/wiki/Books', contentType: '', patch: '', notes: '', thumbnailUrl: image.url },
+        { id: 'lore-plain', groupId: 'lore-media', content: 'Plain wiki', contentUrl: 'https://genshin-impact.wiki.gg/wiki/Books', contentType: '', patch: '', notes: '' },
+        { id: 'lore-guide-source', groupId: 'lore-media', content: 'Guide reference', contentUrl: 'https://game8.co/games/Endfield', contentType: '', patch: '', notes: '' },
+        { id: 'lore-other-source', groupId: 'lore-media', content: 'Other reference', contentUrl: 'https://an-unfamiliar-source.example/reference', contentType: '', patch: '', notes: '' },
+    ];
+    assert.equal((await update(editorToken, beforeLore.revision, [...beforeLore.entries,
+        { ...baseEntry, id: 'lore-region', kind: 'story-category', name: 'Lore regression' },
+        { ...baseEntry, id: 'lore-guide', kind: 'story', category: 'lore', storySection: 'lore-region', name: 'Lore references', lore: { ...emptyPatchOverview(), groups: [{ id: 'lore-media', title: 'Audiobooks' }], rows: loreRows } },
+    ])).status, 200);
+    await editor.route('https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg', route => route.fulfill({ status: 200, contentType: 'image/png', body: png }));
+    await editor.goto(origin + '/games/genshin/story?section=lore-region', { waitUntil: 'networkidle' });
+    const loreVideoSelector = '#story-row-lore-guide-lore-video';
+    await editor.waitForSelector(`${loreVideoSelector} img`);
+    assert.equal(await editor.getAttribute(`${loreVideoSelector} img`, 'src'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
+    assert.equal(await editor.getAttribute('#story-row-lore-guide-lore-wiki img', 'src'), image.url);
+    assert.equal((await editor.textContent('#story-row-lore-guide-lore-plain .patch-media-provider'))?.trim(), 'Wiki');
+    assert.equal(await editor.$('#story-row-lore-guide-lore-plain img'), null);
+    assert.equal((await editor.textContent('#story-row-lore-guide-lore-guide-source .patch-media-provider'))?.trim(), 'Game8');
+    assert.equal(await editor.$$eval('.patch-media-provider > span', icons => icons.every(icon => icon.getBoundingClientRect().width === 23 && icon.getBoundingClientRect().height === 18)), true);
+    assert.equal(await editor.$('.guide-section-heading .patch-media-provider'), null);
+    const loreImage = await editor.$(`${loreVideoSelector} img`);
+    const loreSave = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+    await editor.click(`${loreVideoSelector} input`);
+    assert.equal((await loreSave).status(), 200);
+    assert.equal(await loreImage!.evaluate(element => element.isConnected), true);
+    await editor.screenshot({ path: join(artifacts, 'lore-media-desktop.png'), fullPage: true });
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await editor.$eval('#story-template-lore-guide', element => element.scrollWidth <= element.clientWidth), true);
+    await editor.screenshot({ path: join(artifacts, 'lore-media-mobile.png'), fullPage: true });
+    await editor.setViewportSize({ width: 1440, height: 1000 });
+    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.waitForSelector(`${loreVideoSelector} input:checked`);
+    assert.equal(await editor.getAttribute('#story-row-lore-guide-lore-wiki img', 'src'), image.url);
+    console.log('PASS lore video thumbnails, wiki identifiers, optional saved images, stable completion and narrow-screen layout.');
 
     await editor.click('[popovertarget=profile-menu]');
     await Promise.all([
@@ -1374,6 +1675,9 @@ try {
     await expired.screenshot({ path: join(artifacts, 'expired-session-recovery.png') });
     await expiredContext.close();
     console.log('PASS invalid refresh token clears only SDK credentials and offers reauthentication without a retry loop or loss of local progress.');
+    for (const page of pages.filter(page => !page.isClosed())) {
+        assert.deepEqual(await page.$$eval('input[type=checkbox]', inputs => inputs.filter(input => !input.classList.contains('gg-checkbox') || getComputedStyle(input).width !== '20px').map(input => ({ classes: input.className, width: getComputedStyle(input).width, parent: input.parentElement?.className }))), [], 'All rendered checkboxes must use the shared directive and size on ' + new URL(page.url()).pathname);
+    }
     assert.deepEqual(runtimeErrors, []);
     assert.deepEqual(externalRequests, []);
     assert.ok((await readdir(join(assets, 'genshin-impact'))).length > 0);
@@ -1384,8 +1688,7 @@ try {
         console.error('Browser layout at failure:', await page.evaluate(() => ({
             path: location.pathname, scrollY, viewport: innerHeight,
             headerBottom: document.querySelector('.story-header-expanded')?.getBoundingClientRect().bottom,
-            toolbar: document.querySelector('.compact-story-toolbar')?.className,
-        })).catch(() => null));
+            toolbar: document.querySelector('.compact-story-toolbar')?.className })).catch(() => null));
     }
     await mkdir(artifacts, { recursive: true });
     for (const [index, page] of pages.entries()) {

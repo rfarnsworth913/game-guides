@@ -1,3 +1,15 @@
+import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
+import { reviewGear } from "./gear-review";
+import { syncAchievements } from './achievement-source';
+import { getAchievementSource } from '@lib/constants/achievement-sources.constants';
+import { downloadGearIcon } from "./gear-icons";
+import { videosOnlyReview } from "@common/quests/youtube-review-policy";
+import { STORY_PAGE_SOURCES } from "@lib/constants/story-page-sources.constants";
+import { reviewStorySource } from "./story-source-review";
+import { collectibleSources, reviewCollectibles } from "./collectible-review";
+import { readSource } from "./source-adapters";
+import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
+import { SourceArchive } from './source-archive';
 import { mkdir, open, readdir, readFile, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,20 +22,33 @@ import { GameSync, jsonSource } from "./game-sync";
 import type { DataFile } from "@lib/types";
 import type { GameReport } from "./types";
 import { writeRunReport } from "./run-report";
+import { reviewEndfieldVideos } from "./youtube-story-review";
 
-export type Options = { games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
+export type Options = { eventsOnly?: boolean; achievementsOnly?: boolean; skipGearIcons?: boolean; gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
 export function parseOptions (args: Array<string>): Options {
     const mode = process.env["PARSER_HEADLESS"] ?? "true";
     if (!["true", "false"].includes(mode)) {throw new Error("PARSER_HEADLESS must be true or false.");}
     const options: Options = { games: [], dryRun: false, months: 2, now: new Date(), report: resolve("tmp/parser-sync/report.json"), headless: mode === "true", browser: "chrome" };
     for (let index = 0; index < args.length; index++) {
         const [key, inline] = args[index].split("=", 2);
+        if (key === '--events-only') { options.eventsOnly = true; continue; }
+        if (key === '--achievements-only') { options.achievementsOnly = true; continue; }
+        if (key === "--gear-only") { options.gearOnly = true; continue; }
+        if (key === "--skip-gear-icons") { options.skipGearIcons = true; continue; }
+        if (key === "--story-sources-only") { options.storySourcesOnly = true; continue; }
+        if (key === "--collectibles-only") { options.collectiblesOnly = true; continue; }
+        if (key === "--initial-history") { options.initialHistory = true; options.videoMode = "full"; continue; }
+        if (key === "--full-history") { options.videoMode = "full"; continue; }
+        if (key === "--videos-only") { options.videosOnly = true; continue; }
         if (key === "--dry-run") { options.dryRun = true; continue; }
         if (key === "--headed") { options.headless = false; continue; }
         if (key === "--headless") { options.headless = true; continue; }
-        if (!["--game", "--months", "--at", "--report", "--browser"].includes(key)) { throw new Error(`Unknown option ${key}.`); }
+        if (!["--game", "--months", "--at", "--report", "--browser", "--capture-sources", "--replay-sources", "--video-source"].includes(key)) { throw new Error(`Unknown option ${key}.`); }
         const value = inline ?? args[++index];
         if (!value || value.startsWith("--")) { throw new Error(`Missing value for ${key}.`); }
+        if (key === "--video-source") { options.videoSource = value; }
+        if (key === "--capture-sources") {options.captureSources = resolve(value);}
+        if (key === "--replay-sources") {options.replaySources = resolve(value);}
         if (key === "--game") { options.games.push(...value.split(",")); }
         if (key === "--months") { options.months = Number(value); }
         if (key === "--at") { options.now = new Date(value); }
@@ -35,12 +60,19 @@ export function parseOptions (args: Array<string>): Options {
     }
     if (!Number.isFinite(options.now.getTime()) || !Number.isInteger(options.months) || options.months < 1 || options.months > 12) { throw new Error("Invalid --at date or --months (1–12)."); }
     for (const game of options.games) { if (!GAME_PROFILES.some(profile => profile.id === game)) { throw new Error(`Unsupported game ${game}; FFXIV is intentionally excluded.`); } }
+    if (options.videoSource && !YOUTUBE_STORY_SOURCES.some(source => source.id === options.videoSource)) { throw new Error("Unknown --video-source."); }
+    if (options.videoSource && options.games.length && !options.games.includes(YOUTUBE_STORY_SOURCES.find(source => source.id === options.videoSource)!.gameId)) {
+        throw new Error("--video-source does not belong to the selected game.");
+    }
+    if (options.captureSources && options.replaySources) {throw new Error('Choose capture or replay, not both.');}
+    if (options.replaySources && !options.dryRun) {throw new Error('Source replay requires --dry-run; archived data must not overwrite live game data.');}
+    if ([options.eventsOnly, options.achievementsOnly, options.gearOnly, options.collectiblesOnly, options.videosOnly, options.storySourcesOnly].filter(Boolean).length > 1) { throw new Error("Choose only one focused source mode."); }
     return options;
 }
 
 export async function runCli (args = process.argv.slice(2)): Promise<number> {
     const options = parseOptions(args);
-    const executablePath = process.env["PARSER_BROWSER_EXECUTABLE"] ?? (options.browser === "chrome" ? await puppeteer.executablePath() : globalThis.undefined);
+    const executablePath = options.replaySources ? globalThis.undefined : process.env["PARSER_BROWSER_EXECUTABLE"] ?? (options.browser === "chrome" ? await puppeteer.executablePath() : globalThis.undefined);
     const configFolder = fileURLToPath(new URL("../../config/", import.meta.url));
     const configs: Map<string, DataFile> = new Map();
     const errors: Array<string> = [];
@@ -56,7 +88,9 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             configs.set(id, config);
         } catch (error) { errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`); }
     }
-    const profiles = GAME_PROFILES.filter(profile => !options.games.length || options.games.includes(profile.id));
+    const collectibleRegistry = await collectibleSources();
+    const globalVideos = !options.games.length && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && YOUTUBE_STORY_SOURCES.some(source => source.gameId === "global" && (!options.videoSource || source.id === options.videoSource));
+    const profiles = [...GAME_PROFILES, ...(globalVideos ? [{ ...GAME_PROFILES[0], id: "global", name: "Various Games" }] : [])].filter(profile => (!options.games.length || options.games.includes(profile.id)) && (!options.achievementsOnly || !!getAchievementSource(profile.id)) && (!options.gearOnly || GEAR_SOURCES.some(source => source.gameId === profile.id)) && (!options.videosOnly || YOUTUBE_STORY_SOURCES.some(source => source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) && (!options.collectiblesOnly || collectibleRegistry.some(source => source.gameId === profile.id)) && (!options.storySourcesOnly || STORY_PAGE_SOURCES.some(source => source.gameId === profile.id)));
     await mkdir(dirname(options.report), { recursive: true });
     const lockPath = process.env["PARSER_LOCK_PATH"] ?? fileURLToPath(new URL("../../.weekly-sync.lock", import.meta.url));
     const lock = await open(lockPath, "wx").catch((error: NodeJS.ErrnoException) => {
@@ -65,6 +99,8 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
     });
     await lock.writeFile(JSON.stringify({ pid: process.pid, started: new Date().toISOString() }));
     const browser = new BrowserSource(options.headless, 45_000, {
+        navigationDelay: { min: 30_000, max: 60_000 },
+        paginationDelay: { min: 10_000, max: 15_000 },
         executablePath, diagnosticsDirectory: join(dirname(options.report), "browser-errors"),
         snapshotsDirectory: join(dirname(options.report), "source-pages"),
     });
@@ -78,6 +114,10 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             complete,
             months: options.months,
             dryRun: options.dryRun,
+            captureSources: options.captureSources,
+            replaySources: options.replaySources,
+            eventsOnly: !!options.eventsOnly,
+            skipGearIcons: !!options.skipGearIcons,
             headless: options.headless,
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
             success: complete && success,
@@ -93,11 +133,120 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
         for (const profile of profiles) {
             if (interrupted) { break; }
             const config = configs.get(profile.id);
-            if (!config?.sourceList.some(source => source.id === "Version")) { errors.push(`${profile.name}: a Version source is required.`); continue; }
+            if (profile.id !== "global" && !config?.sourceList.some(source => source.id === "Version")) { errors.push(`${profile.name}: a Version source is required.`); continue; }
             let service: DataService | undefined;
             try {
                 if (!options.dryRun) { service = new DataService(profile.id); await service.connect(); }
-                const report = await new GameSync(profile, config, { read: async url => browser.read(url), json: jsonSource, service }).run(options.now, options.months);
+                const live = {read: browser.read.bind(browser), json: jsonSource};
+                const archiveDirectory = options.captureSources ?? options.replaySources;
+                const sources = archiveDirectory ? new SourceArchive(archiveDirectory, profile.id, !!options.replaySources, live) : live;
+                const report: GameReport = profile.id === "global" || options.achievementsOnly || options.videosOnly || options.collectiblesOnly || options.storySourcesOnly || options.gearOnly
+                    ? { game: profile.id, name: profile.name, status: "ok", recurring: 0, dynamic: 0, sources: [], errors: [] }
+                    : await new GameSync(profile, config!, {read: sources.read, json: sources.json, service}).run(options.now, options.months);
+                if (options.achievementsOnly || options.gearOnly || options.collectiblesOnly || options.storySourcesOnly && STORY_PAGE_SOURCES.some(source => source.gameId === profile.id && source.updatePolicy === "released-patch")) {
+                    const versionSource = config!.sourceList.find(source => source.id === "Version")!;
+                    const parsed = await readSource(profile, versionSource, options.now, sources);
+                    if (parsed.version) { report.version = parsed.version; }
+                }
+                if (getAchievementSource(profile.id) && !options.eventsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
+                    try {
+                        if (!report.version) { throw new Error('No confirmed released patch available for achievements.'); }
+                        const outcome = await syncAchievements(profile.id, report.version, options.now, {read:sources.read,
+                            ...(service ? {previous:()=>service!.achievementPatchKey(),save:(categories,patchKey)=>service!.importAchievementCategories(categories,patchKey)} : {}),
+                        });
+                        report.sources.push({id:`${profile.id}-achievements`,url:getAchievementSource(profile.id)!.url,status:'ok',count:outcome.achievements});
+                        await writeRunReport(join(dirname(options.report), `${profile.id}-achievements.json`), outcome);
+                    } catch (error) {
+                        report.status = 'failed';
+                        report.errors.push(`${profile.id}-achievements: ${error instanceof Error ? error.message : String(error)}`);
+                    }
+                }
+                if (profile.id !== "global" && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly) {
+                    for (const source of STORY_PAGE_SOURCES.filter(source => source.gameId === profile.id)) {
+                        try {
+                            const review = await reviewStorySource(source, options.now, { read: sources.read,
+                                ...(service ? { story: () => service!.storyForVideoReview(), previous: () => service!.previousStorySourceReview(source.id), save: review => service!.saveStorySourceReview(review) } : {}),
+                            }, report.version);
+                            (report.storySourceReviews ??= []).push(review);
+                            report.sources.push({ id: source.id, url: source.url, status: "ok", count: review.items.length });
+                            await writeRunReport(join(dirname(options.report), `${source.id}-review.json`), review);
+                        } catch (error) {
+                            report.status = "failed";
+                            report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
+                        }
+                    }
+                }
+                if (profile.id !== "global" && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.storySourcesOnly) {
+                    for (const source of collectibleRegistry.filter(source => source.gameId === profile.id)) {
+                        try {
+                            if (!report.version) { throw new Error("No confirmed released patch available."); }
+                            const outcome = await reviewCollectibles(source, report.version, options.now, {
+                                read: sources.read,
+                                ...(service ? { previous: () => service!.previousCollectibleReview(source.id), catalog: () => service!.collectiblesForReview(), save: review => service!.saveCollectibleReview(review) } : {}),
+                            });
+                            (report.collectibleReviews ??= []).push(outcome);
+                            report.sources.push({ id: source.id, url: source.url, status: "ok", count: outcome.review.items.length });
+                            await writeRunReport(join(dirname(options.report), `${source.id}-collectible-review.json`), outcome);
+                        } catch (error) {
+                            report.status = "failed";
+                            report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
+                        }
+                    }
+                }
+                if (!options.eventsOnly && !options.achievementsOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
+                    for (const source of GEAR_SOURCES.filter(source => source.gameId === profile.id)) {
+                        try {
+                            if (!report.version) { throw new Error("No confirmed released patch available for gear."); }
+                            const outcome = await reviewGear(source, report.version, options.now, {
+                                read: sources.read,
+                                ...(service ? { previous: () => service!.previousGearReview(source.id), catalog: () => service!.inventoryForGearReview(), save: review => service!.saveGearReview(review) } : {}),
+                                ...(!options.dryRun && !options.skipGearIcons ? { icon: (url, item) => downloadGearIcon(source, url, item) } : {}),
+                            });
+                            (report.gearReviews ??= []).push(outcome);
+                            report.sources.push({ id: source.id, url: source.url, status: "ok", count: outcome.review.items.length });
+                            await writeRunReport(join(dirname(options.report), `${source.id}-gear-review.json`), outcome);
+                        } catch (error) {
+                            report.status = "failed";
+                            report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
+                        }
+                    }
+                }
+                for (const videoSource of YOUTUBE_STORY_SOURCES.filter(source => !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) {
+                    if (interrupted) { break; }
+                    try {
+                        const savedReview = service ? await service.previousVideoReview(videoSource.url) : null;
+                        const previous = savedReview ? videosOnlyReview(savedReview) : null;
+                        if (options.initialHistory && previous?.fullHistoryScannedAt && previous.comparisonPerformed) {
+                            (report.videoReviews ??= []).push(previous);
+                            report.sources.push({ id: videoSource.description, url: videoSource.url, status: "ok", count: previous.videos.length });
+                            console.log(`SKIP ${videoSource.id}: successful initial history already saved.`);
+                            continue;
+                        }
+                        const videoReview = await reviewEndfieldVideos({ read: async (url, scan) => {
+                            const videoLive = { read: (target: string, capture?: import("./browser-source").SourceCapture) => browser.read(target, capture, scan), json: jsonSource };
+                            if (options.initialHistory && options.captureSources) {
+                                try {
+                                    const saved = await new SourceArchive(options.captureSources, profile.id, true, videoLive).read(url);
+                                    if (saved.youtubeListing?.mode === "full" && saved.youtubeListing.reachedEnd) {
+                                        console.log(`RESUME ${url}: complete listing capture reused.`);
+                                        return saved;
+                                    }
+                                } catch { /* An unfinished listing must be fetched normally. */ }
+                            }
+                            return archiveDirectory ? new SourceArchive(archiveDirectory, profile.id, !!options.replaySources, videoLive).read(url) : videoLive.read(url);
+                        },
+                            ...(service ? { story: () => service!.storyForVideoReview(), previous: () => service!.previousVideoReview(videoSource.url), save: review => service!.saveVideoReview(review) } : {}),
+                        }, options.now, options.videoMode ?? "incremental", videoSource);
+                        (report.videoReviews ??= []).push(videoReview);
+                        if (videoSource.id === "endfield-official") { report.videoReview = videoReview; }
+                        await writeRunReport(join(dirname(options.report), `${videoSource.id}-youtube-review.json`), videoReview);
+                        report.sources.push({ id: videoSource.description, url: videoReview.sourceUrl, status: "ok", count: videoReview.videos.length });
+                    } catch (error) {
+                        report.status = "failed";
+                        console.error(`FAILED ${videoSource.id}: ${error instanceof Error ? error.message : String(error)}`);
+                        report.errors.push(`${videoSource.id} comparison failed: ${error instanceof Error ? error.message : String(error)}`);
+                    }
+                }
                 reports.push(report);
                 console.log(`${report.status.toUpperCase()} ${profile.name}: ${report.recurring} recurring, ${report.dynamic} dynamic; version ${report.version?.title ?? "unavailable"}`);
             } catch (error) { errors.push(`${profile.name}: ${error instanceof Error ? error.message : String(error)}`); } finally {

@@ -1,9 +1,10 @@
+import { storyChecklistFixture } from '@common/testing/story-checklist-fixture';
 import { BehaviorSubject } from 'rxjs';
 import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { GameImagePicker } from "../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import { Story } from "./story";
 import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store";
 import { emptyPatchOverview } from "@common/quests/story-template";
@@ -87,15 +88,15 @@ describe('Story incomplete filter', () => {
         const root = (fixture.nativeElement as HTMLElement) as HTMLElement;
         expect(root.querySelector('.navigation-group-modal')?.getAttribute('aria-describedby')).toBe('story-navigation-description');
         expect(root.querySelector('#story-editor-title')?.textContent).toBe('Edit Navigation Group');
-        const banner = fixture.debugElement.query(By.css('.navigation-group-banner gg-game-image-picker')).componentInstance as GameImagePicker;
+        const banner = fixture.debugElement.query(By.css('.navigation-group-banner gg-image-selector')).componentInstance as ImageSelector;
         expect(banner.banner()).toBe(true);
-        expect(banner.selectionOnly()).toBe(true);
+        expect(banner.preset()).toBe('header-background');
         banner.value.set('/api/games/genshin/images/mondstadt-banner.webp');
         expect(component.editor?.sectionImageUrl).toBe('/api/games/genshin/images/mondstadt-banner.webp');
         expect(section.sectionImageUrl).toBeUndefined();
         expect(root.querySelector('.navigation-category-icon > span')?.textContent).toBe('Icon or Icon URL');
         expect(root.querySelector('.navigation-category-icon .compact-icon-button')).not.toBeNull();
-        const picker = fixture.debugElement.query(By.css('.navigation-category-icon gg-game-image-picker')).componentInstance as GameImagePicker;
+        const picker = fixture.debugElement.query(By.css('.navigation-category-icon gg-image-selector')).componentInstance as ImageSelector;
         expect(picker.compact()).toBe(true);
         expect(picker.value()).toBe('*');
         picker.pending.set({ name: 'mondstadt.webp', url: '/api/games/genshin/images/mondstadt.webp' });
@@ -223,6 +224,24 @@ describe('Story incomplete filter', () => {
         expect(fixture.componentInstance.expandedOutline()).toBe('');
         viewportHeight.mockRestore();
     });
+    it('retains the conversion notice and undo action when changing an existing section', () => {
+        const entry: Entry = { id: 'saved', game: 'genshin', kind: 'story', category: 'main-story', name: 'Existing quest', mainStory: emptyPatchOverview(),
+            notes: '', quantity: 0, target: 0, rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '' };
+        TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: WorkspaceStore, useValue: {
+            entries: signal([entry]), initialized: signal(true), loading: signal(false), saving: signal(false), error: signal(''),
+        } }] });
+        const fixture = TestBed.createComponent(Story);
+        fixture.componentRef.setInput('game', 'genshin'); fixture.detectChanges();
+        const component = fixture.componentInstance;
+        component.editMode.set(true); component.open('story', entry);
+        component.requestTemplate(component.editor!, 'patch-overview');
+        if (component.pendingConversion) {component.applyConversion();}
+        expect(component.editor!.category).toBe('patch-overview');
+        expect(component.conversionNotice).toContain('Template changed.');
+        expect(component.conversionUndo?.category).toBe('main-story');
+        component.undoTemplateConversion();
+        expect(component.editor!.category).toBe('main-story');
+    });
     it('shows a compact creation form and requires valid fields before creation', async () => {
         const section: Entry = { id: 'section', game: 'genshin', kind: 'story-category', name: 'Mondstadt',
             notes: '', quantity: 0, target: 0, rarity: 0, category: '', members: [], requirements: [],
@@ -245,6 +264,20 @@ describe('Story incomplete filter', () => {
         expect(modal.querySelector('h2')?.textContent).toContain('Create Subsection');
         expect([...modal.querySelectorAll('form label')].map((label) => label.firstChild?.textContent?.trim())).toEqual(['Content Template', 'Navigation Category', 'Section Title']);
         expect(modal.querySelector('gg-patch-overview')).toBeNull();
+        component.editor!.name = 'New character';
+        for (const topic of ['character-information', 'endgame-activity', 'patch-overview', 'world-quests', 'main-story']) {
+            component.requestTemplate(component.editor!, topic);
+            fixture.changeDetectorRef.markForCheck(); fixture.detectChanges();
+            expect(component.editor!.category).toBe(topic);
+            expect(component.editor!.name).toBe('New character');
+            expect(component.editor!.storySection).toBe(section.id);
+            expect(component.pendingConversion).toBeNull();
+            expect(component.conversionUndo).toBeNull();
+            expect(component.conversionNotice).toBe('');
+            expect(modal.querySelector('.template-conversion-notice, .template-conversion-review')).toBeNull();
+        }
+        component.editor!.name = '';
+        fixture.changeDetectorRef.markForCheck(); fixture.detectChanges();
         expect((modal.querySelector('button[type="submit"]') as HTMLButtonElement).disabled).toBe(true);
         component.editor!.name = '   ';
         await component.save();
@@ -606,4 +639,15 @@ describe('Story tab persistence', () => {
         fixture.detectChanges();
         expect(fixture.componentInstance.active()?.id).toBe('second');
     });
+    it('keeps completed parents visible in incomplete-only mode until independent checklists are finished', () => {
+        const { fixture } = setup([section('first')]);
+        const component = fixture.componentInstance;
+        const {entry,checklist}=storyChecklistFixture();
+        entry.storyRowCompletion={'earth-shrine':true};
+        component.incompleteOnly.set(true);
+        expect(component.showEntry(entry)).toBe(true);
+        for (const item of checklist.entries) {entry.storyRowCompletion[item.id]=true;}
+        expect(component.showEntry(entry)).toBe(false);
+    });
+
 });

@@ -1,4 +1,6 @@
-import type { CatalogEntry, LegacyCatalogEntry } from '@lib/types/workspace.type';
+import type { CatalogEntry, Entry, PlayerState } from '@lib/types/workspace.type';
+import { eventCatalogProjection, eventDateText } from './event-definition';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import { StoryAvailability } from '@lib/enums/story-tracking.enum';
 import { emptyPatchOverview } from '@common/quests/story-template';
@@ -7,38 +9,38 @@ import { applyPreservedFieldRemovals } from '@common/quests/story-preservation';
 export const eventNameKey = (name: string) => name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
 
 /** Return a detached editor/reading view of the single shared event definition. */
-export function eventStoryProfile(event: LegacyCatalogEntry): PatchOverview {
+export function eventStoryProfile(event: Omit<Entry, keyof PlayerState>): PatchOverview {
     const profile = structuredClone(event.eventStory ?? emptyPatchOverview());
     profile.summary = event.notes || profile.summary;
     profile.context = { ...profile.context,
-        ...(event.startDate ? { startDate: event.startDate } : {}),
-        ...(event.endDate ? { endDate: event.endDate } : {}) };
-    profile.context.availability ??= event.eventType === 'permanent' ? StoryAvailability.Permanent
-        : ['daily', 'weekly', 'weekly-linked', 'monthly', 'end-game'].includes(event.eventType ?? '') ? StoryAvailability.Recurring
-        : event.eventType ? StoryAvailability.Limited : globalThis.undefined;
+        ...(eventDateText(event.eventDefinition?.schedule.startDate) ? { startDate: eventDateText(event.eventDefinition?.schedule.startDate) } : {}),
+        ...(eventDateText(event.eventDefinition?.schedule.endDate) ? { endDate: eventDateText(event.eventDefinition?.schedule.endDate) } : {}) };
+    profile.context.availability ??= event.eventDefinition?.classification.availability === EventAvailability.Permanent ? StoryAvailability.Permanent
+        : event.eventDefinition && event.eventDefinition.schedule.recurrence !== EventRecurrence.None ? StoryAvailability.Recurring
+        : event.eventDefinition ? StoryAvailability.Limited : globalThis.undefined;
     return profile;
 }
 
-export function resolveEventReferences<T extends LegacyCatalogEntry>(entries: T[]): T[] {
+export function resolveEventReferences<T extends Omit<Entry, keyof PlayerState>>(entries: T[]): T[] {
     return entries.map(entry => {
         if (entry.kind !== 'story' || !entry.eventId) {return entry;}
         const event = entries.find(item => item.kind === 'events' && item.game === entry.game && item.id === entry.eventId);
         const profile = event ? applyPreservedFieldRemovals(entry, eventStoryProfile(event)) : null;
-        return event && profile ? { ...entry, name: entry.category === 'divider' ? entry.name : event.name, ...(['events', 'endgame-activity'].includes(entry.category) && !entry.storyContent ? { eventStory: profile } : { storyContent: profile }) } : entry;
+        return event && profile ? { ...entry, eventDefinition:event.eventDefinition, name: entry.category === 'divider' ? entry.name : event.name, ...(['events', 'endgame-activity'].includes(entry.category) && !entry.storyContent ? { eventStory: profile } : { storyContent: profile }) } : entry;
     });
 }
 
-export function editEventStory<T extends LegacyCatalogEntry>(event: T, draft: PatchOverview, name = event.name): T {
+export function editEventStory<T extends Omit<Entry, keyof PlayerState>>(event: T, draft: PatchOverview, name = event.name): T {
     const profile = structuredClone(draft);
     const notes = profile.summary ?? event.notes;
     delete profile.summary;
-    const startDate = profile.context?.startDate ?? event.startDate;
-    const endDate = profile.context?.endDate ?? event.endDate;
+    const startDate = profile.context?.startDate ?? eventDateText(event.eventDefinition?.schedule.startDate);
+    const endDate = profile.context?.endDate ?? eventDateText(event.eventDefinition?.schedule.endDate);
     // Dates live on the event; reference projections supply them to template views.
     if (profile.context) {delete profile.context.startDate; delete profile.context.endDate;}
+    if (!event.eventDefinition) { throw new Error(`Missing shared event definition for ${event.id}.`); }
     return { ...event, name: name.trim() || event.name, notes, eventStory: profile,
-        ...(startDate !== globalThis.undefined ? { startDate } : {}),
-        ...(endDate !== globalThis.undefined ? { endDate } : {}) };
+        eventDefinition: { ...event.eventDefinition, schedule: { ...event.eventDefinition.schedule, startDate: startDate || null, endDate: endDate || null } } };
 }
 
 /** Reject conflicting content instead of guessing or silently discarding an editor's work. */
@@ -66,7 +68,7 @@ function mergeProfiles(left: PatchOverview, right: PatchOverview, name: string):
 }
 
 /** Preserve placement IDs and row IDs so existing player progress remains valid. */
-export function migrateStoryEvents(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => crypto.randomUUID()) {
+export function linkStoryEvents(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => crypto.randomUUID()) {
     const result = structuredClone(entries);
     let created = 0, linked = 0;
     for (const story of result.filter(entry => entry.kind === 'story' && entry.category === 'events' && !entry.eventId && !entry.characterId)) {
@@ -79,16 +81,17 @@ export function migrateStoryEvents(entries: CatalogEntry[], makeId: (game: strin
         if (!event) {
             const id = makeId(story.game, name);
             if (result.some(entry => entry.id === id)) {throw new Error(`Event ID collision for ${name}.`);}
-            event = { id, game: story.game, kind: 'events', name, notes: '', category: '', rarity: 1, members: [], requirements: [], day: '',
-                order: result.filter(entry => entry.kind === 'events' && entry.game === story.game).length,
-                eventType: profile.context?.availability === StoryAvailability.Permanent ? 'permanent' : 'temporary' };
+            event = eventCatalogProjection({ id, name, url: profile.groups?.length === 1 ? profile.groups[0].contentUrl ?? '' : '', version: profile.patchVersion ?? '0', source: 'editor',
+                classification: { type: EventType.Activity, availability: profile.context?.availability === StoryAvailability.Permanent ? EventAvailability.Permanent : EventAvailability.Limited },
+                schedule: { startDate: profile.context?.startDate ?? null, endDate: profile.context?.endDate ?? null, recurrence: EventRecurrence.None } }, story.game,
+                result.filter(entry => entry.kind === 'events' && entry.game === story.game).length) as CatalogEntry;
             result.push(event); created++;
         }
         // Keep parser dates verbatim (including their time zones), and refuse incompatible periods.
         for (const field of ['startDate', 'endDate'] as const) {
             const value = profile.context?.[field];
-            if (value && event[field] && value.slice(0, 10) !== event[field]!.slice(0, 10)) {throw new Error(`Event ${name}: conflicting ${field}; select the correct event period.`);}
-            if (event[field] && profile.context) {Reflect.deleteProperty(profile.context, field);}
+            if (value && eventDateText(event.eventDefinition?.schedule[field]) && value.slice(0, 10) !== eventDateText(event.eventDefinition?.schedule[field])!.slice(0, 10)) {throw new Error(`Event ${name}: conflicting ${field}; select the correct event period.`);}
+            if (eventDateText(event.eventDefinition?.schedule[field]) && profile.context) {Reflect.deleteProperty(profile.context, field);}
         }
         const summary = profile.summary;
         delete profile.summary;

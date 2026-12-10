@@ -58,8 +58,8 @@ export async function dashboardRoutes(request: IncomingMessage, response: Server
                 } else {
                     const now = Date.now(), horizon = now + 32 * 86400000;
                     events.entries.push(...dashboardEntries(snapshot, player).filter(entry => entry.kind === 'events' &&
-                        (eventBoundary(entry.endDate, true, entry.eventSchedule)?.getTime() ?? Infinity) > now - 2 * 86400000 &&
-                        (eventBoundary(entry.startDate, false, entry.eventSchedule)?.getTime() ?? 0) < horizon));
+                        (eventBoundary(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) > now - 2 * 86400000 &&
+                        (eventBoundary(entry.eventDefinition?.schedule.startDate, false)?.getTime() ?? 0) < horizon));
                 }
             } catch {summary.errors.push({ gameId: game.gameId, message: `Could not load ${game.name}. Retry this widget.` });}
         }));

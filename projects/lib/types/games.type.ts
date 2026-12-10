@@ -1,3 +1,8 @@
+import type { GameFeature, GameVisibility } from "@lib/enums/games.enum";
+
+import type { AchievementCategory } from "./achievements.type";
+import type { CollectibleCategory } from "./collectibles.type";
+import type { Event } from "./events.type";
 import type { Version } from "./version.type";
 
 
@@ -11,16 +16,16 @@ export type GameDocument = {
     gameConfiguration: GameConfiguration;  // Configuration details for the game
 
     content: {
-        achievements?: Array<unknown>;
+        achievements?: Array<AchievementCategory>;
+        collectibles?: Array<CollectibleCategory>;
         characters?: Array<unknown>;
-        events?: Array<unknown>;
+        events?: Array<Event>;
         inventory?: Array<unknown>;
         plans?: Array<unknown>;
         story?: Array<unknown>;
         teams?: Array<unknown>;
     };
 };
-
 
 /**
  * Defines the detailed configuration options for a game
@@ -44,17 +49,11 @@ export type GameConfiguration = {
     visibility: GameVisibility;           // Visibility status of the game
 };
 
-
 export type GameFeatureConfig = {
     feature: GameFeature;                  // The feature this configuration applies to
     visibility: GameVisibility;            // Indicates if the feature is publicly accessible
+    alias?: string;                        // Optional alias for the feature
 };
-
-
-export type GameVisibility = "public" | "editors";
-
-export type GameFeature = "story" | "characters" | "teams" | "inventory" | "plans" | "events" | "farming" | "achievements";
-
 
 /**
  * Game configuration plus identity, for API responses and UI editing

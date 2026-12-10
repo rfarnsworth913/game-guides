@@ -77,7 +77,7 @@
                             <div class="data-choices">
                                 @for (item of items(); track item.id) {
                                     <label
-                                        ><input
+                                        ><input ggCheckbox
                                             type="checkbox"
                                             [checked]="source.materialIds.includes(item.id)"
                                             (change)="toggleMaterial(source, item.id)"
@@ -95,7 +95,7 @@
                         <div class="data-toolbar">
                             @for (day of weekdays; track day.id) {
                                 <label
-                                    ><input
+                                    ><input ggCheckbox
                                         type="checkbox"
                                         [checked]="source.days?.includes(day.id) ?? false"
                                         (change)="toggleDay(source, day.id)"
@@ -147,7 +147,7 @@
                 <button type="button" (click)="addServer()">+ Server schedule</button>
             } @else {
                 <label
-                    >Character<select [(ngModel)]="characterId">
+                    >Character<select ggSelect [(ngModel)]="characterId">
                         @for (character of characters(); track character.id) {
                             <option [value]="character.id">{{ character.name }}</option>
                         }
@@ -160,7 +160,7 @@
                 @for (recipe of recipes[characterId] ?? []; track $index) {
                     <section class="data-card">
                         <label
-                            >Upgrade type<select
+                            >Upgrade type<select ggSelect
                                 [(ngModel)]="recipe.kind"
                                 (ngModelChange)="changeKind(recipe)"
                             >
@@ -172,7 +172,7 @@
                         >
                         @if (recipe.kind === 'skill') {
                             <label
-                                >Skill<select [(ngModel)]="recipe.key">
+                                >Skill<select ggSelect [(ngModel)]="recipe.key">
                                     @for (skill of skills(); track skill.id) {
                                         <option [value]="skill.id">{{ skill.name }}</option>
                                     }
@@ -181,7 +181,7 @@
                         }
                         @if (recipe.kind === 'progression') {
                             <label
-                                >Progression track<select [(ngModel)]="recipe.key">
+                                >Progression track<select ggSelect [(ngModel)]="recipe.key">
                                     @for (track of tracks(); track track.id) {
                                         <option [value]="track.id">{{ track.label }}</option>
                                     }
@@ -201,7 +201,7 @@
                         @for (cost of recipe.materials; track $index) {
                             <div class="data-pair">
                                 <label
-                                    >Material<select [(ngModel)]="cost.item">
+                                    >Material<select ggSelect [(ngModel)]="cost.item">
                                         @for (item of items(); track item.id) {
                                             <option [value]="item.id">{{ item.name }}</option>
                                         }

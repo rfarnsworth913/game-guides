@@ -1,18 +1,29 @@
+
 // Shared reading surfaces for all story template compositions. Player progress is always green.
 gg-story {
     --guide-canvas: #0b0f16;
     --guide-card: #171d29;
     --guide-nested: #202938;
+    --guide-group-heading: color-mix(in srgb, var(--guide-nested) 88%, var(--guide-text));
+    --guide-subheading: color-mix(in srgb, var(--guide-nested) 65%, var(--guide-card));
     --guide-border: #303b4c;
     --guide-text: #f1f5f9;
     --guide-muted: #a9b7c9;
     --guide-complete: #46b78b;
     color: var(--guide-text);
+    :is(.patch-hero-copy, .patch-banner-release, .character-info-header, .world-quest-title, .endgame-header),
+    .story-section-header h3 {
+        text-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.85),
+            0 4px 16px rgba(0, 0, 0, 0.45);
+    }
     .story-overall-progress { --story-topic-accent: var(--guide-complete); }
     .story-overall-progress progress { accent-color: var(--guide-complete); }
     .story-overall-progress progress::-webkit-progress-value { background: var(--guide-complete); }
     .story-overall-progress progress::-moz-progress-bar { background: var(--guide-complete); }
     .guide-reading-view { display: grid; gap: 16px; }
+    .custom-group-icon { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; }
+    .custom-group-icon img { display: block; width: 24px; height: 24px; object-fit: contain; }
     .guide-content-section {
         border: 1px solid var(--guide-border);
         border-radius: 10px;
@@ -61,11 +72,10 @@ gg-story {
     .guide-row-tracking { margin: 0; display: inline-flex; padding-top: 2px; }
     .guide-content-row:has(> gg-patch-badge) { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; }
     .guide-content-row > gg-patch-badge { justify-self: end; align-self: start; }
-    .guide-row-tracking input { width: 18px; height: 18px; margin: 0; accent-color: var(--guide-complete); cursor: pointer; }
     .guide-row-body { flex: 1; min-width: 0; }
     .guide-row-title { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
     .guide-row-title a { color: var(--story-content-link); text-decoration: underline; text-underline-offset: 3px; }
-    .guide-row-done .guide-row-title > strong, .guide-row-done .guide-row-title > a { color: var(--guide-muted); }    .guide-row-heading { background: var(--guide-nested); border-inline-start: 2px solid var(--story-topic-accent); }
+    .guide-row-done .guide-row-title > strong, .guide-row-done .guide-row-title > a { color: var(--guide-muted); }    .guide-row-heading { background: var(--guide-subheading); border-inline-start: 2px solid var(--story-topic-accent); }
     .guide-row-details { margin-top: 8px; color: var(--guide-muted); font-size: 13px; }
     .guide-row-details summary { cursor: pointer; font-size: 12px; width: fit-content; }
     .guide-row-details[open] > summary { margin-bottom: 12px; }
@@ -99,10 +109,10 @@ gg-story {
         a { color: var(--story-content-link); }
         .guide-event-participation > :last-child { margin-bottom: 0; }
     }
-    .guide-world-quests, .primary-quest-reading {
+    .guide-world-quests, .primary-quest-reading, .guide-activity {
         .guide-section-heading h4 small { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; color: var(--guide-muted); }
         .guide-section-heading .guide-group-icon { width: 20px; height: 20px; flex-basis: 20px; }
-        .guide-secondary-heading { background: var(--guide-nested); border-inline-start: 0; border-top: 1px solid var(--guide-border); }
+        .guide-secondary-heading { background: var(--guide-subheading); border-inline-start: 0; border-top: 1px solid var(--guide-border); }
         .guide-secondary-heading h5 { margin: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
         .guide-linked-secondary-heading {
             display: flex; align-items: center; gap: 10px; padding-inline-end: 14px;
@@ -150,5 +160,5 @@ gg-story {
     }
 }
 :root.theme-light gg-story, [data-theme='light'] gg-story {
-    --guide-canvas: #f8fafc; --guide-card: #fff; --guide-nested: #eef2f7; --guide-border: #cbd5e1; --guide-text: #172033; --guide-muted: #475569;
+    --guide-canvas: #f8fafc; --guide-card: #fff; --guide-nested: #eef2f7; --guide-border: #cbd5e1; --guide-text: #172033; --guide-muted: #475569; --guide-complete: var(--color-success);
 }

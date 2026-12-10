@@ -1,3 +1,4 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
@@ -41,7 +42,7 @@ await test('library API authenticates owners, validates references, and never wr
  const metadata=await fetch(base+'/api/games/library');assert.equal(metadata.status,200);assert.equal(((await metadata.json()) as {games:{content?:unknown}[]}).games[0].content,globalThis.undefined);
 });
 await test('search ranks titles, genres, abbreviations and fuzzy matches while respecting access and feature fallbacks',()=>{
- const genshin={...defaultGameOverview('genshin'),genres:['Action RPG','Open World']},hsr=defaultGameOverview('hsr'),privateGame={...defaultGameOverview('secret'),visibility:'editors' as const};
+ const genshin={...defaultGameOverview('genshin'),genres:['Action RPG','Open World']},hsr=defaultGameOverview('hsr'),privateGame={...defaultGameOverview('secret'),visibility:GameVisibility.Editors as const};
  const library=emptyGameLibrary();assert.equal(searchGames([hsr,genshin,privateGame],'open world',library,false)[0].gameId,'genshin');assert.equal(searchGames([genshin,hsr],'hsr',library,false)[0].gameId,'hsr');assert.equal(searchGames([genshin,hsr],'gnshn',library,false)[0].gameId,'genshin');assert.equal(searchGames([privateGame],'secret',library,false).length,0);
- hsr.features={events:{feature:'events',visibility:'public'}};library.games=[{gameId:'hsr',isFavorite:false,isPinned:false,lastVisitedFeatureId:'events'}];assert.equal(gameDestination(hsr,'story',library,false),'/games/hsr/events');
+ hsr.features={events:{feature:GameFeature.Events,visibility:GameVisibility.Public}};library.games=[{gameId:'hsr',isFavorite:false,isPinned:false,lastVisitedFeatureId:'events'}];assert.equal(gameDestination(hsr,'story',library,false),'/games/hsr/events');
 });

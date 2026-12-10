@@ -36,7 +36,7 @@ export function dashboardGame(snapshot: GameSnapshot, player: Record<string, Pla
             ...storyLink(progress.resume), section: progress.section?.id, fragment: progress.fragment,
             name: progress.lastLocation || [progress.section?.name, progress.resume.name].filter(Boolean).join(' / '),
         } } : {}) };
-        result.activities = stories.filter(entry => entry.category === 'endgame-activity' && !entry.eventId && !entry.eventSchedule).map(storyLink).filter(item => item.total > 0);
+        result.activities = stories.filter(entry => entry.category === 'endgame-activity' && !entry.eventId && !entry.eventDefinition).map(storyLink).filter(item => item.total > 0);
         const versionKey = (value: string) => value.trim().replace(/(?:\.0)+$/u, '');
         const patch = stories.filter(entry => entry.category === 'patch-overview' && (!version || versionKey(entry.patchOverview?.patchVersion ?? '') === versionKey(version))).sort((a, b) => b.order - a.order)[0];
         if (patch) {result.patch = storyLink(patch);}

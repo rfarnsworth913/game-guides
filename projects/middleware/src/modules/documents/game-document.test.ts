@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { achievementFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { CatalogEntry } from "@lib/types/workspace.type";
@@ -22,11 +24,7 @@ const category: CatalogEntry = {
     requirements: [],
     order: 10,
     day: '',
-    icon: 'https://example.com/category.png',
-    reward: '20',
-    rewardIcon: 'gem',
-    description: 'Category description',
-    wikiUrl: 'https://example.com/category',
+    achievementCategory: { id:'category', name:'Exploration', icon:'https://example.com/category.png', rewards:[{name:'20'}], description:'Category description', url:'https://example.com/category' },
 };
 const achievement: CatalogEntry = {
     ...category,
@@ -34,21 +32,19 @@ const achievement: CatalogEntry = {
     kind: 'achievements',
     category: category.id,
     name: 'Discover a region',
-    notes: 'Legacy notes',
-    requirementText: 'Explore the region',
+    notes: '',
+    achievementCategory: globalThis.undefined,
+    achievement: {...achievementFixture('achievement', 'Discover a region'), requirements:['Explore the region'], url:'https://example.com/achievement'},
     order: 2,
 };
 
-await test('existing nested string orders migrate to integers without changing IDs or revision', () => {
-    const document = encodeEntries([category, achievement]);
-    document['achievements'][0].order = '10';
-    document['achievements'][0].achievements[0].order = '2';
-    const migrated = migrateDocument({ ...document, _schemaVersion: 2, _revision: 7 });
-    assert.equal(migrated['achievements'][0].order, 10);
-    assert.equal(migrated['achievements'][0].achievements[0].order, 2);
-    assert.equal(migrated['_revision'], 7);
-    assert.equal(migrated['achievements'][0].achievements[0]._id, achievement.id);
-    assert.equal(validCatalog([{ ...category, order: 1.5 }], 'genshin'), false);
+await test('canonical achievement arrays retain IDs and revision without conversion', () => {
+    const original=encodeEntries([category,achievement]).achievements;
+    const migrated=migrateDocument({achievements:original,_schemaVersion:2,_revision:7});
+    assert.deepEqual(migrated.achievements,original);
+    assert.equal(migrated._revision,7);
+    assert.equal(validCatalog([{...category,order:1.5}],'genshin'),false);
+    assert.throws(()=>migrateDocument({achievements:[{_id:'old',title:'Old',achievements:[]}]}),/Only current/);
 });
 
 await test('migration refuses orphaned achievements instead of silently losing them', () => {
@@ -62,86 +58,39 @@ await test('migration refuses orphaned achievements instead of silently losing t
     );
 });
 
-await test('parser events are exposed with dates and stable period IDs without duplicating or changing database records', () => {
-    const event = {
-        title: 'Challenge',
-        url: 'https://example.com/challenge',
-        eventType: 'temporary',
-        startDate: '2026-10-01',
-        endDate: '2026-10-31',
-        icon: 'icons/game/challenge.svg',
-        completed: true,
-    };
+await test('canonical event IDs and authored data survive catalog round trips without date/type mirrors', () => {
+    const event = eventFixture('Challenge', { startDate: '2026-10-01', endDate: '2026-10-31' }, { id: 'stable-event' });
     const document = { events: [event] };
     const [entry] = decodeEntries(document, 'genshin');
-    assert.equal(entry.name, event.title);
-    assert.equal(entry.wikiUrl, event.url);
-    assert.equal(entry.eventType, event.eventType);
-    assert.equal(entry.startDate, event.startDate);
-    assert.equal(entry.endDate, event.endDate);
-    assert.equal('completed' in entry, false);
+    assert.equal(entry.id, event.id);
+    assert.deepEqual(entry.eventDefinition, event);
+    assert.equal('eventType' in entry, false);
+    assert.equal('startDate' in entry, false);
     assert.equal(validCatalog([entry], 'genshin'), true);
-    assert.equal(decodeEntries(document, 'genshin')[0].id, entry.id);
-    assert.notEqual(decodeEntries(document, 'hsr')[0].id, entry.id);
-    assert.notEqual(
-        decodeEntries(
-            { events: [{ ...event, startDate: '2026-11-01', endDate: '2026-11-30' }] },
-            'genshin',
-        )[0].id,
-        entry.id,
-    );
-    const merged = mergeEntries(document, [entry, category, achievement]);
-    assert.deepEqual(merged['events'], [event]);
-    assert.equal(
-        decodeEntries(merged, 'genshin').filter((item) => item.kind === 'events').length,
-        1,
-    );
-    const reordered = decodeEntries(
-        { events: [{ ...event, title: 'Another event' }, event] },
-        'genshin',
-    );
-    assert.equal(reordered.find((item) => item.name === event.title)?.id, entry.id);
+    assert.deepEqual(mergeEntries(document, [entry]).events, [event]);
 });
 
 await test('nested achievement documents map to stable browser IDs, references, links and requirements', () => {
     const encoded = encodeEntries([category, achievement]);
-    assert.equal(encoded['achievements'][0]._id, category.id);
-    assert.equal(encoded['achievements'][0].order, 10);
+    assert.equal(encoded['achievements'][0].id, category.id);
+    assert.equal('order' in encoded['achievements'][0], false);
     const saved = encoded['achievements'][0].achievements[0];
-    assert.equal(saved._id, achievement.id);
-    assert.equal(saved.requirements, achievement.requirementText);
-    assert.equal(saved.url, achievement.wikiUrl);
-    assert.equal(saved.notes, achievement.notes);
+    assert.equal(saved.id, achievement.id);
+    assert.deepEqual(saved.requirements, ['Explore the region']);
+    assert.equal(saved.url, achievement.achievement!.url);
+    assert.equal('notes' in saved, false);
+    assert.equal(saved.version, '0');
     assert.ok(!('completed' in saved) && !('game' in saved) && !('category' in saved));
     const decoded = decodeEntries(encoded, 'genshin');
-    assert.deepEqual(decoded, [category, achievement]);
+    assert.deepEqual(encodeEntries(decoded), encoded);
+    assert.deepEqual(decoded.map(item=>item.id), [category.id,achievement.id]);
     assert.ok(validCatalog(decoded, 'genshin'));
 });
 
-await test('migration retains parser records, version and revision while removing parser progress defaults', () => {
-    const original = {
-        name: 'Genshin Impact',
-        version: { title: '6.0', releaseDate: '2026-01-01', url: 'https://example.com' },
-        events: [{ title: 'Parsed event', url: 'https://example.com/event', completed: false }],
-        catalog: {
-            revision: 5,
-            achievementCategories: [category],
-            achievements: [achievement],
-            events: [{ ...category, id: 'manual-event', kind: 'events' }],
-        },
-    };
-    const migrated = migrateDocument(original);
-    assert.equal(migrated['_revision'], 5);
-    assert.deepEqual(migrated['version'], original.version);
-    assert.deepEqual(migrated['events'][0], {
-        title: 'Parsed event',
-        url: 'https://example.com/event',
-    });
-    assert.equal(migrated['events'].length, 2);
-    assert.equal(migrated['achievements'][0].achievements[0]._id, achievement.id);
-    for (const field of GAME_ARRAYS) {assert.ok(Array.isArray(migrated[field]));}
-    const next = mergeEntries(migrated, []);
-    assert.deepEqual(next['events'], [migrated['events'][0]]);
-    assert.deepEqual(next['achievements'], []);
-    assert.ok(validCatalog(decodeEntries(migrated, 'genshin'), 'genshin'));
+await test('canonical migration retains events, version and revision', () => {
+    const event = eventFixture('Festival');
+    const migrated = migrateDocument({ events: [event], version: { title: '1.0' }, _revision: 4 });
+    assert.deepEqual(migrated.events, [event]);
+    assert.equal(migrated.version.title, '1.0');
+    assert.equal(migrated._revision, 4);
 });

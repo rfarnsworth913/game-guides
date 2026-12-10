@@ -1,10 +1,11 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { Component, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { WorkspaceStore } from '../../../../../core/state/workspace.store';
 import { ThemeService } from '../../../../../core/theme/theme.service';
 import { parseBackup } from '@common/workspace/workspace';
 
-@Component({ selector: 'gg-settings', imports: [FormsModule], templateUrl: './settings.html', styles: [':host { display: block; }'] })
+@Component({ selector: 'gg-settings', imports: [SelectDirective, FormsModule], templateUrl: './settings.html', styles: [':host { display: block; }'] })
 export class SettingsPage {
     readonly store = inject(WorkspaceStore);
     readonly theme = inject(ThemeService);

@@ -1,3 +1,4 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { Injector, runInInjectionContext, signal } from '@angular/core';
 import { AuthStore } from '../auth/auth.store';
 import { WorkspaceStore } from './workspace.store';
@@ -8,7 +9,7 @@ describe('Dynamic game registry in the workspace', () => {
     afterEach(() => vi.unstubAllGlobals());
 
     it('loads custom games and preserves guest progress through rename and visibility changes', async () => {
-        let overview = { ...defaultGameOverview('custom-rpg'), name: 'Custom RPG', features: { events: { feature: 'events', visibility: 'public' } } } as GameRegistration;
+        let overview = { ...defaultGameOverview('custom-rpg'), name: 'Custom RPG', features: { events: { feature: GameFeature.Events, visibility: GameVisibility.Public } } } as GameRegistration;
         const entries = [{ id: 'event', game: overview.gameId, kind: 'events', name: 'An event', category: '', notes: '', rarity: 1,
             order: 0, day: '', members: [], requirements: [] }];
         const values = new Map([['gg-player-v1', JSON.stringify({ version: 1, state: {
@@ -21,7 +22,7 @@ describe('Dynamic game registry in the workspace', () => {
             if (url === '/api/games/registry') {return new Response(JSON.stringify({ games: [overview] }));}
             if (url === '/api/games/custom-rpg' && init?.method === 'GET') {return new Response(JSON.stringify(snapshot()));}
             const body = JSON.parse(init?.body as string) as GameRegistration;
-            overview = { ...(init?.method === 'DELETE' ? { ...overview, visibility: 'editors' } : body), revision: overview.revision + 1 };
+            overview = { ...(init?.method === 'DELETE' ? { ...overview, visibility: GameVisibility.Editors } : body), revision: overview.revision + 1 };
             return new Response(JSON.stringify(overview));
         });
         vi.stubGlobal('fetch', fetcher);
@@ -35,7 +36,7 @@ describe('Dynamic game registry in the workspace', () => {
         expect(store.games()[0].visibility).toBe('editors');
         expect(store.entries()[0].completed).toBe(true);
         expect((await store.gameRegistry())[0].visibility).toBe('editors');
-        await store.saveGameOverview({ ...archived, visibility: 'public' });
+        await store.saveGameOverview({ ...archived, visibility: GameVisibility.Public });
         expect(store.games()[0].gameId).toBe('custom-rpg');
         expect(store.entries()[0].completed).toBe(true);
         expect(fetcher.mock.calls.some(([, init]) => init?.method === 'DELETE')).toBe(true);

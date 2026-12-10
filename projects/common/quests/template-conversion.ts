@@ -29,6 +29,7 @@ export function preservedTemplateFields(entry: Entry): (keyof PatchOverview)[] {
     if (!data) {return [];}
     if (entry.category === 'divider') {return (Object.keys(data) as (keyof PatchOverview)[]).filter(key => meaningful(data[key]));}
     const keys: (keyof PatchOverview)[] = entry.category === 'character-information' ? [] : ['characterName', 'damageType', 'damageTypeIcon', 'faction', 'factionIcon'];
+    if (entry.category !== 'endgame-activity') {keys.push('headerImageUrl', 'headerImageAlt', 'headerSourceName', 'headerSourceUrl');}
     if (entry.category !== 'patch-overview') {keys.push('versionImageUrl', 'patchTitle', 'releaseDate');}
     if (entry.category === 'endgame-activity') {
         if (data.context && [data.context.availability, data.context.startDate, data.context.endDate, data.context.trackingMode, data.context.cycleId, data.context.resetSchedule].some(meaningful)) {keys.push('context');}

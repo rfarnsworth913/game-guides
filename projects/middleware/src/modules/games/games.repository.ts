@@ -1,3 +1,8 @@
+import { GameVisibility } from '@lib/enums/games.enum';
+import { catalogEventScheduleIssues, eventCollectionIssues } from '@common/events/event-catalog-validation';
+import {validEventProgressAliases} from '@common/events/event-progress-migration';
+import {currentEventOccurrence} from '@common/events/event-occurrence';
+import {validEventDefinition} from '@common/events/event-definition';
 import { ApiError } from '../../core/errors/app-error';
 import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 import { BSON, Collection, Document } from 'mongodb';
@@ -10,7 +15,7 @@ import { characterDefinitionFits, validCharacterRules } from "@common/characters
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 import type { GameRegistration } from '@lib/types/games.type';
 import { defaultGameOverview, gameOverviewErrors, normalizeGameColor, validGameId, validGameOverview } from '@common/workspace/game-overview';
-import { configurationFields, documentConfiguration, flatGameDocument, GAME_CONTENT_FIELDS, hasStoredGameIdentity, storedGameId } from '../documents/game-configuration-document';
+import { gameContentPath, configurationFields, documentConfiguration, flatGameDocument, GAME_CONTENT_FIELDS, hasStoredGameIdentity, storedGameId } from '../documents/game-configuration-document';
 
 // Match parser source IDs exactly; the UI display name for HSR includes a colon.
 export const gameDocumentName = (id: string) =>
@@ -39,8 +44,6 @@ export class GameRepository {
         for await (const document of this.collection.find({
             $or: [
                 { _schemaVersion: { $nin: [2, 3] } },
-                { 'achievements.order': { $type: 'string' } },
-                { 'achievements.achievements.order': { $type: 'string' } },
                 { 'story.kind': 'story' },
             ],
         })) {
@@ -111,7 +114,18 @@ export class GameRepository {
         if (!document) {
             throw new ApiError(404, 'Game document not found.');
         }
-        return flatGameDocument(document);
+        const flat=flatGameDocument(document);
+        const events=flat['events'] as unknown[] | undefined;
+        if (Array.isArray(events)) {
+            const next=events.map(event=>validEventDefinition(event) ? currentEventOccurrence(event) : event);
+            if (JSON.stringify(events) !== JSON.stringify(next)) {
+                const result=await this.collection.updateOne({_id:document['_id'],_revision:document['_revision'],[gameContentPath(document,'events')]:events},
+                    {$set:{[gameContentPath(document,'events')]:next},$inc:{_revision:1}});
+                if (result.matchedCount !== 1) {throw new ApiError(409,'Events advanced to a new cycle during this request. Retry.');}
+                return {...flat,events:next,_revision:Number(document['_revision'] ?? 0)+1};
+            }
+        }
+        return flat;
     }
     private overview(id: string, document: Document): GameRegistration {
         return documentConfiguration(document, id);
@@ -155,7 +169,7 @@ export class GameRepository {
     /** Compatibility for old remove requests: restrict workspace access, never delete shared data. */
     async archive(id: string, revision: number): Promise<GameRegistration> {
         const document = await this.document(id);
-        return this.saveOverview({ ...this.overview(id, document), visibility: 'editors', revision });
+        return this.saveOverview({ ...this.overview(id, document), visibility: GameVisibility.Editors, revision });
     }
     async read(id: string): Promise<GameSnapshot> {
         const document = await this.document(id);
@@ -167,6 +181,7 @@ export class GameRepository {
             overview,
             revision: Number(document['_revision'] ?? 0),
             entries,
+            ...(validEventProgressAliases(document['_eventProgressAliases']) ? {eventProgressAliases:document['_eventProgressAliases']} : {}),
             ...(validCharacterRules(document['characterRules']) ? { characterRules: document['characterRules'] } : {}),
         };
     }
@@ -174,11 +189,13 @@ export class GameRepository {
         const document = await this.document(id);
         return Object.fromEntries(
             Object.entries(document).filter(
-                ([key]) => !['_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
+                ([key]) => !['_eventProgressAliases', '_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
             ),
         );
     }
     async write(id: string, entries: CatalogEntry[], revision: number, characterRules?: CharacterRules): Promise<GameSnapshot> {
+        const scheduleIssues = catalogEventScheduleIssues(entries);
+        if (scheduleIssues.length) { throw new ApiError(400, scheduleIssues.join(' ')); }
         entries = normalizeStory(entries);
         const document = await this.document(id);
         const overview = this.overview(id, document);
@@ -204,6 +221,12 @@ export class GameRepository {
             throw new ApiError(400, 'Progression profiles must belong to this game and reference its inventory materials.');
         }
         const merged = mergeEntries(document, entries);
+        const mergedEvents: unknown = merged.events;
+        if (Array.isArray(mergedEvents) && mergedEvents.some((event: unknown) => !!event && typeof event === 'object' && 'classification' in event)) {
+            if (!mergedEvents.every(validEventDefinition)) { throw new ApiError(400, 'Invalid event definition after applying editor changes.'); }
+            const issues = eventCollectionIssues(mergedEvents);
+            if (issues.length) { throw new ApiError(400, issues.join(' ')); }
+        }
         const fields = { ...(document['gameId'] ? { content: { ...document['content'] as Document, ...merged } } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
         this.checkSize({ ...document, ...fields });
         const result = await this.collection.updateOne(

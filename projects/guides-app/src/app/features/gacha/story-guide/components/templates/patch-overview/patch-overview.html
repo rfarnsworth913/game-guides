@@ -58,13 +58,18 @@
         <fieldset><legend>Activity Details</legend>
             <div class="patch-fields"><label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" /></label><label>Activity Type<input [ngModelOptions]="standalone" [(ngModel)]="editorContext().subtype" placeholder="e.g. Combat simulation" /></label><label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" /></label></div>
         </fieldset>
-        <fieldset><legend>Supporting Artwork</legend><gg-game-image-picker [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" /></fieldset>
+        <fieldset><legend>Header Background</legend><gg-image-selector preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+            [value]="data().headerImageUrl || ''" (valueChange)="data().headerImageUrl = $event"
+            [description]="data().headerImageAlt || ''" (descriptionChange)="data().headerImageAlt = $event"
+            [sourceName]="data().headerSourceName || ''" (sourceNameChange)="data().headerSourceName = $event"
+            [sourceUrl]="data().headerSourceUrl || ''" (sourceUrlChange)="data().headerSourceUrl = $event" /></fieldset>
+        <fieldset><legend>Supporting Artwork</legend><gg-image-selector preset="character-full-art" [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" /></fieldset>
     }
     @if (eventTemplate()) {
         <fieldset><legend>Event Details</legend>
-            <label>Shared Event<select [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
+            <label>Shared Event<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
                 <option value="" [disabled]="!!entry().eventId">Create an event from this section on save</option>
-                @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.startDate) { ({{ event.startDate | date: 'MMM d, y' }}) }</option> }
+                @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.eventDefinition?.schedule.startDate) { ({{ event.eventDefinition!.schedule.startDate | date: 'MMM d, y' }}) }</option> }
             </select></label>
             <p class="guide-help">Event details and content groups are shared with the event catalog. Guide order and player completion remain separate.</p>
             <div class="patch-fields">
@@ -76,12 +81,12 @@
     @if (entry().category === 'character-information') {
         <fieldset>
             <legend>Character Full Art</legend>
-            <label>Shared Character<select [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
+            <label>Shared Character<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
                 <option value="" [disabled]="!!entry().characterId">Create a character from this section on save</option>
                 @for (character of availableCharacters(); track character.id) { <option [value]="character.id">{{ character.name }}</option> }
             </select></label>
             <p class="guide-help">Character details and content groups are shared with the character catalog and planner. Changes here update that character everywhere; guide order and completion remain separate.</p>
-            <gg-game-image-picker [game]="entry().game" label="Character image" imagePurpose="fullArt" [(value)]="data().imageUrl" />
+            <gg-image-selector preset="character-full-art" [game]="entry().game" label="Character image" imagePurpose="fullArt" [(value)]="data().imageUrl" />
             <label>Character Name<input [ngModelOptions]="standalone" [(ngModel)]="data().characterName" /></label>
             <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
             <div class="patch-fields character-metadata-fields">
@@ -89,7 +94,7 @@
                     <label for="damage-type">Damage Type <small>Optional icon</small></label>
                     <div class="character-metadata-control">
                         <input id="damage-type" [ngModelOptions]="standalone" [(ngModel)]="data().damageType" placeholder="e.g. Physical" />
-                        <gg-game-image-picker [game]="entry().game" label="Damage Type Icon" [compact]="true"
+                        <gg-image-selector preset="attribute-icon" [game]="entry().game" label="Damage Type Icon" [compact]="true"
                             [value]="data().damageTypeIcon ?? ''" (valueChange)="data().damageTypeIcon = $event" />
                     </div>
                 </div>
@@ -97,7 +102,7 @@
                     <label for="character-faction">Faction <small>Optional icon</small></label>
                     <div class="character-metadata-control">
                         <input id="character-faction" [ngModelOptions]="standalone" [(ngModel)]="data().faction" placeholder="e.g. Rhodes Island" />
-                        <gg-game-image-picker [game]="entry().game" label="Faction Icon" [compact]="true"
+                        <gg-image-selector preset="faction-icon" [game]="entry().game" label="Faction Icon" [compact]="true"
                             [value]="data().factionIcon ?? ''" (valueChange)="data().factionIcon = $event" />
                     </div>
                 </div>
@@ -109,7 +114,7 @@
         <fieldset class="world-header-image-editor">
             <legend>Header Background</legend>
             <p class="guide-help">Optional background for the compact header.</p>
-            <gg-game-image-picker [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+            <gg-image-selector preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
                 [(value)]="data().imageUrl" [(description)]="data().imageAlt"
                 [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
         </fieldset>
@@ -117,7 +122,7 @@
     @if (!groupedTemplate() && !activity()) {
     <fieldset class="patch-image-editor">
         <legend>{{ storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner' }}</legend>
-        <gg-game-image-picker [game]="entry().game" label="Banner" [banner]="true"
+        <gg-image-selector preset="story-banner" [game]="entry().game" label="Banner" [banner]="true"
             [(value)]="data().imageUrl" [(description)]="data().imageAlt"
             [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl"
             [positionX]="data().imagePositionX ?? 50" (positionXChange)="data().imagePositionX = $event"
@@ -164,9 +169,57 @@
                     [ngModelOptions]="standalone" [ngModel]="group.mainQuest?.content ?? group.title" (ngModelChange)="isQuestGroup(group) ? setMainQuestTitle(group, $event) : group.title = $event" [placeholder]="isQuestGroup(group) ? 'e.g. Everwinter Without Mercy' : 'e.g. Related Cutscenes'" /></label>
                 <label class="group-default-patch">Default Patch<input [ngModelOptions]="standalone" [(ngModel)]="group.defaultPatch" placeholder="e.g. 1.1" [attr.list]="patchListId" /></label>
                 @if (entry().category === 'world-quests') {
-                    <label>Group Type<select [ngModelOptions]="standalone" [ngModel]="group.worldQuestMode || 'region'" (ngModelChange)="group.worldQuestMode = $event">
+                    <label>Group Type<select ggSelect [ngModelOptions]="standalone" [ngModel]="group.worldQuestMode || 'region'" (ngModelChange)="group.worldQuestMode = $event">
                         @for (type of worldGroupTypes; track type.id) { <option [value]="type.id">{{ type.label }}</option> }
                     </select></label>
+                }
+                <label class="group-icon-field">Group Icon<div class="group-icon-select"><select ggSelect aria-label="Group Icon" [ngModelOptions]="standalone" [ngModel]="group.icon || ''" (ngModelChange)="group.icon = $event"><option value="">Default</option>@if (group.icon && !groupIconPreset(group.icon)) { <option [attr.data-icon]="group.icon" [value]="group.icon">Current custom icon</option> }@for (icon of groupIconPresets; track icon.id) { <option [attr.data-icon-path]="icon.paths.join(' ')" [value]="'preset:' + icon.id">{{ icon.label }}</option> }</select></div></label>
+            </div>
+            <div class="group-header-tracking-settings">
+                <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.trackHeaderCompletion || false" (ngModelChange)="setHeaderTracking(group, $event)" />Track group header completion</label>
+                <p class="editor-settings-help">Optional. Turn off to restore the original group behavior; settings and completion history are retained.</p>
+                <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.routesEnabled || false" (ngModelChange)="setRoutesEnabled(group, $event)" />Organize objectives into routes</label>
+                @if (group.routesEnabled) {
+                    <div class="group-route-editor">
+                        <p class="editor-settings-help">Complete the required objectives in either route to progress. Objectives outside routes are shared requirements. Optional objectives still count toward total completion. Assign objectives in their row editor. Turning routes off retains assignments.</p>
+                        @for (route of group.routes; track route.id; let routeIndex = $index) {
+                            <div class="route-editor-item">
+                            <div class="route-editor-row">
+                                <label>Route {{ routeIndex + 1 }} Title<input [ngModelOptions]="standalone" [(ngModel)]="route.title" maxlength="300" required /></label>
+                                <label>Route Title Link<input type="url" [ngModelOptions]="standalone" [(ngModel)]="route.contentUrl" placeholder="https://... (optional)" /></label>
+                                <span>{{ route.objectiveIds.length }} objectives</span>
+                                <button type="button" [disabled]="routeIndex === 0" [attr.aria-label]="'Move route ' + route.title + ' up'" (click)="moveRoute(group, routeIndex, -1)">&#8593;</button>
+                                <button type="button" [disabled]="routeIndex === (group.routes?.length || 0) - 1" [attr.aria-label]="'Move route ' + route.title + ' down'" (click)="moveRoute(group, routeIndex, 1)">&#8595;</button>
+                                <button type="button" class="danger" [attr.aria-label]="'Remove route ' + route.title" (click)="removeRoute(group, route.id)">Remove</button>
+                            </div>
+                            <label class="group-tracking-toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [ngModel]="route.trackHeaderCompletion || false" (ngModelChange)="setRouteTracking(route, $event)" />Track route header completion</label>
+                            @if (route.trackHeaderCompletion && route.headerTask; as routeTask) {
+                                <div class="header-task-fields">
+                                    <label>Completion Behavior<select ggSelect [ngModelOptions]="standalone" [ngModel]="route.headerCompletion || 'manual'" (ngModelChange)="route.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
+                                    <gg-story-subtype-editor [context]="rowContext(routeTask)" />
+                                    <label>Header Patch<input [ngModelOptions]="standalone" [(ngModel)]="routeTask.patch" [attr.list]="patchListId" [placeholder]="group.defaultPatch || 'Optional version'" /></label>
+                                </div>
+                                <p class="editor-settings-help">Manual completion only changes this route header. Automatic completion follows the same required-row and alternative rules as a group header. Turn tracking off to restore the original derived route behavior; settings and history are retained.</p>
+                                <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="routeTask.notes" rows="2"></textarea></label>
+                                <gg-checklist-editor [row]="routeTask" />
+                                <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(routeTask)" [row]="true" [showSubtype]="false" [panels]="true" />
+                            }
+                            </div>
+                        }
+                        <button type="button" [disabled]="(group.routes?.length || 0) >= 26" (click)="addRoute(group)">+ Add Route</button>
+                    </div>
+                }
+                @if (group.trackHeaderCompletion && group.headerTask; as task) {
+                    <div class="header-task-fields">
+                        <label>Completion Behavior<select ggSelect [ngModelOptions]="standalone" [ngModel]="group.headerCompletion || 'manual'" (ngModelChange)="group.headerCompletion = $event"><option value="all-required">All required rows</option><option value="any-required">Any required row</option><option value="manual">Manual completion</option></select></label>
+                        <gg-story-subtype-editor [context]="rowContext(task)" />
+                        <label>Header Patch<input [ngModelOptions]="standalone" [(ngModel)]="task.patch" [attr.list]="patchListId" [placeholder]="group.defaultPatch || 'Optional version'" /></label>
+                    </div>
+                    <p class="editor-settings-help">Manual completion only changes the header. Automatic completion uses required rows and required alternatives; it does not add an extra item to totals. With routes enabled, finish one route and all shared required objectives.</p>
+                    <label>Header Content Link<input type="url" [ngModelOptions]="standalone" [(ngModel)]="task.contentUrl" placeholder="https://..." /></label>
+                    <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="task.notes" rows="2"></textarea></label>
+                    <gg-checklist-editor [row]="task" />
+                    <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(task)" [row]="true" [showSubtype]="false" [panels]="true" />
                 }
             </div>
             @if (eventTemplate() || (['character-information', 'side-stories'].includes(entry().category) && !isQuestGroup(group))) {
@@ -177,7 +230,7 @@
                 <p class="guide-help">Use secondary headings to group objectives. Default Patch only prefills new rows; each objective keeps its own release version.</p>
                 <details class="guide-context-editor guide-membership-editor">
                     <summary>Include existing objectives</summary>
-                    <label>Additional objectives from this guide<select multiple [ngModelOptions]="standalone" [ngModel]="group.objectiveIds || []" (ngModelChange)="group.objectiveIds = $event">
+                    <label>Additional objectives from this guide<select ggSelect multiple [ngModelOptions]="standalone" [ngModel]="group.objectiveIds || []" (ngModelChange)="group.objectiveIds = $event">
                         @for (objective of data().rows; track objective.id) {
                             @if ((!objective.rowType || objective.rowType === 'quest') && objective.groupId !== group.id) { <option [value]="objective.id">{{ objective.content }}</option> }
                         }
@@ -191,6 +244,7 @@
                     <details class="guide-context-editor">
                         <summary>{{ questEditorLabel() }} details</summary>
                         <gg-story-subtype-editor [context]="rowContext(mainQuest)" />
+                        <gg-checklist-editor [row]="mainQuest" />
                         <label>{{ questEditorLabel() }} Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="mainQuest.notes" rows="2"></textarea></label>
                         @if (mainQuest.notesRight !== undefined) { <label>Additional {{ questEditorLabel() }} Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="mainQuest.notesRight" rows="2"></textarea></label> }
                         <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(mainQuest)" [row]="true" [showSubtype]="false" [panels]="true" />
@@ -253,15 +307,27 @@
                             <gg-story-subtype-editor [context]="rowContext(row)" [worldQuest]="entry().category === 'world-quests'" />
                             <label>Patch<input [attr.name]="'patch-' + row.id" [attr.list]="patchListId" [ngModelOptions]="standalone" [(ngModel)]="row.patch" placeholder="e.g. 1.1" /></label>
                         </div>
+                        @if (rowGroupTracked(row)) {
+                            <label>Progression Role<select ggSelect [ngModelOptions]="standalone" [ngModel]="row.progressionRole || ''" (ngModelChange)="row.progressionRole = $event || undefined"><option value="">Default (existing behavior)</option><option value="optional">Optional</option><option value="required">Required</option><option value="alternative">Required alternative</option><option value="untracked">Untracked</option></select></label>
+                            @if (routeGroup(row)?.routesEnabled) {
+                                <label>Route<select ggSelect [ngModelOptions]="standalone" [ngModel]="assignedRoute(row)" (ngModelChange)="assignRoute(row, $event)"><option value="">Shared / outside routes</option>@for (route of routeGroup(row)?.routes; track route.id) { <option [value]="route.id">{{ route.title }}</option> }</select></label>
+                            }
+                            <p class="editor-settings-help">Required alternatives form one choice within this group. Optional rows count toward total completion, but do not block story progression. Untracked rows have no checkbox.</p>
+                        }
                         <label class="row-content-link">Content Link<div class="row-link-control"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 15 6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2m0-8 2-2a3 3 0 0 1 4 4l-2 2"/></svg><input type="url" [attr.name]="'link-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.contentUrl" placeholder="https://... (optional)" />@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" aria-label="Open content link"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg></a> }</div></label>
                         <div class="row-notes-fields">
-                            @if (eventTemplate()) { <label><input type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
+                                <details class="lore-row-image-editor"><summary>Optional thumbnail image</summary>
+                                    <p class="editor-settings-help">YouTube video links get a thumbnail automatically. Select an image for a wiki page, or to override a video thumbnail.</p>
+                                    <gg-image-selector preset="media-thumbnail" [game]="entry().game" label="Content Thumbnail" imagePurpose="thumbnail" [value]="row.thumbnailUrl || ''" (valueChange)="row.thumbnailUrl = $event" />
+                                </details>
+                            @if (eventTemplate()) { <label><input ggCheckbox type="checkbox" [ngModelOptions]="standalone" [(ngModel)]="row.optional" /> Optional objective (excluded from event completion)</label> }
                             <label>Notes (Markdown)<textarea [attr.name]="'notes-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notes" rows="2" (input)="resizeNotes($event)" placeholder="Optional notes"></textarea></label>
                             @if (row.notesRight !== undefined) {
                                 <label>Additional Notes (Markdown)<textarea [attr.name]="'notesRight-' + row.id" [ngModelOptions]="standalone" [(ngModel)]="row.notesRight" rows="2" (input)="resizeNotes($event)"></textarea></label>
                             }
                         </div>
                     }
+                    @if (!row.rowType || row.rowType === 'quest') { <gg-checklist-editor [row]="row" /> }
                     <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(row)" [row]="true" [showSubtype]="false" [panels]="true" [worldQuest]="entry().category === 'world-quests'" />
                     <div class="patch-row-actions">
                         @if (questGroup && row.groupId && (!row.rowType || row.rowType === 'quest')) { <button type="button" (click)="promoteMainQuest(row)">Use as {{ questEditorLabel() }}</button> }
@@ -284,7 +350,10 @@
     <div class="patch-overview-dashboard story-search-target" [attr.data-story-entry]="entry().id" [id]="'story-template-' + entry().id" tabindex="-1" [attr.data-story-topic]="entry().category" [class.patch-overview-layout]="entry().category === 'patch-overview'" [class.main-story-template]="storyBanner()" [class.world-quest-template]="groupedTemplate()" [class.endgame-activity]="activity()" [class.with-artwork]="activity() && imageUrl(data().imageUrl) && failedImage() !== imageUrl(data().imageUrl)">
         @if (activity()) {
             <div class="endgame-content">
-            <header class="endgame-header">
+            <header class="endgame-header" [class.has-background]="imageUrl(data().headerImageUrl || '') && failedHeaderImage() !== imageUrl(data().headerImageUrl || '')">
+                @if (imageUrl(data().headerImageUrl || ''); as background) { @if (failedHeaderImage() !== background) {
+                    <img class="endgame-header-background" [src]="background" [alt]="data().headerImageAlt || ''" loading="lazy" referrerpolicy="no-referrer" (error)="failedHeaderImage.set(background)" />
+                } }
                 <h3>{{ entry().name }}</h3><p class="endgame-type">{{ data().context?.subtype || 'End-Game Activity' }}</p>
                 @if (data().subtitle) { <p>{{ data().subtitle }}</p> }
                 @if (data().summary) { <div class="notes-markdown" [innerHTML]="data().summary | ggMarkdown"></div> }
@@ -295,8 +364,9 @@
                 @for (item of eventNotes(); track $index) { <p>{{ item.text }}</p> }
                 @for (target of eventRelated(); track target.id) { <p><a [href]="eventRelatedUrl(target)">{{ target.name }}</a></p> }
             </header>
+            @if (data().headerSourceName || data().headerSourceUrl) { <p class="patch-source">Source: @if (httpUrl(data().headerSourceUrl || ''); as source) { <a [href]="source" target="_blank" rel="noopener noreferrer">{{ data().headerSourceName || 'Image source' }}</a> } @else { {{ data().headerSourceName }} }</p> }
             @if (completionError()) { <p class="guide-completion-error" role="alert">{{ completionError() }}</p> }
-            <gg-story-content-list [entry]="entry()" [data]="data()" [disabled]="store.saving() || store.loading()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
+            <gg-story-content-list [entry]="readingEntry()" [data]="data()" [disabled]="store.loading()" [busy]="store.saving()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
             </div>
             @if (imageUrl(data().imageUrl); as artwork) { @if (failedImage() !== artwork) {
                 <figure class="endgame-art"><img [src]="artwork" [alt]="data().imageAlt" loading="lazy" referrerpolicy="no-referrer" (error)="failedImage.set(artwork)" />
@@ -437,7 +507,7 @@
             </section>
         }
         @if (completionError()) { <p class="guide-completion-error" role="alert">{{ completionError() }}</p> }
-        <gg-story-content-list [entry]="entry()" [data]="data()" [disabled]="store.saving() || store.loading()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
+        <gg-story-content-list [entry]="readingEntry()" [data]="data()" [disabled]="store.loading()" [busy]="store.saving()" [incompleteOnly]="incompleteOnly()" [relatedEntries]="relatedEntries()" (toggled)="toggle($event)" />
         }
     </div>
 }

@@ -1,3 +1,5 @@
+import { eventCategory } from '@common/events/event-definition';
+import { EventAvailability } from '@lib/enums/event-types.enum';
 import { Entry } from "../../../../core/state/workspace.store";
 
 import { eventBoundary } from '@common/events/event-dates';
@@ -26,8 +28,8 @@ export function eventRange(range: EventDateRange, now: Date): { start: Date; end
 }
 
 export function occursBetween(entry: Entry, from: Date, until: Date): boolean {
-    const start = eventDate(entry.startDate, false, entry.eventSchedule);
-    const end = eventDate(entry.endDate, true, entry.eventSchedule);
+    const start = eventDate(entry.eventDefinition?.schedule.startDate, false);
+    const end = eventDate(entry.eventDefinition?.schedule.endDate, true);
     if (!start && !end) {return false;}
     if (start && end && end <= start) {return false;}
     if (start && end) {return start < until && end > from;}
@@ -45,15 +47,15 @@ export function monthDays(month: Date): Date[] {
     return Array.from({ length: 42 }, (_, index) => new Date(first.getFullYear(), first.getMonth(), 1 - offset + index));
 }
 
-export function eventType(entry: Entry): string { return entry.eventType || entry.category || 'other'; }
-export function eventStatus(entry: Pick<Entry, 'startDate' | 'endDate' | 'eventType' | 'eventSchedule'>, now: number): 'Active' | 'Upcoming' | 'Ended' | 'Undated' {
-    const start = eventDate(entry.startDate, false, entry.eventSchedule)?.getTime();
-    const end = eventDate(entry.endDate, true, entry.eventSchedule)?.getTime();
-    if ((entry.startDate && start === globalThis.undefined) || (entry.endDate && end === globalThis.undefined) ||
+export function eventType(entry: Entry): string { return entry.eventDefinition ? eventCategory(entry.eventDefinition) : 'other'; }
+export function eventStatus(entry: Pick<Entry, 'eventDefinition'>, now: number): 'Active' | 'Upcoming' | 'Ended' | 'Undated' {
+    const start = eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime();
+    const end = eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime();
+    if ((entry.eventDefinition?.schedule.startDate && start === globalThis.undefined) || (entry.eventDefinition?.schedule.endDate && end === globalThis.undefined) ||
         (typeof start === 'number' && typeof end === 'number' && end <= start)) {return 'Undated';}
     if (typeof end === 'number' && now >= end) {return 'Ended';}
     if (typeof start === 'number' && now < start) {return 'Upcoming';}
-    return typeof start === 'number' || typeof end === 'number' || entry.eventType === 'permanent' ? 'Active' : 'Undated';
+    return typeof start === 'number' || typeof end === 'number' || entry.eventDefinition?.classification.availability === EventAvailability.Permanent ? 'Active' : 'Undated';
 }
 export function eventTypeLabel(type: string): string {
     const labels: Record<string, string> = { 'end-game': 'Endgame', tcg: 'TCG', temporary: 'Limited-time', 'weekly-linked': 'Weekly linked' };
@@ -61,8 +63,8 @@ export function eventTypeLabel(type: string): string {
 }
 
 export function eventTiming(entry: Entry, now: number): { label: string; urgent: boolean } {
-    const start = eventDate(entry.startDate, false, entry.eventSchedule)?.getTime();
-    const end = eventDate(entry.endDate, true, entry.eventSchedule)?.getTime();
+    const start = eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime();
+    const end = eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime();
     if (start && end && end <= start) {return { label: 'Dates unavailable', urgent: false };}
     if (end && now >= end) {return { label: 'Ended', urgent: false };}
     const upcoming = typeof start === 'number' && now < start;

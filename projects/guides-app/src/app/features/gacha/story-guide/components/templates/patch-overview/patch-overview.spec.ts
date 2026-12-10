@@ -3,9 +3,116 @@ import { PatchOverviewTemplate } from "./patch-overview";
 import { Entry, WorkspaceStore } from "../../../../../../core/state/workspace.store";
 import { emptyPatchOverview, trimPatchOverviewText, validPatchOverview } from "@common/quests/story-template";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
+import { signal } from '@angular/core';
 
 describe('Patch Overview grouped row editor', () => {
     afterEach(() => vi.unstubAllGlobals());
+    it('assigns and removes route memberships without deleting objectives or changing their IDs', () => {
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { entries: () => [], saving: () => false, loading: () => false } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'group', title: 'Mission' }], rows: [{ id: 'one', groupId: 'group', content: 'Objective', contentType: '', patch: '', notes: '' }] };
+        fixture.componentRef.setInput('entry', { id: 'draft', game: 'genshin', kind: 'story', category: 'main-story', name: 'Mission', storyContent: data });
+        fixture.componentRef.setInput('editing', true); fixture.detectChanges();
+        const component = fixture.componentInstance, group = component.data().groups![0], row = data.rows[0];
+        component.setRoutesEnabled(group, true); component.addRoute(group); component.addRoute(group);
+        expect(group.trackHeaderCompletion).toBe(true);
+        expect(group.headerCompletion).toBe('all-required');
+        const [first, second] = group.routes!;
+        component.setRouteTracking(first, true);
+        const routeTaskId = first.headerTask!.id;
+        first.headerTask!.notes = 'Keep route notes';
+        component.setRouteTracking(first, false); component.setRouteTracking(first, true);
+        expect(first.headerTask?.id).toBe(routeTaskId);
+        expect(first.headerTask?.notes).toBe('Keep route notes');
+        component.assignRoute(row, first.id);
+        component.assignRoute(row, second.id);
+        expect(first.objectiveIds).toEqual([]); expect(second.objectiveIds).toEqual(['one']);
+        component.setRoutesEnabled(group, false);
+        expect(component.assignedRoute(row)).toBe(second.id);
+        component.setRoutesEnabled(group, true); component.removeRoute(group, second.id);
+        expect(component.assignedRoute(row)).toBe('');
+        expect(data.rows[0]).toBe(row);
+        component.assignRoute(row, first.id); component.removeRow(row.id);
+        expect(first.objectiveIds).toEqual([]);
+        expect(validPatchOverview(component.data())).toBe(true);
+    });
+    it('opts into header tracking without changing rows and retains settings and stable task identity when turned off', () => {
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { entries: () => [], saving: () => false, loading: () => false } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'group', title: 'Mission' }], rows: [{ id: 'one', groupId: 'group', content: 'Route A', contentType: '', patch: '', notes: '' }] };
+        const entry: Entry = { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'Patch', patchOverview: data, notes: '', rarity: 1, members: [], requirements: [], order: 0, day: '', completed: false, quantity: 0, target: 0 };
+        fixture.componentRef.setInput('entry', entry); fixture.componentRef.setInput('editing', true); fixture.detectChanges();
+        const component = fixture.componentInstance;
+        const group = component.data().groups![0];
+        expect(group.trackHeaderCompletion).toBeUndefined();
+        component.setHeaderTracking(group, true);
+        const taskId = group.headerTask!.id;
+        group.headerTask!.notes = 'Retain this';
+        component.data().rows[0].progressionRole = 'alternative';
+        component.setHeaderTracking(group, false);
+        expect(group.headerTask?.id).toBe(taskId); expect(group.headerTask?.notes).toBe('Retain this');
+        expect(data.rows).toHaveLength(1);
+        component.setHeaderTracking(group, true);
+        expect(group.headerTask?.id).toBe(taskId);
+        expect(validPatchOverview(data)).toBe(true);
+    });
+    it.each([true, false])('keeps completion steady during a delayed save and rolls back only on failure (saved=%s)', async saved => {
+        const saving = signal(false);
+        let release!: () => void;
+        const request = new Promise<void>(resolve => {release = resolve;});
+        const save = vi.fn(async () => {saving.set(true); await request; saving.set(false); return saved;});
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving, loading: () => false, error: () => 'Save failed' } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'notes', title: 'Patch Notes' }], rows: [
+            { id: 'one', groupId: 'notes', content: 'First item', contentType: '', patch: '', notes: 'Keep these notes' },
+            { id: 'two', groupId: 'notes', content: 'Second item', contentType: '', patch: '', notes: '' },
+        ] };
+        const entry: Entry = { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'Patch', patchOverview: data,
+            notes: '', rarity: 1, members: [], requirements: [], order: 0, day: '', completed: false, quantity: 0, target: 0 };
+        fixture.componentRef.setInput('entry', entry); fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        const rows = [...root.querySelectorAll('.guide-content-row')];
+        const checks = [...root.querySelectorAll<HTMLInputElement>('.guide-row-tracking input')];
+        checks[0].click(); fixture.detectChanges();
+        expect(checks[0].checked).toBe(true);
+        expect(checks[1].checked).toBe(false);
+        expect(checks.every(check => check.disabled && check.getAttribute('aria-busy') === 'true')).toBe(true);
+        await fixture.componentInstance.toggle(data.rows[1]);
+        expect(save).toHaveBeenCalledTimes(1);
+        expect([...root.querySelectorAll('.guide-content-row')]).toEqual(rows);
+        if (saved) {fixture.componentRef.setInput('entry', { ...entry, storyRowCompletion: { one: true } });}
+        release(); await save.mock.results[0].value; await fixture.whenStable(); fixture.detectChanges();
+        expect(checks[0].checked).toBe(saved);
+        expect(checks.every(check => !check.disabled && !check.hasAttribute('aria-busy'))).toBe(true);
+        expect([...root.querySelectorAll('.guide-content-row')]).toEqual(rows);
+        expect(fixture.componentInstance.completionError()).toBe(saved ? '' : 'Save failed');
+    });
+    it('edits and clears the group icon inline without saving the parent draft', async () => {
+        const save = vi.fn();
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving: () => false, loading: () => false } }] });
+        const fixture = TestBed.createComponent(PatchOverviewTemplate);
+        const data = { ...emptyPatchOverview(), groups: [{ id: 'notes', title: 'Patch Notes', icon: '/api/games/genshin/images/notes.webp' }] };
+        fixture.componentRef.setInput('entry', { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'Patch', patchOverview: data });
+        fixture.componentRef.setInput('editing', true); fixture.detectChanges();
+        fixture.componentInstance.selectEditorPanel('notes'); fixture.detectChanges();
+        await fixture.whenStable(); fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        const select = root.querySelector<HTMLSelectElement>('select[aria-label="Group Icon"]')!;
+        const presets = [...select.options].filter(option => option.value.startsWith('preset:')).map(option => option.textContent!);
+        expect(presets).toEqual([...presets].sort((left, right) => left.localeCompare(right)));
+        expect(presets).toEqual(expect.arrayContaining(['Main Story', 'World Quests', 'Character Information', 'Patch Overview', 'Events', 'Collection Checklist']));
+        expect(presets).not.toContain('Aircraft');
+        expect(select.selectedOptions[0].textContent).toBe('Current custom icon');
+        expect(root.querySelector('.group-icon-select img')?.getAttribute('src')).toBe(data.groups[0].icon);
+        select.value = 'preset:clipboard'; select.dispatchEvent(new Event('change', { bubbles: true })); fixture.detectChanges();
+        expect(data.groups[0].icon).toBe('preset:clipboard');
+        expect(select.selectedOptions[0].textContent).toBe('Collection Checklist');
+        expect(root.querySelector('.group-icon-select svg path')?.getAttribute('d')).toContain('M9 5H6');
+        expect(validPatchOverview(data)).toBe(true);
+        select.value = ''; select.dispatchEvent(new Event('change', { bubbles: true })); fixture.detectChanges();
+        expect(data.groups[0].icon).toBe('');
+        expect(save).not.toHaveBeenCalled();
+    });
     it.each(['main-story', 'side-stories'])('allows regular cutscene groups within %s without creating or promoting a parent quest', category => {
         const save = vi.fn();
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving: () => false, loading: () => false } }] });

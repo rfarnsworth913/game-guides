@@ -1,3 +1,4 @@
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { storyImageUrl } from "@common/quests/story-template";
 
 @Component({
     selector: 'gg-teams',
-    imports: [FormsModule, RouterLink, DialogFocusDirective],
+    imports: [CheckboxDirective, FormsModule, RouterLink, DialogFocusDirective],
     templateUrl: "./teams.html",
     styleUrl: "./teams.scss",
 })

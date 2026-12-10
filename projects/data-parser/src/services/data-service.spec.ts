@@ -1,9 +1,12 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { achievementCategoryFixture, achievementFixture } from '@common/testing/achievement-fixture';
+import { GENSHIN_ACHIEVEMENT_SOURCE, HSR_ACHIEVEMENT_SOURCE } from '../sync/achievement-source';
+import { EventRecurrence } from '@lib/enums/event-types.enum';
 /* eslint-disable no-undefined */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as dotenv from "dotenv";
 import { type Document, MongoClient, ObjectId, type UpdateFilter } from "mongodb";
 
-import { EventType } from '@lib/enums';
 import type { Event, RootDocument, Version } from '@lib/types';
 import { DataService } from "./data-service";
 import { Logger } from "./logger";
@@ -13,8 +16,12 @@ const { mockConnect, mockClose, mockFindOne, mockInsertOne, mockUpdateOne, mockC
     const mockClose = vi.fn<() => Promise<void>>();
     const mockFindOne = vi.fn<(filter: { name: string } | { _gameId: string }) => Promise<RootDocument | null>>();
     const mockInsertOne = vi.fn<(document: RootDocument) => Promise<void>>();
-    const mockUpdateOne = vi.fn<(filter: { name: string } | { _gameId: string }, update: UpdateFilter<Document> | Array<Document>) => Promise<void>>();
-    const mockCollection = { findOne: mockFindOne, insertOne: mockInsertOne, updateOne: mockUpdateOne };
+    const mockUpdateOne = vi.fn<(filter: { name: string } | { _gameId: string }, update: UpdateFilter<Document> | Array<Document>) => Promise<{matchedCount:number}>>();
+    const mockCollection = { findOne: mockFindOne, insertOne: mockInsertOne, updateOne: mockUpdateOne,
+        createIndex: vi.fn(async () => "game_source_unique"),
+        indexes: vi.fn(async () => [{ name: "gameId_1", unique: true, key: { gameId: 1 } }]),
+        dropIndex: vi.fn(async () => true),
+    };
     const mockDb = { collection: vi.fn<(name: string) => typeof mockCollection>() };
     const mockMongoClient = { connect: mockConnect, close: mockClose, db: vi.fn<(name?: string) => typeof mockDb>() };
     return { mockConnect, mockClose, mockFindOne, mockInsertOne, mockUpdateOne, mockCollection, mockDb, mockMongoClient };
@@ -73,7 +80,7 @@ function expectAppend (topic: string, records: Array<Record<string, unknown>>): 
 
 /** Creates a complete event fixture with deterministic dates. */
 function createEvent (title: string, endDate = "2026-02-01T00:00:00Z"): Event {
-    return { title, startDate: "2026-01-01T00:00:00Z", endDate, url: `https://example.com/${title}`, eventType: EventType.Temporary };
+    return eventFixture(title, { startDate: "2026-01-01T00:00:00Z", endDate }, { url: `https://example.com/${title}` });
 }
 
 /** Creates a root fixture using the shared production type. */
@@ -85,6 +92,65 @@ describe("DataService manages database connections and stored game data", () => 
     let service: DataService;
     let originalEnv: NodeJS.ProcessEnv;
 
+    it('backs up achievement changes and stores the catalog and successful patch checkpoint together', async () => {
+        const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+        const document=createRoot({_revision:3,content:{achievements:[]}});
+        mockFindOne.mockResolvedValue(document);
+        const bound=new DataService('genshin');
+        await bound.importAchievementCategories(categories,'patch-7.2');
+        expect(mockDb.collection).toHaveBeenCalledWith('game-guides_achievement_import_backup');
+        expect(mockInsertOne).toHaveBeenCalledWith(expect.objectContaining({gameId:'genshin',revision:3,achievements:[]}));
+        expect(mockUpdateOne).toHaveBeenCalledWith({_id:document._id,_revision:3},{
+            $set:{'content.achievements':categories,_achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey:'patch-7.2',scannedAt:expect.any(String) as unknown}},$inc:{_revision:1},
+        });
+        mockFindOne.mockResolvedValue(createRoot({_achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey:'patch-7.2'}}));
+        expect(await bound.achievementPatchKey()).toBe('patch-7.2');
+        await expect(new DataService('endfield').importAchievementCategories(categories,'patch')).rejects.toThrow('Unsupported achievement');
+    });
+
+    it('stores Star Rail imports with an independent source checkpoint', async () => {
+        const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+        const document=createRoot({_revision:1,content:{achievements:[]}});
+        mockFindOne.mockResolvedValue(document);
+        const bound=new DataService('hsr');
+        await bound.importAchievementCategories(categories,'hsr-patch-4.7');
+        expect(mockUpdateOne).toHaveBeenCalledWith({_id:document._id,_revision:1},expect.objectContaining({
+            $set:expect.objectContaining({_achievementSourceCheckpoint:{sourceUrl:HSR_ACHIEVEMENT_SOURCE,patchKey:'hsr-patch-4.7',scannedAt:expect.any(String) as unknown}}) as unknown,
+        }));
+        mockFindOne.mockResolvedValue(createRoot({_achievementSourceCheckpoint:{sourceUrl:HSR_ACHIEVEMENT_SOURCE,patchKey:'hsr-patch-4.7'}}));
+        expect(await bound.achievementPatchKey()).toBe('hsr-patch-4.7');
+        expect(await new DataService('genshin').achievementPatchKey()).toBeNull();
+    });
+
+    it('does not advance an achievement checkpoint when validation or concurrent writes fail',async()=>{
+        const bound=new DataService('genshin');
+        mockFindOne.mockResolvedValue(createRoot({content:{achievements:[]}}));
+        await expect(bound.importAchievementCategories([{...achievementCategoryFixture(),name:''}],'patch')).rejects.toThrow('Invalid achievement');
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        mockUpdateOne.mockResolvedValue({matchedCount:0});
+        await expect(bound.importAchievementCategories([achievementCategoryFixture()],'patch')).rejects.toThrow('changed during import');
+        expect(mockUpdateOne).toHaveBeenCalledTimes(3);
+    });
+
+    it("reads collectible categories from nested content without changing the catalog", async () => {
+        const categories = [{ id: "audio", name: "Audio Logs", url: "https://example.com/audio", collectibles: [{ id: "record", name: "Recording", url: "https://example.com/record" }] }];
+        mockFindOne.mockResolvedValue(createRoot({ content: { collectibles: categories } }));
+        expect(await new DataService("endfield").collectiblesForReview()).toEqual(categories);
+        expect(mockFindOne).toHaveBeenCalledWith({ _gameId: "endfield" });
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+    });
+
+    it("saves collectible checkpoints independently per game and source", async () => {
+        const review = { sourceId: "audio", gameId: "endfield", sourceUrl: "https://example.com/audio", description: "Audio",
+            patchKey: "patch", version, scannedAt: "2026-12-03", comparedAt: "2026-12-03", category: { id: "audio", name: "Audio Logs", url: "https://example.com/audio" }, items: [] };
+        const bound = new DataService("endfield");
+        await bound.saveCollectibleReview(review);
+        expect(mockDb.collection).toHaveBeenCalledWith("game-guides_collectible_review");
+        expect(mockCollection.createIndex).toHaveBeenCalledWith({ gameId: 1, sourceId: 1 }, { unique: true });
+        expect(mockUpdateOne).toHaveBeenCalledWith({ gameId: "endfield", sourceId: "audio" }, { $set: review }, { upsert: true });
+        await expect(bound.saveCollectibleReview({ ...review, gameId: "genshin" })).rejects.toThrow("game mismatch");
+    });
+
     beforeEach(async () => {
         originalEnv = { ...process.env };
         process.env["DB_CONN_STRING"] = "mongodb://localhost:27017";
@@ -95,7 +161,7 @@ describe("DataService manages database connections and stored game data", () => 
         mockClose.mockReset().mockResolvedValue(undefined);
         mockFindOne.mockReset().mockResolvedValue(null);
         mockInsertOne.mockReset().mockResolvedValue(undefined);
-        mockUpdateOne.mockReset().mockResolvedValue(undefined);
+        mockUpdateOne.mockReset().mockResolvedValue({matchedCount:1});
         mockDb.collection.mockReset().mockReturnValue(mockCollection);
         mockMongoClient.db.mockReset().mockReturnValue(mockDb);
         service = new DataService();
@@ -115,7 +181,7 @@ describe("DataService manages database connections and stored game data", () => 
         await bound.updateVersion(parserName, version);
         expect(mockFindOne).toHaveBeenCalledWith({ _gameId: id });
         expect(mockFindOne).not.toHaveBeenCalledWith({ name: parserName });
-        expect(mockUpdateOne).toHaveBeenCalledWith({ _gameId: id }, expect.any(Array));
+        expect(mockUpdateOne).toHaveBeenCalledWith(expect.objectContaining({_id:expect.any(Object) as unknown}), expect.objectContaining({$set:expect.any(Object) as unknown}));
         expect(mockUpdateOne).toHaveBeenCalledWith({ _gameId: id }, { $set: { version }, $inc: { _revision: 1 } });
         expect(mockInsertOne).not.toHaveBeenCalled();
     });
@@ -125,6 +191,50 @@ describe("DataService manages database connections and stored game data", () => 
         await expect(bound.addRecords('Fate Grand Order', 'events', [createEvent('Daily task')])).rejects.toThrow('not registered');
         expect(mockInsertOne).not.toHaveBeenCalled();
         expect(mockUpdateOne).not.toHaveBeenCalled();
+    });
+
+    it("keeps video reviews per channel and replaces only the obsolete game-only unique index", async () => {
+        const bound = new DataService("endfield");
+        const sourceUrl = "https://www.youtube.com/@Adsik-Slake";
+        const review = { gameId: "endfield", sourceUrl, scannedAt: "2026-12-03", comparisonPerformed: true, coverage: "full-history" as const, videos: [] };
+        await bound.saveVideoReview(review);
+        expect(mockCollection.createIndex).toHaveBeenCalledWith({ gameId: 1, sourceUrl: 1 }, { unique: true, name: "game_source_unique" });
+        expect(mockCollection.dropIndex).toHaveBeenCalledWith("gameId_1");
+        expect(mockUpdateOne).toHaveBeenCalledWith({ gameId: "endfield", sourceUrl }, { $set: review }, { upsert: true });
+        await bound.previousVideoReview(sourceUrl);
+        expect(mockFindOne).toHaveBeenLastCalledWith({ gameId: "endfield", sourceUrl });
+        expect(mockInsertOne).not.toHaveBeenCalled();
+    });
+
+    it("compares only story and referenced shared definitions without mutating them", async () => {
+        const story = [{ characterId: "operator", eventId: "event", storyContent: { rows: [] } }];
+        const character = { id: "operator", characterInformation: { rows: [{ contentUrl: "https://youtu.be/abcdefghijk" }] } };
+        const event = { id: "event", contentUrl: "https://youtu.be/ABCDEFGHIJK" };
+        mockFindOne.mockResolvedValue(createRoot({ content: { story, characters: [character, { id: "unrelated" }], events: [event] } }));
+        const bound = new DataService("endfield");
+        expect(await bound.storyForVideoReview()).toEqual({ story, linked: [character, event] });
+        expect(mockFindOne).toHaveBeenCalledWith({ _gameId: "endfield" });
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        expect(mockInsertOne).not.toHaveBeenCalled();
+    });
+
+    it("compares a variety channel across nested, legacy and future games without catalog writes", async () => {
+        const documents = [
+            { _gameId: "endfield", content: { story: [{ contentUrl: "https://youtu.be/abcdefghijk", characterId: "operator" }], characters: [{ id: "operator", url: "https://youtu.be/ABCDEFGHIJK" }, { id: "unrelated" }] } },
+            { _gameId: "future-game", story: [{ contentUrl: "https://youtu.be/future12345" }] },
+        ];
+        const find = vi.fn(() => ({ toArray: async () => documents }));
+        Object.assign(mockCollection, { find });
+        const original = structuredClone(documents);
+        const result = await new DataService("global").storyForVideoReview();
+        expect(result).toEqual([
+            { story: documents[0].content!.story, linked: [documents[0].content!.characters[0]] },
+            { story: documents[1].story, linked: [] },
+        ]);
+        expect(find).toHaveBeenCalledWith({});
+        expect(documents).toEqual(original);
+        expect(mockUpdateOne).not.toHaveBeenCalled();
+        expect(mockInsertOne).not.toHaveBeenCalled();
     });
 
     describe("Database connections use configured settings and handle lifecycle failures", () => {
@@ -157,86 +267,20 @@ describe("DataService manages database connections and stored game data", () => 
 
     });
 
-    describe("Expired events are removed while retained events are preserved", () => {
-        it("removes expired events, preserves order, and evaluates each event once", async () => {
-            expect.hasAssertions();
-            const expired = { ...createEvent("Expired", "2026-01-15T00:00:00Z"), eventType: EventType.Weekly };
-            const active = { ...createEvent("Active"), eventType: EventType.Daily };
-            const later = { ...createEvent("Later", "2026-03-01T00:00:00Z"), eventType: EventType.Monthly };
-            const events = [active, expired, later];
-            mockFindOne.mockResolvedValueOnce(createRoot({ events }));
-            const cutoff = new Date("2026-01-20T00:00:00Z");
-            const predicate = vi.fn((event: Event) => new Date(event.endDate as string) >= cutoff);
-            await service.cleanupExpiredItems(documentName, "events", predicate);
-            expect(mockDb.collection).toHaveBeenCalledWith("game-guides");
-            expect(mockFindOne).toHaveBeenCalledWith({ name: documentName });
-            expect(mockUpdateOne).toHaveBeenCalledTimes(1);
-            expect(mockUpdateOne).toHaveBeenCalledWith({ name: documentName }, {
-                $pull: { events: { kind: { $exists: false }, $or: [expect.objectContaining({ title: "Expired", eventType: EventType.Weekly }) as unknown] } }, $inc: { _revision: 1 },
-            });
-            expect(predicate).toHaveBeenCalledTimes(3);
-            expect(events).toStrictEqual([active, expired, later]);
-            expect(Logger.info).toHaveBeenCalledWith("Removed event: Expired");
-        });
-
-        it("removes all expired titles atomically", async () => {
-            expect.hasAssertions();
-            mockFindOne.mockResolvedValueOnce(createRoot({ events: [{ ...createEvent("Expired"), eventType: EventType.Weekly }] }));
-            await service.cleanupExpiredItems(documentName, "events", () => false);
-            expect(mockUpdateOne).toHaveBeenCalledWith({ name: documentName }, {
-                $pull: { events: { kind: { $exists: false }, $or: [expect.objectContaining({ title: "Expired", eventType: EventType.Weekly }) as unknown] } }, $inc: { _revision: 1 },
-            });
-        });
-
-        it.each([
-            ["all events retained", { events: [createEvent("Active")] }],
-            ["empty topic", { events: [] }],
-            ["missing topic", {}],
-            ["null topic", { events: null }],
-        ])("skips writes for %s", async (_label, fields) => {
-            expect.hasAssertions();
-            mockFindOne.mockResolvedValueOnce(createRoot(fields));
-            await expect(service.cleanupExpiredItems(documentName, "events", () => true)).resolves.toBeUndefined();
-            expect(mockUpdateOne).not.toHaveBeenCalled();
-        });
-
-    });
-
-    it('retains expired non-repeating events and only removes the expired repeating period', async () => {
-        const historical = createEvent('Same title');
-        const expired = { ...historical, eventType: EventType.Monthly };
-        const renewed = { ...expired, startDate: '2026-02-01', endDate: '2026-03-01' };
-        mockFindOne.mockResolvedValueOnce(createRoot({ events: [historical, expired, renewed] }));
-        await service.cleanupExpiredItems(documentName, 'events', event => event === renewed);
-        expect(mockUpdateOne).toHaveBeenCalledWith({ name: documentName }, {
-            $pull: { events: { kind: { $exists: false }, $or: [{ title: expired.title, eventType: EventType.Monthly, startDate: expired.startDate, endDate: expired.endDate }] } },
-            $inc: { _revision: 1 },
-        });
-    });
-
-    it.each([EventType.Temporary, EventType.Banner, EventType.Web, EventType.Permanent, EventType.BattlePass, EventType.TCG])('retains %s event history even if the expiration predicate rejects it', async eventType => {
-        mockFindOne.mockResolvedValueOnce(createRoot({ events: [{ ...createEvent('History'), eventType }] }));
-        await service.cleanupExpiredItems(documentName, 'events', () => false);
-        expect(mockUpdateOne).not.toHaveBeenCalled();
-    });
 
     describe("New records are added by title while existing records are preserved", () => {
-        it('imports later event periods while retaining history and deduplicating equivalent date formats', async () => {
-            expect.hasAssertions();
-            const old = createEvent('Festival', '2026-02-01T00:00:00Z');
-            const next = { ...old, startDate: '2026-02-01', endDate: '2026-03-01' };
-            mockFindOne.mockResolvedValueOnce(createRoot({ events: [old] }));
-            await service.addRecords(documentName, 'events', [
-                { ...old, startDate: new Date(old.startDate!), endDate: new Date(old.endDate!) }, next, next,
-            ]);
-            expectAppend('events', [next]);
+        it('rejects invalid incoming reset clocks without changing existing event records', async () => {
+            const source = eventFixture('Daily', { recurrence: EventRecurrence.Daily, resetClock: { hour: 25, minute: 0, second: 0, utcOffset: -300 } });
+            const existing = createEvent('Festival');
+            mockFindOne.mockResolvedValueOnce(createRoot({events:[existing]}));
+            await expect(service.addRecords(documentName, 'events', [source])).rejects.toThrow('Invalid parsed event definition');
+            expect(mockUpdateOne).not.toHaveBeenCalled();
         });
-
-        it('recognizes a canonical event name and period without creating a second parser record', async () => {
-            expect.hasAssertions();
-            const source = createEvent('Festival');
-            mockFindOne.mockResolvedValueOnce(createRoot({ events: [{ kind: 'events', id: 'shared-event', name: source.title, startDate: source.startDate, endDate: source.endDate }] }));
-            await service.addRecords(documentName, 'events', [source]);
+        it('recognizes canonical events without creating another parser record', async () => {
+            const source=createEvent('Festival');
+            const event=source;
+            mockFindOne.mockResolvedValueOnce(createRoot({events:[event]}));
+            await service.addRecords(documentName,'events',[source]);
             expect(mockUpdateOne).not.toHaveBeenCalled();
         });
         it("preserves existing records and appends only unseen titles in input order", async () => {
@@ -352,7 +396,6 @@ describe("DataService manages database connections and stored game data", () => 
 
     describe("Database failures are logged and propagated to callers", () => {
         const operations = [
-            { name: "cleanupExpiredItems", run: async () => service.cleanupExpiredItems(documentName, "events", () => false) },
             { name: "addRecords", run: async () => service.addRecords(documentName, "events", [createEvent("New")]) },
             { name: "updateVersion", run: async () => service.updateVersion(documentName, version) },
         ];
@@ -367,7 +410,7 @@ describe("DataService manages database connections and stored game data", () => 
             expect(Logger.error).toHaveBeenCalledWith(expect.any(String), error);
         });
 
-        it.each(operations.slice(1))("$name propagates insertion errors without updating", async ({ run }) => {
+        it.each(operations)("$name propagates insertion errors without updating", async ({ run }) => {
             expect.hasAssertions();
             const error = new Error("Insert failed");
             mockInsertOne.mockRejectedValueOnce(error);
@@ -379,50 +422,19 @@ describe("DataService manages database connections and stored game data", () => 
         it.each(operations)("$name propagates update errors", async ({ run }) => {
             expect.hasAssertions();
             const error = new Error("Update failed");
-            mockFindOne.mockResolvedValueOnce(createRoot({ events: [{ ...createEvent("Expired"), eventType: EventType.Weekly }] }));
+            mockFindOne.mockResolvedValueOnce(createRoot({ events: [createEvent("Expired")] }));
+            if (run === operations[0].run) {mockFindOne.mockReset().mockResolvedValue(createRoot({events:[]}));}
             mockUpdateOne.mockRejectedValueOnce(error);
             await expect(run()).rejects.toBe(error);
             expect(Logger.error).toHaveBeenCalledWith(expect.any(String), error);
         });
     });
 
-    it("strips player state and deduplicates incoming parser records", async () => {
-        expect.hasAssertions();
-        mockFindOne.mockResolvedValueOnce(createRoot({ events: [] }));
-        await service.addRecords(documentName, "events", [
-            { title: "New", completed: false, quantity: 5, target: 10 },
-            { title: "New", completed: true, quantity: 6, target: 20 },
-        ]);
-        expectAppend("events", [{ title: "New" }]);
-    });
-
     it('appends into nested game content without writing legacy top-level arrays', async () => {
         mockFindOne.mockResolvedValueOnce(createRoot({ gameId: 'genshin', content: { events: [createEvent('Existing')] } }));
         await service.addRecords(documentName, 'events', [createEvent('Existing'), createEvent('New')]);
-        const update = mockUpdateOne.mock.calls[0][1] as Document[];
-        expect(update[0]['$set']).toHaveProperty('content.events');
-        expect(update[0]['$set']).not.toHaveProperty('events');
-        expect(JSON.stringify(update)).toContain('$content.events');
-        expect(JSON.stringify(update)).not.toContain('$events');
-    });
-
-    it('cleans recurring events from nested content without touching limited-time history', async () => {
-        mockFindOne.mockResolvedValueOnce(createRoot({ content: { events: [{ ...createEvent('Daily'), eventType: EventType.Daily }, createEvent('History')] } }));
-        await service.cleanupExpiredItems(documentName, 'events', () => false);
-        expect(mockUpdateOne.mock.calls[0][1]).toMatchObject({ $pull: { 'content.events': { $or: [{ title: 'Daily' }] } } });
-    });
-
-    it("removes expired parser events while preserving manually authored events", async () => {
-        expect.hasAssertions();
-        mockFindOne.mockResolvedValueOnce(createRoot({
-            events: [{ ...createEvent("Expired"), eventType: EventType.Weekly }, { kind: "events", name: "Manual", title: "Expired" }],
-        }));
-        const filter = vi.fn(() => false);
-        await service.cleanupExpiredItems(documentName, "events", filter);
-        expect(filter).toHaveBeenCalledTimes(1);
-        expect(mockUpdateOne).toHaveBeenCalledWith(
-            { name: documentName },
-            { $pull: { events: { kind: { $exists: false }, $or: [expect.objectContaining({ title: "Expired", eventType: EventType.Weekly }) as unknown] } }, $inc: { _revision: 1 } },
-        );
+        const update = mockUpdateOne.mock.calls[0][1] as Document;
+        expect(update['$set']).toHaveProperty('content.events');
+        expect(update['$set']).not.toHaveProperty('events');
     });
 });

@@ -1,15 +1,26 @@
+import { ACHIEVEMENT_TYPES, isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
+import { AchievementType } from '@lib/enums/achievements.enum';
+import { requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
+import { getAchievementRewardIcon } from '@common/achievements/achievement-rewards';
+import type { Achievement, AchievementCategory, AchievementReward } from '@lib/types/achievements.type';
+import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, HostListener, inject, input, signal } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DialogFocusDirective } from "../../../../../shared/directives/dialog-focus/dialog-focus";
 import { Entry, WorkspaceStore } from "../../../../../core/state/workspace.store";
 
 @Component({
     selector: 'gg-achievements',
-    imports: [FormsModule, DialogFocusDirective, NgTemplateOutlet],
+    providers: [ImageUploadScope],
+    imports: [ImageSelector, SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective],
     templateUrl: "./achievements.html",
+    styleUrl: './achievements.scss',
 })
 export class Achievements {
+    readonly imageUploads = inject(ImageUploadScope);
     readonly canEdit = computed(() => this.store.canEdit?.() ?? true);
     readonly game = input.required<string>();
     readonly store = inject(WorkspaceStore);
@@ -39,19 +50,38 @@ export class Achievements {
     }
     filteredAchievements(category: Entry): Entry[] {
         const query = this.search().trim().toLocaleLowerCase();
-        return this.achievements(category.id).filter((achievement) =>
-            [
-                category.name,
-                achievement.name,
-                achievement.description,
-                achievement.requirementText,
-                achievement.reward,
-            ].some((value) => value?.toLocaleLowerCase().includes(query)),
-        );
+        return this.achievements(category.id).filter(achievement => {
+            const data = this.definition(achievement);
+            if (this.isHidden(achievement)) {return !query;}
+            return [category.name, data.name, data.description, ...data.requirements, ...(data.rewards ?? []).map(reward => reward.name)]
+                .some(value => value.toLocaleLowerCase().includes(query));
+        });
     }
+    readonly achievementTypes = ACHIEVEMENT_TYPES;
+    readonly definition = requireAchievementDefinition;
+    readonly categoryDefinition = requireAchievementCategoryDefinition;
+    isHidden(entry: Entry): boolean { return this.definition(entry).hidden && !entry.completed && !this.canEdit(); }
+    displayName(entry: Entry): string { return this.isHidden(entry) ? 'Hidden achievement' : entry.name; }
+    get editorDefinition(): Achievement | Omit<AchievementCategory, 'achievements'> | null { return this.editor?.achievement ?? this.editor?.achievementCategory ?? null; }
+    get editorAchievement(): Achievement | null { return this.editor?.achievement ?? null; }
+    rewardText(rewards?: AchievementReward[]): string { return rewards?.map(reward => `${reward.amount === globalThis.undefined ? '' : reward.amount + ' \u00d7 '}${reward.name}`).join(', ') || 'Not specified'; }
+    rewardIconUrl(reward: AchievementReward): string | null {
+        const icon = getAchievementRewardIcon(this.game(), reward);
+        return icon?.startsWith('/api/games/') ? icon : this.wikiLink(icon);
+    }
+    addReward(): void { const data = this.editorDefinition; if (data) {(data.rewards ??= []).push({name:''});} }
+    removeReward(index: number): void { this.editorDefinition?.rewards?.splice(index, 1); }
+    setRequirements(value: string): void { if (this.editorAchievement) {this.editorAchievement.requirements = value.split(/\r?\n/).filter(line => line.trim());} }
+    addRequirement(): void { this.editorAchievement?.requirements.push(''); }
+    removeRequirement(index: number): void { this.editorAchievement?.requirements.splice(index, 1); }
+    readonly editorGameName = computed(() => this.store.games?.().find(game => game.gameId === this.game())?.name ?? this.game());
+    get editorCategoryName(): string { return this.categories().find(category => category.id === this.editor?.category)?.name ?? ''; }
+    get editingExisting(): boolean { return this.store.entries().some(entry => entry.id === this.editor?.id); }
+
     editor: Entry | null = null;
     deleting: Entry | null = null;
     error = '';
+    saving = false;
     readonly dragId = signal('');
     readonly dropId = signal('');
     readonly moveNotice = signal('');
@@ -197,12 +227,6 @@ export class Achievements {
                   game: this.game(),
                   kind: category ? 'achievements' : 'achievement-category',
                   name: '',
-                  icon: '☆',
-                  wikiUrl: '',
-                  reward: '',
-                  rewardIcon: '',
-                  description: '',
-                  requirementText: '',
                   category: category?.id ?? '',
                   completed: false,
                   notes: '',
@@ -220,23 +244,31 @@ export class Achievements {
                   members: [],
                   requirements: [],
               };
+        const draft = this.editor!;
+        if (!entry) {
+            const definition = {id:draft.id, name:'', description:'', url:''};
+            if (draft.kind === 'achievements') {draft.achievement = {...definition, requirements:[], hidden:false, type:AchievementType.Other, version:'0'};}
+            else {draft.achievementCategory = {...definition, icon:''};}
+        }
     }
+
     async save(): Promise<void> {
         const entry = this.editor;
-        if (!entry) {
+        if (!entry || this.saving || this.imageUploads.busy()) {
             return;
         }
-        entry.name = entry.name.trim();
-        entry.wikiUrl = entry.wikiUrl?.trim() ?? '';
-        entry.icon = entry.icon?.trim() || '☆';
-        if (!entry.name) {
-            this.error = 'Enter a title.';
-            return;
+        this.error = '';
+        const definition = this.editorDefinition!;
+        definition.name = definition.name.trim(); definition.url = definition.url.trim(); definition.description = definition.description.trim();
+        if (entry.achievement) {entry.achievement.version = entry.achievement.version.trim() || '0';}
+        for (const reward of definition.rewards ?? []) {
+            const icon = getAchievementRewardIcon(entry.game, reward);
+            if (icon) { reward.icon = icon; }
         }
-        if (entry.wikiUrl && !this.wikiLink(entry.wikiUrl)) {
-            this.error = 'Enter a complete HTTP or HTTPS wiki URL.';
-            return;
-        }
+        const valid = entry.achievement ? isValidAchievement(entry.achievement) : isValidAchievementCategory({...entry.achievementCategory, achievements:[]});
+        if (!valid) {this.error = 'Check the title, HTTP/HTTPS URL, requirements, type, version, and reward names/amounts.'; return;}
+        entry.name = definition.name;
+        entry.notes = '';
         if (
             entry.kind === 'achievements' &&
             !this.categories().some((c) => c.id === entry.category)
@@ -244,9 +276,15 @@ export class Achievements {
             this.error = 'Choose a category in this game.';
             return;
         }
-        if (await this.store.save(entry)) {
-            this.editor = null;
-        }
+        this.saving = true;
+        try {
+            await this.imageUploads.commit();
+            const personal = this.store.entries().find(item => item.id === entry.id && item.game === entry.game);
+            if (await this.store.save({ ...entry, completed: personal?.completed ?? false })) { this.editor = null; }
+            else { this.error = 'Could not save changes. Please try again.'; }
+        } catch (error) {
+            this.error = error instanceof Error ? error.message : 'Could not save changes. Please try again.';
+        } finally { this.saving = false; }
     }
     async toggle(entry: Entry, event: Event): Promise<void> {
         const checkbox = event.target as HTMLInputElement;

@@ -1,3 +1,5 @@
+import { GameFeature } from '@lib/enums/games.enum';
+import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WorkspaceStore } from '../../../../core/state/workspace.store';
@@ -14,7 +16,7 @@ import { DashboardTaskGroup } from './dashboard-task-group';
 import { DashboardLoading } from './dashboard-loading';
 
 /** Game-only presentation over the same scoped projections and completion transport as the home dashboard. */
-@Component({ selector: 'gg-game-dashboard', imports: [RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
+@Component({ selector: 'gg-game-dashboard', imports: [CheckboxDirective, RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
     templateUrl: './game-dashboard.html', styleUrl: './game-dashboard.scss' })
 export class GameDashboard {
     readonly game = input.required<GameRegistration>();
@@ -57,12 +59,12 @@ export class GameDashboard {
     readonly statistics = computed(() => {
         const summary = this.summary();
         return [
-            ...(this.supports('characters') ? [{ key: 'characters', label: 'Characters', value: String(summary?.characters?.owned ?? 0), detail: 'In your collection', feature: 'characters' }] : []),
-            ...(this.supports('plans') || this.supports('characters') ? [{ key: 'plans', label: 'Plans', value: String(summary?.planCount ?? 0), detail: 'Active goals', feature: this.supports('plans') ? 'plans' : 'characters' }] : []),
-            ...(this.supports('story') && summary?.story?.total ? [{ key: 'story', label: 'Story Progress', value: this.percent(summary.story), detail: `${summary.story.completed} / ${summary.story.total} items`, feature: 'story' }] : []),
+            ...(this.supports('characters') ? [{ key: 'characters', label: 'Characters', value: String(summary?.characters?.owned ?? 0), detail: 'In your collection', feature: GameFeature.Characters }] : []),
+            ...(this.supports('plans') || this.supports('characters') ? [{ key: 'plans', label: 'Plans', value: String(summary?.planCount ?? 0), detail: 'Active goals', feature: this.supports('plans') ? GameFeature.Plans : GameFeature.Characters }] : []),
+            ...(this.supports('story') && summary?.story?.total ? [{ key: 'story', label: 'Story Progress', value: this.percent(summary.story), detail: `${summary.story.completed} / ${summary.story.total} items`, feature: GameFeature.Story }] : []),
             ...(this.supports('events') ? [{ key: 'events', label: 'Active Events', value: String(this.timedEvents().filter(item => eventStatus(item, this.now()) === 'Active').length),
-                detail: `${this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Active' && this.end(item) - this.now() <= 3 * 86400000).length} ending soon`, feature: 'events' }] : []),
-            ...(this.supports('achievements') && summary?.achievements?.total ? [{ key: 'achievements', label: 'Achievements', value: this.percent(summary.achievements), detail: `${summary.achievements.completed} / ${summary.achievements.total} complete`, feature: 'achievements' }] : []),
+                detail: `${this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Active' && this.end(item) - this.now() <= 3 * 86400000).length} ending soon`, feature: GameFeature.Events }] : []),
+            ...(this.supports('achievements') && summary?.achievements?.total ? [{ key: 'achievements', label: 'Achievements', value: this.percent(summary.achievements), detail: `${summary.achievements.completed} / ${summary.achievements.total} complete`, feature: GameFeature.Achievements }] : []),
         ];
     });
     readonly icons: Record<string, string> = {
@@ -80,7 +82,7 @@ export class GameDashboard {
     supports(feature: string): boolean {return canAccessFeature(this.game(), feature, this.store.canEdit());}
     link(feature: string): string {return `/games/${this.game().gameId}/${feature}`;}
     query(item?: DashboardLink): Record<string, string> | null {return item?.section ? { section: item.section } : null;}
-    end(entry: Entry): number {return eventDate(entry.endDate, true, entry.eventSchedule)?.getTime() ?? Infinity;}
+    end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(progress: Progress): string {return `${Math.round(progress.completed / progress.total * 100)}%`;}

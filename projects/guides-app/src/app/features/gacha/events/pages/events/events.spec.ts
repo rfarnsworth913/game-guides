@@ -1,3 +1,8 @@
+import { balanceKey } from '../../utils/event-balance';
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
+import { By } from '@angular/platform-browser';
+import { SelectComponent } from '../../../../../shared/components/select/select';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { Events } from "./events";
@@ -6,10 +11,7 @@ import { eventDate, eventRange, eventStatus, eventTiming, monthDays, occursBetwe
 import { defaultGameOverview } from '@common/workspace/game-overview';
 import { emptyPatchOverview } from '@common/quests/story-template';
 
-const event: Entry = { id: 'event', game: 'genshin', kind: 'events', name: 'Snowball Fight',
-    notes: '', category: '', rarity: 1, members: [], requirements: [], completed: false,
-    order: 0, day: '', quantity: 0, target: 0, eventType: 'temporary',
-    startDate: '2026-10-29', endDate: '2026-11-02', wikiUrl: 'https://example.com/event' };
+const event: Entry = { id: 'event', game: 'genshin', kind: 'events', name: 'Snowball Fight', notes: '', category: '', rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '', quantity: 0, target: 0, wikiUrl: 'https://example.com/event', eventDefinition: eventFixture('Snowball Fight', { startDate: '2026-10-29', endDate: '2026-11-02', recurrence: 'none' as EventRecurrence }, { id: 'event', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
 
 describe('Event tracking', () => {
 
@@ -19,23 +21,47 @@ describe('Event tracking', () => {
         vi.stubGlobal('localStorage', {
             getItem: (key: string) => values.get(key) ?? null,
             setItem: (key: string, value: string) => values.set(key, value),
-            removeItem: (key: string) => values.delete(key),
-        });
+            removeItem: (key: string) => values.delete(key) });
     });
     afterEach(() => {vi.restoreAllMocks(); vi.unstubAllGlobals();});
     function setup() {
-        const entries = signal<Entry[]>([structuredClone(event), { ...event, id: 'daily', name: 'Daily Commissions', eventType: 'daily', startDate: '', endDate: '' }, { ...event, id: 'other-game', game: 'hsr' }]);
+        const entries = signal<Entry[]>([structuredClone(event), { ...event, id: 'daily', name: 'Daily Commissions', eventDefinition: eventFixture('Daily Commissions', { ...event.eventDefinition?.schedule, startDate: null, endDate: null, recurrence: 'daily' as EventRecurrence }, { id: 'daily', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }, { ...event, id: 'other-game', game: 'hsr' }]);
         const save = vi.fn(async (entry: Entry) => { entries.update(values => values.map(value => value.id === entry.id ? entry : value)); return true; });
         const store = { entries, save, auth: { user: signal<{ id: string } | null>(null) }, games: signal(['genshin', 'hsr'].map(id => defaultGameOverview(id))), canEdit: signal(false), saving: signal(false), loading: signal(false), initialized: signal(true), error: signal('Save failed') };
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: store }] });
         const fixture = TestBed.createComponent(Events);
         fixture.componentRef.setInput('game', 'genshin');
+        fixture.componentInstance.now.set(new Date(2026, 9, 29, 12).getTime());
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it('combines filters and scheduling in one expandable bar with status and preserves manual dates on reset', () => {
+        const { fixture, root } = setup();
+        const component = fixture.componentInstance;
+        const toggle = root.querySelector<HTMLButtonElement>('.events-filters-button')!;
+        const panel = root.querySelector<HTMLElement>('#events-controls')!;
+        expect(toggle.textContent).toContain('Filters & Scheduling');
+        expect(panel.hidden).toBe(true);
+        toggle.click(); fixture.detectChanges();
+        expect(panel.hidden).toBe(false); expect(toggle.getAttribute('aria-expanded')).toBe('true');
+        expect(panel.querySelector('[aria-label="Event filters"]')).not.toBeNull();
+        expect(panel.querySelector('[aria-label="Scheduling settings"]')).not.toBeNull();
+        component.period.set('today'); component.showExpired.set(true); component.showCompleted.set(false);
+        component.setBalance(true); component.setDailyLimit(4); component.setPreferWeekdays(true);
+        component.manualPins.set({ 'genshin/event': '2026-11-02' }); fixture.detectChanges();
+        expect(component.activeFilterCount()).toBe(3);
+        expect(root.querySelector('.events-filter-count')?.textContent).toBe('3');
+        expect(toggle.classList.contains('scheduling-enabled')).toBe(true);
+        root.querySelector<HTMLButtonElement>('.events-reset-scheduling')!.click(); fixture.detectChanges();
+        expect(component.balanceEnabled()).toBe(false); expect(component.maxPerDay()).toBe(0); expect(component.preferWeekdays()).toBe(false);
+        expect(component.manualPins()).toEqual({ 'genshin/event': '2026-11-02' });
+        expect(component.activeFilterCount()).toBe(3);
+        toggle.click(); fixture.detectChanges();
+        expect(panel.hidden).toBe(true); expect(component.settingsOpen()).toBe(false); expect(component.filtersOpen()).toBe(false);
+    });
     it('keeps completed undated events accessible in the backlog unless completed items are hidden', () => {
         const { fixture, store } = setup();
-        const undated = { ...event, id: 'undated', startDate: globalThis.undefined, endDate: globalThis.undefined, completed: true };
+        const undated = { ...event, id: 'undated', completed: true, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { id: 'undated', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
         store.entries.set([undated]); fixture.detectChanges();
         expect(fixture.componentInstance.backlog().map(entry => entry.id)).toContain('undated');
         fixture.componentInstance.showCompleted.set(false); fixture.detectChanges();
@@ -56,7 +82,8 @@ describe('Event tracking', () => {
         expect(restored.componentInstance.selectedGroups()).toEqual(['daily', 'temporary']);
         restored.componentInstance.selectedGroups.set([]); restored.detectChanges();
         restored.destroy();
-        const allGroups = TestBed.createComponent(Events); allGroups.detectChanges();
+        const allGroups = TestBed.createComponent(Events);
+        allGroups.componentInstance.now.set(new Date(2026, 9, 29, 12).getTime()); allGroups.detectChanges();
         expect(allGroups.componentInstance.selectedGroups()).toEqual([]);
         expect(allGroups.componentInstance.filtered()).toHaveLength(3);
     });
@@ -73,7 +100,8 @@ describe('Event tracking', () => {
         const component = fixture.componentInstance;
         component.selectedGame.set('hsr'); component.selectedGroups.set(['temporary']); component.status.set('active'); component.period.set('month');
         component.search.set('Snowball'); component.showCompleted.set(false); component.setBalance(true); component.filtersOpen.set(true);
-        component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3);
+        component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3); component.setPreferWeekdays(true);
+        expect(localStorage.getItem('gg-event-schedule-v1:guest')).toContain('"preferWeekdays":true');
         fixture.detectChanges(); fixture.destroy();
         const restored = TestBed.createComponent(Events); restored.detectChanges();
         const calendar = restored.componentInstance;
@@ -81,17 +109,17 @@ describe('Event tracking', () => {
         expect(calendar.status()).toBe('active'); expect(calendar.period()).toBe('month'); expect(calendar.search()).toBe('Snowball');
         expect(calendar.showCompleted()).toBe(false); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.filtersOpen()).toBe(true);
         expect(calendar.view()).toBe('calendar'); expect(calendar.month()).toEqual(new Date(2027, 1, 1)); expect(calendar.backlogSort()).toBe('completion');
-        expect(calendar.compact()).toBe(true); expect(calendar.maxPerDay()).toBe(3);
+        expect(calendar.compact()).toBe(true); expect(calendar.maxPerDay()).toBe(3); expect(calendar.preferWeekdays()).toBe(true);
         restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
         expect(calendar.search()).toBe(''); expect(calendar.view()).toBe('list');
         calendar.type.set('daily'); calendar.view.set('calendar'); restored.detectChanges();
         restored.componentRef.setInput('game', ''); restored.detectChanges();
         expect(calendar.search()).toBe('Snowball'); expect(calendar.selectedGame()).toBe('hsr');
         store.auth.user.set({ id: 'alice' }); restored.detectChanges();
-        expect(calendar.search()).toBe(''); expect(calendar.balanceEnabled()).toBe(false); expect(calendar.compact()).toBe(false);
+        expect(calendar.search()).toBe(''); expect(calendar.balanceEnabled()).toBe(false); expect(calendar.compact()).toBe(false); expect(calendar.preferWeekdays()).toBe(false);
         calendar.search.set('Alice only'); restored.detectChanges();
         store.auth.user.set(null); restored.detectChanges();
-        expect(calendar.search()).toBe('Snowball'); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.compact()).toBe(true);
+        expect(calendar.search()).toBe('Snowball'); expect(calendar.balanceEnabled()).toBe(true); expect(calendar.compact()).toBe(true); expect(calendar.preferWeekdays()).toBe(true);
         restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
         expect(calendar.type()).toBe('daily'); expect(calendar.view()).toBe('calendar');
     });
@@ -119,8 +147,9 @@ describe('Event tracking', () => {
     it('groups events by game and keeps completion in place while sorting availability and deadlines', async () => {
         const { fixture, store, root } = setup();
         const component = fixture.componentInstance;
+        component.showExpired.set(true);
         component.now.set(new Date(2026, 9, 29, 12).getTime());
-        const make = (id: string, startDate: string, endDate: string, completed = false): Entry => ({ ...event, id, name: id, startDate, endDate, completed });
+        const make = (id: string, startDate: string, endDate: string, completed = false): Entry => ({ ...event, id, name: id, completed, eventDefinition: eventFixture(id, { ...event.eventDefinition?.schedule, startDate: startDate || null, endDate: endDate || null }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
         store.entries.set([
             make('ended-old', '2026-10-01', '2026-10-10'), make('upcoming-later', '2026-11-10', '2026-11-20'),
             make('active-later', '2026-10-01', '2026-11-08'), make('unknown', '', ''), make('completed-ended', '2026-10-01', '2026-10-15', true),
@@ -150,7 +179,7 @@ describe('Event tracking', () => {
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.view.set('list'); component.now.set(new Date(2026, 9, 29, 12).getTime()); component.selectPeriod('today');
-        store.entries.set([event, { ...event, id: 'daily', name: 'Daily Training', game: 'hsr', eventType: 'daily', endDate: '2026-10-29' }]);
+        store.entries.set([event, { ...event, id: 'daily', name: 'Daily Training', game: 'hsr', eventDefinition: eventFixture('Daily Training', { ...event.eventDefinition?.schedule, endDate: '2026-10-29', recurrence: 'daily' as EventRecurrence }, { id: 'daily', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }]);
         fixture.detectChanges();
         expect(component.listGroups().map(group => group.id)).toEqual(['genshin', 'hsr']);
         expect(root.querySelector('.event-list-overview')?.textContent).toContain("Today's Items");
@@ -201,6 +230,7 @@ describe('Event tracking', () => {
     });
     it('protects partial progress on cancellation and failure and allows recording ended events', async () => {
         const { fixture, store, root } = setup();
+        fixture.componentInstance.showExpired.set(true);
         const row = { content: 'Objective', contentType: '', patch: '', notes: '' };
         const partial: Entry = { ...event, eventStory: { ...emptyPatchOverview(), rows: [{ ...row, id: 'one' }, { ...row, id: 'two' }, { ...row, id: 'bonus', optional: true }] }, storyRowCompletion: { one: true, bonus: true } };
         store.entries.set([partial]); fixture.componentInstance.now.set(new Date(2026, 11, 1).getTime()); fixture.detectChanges();
@@ -284,36 +314,31 @@ describe('Event tracking', () => {
         component.search.set(''); await component.toggle(event); component.showCompleted.set(false); fixture.detectChanges();
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(0);
     });
-    it('combines multiple global event groups and keeps the dropdown open until dismissed', () => {
+    it('combines multiple global event groups and keeps the shared dropdown open until dismissed', () => {
         const { fixture, root } = setup();
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
-        const picker = root.querySelector<HTMLDetailsElement>('details.event-type-filter')!;
-        const options = [...picker.querySelectorAll<HTMLLabelElement>('.dropdown-item')];
-        const input = (name: string) => options.find(option => option.textContent?.trim() === name)!.querySelector<HTMLInputElement>('input')!;
-        picker.open = true;
-        input('Daily').click(); fixture.detectChanges();
+        const picker = fixture.debugElement.queryAll(By.directive(SelectComponent)).map(node => node.componentInstance as SelectComponent<string>).find(select => select.ariaLabel() === 'Filter event groups')!;
+        picker.open(); fixture.detectChanges(); picker.clear(); fixture.detectChanges();
+        const choose = (value: string) => { picker.choose(picker.options().find(option => option.value === value)!); fixture.detectChanges(); };
+        choose('daily');
         expect(component.selectedGroups()).toEqual(['daily']);
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(0);
         expect(component.backlog().map(entry => entry.id)).toContain('daily');
-        expect(picker.open).toBe(true);
-        input('Limited-time').click(); fixture.detectChanges();
-        expect(component.selectedGroups()).toEqual(['daily', 'temporary']);
+        expect(picker.opened()).toBe(true);
+        choose('temporary');
+        expect(component.selectedGroups()).toEqual([]);
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(10);
         component.view.set('list'); component.selectedGame.set('hsr'); fixture.detectChanges();
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        input('Limited-time').click(); fixture.detectChanges();
-        expect(root.querySelectorAll('.event-row')).toHaveLength(0);
-        input('All groups').click(); fixture.detectChanges();
+        choose('temporary'); expect(root.querySelectorAll('.event-row')).toHaveLength(0);
+        picker.query.set(''); picker.selectShown(); fixture.detectChanges();
         expect(component.selectedGroups()).toEqual([]);
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        document.body.click();
-        expect(picker.open).toBe(false);
-        picker.open = true;
-        picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-        expect(picker.open).toBe(false);
-        expect(root.querySelector('.event-type-tabs')).toBeNull();
+        document.body.click(); expect(picker.opened()).toBe(false);
+        picker.open(); fixture.detectChanges(); picker.keydown(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(picker.opened()).toBe(false); expect(root.querySelector('.event-type-tabs')).toBeNull();
     });
     it('hides expired events or shows only active events in both views and responds as time advances', () => {
         const { fixture, store, root } = setup();
@@ -321,14 +346,15 @@ describe('Event tracking', () => {
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         store.entries.set([
             event,
-            { ...event, id: 'expired', startDate: '2026-10-27', endDate: '2026-10-28' },
-            { ...event, id: 'upcoming', startDate: '2026-11-03', endDate: '2026-11-08' },
-            { ...event, id: 'unknown', startDate: '', endDate: '' },
-            { ...event, id: 'permanent', startDate: '', endDate: '', eventType: 'permanent' },
+            { ...event, id: 'expired', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-10-27', endDate: '2026-10-28' }, { id: 'expired', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) },
+            { ...event, id: 'upcoming', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-11-03', endDate: '2026-11-08' }, { id: 'upcoming', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) },
+            { ...event, id: 'unknown', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { id: 'unknown', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) },
+            { ...event, id: 'permanent', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null, recurrence: 'none' as EventRecurrence }, { id: 'permanent', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) },
         ]);
         component.now.set(new Date(2026, 9, 29, 12).getTime());
         component.month.set(new Date(2026, 9, 1));
-        component.status.set('not-expired'); fixture.detectChanges();
+        fixture.detectChanges();
+        expect(component.showExpired()).toBe(false);
         expect(component.filtered().map(entry => entry.id)).not.toContain('expired');
         expect(component.filtered()).toHaveLength(4);
         component.status.set('active'); fixture.detectChanges();
@@ -342,8 +368,28 @@ describe('Event tracking', () => {
         component.search.set(''); component.selectedGroups.set([]);
         component.now.set(new Date(2026, 10, 3, 12).getTime()); fixture.detectChanges();
         expect(component.filtered().map(entry => entry.id)).toEqual(['upcoming', 'permanent']);
-        component.status.set('all'); fixture.detectChanges();
+        component.status.set('all'); component.showExpired.set(true); fixture.detectChanges();
         expect(component.filtered()).toHaveLength(5);
+    });
+
+    it('keeps expired events hidden for old saved filters and remembers an explicit opt-in', () => {
+        localStorage.setItem('gg-event-view-v1:guest:genshin', JSON.stringify({version: 1, status: 'all'}));
+        const {fixture, root} = setup();
+        const component = fixture.componentInstance;
+        component.now.set(new Date(2026, 11, 10, 12).getTime()); fixture.detectChanges();
+        expect(component.filtered().map(entry => entry.id)).toEqual(['daily']);
+        const checkbox = [...root.querySelectorAll<HTMLInputElement>('.events-check-filter input')]
+            .find(input => input.parentElement?.textContent?.includes('Show expired'))!;
+        expect(checkbox.checked).toBe(false);
+        checkbox.click(); fixture.detectChanges();
+        expect(component.filtered().map(entry => entry.id)).toContain('event');
+        fixture.destroy();
+        const restored = TestBed.createComponent(Events);
+        restored.componentRef.setInput('game', 'genshin'); restored.detectChanges();
+        expect(restored.componentInstance.showExpired()).toBe(true);
+        expect(restored.componentInstance.filtered().map(entry => entry.id)).toContain('event');
+        restored.componentRef.setInput('game', 'hsr'); restored.detectChanges();
+        expect(restored.componentInstance.showExpired()).toBe(false);
     });
     it('filters overlapping periods in both views, clips calendar spillover and jumps to the selected month', () => {
         const { fixture, root } = setup();
@@ -400,7 +446,7 @@ describe('Event tracking', () => {
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.now.set(new Date(2026, 9, 29, 12).getTime()); component.month.set(new Date(2026, 9, 1));
-        store.entries.set(Array.from({ length: 6 }, (_, index) => ({ ...event, id: 'task-' + index, name: 'Task ' + index, endDate: '2026-11-01' })));
+        store.entries.set(Array.from({ length: 6 }, (_, index) => ({ ...event, id: 'task-' + index, name: 'Task ' + index, eventDefinition: eventFixture('Task ' + index, { ...event.eventDefinition?.schedule, endDate: '2026-11-01' }, { id: 'task-' + index, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) })));
         component.view.set('list'); component.selectPeriod('today'); fixture.detectChanges();
         root.querySelector<HTMLInputElement>('.event-list-planning input')!.click(); fixture.detectChanges();
         expect(component.view()).toBe('list');
@@ -447,17 +493,17 @@ describe('Event tracking', () => {
         const component = fixture.componentInstance;
         const now = new Date(2026, 9, 29, 12).getTime();
         component.now.set(now);
-        store.entries.set([{ ...event, id: 'daily', eventType: 'daily', endDate: event.startDate, eventSchedule: { offsetMinutes: -300, resetHour: 4 } }]);
+        store.entries.set([{ ...event, id: 'daily', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, endDate: event.eventDefinition?.schedule.startDate || null, recurrence: 'daily' as EventRecurrence }, { id: 'daily', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }]);
         component.selectPeriod('today'); component.setBalance(true); fixture.detectChanges();
         const key = 'gg-event-plan-v1:guest:genshin';
         const cached = JSON.parse(localStorage.getItem(key)!) as { signature: string; plan: { assignments: Record<string, string> } };
         const signature = JSON.parse(cached.signature) as Record<string, unknown>;
         delete signature['datePolicy']; cached.signature = JSON.stringify(signature);
-        cached.plan.assignments['genshin/daily'] = '2026-10-30';
+        cached.plan.assignments[balanceKey(store.entries()[0])] = '2026-10-30';
         localStorage.setItem(key, JSON.stringify(cached)); fixture.destroy();
         const restored = TestBed.createComponent(Events); restored.componentRef.setInput('game', 'genshin');
         restored.componentInstance.now.set(now); restored.detectChanges();
-        expect(restored.componentInstance.balancePlan().assignments['genshin/daily']).toBe('2026-10-29');
+        expect(restored.componentInstance.balancePlan().assignments[balanceKey(store.entries()[0])]).toBe('2026-10-29');
         expect(restored.componentInstance.filtered().map(entry => entry.id)).toEqual(['daily']);
         expect(store.save).not.toHaveBeenCalled();
     });
@@ -465,7 +511,7 @@ describe('Event tracking', () => {
         const { fixture, store, root } = setup();
         const component = fixture.componentInstance;
         component.now.set(new Date(2026, 9, 29, 12).getTime()); component.selectPeriod('today');
-        store.entries.set([{ ...event, startDate: '', endDate: '' }]);
+        store.entries.set([{ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }]);
         component.setBalance(true); fixture.detectChanges();
         expect(component.filtered()).toEqual([]); expect(component.backlog()).toHaveLength(1);
         component.setPinDraft(store.entries()[0], '2026-10-30'); component.pinEvent(store.entries()[0]); fixture.detectChanges();
@@ -479,7 +525,7 @@ describe('Event tracking', () => {
         menu.querySelector<HTMLButtonElement>('button')!.click(); fixture.detectChanges();
         expect(component.plannedDate(store.entries()[0])).toBe('2026-10-31');
         expect(component.view()).toBe('list'); expect(store.save).not.toHaveBeenCalled();
-        expect(store.entries()[0].startDate).toBe(''); expect(store.entries()[0].endDate).toBe('');
+        expect(store.entries()[0].eventDefinition?.schedule.startDate).toBeNull(); expect(store.entries()[0].eventDefinition?.schedule.endDate).toBeNull();
         document.body.click(); expect(menu.open).toBe(false);
         component.unpin(store.entries()[0]); fixture.detectChanges(); expect(component.backlog()).toHaveLength(1);
     });
@@ -524,7 +570,7 @@ describe('Event tracking', () => {
     });
     it('opens day details and pins backlog events without changing source dates', () => {
         const { fixture, store, root } = setup();
-        store.entries.set([{ ...event, id: 'undated', startDate: '', endDate: '' }]);
+        store.entries.set([{ ...event, id: 'undated', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { id: 'undated', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }]);
         const component = fixture.componentInstance;
         component.now.set(new Date(2026, 9, 29, 12).getTime()); component.month.set(new Date(2026, 9, 1));
         component.setBalance(true); component.backlogOpen.set(true); fixture.detectChanges();
@@ -532,7 +578,7 @@ describe('Event tracking', () => {
         component.setPinDraft(store.entries()[0], '2026-10-30'); component.pinEvent(store.entries()[0]); fixture.detectChanges();
         expect(component.plannedDate(store.entries()[0])).toBe('2026-10-30');
         expect(component.backlog()).toHaveLength(0);
-        expect(store.entries()[0].startDate).toBe('');
+        expect(store.entries()[0].eventDefinition?.schedule.startDate).toBeNull();
         expect(store.save).not.toHaveBeenCalled();
         component.rebalance(); fixture.detectChanges();
         expect(component.plannedDate(store.entries()[0])).toBe('2026-10-30');
@@ -559,23 +605,23 @@ describe('Event calendar dates', () => {
         expect(eventRange('year', now)).toEqual({ start: new Date(2026, 0, 1), end: new Date(2027, 0, 1) });
         expect(eventRange('month', new Date(2028, 1, 29))).toEqual({ start: new Date(2028, 1, 1), end: new Date(2028, 2, 1) });
         const from = new Date(2026, 10, 1), until = new Date(2026, 11, 1);
-        expect(occursBetween({ ...event, startDate: '2026-10-29', endDate: '2026-11-01' }, from, until)).toBe(true);
-        expect(occursBetween({ ...event, startDate: '2026-12-01', endDate: '2026-12-02' }, from, until)).toBe(false);
-        expect(occursBetween({ ...event, startDate: '', endDate: '' }, from, until)).toBe(false);
-        expect(occursBetween({ ...event, startDate: '2026-12-01', endDate: '2026-11-01' }, from, until)).toBe(false);
-        expect(occursBetween({ ...event, startDate: '', endDate: '2026-11-01T00:00:00Z' }, new Date('2026-11-01T00:00:00Z'), new Date('2026-11-02T00:00:00Z'))).toBe(false);
+        expect(occursBetween({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-10-29', endDate: '2026-11-01' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, from, until)).toBe(true);
+        expect(occursBetween({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-12-01', endDate: '2026-12-02' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, from, until)).toBe(false);
+        expect(occursBetween({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, from, until)).toBe(false);
+        expect(occursBetween({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-12-01', endDate: '2026-11-01' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, from, until)).toBe(false);
+        expect(occursBetween({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: '2026-11-01T00:00:00Z' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, new Date('2026-11-01T00:00:00Z'), new Date('2026-11-02T00:00:00Z'))).toBe(false);
     });
     it('classifies exact expiration boundaries without treating unknown dates as active', () => {
         const now = new Date(2026, 9, 29, 12).getTime();
-        expect(eventStatus({ startDate: '2026-10-29', endDate: '2026-10-29' }, now)).toBe('Active');
-        expect(eventStatus({ endDate: '2026-10-29' }, new Date(2026, 9, 30).getTime())).toBe('Ended');
-        expect(eventStatus({ startDate: '2026-10-30' }, now)).toBe('Upcoming');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { startDate: '2026-10-29', endDate: '2026-10-29' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, now)).toBe('Active');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { endDate: '2026-10-29' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, new Date(2026, 9, 30).getTime())).toBe('Ended');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { startDate: '2026-10-30' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, now)).toBe('Upcoming');
         expect(eventStatus({}, now)).toBe('Undated');
-        expect(eventStatus({ eventType: 'permanent' }, now)).toBe('Active');
-        expect(eventStatus({ startDate: '2026-02-30' }, now)).toBe('Undated');
-        expect(eventStatus({ startDate: '2026-11-02', endDate: '2026-10-29' }, now)).toBe('Undated');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { recurrence: 'none' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }, now)).toBe('Active');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { startDate: '2026-02-30' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, now)).toBe('Undated');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { startDate: '2026-11-02', endDate: '2026-10-29' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, now)).toBe('Undated');
         const end = '2026-10-29T12:00:00Z';
-        expect(eventStatus({ endDate: end }, Date.parse(end))).toBe('Ended');
+        expect(eventStatus({ eventDefinition: eventFixture('Festival', { endDate: end || null }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, Date.parse(end))).toBe('Ended');
     });
     it('includes end dates, crosses month boundaries, and rejects invalid dates', () => {
         expect(occursOn(event, new Date(2026, 9, 28))).toBe(false);
@@ -584,12 +630,12 @@ describe('Event calendar dates', () => {
         expect(occursOn(event, new Date(2026, 10, 3))).toBe(false);
         expect(eventDate('2026-02-30')).toBeNull();
         expect(eventDate('Indefinite')).toBeNull();
-        expect(occursOn({ ...event, startDate: '', endDate: '' }, new Date(2026, 9, 29))).toBe(false);
+        expect(occursOn({ ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }, new Date(2026, 9, 29))).toBe(false);
         expect(monthDays(new Date(2026, 1, 1))).toHaveLength(42);
         expect(monthDays(new Date(2026, 1, 1))[0].getDay()).toBe(1);
     });
     it('ends date-only events at 23:59 and distinguishes upcoming and ended events', () => {
-        const oneDay = { ...event, startDate: '2026-10-29', endDate: '2026-10-29' };
+        const oneDay = { ...event, eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: '2026-10-29', endDate: '2026-10-29' }, { classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
         expect(eventTiming(oneDay, new Date(2026, 9, 29, 12).getTime())).toEqual({ label: 'Ends in 11h 59m', urgent: true });
         expect(eventTiming(oneDay, new Date(2026, 9, 28).getTime()).label).toContain('Starts in');
         expect(eventTiming(oneDay, new Date(2026, 9, 30).getTime()).label).toBe('Ended');

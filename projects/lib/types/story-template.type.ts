@@ -1,11 +1,15 @@
+import type { StoryChecklist } from './story-checklist.type';
 import type { StoryContext } from '@lib/types/story-context.type';
 import type { StoryGroup } from '@lib/types/story-group.type';
 
 export type StoryTableRow = {
+    checklists?: StoryChecklist[];
     context?: StoryContext;
     id: string;
     subQuest?: boolean;
     optional?: boolean;
+    /** Only interpreted when this row's group opts into header/progression tracking. */
+    progressionRole?: 'required' | 'optional' | 'alternative' | 'untracked';
     rowType?: 'quest' | 'heading' | 'note';
     groupId?: string;
     contentUrl?: string;
@@ -23,6 +27,11 @@ export type PatchOverview = {
     /** Retained title when a decorative presentation hides its section name. */
     title?: string;
     context?: StoryContext;
+    /** Optional end-game header background, independent of supporting artwork. */
+    headerImageUrl?: string;
+    headerImageAlt?: string;
+    headerSourceName?: string;
+    headerSourceUrl?: string;
     imagePositionX?: number;
     imagePositionY?: number;
     characterName?: string;

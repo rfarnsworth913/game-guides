@@ -1,3 +1,7 @@
+import { ChecklistEditor } from '../../checklist-grid/checklist-editor';
+import { checklistTasks } from '@common/quests/story-checklist';
+import { SelectDirective } from '../../../../../../shared/directives/select/select';
+import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyContentName } from "@common/quests/story-content-types";
 import { eventStoryProfile } from "@common/events/event-story";
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, signal, TemplateRef } from '@angular/core';
@@ -5,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe, JsonPipe, NgTemplateOutlet } from '@angular/common';
 import { preservedTemplateFields } from '@common/quests/template-conversion';
 import { removePreservedStoryField } from '@common/quests/story-preservation';
-import { GameImagePicker } from "../../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../../shared/components/image-selector/image-selector";
 import { Entry, WorkspaceStore, GAMES } from "../../../../../../core/state/workspace.store";
 import { StoryContentList } from "../../content-list/story-content-list";
 import { storyRequirementLinks } from '../../../utils/story-requirement-links';
@@ -14,7 +18,7 @@ import { StoryContextEditor } from "../../context-editor/story-context-editor";
 import { MarkdownPipe } from "../../../../../../shared/pipes/markdown/markdown";
 import { worldQuestPrerequisites } from "@common/quests/world-quest";
 import { PatchBadge } from "../../../../shared/components/patch-badge/patch-badge";
-import type { StoryGroup } from "@lib/types/story-group.type";
+import type { StoryGroup, StoryRoute } from "@lib/types/story-group.type";
 import { StoryAvailability, StoryTrackingMode } from "@lib/enums/story-tracking.enum";
 import type { StoryContext } from "@lib/types/story-context.type";
 import { storyCompletionKey, storyRowDone, storyTemplateFor, storyTrackingMode } from "@common/quests/story-guide";
@@ -22,10 +26,12 @@ import { emptyPatchOverview, httpUrl, storyImageUrl, patchGroups, preparePatchGr
 import type { PatchOverview, StoryTableRow } from "@lib/types/story-template.type";
 import { characterStoryProfile } from '@common/characters/character-story';
 import { WORLD_QUEST_GROUP_TYPES } from '@lib/constants/world-quest.constants';
+import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
+import { STORY_GROUP_ICONS, storyGroupIconPreset } from '@lib/constants/story-group-icons.constants';
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, GameImagePicker, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
+    imports: [ChecklistEditor, SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })
@@ -60,6 +66,8 @@ export class PatchOverviewTemplate {
         this.removingPreserved.set(null);
     }
     readonly worldGroupTypes = WORLD_QUEST_GROUP_TYPES;
+    readonly groupIconPresets = STORY_GROUP_ICONS;
+    readonly groupIconPreset = storyGroupIconPreset;
     private readonly injector = inject(Injector);
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
     readonly entry = input.required<Entry>();
@@ -94,6 +102,11 @@ export class PatchOverviewTemplate {
         Object.assign(profile, characterStoryProfile(character));
     }
     readonly completionError = signal('');
+    private readonly pendingCompletion = signal<Entry['storyRowCompletion'] | null>(null);
+    readonly readingEntry = computed(() => {
+        const pending = this.pendingCompletion();
+        return pending ? { ...this.entry(), storyRowCompletion: pending } : this.entry();
+    });
     readonly groupedTemplate = computed(() => ['world-quests', 'lore', 'character-information'].includes(this.entry().category));
     readonly storyBanner = computed(() => ['main-story', 'side-stories', 'events'].includes(this.entry().category));
     readonly data = computed(() => {
@@ -108,6 +121,48 @@ export class PatchOverviewTemplate {
     readonly canTrack = (row: StoryTableRow) => storyCompletionKey(this.entry(), row) !== null;
     editorContext(): StoryContext { const data = this.data(); data.context ??= {}; return data.context; }
     rowContext(row: StoryTableRow): StoryContext { row.context ??= {}; return row.context; }
+    setHeaderTracking(group: StoryGroup, enabled: boolean): void {
+        group.trackHeaderCompletion = enabled;
+        if (enabled && !group.headerTask) {
+            group.headerTask = { ...structuredClone(group.mainQuest ?? { contentType: '', content: group.title, patch: group.defaultPatch || '', notes: '', contentUrl: group.contentUrl || '' }), id: crypto.randomUUID() };
+            delete group.headerTask.checklists;
+            delete group.headerTask.groupId;
+            delete group.headerTask.progressionRole;
+            delete group.headerTask.optional;
+        }
+    }
+    rowGroupTracked(row: StoryTableRow): boolean {return !!this.data().groups?.some(group => group.id === row.groupId && group.trackHeaderCompletion);}
+    setRoutesEnabled(group: StoryGroup, enabled: boolean): void {
+        group.routesEnabled = enabled;
+        if (enabled) {
+            this.setHeaderTracking(group, true);
+            group.headerCompletion ??= 'all-required';
+            group.routes ??= [];
+        }
+    }
+    addRoute(group: StoryGroup): void {
+        group.routes ??= [];
+        if (group.routes.length < 26) {group.routes.push({ id: crypto.randomUUID(), title: `Route ${String.fromCharCode(65 + group.routes.length)}`, objectiveIds: [] });}
+    }
+    setRouteTracking(route: StoryRoute, enabled: boolean): void {
+        route.trackHeaderCompletion = enabled;
+        if (enabled && !route.headerTask) {
+            route.headerTask = { id: crypto.randomUUID(), content: route.title, contentType: '', patch: '', notes: '' };
+        }
+    }
+    removeRoute(group: StoryGroup, id: string): void {group.routes = group.routes?.filter(route => route.id !== id);}
+    moveRoute(group: StoryGroup, index: number, direction: number): void {
+        const routes = group.routes ?? [], target = index + direction;
+        if (target >= 0 && target < routes.length) {[routes[index], routes[target]] = [routes[target], routes[index]];}
+    }
+    routeGroup(row: StoryTableRow) {return this.data().groups?.find(group => group.id === row.groupId);}
+    assignedRoute(row: StoryTableRow): string {return this.routeGroup(row)?.routes?.find(route => route.objectiveIds.includes(row.id))?.id ?? '';}
+    assignRoute(row: StoryTableRow, id: string): void {
+        for (const route of this.routeGroup(row)?.routes ?? []) {
+            route.objectiveIds = route.objectiveIds.filter(objectiveId => objectiveId !== row.id);
+            if (route.id === id) {route.objectiveIds.push(row.id);}
+        }
+    }
     readonly mainQuestTemplate = computed(() => ['main-story', 'side-stories'].includes(this.entry().category));
     readonly questEditorLabel = computed(() => this.entry().category === 'side-stories' ? storyContentName(this.entry().game, 'side-stories') : 'Main Quest');
     readonly eventTemplate = computed(() => this.entry().category === 'events');
@@ -121,7 +176,8 @@ export class PatchOverviewTemplate {
         return availability === StoryAvailability.Limited ? 'Limited-time' : availability === StoryAvailability.Permanent ? 'Permanent' : availability === StoryAvailability.Recurring ? 'Recurring' : availability === StoryAvailability.Retired ? 'Retired' : 'Not specified';
     });
     readonly eventProgress = computed(() => {
-        const rows = this.data().rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional);
+        if (hasGroupTracking(this.data())) {return storyTemplateProgress(this.readingEntry(), this.data());}
+        const rows = [...this.data().rows.filter(row => (!row.rowType || row.rowType === 'quest') && !row.optional), ...checklistTasks(this.data(), true)];
         return { total: rows.length, completed: rows.filter(this.done).length };
     });
     readonly eventGates = computed(() => worldQuestPrerequisites(this.data().context));
@@ -150,7 +206,7 @@ export class PatchOverviewTemplate {
         const group = this.data().groups?.find(group => group.id === row.groupId);
         if (!group || !this.isQuestGroup(group)) {return;}
         const previous = group.mainQuest;
-        this.data().rows = this.data().rows.filter(item => item.id !== row.id);
+        this.removeRow(row.id);
         if (previous) {this.data().rows.unshift({ ...previous, groupId: group.id, subQuest: false });}
         group.mainQuest = row;
         group.title = row.content;
@@ -160,6 +216,7 @@ export class PatchOverviewTemplate {
         return mode === StoryTrackingMode.Recurring ? 'This cycle' : mode.charAt(0).toUpperCase() + mode.slice(1);
     }
     readonly failedImage = signal('');
+    readonly failedHeaderImage = signal('');
     readonly expandedRow = signal('');
     readonly multilineRows = signal<string[]>([]);
     readonly draggingRow = signal('');
@@ -360,6 +417,7 @@ export class PatchOverviewTemplate {
     removeRow(id: string): void {
         this.data().rows = this.data().rows.filter((row) => row.id !== id);
         for (const group of this.data().groups ?? []) {
+            for (const route of group.routes ?? []) {route.objectiveIds = route.objectiveIds.filter(objectiveId => objectiveId !== id);}
             if (group.objectiveIds) {
                 group.objectiveIds = group.objectiveIds.filter(objectiveId => objectiveId !== id);
             }
@@ -383,23 +441,25 @@ export class PatchOverviewTemplate {
         return -1;
     }
     async toggle(row: StoryTableRow): Promise<void> {
+        if (this.pendingCompletion() || this.store.saving() || this.store.loading()) {return;}
         const entry = this.entry();
         const key = storyCompletionKey(entry, row);
         if (key === null || row.rowType === 'heading' || row.rowType === 'note') {return;}
         this.completionError.set('');
+        const completion = { ...entry.storyRowCompletion, [key]: !storyRowDone(entry, row) };
+        this.pendingCompletion.set(completion);
         try {
             const saved = await this.store.save({
                 ...entry,
-                storyRowCompletion: {
-                    ...entry.storyRowCompletion,
-                    [key]: !entry.storyRowCompletion?.[key],
-                },
+                storyRowCompletion: completion,
             });
             if (!saved) {
                 this.completionError.set(this.store.error?.() || 'Could not save completion. Please retry.');
             }
         } catch (error) {
             this.completionError.set(error instanceof Error ? error.message : 'Could not save completion. Please retry.');
+        } finally {
+            this.pendingCompletion.set(null);
         }
     }
 }

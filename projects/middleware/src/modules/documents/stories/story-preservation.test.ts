@@ -1,3 +1,5 @@
+import { EventType, EventAvailability } from '@lib/enums/event-types.enum';
+import { eventFixture } from '@common/testing/event-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Entry, EventCatalogEntry, CharacterCatalogEntry } from '@lib/types/workspace.type';
@@ -14,7 +16,7 @@ const section: Entry = { id: 'region', game: 'genshin', kind: 'story-category', 
 const profile = { ...emptyPatchOverview(), rows: [{ id: 'objective', content: 'Quest', contentType: '', patch: '1.0', notes: 'Keep me' }] };
 
 await test('explicit context removals survive repeated save/decode/reopen of a linked activity', () => {
-    let event = toCatalog({ ...section, id: 'event', kind: 'events', category: 'temporary', eventType: 'permanent', startDate: '2026-11-01', endDate: '2026-12-01', eventStory: profile }) as EventCatalogEntry;
+    let event = toCatalog({ ...section, id: 'event', kind: 'events', category: 'temporary', eventDefinition: eventFixture('Festival', { startDate: '2026-11-01', endDate: '2026-12-01' }, { classification: { type: EventType.Activity, availability: EventAvailability.Permanent } }), eventStory: profile }) as EventCatalogEntry;
     let placement = toCatalog({ ...section, id: 'activity', kind: 'story', category: 'endgame-activity', storySection: section.id, eventId: event.id });
     const other = { ...placement, id: 'other', category: 'events' };
     const state = { completed: true, quantity: 0, target: 0, storyRowCompletion: { objective: true } };
@@ -41,10 +43,10 @@ await test('explicit context removals survive repeated save/decode/reopen of a l
         if (save > 0) {assert.equal(storyTemplateFor(draft)?.context?.subtype, 'Combat simulation');}
         assert.equal(storyRowDone(draft, profile.rows[0]), true);
     }
-    assert.equal(event.eventType, 'permanent'); assert.equal(event.startDate, '2026-11-01'); assert.equal(event.endDate, '2026-12-01');
+    assert.equal(event.eventDefinition?.classification.availability, 'permanent'); assert.equal(event.eventDefinition?.schedule.startDate, '2026-11-01'); assert.equal(event.eventDefinition?.schedule.endDate, '2026-12-01');
     const projectedOther = resolveEventReferences([event, other]).find(item => item.id === other.id)!;
     assert.equal(storyTemplateFor(projectedOther)?.context?.availability, 'permanent');
-    assert.equal(storyTemplateFor(projectedOther)?.context?.startDate, event.startDate);
+    assert.equal(storyTemplateFor(projectedOther)?.context?.startDate, event.eventDefinition?.schedule.startDate);
     const reintroduced = storyTemplateFor(draft)!;
     reintroduced.context!.startDate = '2026-11-15';
     reconcilePreservedFieldRemovals(draft);

@@ -1,4 +1,5 @@
 /* Global styles and theme system */
+@use '@angular/cdk/overlay-prebuilt.css';
 @use "./themes/variables" as vars;
 @use "./themes/theme-mixin" as mixin;
 @use "./themes/dark-theme";
@@ -9,6 +10,8 @@
 @use "./story-layout";
 @use "./story-reading";
 @use "./components/dropdown";
+@use "./components/checkbox";
+@use "./components/select";
 
 :root { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }

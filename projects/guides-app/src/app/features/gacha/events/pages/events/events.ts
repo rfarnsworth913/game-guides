@@ -1,4 +1,8 @@
-import { Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked, viewChild } from '@angular/core';
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { SelectComponent } from '../../../../../shared/components/select/select';
+import type { SelectConfig, SelectOption } from '../../../../../shared/components/select/select.models';
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
+import { Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, untracked } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
@@ -18,9 +22,9 @@ const EVENT_GROUPS_KEY = 'gg-events-groups-v1';
 
 @Component({
     selector: 'gg-events',
-    imports: [FormsModule, NgTemplateOutlet, DialogFocusDirective],
+    imports: [SelectComponent, SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective],
     templateUrl: "./events.html",
-    styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss'],
+    styleUrls: ["./events.scss", './event-panels.scss', './event-list.scss', './event-list-insights.scss', './event-planning.scss', './event-controls.scss'],
     host: { '(document:click)': 'closeGroups($event)' },
 })
 export class Events {
@@ -28,22 +32,25 @@ export class Events {
     readonly game = input('');
     readonly selectedGame = signal('');
     readonly selectedGroups = signal<string[]>(this.readGroups());
-    private readonly groupPicker = viewChild<ElementRef<HTMLDetailsElement>>('groupPicker');
     private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
     readonly edit = output<Entry>();
     readonly remove = output<Entry>();
     readonly store = inject(WorkspaceStore);
     readonly view = signal<'list' | 'calendar'>('list');
     readonly type = signal('');
-    readonly status = signal<'all' | 'not-expired' | 'active'>('all');
+    readonly status = signal<'all' | 'active'>('all');
     readonly period = signal<EventDateRange>('all');
     readonly periodBounds = computed(() => eventRange(this.period(), new Date(this.now())));
     readonly search = signal('');
     readonly showCompleted = signal(true);
+    readonly showExpired = signal(false);
     readonly now = signal(Date.now());
     readonly balanceEnabled = signal(false);
     readonly filtersOpen = signal(false);
     readonly settingsOpen = signal(false);
+    readonly controlsOpen = computed(() => this.filtersOpen() || this.settingsOpen());
+    readonly activeFilterCount = computed(() => Number(!!this.selectedGame()) + Number(this.game() ? !!this.type() : this.selectedGroups().length > 0)
+        + Number(this.period() !== 'all') + Number(this.status() !== 'all') + Number(!this.showCompleted()) + Number(this.showExpired()));
     readonly summaryFilter = signal<'all' | 'scheduled' | 'completed'>('all');
     readonly collapsedGroups = signal<string[]>([]);
     readonly listSort = signal<'game' | 'deadline'>('game');
@@ -53,6 +60,7 @@ export class Events {
     readonly manualPins = signal<Record<string, string>>({});
     readonly maxPerDay = signal(0);
     readonly compact = signal(false);
+    readonly preferWeekdays = signal(false);
     readonly pinDrafts = signal<Record<string, string>>({});
     readonly completionConfirmation = signal<Entry | null>(null);
     private readonly optimistic = signal<Record<string, boolean>>({});
@@ -76,11 +84,22 @@ export class Events {
             return completed === globalThis.undefined ? entry : { ...entry, ...setEventCompletion(entry, completed, entry) };
         }));
     readonly types = computed(() => [...new Set(this.entries().map(eventType))].sort((a, b) => eventTypeLabel(a).localeCompare(eventTypeLabel(b))));
+    readonly groupSelectConfig: SelectConfig = { multiple: true, searchable: true, selectAll: true, clearable: true, groupSelection: true, selectionLabel: 'event types', searchPlaceholder: 'Search event types...' };
+    readonly groupOptions = computed<SelectOption<string>[]>(() => this.types().map(type => ({
+        value: type, label: eventTypeLabel(type), icon: { path: this.typeIcon(type) },
+        group: ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(type) ? 'Recurring' : ['permanent', 'end-game', 'story'].includes(type) ? 'Permanent' : 'Limited-time',
+    })).sort((a, b) => a.group!.localeCompare(b.group!) || a.label.localeCompare(b.label)));
+    readonly groupSelection = computed(() => this.selectedGroups().length ? this.selectedGroups().filter(group => group !== '__none__') : this.types());
+    setGroupSelection(value: string[] | string | null): void {
+        const selected = Array.isArray(value) ? value : value ? [value] : [];
+        this.selectedGroups.set(selected.length === this.types().length ? [] : selected.length ? selected : ['__none__']);
+    }
     readonly viewCandidates = computed(() => this.entries().filter(entry =>
         (!this.selectedGame() || entry.game === this.selectedGame()) &&
-        (this.status() === 'all' || (this.status() === 'active' ? eventStatus(entry, this.now()) === 'Active' : eventStatus(entry, this.now()) !== 'Ended')) &&
+        (this.showExpired() || eventStatus(entry, this.now()) !== 'Ended') &&
+        (this.status() === 'all' || eventStatus(entry, this.now()) === 'Active') &&
         entry.name.toLowerCase().includes(this.search().trim().toLowerCase()),
-    ).sort((a, b) => (eventDate(a.endDate, true, a.eventSchedule)?.getTime() ?? Infinity) - (eventDate(b.endDate, true, b.eventSchedule)?.getTime() ?? Infinity) || a.order - b.order || a.name.localeCompare(b.name)));
+    ).sort((a, b) => (eventDate(a.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) - (eventDate(b.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) || a.order - b.order || a.name.localeCompare(b.name)));
     readonly typeCandidates = computed(() => this.viewCandidates().filter(entry => this.inDisplayedRange(entry)));
     readonly scopedEvents = computed(() => this.viewCandidates().filter(entry => this.game()
         ? !this.type() || eventType(entry) === this.type()
@@ -113,7 +132,7 @@ export class Events {
         const today = new Date(this.now());
         return { start: new Date(today.getFullYear(), today.getMonth(), today.getDate()), end: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30) };
     });
-    private planning() {return eventPlanning(this.entries(), new Date(this.now()), this.store.auth?.user()?.id ?? 'guest', this.game(), { maxPerDay: this.maxPerDay(), pins: this.manualPins() });}
+    private planning() {return eventPlanning(this.entries(), new Date(this.now()), this.store.auth?.user()?.id ?? 'guest', this.game(), { maxPerDay: this.maxPerDay(), pins: this.manualPins(), preferWeekdays: this.preferWeekdays() });}
     private readonly balanceInputs = computed(() => this.planning().signature);
     readonly days = computed(() => monthDays(this.month()).map(date => ({ date,
         key: this.dayKey(date), currentMonth: date.getMonth() === this.month().getMonth(),
@@ -131,7 +150,7 @@ export class Events {
     }));
     readonly dayEvents = computed(() => this.days().find(day => day.key === this.selectedDay())?.events ?? []);
     readonly pinnedEvents = computed(() => this.entries().filter(entry => !!this.manualPins()[balanceKey(entry)]));
-    readonly undated = computed(() => this.filtered().filter(entry => !eventDate(entry.startDate, false, entry.eventSchedule) && !eventDate(entry.endDate, true, entry.eventSchedule)));
+    readonly undated = computed(() => this.filtered().filter(entry => !eventDate(entry.eventDefinition?.schedule.startDate, false) && !eventDate(entry.eventDefinition?.schedule.endDate, true)));
     readonly weeks = computed(() => Array.from({ length: 6 }, (_, index) => this.days().slice(index * 7, index * 7 + 7)));
     readonly monthLabel = computed(() => this.month().toLocaleDateString([], { month: 'long', year: 'numeric' }));
     readonly busy = computed(() => this.inFlight() || this.store.saving() || this.store.loading() || !this.store.initialized());
@@ -145,10 +164,11 @@ export class Events {
             untracked(() => {
                 const today = new Date();
                 const saved = readEventView(scope, { view: game ? 'list' : 'calendar', selectedGame: '', groups: this.readGroups(), type: '', status: 'all', period: 'all', search: '',
-                    showCompleted: true, balanceEnabled: false, filtersOpen: false, month: balanceDay(today).slice(0, 7), backlogSort: 'deadline', settingsOpen: false, summaryFilter: 'all', collapsedGroups: [], listSort: 'game' });
+                    showCompleted: true, showExpired: false, balanceEnabled: false, filtersOpen: false, month: balanceDay(today).slice(0, 7), backlogSort: 'deadline', settingsOpen: false, summaryFilter: 'all', collapsedGroups: [], listSort: 'game' });
                 this.selectedGame.set(game ? '' : saved.selectedGame); this.selectedGroups.set(saved.groups); this.type.set(saved.type);
                 this.status.set(saved.status); this.period.set(this.route?.snapshot.queryParamMap.get('period') === 'today' ? 'today' : saved.period); this.view.set(this.route?.snapshot.queryParamMap.get('view') === 'list' ? 'list' : saved.view); this.search.set(saved.search);
                 this.showCompleted.set(saved.showCompleted); this.balanceEnabled.set(saved.balanceEnabled); this.filtersOpen.set(saved.filtersOpen); this.backlogSort.set(saved.backlogSort);
+                this.showExpired.set(saved.showExpired);
                 this.settingsOpen.set(saved.settingsOpen); this.summaryFilter.set(saved.summaryFilter); this.collapsedGroups.set(saved.collapsedGroups);
                 this.listSort.set(saved.listSort);
                 const [year, month] = saved.month.split('-').map(Number); this.month.set(new Date(year, month - 1, 1));
@@ -160,21 +180,16 @@ export class Events {
             const scope = this.viewScope();
             if (scope !== `gg-event-view-v1:${this.store.auth?.user()?.id ?? 'guest'}:${this.game() || 'global'}`) {return;}
             const saved = { version: 1, view: this.view(), selectedGame: this.selectedGame(), groups: this.selectedGroups(), type: this.type(), status: this.status(), period: this.period(), search: this.search(),
-                showCompleted: this.showCompleted(), balanceEnabled: this.balanceEnabled(), filtersOpen: this.filtersOpen(), month: balanceDay(this.month()).slice(0, 7), backlogSort: this.backlogSort(),
+                showCompleted: this.showCompleted(), showExpired: this.showExpired(), balanceEnabled: this.balanceEnabled(), filtersOpen: this.filtersOpen(), month: balanceDay(this.month()).slice(0, 7), backlogSort: this.backlogSort(),
                 settingsOpen: this.settingsOpen(), summaryFilter: this.summaryFilter(), collapsedGroups: this.collapsedGroups(), listSort: this.listSort() };
             try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Controls remain usable when browser storage is blocked. */ }
         });
         effect(() => {
             const scope = 'gg-event-schedule-v1:' + (this.store.auth?.user()?.id ?? 'guest');
             const saved = readEventSchedule(scope);
-            untracked(() => {this.manualPins.set(saved.pins); this.maxPerDay.set(saved.maxPerDay); this.compact.set(saved.compact); this.scheduleScope.set(scope);});
+            untracked(() => {this.manualPins.set(saved.pins); this.maxPerDay.set(saved.maxPerDay); this.compact.set(saved.compact); this.preferWeekdays.set(saved.preferWeekdays); this.scheduleScope.set(scope);});
         });
-        effect(() => {
-            const scope = this.scheduleScope();
-            if (!scope) {return;}
-            const saved = { version: 1, pins: this.manualPins(), maxPerDay: this.maxPerDay(), compact: this.compact() };
-            try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Manual assignments still work without storage. */ }
-        });
+        effect(() => this.persistSchedule());
         effect(() => {
             if (!this.balanceEnabled() || this.store.loading() || !this.store.initialized()) {this.lastBalanceKey = ''; return;}
             const key = this.balanceInputs();
@@ -184,6 +199,22 @@ export class Events {
         });
     }
     setBalance(enabled: boolean): void {this.balanceEnabled.set(enabled);}
+    setControlsOpen(open: boolean): void {this.filtersOpen.set(open); this.settingsOpen.set(open);}
+    resetScheduling(): void {
+        this.balanceEnabled.set(false); this.maxPerDay.set(0); this.compact.set(false); this.preferWeekdays.set(false);
+        this.persistSchedule();
+    }
+    private persistSchedule(): void {
+        const scope = this.scheduleScope();
+        if (!scope) {return;}
+        const saved = { version: 1, pins: this.manualPins(), maxPerDay: this.maxPerDay(), compact: this.compact(), preferWeekdays: this.preferWeekdays() };
+        try {localStorage.setItem(scope, JSON.stringify(saved));} catch { /* Scheduling remains usable without storage. */ }
+    }
+    setPreferWeekdays(enabled: boolean): void {
+        this.preferWeekdays.set(enabled);
+        // Persist during the input event so an immediate refresh cannot lose the preference.
+        this.persistSchedule();
+    }
     rebalance(): void {
         this.balancePlan.set(this.planning().resolve(true));
         this.lastBalanceKey = this.balanceInputs();
@@ -212,7 +243,7 @@ export class Events {
         // An empty array means All in the existing filter contract; use a sentinel for None.
         this.selectedGroups.set(next.length === this.types().length ? [] : next.length ? next : ['__none__']);
     }
-    deadlineTime(entry: Entry): number {return (eventStatus(entry, this.now()) === 'Upcoming' ? eventDate(entry.startDate, false, entry.eventSchedule) : eventDate(entry.endDate, true, entry.eventSchedule))?.getTime() ?? Infinity;}
+    deadlineTime(entry: Entry): number {return (eventStatus(entry, this.now()) === 'Upcoming' ? eventDate(entry.eventDefinition?.schedule.startDate, false) : eventDate(entry.eventDefinition?.schedule.endDate, true))?.getTime() ?? Infinity;}
     deadlineLabel(entry: Entry): string {
         const label = this.availability(entry);
         return ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(eventType(entry)) ? label.replace('Ends in', 'Resets in') : label;
@@ -235,14 +266,14 @@ export class Events {
     availability(entry: Entry): string {
         const status = eventStatus(entry, this.now());
         if (status === 'Undated') {return 'Unknown availability';}
-        if (status === 'Ended') {return 'Ended ' + (eventDate(entry.endDate, false, entry.eventSchedule)?.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) ?? '');}
-        return eventDate(entry.endDate, true, entry.eventSchedule) ? this.timing(entry).label : status === 'Upcoming' ? this.timing(entry).label : 'No end date';
+        if (status === 'Ended') {return 'Ended ' + (eventDate(entry.eventDefinition?.schedule.endDate, false)?.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) ?? '');}
+        return eventDate(entry.eventDefinition?.schedule.endDate, true) ? this.timing(entry).label : status === 'Upcoming' ? this.timing(entry).label : 'No end date';
     }
     gameColor(id: string): string {return this.games().find(game => game.gameId === id)?.color || 'var(--muted)';}
     tooltip(entry: Entry): string {
         const progress = this.progress(entry);
         return [entry.name, this.gameName(entry.game), this.plannedDate(entry) ? 'Suggested: ' + this.plannedDateLabel(entry) : 'Dates: ' + this.dateRange(entry),
-            'Deadline: ' + (entry.endDate || 'Not specified'), progress.total ? `${progress.completed} / ${progress.total} required objectives` : entry.completed ? 'Completed' : 'Incomplete',
+            'Deadline: ' + (entry.eventDefinition?.schedule.endDate || 'Not specified'), progress.total ? `${progress.completed} / ${progress.total} required objectives` : entry.completed ? 'Completed' : 'Incomplete',
             ...(progress.optionalTotal ? [`${progress.optionalCompleted} / ${progress.optionalTotal} optional objectives`] : [])].join('\n');
     }
     pinInput(entry: Entry): string {return (this.pinDrafts()[balanceKey(entry)] ?? this.manualPins()[balanceKey(entry)] ?? this.plannedDate(entry)) || balanceDay(new Date(this.now()));}
@@ -250,9 +281,9 @@ export class Events {
     pinEvent(entry: Entry): void {
         const value = this.pinInput(entry), day = eventDate(value);
         const today = eventDate(balanceDay(new Date(this.now())))!;
-        const start = eventDate(entry.startDate, false, entry.eventSchedule), end = eventDate(entry.endDate, true, entry.eventSchedule);
+        const start = eventDate(entry.eventDefinition?.schedule.startDate, false), end = eventDate(entry.eventDefinition?.schedule.endDate, true);
         const next = day ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1) : null;
-        if (!day || !next || day < today || (entry.startDate && !start) || (entry.endDate && !end) || (start && start >= next) || (end && (day >= end || end.getTime() <= this.now()))) {this.error.set('Choose a date during the event availability and before its deadline.'); return;}
+        if (!day || !next || day < today || (entry.eventDefinition?.schedule.startDate && !start) || (entry.eventDefinition?.schedule.endDate && !end) || (start && start >= next) || (end && (day >= end || end.getTime() <= this.now()))) {this.error.set('Choose a date during the event availability and before its deadline.'); return;}
         const bounds = this.planningRange();
         if (day < bounds.start || day >= bounds.end) {this.error.set('Choose a date within the next 30 days.'); return;}
         const load = this.entries().filter(other => balanceKey(other) !== balanceKey(entry) && !other.completed && this.plannedDate(other) === value).length;
@@ -285,8 +316,6 @@ export class Events {
         this.month.set(new Date(anchor.getFullYear(), anchor.getMonth(), 1));
     }
     closeGroups(event: MouseEvent): void {
-        const picker = this.groupPicker()?.nativeElement;
-        if (picker?.open && !event.composedPath().includes(picker)) {picker.open = false;}
         for (const menu of this.hostElement.nativeElement.querySelectorAll<HTMLDetailsElement>('.event-admin-actions[open], .event-schedule-actions[open]')) {
             if (!event.composedPath().includes(menu)) {menu.open = false;}
         }
@@ -312,8 +341,8 @@ export class Events {
     }
     imageFailed(id: string): void { this.failedImages.update(ids => new Set([...ids, id])); }
     dateRange(entry: Entry): string {
-        const format = (value?: string) => eventDate(value)?.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
-        const start = format(entry.startDate), end = format(entry.endDate);
+        const format = (value?: string | Date | null) => eventDate(value)?.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
+        const start = format(entry.eventDefinition?.schedule.startDate), end = format(entry.eventDefinition?.schedule.endDate);
         return start && end ? `${start} – ${end}` : start ? `From ${start}` : end ? `Until ${end}` : 'Dates unavailable';
     }
     async toggle(entry: Entry, event?: Event): Promise<void> {

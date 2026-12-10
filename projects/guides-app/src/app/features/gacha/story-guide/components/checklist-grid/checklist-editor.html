@@ -1,0 +1,75 @@
+<div class="checklist-editor">
+    <div class="editor-title"><strong>Sub-templates</strong><button type="button" (click)="editSection()">+ Checklist Grid</button></div>
+    @for (section of sections(); track section.id; let index = $index) {
+        <section class="editor-checklist" (dragover)="allowDrop($event)" (drop)="drop($event, section)">
+            <header>
+                <button type="button" draggable="true" (dragstart)="startDrag($event, section)" (dragend)="endDrag()" aria-label="Drag checklist section">⠿</button>
+                @if (section.icon) { <gg-story-group-icon [value]="section.icon" /> }
+                <strong>{{ section.title }}</strong><span>{{ section.entries.length }} entries</span>
+                <button type="button" (click)="editItem(section)">+ Add Entry</button>
+                <details #sectionMenu (keydown.escape)="closeMenu($event, sectionMenu)" (focusout)="menuBlur($event, sectionMenu)"><summary [attr.aria-label]="'Actions for ' + section.title">⋯</summary><div class="action-menu">
+                    <button type="button" (click)="editSection(section); sectionMenu.open = false">Edit Section</button>
+                    <button type="button" (click)="openBulk(section); sectionMenu.open = false">Add Multiple Entries</button>
+                    <button type="button" [disabled]="index === 0" (click)="moveSection(index, -1)">Move Section Up</button>
+                    <button type="button" [disabled]="index === sections().length - 1" (click)="moveSection(index, 1)">Move Section Down</button>
+                    <button type="button" (click)="confirmDelete(section); sectionMenu.open = false">Delete Section</button>
+                </div></details>
+            </header>
+            <div class="editor-entries" [class.columns-one]="section.columns === 1" [class.columns-two]="section.columns === 2">
+                @for (item of section.entries; track item.id; let itemIndex = $index) {
+                    <div class="editor-entry" (dragover)="allowDrop($event)" (drop)="drop($event, section, item)">
+                        <button type="button" draggable="true" (dragstart)="startDrag($event, section, item)" (dragend)="endDrag()" [attr.aria-label]="'Drag ' + item.title">⠿</button>
+                        <span>{{ item.title }}</span>
+                        <details #itemMenu (keydown.escape)="closeMenu($event, itemMenu)" (focusout)="menuBlur($event, itemMenu)"><summary [attr.aria-label]="'Actions for ' + item.title">⋯</summary><div class="action-menu">
+                            <button type="button" (click)="editItem(section, item); itemMenu.open = false">Edit Entry</button>
+                            <button type="button" [disabled]="section.entries.length >= 1000" (click)="duplicate(section, item); itemMenu.open = false">Duplicate Entry</button>
+                            <button type="button" [disabled]="itemIndex === 0" (click)="moveItem(section, itemIndex, -1)">Move Entry Up</button>
+                            <button type="button" [disabled]="itemIndex === section.entries.length - 1" (click)="moveItem(section, itemIndex, 1)">Move Entry Down</button>
+                            <button type="button" (click)="confirmDelete(section, item); itemMenu.open = false">Delete Entry</button>
+                        </div></details>
+                    </div>
+                } @empty { <button type="button" (click)="editItem(section)">Add the first entry</button> }
+            </div>
+        </section>
+    }
+</div>
+@if (mode(); as currentMode) {
+    <div class="checklist-backdrop">
+        <section class="checklist-dialog" role="dialog" aria-modal="true" aria-label="Checklist editor" ggDialogFocus ggDialogInitialFocus="[data-checklist-title]" (keydown.escape)="$event.stopPropagation(); close()" (keydown.tab)="$event.stopPropagation()" (keydown.enter)="submitDialog($event)">
+            @if (currentMode === 'section') {
+                @if (sectionDraft(); as draft) {
+                    <h3>{{ sections().includes(draft) ? 'Edit' : 'Configure' }} Checklist Grid</h3>
+                    <label>Title *<input data-checklist-title [ngModelOptions]="{standalone: true}" [(ngModel)]="draft.title" maxlength="300" required /></label>
+                    <label>Section Icon<select ggSelect [ngModelOptions]="{standalone: true}" [(ngModel)]="draft.icon"><option [ngValue]="undefined">None</option>@for (icon of icons; track icon.id) { <option [value]="'preset:' + icon.id" [attr.data-icon-path]="icon.paths.join(' ')">{{ icon.label }}</option> }</select></label>
+                    <label>Columns<select ggSelect [ngModelOptions]="{standalone: true}" [(ngModel)]="draft.columns"><option [ngValue]="1">1</option><option [ngValue]="2">2</option><option [ngValue]="3">3</option></select></label>
+                    <label class="toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="{standalone: true}" [ngModel]="draft.collapsible !== false" (ngModelChange)="draft.collapsible = $event" /> Collapsible</label>
+                    <label class="toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="{standalone: true}" [ngModel]="draft.showCount !== false" (ngModelChange)="draft.showCount = $event" /> Show completion count</label>
+                    <label class="toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="{standalone: true}" [ngModel]="draft.showPercentage !== false" (ngModelChange)="draft.showPercentage = $event" /> Show completion percentage</label>
+                    <label class="toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="{standalone: true}" [(ngModel)]="draft.includeInParentProgress" /> Include in parent story progress</label>
+                    @if (error()) { <p role="alert">{{ error() }}</p> }
+                    <footer><button type="button" (click)="close()">Cancel</button><button type="button" (click)="saveSection()">Save Section</button></footer>
+                }
+            } @else if (currentMode === 'entry') {
+                @if (itemDraft(); as item) {
+                    <h3>{{ editingItem() ? 'Edit Entry' : 'Add Entry' }} · {{ section()?.title }}</h3>
+                    <label>Title *<input data-checklist-title [ngModelOptions]="{standalone: true}" [(ngModel)]="item.title" maxlength="1000" required /></label>
+                    <label>Notes<textarea [ngModelOptions]="{standalone: true}" [(ngModel)]="item.notes" rows="3" maxlength="4000"></textarea></label>
+                    <label>Reference URL<input type="url" [ngModelOptions]="{standalone: true}" [(ngModel)]="item.referenceUrl" placeholder="https://..." maxlength="2048" /></label>
+                    <label class="toggle"><input ggCheckbox type="checkbox" [ngModelOptions]="{standalone: true}" [(ngModel)]="item.missable" /> Missable</label>
+                    @if (error()) { <p role="alert">{{ error() }}</p> }
+                    <footer><button type="button" (click)="close()">Cancel</button>@if (!editingItem()) { <button type="button" (click)="saveItem(true)">Save &amp; Add Another</button> }<button type="button" (click)="saveItem()">{{ editingItem() ? 'Save Changes' : 'Create Entry' }}</button></footer>
+                }
+            } @else if (currentMode === 'bulk') {
+                <h3>Add Multiple Entries · {{ section()?.title }}</h3>
+                <label>One entry per line<textarea data-checklist-title [ngModelOptions]="{standalone: true}" [ngModel]="bulk()" (ngModelChange)="bulk.set($event)" rows="10"></textarea></label>
+                <p>{{ bulkTitles().length }} entries to add. Duplicate titles are allowed.</p>
+                @if (error()) { <p role="alert">{{ error() }}</p> }
+                <footer><button type="button" (click)="close()">Cancel</button><button type="button" (click)="saveBulk()">Add Entries</button></footer>
+            } @else {
+                <h3>Delete {{ currentMode === 'delete-section' ? 'Section' : 'Entry' }}?</h3>
+                <p>{{ currentMode === 'delete-section' ? section()?.title : itemDraft()?.title }} will be removed when the story editor is saved. Existing private completion history is retained.</p>
+                <footer><button type="button" (click)="close()">Cancel</button><button type="button" (click)="deleteSelected()">Delete</button></footer>
+            }
+        </section>
+    </div>
+}

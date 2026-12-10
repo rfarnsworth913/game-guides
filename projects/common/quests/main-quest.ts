@@ -20,7 +20,7 @@ export function reworkMainQuestTemplate(source: PatchOverview, title: string): {
     for (const group of patchGroups(template)) {
         const savedGroup = template.groups!.find(item => item.id === group.id);
         if (!savedGroup) {continue;}
-        if (savedGroup.groupType === 'content') {continue;}
+        if (savedGroup.groupType === 'content' || savedGroup.trackHeaderCompletion) {continue;}
         if (!savedGroup.mainQuest) {
             const quests = group.rows.filter(row => !row.rowType || row.rowType === 'quest');
             const first = quests[0];
@@ -41,5 +41,5 @@ export function reworkMainQuestTemplate(source: PatchOverview, title: string): {
 
 /** All stored row records, including non-trackable parent headings, for lossless checks. */
 export function mainQuestRecords(template: PatchOverview): StoryTableRow[] {
-    return [...template.rows, ...(template.groups ?? []).flatMap(group => group.mainQuest ? [group.mainQuest] : [])];
+    return [...template.rows, ...(template.groups ?? []).flatMap(group => [...(group.mainQuest ? [group.mainQuest] : []), ...(group.headerTask ? [{ ...group.headerTask, content: group.mainQuest?.content || group.title }] : []), ...(group.routes ?? []).flatMap(route => route.headerTask ? [{ ...route.headerTask, content: route.title }] : [])])];
 }

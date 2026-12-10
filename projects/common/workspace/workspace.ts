@@ -1,7 +1,10 @@
-import { validEventSchedule } from '@common/events/event-dates';
+import { checklistTasks } from '@common/quests/story-checklist';
+import { isValidAchievementEntry } from '@common/achievements/achievement-catalog';
+import { currentEventState, eventFromCatalog, validEventDefinition } from '@common/events/event-definition';
 import { validPatchOverview, validRowCompletion } from '@common/quests/story-template';
 import {validInventoryMetadata} from '@common/inventory/inventory-config';
 import { isStoryDivider, storyRowDone, storyTemplateFor } from '@common/quests/story-guide';
+import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
 import { validCharacterCollection, validCharacterDefinition, validCharacterRules } from '@common/characters/characters';
 import type { Entry, PlayerState, CatalogEntry } from '@lib/types/workspace.type';
 import { GAMES } from '@lib/constants/workspace.constants';
@@ -69,7 +72,7 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                 (e.maxStack === globalThis.undefined || (e.kind === 'inventory' && Number.isSafeInteger(e.maxStack) && e.maxStack >= 1 && e.maxStack <= 1e9)) &&
                 (e.inventoryMetadata === globalThis.undefined || (e.kind === 'inventory' && validInventoryMetadata(e.inventoryMetadata))) &&
                 (e.kind !== 'inventory' || (Number.isSafeInteger(e.quantity) && e.quantity <= (e.maxStack ?? 1e9))) &&
-                [e.startDate, e.endDate, e.eventType].every((field) => typeof field === 'undefined' || (typeof field === 'string' && field.length <= 160)) &&
+                isValidAchievementEntry(e) &&
                 validPatchOverview(e.patchOverview) &&
                 validPatchOverview(e.mainStory) &&
                 validPatchOverview(e.sideStories) &&
@@ -91,9 +94,6 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
                     e.icon,
                     e.sectionImageUrl,
                     e.wikiUrl,
-                    e.reward,
-                    e.requirementText,
-                    e.rewardIcon,
                     e.description,
                     e.storySection,
                 ].every((v) => typeof v === 'undefined' || typeof v === 'string') &&
@@ -118,13 +118,16 @@ export function validEntries(value: unknown, gameIds: readonly string[] | null =
 
 /** Legacy combined editor projection; shared persistence must use catalog/player contracts separately. */
 export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
+    player = currentEventState(entry.eventDefinition, player);
     const template = storyTemplateFor(entry);
     const sharedEvent = entry.kind === 'events' || (entry.kind === 'story' && !!entry.eventId);
-    const quests = template?.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional));
+    const quests = template ? [...template.rows.filter((row) => (!row.rowType || row.rowType === 'quest') && (!sharedEvent || !row.optional)), ...checklistTasks(template, true)] : globalThis.undefined;
+    const groupProgress = hasGroupTracking(template) ? storyTemplateProgress({ ...entry, ...player } as Entry, template).progression : null;
     return {
         ...entry,
+        ...(player?.eventCycle ? {eventCycle:player.eventCycle} : {}),
         completed:
-            isStoryDivider(entry) ? false : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
+            isStoryDivider(entry) ? false : groupProgress ? groupProgress.total > 0 && groupProgress.completed === groupProgress.total : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
                 ? quests!.length > 0 &&
                   quests!.every(
                       (row) => storyRowDone({ ...entry, ...player } as Entry, row),
@@ -139,6 +142,8 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
 }
 /** Whitelist catalog fields to keep player state and arbitrary imported properties out of shared content. */
 export function toCatalog(entry: Entry): CatalogEntry {
+    if (!isValidAchievementEntry(entry)) { throw new Error('Invalid achievement entry. Current definitions are required; older achievement formats are not supported.'); }
+    if (entry.kind === 'events' && entry.eventDefinition) {entry = {...entry, eventDefinition:eventFromCatalog(entry)};}
     return {
         id: entry.id,
         game: entry.game,
@@ -151,13 +156,12 @@ export function toCatalog(entry: Entry): CatalogEntry {
         requirements: entry.requirements,
         order: entry.order,
         day: entry.day,
+        ...(entry.achievement ? { achievement: entry.achievement } : {}),
+        ...(entry.achievementCategory ? { achievementCategory: entry.achievementCategory } : {}),
         ...(entry.region !== globalThis.undefined ? { region: entry.region } : {}),
         ...(entry.maxStack !== globalThis.undefined ? { maxStack: entry.maxStack } : {}),
         ...(entry.inventoryMetadata !== globalThis.undefined ? { inventoryMetadata: entry.inventoryMetadata } : {}),
-        ...(entry.startDate !== globalThis.undefined ? { startDate: entry.startDate } : {}),
-        ...(entry.endDate !== globalThis.undefined ? { endDate: entry.endDate } : {}),
-        ...(entry.eventType !== globalThis.undefined ? { eventType: entry.eventType } : {}),
-        ...(entry.eventSchedule ? { eventSchedule: entry.eventSchedule } : {}),
+        ...(entry.kind === 'events' && entry.eventDefinition ? {eventDefinition:entry.eventDefinition} : {}),
         ...(entry.characterDefinition !== globalThis.undefined ? { characterDefinition: entry.characterDefinition } : {}),
         ...(entry.equipmentDefinition !== globalThis.undefined ? {equipmentDefinition:entry.equipmentDefinition} : {}),
         ...(entry.characterInformation !== globalThis.undefined && !(entry.kind === 'story' && entry.characterId) ? { characterInformation: entry.characterInformation } : {}),
@@ -175,10 +179,7 @@ export function toCatalog(entry: Entry): CatalogEntry {
         ...(entry.icon !== globalThis.undefined ? { icon: entry.icon } : {}),
         ...(entry.sectionImageUrl !== globalThis.undefined ? { sectionImageUrl: entry.sectionImageUrl } : {}),
         ...(entry.wikiUrl !== globalThis.undefined ? { wikiUrl: entry.wikiUrl } : {}),
-        ...(entry.reward !== globalThis.undefined ? { reward: entry.reward } : {}),
-        ...(entry.rewardIcon !== globalThis.undefined ? { rewardIcon: entry.rewardIcon } : {}),
         ...(entry.description !== globalThis.undefined ? { description: entry.description } : {}),
-        ...(entry.requirementText !== globalThis.undefined ? { requirementText: entry.requirementText } : {}),
     } as CatalogEntry; // Legacy adapter preserves stored fields; new callers use discriminated contracts.
 }
 export function validCatalog(value: unknown, game: string): value is CatalogEntry[] {
@@ -186,6 +187,7 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
         return false;
     }
     const allowed = new Set([
+        'achievement', 'achievementCategory',
         'id',
         'game',
         'kind',
@@ -200,17 +202,11 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
         'region',
         'maxStack',
         'inventoryMetadata',
-        'startDate',
-        'endDate',
-        'eventType',
-        'eventSchedule',
+        'eventDefinition',
         'icon',
         'sectionImageUrl',
         'wikiUrl',
-        'reward',
-        'rewardIcon',
         'description',
-        'requirementText',
         'storySection',
         'patchOverview',
         'mainStory',
@@ -236,7 +232,8 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
     ) {
         return false;
     }
-    if (!value.every((entry: unknown) => !!entry && typeof entry === 'object' && (!('eventSchedule' in entry) || validEventSchedule(entry.eventSchedule)))) {return false;}
+    if (!value.every((entry: unknown) => !!entry && typeof entry === 'object' &&
+        (!('eventDefinition' in entry) || entry.eventDefinition === globalThis.undefined || validEventDefinition(entry.eventDefinition)))) { return false; }
     const entries = (value as CatalogEntry[]).map((e) => fromCatalog(e));
     if (entries.some((entry) => !Number.isSafeInteger(entry.order))) {
         return false;
@@ -261,46 +258,6 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
             e.requirements.every((r) => ids.get(r.item)?.kind === 'inventory'),
     );
 }
-/** Legacy compatibility: preserve earlier standalone achievements by placing them into categories. */
-export function migrateAchievements(entries: Entry[]): Entry[] {
-    const result = entries.map((e) => ({ ...e }));
-    for (const achievement of result.filter((e) => e.kind === 'achievements')) {
-        if (
-            result.some(
-                (e) =>
-                    e.kind === 'achievement-category' &&
-                    e.id === achievement.category &&
-                    e.game === achievement.game,
-            )
-        ) {
-            continue;
-        }
-        const title =
-            achievement.category && achievement.category !== 'Materials'
-                ? achievement.category
-                : 'General';
-        const id = `achievement-category:${achievement.game}:${encodeURIComponent(title)}`;
-        if (!result.some((e) => e.id === id)) {
-            result.push({
-                ...achievement,
-                id,
-                kind: 'achievement-category',
-                name: title,
-                icon: '\u2606',
-                wikiUrl: '',
-                reward: '',
-                notes: '',
-                category: '',
-                completed: false,
-                members: [],
-                requirements: [],
-            });
-        }
-        achievement.category = id;
-        achievement.requirementText ??= achievement.notes;
-    }
-    return result;
-}
 export function parseBackup(raw: string, gameIds: readonly string[] | null = GAMES.map(game => game.id)): Entry[] {
     const data: unknown = JSON.parse(raw);
     if (
@@ -313,7 +270,16 @@ export function parseBackup(raw: string, gameIds: readonly string[] | null = GAM
         ('characterRules' in data && (!data.characterRules || typeof data.characterRules !== 'object' || Array.isArray(data.characterRules) ||
             !Object.entries(data.characterRules).every(([game, rules]) => validGameId(game) && (gameIds === null || gameIds.includes(game)) && validCharacterRules(rules))))
     ) {
+        const achievements = data && typeof data === 'object' && 'entries' in data && Array.isArray(data.entries)
+            ? data.entries.filter((entry: unknown) => !!entry && typeof entry === 'object' && 'kind' in entry && ['achievements', 'achievement-category'].includes(String(entry.kind))) : [];
+        if (achievements.some(entry => !isValidAchievementEntry(entry))) {
+            throw new Error('Invalid achievement backup. Current achievement definitions are required; older achievement formats must be converted separately.');
+        }
         throw new Error('Invalid workspace backup');
     }
-    return migrateStory(migrateAchievements(data.entries));
+    const entries = data.entries;
+    if (entries.some(entry => entry.kind === 'achievements' && !entries.some(category => category.game === entry.game && category.kind === 'achievement-category' && category.id === entry.category))) {
+        throw new Error('Invalid achievement backup: an achievement references a missing category.');
+    }
+    return migrateStory(entries);
 }

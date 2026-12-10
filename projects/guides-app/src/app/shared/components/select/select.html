@@ -1,0 +1,55 @@
+<div class="select-shell" [class.editable-chips]="config().multiple && config().display === 'chips' && config().clearable && selectedOptions().length">
+<button #trigger type="button" class="select-trigger" [class.small]="config().size === 'small'" [class.large]="config().size === 'large'" [class.invalid]="invalid()" [disabled]="disabled()" role="combobox" aria-haspopup="listbox" [attr.aria-label]="ariaLabel()" [attr.aria-describedby]="describedBy()" [attr.aria-required]="required()" [attr.aria-invalid]="invalid() || null" [attr.aria-expanded]="opened()" [attr.aria-controls]="opened() ? id + '-list' : null" [attr.aria-activedescendant]="opened() && active() >= 0 ? id + '-option-' + active() : null" (click)="toggle()" (keydown)="keydown($event)" (blur)="blur($event)">
+    <span class="select-value" [class.placeholder]="!selectedOptions().length">
+        @if (config().multiple && (config().display === 'chips' || config().display === 'icons') && selectedOptions().length) {
+            @for (option of visibleSelected(); track $index) { <span class="select-chip" [title]="option.label"><ng-container *ngTemplateOutlet="icon; context: {$implicit: option.icon}" />@if (config().display !== 'icons') { <span>{{ option.label }}</span> }</span> }
+            @if (selectedOptions().length > visibleSelected().length) { <span>+{{ selectedOptions().length - visibleSelected().length }} more</span> }
+        } @else {
+            @if (!config().multiple && selectedOptions()[0]?.icon) { <ng-container *ngTemplateOutlet="icon; context: {$implicit: selectedOptions()[0].icon}" /> }
+            <span class="select-summary">{{ summary() }}</span>
+        }
+    </span>
+    @if (config().loading) { <span class="select-spinner" aria-label="Loading"></span> }
+    <svg class="select-chevron" [class.open]="opened()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+</button>
+@if (config().multiple && config().display === 'chips' && selectedOptions().length && config().clearable) {
+    <div class="select-removals" aria-label="Remove selected items">@for (option of visibleSelected(); track $index) { <button type="button" [disabled]="disabled()" [attr.aria-label]="'Remove ' + option.label" (click)="remove(option, $event)">{{ option.label }} ×</button> }@if (selectedOptions().length > visibleSelected().length) { <span>+{{ selectedOptions().length - visibleSelected().length }} more</span> }</div>
+}
+</div>
+<ng-template #panel>
+    <div class="select-panel" [class.descriptive]="hasDescriptions()" (keydown)="keydown($event)">
+        @if (config().searchable) { <input class="select-search" type="search" role="combobox" aria-autocomplete="list" [attr.aria-label]="config().searchPlaceholder || 'Search options'" [attr.aria-controls]="id + '-list'" aria-expanded="true" [attr.aria-activedescendant]="active() >= 0 ? id + '-option-' + active() : null" [placeholder]="config().searchPlaceholder || 'Search options...'" [value]="query()" (input)="search($event)" /> }
+        @if ((config().multiple && config().selectAll) || config().clearable) {
+            <div class="select-tools">@if (config().multiple && config().selectAll) { <button type="button" (click)="selectShown()">{{ allSelected() ? 'Deselect' : 'Select' }} all{{ query() ? ' shown' : '' }}</button> }@if (config().clearable) { <button type="button" (click)="clear()">Clear</button> }</div>
+        }
+        <div [id]="id + '-list'" role="listbox" [attr.aria-label]="ariaLabel()" [attr.aria-multiselectable]="config().multiple || null" class="select-list">
+            @if (config().loading) { <p class="select-empty" role="status">Loading options...</p> }
+            @else if (!filtered().length) { <p class="select-empty" role="status">No matching options</p> }
+            @else if (config().virtualScroll) {
+                <cdk-virtual-scroll-viewport [itemSize]="hasDescriptions() ? 52 : 36" [style.height.px]="math.min(virtualRows().length * (hasDescriptions() ? 52 : 36), 240)">
+                    <ng-container *cdkVirtualFor="let row of virtualRows()">
+                        @if (row.heading) { <div class="select-group virtual-group" role="presentation"><span>{{ row.heading }}</span>@if (config().multiple && config().groupSelection) { <button type="button" [attr.aria-label]="'Toggle all in ' + row.heading" (click)="selectShown(row.heading)">Toggle group</button> }</div> }
+                        @else { <ng-container *ngTemplateOutlet="optionRow; context: {$implicit: row.option, index: row.index}" /> }
+                    </ng-container>
+                </cdk-virtual-scroll-viewport>
+            } @else {
+                @for (option of filtered(); track $index; let index = $index) {
+                    @if (option.group && (index === 0 || filtered()[index - 1].group !== option.group)) { <div class="select-group" role="presentation"><span>{{ option.group }}</span>@if (config().multiple && config().groupSelection) { <button type="button" [attr.aria-label]="'Toggle all in ' + option.group" (click)="selectShown(option.group)">Toggle group</button> }</div> }
+                    <ng-container *ngTemplateOutlet="optionRow; context: {$implicit: option, index: index}" />
+                }
+            }
+        </div>
+        @if (config().multiple) { <div class="select-footer" aria-live="polite">{{ selectedOptions().length }} of {{ options().length }} selected@if (config().maxSelections) { <span> · Maximum {{ config().maxSelections }}</span> }</div> }
+    </div>
+</ng-template>
+<ng-template #optionRow let-option let-index="index">
+    <div class="select-option" role="option" tabindex="-1" [id]="id + '-option-' + index" [attr.aria-selected]="selected(option)" [attr.aria-disabled]="limited(option) || null" [class.selected]="selected(option)" [class.active]="active() === index" [class.disabled]="limited(option)" (pointerdown)="$event.preventDefault()" (click)="choose(option)" (keydown.enter)="$event.stopPropagation(); choose(option)" (mouseenter)="active.set(index)">
+        @if (config().multiple) { <input ggCheckbox type="checkbox" tabindex="-1" aria-hidden="true" [checked]="selected(option)" [disabled]="limited(option)" /> }
+        @if (optionTemplate(); as custom) { <ng-container *ngTemplateOutlet="custom; context: {$implicit: option, selected: selected(option)}" /> }
+        @else { <ng-container *ngTemplateOutlet="icon; context: {$implicit: option.icon}" /><span class="select-option-copy"><span>{{ option.label }}</span>@if (option.description) { <small>{{ option.description }}</small> }</span> }
+        @if (!config().multiple && selected(option)) { <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg> }
+    </div>
+</ng-template>
+<ng-template #icon let-icon>
+    @if (icon) { <span class="select-icon" [style.color]="icon.color">@if (safeImage(icon); as image) { <img [src]="image" alt="" /> }@else if (icon.path) { <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path [attr.d]="icon.path" /></svg> }@else { <span aria-hidden="true">{{ icon.symbol }}</span> }</span> }
+</ng-template>

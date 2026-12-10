@@ -1,3 +1,11 @@
+import { eventCollectionIssues } from '@common/events/event-catalog-validation';
+import { eventScheduleIssues } from '@common/events/event-schedule-validation';
+import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
+import {eventFromCatalog, validEventDefinition} from '@common/events/event-definition';
+import { ContentReview } from "../../features/global/content-review/content-review";
+import { ImageUploadScope } from '../../shared/components/image-selector/image-upload-scope';
+import { SelectDirective } from '../../shared/directives/select/select';
+import { CheckboxDirective } from '../../shared/directives/checkbox/checkbox';
 import { DashboardPage } from '../../features/global/dashboard/pages/dashboard/dashboard';
 import { SettingsPage } from '../../features/global/settings/pages/settings/settings';
 import { ProgressionPage } from '../../features/gacha/progression/pages/progression/progression';
@@ -17,8 +25,8 @@ import { Events } from "../../features/gacha/events/pages/events/events";
 import { Teams } from "../../features/gacha/teams/pages/teams/teams";
 import { Inventory } from "../../features/gacha/inventory/pages/inventory/inventory";
 import { Farming } from "../../features/gacha/farming/pages/farming/farming";
-import { GameImagePicker } from "../../shared/components/image-selector/game-image-picker";
-import { EventType } from "@lib/enums/event-types.enum";
+import { ImageSelector } from "../../shared/components/image-selector/image-selector";
+import { EventType, EventRecurrence, EventAvailability } from "@lib/enums/event-types.enum";
 import { guideUrl } from "@common/characters/characters";
 import { eventDate } from "../../features/gacha/events/utils/event-calendar";
 import { BackToTop } from "../../shared/components/back-to-top/back-to-top";
@@ -28,14 +36,17 @@ import { GameManager, type GameManagementRequest } from './components/game-manag
 import { canAccessGame, canAccessFeature } from '@common/workspace/game-overview';
 import { GameLibraryPage } from '../../features/global/game-library/pages/game-library';
 
-@Component({
+@Component({providers: [ImageUploadScope],
     selector: 'gg-workspace',
-    imports: [DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, GameImagePicker, BackToTop, WorkspaceSidebar, GameManager],
+    imports: [ContentReview, SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
     templateUrl: "./workspace.html",
     styleUrl: "./workspace.scss",
 })
 export class Workspace {
-    readonly eventTypes = [...Object.values(EventType), 'custom'];
+    readonly imageUploads = inject(ImageUploadScope);
+    readonly eventTypes = Object.values(EventType).sort();
+    readonly eventRecurrences = Object.values(EventRecurrence).sort();
+    readonly eventAvailabilities = Object.values(EventAvailability).sort();
     private readonly router = inject(Router);
     readonly store = inject(WorkspaceStore);
     readonly theme = inject(ThemeService);
@@ -67,7 +78,7 @@ export class Workspace {
     readonly context = computed(() => this.games().find((g) => g.gameId === this.params()?.get('game')));
     readonly pageAccessible = computed(() => !this.params()?.get('game') || canAccessFeature(this.context(), this.page(), this.store.canEdit()));
     constructor() {
-        effect(()=>{const library=['games','library','dashboard'].includes(this.page());untracked(()=>{this.store.initialize(library).catch(()=>this.notice.set('Could not initialize game data.'));});});
+        effect(()=>{const library=['games','library','dashboard','content-review'].includes(this.page());untracked(()=>{this.store.initialize(library).catch(()=>this.notice.set('Could not initialize game data.'));});});
         effect(() => {
             const game = this.params()?.get('game');
             if (game && !this.context() && this.store.initialized()) {
@@ -156,6 +167,44 @@ export class Workspace {
                   order: this.count('story') + 1,
                   day: 'Any day',
               };
+        if (this.editor.kind === 'events' && !this.editor.eventDefinition) {
+            this.editor.eventDefinition = {id:this.editor.id,name:this.editor.name,url:this.editor.wikiUrl ?? '',version:'0',source:'editor',
+                classification:{type:EventType.Activity,availability:EventAvailability.Limited},
+                schedule:{startDate:null,endDate:null,recurrence:EventRecurrence.None}};
+        }
+    }
+    setEventRecurrence(value:EventRecurrence):void {
+        const schedule=this.editor?.eventDefinition?.schedule;
+        if (!schedule) {return;}
+        schedule.recurrence=value;
+        if (value === EventRecurrence.None) { delete schedule.resetClock; }
+        else if (value !== EventRecurrence.Custom && !schedule.resetClock && this.editor) {
+            const clock = EVENT_SCHEDULES[this.editor.game];
+            if (clock) { schedule.resetClock = { ...clock }; }
+        }
+        if (value !== EventRecurrence.WeeklyLinked && this.editor?.eventDefinition) { delete this.editor.eventDefinition.linkedEventId; }
+        if (value === EventRecurrence.Weekly || value === EventRecurrence.WeeklyLinked) {schedule.resetDayOfWeek ??=1;}
+        else {delete schedule.resetDayOfWeek;}
+        if (value === EventRecurrence.Monthly) {schedule.resetDayOfMonth ??=1;}
+        else {delete schedule.resetDayOfMonth;}
+    }
+    setEventResetClock(enabled:boolean):void {
+        const schedule=this.editor?.eventDefinition?.schedule;
+        if (!schedule) {return;}
+        if (enabled) {schedule.resetClock ??={hour:0,minute:0,second:0,utcOffset:0};}
+        else if ([EventRecurrence.None, EventRecurrence.Custom].includes(schedule.recurrence)) {delete schedule.resetClock;}
+    }
+    eventLinkOptions(): Entry[] {
+        return this.store.entries().filter(entry => entry.game === this.editor?.game && entry.kind === 'events'
+            && entry.id !== this.editor?.id && entry.eventDefinition?.schedule.recurrence === EventRecurrence.WeeklyLinked);
+    }
+    eventEditorIssues(): string[] {
+        if (this.editor?.kind !== 'events' || !this.editor.eventDefinition) { return []; }
+        const event = eventFromCatalog(this.editor);
+        const schedules = eventScheduleIssues(event.schedule);
+        if (schedules.length) { return schedules; }
+        return eventCollectionIssues([...this.store.entries().filter(entry => entry.game === this.editor?.game
+            && entry.kind === 'events' && entry.id !== this.editor?.id && entry.eventDefinition).map(entry => eventFromCatalog(entry)), event]);
     }
     inventoryMetadataText(field:'aliases'|'tags'|'categoryIds', value:string):void {
         if (!this.editor) {return;}
@@ -215,10 +264,15 @@ export class Workspace {
         this.editor.name = this.editor.name.trim();
         if (this.editor.kind === 'events') {
             const entry = this.editor;
+            const issues = this.eventEditorIssues();
+            if (issues.length || !validEventDefinition(eventFromCatalog(entry))) {
+                this.formError = issues.join(' ') || 'Check the event name, type, availability and URL.';
+                return;
+            }
             if ((entry.wikiUrl && !guideUrl(entry.wikiUrl)) ||
-                (entry.startDate && !eventDate(entry.startDate, false, entry.eventSchedule)) ||
-                (entry.endDate && !eventDate(entry.endDate, true, entry.eventSchedule)) ||
-                (entry.startDate && entry.endDate && eventDate(entry.endDate, true, entry.eventSchedule)! <= eventDate(entry.startDate, false, entry.eventSchedule)!)) {
+                (entry.eventDefinition?.schedule.startDate && !eventDate(entry.eventDefinition?.schedule.startDate, false)) ||
+                (entry.eventDefinition?.schedule.endDate && !eventDate(entry.eventDefinition?.schedule.endDate, true)) ||
+                (entry.eventDefinition?.schedule.startDate && entry.eventDefinition?.schedule.endDate && eventDate(entry.eventDefinition?.schedule.endDate, true)! <= eventDate(entry.eventDefinition?.schedule.startDate, false)!)) {
                 this.formError = 'Use an HTTP(S) event URL and valid dates, with the end on or after the start.';
                 return;
             }
@@ -227,6 +281,7 @@ export class Workspace {
             this.formError = 'Enter a name and valid non-negative numbers.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.formError = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.save(this.editor)) {
             this.editor = null;
             this.notice.set('Game data saved. Player progress stays on this device.');

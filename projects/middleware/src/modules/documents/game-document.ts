@@ -1,21 +1,13 @@
-import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
-import type { StoredGameDocument, StoredAchievementRow, StoredAchievement, StoredEvent, StoredStory } from './stored-document.types';
+import {eventCatalogProjection, eventFromCatalog, validEventDefinition} from '@common/events/event-definition';
+import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
+import { requireAchievementDefinition, requireAchievementCategoryDefinition, parseAchievementCategories } from '@common/achievements/achievement-catalog';
+import type { StoredGameDocument, StoredEvent, StoredStory } from './stored-document.types';
 type Document = Record<string, unknown>;
-type GameArrays = { story: StoredStory[]; achievements: StoredAchievement[]; events: StoredEvent[]; characters: CatalogEntry[]; inventory: CatalogEntry[]; plans: CatalogEntry[]; teams: CatalogEntry[] };
-import { createHash } from 'node:crypto';
+type GameArrays = { story: StoredStory[]; achievements: AchievementCategory[]; events: StoredEvent[]; characters: CatalogEntry[]; inventory: CatalogEntry[]; plans: CatalogEntry[]; teams: CatalogEntry[] };
 import { LEGACY_CATALOG_FIELDS } from "@lib/constants/workspace.constants";
-import type { CatalogEntry, Kind } from "@lib/types/workspace.type";
+import type { CatalogEntry } from "@lib/types/workspace.type";
 import { validCatalog } from "@common/workspace/workspace";
 import { decodeStory, encodeStory, mergeStory } from "./stories/story-document";
-
-function integerOrder(value: unknown): number {
-    const order = Number(value ?? 0);
-    if (!Number.isSafeInteger(order)) {
-        throw new Error('Achievement order must be an integer; original data was preserved.');
-    }
-    return order;
-}
-
 
 export const GAME_ARRAYS = [
     'achievements',
@@ -26,115 +18,33 @@ export const GAME_ARRAYS = [
     'story',
     'teams',
 ] as const;
-const OTHER_ARRAYS = GAME_ARRAYS.filter((field) => field !== 'achievements' && field !== 'story');
-
-function achievement(entry: CatalogEntry) {
-    return {
-        _id: entry.id,
-        title: entry.name,
-        order: entry.order,
-        icon: entry.icon ?? '',
-        reward: entry.reward ?? '',
-        rewardIcon: entry.rewardIcon ?? '',
-        description: entry.description ?? '',
-        url: entry.wikiUrl ?? '',
-        // Older backups may contain notes as well as a description. Preserve both.
-        ...(entry.notes ? { notes: entry.notes } : {}),
-    };
-}
+const OTHER_ARRAYS = GAME_ARRAYS.filter((field) => field !== 'achievements' && field !== 'story' && field !== 'events');
 
 /** The HTTP adapter remains flat so browser progress keys and existing backups stay compatible. */
 export function encodeEntries(entries: CatalogEntry[]): GameArrays {
     const result = {} as GameArrays;
     result['story'] = encodeStory(entries);
+    result.events = entries.filter(entry => entry.kind === 'events').map(eventFromCatalog);
     for (const field of OTHER_ARRAYS) {
         result[field] = entries.filter((entry) => entry.kind === field);
     }
     result['achievements'] = entries
-        .filter((entry) => entry.kind === 'achievement-category')
-        .map((category) => ({
-            ...achievement(category),
-            achievements: entries
-                .filter((entry) => entry.kind === 'achievements' && entry.category === category.id)
-                .map((entry) => ({
-                    ...achievement(entry),
-                    requirements: entry.requirementText ?? '',
-                })),
+        .filter(entry => entry.kind === 'achievement-category').sort((a,b) => a.order - b.order)
+        .map(category => ({
+            ...requireAchievementCategoryDefinition(category), id: category.id, name: category.name,
+            achievements: entries.filter(entry => entry.kind === 'achievements' && entry.category === category.id).sort((a,b) => a.order - b.order)
+                .map(entry => ({ ...requireAchievementDefinition(entry), id: entry.id, name: entry.name })),
         }));
     return result;
 }
 
-function decodeAchievement(value: StoredAchievementRow, game: string, kind: Kind, category = ''): CatalogEntry {
-    return {
-        id: String(value['_id']),
-        game,
-        kind,
-        name: value['title'] ?? '',
-        order: Number(value['order'] ?? 0),
-        icon: value['icon'] ?? '',
-        reward: value['reward'] ?? '',
-        rewardIcon: value['rewardIcon'] ?? '',
-        description: value['description'] ?? '',
-        wikiUrl: value['url'] ?? '',
-        notes: value['notes'] ?? '',
-        category,
-        rarity: 1,
-        members: [],
-        requirements: [],
-        day: '',
-        ...(kind === 'achievements' ? { requirementText: value['requirements'] ?? '' } : {}),
-    };
-}
-
-const eventDate = (value: unknown): string =>
-    value instanceof Date
-        ? Number.isFinite(value.getTime())
-            ? value.toISOString()
-            : ''
-        : typeof value === 'string'
-          ? value
-          : '';
-/** Parser records stay authoritative. The identity includes the period so renewed tasks start fresh. */
-function parsedEvent(value: StoredEvent, game: string, order: number): CatalogEntry {
-    const startDate = eventDate(value['startDate']);
-    const endDate = eventDate(value['endDate']);
-    const identity = JSON.stringify([
-        game,
-        String(value['_id'] as string | number | undefined ?? ''),
-        value['title'],
-        value['url'],
-        value['eventType'],
-        startDate,
-        endDate,
-    ]);
-    return {
-        id: 'parsed-event-' + createHash('sha256').update(identity).digest('hex').slice(0, 32),
-        game,
-        kind: 'events',
-        name: value['title'] ?? '',
-        notes: '',
-        category: value['eventType'] ?? '',
-        eventType: value['eventType'] ?? '',
-        ...(['daily', 'weekly', 'weekly-linked', 'monthly', 'end-game'].includes(value['eventType'] ?? '') && EVENT_SCHEDULES[game] ? { eventSchedule: EVENT_SCHEDULES[game] } : {}),
-        startDate,
-        endDate,
-        wikiUrl: typeof value['url'] === 'string' ? value['url'] : '',
-        icon: typeof value['icon'] === 'string' ? value['icon'] : '',
-        order,
-        rarity: 1,
-        members: [],
-        requirements: [],
-        day: '',
-    };
-}
-
-function parserEvents(document: StoredGameDocument): StoredEvent[] {
-    return (document['events'] ?? []).filter(
-        (entry: StoredEvent) =>
-            entry['kind'] !== 'events' &&
-            typeof entry['title'] === 'string' &&
-            entry['title'].trim(),
-    );
+function decodeAchievement(value: Achievement | AchievementCategory, game: string, order: number, category = ''): CatalogEntry {
+    const base = { id: value.id, game, name: value.name, order, notes: '', category, rarity: 1, members: [], requirements: [], day: '' };
+    if ('achievements' in value) {
+        const {achievements: _children, ...definition} = value;
+        return {...base, kind:'achievement-category', achievementCategory: definition};
+    }
+    return {...base, kind:'achievements', achievement:value};
 }
 
 export function decodeEntries(input: Document, game: string): CatalogEntry[] {
@@ -144,19 +54,14 @@ export function decodeEntries(input: Document, game: string): CatalogEntry[] {
             (entry: Document) => entry['kind'] === field && typeof entry['id'] === 'string',
         ) as CatalogEntry[],
     );
-    const ids = new Set(entries.map((entry) => entry.id));
-    for (const [index, value] of parserEvents(document).entries()) {
-        const entry = parsedEvent(value, game, index);
-        if (!ids.has(entry.id)) {
-            entries.push(entry);
-            ids.add(entry.id);
-        }
+    for (const [order, event] of (document.events ?? []).entries()) {
+        if (validEventDefinition(event)) {entries.push(eventCatalogProjection(event, game, order) as CatalogEntry);}
     }
     entries.push(...decodeStory(document['story'] ?? [], game));
-    for (const category of document['achievements'] ?? []) {
-        entries.push(decodeAchievement(category, game, 'achievement-category'));
-        for (const entry of category.achievements ?? []) {
-            entries.push(decodeAchievement(entry, game, 'achievements', String(category._id)));
+    for (const [index, category] of parseAchievementCategories(document['achievements'] ?? []).entries()) {
+        entries.push(decodeAchievement(category, game, index));
+        for (const [order, entry] of category.achievements.entries()) {
+            entries.push(decodeAchievement(entry, game, order, category.id));
         }
     }
     return entries;
@@ -168,18 +73,11 @@ export function mergeEntries(input: Document, entries: CatalogEntry[]): GameArra
     const arrays = encodeEntries(entries);
     arrays['story'] = mergeStory(document['story'] ?? [], entries);
     for (const field of OTHER_ARRAYS) {
-        const parsedIds = new Set(
-            field === 'events'
-                ? parserEvents(document).map(
-                      (entry, index) => parsedEvent(entry, entries[0]?.game ?? '', index).id,
-                  )
-                : [],
-        );
         (arrays as Record<string, unknown>)[field] = [
             ...(document[field] ?? []).filter(
                 (entry: Document) => !(entry['kind'] === field && typeof entry['id'] === 'string'),
             ),
-            ...(arrays[field] as CatalogEntry[]).filter((entry: CatalogEntry) => !parsedIds.has(entry.id) || !!entry.eventStory),
+            ...arrays[field],
         ];
     }
     return arrays;
@@ -225,18 +123,7 @@ export function migrateDocument(input: Document) {
             decodeStory(arrays['story'], legacyStory.game ?? ''),
         );
     }
-    arrays['achievements'] = arrays['achievements'].map((category: StoredAchievement) => ({
-        ...category,
-        order: integerOrder(category['order']),
-        achievements: (category['achievements'] ?? []).map((entry: StoredAchievementRow) => ({
-            ...entry,
-            order: integerOrder(entry['order']),
-        })),
-    }));
-    // Parser completion flags were defaults, not per-player progress.
-    arrays['events'] = arrays['events'].map(
-        ({ completed, quantity, target, ...event }: StoredEvent) => event,
-    );
+    arrays['achievements'] = parseAchievementCategories(arrays['achievements']);
     return {
         ...arrays,
         version: { title: '', releaseDate: '', url: '', ...document['version'] },

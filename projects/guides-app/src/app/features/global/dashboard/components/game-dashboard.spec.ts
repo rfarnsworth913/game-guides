@@ -1,3 +1,5 @@
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -9,9 +11,7 @@ import type { DashboardGame, DashboardSummary } from '@lib/types/dashboard.type'
 import type { Entry } from '@lib/types/workspace.type';
 
 describe('Game dashboard', () => {
-    const event = (id: string, extra: Partial<Entry> = {}): Entry => ({ id, game: 'genshin', kind: 'events', name: id,
-        category: 'temporary', eventType: 'temporary', completed: false, startDate: '2026-11-01', endDate: '2026-12-01',
-        order: 0, quantity: 0, target: 0, rarity: 1, day: '', notes: '', members: [], requirements: [], ...extra });
+    const event = (id: string, extra: Partial<Entry> = {}): Entry => ({ id, game: 'genshin', kind: 'events', name: id, category: 'temporary', completed: false, order: 0, quantity: 0, target: 0, rarity: 1, day: '', notes: '', members: [], requirements: [], ...extra, eventDefinition: eventFixture(id, { ...extra.eventDefinition?.schedule, startDate: '2026-11-01', endDate: '2026-12-01', recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }), ...extra });
     function setup() {
         const game = defaultGameOverview('genshin');
         const summary: DashboardGame = { game, version: 'Current patch', versionNumber: '6.2', story: { total: 2, completed: 1, started: true,
@@ -47,8 +47,8 @@ describe('Game dashboard', () => {
     });
     it('deduplicates scheduled tasks from timed events, excludes routine tasks and sorts deadlines', () => {
         const {fixture,page,root} = setup();
-        const entries = [event('today'),event('later'),event('soon',{endDate:'2026-11-27'}),event('daily',{eventType:'daily'}),event('weekly',{eventType:'weekly'}),
-            event('permanent',{eventType:'permanent'}),event('future',{startDate:'2026-11-28'}),event('done',{completed:true}),event('foreign',{game:'hsr'})];
+        const entries = [event('today'),event('later'),event('soon',{eventDefinition:eventFixture('soon',{endDate:'2026-11-27'})}),event('daily',{ eventDefinition: eventFixture('Festival', { recurrence: 'daily' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),event('weekly',{ eventDefinition: eventFixture('Festival', { recurrence: 'weekly' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),
+            event('permanent',{ eventDefinition: eventFixture('Festival', { recurrence: 'none' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),event('future',{eventDefinition:eventFixture('future',{startDate:'2026-11-28',endDate:'2026-12-02'})}),event('done',{completed:true}),event('foreign',{game:'hsr'})];
         fixture.componentRef.setInput('events',entries);fixture.componentRef.setInput('tasks',[entries[0]]);fixture.detectChanges();
         expect(page.eventItems().map(item=>item.id)).toEqual(['soon','later']);
         expect(page.statistics().find(item=>item.key==='events')?.value).toBe('4');

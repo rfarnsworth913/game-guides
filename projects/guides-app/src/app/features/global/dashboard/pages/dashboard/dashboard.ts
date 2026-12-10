@@ -43,11 +43,12 @@ export class DashboardPage {
         .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)).slice(0, 5));
     readonly todayTasks = computed(() => {
         this.calendarVersion();
+        if (this.store.loading() || !this.store.initialized() || this.data.eventsLoading() || this.data.eventsError() || this.data.events().errors.length) {return [];}
         const account = this.auth.user()?.id ?? 'guest', scope = this.context()?.gameId ?? '';
         let balanced = false;
         try {const saved: unknown = JSON.parse(localStorage.getItem(`gg-event-view-v1:${account}:${scope || 'global'}`) ?? '{}'); balanced = !!saved && typeof saved === 'object' && 'balanceEnabled' in saved && saved.balanceEnabled === true;} catch { /* Default calendar behavior. */ }
         const schedule = readEventSchedule('gg-event-schedule-v1:' + account);
-        const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).resolve() : null;
+        const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).preview() : null;
         return this.events().filter(entry => plan ? plan.assignments[balanceKey(entry)] === balanceDay(new Date(this.now())) : occursOn(entry, new Date(this.now())))
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
     });
@@ -103,7 +104,7 @@ export class DashboardPage {
     supports(feature: string): boolean {return this.games().some(game => (!this.context() || this.context()!.gameId === game.gameId) && this.supportsGame(game.gameId, feature));}
     link(feature: string, game = this.context()?.gameId): string {return game ? `/games/${game}/${feature}` : feature === 'events' ? '/events' : '/games';}
     gameName(id: string): string {return this.games().find(game => game.gameId === id)?.name ?? id;}
-    end(entry: Entry): number {return eventDate(entry.endDate, true, entry.eventSchedule)?.getTime() ?? Infinity;}
+    end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(value?: Progress): string {return value?.total ? `${Math.round(value.completed / value.total * 100)}%` : 'N/A';}

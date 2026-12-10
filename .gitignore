@@ -6,6 +6,17 @@
 /out-tsc
 /bazel-out
 
+# Keep local tooling ignored, but include inputs required by lint and CI tests.
+/tooling/*
+!/tooling/eslint/
+!/tooling/planning/
+/tooling/eslint/*
+!/tooling/eslint/*.mjs
+/tooling/planning/*
+!/tooling/planning/*.mjs
+!/tooling/planning/reference-material.json
+!/tooling/planning/current-state.json
+
 # Node
 **/node_modules/
 npm-debug.log

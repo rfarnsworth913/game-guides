@@ -17,7 +17,7 @@ describe('Inventory category editor', () => {
         fixture.detectChanges();
         const root = fixture.nativeElement as HTMLElement;
         expect(root.querySelectorAll('.category-row')).toHaveLength(2);
-        expect(root.querySelectorAll('gg-game-image-picker')).toHaveLength(2);
+        expect(root.querySelectorAll('gg-image-selector')).toHaveLength(2);
         expect(root.querySelectorAll('.rarity-card')).toHaveLength(1);
         const editor = fixture.componentInstance;
         editor.draggedCategory = 1;

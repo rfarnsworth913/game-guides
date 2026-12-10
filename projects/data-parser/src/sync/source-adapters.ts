@@ -13,7 +13,7 @@ const object = (value: unknown): Record<string, unknown> => {
 const string = (value: unknown): string => typeof value === 'string' ? value : '';
 
 /** Source-specific extraction; scheduling, persistence and run outcomes belong to GameSync. */
-export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies): Promise<{version: Version | null; events: EventExtraction | null}> {
+export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies): Promise<{version: Version | null; events: EventExtraction | null; versionPage?: SourcePage}> {
     let version: Version | null = null;
     let events: EventExtraction | null = null;
     if (new URL(source.url).hostname === "itunes.apple.com") {
@@ -49,7 +49,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
             const page = await dependencies.read(link.url);
             const publishedText = link.url.match(/\/(20\d{2})(\d{2})(\d{2})\//);
             const published = publishedText ? new Date(`${publishedText[1]}-${publishedText[2]}-${publishedText[3]}T00:00:00Z`) : now;
-            parsed.push(extractNoticeEvents(page.text, page.url, published, now));
+            parsed.push(extractNoticeEvents(page.text, page.url, published, now, profile.id));
             const title = page.title.match(/(?:Version|Ver\.)\s+\d+\.\d+[^\n]*/i)?.[0]?.split(/-NTE\s*\(/)[0].trim();
             const maintenance = page.text.split("\n").find(line => (/maintenance period:|will undergo maintenance/i).test(line));
             const releaseDate = datesIn(maintenance ?? "", published.getUTCFullYear())[0];
@@ -62,10 +62,10 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
         events = { events: parsed.flatMap(item => item.events), undated: parsed.reduce((sum, item) => sum + item.undated, 0), recognizedTables: parsed.reduce((sum, item) => sum + item.recognizedTables, 0), skipped: parsed.flatMap(item => item.skipped ?? []) };
     } else {
         const page = await dependencies.read(source.url.replace("{year}", String(now.getUTCFullYear())));
-        if (source.id === "Version") { version = extractVersion(page, now); }
-        else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now);}
-        else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now);}
-        else { events = extractEvents(page, source.id, now); }
+        if (source.id === "Version") { version = extractVersion(page, now); return { version, events, versionPage: page }; }
+        else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now, profile.id);}
+        else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now, profile.id);}
+        else { events = extractEvents(page, source.id, now, "EN", profile.id); }
     }
     return { version, events };
 }

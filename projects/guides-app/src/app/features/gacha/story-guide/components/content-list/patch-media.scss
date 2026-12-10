@@ -4,6 +4,7 @@
     .patch-media-provider > span { display: grid; place-items: center; width: 23px; height: 18px; flex: 0 0 23px; border-radius: 5px; background: var(--guide-nested); color: var(--guide-text); font-size: 10px; }
     .youtube > span { background: #ed1626; color: white; }
     .bilibili > span { background: #1784a5; color: white; }
+    .patch-media-provider.image-provider > span { background: transparent; }
     @media (max-width: 700px) {
         .guide-content-row.patch-media-row { flex-wrap: wrap; }
         .patch-media-row .guide-row-body { flex-basis: calc(100% - 34px); }
@@ -21,7 +22,6 @@
         &:first-child { border-top: 0; }
         &:hover, &:focus-within { background: color-mix(in srgb, var(--guide-nested) 50%, var(--guide-card)); }
         .guide-row-tracking { padding: 0; margin: 0; flex: 0 0 24px; align-self: flex-start; }
-        input[type='checkbox'] { width: 21px; height: 21px; margin: 0; accent-color: var(--guide-complete, #46b78b); cursor: pointer; }
         .guide-row-body { flex: 1; min-width: 0; }
         .guide-row-title { font-size: 14px; font-weight: 600; line-height: 1.5; }
         .guide-row-title a { color: var(--guide-text); text-decoration: none; }

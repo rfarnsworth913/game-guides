@@ -2,7 +2,7 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { GameNavigationPreferences } from '../../../../core/state/game-navigation-preferences';
 import { GameNavigation } from '../../../../core/state/game-navigation';
-import { GAME_FEATURES, canAccessGame, canAccessFeature } from '@common/workspace/game-overview';
+import { GAME_FEATURES, canAccessGame, canAccessFeature, isGameFeature } from '@common/workspace/game-overview';
 import type { GameRegistration } from '@lib/types';
 import type { GameManagementRequest } from '../game-manager/game-manager';
 export type SidebarLink={id:string;label:string;icon:string;divider?:boolean};
@@ -23,7 +23,7 @@ export class WorkspaceSidebar {
  readonly workspaceLinks=computed(()=>GAME_FEATURES.filter(feature=>canAccessFeature(this.activeGame(),feature.id,this.canManage())));
  readonly workspaceGroups=computed(()=>{
     const links=this.workspaceLinks();
-    const ordered=(ids:string[])=>ids.map(id=>links.find(feature=>feature.id===id)).filter(feature=>!!feature);
+    const ordered=(ids:string[])=>ids.filter(isGameFeature).map(id=>links.find(feature=>feature.id===id)).filter(feature=>!!feature);
     const primary=['events','story'],collection=['characters','teams','inventory','plans'];
     const other=links.filter(feature=>![...primary,...collection,'achievements'].includes(feature.id)).map(feature=>feature.id);
     return [

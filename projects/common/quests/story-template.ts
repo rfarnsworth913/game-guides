@@ -1,6 +1,29 @@
+import { isValidStoryChecklists, hasUniqueChecklistIds, checklistParentRows } from './story-checklist';
 import { trimStoryContext, validStoryContext } from '@common/quests/story-guide';
 import type { StoryGroup } from '@lib/types/story-group.type';
 import type { StoryTableRow, PatchOverview } from '@lib/types/story-template.type';
+
+function validStoryRoutes(group: StoryGroup, patch: PatchOverview): boolean {
+    if (group.routesEnabled !== globalThis.undefined && typeof group.routesEnabled !== 'boolean') {return false;}
+    if (group.routes === globalThis.undefined) {return !group.routesEnabled;}
+    if (!Array.isArray(group.routes) || group.routes.length > 26 || !Array.isArray(patch.rows)) {return false;}
+    const ids = new Set<string>();
+    const objectives = new Set<string>();
+    return group.routes.every(route => {
+        if (!route || Object.keys(route).some(key => !['id', 'title', 'contentUrl', 'objectiveIds', 'trackHeaderCompletion', 'headerCompletion', 'headerTask'].includes(key)) ||
+            typeof route.id !== 'string' || !route.id || ids.has(route.id) ||
+            typeof route.title !== 'string' || !route.title.trim() || route.title.length > 300 ||
+            !Array.isArray(route.objectiveIds) || route.objectiveIds.length > 1000) {return false;}
+        ids.add(route.id);
+        return route.objectiveIds.every(id => {
+            if (typeof id !== 'string' || objectives.has(id) || !patch.rows.some(row => row && row.id === id &&
+                (row.groupId === group.id || group.objectiveIds?.includes(id)) && (!row.rowType || row.rowType === 'quest'))) {return false;}
+            objectives.add(id);
+            return true;
+        });
+    });
+}
+
 export function httpUrl(value: string): string | null {
     try {
         const url = new URL(value);
@@ -22,10 +45,12 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
     return (
                 Object.keys(row).every((key) =>
                     [
+                        'checklists',
                         'context',
                         'id',
                         'subQuest',
                         'optional',
+                        'progressionRole',
                         'rowType',
                         'contentType',
                         'content',
@@ -38,7 +63,10 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                         'duration',
                     ].includes(key),
                 ) &&
+                isValidStoryChecklists(row.checklists) &&
+                (!row.checklists?.length || !row.rowType || row.rowType === 'quest') &&
                 validStoryContext(row.context) &&
+                (row.progressionRole === globalThis.undefined || ['required', 'optional', 'alternative', 'untracked'].includes(row.progressionRole)) &&
                 (row.rowType === globalThis.undefined || ['quest', 'heading', 'note'].includes(row.rowType)) &&
                 typeof row.id === 'string' &&
                 (row.subQuest === globalThis.undefined || typeof row.subQuest === 'boolean') &&
@@ -78,7 +106,7 @@ export const emptyPatchOverview = (): PatchOverview => ({
 /** Trim user-entered text without changing identifiers or internal formatting. */
 export function trimPatchOverviewText(patch: PatchOverview): void {
     trimStoryContext(patch.context);
-    const fields = ['title', 'imageUrl', 'imageAlt', 'sourceName', 'sourceUrl', 'versionImageUrl',
+    const fields = ['headerImageUrl', 'headerImageAlt', 'headerSourceName', 'headerSourceUrl', 'title', 'imageUrl', 'imageAlt', 'sourceName', 'sourceUrl', 'versionImageUrl',
         'patchVersion', 'patchTitle', 'releaseDate', 'summary', 'region', 'subtitle', 'characterName', 'damageType', 'damageTypeIcon', 'faction', 'factionIcon'] as const;
     for (const key of fields) {
         const value = patch[key];
@@ -86,12 +114,26 @@ export function trimPatchOverviewText(patch: PatchOverview): void {
     }
     for (const group of patch.groups ?? []) {
         group.title = group.title.trim();
+        for (const route of group.routes ?? []) {
+            route.title = route.title.trim();
+            if (route.contentUrl !== globalThis.undefined) {route.contentUrl = route.contentUrl.trim();}
+            if (route.headerTask) {trimStoryRow(route.headerTask);}
+        }
         if (group.contentUrl !== globalThis.undefined) {group.contentUrl = group.contentUrl.trim();}
         if (group.defaultPatch !== globalThis.undefined) {group.defaultPatch = group.defaultPatch.trim();}
         if (group.mainQuest) {trimStoryRow(group.mainQuest);}
+        if (group.headerTask) {trimStoryRow(group.headerTask);}
     }
-    for (const row of patch.rows) {
+    for (const row of checklistParentRows(patch, true)) {
         trimStoryRow(row);
+        for (const section of row.checklists ?? []) {
+            section.title = section.title.trim();
+            for (const item of section.entries) {
+                item.title = item.title.trim();
+                if (item.notes !== globalThis.undefined) {item.notes = item.notes.trim();}
+                if (item.referenceUrl !== globalThis.undefined) {item.referenceUrl = item.referenceUrl.trim();}
+            }
+        }
     }
 }
 
@@ -152,6 +194,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                 'damageTypeIcon',
                 'faction',
                 'factionIcon',
+                'headerImageUrl', 'headerImageAlt', 'headerSourceName', 'headerSourceUrl',
                 'imagePositionX',
                 'imagePositionY',
                 'region',
@@ -178,6 +221,9 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
         ) &&
         [patch.imagePositionX, patch.imagePositionY].every((value) => value === globalThis.undefined || (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100)) &&
         (!patch.imageUrl || !!storyImageUrl(patch.imageUrl)) &&
+        (patch.headerImageUrl === globalThis.undefined || (typeof patch.headerImageUrl === 'string' && (!patch.headerImageUrl || !!storyImageUrl(patch.headerImageUrl)))) &&
+        (patch.headerSourceUrl === globalThis.undefined || (typeof patch.headerSourceUrl === 'string' && (!patch.headerSourceUrl || !!httpUrl(patch.headerSourceUrl)))) &&
+        [patch.headerImageAlt, patch.headerSourceName].every(value => value === globalThis.undefined || typeof value === 'string') &&
         (patch.versionImageUrl === globalThis.undefined ||
             (typeof patch.versionImageUrl === 'string' &&
                 (!patch.versionImageUrl || !!storyImageUrl(patch.versionImageUrl)))) &&
@@ -193,7 +239,18 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                 patch.groups.every(
                     (group) =>
                         group &&
-                        Object.keys(group).every((key) => ['id', 'title', 'icon', 'description', 'defaultPatch', 'mainQuest', 'worldQuestMode', 'objectiveIds', 'groupType', 'contentUrl'].includes(key)) &&
+                        Object.keys(group).every((key) => ['id', 'title', 'icon', 'description', 'defaultPatch', 'mainQuest', 'worldQuestMode', 'objectiveIds', 'groupType', 'contentUrl', 'trackHeaderCompletion', 'headerCompletion', 'headerTask', 'routesEnabled', 'routes'].includes(key)) &&
+                        validStoryRoutes(group, patch) &&
+                        (group.routes ?? []).every(route => route.contentUrl === globalThis.undefined || typeof route.contentUrl === 'string' && (!route.contentUrl || !!httpUrl(route.contentUrl))) &&
+                        (group.routes ?? []).every(route =>
+                            (route.trackHeaderCompletion === globalThis.undefined || typeof route.trackHeaderCompletion === 'boolean') &&
+                            (route.headerCompletion === globalThis.undefined || ['manual', 'any-required', 'all-required'].includes(route.headerCompletion)) &&
+                            (!route.trackHeaderCompletion || !!route.headerTask) &&
+                            (route.headerTask === globalThis.undefined || validStoryTableRow(route.headerTask) && (!route.headerTask.rowType || route.headerTask.rowType === 'quest') && !route.headerTask.groupId && !route.headerTask.progressionRole)) &&
+                        (group.trackHeaderCompletion === globalThis.undefined || typeof group.trackHeaderCompletion === 'boolean') &&
+                        (group.headerCompletion === globalThis.undefined || ['manual', 'any-required', 'all-required'].includes(group.headerCompletion)) &&
+                        (!group.trackHeaderCompletion || !!group.headerTask) &&
+                        (group.headerTask === globalThis.undefined || (validStoryTableRow(group.headerTask) && (!group.headerTask.rowType || group.headerTask.rowType === 'quest') && !group.headerTask.progressionRole && (!group.headerTask.groupId || group.headerTask.groupId === group.id))) &&
                         [group.icon, group.description].every(value => value === globalThis.undefined || (typeof value === 'string' && value.length <= 4000)) &&
                         (group.contentUrl === globalThis.undefined || (typeof group.contentUrl === 'string' && (!group.contentUrl || !!httpUrl(group.contentUrl)))) &&
                         (group.groupType === globalThis.undefined || ['quest', 'content'].includes(group.groupType)) &&
@@ -216,6 +273,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                     (typeof row.groupId === 'string' &&
                         patch.groups?.some((group) => group.id === row.groupId))),
         ) &&
-        new Set([...patch.rows.map((row) => row.id), ...(patch.groups ?? []).flatMap(group => group.mainQuest ? [group.mainQuest.id] : [])]).size === patch.rows.length + (patch.groups ?? []).filter(group => group.mainQuest).length
+        hasUniqueChecklistIds(patch) &&
+        new Set([...patch.rows.map((row) => row.id), ...(patch.groups ?? []).flatMap(group => [group.mainQuest?.id, group.headerTask?.id, ...(group.routes ?? []).map(route => route.headerTask?.id)].filter((id): id is string => !!id))]).size === patch.rows.length + (patch.groups ?? []).reduce((sum, group) => sum + Number(!!group.mainQuest) + Number(!!group.headerTask) + (group.routes ?? []).filter(route => !!route.headerTask).length, 0)
     );
 }

@@ -4,44 +4,47 @@
             <button type="button" [class.active]="view() === 'list'" [attr.aria-pressed]="view() === 'list'" (click)="view.set('list')">List</button>
             <button type="button" [class.active]="view() === 'calendar'" [attr.aria-pressed]="view() === 'calendar'" (click)="view.set('calendar')">Calendar</button>
         </div>
-        <input type="search" aria-label="Search events" placeholder="Search events..." [ngModel]="search()" (ngModelChange)="search.set($event)" />
-        @if (!game()) {
-            <select class="events-game-select" aria-label="Filter events by game" [ngModel]="selectedGame()" (ngModelChange)="selectedGame.set($event)">
-                <option value="">All games</option>
-                @for (game of games(); track game.gameId) { <option [value]="game.gameId">{{ game.name }}</option> }
-            </select>
-        }
-        <button type="button" class="events-filters-button" [attr.aria-expanded]="filtersOpen()" aria-controls="events-secondary-filters" (click)="filtersOpen.set(!filtersOpen())">Filters</button>
+        <label class="events-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search events" placeholder="Search events..." [ngModel]="search()" (ngModelChange)="search.set($event)" /></label>
+        <button type="button" class="events-filters-button" [class.scheduling-enabled]="balanceEnabled()" [attr.aria-expanded]="controlsOpen()" aria-controls="events-controls" (click)="setControlsOpen(!controlsOpen())">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9Z"/></svg><span>Filters &amp; Scheduling</span>
+            @if (activeFilterCount()) { <span class="events-filter-count" [attr.aria-label]="activeFilterCount() + ' active filters'">{{ activeFilterCount() }}</span> }
+            <span class="events-scheduling-state"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>{{ balanceEnabled() ? 'On' : 'Off' }}<span class="events-state-dot" aria-hidden="true"></span></span>
+            <svg class="events-controls-chevron" [class.expanded]="controlsOpen()" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <button type="button" class="events-backlog-button" [attr.aria-expanded]="backlogOpen()" (click)="backlogOpen.set(true)">Backlog <span>{{ backlog().length }}</span></button>
     </div>
-    <section class="events-secondary-filters" id="events-secondary-filters" aria-label="Event filters" [hidden]="!filtersOpen()">
+    <section class="events-controls" id="events-controls" aria-label="Filters and scheduling" [class.scheduling-enabled]="balanceEnabled()" [hidden]="!controlsOpen()">
+    <section class="events-secondary-filters" id="events-secondary-filters" aria-label="Event filters">
+        <div class="event-settings-heading"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9Z"/></svg>Filters</h2></div>
+        @if (!game()) {
+            <label>Game<select ggSelect class="events-game-select" aria-label="Filter events by game" [ngModel]="selectedGame()" (ngModelChange)="selectedGame.set($event)">
+                <option value="">All games</option>
+                @for (game of games(); track game.gameId) { <option [value]="game.gameId">{{ game.name }}</option> }
+            </select></label>
+        }
         @if (!game()) {
             <div class="events-select-field"><span id="events-groups-label">Groups</span>
-            <details #groupPicker class="event-type-filter dropdown" (keydown.escape)="groupPicker.open = false; groupSummary.focus(); $event.stopPropagation()">
-                <summary #groupSummary class="dropdown-toggle" aria-describedby="events-groups-label">{{ selectedGroups().includes('__none__') ? 'No groups' : selectedGroups().length ? selectedGroups().length + ' selected' : 'All groups' }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-                <div class="dropdown-menu" role="group" aria-label="Filter event groups">
-                    <label class="dropdown-item"><input #allGroups type="checkbox" [checked]="!selectedGroups().length" (change)="selectedGroups.set([]); allGroups.checked = true" />All groups</label>
-                    <hr class="dropdown-divider" />
-                    @for (group of types(); track group) { <label class="dropdown-item"><input type="checkbox" [checked]="selectedGroups().includes(group)" (change)="toggleGroup(group)" />{{ typeLabel(group) }}</label> }
-                </div>
-            </details>
+            <gg-select ariaLabel="Filter event groups" describedBy="events-groups-label" placeholder="No groups" [options]="groupOptions()" [config]="groupSelectConfig" [ngModel]="groupSelection()" (ngModelChange)="setGroupSelection($event)" />
             </div>
         } @else {
-            <label>Event type<select aria-label="Filter event type" [ngModel]="type()" (ngModelChange)="type.set($event)"><option value="">All types</option>@for (eventType of types(); track eventType) { <option [value]="eventType">{{ typeLabel(eventType) }}</option> }</select></label>
+            <label>Event type<select ggSelect aria-label="Filter event type" [ngModel]="type()" (ngModelChange)="type.set($event)"><option value="">All types</option>@for (eventType of types(); track eventType) { <option [value]="eventType">{{ typeLabel(eventType) }}</option> }</select></label>
         }
-        <label>Date range<select aria-label="Filter events by date range" [ngModel]="period()" (ngModelChange)="selectPeriod($event)">
+        <label>Date range<select ggSelect aria-label="Filter events by date range" [ngModel]="period()" (ngModelChange)="selectPeriod($event)">
             <option value="all">All dates</option><option value="today">Today</option><option value="week">Current week</option><option value="next-7-days">Next 7 days</option><option value="month">Current month</option><option value="next-month">Next month</option><option value="year">Current year</option>
         </select></label>
-        <label>Status<select aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">All events</option><option value="not-expired">Hide expired</option><option value="active">Active only</option></select></label>
-        <label class="events-check-filter"><input type="checkbox" [ngModel]="showCompleted()" (ngModelChange)="showCompleted.set($event)" />Show completed</label>
+        <label>Status<select ggSelect aria-label="Filter events by status" [ngModel]="status()" (ngModelChange)="status.set($event)"><option value="all">Any status</option><option value="active">Active only</option></select></label>
+        <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="showExpired()" (ngModelChange)="showExpired.set($event)" />Show expired</label>
+        <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="showCompleted()" (ngModelChange)="showCompleted.set($event)" />Show completed</label>
     </section>
-    <section class="events-secondary-filters events-scheduling-settings" id="events-scheduling-settings" aria-label="Scheduling settings" [hidden]="!settingsOpen()">
-        <div class="event-settings-heading"><h2>Scheduling settings</h2><button type="button" aria-label="Close scheduling settings" (click)="settingsOpen.set(false)">&times;</button></div>
-        <label class="events-check-filter"><input type="checkbox" [ngModel]="balanceEnabled()" (ngModelChange)="setBalance($event)" />Balance events</label>
-        @if (view() === 'calendar') { <label class="events-check-filter"><input type="checkbox" [ngModel]="compact()" (ngModelChange)="compact.set($event)" />Compact calendar</label> }
+    <section class="events-secondary-filters events-scheduling-settings" id="events-scheduling-settings" aria-label="Scheduling settings">
+        <div class="event-settings-heading"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>Scheduling</h2><span class="events-scheduling-badge">{{ balanceEnabled() ? 'Enabled' : 'Disabled' }}</span><details class="events-inline-help"><summary aria-label="Scheduling help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></summary><p>Plans cover the next 30 days {{ game() ? 'for this game' : 'across all enabled games' }}. Filters only change what you see. Change pinned dates in a row's Schedule menu, day details, or Backlog.</p></details></div>
+        <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="balanceEnabled()" (ngModelChange)="setBalance($event)" />Balance events</label>
+        @if (view() === 'calendar') { <label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="compact()" (ngModelChange)="compact.set($event)" />Compact calendar</label> }
         <label>Maximum tasks/day<input type="number" aria-label="Maximum tasks per day" min="1" max="1000" placeholder="Auto" [ngModel]="maxPerDay() || null" (ngModelChange)="setDailyLimit($event)" /></label>
-        <p class="events-help">Plans cover the next 30 days {{ game() ? 'for this game' : 'across all enabled games' }}. Filters only change what you see. Change pinned dates in a row's Schedule menu, day details, or Backlog.</p>
+        <div class="events-option-help"><label class="events-check-filter"><input ggCheckbox type="checkbox" [ngModel]="preferWeekdays()" (ngModelChange)="setPreferWeekdays($event)" />Prefer weekdays</label><details class="events-inline-help"><summary aria-label="Prefer weekdays help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></summary><p>Keep flexible events off Saturday and Sunday when weekday capacity allows. Deadlines, daily limits and manually scheduled dates take priority.</p></details></div>
+        <button type="button" class="events-reset-scheduling" (click)="resetScheduling()" title="Reset scheduling options; keep manually scheduled dates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset</button>
         @if (pinnedEvents().length) { <ul class="event-pinned-list" aria-label="Manually pinned events">@for (entry of pinnedEvents(); track eventKey(entry)) { <li><span>{{ entry.name }}</span><time [attr.datetime]="manualPins()[eventKey(entry)]">{{ manualPins()[eventKey(entry)] }}</time><button type="button" [disabled]="busy()" [attr.aria-label]="'Unpin ' + entry.name" (click)="unpin(entry)">Unpin</button></li> }</ul> }
+    </section>
     </section>
     @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
     @if (store.loading() || !store.initialized()) { <p class="events-empty" role="status">Loading events...</p> }
@@ -61,7 +64,7 @@
                 <button type="button" [attr.aria-pressed]="summaryFilter() === 'scheduled'" (click)="showSummary('scheduled')"><span>Scheduled</span><strong>{{ scheduledCount() }}</strong><small>{{ remainingCount() }} remaining tasks</small></button>
                 <button type="button" (click)="backlogOpen.set(true)"><span>Unscheduled</span><strong>{{ backlog().length }}</strong><small>Open backlog</small></button>
                 <button type="button" [attr.aria-pressed]="summaryFilter() === 'completed'" (click)="showSummary('completed')"><span>Completed</span><strong>{{ completedCount() }}</strong><small>Review completed events</small></button>
-                <button type="button" aria-controls="events-scheduling-settings" [attr.aria-expanded]="settingsOpen()" (click)="settingsOpen.set(true)"><span>Tasks per day</span><strong>{{ maxPerDay() || (balanceEnabled() ? balancePlan().dailyLimit : 'Auto') }}</strong><small>{{ maxPerDay() ? 'Configured daily limit' : 'Automatic capacity' }}</small></button>
+                <button type="button" aria-controls="events-controls" [attr.aria-expanded]="controlsOpen()" (click)="setControlsOpen(true)"><span>Tasks per day</span><strong>{{ maxPerDay() || (balanceEnabled() ? balancePlan().dailyLimit : 'Auto') }}</strong><small>{{ maxPerDay() ? 'Configured daily limit' : 'Automatic capacity' }}</small></button>
             </div>
             <button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button>
         </section>
@@ -81,7 +84,7 @@
                         @if (balanceEnabled() && day.events.length) { <span class="event-day-count" [attr.title]="remaining(day.events) + ' remaining / ' + (maxPerDay() || balancePlan().dailyLimit) + ' daily capacity'">{{ remaining(day.events) }} / {{ maxPerDay() || balancePlan().dailyLimit }}</span> }</div>
                         @for (entry of day.events; track eventKey(entry)) {
                             <div class="calendar-event" [class.is-completed]="entry.completed" [class.is-pinned]="!!manualPins()[eventKey(entry)]" [style.--event-game-color]="gameColor(entry.game)" [title]="tooltip(entry)">
-                                <input type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" />
+                                <input ggCheckbox type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" />
                                 <span class="event-game-badge" [title]="gameName(entry.game)" [attr.aria-label]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>
                                 <a [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-describedby]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ entry.name }}</a>
                                 <span role="tooltip" class="event-focus-tooltip" [id]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ tooltip(entry) }}</span>
@@ -96,11 +99,11 @@
             <div class="event-list-layout">
             <section class="event-list-main" aria-label="Events by game">
                 <div class="event-list-controls">
-                    <label>Sort:<select aria-label="Sort event groups" [ngModel]="listSort()" (ngModelChange)="listSort.set($event)"><option value="game">Game (A–Z)</option><option value="deadline">Next deadline</option></select></label>
-                    <div class="event-list-tools"><button type="button" aria-controls="events-scheduling-settings" [attr.aria-expanded]="settingsOpen()" (click)="settingsOpen.set(!settingsOpen())">Scheduling</button><button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button><button type="button" (click)="expandGroups()">Expand All</button><button type="button" (click)="collapseGroups()">Collapse All</button></div>
+                    <label>Sort:<select ggSelect aria-label="Sort event groups" [ngModel]="listSort()" (ngModelChange)="listSort.set($event)"><option value="game">Game (A–Z)</option><option value="deadline">Next deadline</option></select></label>
+                    <div class="event-list-tools"><button type="button" aria-controls="events-controls" [attr.aria-expanded]="controlsOpen()" (click)="setControlsOpen(!controlsOpen())">Scheduling</button><button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button><button type="button" (click)="expandGroups()">Expand All</button><button type="button" (click)="collapseGroups()">Collapse All</button></div>
                 </div>
                 <div class="event-list-planning">
-                    <label><input type="checkbox" [ngModel]="balanceEnabled()" (ngModelChange)="setBalance($event)" />Balance events</label>
+                    <label><input ggCheckbox type="checkbox" [ngModel]="balanceEnabled()" (ngModelChange)="setBalance($event)" />Balance events</label>
                     @if (balanceEnabled()) {
                         <span>{{ remainingCount() }} scheduled tasks remaining in view</span>
                         <button type="button" [attr.aria-pressed]="period() === 'today'" (click)="selectPeriod('today')">Today's tasks</button>
@@ -122,7 +125,7 @@
             <div class="event-list-sidebar" role="complementary" aria-label="Event insights">
                 <section class="event-insight-panel"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Event Types {{ period() === 'today' ? '(Today)' : '' }}</h2>
                     <div class="event-type-options">@for (item of typeCounts(); track item.type) {
-                        <label><input type="checkbox" [checked]="typeSelected(item.type)" (change)="toggleListType(item.type)" /><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="typeIcon(item.type)"/></svg><span>{{ typeLabel(item.type) }}</span><span class="event-type-count">{{ item.count }}</span></label>
+                        <label><input ggCheckbox type="checkbox" [checked]="typeSelected(item.type)" (change)="toggleListType(item.type)" /><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="typeIcon(item.type)"/></svg><span>{{ typeLabel(item.type) }}</span><span class="event-type-count">{{ item.count }}</span></label>
                     } @empty {<p class="events-help">No event types in this range.</p>}</div>
                     @if (selectedGroups().length || type()) {<button type="button" class="event-clear-types" (click)="selectedGroups.set([]); type.set('')">Show all types</button>}
                 </section>
@@ -140,7 +143,7 @@
 
 <ng-template #eventRow let-entry let-schedule="schedule">
     <article class="event-row" role="listitem" [class.has-scheduling]="balanceEnabled() && schedule" [class.is-completed]="entry.completed" [style.--event-game-color]="gameColor(entry.game)" [title]="tooltip(entry)">
-        <label class="event-completion"><input type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" /></label>
+        <label class="event-completion"><input ggCheckbox type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" /></label>
         <span class="event-game-badge" [title]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>
         <a class="event-body" [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-description]="tooltip(entry)" [title]="entry.name"><span class="event-title"><strong>{{ entry.name }}</strong>@if (balanceEnabled() && plannedDate(entry)) {<small class="event-suggested">{{ manualPins()[eventKey(entry)] ? 'Pinned:' : 'Scheduled:' }} {{ plannedDateLabel(entry) }}</small>}</span></a>
         <span class="event-objectives">@if (progress(entry).total) {<span>{{ progress(entry).completed }} / {{ progress(entry).total }}</span><span class="event-objective-track" role="progressbar" [attr.aria-label]="entry.name + ' objectives'" [attr.aria-valuenow]="progress(entry).completed" [attr.aria-valuemax]="progress(entry).total" aria-valuemin="0"><span [style.width.%]="progress(entry).completed / progress(entry).total * 100"></span></span>}</span>
@@ -161,11 +164,11 @@
     <button type="button" class="event-panel-backdrop" aria-label="Close backlog" (click)="backlogOpen.set(false)"></button>
     <aside class="event-backlog" role="dialog" aria-modal="true" aria-labelledby="event-backlog-title" [attr.inert]="completionConfirmation() ? '' : null" ggDialogFocus (keydown.escape)="backlogOpen.set(false); $event.stopPropagation()">
         <div class="event-panel-heading"><h2 id="event-backlog-title">Unscheduled events <small>{{ backlog().length }}</small></h2><button type="button" aria-label="Close backlog" (click)="backlogOpen.set(false)">&times;</button></div>
-        <label class="event-backlog-sort">Sort by<select [ngModel]="backlogSort()" (ngModelChange)="backlogSort.set($event)"><option value="deadline">Deadline</option><option value="game">Game</option><option value="completion">Completion</option></select></label>
+        <label class="event-backlog-sort">Sort by<select ggSelect [ngModel]="backlogSort()" (ngModelChange)="backlogSort.set($event)"><option value="deadline">Deadline</option><option value="game">Game</option><option value="completion">Completion</option></select></label>
         @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
         @if (balanceEnabled()) {<p class="events-help">Unscheduled tasks across the planning window. The display date range does not hide Backlog items.</p>}
         <div class="event-list" role="list">@for (entry of backlog(); track eventKey(entry)) {
-            <section class="event-backlog-item"><ng-container *ngTemplateOutlet="eventRow; context: { $implicit: entry }" /><p class="events-help">{{ entry.completed ? 'Completed event. Uncheck to return it to the workload.' : balanceEnabled() ? balanceReason(entry) : 'No suggested completion day assigned. Enable Balance events or pin a date.' }}</p><p class="events-help">Deadline: {{ entry.endDate || 'Not specified' }}</p><ng-container *ngTemplateOutlet="pinControls; context: { $implicit: entry }" /></section>
+            <section class="event-backlog-item"><ng-container *ngTemplateOutlet="eventRow; context: { $implicit: entry }" /><p class="events-help">{{ entry.completed ? 'Completed event. Uncheck to return it to the workload.' : balanceEnabled() ? balanceReason(entry) : 'No suggested completion day assigned. Enable Balance events or pin a date.' }}</p><p class="events-help">Deadline: {{ entry.eventDefinition?.schedule.endDate || 'Not specified' }}</p><ng-container *ngTemplateOutlet="pinControls; context: { $implicit: entry }" /></section>
         } @empty { <p class="events-empty">No unscheduled events match your filters.</p> }</div>
     </aside>
 }

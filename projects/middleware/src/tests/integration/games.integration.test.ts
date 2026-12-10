@@ -1,4 +1,5 @@
 import { editorFixture } from "../helpers/test-support";
+import { achievementFixture } from '@common/testing/achievement-fixture';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AddressInfo } from 'node:net';
@@ -57,6 +58,7 @@ await test('API validation, revision conflicts, origin checks, and parsed-data r
         requirements: [],
         order: 0,
         day: 'Any day',
+        achievementCategory: {id:'category', name:'Exploration', description:'', url:'', icon:''},
     };
     const put = (body: unknown, headers: Record<string, string> = {}) =>
         fetch(`${base}/api/games/genshin/catalog`, {
@@ -102,7 +104,7 @@ await test('API validation, revision conflicts, origin checks, and parsed-data r
     );
     assert.equal(
         validCatalog(
-            [category, { ...category, id: 'a', kind: 'achievements', category: 'category' }],
+            [category, { ...category, id: 'a', name:'a', kind: 'achievements', category: 'category', achievementCategory:globalThis.undefined, achievement:achievementFixture('a') }],
             'genshin',
         ),
         true,

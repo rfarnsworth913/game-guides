@@ -1,3 +1,4 @@
+import { GameFeature, GameVisibility } from '@lib/enums/games.enum';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AuthStore } from '../../../../core/auth/auth.store';
@@ -17,7 +18,7 @@ describe('Game management editor', () => {
     afterEach(() => vi.unstubAllGlobals());
     async function setup(request: GameManagementRequest = { action: 'add' }, games: GameRegistration[] = []) {
         const store = { canEdit: () => true, saving: signal(false), gameRegistry: vi.fn(async () => games),
-            saveGameOverview: vi.fn(async (game: GameRegistration, create: boolean = false, remove: boolean = false): Promise<GameRegistration> => ({ ...game, features: structuredClone(game.features), visibility: remove ? 'editors' : game.visibility, revision: create ? 0 : game.revision + 1 })) };
+            saveGameOverview: vi.fn(async (game: GameRegistration, create: boolean = false, remove: boolean = false): Promise<GameRegistration> => ({ ...game, features: structuredClone(game.features), visibility: remove ? GameVisibility.Editors : game.visibility, revision: create ? 0 : game.revision + 1 })) };
         TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: store }, { provide: AuthStore, useValue: { request: vi.fn(), user: signal(null) } }] });
         const fixture = TestBed.createComponent(GameManager);
         fixture.componentRef.setInput('request', request);
@@ -29,7 +30,7 @@ describe('Game management editor', () => {
     it('shows image picker previews and feature icons and puts identifiers in Advanced', async () => {
         const game = { ...defaultGameOverview('genshin'), icon: 'https://example.com/icon.png', banner: 'https://example.com/banner.png', subtitle: 'Legacy tagline' };
         const { fixture, component, root } = await setup({ action: 'edit', id: game.gameId }, [game]);
-        expect(root.querySelectorAll('gg-game-image-picker')).toHaveLength(2);
+        expect(root.querySelectorAll('gg-image-selector')).toHaveLength(2);
         expect([...root.querySelectorAll<HTMLImageElement>('.image-preview')].map(image => image.src)).toEqual([game.icon, game.banner]);
         expect(root.querySelectorAll('.game-feature svg path')).toHaveLength(GAME_FEATURES.length);
         expect(root.textContent).not.toContain('Tagline');
@@ -72,7 +73,7 @@ describe('Game management editor', () => {
         root.querySelector<HTMLButtonElement>('#game-features-tab')!.click();
         fixture.detectChanges();
         expect(root.querySelector<HTMLElement>('#game-features-panel')!.hidden).toBe(false);
-        component.setFeatureVisibility('story', 'editors');
+        component.setFeatureVisibility(GameFeature.Story, GameVisibility.Editors);
         root.querySelector<HTMLInputElement>('[aria-label="Enable Events"]')!.click();
         fixture.detectChanges();
         await fixture.whenStable();
@@ -139,12 +140,12 @@ describe('Game management editor', () => {
     it('edits game and feature visibility without an archive action', async () => {
         const game = defaultGameOverview('genshin');
         const { component, store, root } = await setup({ action: 'edit', id: game.gameId }, [game]);
-        component.draft!.visibility = 'editors';
-        component.draft!.features.story!.visibility = 'editors';
+        component.draft!.visibility = GameVisibility.Editors;
+        component.draft!.features.story!.visibility = GameVisibility.Editors;
         expect(root.textContent).not.toContain('Remove Game');
         await component.save();
         const saved = store.saveGameOverview.mock.calls[0][0];
         expect(saved.visibility).toBe('editors');
-        expect(saved.features.story).toEqual({ feature: 'story', visibility: 'editors' });
+        expect(saved.features.story).toEqual({ feature: GameFeature.Story, visibility: GameVisibility.Editors });
     });
 });

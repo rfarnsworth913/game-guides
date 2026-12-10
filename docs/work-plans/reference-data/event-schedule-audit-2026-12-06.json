@@ -1,0 +1,106 @@
+{
+  "auditedAt": "2026-12-06T20:53:07.505Z",
+  "totalEvents": 268,
+  "automatic": 31,
+  "custom": 11,
+  "games": [
+    {
+      "game": "genshin",
+      "events": 48,
+      "automatic": 6,
+      "custom": 1,
+      "issues": []
+    },
+    {
+      "game": "hsr",
+      "events": 19,
+      "automatic": 5,
+      "custom": 6,
+      "issues": []
+    },
+    {
+      "game": "wuwa",
+      "events": 60,
+      "automatic": 4,
+      "custom": 2,
+      "issues": []
+    },
+    {
+      "game": "endfield",
+      "events": 67,
+      "automatic": 4,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "zzz",
+      "events": 30,
+      "automatic": 4,
+      "custom": 2,
+      "issues": []
+    },
+    {
+      "game": "nte",
+      "events": 19,
+      "automatic": 3,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "ffxiv",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "fgo",
+      "events": 14,
+      "automatic": 3,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "gf2",
+      "events": 11,
+      "automatic": 2,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "kuroinu-redux",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "final-fantasy-resonance",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "ace-combat-2",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "silver-palace",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    },
+    {
+      "game": "ace-combat-3-electrosphere",
+      "events": 0,
+      "automatic": 0,
+      "custom": 0,
+      "issues": []
+    }
+  ]
+}

@@ -1,9 +1,12 @@
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, ElementRef, inject, input, signal, untracked } from '@angular/core';
 import { characterCosts } from "@common/farming/farming";
 import { FormsModule } from '@angular/forms';
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
 import { DialogFocusDirective } from "../../../../../shared/directives/dialog-focus/dialog-focus";
-import { GameImagePicker } from "../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import type { CharacterCollection, CharacterDefinition, CharacterRules, CharacterSkill, CharacterProgression } from "@lib/types/character.type";
 import { emptyCharacterCollection, emptyCharacterDefinition, characterCollectionFits, characterDefinitionFits, validCharacterCollection, validCharacterDefinition, validCharacterRules, guideUrl } from "@common/characters/characters";
 import { storyImageUrl, emptyPatchOverview } from "@common/quests/story-template";
@@ -14,14 +17,15 @@ import { CharacterCard } from '../../components/character-card/character-card';
 import { characterCard } from '../../utils/character-inventory';
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 
-@Component({
+@Component({providers: [ImageUploadScope],
     selector: 'gg-characters',
-    imports: [FormsModule, DialogFocusDirective, GameImagePicker, CharacterCard, GameRulesEditor, CharacterDetails, CharacterCatalogFields],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, ImageSelector, CharacterCard, GameRulesEditor, CharacterDetails, CharacterCatalogFields],
     templateUrl: "./characters.html",
     styleUrls: ["./characters.scss", './character-controls.scss', './character-inventory.scss', './character-editor.scss', './character-editor-images.scss'],
     host: { '(document:click)': 'dismissMenus($event)' },
 })
 export class Characters {
+    readonly imageUploads = inject(ImageUploadScope);
     readonly game = input.required<string>();
     readonly focusId = input('');
     private lastFocus = '';
@@ -55,7 +59,7 @@ export class Characters {
         () => this.store.characterRules()[this.game()],
     );
     readonly busy = computed(
-        () => this.pending() || this.store.saving() || this.store.loading() || !this.store.initialized(),
+        () => this.pending() || this.store.saving() || this.store.loading() || !this.store.initialized() || this.imageUploads.busy(),
     );
     readonly cards = computed(() => this.catalog().map(entry => {
         const owned = this.optimisticOwnership()[entry.id];
@@ -80,7 +84,7 @@ export class Characters {
             Object.entries(this.attributeFilters()).every(([id, value]) => !value || card.attributeValues[id]?.includes(value)));
         return cards.slice().sort((a, b) => {
             const order = this.sort() === 'name-desc' ? b.name.localeCompare(a.name) : this.sort() === 'rarity-desc' ? b.rarity - a.rarity : this.sort() === 'rarity-asc' ? a.rarity - b.rarity : this.sort() === 'level-desc' ? (b.currentLevel ?? -1) - (a.currentLevel ?? -1) : this.sort() === 'favorites' ? Number(b.favorite) - Number(a.favorite) : 0;
-            return order || a.name.localeCompare(b.name) || a.characterId.localeCompare(b.characterId);
+            return order || a.name.localeCompare(b.name) || a.entry.id.localeCompare(b.entry.id);
         });
     });
     readonly visible = computed(() => this.filteredCards().map(card => card.entry));
@@ -383,6 +387,7 @@ export class Characters {
                 "Use the rarity, weapon, damage type, and roles defined in this game's rules.";
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.error = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.save(entry)) {
             this.definitionEditor = null;
             this.message.set('Shared character information saved.');
@@ -435,6 +440,7 @@ export class Characters {
                 'Keep options used by existing characters, or update those characters before removing the options.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.error = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.saveCharacterRules(this.game(), rules)) {
             this.rulesEditor = null;
             this.message.set('Game rules saved for all characters.');

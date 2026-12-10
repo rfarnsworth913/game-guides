@@ -1,13 +1,43 @@
+import type { EventAvailability, EventRecurrence, EventType } from "@lib/enums";
+import type { PatchOverview } from "./story-template.type";
+
+
 export type Event = {
-    title: string;
-    url: string;
+    name: string;                                          // The title of the event
+    url: string;                                           // The URL of the event
+    id: string;                                            // The unique identifier of the event
+    version: string;                                       // Version the event was introduced
+    source?: "parser" | "editor";                          // Parsers must not replace editor-owned content
 
-    banner?: string;
+    banner?: string;                                       // The banner image URL of the event
 
-    startDate: string | Date | null;
-    endDate: string | Date | null;
+    schedule: EventSchedule;                               // The schedule of the event
 
-    completed: boolean;
-    eventType: string;
-    eventSubType: string;
+    classification: EventClassification;                   // The classification of the event
+    linkedEventId?: string;                                // Used when a weekly-linked event is associated with another event
+
+    content?: PatchOverview;                               // Shared objectives, groups, requirements and notes
+};
+
+export type EventClassification = {
+    type: EventType;                                       // Event Type
+    subType?: string;                                      // Event Subtype (generally defined by the game)
+
+    availability: EventAvailability;                       // Event Availability
+};
+
+export type EventSchedule = {
+    startDate: string | Date | null;                       // The start date of the event schedule (current occurrence)
+    endDate: string | Date | null;                         // The end date of the event schedule (current occurrence)
+
+    recurrence: EventRecurrence;                           // The recurrence pattern of the event schedule (if applicable)
+    resetDayOfWeek?: number;                               // The day of the week when the event schedule resets (0 = Sunday, 1 = Monday, etc.)
+    resetDayOfMonth?: number;                              // The day of the month when the event schedule resets
+
+    resetClock?: {
+        hour: number;                                       // The hour when the event schedule resets
+        minute: number;                                     // The minute when the event schedule resets
+        second: number;                                     // The second when the event schedule resets
+        utcOffset: number;                                  // The UTC offset in minutes for the event schedule reset time
+    };
 };

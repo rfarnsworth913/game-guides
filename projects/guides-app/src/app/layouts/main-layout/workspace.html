@@ -77,7 +77,7 @@
                     }}<button (click)="notice.set('')" aria-label="Dismiss notification">×</button>
                 </div>
             }
-            @if (!['games','library'].includes(page()) && !(page() === 'dashboard' && context()) && (!['story', 'characters', 'inventory'].includes(page()) || !context())) {
+            @if (!['games','library','content-review'].includes(page()) && !(page() === 'dashboard' && context()) && (!['story', 'characters', 'inventory'].includes(page()) || !context())) {
             <div class="page-heading">
                 <div>
                     <div class="eyebrow">
@@ -132,7 +132,9 @@
                 </div>
             </div>
             }
-            @if (page() === 'dashboard') {
+            @if (page() === 'content-review') {
+                @if(store.canEdit()) { @defer (on immediate) { <gg-content-review /> } @placeholder { <p role="status">Loading review...</p> } }
+            } @else if (page() === 'dashboard') {
                 @defer (on immediate) { <gg-dashboard [context]="context()" (manageGame)="gameManagement = {action: 'edit', id: $event}" /> } @placeholder { <p role="status">Loading dashboard...</p> }
             } @else if (page() === 'games' || page() === 'library') {
                 @defer (on immediate) { <gg-game-library /> } @placeholder { <p role="status">Loading games...</p> }
@@ -177,16 +179,16 @@
             ggDialogFocus
             aria-modal="true"
             aria-labelledby="editor-title"
-            (keydown.escape)="editor = null"
+            (keydown.escape)="!imageUploads.busy() && (editor = null)"
         >
             <div class="section-title">
                 <h2 id="editor-title">
                     {{ isExisting(e.id) ? 'Edit' : 'Add' }}
                     {{ e.kind === 'story' ? 'guide step' : e.kind }}
                 </h2>
-                <button (click)="editor = null" aria-label="Close editor">×</button>
+                <button [disabled]="imageUploads.busy()" (click)="editor = null" aria-label="Close editor">×</button>
             </div>
-            <form (ngSubmit)="save()">
+            <form #editorForm="ngForm" (ngSubmit)="save()">
                 <label
                     >Name<input
                         name="name"
@@ -195,7 +197,7 @@
                         maxlength="150"
                         autofocus /></label
                 ><label
-                    >Game<select
+                    >Game<select ggSelect
                         name="game"
                         [(ngModel)]="e.game"
                         (ngModelChange)="changeEditorGame()"
@@ -218,7 +220,7 @@
                                 [(ngModel)]="e.quantity" /></label>
                         }
                         <label
-                            >Rarity<select name="rarity" [(ngModel)]="e.rarity">
+                            >Rarity<select ggSelect name="rarity" [(ngModel)]="e.rarity">
                                 @for (r of [1, 2, 3, 4, 5, 6]; track r) {
                                     <option [ngValue]="r">{{ r }} stars</option>
                                 }
@@ -231,14 +233,55 @@
                     /></label>
                 }
                 @if (e.kind === 'events') {
-                    <label>Event type<select name="eventType" [(ngModel)]="e.eventType">
-                        <option value="">Other</option>
-                        @for (type of eventTypes; track type) { <option [value]="type">{{ type }}</option> }
-                    </select></label>
-                    <div class="form-grid">
-                        <label>Start date<input name="startDate" type="date" [(ngModel)]="e.startDate" /></label>
-                        <label>End date<input name="endDate" type="date" [(ngModel)]="e.endDate" [min]="e.startDate ?? ''" /></label>
+                    @if (e.eventDefinition; as definition) {
+                        <div class="form-grid">
+                            <label>Event type<select ggSelect name="eventType" [(ngModel)]="definition.classification.type">
+                                @for (type of eventTypes; track type) { <option [value]="type">{{ type }}</option> }
+                            </select></label>
+                            <label>Sub-type<input name="eventSubType" [(ngModel)]="definition.classification.subType" maxlength="160" /></label>
+                            <label>Availability<select ggSelect name="eventAvailability" [(ngModel)]="definition.classification.availability">
+                                @for (value of eventAvailabilities; track value) { <option [value]="value">{{ value }}</option> }
+                            </select></label>
+                            <label>Recurrence<select ggSelect name="eventRecurrence" [ngModel]="definition.schedule.recurrence" (ngModelChange)="setEventRecurrence($event)">
+                                @for (value of eventRecurrences; track value) { <option [value]="value">{{ value }}</option> }
+                            </select></label>
+                        </div>
+                        @if (definition.schedule.recurrence === 'weekly' || definition.schedule.recurrence === 'weekly-linked') {
+                            <label>Reset weekday (0 = Sunday)<input name="resetWeekday" required type="number" min="0" max="6" step="1" [(ngModel)]="definition.schedule.resetDayOfWeek" /></label>
+                        }
+                        @if (definition.schedule.recurrence === 'monthly') {
+                            <label>Reset day of month<input name="resetMonthday" required type="number" min="1" max="31" step="1" [(ngModel)]="definition.schedule.resetDayOfMonth" /></label>
+                        }
+                        @if (definition.schedule.recurrence === 'weekly-linked') {
+                            <label>Linked weekly event<select ggSelect name="linkedWeeklyEvent" required [(ngModel)]="definition.linkedEventId">
+                                <option [ngValue]="undefined">Select an event...</option>
+                                @for (target of eventLinkOptions(); track target.id) { <option [value]="target.id">{{ target.name }}</option> }
+                            </select></label>
+                            <small>Both activities must share the same weekly reset and occurrence dates. Completing either completes both for that week.</small>
+                        }
+                        @if (definition.schedule.recurrence !== 'none') {
+                            @if (definition.schedule.recurrence === 'custom') {
+                                <label class="check"><input name="useResetClock" type="checkbox" [ngModel]="!!definition.schedule.resetClock" (ngModelChange)="setEventResetClock($event)" /> Use server clock for date boundaries</label>
+                            } @else {
+                                <p>Reset clock (required)</p>
+                                @if (!definition.schedule.resetClock) { <button type="button" (click)="setEventResetClock(true)">Configure reset clock</button> }
+                            }
+                            @if (definition.schedule.resetClock; as clock) {
+                                <div class="form-grid">
+                                    <label>Reset hour<input name="resetHour" required step="1" type="number" min="0" max="23" [(ngModel)]="clock.hour" /></label>
+                                    <label>Minute<input name="resetMinute" required step="1" type="number" min="0" max="59" [(ngModel)]="clock.minute" /></label>
+                                    <label>Second<input name="resetSecond" required step="1" type="number" min="0" max="59" [(ngModel)]="clock.second" /></label>
+                                    <label>UTC offset (minutes)<input name="resetOffset" required step="1" type="number" min="-840" max="840" [(ngModel)]="clock.utcOffset" /></label>
+                                </div>
+                            }
+                        }
+                        @if (definition.schedule.recurrence === 'custom') {<small>Custom occurrences require explicit start and end dates. The parser or editor must update each occurrence; dates do not advance automatically.</small>}
+                    }
+                    @if (e.eventDefinition; as definition) {<div class="form-grid">
+                        <label>Start date<input name="startDate" [required]="definition.schedule.recurrence === 'custom'" type="date" [(ngModel)]="definition.schedule.startDate" /></label>
+                        <label>End date<input name="endDate" [required]="definition.schedule.recurrence === 'custom'" type="date" [(ngModel)]="definition.schedule.endDate" [min]="definition.schedule.startDate ?? ''" /></label>
                     </div>
+                    }
                     <label>Event URL<input name="eventUrl" type="url" [(ngModel)]="e.wikiUrl" placeholder="https://" /></label>
                 }
                 @if (e.kind === 'characters') {
@@ -255,13 +298,13 @@
                     <label>Aliases (comma-separated)<input name="inventoryAliases" [ngModel]="(e.inventoryMetadata?.aliases ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('aliases',$event)" /></label>
                     <label>Tags (comma-separated)<input name="inventoryTags" [ngModel]="(e.inventoryMetadata?.tags ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('tags',$event)" /></label>
                     <label>Category identifiers (comma-separated)<input name="inventoryCategories" [ngModel]="(e.inventoryMetadata?.categoryIds ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('categoryIds',$event)" /></label>
-                    <label><input name="inventoryEnabled" type="checkbox" [ngModel]="e.inventoryMetadata?.enabled !== false" (ngModelChange)="setInventoryEnabled($event)" />Enabled in inventory</label>
-                    <gg-game-image-picker [game]="e.game" label="Item artwork" preferredImageType="icon" [value]="e.icon ?? ''" (valueChange)="e.icon = $event" />
+                    <label><input ggCheckbox name="inventoryEnabled" type="checkbox" [ngModel]="e.inventoryMetadata?.enabled !== false" (ngModelChange)="setInventoryEnabled($event)" />Enabled in inventory</label>
+                    <gg-image-selector preset="material-icon" [game]="e.game" label="Item artwork" preferredImageType="icon" [value]="e.icon ?? ''" (valueChange)="e.icon = $event" />
                     <label>Region (optional)<input name="region" [(ngModel)]="e.region" maxlength="160" /></label>
                     <label>Stack limit (optional)<input name="maxStack" type="number" min="1" max="1000000000" step="1" [ngModel]="e.maxStack" (ngModelChange)="setMaxStack($event)" /></label>
                     <label>Item reference URL (optional)<input name="itemUrl" type="url" [(ngModel)]="e.wikiUrl" placeholder="https://" /></label>
                     <label
-                        >Farming availability<select name="day" [(ngModel)]="e.day">
+                        >Farming availability<select ggSelect name="day" [(ngModel)]="e.day">
                             @for (day of days; track day) {
                                 <option>{{ day }}</option>
                             }
@@ -278,7 +321,7 @@
                                 required
                                 [(ngModel)]="e.order" /></label
                         ><label
-                            >Priority<select name="category" [(ngModel)]="e.category">
+                            >Priority<select ggSelect name="category" [(ngModel)]="e.category">
                                 <option>Required</option>
                                 <option>Recommended</option>
                                 <option>Optional</option>
@@ -293,7 +336,7 @@
                         </legend>
                         @for (character of options('characters'); track character.id) {
                             <label class="checkbox"
-                                ><input
+                                ><input ggCheckbox
                                     type="checkbox"
                                     [checked]="e.members.includes(character.id)"
                                     (change)="toggleMember(character.id)"
@@ -324,7 +367,7 @@
                             </div>
                         }
                         <div class="requirement-add">
-                            <select
+                            <select ggSelect
                                 name="item"
                                 aria-label="Required item"
                                 [(ngModel)]="requirementItem"
@@ -355,12 +398,15 @@
                         placeholder="Build details, farming locations, or guide instructions…"
                     ></textarea>
                 </label>
+                @if (e.kind === 'events' && eventEditorIssues().length) {
+                    <ul class="error" role="alert">@for (issue of eventEditorIssues(); track issue) { <li>{{ issue }}</li> }</ul>
+                }
                 @if (formError) {
                     <p role="alert" class="error">{{ formError }}</p>
                 }
                 <div class="modal-actions">
-                    <button type="button" (click)="editor = null">Cancel</button
-                    ><button type="submit" class="primary">Save changes</button>
+                    <button type="button" [disabled]="imageUploads.busy()" (click)="editor = null">Cancel</button
+                    ><button type="submit" class="primary" [disabled]="imageUploads.busy() || editorForm.invalid || (e.kind === 'events' && eventEditorIssues().length > 0)">Save changes</button>
                 </div>
             </form>
         </section>

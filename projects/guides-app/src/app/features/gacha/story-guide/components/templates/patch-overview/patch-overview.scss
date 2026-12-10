@@ -173,11 +173,6 @@
     .patch-version-cell {
         text-align: center;
     }
-    input[type='checkbox'] {
-        width: 16px;
-        height: 16px;
-        accent-color: var(--story-topic-accent);
-    }
     .patch-content-cell a {
         color: var(--story-content-link);
         text-decoration-color: var(--story-patch-overview-accent);

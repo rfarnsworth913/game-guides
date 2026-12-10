@@ -1,0 +1,38 @@
+@for (section of parent().checklists; track section.id) {
+    @if (section.entries.length) {
+        <section class="checklist-section" [attr.aria-label]="section.title">
+            <header>
+                @if (section.icon) { <gg-story-group-icon [value]="section.icon" /> }
+                @if (section.collapsible !== false) {
+                    <button type="button" class="checklist-heading" [attr.aria-expanded]="!collapsed().includes(section.id)" [attr.aria-controls]="'checklist-' + entry().id + '-' + section.id" (click)="toggleSection(section.id)">{{ section.title }}</button>
+                } @else { <strong class="checklist-heading">{{ section.title }}</strong> }
+                @let status = progress(section);
+                <span class="checklist-count" aria-live="polite">
+                    @if (section.showCount !== false) { <strong>{{ status.completed }} / {{ status.total }}</strong> }
+                    @if (section.showCount !== false && section.showPercentage !== false) { <span aria-hidden="true"> · </span> }
+                    @if (section.showPercentage !== false) { {{ status.percent }}% }
+                </span>
+                @if (section.collapsible !== false) {
+                    <button type="button" class="checklist-chevron" [attr.aria-label]="'Toggle ' + section.title" [attr.aria-expanded]="!collapsed().includes(section.id)" (click)="toggleSection(section.id)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" [class.collapsed]="collapsed().includes(section.id)"><path d="m6 9 6 6 6-6" /></svg></button>
+                }
+            </header>
+            <div class="checklist-content" [class.collapsed]="section.collapsible !== false && collapsed().includes(section.id)" [id]="'checklist-' + entry().id + '-' + section.id" [attr.aria-hidden]="section.collapsible !== false && collapsed().includes(section.id)" [attr.inert]="section.collapsible !== false && collapsed().includes(section.id) ? '' : null">
+                <div class="checklist-clip">
+            <div class="checklist-entries" [class.columns-one]="section.columns === 1" [class.columns-two]="section.columns === 2">
+                @for (item of section.entries; track item.id) {
+                    <div class="checklist-entry" [class.completed]="done(item)">
+                        <input ggCheckbox type="checkbox" [checked]="done(item)" [disabled]="disabled() || busy() || !trackable(item)" [attr.aria-busy]="busy() && !disabled() && trackable(item) ? 'true' : null" [id]="'checklist-item-' + entry().id + '-' + item.id" (change)="toggle(item)" />
+                        <div class="checklist-copy">
+                            <label [for]="'checklist-item-' + entry().id + '-' + item.id">{{ item.title }}</label>
+                            @if (item.missable) { <span role="img" class="checklist-missable" title="Missable: this entry may become unavailable" aria-label="Missable: this entry may become unavailable"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 10 18H2ZM12 9v5m0 3v1" /></svg></span> }
+                            @if (reference(item.referenceUrl); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Open reference for ' + item.title"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6" /></svg></a> }
+                            @if (item.notes) { <p>{{ item.notes }}</p> }
+                        </div>
+                    </div>
+                }
+            </div>
+                </div>
+            </div>
+        </section>
+    }
+}

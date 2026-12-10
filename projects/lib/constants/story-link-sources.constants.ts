@@ -1,0 +1,40 @@
+/** Source systems for story content links. Match complete hosts or their subdomains. */
+export const STORY_LINK_SOURCES = [
+    { name: 'YouTube', kind: 'youtube', system: 'Video', icon: 'video', hosts: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] },
+    { name: 'Bilibili', kind: 'bilibili', system: 'Video', icon: 'video', hosts: ['bilibili.com', 'b23.tv'] },
+    { name: 'Vimeo', kind: 'video', system: 'Video', icon: 'video', hosts: ['vimeo.com'] },
+    { name: 'Twitch', kind: 'video', system: 'Video', icon: 'video', hosts: ['twitch.tv'] },
+    { name: 'Wiki', kind: 'wiki', system: 'Wiki', icon: 'wiki', hosts: ['wiki.gg', 'fandom.com', 'wikipedia.org', 'miraheze.org', 'iopwiki.com', 'wiki.hoyolab.com'] },
+    { name: 'Game8', kind: 'guide', system: 'Guide', icon: 'guide', iconImage: 'source-icons/game8.webp', hosts: ['game8.co'] },
+    { name: 'Neoseeker', kind: 'guide', system: 'Guide', icon: 'guide', hosts: ['neoseeker.com'] },
+    { name: 'PowerPyx', kind: 'guide', system: 'Guide', icon: 'guide', hosts: ['powerpyx.com'] },
+    { name: 'Seiya-Saiga', kind: 'guide', system: 'Guide', icon: 'guide', hosts: ['seiya-saiga.com'] },
+    { name: 'MangaDex', kind: 'comic', system: 'Manga / comics', icon: 'comic', hosts: ['mangadex.org'] },
+    { name: 'Reddit', kind: 'community', system: 'Community', icon: 'community', hosts: ['reddit.com', 'redd.it'] },
+    { name: 'HoYoLAB', kind: 'community', system: 'Community', icon: 'community', iconImage: 'source-icons/hoyolab.webp', hosts: ['hoyolab.com'] },
+    { name: 'X', kind: 'community', system: 'Social', icon: 'community', hosts: ['x.com', 'twitter.com'] },
+    { name: 'Tumblr', kind: 'community', system: 'Community', icon: 'community', hosts: ['tumblr.com'] },
+    { name: 'HoYoverse', kind: 'official', system: 'Official game site', icon: 'official', hosts: ['hoyoverse.com'] },
+    { name: 'Perfect World', kind: 'official', system: 'Official game site', icon: 'official', hosts: ['perfectworld.com'] },
+    { name: 'Pixiv', kind: 'art', system: 'Artwork', icon: 'image', hosts: ['pixiv.net'] },
+    { name: 'Alpha Coders', kind: 'art', system: 'Artwork', icon: 'image', hosts: ['alphacoders.com'] },
+    { name: 'PixieWall', kind: 'art', system: 'Artwork', icon: 'image', hosts: ['pixiewall.com'] },
+    { name: 'Rare Gallery', kind: 'art', system: 'Artwork', icon: 'image', hosts: ['rare-gallery.com'] },
+    { name: 'VSThemes', kind: 'art', system: 'Artwork', icon: 'image', hosts: ['vsthemes.org'] },
+    { name: 'ImgBB', kind: 'art', system: 'Image hosting', icon: 'image', hosts: ['ibb.co', 'imgbb.com'] },
+    { name: 'Wikia Images', kind: 'art', system: 'Image hosting', icon: 'image', hosts: ['wikia.nocookie.net'] },
+    { name: 'OurPlay', kind: 'website', system: 'Gaming site', icon: 'website', hosts: ['ourplay.net'] },
+    { name: 'PlayGround', kind: 'website', system: 'Gaming site', icon: 'website', hosts: ['playground.ru'] },
+] as const;
+
+/** Inline vector icons share the same viewport and badge dimensions as YouTube. */
+export const STORY_SOURCE_ICON_PATHS = {
+    video: ['m8 5 11 7-11 7Z'],
+    wiki: ['M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15'],
+    guide: ['M6 3h12v18H6V3Zm3 5h6M9 12h6M9 16h4'],
+    comic: ['M3 4h18v16H3V4Zm8 0v16M3 12h8M15 8h3M15 12h3M15 16h3'],
+    community: ['M4 4h16v12H9l-5 4V4Zm4 5h8M8 12h5'],
+    official: ['M12 2 4 5v6c0 5 8 10 8 10s8-5 8-10V5l-8-3Zm-4 9 3 3 5-6'],
+    image: ['M3 4h18v16H3V4Zm0 12 6-6 4 4 3-3 5 5M15 8h.01'],
+    website: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18'],
+} as const;

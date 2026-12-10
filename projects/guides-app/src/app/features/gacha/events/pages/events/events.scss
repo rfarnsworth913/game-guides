@@ -23,7 +23,6 @@ select option { background: var(--surface); color: var(--color-text-primary); }
 .events-secondary-filters input[type=number] { width: 110px; }
 .events-secondary-filters .events-check-filter { display: flex; align-items: center; gap: 7px; min-height: 36px; }
 .events-secondary-filters .event-type-filter { margin: 0; }
-input[type=checkbox] { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--color-success, #46b78b); flex: 0 0 auto; }
 input:disabled { cursor: wait; }
 .event-balance-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .event-summary-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: 1; gap: 8px; }

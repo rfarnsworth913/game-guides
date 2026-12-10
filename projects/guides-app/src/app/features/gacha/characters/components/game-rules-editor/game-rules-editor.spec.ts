@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { GameRulesEditor } from './game-rules-editor';
+import { By } from '@angular/platform-browser';
+import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
 import type { CharacterRules } from '@lib/types/character.type';
 
 const rules: CharacterRules = {levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: []};
@@ -14,6 +16,18 @@ async function setup(original = rules, inventorySection: 'all' | 'categories' | 
     return {fixture, editor: fixture.componentInstance, root: fixture.nativeElement as HTMLElement};
 }
 describe('Character game rules editor', () => {
+    it('retains pending category images while switching rules tabs', async () => {
+        const {fixture, editor} = await setup({...rules, inventory: {categories:[{id:'currency',label:'Currency',displayOrder:0,enabled:true}],rarities:[],recipes:[]}});
+        editor.select('Inventory'); fixture.detectChanges();
+        const selector = fixture.debugElement.query(By.directive(ImageSelector)).componentInstance as ImageSelector;
+        const file = new File(['pending'], 'icon.png', {type:'image/png'});
+        selector.pendingFile.set(file);
+        editor.select('General'); fixture.detectChanges();
+        editor.select('Inventory'); fixture.detectChanges();
+        const restored = fixture.debugElement.query(By.directive(ImageSelector)).componentInstance as ImageSelector;
+        expect(restored).toBe(selector);
+        expect(restored.pendingFile()).toBe(file);
+    });
     it.each([
         globalThis.undefined,
         {categories: [], rarities: [], recipes: []},

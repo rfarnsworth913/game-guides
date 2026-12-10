@@ -1,3 +1,5 @@
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
@@ -8,7 +10,7 @@ import type { storyProgress } from '../../utils/story-progress';
 
 @Component({
     selector: 'gg-story-guide-header',
-    imports: [FormsModule, NgTemplateOutlet],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet],
     templateUrl: './story-guide-header.html',
     styleUrls: ['./story-guide-header.scss', './story-guide-toolbar.scss', './story-guide-progress.scss'],
 })

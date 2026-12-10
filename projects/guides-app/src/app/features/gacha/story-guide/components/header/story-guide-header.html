@@ -16,7 +16,7 @@
                 </button>
             }
         </div>
-        <label class="mobile-region-select"><span class="sr-only">Story region</span><select aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
+        <label class="mobile-region-select"><span class="sr-only">Story region</span><select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
             @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
         </select></label>
         @if (editing()) { <button type="button" class="add-region" [disabled]="busy()" (click)="addRegion.emit()">+ Add section</button> }
@@ -47,7 +47,7 @@
 <div class="compact-toolbar-slot">
     <div #toolbar class="story-sticky-header compact-story-toolbar" [class.visible]="compact()" [class.search-open]="mobileSearch()" [inert]="!compact()" [attr.aria-hidden]="!compact() ? 'true' : null">
         <label class="compact-region"><ng-container *ngTemplateOutlet="regionIcon; context: { $implicit: region() }" /><span class="sr-only">Story region</span>
-            <select aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
+            <select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
                 @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
             </select>
         </label>
@@ -95,7 +95,7 @@
                 </div>
             }
         </div>
-        <label class="incomplete-filter"><input type="checkbox" role="switch" [checked]="incompleteOnly()" [disabled]="editing()" (change)="incompleteOnly.set(!incompleteOnly())" />Show incomplete only</label>
+        <label class="incomplete-filter"><input ggCheckbox type="checkbox" role="switch" [checked]="incompleteOnly()" [disabled]="editing()" (change)="incompleteOnly.set(!incompleteOnly())" />Show incomplete only</label>
         @if (!small) { <button type="button" class="reset-progress" [disabled]="busy() || resetting()" (click)="resetRequested.emit()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 3v8h8" /></svg>Reset progress</button> }
     </div>
 </ng-template>

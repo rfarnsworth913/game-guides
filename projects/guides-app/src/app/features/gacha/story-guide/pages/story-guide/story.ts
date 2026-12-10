@@ -1,3 +1,7 @@
+import { checklistTasks } from '@common/quests/story-checklist';
+import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
+import { SelectDirective } from '../../../../../shared/directives/select/select';
+import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CharacterInformationTemplate } from "../../components/templates/character-information/character-information";
@@ -15,21 +19,22 @@ import { StoryDividerTemplate } from "../../components/templates/divider/divider
 import { WorldQuestsTemplate } from "../../components/templates/world-quests/world-quests";
 import { LoreTemplate } from "../../components/templates/lore/lore";
 import { storyProgress } from "../../utils/story-progress";
-import { isStoryDivider } from "@common/quests/story-guide";
+import { isStoryDivider, storyRowDone, storyTemplateFor } from "@common/quests/story-guide";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
-import { GameImagePicker } from "../../../../../shared/components/image-selector/game-image-picker";
+import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
 import { searchStoryGuides, StorySearchResult } from "../../utils/story-search";
 import { emptyPatchOverview, validPatchOverview, trimPatchOverviewText, preparePatchGroups, storyImageUrl } from "@common/quests/story-template";
 import { convertStoryTemplate } from '@common/quests/template-conversion';
 
-@Component({
+@Component({providers: [ImageUploadScope],
     selector: 'gg-story',
-    imports: [FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, GameImagePicker],
+    imports: [SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, ImageSelector],
     templateUrl: "./story.html",
     styleUrls: ["./story.scss", "./story-navigation.scss", "./story-editor-dialog.scss", "./navigation-group-dialog.scss", "./template-conversion.scss"],
     host: { '[style.--story-sticky-height]': "stickyHeight() + 'px'" },
 })
 export class Story {
+    readonly imageUploads = inject(ImageUploadScope);
     private readonly injector = inject(Injector);
     private readonly router = inject(Router);
     private readonly location = inject(Location);
@@ -179,7 +184,7 @@ export class Story {
         if (isStoryDivider(entry)) {return !this.incompleteOnly() || this.editMode();}
         if (!this.incompleteOnly() || this.editMode()) {return true;}
         const progress = storyProgress([entry]);
-        return progress.completed < progress.total;
+        return progress.completed < progress.total || checklistTasks(storyTemplateFor(entry)).some(row => !storyRowDone(entry, row));
     }
     async resetProgress(): Promise<void> {
         if (!this.confirmReset || this.busy()) {return;}
@@ -344,7 +349,7 @@ export class Story {
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
     );
     readonly busy = computed(
-        () => !this.store.initialized() || this.store.loading() || this.store.saving(),
+        () => !this.store.initialized() || this.store.loading() || this.store.saving() || this.imageUploads.busy(),
     );
     readonly readableSubsections = computed(() => this.subsections().filter(entry => !isStoryDivider(entry)));
     readonly progressCircles = computed(() => {
@@ -512,15 +517,16 @@ export class Story {
     requestTemplate(entry: Entry, topic: string): void {
         if (topic === entry.category) {return;}
         const result = convertStoryTemplate(entry, topic);
-        if (result.requiresConfirmation) {this.pendingConversion = result;}
+        if (result.requiresConfirmation && !this.isNewEntry(entry)) {this.pendingConversion = result;}
         else {this.applyConversion(result);}
     }
     applyConversion(result = this.pendingConversion): void {
         if (!result || !this.editor) {return;}
-        this.conversionUndo = structuredClone(this.editor);
+        const existing = !this.isNewEntry(this.editor);
+        this.conversionUndo = existing ? structuredClone(this.editor) : null;
         this.editor = result.entry;
         this.pendingConversion = null;
-        this.conversionNotice = 'Template changed. Content, completion and calendar references are retained. Save to apply.';
+        this.conversionNotice = existing ? 'Template changed. Content, completion and calendar references are retained. Save to apply.' : '';
     }
     undoTemplateConversion(): void {
         if (this.conversionUndo) {this.editor = this.conversionUndo;}
@@ -602,6 +608,7 @@ export class Story {
             this.error = 'Choose a navigation category.';
             return;
         }
+        try { await this.imageUploads.commit(); } catch (error) { this.error = error instanceof Error ? error.message : 'Could not upload images.'; return; }
         if (await this.store.save({ ...entry, name: entry.name.trim() })) {
             this.selectSection(entry.kind === 'story-category' ? entry.id : entry.storySection!);
             this.editor = null;
