@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EventRecurrence } from '@lib/enums/event-types.enum';
+import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
 import { mergeEventDefinitions } from '@common/events/event-import';
@@ -161,4 +161,23 @@ await test('Endfield season duration refinements preserve the existing ID despit
     assert.equal(updated[0].id,'stable');
     const nextDay = eventFixture('Season of Scattering', {startDate:'2026-12-15T04:00:00.000Z',endDate:'2026-12-16T22:00:00.000Z'}, {id:'next'});
     assert.equal(mergeEventDefinitions([original],[nextDay],'endfield',now).length,2);
+});
+
+await test('Endfield reviewed supply, repeatable and login subtypes preserve IDs and reset schedules', () => {
+    for (const [name, subType] of [['Supply: Wuling Super Chef','Supply'],['Supply Exploration Day','Supply'],['Stock Redistribution','Repeatable'],['Stamina Spend','Repeatable'],['Shroomy Gathering','Login']]) {
+        const original = eventFixture(name, name === 'Stamina Spend' ? {recurrence:EventRecurrence.Daily,startDate:'2026-12-06',endDate:'2026-12-06'} : {});
+        const before = structuredClone(original);
+        const [updated] = mergeEventDefinitions([original],[],'endfield',now);
+        assert.equal(updated.id,original.id);
+        assert.deepEqual(updated.schedule,original.schedule);
+        assert.equal(updated.classification.subType,subType);
+        assert.deepEqual(original,before);
+        assert.deepEqual(classifyGameEvent('genshin',name,original.classification),original.classification);
+    }
+    const permanent = eventFixture('Shroomy Gathering');
+    permanent.classification.availability = EventAvailability.Permanent;
+    assert.equal(classifyGameEvent('endfield',permanent.name,permanent.classification).availability,'limited');
+    assert.equal(excludedReviewedEvent('endfield','Shroomy Gathering'),false);
+    const unrelated = eventFixture('Supply Exploration Day Extra');
+    assert.deepEqual(classifyGameEvent('endfield',unrelated.name,unrelated.classification),unrelated.classification);
 });

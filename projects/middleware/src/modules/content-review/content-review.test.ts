@@ -1,3 +1,5 @@
+import { withAchievementCategoryReviews } from './achievement-category-review';
+import { achievementFixture, achievementCategoryFixture } from '@common/testing/achievement-fixture';
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -269,4 +271,20 @@ await test("gear review exposes unmatched and incomplete equipment without chang
     assert.match(result.items[0].detail, /Missing: icon/);
     assert.ok(!result.sources.some(source => source.url === "https://genshin-impact.fandom.com/wiki/Artifact"));
     assert.equal(raw.items.length, 0);
+});
+
+await test('achievement category review hides only unique populated catalog URL matches in the official Genshin category table', () => {
+    const sourceUrl = 'https://genshin-impact.fandom.com/wiki/Achievement';
+    const url = 'https://genshin-impact.fandom.com/wiki/Mortal_Travails:_Series_I';
+    const row = { id:'covered', gameId:'genshin', gameName:'Genshin Impact', title:'Mortal Travails: Series I', url, sourceUrl, system:'fandom', category:'Achievement Categories[]', status:'needs-comparison' as const, capturedAt:'2026-12-02', detail:'' };
+    const catalog = { ...achievementCategoryFixture(), url, achievements:[achievementFixture()] };
+    const rows = [row, {...row,id:'missing',url:url+'_II'}, {...row,id:'other-game',gameId:'hsr'}, {...row,id:'other-section',category:'Related guides'}, {...row,id:'other-source',sourceUrl:sourceUrl+'_Other'}];
+    const data = { available:true,scannedAt:'2026-12-02',games:[],sources:[row],items:rows };
+    const result = withAchievementCategoryReviews(data,[{id:'genshin',achievements:[catalog]}]);
+    assert.deepEqual(result.items.map(item=>item.id),['missing','other-game','other-section','other-source']);
+    assert.equal(data.items.length,5);
+    assert.equal(result.sources,data.sources);
+    assert.deepEqual(withAchievementCategoryReviews(data,[]).items,rows);
+    assert.deepEqual(withAchievementCategoryReviews(data,[{id:'genshin',achievements:[catalog,catalog]}]).items,rows);
+    assert.deepEqual(withAchievementCategoryReviews(data,[{id:'genshin',achievements:[{...catalog,achievements:[]}]}]).items,rows);
 });

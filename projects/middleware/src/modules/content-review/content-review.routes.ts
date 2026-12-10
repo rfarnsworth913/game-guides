@@ -1,3 +1,4 @@
+import { withAchievementCategoryReviews } from './achievement-category-review';
 import { withEventClassificationReviews } from "./event-classification-review";
 import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
 import type { GearSourceReview } from "@lib/types/gear-source.type";
@@ -142,7 +143,10 @@ export async function contentReviewRoutes(request: IncomingMessage, response: Se
     if (!user.editor) { throw new ApiError(403, "An editor account is required."); }
     const data = withGearReviews(withStorySourceReviews(withCollectibleReviews(withVideoReviews(withManagedVideoSources(await repository.read()), await dependencies.videoReviews?.() ?? []), await dependencies.collectibleReviews?.() ?? []), await dependencies.storySourceReviews?.() ?? []), await dependencies.gearReviews?.() ?? []);
     const games = await dependencies.repository.list?.(true) ?? [];
-    const snapshots = await Promise.all(games.map(async game => ({ id: game.gameId, name: game.name, events: (await dependencies.repository.parsed(game.gameId))['events'] })));
-    respond(response, 200, withEventClassificationReviews(data, snapshots));
+    const snapshots = await Promise.all(games.map(async game => {
+        const parsed = await dependencies.repository.parsed(game.gameId);
+        return { id: game.gameId, name: game.name, events: parsed['events'], achievements: parsed['achievements'] };
+    }));
+    respond(response, 200, withEventClassificationReviews(withAchievementCategoryReviews(data, snapshots), snapshots));
     return true;
 }

@@ -21,6 +21,9 @@ export function excludedReviewedEvent(game: string, name: string): boolean {
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
     if (game === 'endfield') {
         const title = name.trim();
+        if (/^(?:Supply: Wuling Super Chef|Supply Exploration Day)$/i.test(title)) { return { ...classification, subType: 'Supply' }; }
+        if (/^(?:Stock Redistribution|Stamina Spend)$/i.test(title)) { return { ...classification, subType: 'Repeatable' }; }
+        if (/^Shroomy Gathering$/i.test(title)) { return { ...classification, subType: 'Login', availability: EventAvailability.Limited }; }
         if (/^Weekly Routine$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Weekly Task' }; }
         if (/^Trial of Swordmancy$/i.test(title)) { return { ...classification, subType: 'Combat' }; }
         if (/^The Stars Are With Me$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Login' }; }
