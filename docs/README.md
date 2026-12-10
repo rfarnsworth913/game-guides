@@ -24,6 +24,8 @@ Apply these conventions across frontend, middleware, parsers and shared code whe
 
 Keep names specific to the domain. Document side effects and preserve existing behavior when renaming. Update all callers and tests together; avoid deprecated aliases for internal-only renames. Apply this convention as each area is reviewed rather than mechanically renaming unrelated functions.
 
+Dependency versions and upgrade validation are recorded in [the December 2026 upgrade report](dependency-upgrade-2026-12-10.md).
+
 ## Achievement sources
 
 - Source: `https://genshin-impact.fandom.com/wiki/Achievement`.

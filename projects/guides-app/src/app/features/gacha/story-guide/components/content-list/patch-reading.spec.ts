@@ -182,7 +182,7 @@ describe('Patch overview reading layout', () => {
         const single = root.querySelector('#story-row-patch-single-requirement')!;
         const multiple = root.querySelector('#story-row-patch-multiple-requirements')!;
         expect(single.getAttribute('data-density')).toBe('compact');
-        expect(getComputedStyle(single).minHeight).toBe('var(--guide-row-compact)');
+        expect(getComputedStyle(single).minHeight).toBe('52px');
         expect(single.querySelector('.guide-objective-requirements')?.textContent).toContain('Adventure Rank 5');
         expect(multiple.getAttribute('data-density')).toBe('detailed');
         expect(multiple.querySelectorAll('.guide-objective-requirements li')).toHaveLength(2);

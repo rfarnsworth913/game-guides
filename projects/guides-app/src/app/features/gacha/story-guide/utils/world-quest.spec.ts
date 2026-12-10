@@ -115,7 +115,8 @@ describe('World Quest hierarchy', () => {
         const tags = objective.querySelector('.guide-row-tags')!;
         const subtype = objective.querySelector('.guide-activity-subtype')!;
         expect(subtype.parentElement).toBe(tags); expect(subtype.textContent).toBe('Daily Gated');
-        expect(getComputedStyle(subtype).display).toBe('inline-block');
+        expect(getComputedStyle(tags).display).toBe('flex');
+        expect(getComputedStyle(subtype).display).toBe('block');
         expect(root.querySelector('#story-row-guide-third .guide-activity-subtype')).toBeNull();
         expect(root.querySelector('#patch-group-guide-collection .guide-group-progress strong')?.textContent).toBe('0 / 1');
         expect(validPatchOverview(changed)).toBe(true);
