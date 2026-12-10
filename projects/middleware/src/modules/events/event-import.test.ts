@@ -181,3 +181,28 @@ await test('Endfield reviewed supply, repeatable and login subtypes preserve IDs
     const unrelated = eventFixture('Supply Exploration Day Extra');
     assert.deepEqual(classifyGameEvent('endfield',unrelated.name,unrelated.classification),unrelated.classification);
 });
+
+await test('Endfield reviewed seasonal, login and challenge mappings retain definitions and affect only exact titles', () => {
+    for (const [name,subType] of [['Season of Fervor','Echoes of War'],['Sanity Supply','Login Event'],['Roaming Wilderpaw Sign-In','Login Event'],['Roaming Wilderpaw','Login Event'],["Runners' Steeplechase",'Fun & Games'],['RISE! MEGA ARENA!','Challenge']]) {
+        const original=eventFixture(name),before=structuredClone(original);
+        const [updated]=mergeEventDefinitions([original],[],'endfield',now);
+        assert.deepEqual(updated,{...original,classification:{...original.classification,subType}});
+        assert.deepEqual(original,before);
+        assert.deepEqual(classifyGameEvent('genshin',name,original.classification),original.classification);
+    }
+    for (const name of ['Season of Fervor','Roaming Wilderpaw Sign-In']) {
+        const original=eventFixture(name);original.classification.availability=EventAvailability.Permanent;
+        assert.equal(classifyGameEvent('endfield',name,original.classification).availability,EventAvailability.Limited);
+        assert.equal(excludedReviewedEvent('endfield',name),false);
+    }
+    const unrelated=eventFixture('Other Sanity Supply');
+    assert.deepEqual(classifyGameEvent('endfield',unrelated.name,unrelated.classification),unrelated.classification);
+});
+await test('consolidated Sanity Supply keeps its editor ID when the same dated parser definition is imported again', () => {
+    const retained=eventFixture('Sanity Supply',{startDate:'2026-11-17',endDate:'2026-11-24'},{id:'editor-id',source:'editor'});
+    const parsed={...retained,id:'parser-id',source:'parser' as const};
+    const merged=mergeEventDefinitions([retained],[parsed],'endfield',now);
+    assert.equal(merged.length,1);
+    assert.equal(merged[0].id,retained.id);
+    assert.equal(merged[0].classification.subType,'Login Event');
+});

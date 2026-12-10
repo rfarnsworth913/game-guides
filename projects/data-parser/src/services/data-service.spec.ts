@@ -1,6 +1,6 @@
 import { eventFixture } from '@common/testing/event-fixture';
 import { achievementCategoryFixture, achievementFixture } from '@common/testing/achievement-fixture';
-import { GENSHIN_ACHIEVEMENT_SOURCE } from '../sync/achievement-source';
+import { GENSHIN_ACHIEVEMENT_SOURCE, HSR_ACHIEVEMENT_SOURCE } from '../sync/achievement-source';
 import { EventRecurrence } from '@lib/enums/event-types.enum';
 /* eslint-disable no-undefined */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -105,7 +105,21 @@ describe("DataService manages database connections and stored game data", () => 
         });
         mockFindOne.mockResolvedValue(createRoot({_achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey:'patch-7.2'}}));
         expect(await bound.achievementPatchKey()).toBe('patch-7.2');
-        await expect(new DataService('hsr').importAchievementCategories(categories,'patch')).rejects.toThrow('Genshin');
+        await expect(new DataService('endfield').importAchievementCategories(categories,'patch')).rejects.toThrow('Unsupported achievement');
+    });
+
+    it('stores Star Rail imports with an independent source checkpoint', async () => {
+        const categories=[{...achievementCategoryFixture(),achievements:[achievementFixture()]}];
+        const document=createRoot({_revision:1,content:{achievements:[]}});
+        mockFindOne.mockResolvedValue(document);
+        const bound=new DataService('hsr');
+        await bound.importAchievementCategories(categories,'hsr-patch-4.7');
+        expect(mockUpdateOne).toHaveBeenCalledWith({_id:document._id,_revision:1},expect.objectContaining({
+            $set:expect.objectContaining({_achievementSourceCheckpoint:{sourceUrl:HSR_ACHIEVEMENT_SOURCE,patchKey:'hsr-patch-4.7',scannedAt:expect.any(String) as unknown}}) as unknown,
+        }));
+        mockFindOne.mockResolvedValue(createRoot({_achievementSourceCheckpoint:{sourceUrl:HSR_ACHIEVEMENT_SOURCE,patchKey:'hsr-patch-4.7'}}));
+        expect(await bound.achievementPatchKey()).toBe('hsr-patch-4.7');
+        expect(await new DataService('genshin').achievementPatchKey()).toBeNull();
     });
 
     it('does not advance an achievement checkpoint when validation or concurrent writes fail',async()=>{

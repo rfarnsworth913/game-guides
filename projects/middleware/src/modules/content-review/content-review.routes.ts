@@ -145,7 +145,7 @@ export async function contentReviewRoutes(request: IncomingMessage, response: Se
     const games = await dependencies.repository.list?.(true) ?? [];
     const snapshots = await Promise.all(games.map(async game => {
         const parsed = await dependencies.repository.parsed(game.gameId);
-        return { id: game.gameId, name: game.name, events: parsed['events'], achievements: parsed['achievements'] };
+        return { id: game.gameId, name: game.name, events: parsed['events'], achievements: parsed['achievements'], achievementCheckpoint: parsed['_achievementSourceCheckpoint'] };
     }));
     respond(response, 200, withEventClassificationReviews(withAchievementCategoryReviews(data, snapshots), snapshots));
     return true;

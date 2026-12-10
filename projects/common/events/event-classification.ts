@@ -21,6 +21,10 @@ export function excludedReviewedEvent(game: string, name: string): boolean {
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
     if (game === 'endfield') {
         const title = name.trim();
+        if (/^Season of Fervor$/i.test(title)) { return { ...classification, subType: 'Echoes of War', availability: EventAvailability.Limited }; }
+        if (/^(?:Sanity Supply|Roaming Wilderpaw(?: Sign-In)?)$/i.test(title)) { return { ...classification, subType: 'Login Event', availability: EventAvailability.Limited }; }
+        if (/^Runners['\u2019] Steeplechase$/i.test(title)) { return { ...classification, subType: 'Fun & Games' }; }
+        if (/^RISE! MEGA ARENA!$/i.test(title)) { return { ...classification, subType: 'Challenge' }; }
         if (/^(?:Supply: Wuling Super Chef|Supply Exploration Day)$/i.test(title)) { return { ...classification, subType: 'Supply' }; }
         if (/^(?:Stock Redistribution|Stamina Spend)$/i.test(title)) { return { ...classification, subType: 'Repeatable' }; }
         if (/^Shroomy Gathering$/i.test(title)) { return { ...classification, subType: 'Login', availability: EventAvailability.Limited }; }

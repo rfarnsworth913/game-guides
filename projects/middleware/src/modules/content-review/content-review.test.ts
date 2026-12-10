@@ -288,3 +288,24 @@ await test('achievement category review hides only unique populated catalog URL 
     assert.deepEqual(withAchievementCategoryReviews(data,[{id:'genshin',achievements:[catalog,catalog]}]).items,rows);
     assert.deepEqual(withAchievementCategoryReviews(data,[{id:'genshin',achievements:[{...catalog,achievements:[]}]}]).items,rows);
 });
+
+await test('Star Rail categories reconcile by URL and the source clears only after a successful managed import', () => {
+    const sourceUrl = 'https://honkai-star-rail.fandom.com/wiki/Achievement';
+    const url = 'https://honkai-star-rail.fandom.com/wiki/I,_Trailblazer';
+    const row = { id:'covered-hsr',gameId:'hsr',gameName:'Honkai: Star Rail',title:'I, Trailblazer',url,sourceUrl,system:'fandom',category:'Achievement Categories[]',status:'needs-comparison' as const,capturedAt:'2026-12-10',detail:'' };
+    const catalog = {...achievementCategoryFixture(),url,achievements:[achievementFixture()]};
+    const data = {available:true,scannedAt:'2026-12-10',games:[],sources:[{...row,id:'source',url:sourceUrl}],items:[row,{...row,id:'missing',url:url+'_II'},{...row,id:'other-section',category:'Other Languages'}]};
+    const game = {id:'hsr',achievements:[catalog]};
+    const pending = withAchievementCategoryReviews(data,[game]);
+    assert.deepEqual(pending.items.map(item=>item.id),['missing','other-section']);
+    assert.equal(pending.sources.length,1);
+    const checkpoint = {sourceUrl,patchKey:'patch-4.7',scannedAt:'2026-12-10T14:00:00Z'};
+    const imported = withAchievementCategoryReviews(data,[{...game,achievementCheckpoint:checkpoint}]);
+    assert.equal(imported.sources.length,0);
+    assert.deepEqual(imported.items,pending.items);
+    assert.equal(data.sources.length,1);
+    for (const achievementCheckpoint of [{...checkpoint,sourceUrl:'https://genshin-impact.fandom.com/wiki/Achievement'},{...checkpoint,patchKey:''},{...checkpoint,scannedAt:'invalid'}]) {
+        assert.equal(withAchievementCategoryReviews(data,[{...game,achievementCheckpoint}]).sources.length,1);
+    }
+    assert.equal(withAchievementCategoryReviews(data,[{...game,achievements:[],achievementCheckpoint:checkpoint}]).sources.length,1);
+});

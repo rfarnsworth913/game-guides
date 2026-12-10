@@ -1,5 +1,6 @@
 import {isDeepStrictEqual} from 'node:util';
-import { mergeAchievementCategories, GENSHIN_ACHIEVEMENT_SOURCE } from '../sync/achievement-source';
+import { mergeAchievementCategories } from '../sync/achievement-source';
+import { getAchievementSource } from '@lib/constants/achievement-sources.constants';
 import type { AchievementCategory } from '@lib/types/achievements.type';
 import {mergeEventDefinitions} from '@common/events/event-import';
 import {validEventDefinition} from '@common/events/event-definition';
@@ -107,17 +108,19 @@ export class DataService {
     async achievementPatchKey(): Promise<string | null> {
         const document = await this.getRootDocument(this.gameId ?? '');
         const checkpoint = document['_achievementSourceCheckpoint'] as {sourceUrl?:string;patchKey?:string} | undefined;
-        return checkpoint?.sourceUrl === GENSHIN_ACHIEVEMENT_SOURCE ? checkpoint.patchKey ?? null : null;
+        const source = getAchievementSource(this.gameId);
+        return source && checkpoint?.sourceUrl === source.url ? checkpoint.patchKey ?? null : null;
     }
 
     /** Back up and merge the complete source scan atomically with its checkpoint; personal progress is untouched. */
     async importAchievementCategories(categories: Array<AchievementCategory>, patchKey: string): Promise<void> {
-        if (this.gameId !== 'genshin') { throw new Error('Achievement source belongs to Genshin Impact.'); }
+        const source = getAchievementSource(this.gameId);
+        if (!source) { throw new Error('Unsupported achievement source game.'); }
         const collection = this.db.collection(process.env['DB_COLLECTION'] ?? '');
         for (let attempt = 0; attempt < 3; attempt++) {
-            const document = await this.getRootDocument(this.gameId, 'achievements');
+            const document = await this.getRootDocument(source.gameId, 'achievements');
             const before = (document['achievements'] ?? []) as Array<AchievementCategory>;
-            const achievements = mergeAchievementCategories(before, categories);
+            const achievements = mergeAchievementCategories(before, categories, source.gameId);
             if (!isDeepStrictEqual(before, achievements)) {
                 await this.db.collection(`${process.env['DB_COLLECTION']}_achievement_import_backup`).insertOne({
                     gameId:this.gameId, createdAt:new Date(), revision:document['_revision'], achievements:before,
@@ -125,7 +128,7 @@ export class DataService {
             }
             const path = document['content'] ? 'content.achievements' : 'achievements';
             const result = await collection.updateOne({_id:document._id, _revision:document['_revision'] ?? {$exists:false}}, {
-                $set:{[path]:achievements, _achievementSourceCheckpoint:{sourceUrl:GENSHIN_ACHIEVEMENT_SOURCE,patchKey,scannedAt:new Date().toISOString()}},
+                $set:{[path]:achievements, _achievementSourceCheckpoint:{sourceUrl:source.url,patchKey,scannedAt:new Date().toISOString()}},
                 $inc:{_revision:1},
             });
             if (result.matchedCount === 1) { return; }

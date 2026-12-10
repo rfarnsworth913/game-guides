@@ -1,6 +1,7 @@
 import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
 import { reviewGear } from "./gear-review";
-import { GENSHIN_ACHIEVEMENT_SOURCE, syncGenshinAchievements } from './achievement-source';
+import { syncAchievements } from './achievement-source';
+import { getAchievementSource } from '@lib/constants/achievement-sources.constants';
 import { downloadGearIcon } from "./gear-icons";
 import { videosOnlyReview } from "@common/quests/youtube-review-policy";
 import { STORY_PAGE_SOURCES } from "@lib/constants/story-page-sources.constants";
@@ -89,7 +90,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
     }
     const collectibleRegistry = await collectibleSources();
     const globalVideos = !options.games.length && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.collectiblesOnly && !options.storySourcesOnly && YOUTUBE_STORY_SOURCES.some(source => source.gameId === "global" && (!options.videoSource || source.id === options.videoSource));
-    const profiles = [...GAME_PROFILES, ...(globalVideos ? [{ ...GAME_PROFILES[0], id: "global", name: "Various Games" }] : [])].filter(profile => (!options.games.length || options.games.includes(profile.id)) && (!options.achievementsOnly || profile.id === "genshin") && (!options.gearOnly || GEAR_SOURCES.some(source => source.gameId === profile.id)) && (!options.videosOnly || YOUTUBE_STORY_SOURCES.some(source => source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) && (!options.collectiblesOnly || collectibleRegistry.some(source => source.gameId === profile.id)) && (!options.storySourcesOnly || STORY_PAGE_SOURCES.some(source => source.gameId === profile.id)));
+    const profiles = [...GAME_PROFILES, ...(globalVideos ? [{ ...GAME_PROFILES[0], id: "global", name: "Various Games" }] : [])].filter(profile => (!options.games.length || options.games.includes(profile.id)) && (!options.achievementsOnly || !!getAchievementSource(profile.id)) && (!options.gearOnly || GEAR_SOURCES.some(source => source.gameId === profile.id)) && (!options.videosOnly || YOUTUBE_STORY_SOURCES.some(source => source.gameId === profile.id && (!options.videoSource || source.id === options.videoSource))) && (!options.collectiblesOnly || collectibleRegistry.some(source => source.gameId === profile.id)) && (!options.storySourcesOnly || STORY_PAGE_SOURCES.some(source => source.gameId === profile.id)));
     await mkdir(dirname(options.report), { recursive: true });
     const lockPath = process.env["PARSER_LOCK_PATH"] ?? fileURLToPath(new URL("../../.weekly-sync.lock", import.meta.url));
     const lock = await open(lockPath, "wx").catch((error: NodeJS.ErrnoException) => {
@@ -147,17 +148,17 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                     const parsed = await readSource(profile, versionSource, options.now, sources);
                     if (parsed.version) { report.version = parsed.version; }
                 }
-                if (profile.id === 'genshin' && !options.eventsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
+                if (getAchievementSource(profile.id) && !options.eventsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly && !options.storySourcesOnly) {
                     try {
                         if (!report.version) { throw new Error('No confirmed released patch available for achievements.'); }
-                        const outcome = await syncGenshinAchievements(report.version, options.now, {read:sources.read,
+                        const outcome = await syncAchievements(profile.id, report.version, options.now, {read:sources.read,
                             ...(service ? {previous:()=>service!.achievementPatchKey(),save:(categories,patchKey)=>service!.importAchievementCategories(categories,patchKey)} : {}),
                         });
-                        report.sources.push({id:'genshin-achievements',url:GENSHIN_ACHIEVEMENT_SOURCE,status:'ok',count:outcome.achievements});
-                        await writeRunReport(join(dirname(options.report), 'genshin-achievements.json'), outcome);
+                        report.sources.push({id:`${profile.id}-achievements`,url:getAchievementSource(profile.id)!.url,status:'ok',count:outcome.achievements});
+                        await writeRunReport(join(dirname(options.report), `${profile.id}-achievements.json`), outcome);
                     } catch (error) {
                         report.status = 'failed';
-                        report.errors.push(`genshin-achievements: ${error instanceof Error ? error.message : String(error)}`);
+                        report.errors.push(`${profile.id}-achievements: ${error instanceof Error ? error.message : String(error)}`);
                     }
                 }
                 if (profile.id !== "global" && !options.eventsOnly && !options.achievementsOnly && !options.gearOnly && !options.videosOnly && !options.collectiblesOnly) {

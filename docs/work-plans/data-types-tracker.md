@@ -730,13 +730,13 @@ Generated 2026-12-09 (America/New_York). **88 files; 210 declarations.**
 <a id="types-projects-lib-types-events-type-ts"></a>
 ## [projects/lib/types/events.type.ts](../../projects/lib/types/events.type.ts)
 
-- [ ] Reviewed this file.
+- [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Event | type | exported | 45 | [5](../../projects/lib/types/events.type.ts#L5) |
-| ☐ | EventClassification | type | exported | 5 | [22](../../projects/lib/types/events.type.ts#L22) |
-| ☐ | EventSchedule | type | exported | 2 | [29](../../projects/lib/types/events.type.ts#L29) |
+| ☑ | Event | type | exported | 45 | [5](../../projects/lib/types/events.type.ts#L5) |
+| ☑ | EventClassification | type | exported | 5 | [22](../../projects/lib/types/events.type.ts#L22) |
+| ☑ | EventSchedule | type | exported | 2 | [29](../../projects/lib/types/events.type.ts#L29) |
 
 <!-- type-file:projects/lib/types/farming-config.type.ts -->
 <a id="types-projects-lib-types-farming-config-type-ts"></a>

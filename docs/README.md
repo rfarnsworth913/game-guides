@@ -24,16 +24,30 @@ Apply these conventions across frontend, middleware, parsers and shared code whe
 
 Keep names specific to the domain. Document side effects and preserve existing behavior when renaming. Update all callers and tests together; avoid deprecated aliases for internal-only renames. Apply this convention as each area is reviewed rather than mechanically renaming unrelated functions.
 
-## Genshin achievement source
+## Achievement sources
 
 - Source: `https://genshin-impact.fandom.com/wiki/Achievement`.
+- Star Rail source: `https://honkai-star-rail.fandom.com/wiki/Achievement`.
+- Managed source profiles are registered in `projects/lib/constants/achievement-sources.constants.ts`.
 - The **Achievement Categories** table defines categories. Each linked category's **Achievement List** defines its achievements.
 - The weekly parser checks the released patch. It crawls achievements only when that patch differs from the last successful achievement checkpoint.
 - Focused run: `npm run parser:weekly -- --game=genshin --achievements-only --headed --capture-sources=tmp/parser-sync/genshin-achievements`.
+- Star Rail focused run: `npm run parser:weekly -- --game=hsr --achievements-only --headed --capture-sources=tmp/parser-sync/hsr-achievements`.
 - Every category's parsed count must match the index. A missing page, changed table, or invalid definition fails the scan without advancing its checkpoint or importing partial data.
 - Successful imports back up the previous achievement catalog. They add missing categories and achievements while preserving existing IDs, editor fields, order, and personal completion.
 - Source-provided hidden status, type, version, requirements, and Primogem rewards are captured where available. Missing versions default to `0`; unclassified types default to `Other`.
+- Star Rail reads the `Name`, `Description`, `Hidden`, and `Version` columns and captures Stellar Jade rewards with their icon. Category names are discovered from the index.
+- After a successful import, Content Review removes the managed source from its review list. `Achievement Categories[]` candidates are reconciled by category URL against unique, populated catalog categories; unmatched categories stay visible. Raw evidence remains available.
 - Raw captures and run reports remain under `tmp/parser-sync`; they are diagnostics, not tracked application data.
+
+Star Rail initial import verified on **December 10, 2026**:
+
+- Released patch: **4.7**, released November 11, 2026.
+- Imported **9 categories / 1,991 achievements**, including **822 hidden achievements**.
+- All category counts matched the source index; the stored catalog audit found no missing imported definitions.
+- All **9** `Achievement Categories[]` candidates reconciled by URL, and the managed source cleared from Content Review.
+- A second run skipped the same patch. Import backup and successful checkpoint were stored; personal completion was untouched.
+- Evidence: `tmp/parser-sync/hsr-achievements-2026-12-10/import-result.json` and `audit-result.json`.
 
 The [working-plan index](work-plans/README.md) is the main documentation entry point. The four masters contain the active checklists and the complete consolidated reference chapters from the previous guides.
 
