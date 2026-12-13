@@ -1,5 +1,6 @@
 {
     "id": "Arknights: Endfield",
+    "gameId": "endfield",
     "sourceList": [
         {
             "id": "Version",
@@ -9,6 +10,5 @@
             "id": "Events",
             "url": "https://endfield.wiki.gg/wiki/Event/{year}"
         }
-    ],
-    "gameId": "endfield"
+    ]
 }

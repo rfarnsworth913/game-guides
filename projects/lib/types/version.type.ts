@@ -3,7 +3,7 @@
  */
 export type Version = {
     title: string;                                         // Title of the Version
-    versionNumber?: number;                                // Version number
+    version?: string;                                      // Version number
     releaseDate?: string | Date | null;                    // Release date
     url: string;                                           // URL to parsed patch notes for version
 };
