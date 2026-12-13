@@ -46,7 +46,7 @@ export function withAchievementCategoryReviews (
                 item.gameId !== source.gameId || articleUrl(item.url) !== articleUrl(source.url)) : result.sources,
             items: result.items.filter(item => {
                 const section = item.category.replace(/\[\s*(?:edit)?\s*\]/gi, "").trim().toLowerCase();
-                if (item.gameId !== source.gameId || section !== "achievement categories"
+                if (item.gameId !== source.gameId || section !== source.section
                     || articleUrl(item.sourceUrl) !== articleUrl(source.url)) { return true; }
                 const url = articleUrl(item.url);
                 return !url || known.get(url) !== 1;
