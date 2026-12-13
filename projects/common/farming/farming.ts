@@ -1,4 +1,4 @@
-import type { CharacterCollection, CharacterDefinition, CharacterRules } from '@lib/types/character.type';
+import type { CharacterCollection, CharacterDefinition, CharacterRules } from '@lib/types/character-editor.type';
 import {characterMaterialCosts,progressionMaterialCosts} from '@common/characters/character-materials';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
 import type { Entry } from '@lib/types/workspace.type';

@@ -1,6 +1,6 @@
 import type {EquipmentDefinition, EquipmentInstance, EquipmentStat} from '@lib/types/equipment.type';
 import type {CatalogEntry, PlayerState, Entry} from '@lib/types/workspace.type';
-import type {CharacterRules, CharacterDefinition} from '@lib/types/character.type';
+import type {CharacterRules, CharacterDefinition} from '@lib/types/character-editor.type';
 import {characterKey, validCharacterCollection} from '@common/characters/characters';
 import {validProgressionTracks, validProgressionGraph} from '@common/characters/character-extension';
 import {characterProgressIssues,characterTrackValue} from '@common/characters/character-progression';

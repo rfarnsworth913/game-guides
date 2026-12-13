@@ -1,11 +1,11 @@
-import type { CharacterDefinition, CharacterProgression, CharacterCollection, CharacterRules } from '@lib/types/character.type';
+import type { CharacterDefinition, CharacterProgression, CharacterCollection, CharacterRules } from '@lib/types/character-editor.type';
 import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { characterProfileTracks, characterTrackValue } from '@common/characters/character-progression';
 import { trackMinimum, trackMaximum } from '@common/characters/character-extension';
 
 /** Effective controls use existing profile overrides; legacy fields are projected, not migrated. */
 export function characterDetailsTracks(rules: CharacterRules, definition?: CharacterDefinition): ProgressionTrackDefinition[] {
-    if (definition?.attributes?.['playable'] === false) {return [];}
+    if (definition?.playable === false) {return [];}
     if (definition?.progressionProfileId || rules.defaultProgressionProfileId) {return characterProfileTracks(rules, definition);}
     const tracks: ProgressionTrackDefinition[] = [{ id: 'level', label: 'Character level', type: 'level', minValue: 1, maxValue: rules.levelCap, displayOrder: 0 }];
     if (rules.ascensionRanks?.length) {tracks.push({id:'ascension', label:'Ascension rank', type:'ascension', minValue:0, maxValue:rules.ascensionRanks.length - 1, displayOrder:1});}

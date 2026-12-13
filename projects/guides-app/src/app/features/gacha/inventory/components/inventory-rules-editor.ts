@@ -3,7 +3,7 @@ import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkb
 import {Component,input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {NgTemplateOutlet} from '@angular/common';
-import type {CharacterRules} from '@lib/types/character.type';
+import type {CharacterRules} from '@lib/types/character-editor.type';
 import type {Entry} from '@lib/types/workspace.type';
 import type {InventoryRecipe} from '@lib/types/inventory.type';
 import {ImageSelector} from '../../../../shared/components/image-selector/image-selector';

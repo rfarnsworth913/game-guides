@@ -5,7 +5,7 @@ import {characterMaterialCosts,progressionMaterialCosts} from '@common/character
 import {validEquipmentDefinition,validEquipmentInstances,equipmentAccountIssues} from '@common/characters/character-equipment';
 import {emptyCharacterCollection,emptyCharacterDefinition,characterCollectionFits,validCharacterCollection} from '@common/characters/characters';
 import {toCatalog,fromCatalog,validCatalog} from '@common/workspace/workspace';
-import type {CharacterRules} from '@lib/types/character.type';
+import type {CharacterRules} from '@lib/types/character-editor.type';
 import type {Entry,PlayerState,CatalogEntry} from '@lib/types/workspace.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {ProgressService} from '../progress/progress.service';
@@ -26,7 +26,7 @@ await test('detail controls project existing rules, preserve target maps, and re
     const tracks = characterDetailsTracks(rules,character.characterDefinition);
     assert.equal(tracks.filter(track => track.type === 'skill').length,1);
     assert.equal(tracks.find(track => track.type === 'skill')?.storage?.key,'attack');
-    assert.deepEqual(characterDetailsTracks(rules,{...character.characterDefinition!,attributes:{playable:false}}),[]);
+    assert.deepEqual(characterDetailsTracks(rules,{...character.characterDefinition!,playable:false}),[]);
     const node = {id:'node',label:'Node',type:'unlock' as const,displayOrder:0};
     const modern = {...rules,defaultProgressionProfileId:'profile',progressionProfiles:[{id:'profile',gameId:'endfield',tracks:[node]}]};
     const current = {...emptyCharacterCollection(),target:{level:1,gear:{},progression:{},nodeStates:{node:{unlocked:true}}}};

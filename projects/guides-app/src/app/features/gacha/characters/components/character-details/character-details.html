@@ -107,17 +107,12 @@
                     </section>
                 }
                 <details class="details-personal"><summary>Personal notes</summary><label>Only visible to you<textarea rows="3" maxlength="5000" [(ngModel)]="build.notes" [disabled]="busy()"></textarea></label></details>
-                <details class="details-personal"><summary>Personal resources ({{build.personalGuides?.length ?? 0}})</summary>
-                    @for (guide of build.personalGuides ?? []; track $index) { <div class="details-personal-resource"><label>Title<input [(ngModel)]="guide.title" maxlength="160" [disabled]="busy()" /></label><label>URL<input type="url" [(ngModel)]="guide.url" [disabled]="busy()" /></label>@if (validGuide(guide.url)) { <a [href]="guide.url" target="_blank" rel="noopener noreferrer">{{guide.title || 'Open resource'}}</a> }<button type="button" (click)="build.personalGuides!.splice($index,1)" [disabled]="busy()">Remove</button></div> }
-                    <button type="button" (click)="addPersonalGuide()" [disabled]="busy() || (build.personalGuides?.length ?? 0) >= 30">+ Personal resource</button>
-                </details>
             </div>
             <div role="complementary" class="planner-sidebar details-sidebar" aria-label="Character artwork and resources">
                 @if (artwork()) { <figure class="details-artwork"><img [src]="artwork()" [alt]="character.name + ' artwork'" loading="lazy" (error)="failArtwork()" />@if (character.characterInformation?.sourceName) { <figcaption>Source: @if (validGuide(character.characterInformation!.sourceUrl)) { <a [href]="character.characterInformation!.sourceUrl" target="_blank" rel="noopener noreferrer">{{character.characterInformation!.sourceName}}</a> } @else { {{character.characterInformation!.sourceName}} }</figcaption> }</figure> } @else { <div class="details-artwork-fallback">{{character.name}}</div> }
                 <button type="button" class="character-reference-button" [attr.aria-expanded]="showReference" aria-controls="character-reference" (click)="showReference = !showReference">Character information</button>
                 @if (showReference) { <section id="character-reference" class="details-reference"><p>{{character.notes}}</p>@for (attribute of referenceAttributes(); track attribute.id) { <p>{{attribute.label}}: {{attribute.value}}</p> }@for (skill of definition().skills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }@for (skill of definition().passiveSkills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }</section> }
                 <gg-character-resources [entry]="character" [entries]="entries()" />
-                @for (guide of build.personalGuides ?? []; track $index) { @if (validGuide(guide.url)) { <p class="details-help"><a [href]="guide.url" target="_blank" rel="noopener noreferrer">{{guide.title}}</a> · Personal resource</p> } }
                 @if (canEdit()) { <button type="button" [disabled]="busy()" (click)="close(true)">Edit shared information &amp; resources</button> }
             </div>
         </div>

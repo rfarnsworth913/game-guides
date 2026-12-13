@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { Inventory } from "./inventory";
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
 import { inventoryItems, readyPlans } from "../../models/inventory-model";
-import type {CharacterRules} from '@lib/types/character.type';
+import type {CharacterRules} from '@lib/types/character-editor.type';
 
 const item: Entry = {
     id: 'book',

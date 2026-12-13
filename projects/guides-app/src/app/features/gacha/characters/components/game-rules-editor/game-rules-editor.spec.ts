@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { GameRulesEditor } from './game-rules-editor';
 import { By } from '@angular/platform-browser';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
-import type { CharacterRules } from '@lib/types/character.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
 
 const rules: CharacterRules = {levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: []};
 async function setup(original = rules, inventorySection: 'all' | 'categories' | 'recipes' = 'all') {
@@ -91,13 +91,12 @@ describe('Character game rules editor', () => {
     it('opens General in the shared Story Guide shell and retains draft edits across tabs', async () => {
         const {fixture, editor, root} = await setup();
         expect(root.querySelector('.story-guide-dialog.patch-modal .section-editor-workspace')).not.toBeNull();
-        expect(root.querySelectorAll('.section-editor-sidebar button').length).toBe(7);
+        expect(root.querySelectorAll('.section-editor-sidebar button').length).toBe(6);
         expect(editor.tab).toBe('General');
         editor.draft().description = 'Shared rules';
-        editor.select('Attributes'); editor.addAttribute();
-        editor.draft().attributes![0].label = 'Faction';
+        editor.select('Classifications');
         fixture.detectChanges();
-        expect(root.querySelector('details summary')?.textContent).toContain('Faction');
+        expect(root.querySelector('details summary')?.textContent).toContain('Classification fields');
         editor.select('General'); fixture.detectChanges();
         expect(editor.draft().description).toBe('Shared rules');
         expect(rules.description).toBeUndefined();
@@ -110,24 +109,15 @@ describe('Character game rules editor', () => {
         fixture.componentRef.setInput('busy', true); fixture.detectChanges();
         editor.submit(); editor.close(); expect(save).not.toHaveBeenCalled();
     });
-    it('rejects duplicate attribute IDs and narrowing existing progression before emitting a save', async () => {
+    it('rejects narrowing existing progression before emitting a save', async () => {
         const {editor} = await setup({...rules, progressionProfiles: [{id: 'standard', gameId: 'genshin', tracks: [{id: 'level', label: 'Level', type: 'level', minValue: 1, maxValue: 100, displayOrder: 0}]}]});
         const save = vi.fn(); editor.save.subscribe(save);
-        editor.addAttribute(); editor.draft().attributes![0].label = 'Element';
-        editor.draft().attributes!.push({...editor.draft().attributes![0]});
-        editor.submit(); expect(editor.validation.length).toBeGreaterThan(0); expect(save).not.toHaveBeenCalled();
-        editor.draft().attributes!.pop();
         editor.draft().progressionProfiles![0].tracks[0].maxValue = 50;
         editor.submit(); expect(editor.validation.join(' ')).toContain('migration'); expect(save).not.toHaveBeenCalled();
     });
-    it('saves valid node tracks and reorders attributes without changing IDs', async () => {
+    it('saves valid node tracks', async () => {
         const {editor, fixture, root} = await setup();
         const save = vi.fn(); editor.save.subscribe(save);
-        editor.addAttribute(); editor.addAttribute();
-        editor.draft().attributes!.forEach((attribute, index) => { attribute.label = `Attribute ${index}`; });
-        const ids = editor.draft().attributes!.map(attribute => attribute.id);
-        editor.move(editor.draft().attributes!, 1, -1);
-        expect(editor.draft().attributes!.map(attribute => attribute.id)).toEqual(ids.reverse());
         editor.addProfile(); const profile = editor.draft().progressionProfiles![0];
         editor.addTrack(profile); profile.tracks[0].label = 'Passive'; editor.setType(profile.tracks[0], 'unlock');
         expect(profile.tracks[0].maxValue).toBeUndefined();

@@ -1,4 +1,4 @@
-import type { CharacterRules } from '@lib/types/character.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
 import { trackMinimum, trackMaximum } from '@common/characters/character-extension';
 
 /** Conservative protection for shared definitions: account progress may exist outside the loaded catalog. */
@@ -15,12 +15,6 @@ export function characterRulesCompatibility(previous: CharacterRules | undefined
         const rank = next.ascensionRanks?.[index];
         return !rank || rank.levelCap < old.levelCap || rank.skillLevelCap < old.skillLevelCap;
     })) {issues.push('Reducing existing progression/equipment limits or removing slots/ranks requires an explicit migration.');}
-    for (const old of previous.attributes ?? []) {
-        const attribute = next.attributes?.find(attribute => attribute.id === old.id);
-        if (!attribute || attribute.type !== old.type || old.options?.some(option => !attribute.options?.includes(option))) {
-            issues.push(`Attribute ${old.label}: removing definitions/options or changing types requires an explicit migration.`);
-        }
-    }
     for (const old of previous.progressionProfiles ?? []) {
         const profile = next.progressionProfiles?.find(profile => profile.id === old.id);
         if (!profile) {issues.push(`Profile ${old.id}: removal requires an explicit migration.`); continue;}

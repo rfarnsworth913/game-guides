@@ -1,3 +1,4 @@
+import {storeRules} from '../src/modules/documents/character-document';
 import { eventFixture } from '@common/testing/event-fixture';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import assert from 'node:assert/strict';
@@ -22,7 +23,7 @@ import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game
 import { migrateStoryCharacters } from '@common/characters/character-story';
 import { linkStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
-import type { CharacterRules } from '@lib/types/character.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
 import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 
 // Do not load .env: never inherit the application's database name, assets, or tenant.
@@ -1162,9 +1163,8 @@ try {
     await editor.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
     await editor.type('gg-game-rules-editor textarea', 'Browser-tested shared rules');
     await editor.keyboard.press('Tab');
-    await clickButton(editor, 'Attributes', 'gg-game-rules-editor');
-    await editor.waitForFunction(() => document.querySelector('gg-game-rules-editor h3')?.textContent === 'Attributes');
-    await clickButton(editor, '+ Add Attribute', 'gg-game-rules-editor');
+    await clickButton(editor, 'Classifications', 'gg-game-rules-editor');
+    await editor.waitForFunction(() => document.querySelector('gg-game-rules-editor h3')?.textContent === 'Classifications');
     await editor.waitForSelector('gg-game-rules-editor .rules-row');
     await editor.click('gg-game-rules-editor .rules-row summary');
     await editor.screenshot({path: join(artifacts, 'character-rules-desktop.png')});
@@ -1175,7 +1175,7 @@ try {
     await editor.waitForSelector('gg-game-rules-editor .discard-prompt');
     await clickButton(editor, 'Discard changes', 'gg-game-rules-editor');
     await editor.waitForSelector('gg-game-rules-editor', { state: 'hidden' });
-    assert.equal((await repository.read('genshin')).characterRules?.attributes, globalThis.undefined, 'Cancelled rules remain local');
+    assert.equal((await repository.read('genshin')).characterRules?.description, beforeInventory.characterRules?.description, 'Cancelled rules remain local');
     await editor.setViewportSize({width: 1440, height: 1000});
     await editor.click('.character-manage summary');
     await clickButton(editor, 'Game rules', 'gg-characters');
@@ -1194,7 +1194,7 @@ try {
     assert.equal(await editor.$eval('gg-game-rules-editor textarea', field => (field as HTMLTextAreaElement).value), 'Browser-tested shared rules');
     await clickButton(editor, 'Cancel', 'gg-game-rules-editor');
     await editor.waitForSelector('gg-game-rules-editor', { state: 'hidden' });
-    console.log('PASS shared game rules editor: Story Guide shell, inline attributes, responsive layout, dirty cancellation and persisted rules after reload.');
+    console.log('PASS shared game rules editor: Story Guide shell, classification fields, responsive layout, dirty cancellation and persisted rules after reload.');
     const beforeEquipment = await repository.read('genshin');
     const equipmentRules:CharacterRules = {...beforeEquipment.characterRules!,equipmentSlots:[{id:'weapon',label:'Weapon',system:'weapon',allowedTypes:['sword'],limit:1}]};
     const equipmentCatalog:CatalogEntry[] = [
@@ -1228,9 +1228,9 @@ try {
     const afterInventory = await repository.read('genshin');
     // This is the disposable test database: restore its fixture rules before removing test-only slots.
     // Production writes still require migration for destructive rules changes.
-    await collection.updateOne({name:'Genshin Impact'},{$set:{characterRules:beforeInventory.characterRules ?? inventoryRules}});
+    await collection.updateOne({name:'Genshin Impact'},{$set:{characterRules:storeRules('genshin',beforeInventory.characterRules ?? inventoryRules,[])}});
     await repository.write('genshin', beforeInventory.entries, afterInventory.revision, beforeInventory.characterRules);
-    if (!beforeInventory.characterRules) {await collection.updateOne({ name: 'Genshin Impact' }, { $unset: { characterRules: '' } });}
+    if (!beforeInventory.characterRules) {await collection.updateOne({ name: 'Genshin Impact' }, { $set: { characterRules: storeRules('genshin',globalThis.undefined,[]) } });}
     await editor.goto(origin + '/games/genshin/achievements', { waitUntil: 'networkidle' });
     console.log('PASS reusable character inventory: catalog ownership, account persistence/isolation, current and target levels, grid/list, pagination, square images and mobile layout.');
 

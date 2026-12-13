@@ -2,7 +2,7 @@ import { Injector, runInInjectionContext, signal } from '@angular/core';
 
 import { WorkspaceStore, GAMES, Entry } from "../../../../core/state/workspace.store";
 import { AuthStore } from "../../../../core/auth/auth.store";
-import type { CharacterRules } from "@lib/types/character.type";
+import type { CharacterRules } from "@lib/types/character-editor.type";
 import { emptyCharacterCollection, emptyCharacterDefinition } from "@common/characters/characters";
 import type { GameSnapshot, PlayerState } from "@lib/types/workspace.type";
 import { toCatalog, parseBackup } from "@common/workspace/workspace";

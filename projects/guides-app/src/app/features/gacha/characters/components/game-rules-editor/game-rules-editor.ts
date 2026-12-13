@@ -1,10 +1,9 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
-import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, inject, input, output, OnInit } from '@angular/core';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { FormsModule } from '@angular/forms';
-import type { CharacterRules } from '@lib/types/character.type';
-import type { CharacterAttributeDefinition, CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
+import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import type { Entry } from '@lib/types/workspace.type';
 import { validCharacterRules } from '@common/characters/characters';
 import { characterRulesCompatibility } from '@common/characters/character-rules';
@@ -14,7 +13,7 @@ import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 
 @Component({
     selector: 'gg-game-rules-editor',
-    imports: [SelectDirective, CheckboxDirective, FormsModule, DialogFocusDirective, InventoryRulesEditor],
+    imports: [SelectDirective, FormsModule, DialogFocusDirective, InventoryRulesEditor],
     templateUrl: './game-rules-editor.html',
     // These are the actual Story Guide editor styles, shared without changing its rendering.
     styleUrls: [
@@ -39,17 +38,15 @@ export class GameRulesEditor implements OnInit {
     readonly error = input('');
     readonly save = output<void>();
     readonly dismissed = output<void>();
-    readonly tabs = ['General', 'Attributes', 'Progression', 'Dependencies', 'Upgrade Costs', 'Display Rules', 'Inventory'];
+    readonly tabs = ['General', 'Classifications', 'Progression', 'Dependencies', 'Upgrade Costs', 'Inventory'];
     readonly tabIcons: Record<string, string> = {
         Inventory: 'M3 6h18v15H3zM3 6l3-4h12l3 4M9 11h6',
         General: 'M6 3h9l3 3v15H6z M9 10h6 M9 14h6 M9 18h4',
-        Attributes: 'M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6',
+        Classifications: 'M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6',
         Progression: 'M4 20V10h4v10 M10 20V6h4v14 M16 20V3h4v17',
         Dependencies: 'M12 3v6 M5 13V9h14v4 M3 14h4v6H3z M10 14h4v6h-4z M17 14h4v6h-4z',
         'Upgrade Costs': 'M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4',
-        'Display Rules': 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12 M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
     };
-    readonly types: CharacterAttributeDefinition['type'][] = ['string', 'number', 'boolean', 'enum', 'multi-select'];
     readonly trackTypes: ProgressionTrackDefinition['type'][] = ['level', 'ascension', 'skill', 'unlock', 'enhancement', 'equipment', 'custom'];
     tab = 'General';
     discard = false;
@@ -66,11 +63,9 @@ export class GameRulesEditor implements OnInit {
         if (this.tabs.includes(this.initialTab())) {this.tab=this.initialTab();}
         if (this.inventorySection() !== 'all') {this.tab = 'Inventory';}
         this.inventoryVisited = this.tab === 'Inventory';
-        this.draft().attributes?.sort((a, b) => a.displayOrder - b.displayOrder);
         this.draft().progressionProfiles?.forEach(profile => profile.tracks.sort((a, b) => a.displayOrder - b.displayOrder));
         this.snapshot();
     }
-    existingAttribute(id: string): boolean { return !!this.original()?.attributes?.some(attribute => attribute.id === id); }
     existingProfile(id: string): boolean { return !!this.original()?.progressionProfiles?.some(profile => profile.id === id); }
     existingTrack(profile: string, id: string): boolean { return !!this.original()?.progressionProfiles?.find(value => value.id === profile)?.tracks.some(track => track.id === id); }
     close(): void {
@@ -81,10 +76,6 @@ export class GameRulesEditor implements OnInit {
     select(tab: string): void { this.snapshot(); this.tab = tab; if (tab === 'Inventory') {this.inventoryVisited = true;} }
     csv(value: string): string[] { return value.split(',').map(value => value.trim()).filter(Boolean); }
     numbers(value: string): number[] { return this.csv(value).map(Number); }
-    addAttribute(): void {
-        const list = this.draft().attributes ??= [];
-        list.push({ id: `attribute-${crypto.randomUUID()}`, label: '', type: 'string', displayOrder: list.length, filterable: false, visibleInHeader: false });
-    }
     addProfile(): void { (this.draft().progressionProfiles ??= []).push({ id: `profile-${crypto.randomUUID()}`, gameId: this.game(), tracks: [] }); }
     cleanAbility(track: ProgressionTrackDefinition): void { if (!track.abilityId?.trim()) {delete track.abilityId;} }
     addDependency(track: ProgressionTrackDefinition): void { (track.dependencies ??= []).push({ trackId: '', requiredValue: 0 }); }

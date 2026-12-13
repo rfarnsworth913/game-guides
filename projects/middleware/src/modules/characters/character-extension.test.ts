@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character.type';
+import type { CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character-editor.type';
 import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { emptyCharacterCollection, emptyCharacterDefinition, validCharacterCollection, validCharacterDefinition, validCharacterRules, characterCollectionFits, characterDefinitionFits } from '@common/characters/characters';
 import { validProgressionProfiles, validCharacterResources } from '@common/characters/character-extension';
@@ -54,11 +54,11 @@ await test('FGO-shaped enhancement accepts discrete ranks, high invested values,
     assert.equal(rules.progressionProfiles![0].tracks.find(item => item.id === 'np')?.maxValue, 4);
     assert.equal(validCharacterDefinition(definition({ progressionOverrides: [{ ...track('np', 8), upgradeCosts: [{ fromValue: 1, toValue: 2, materials: [{ itemId: 'material', quantity: -1 }] }] }] })), false);
 });
-await test('attribute registries, independent abilities and resources validate while unknown safe attributes survive', () => {
-    const rules = { ...profileRules('genshin', [track('skill', 5)]), attributes: [{ id: 'element', label: 'Element', type: 'enum' as const, options: ['Fire', 'Ice'], displayOrder: 0, filterable: true, visibleInHeader: true }] };
-    const data = definition({ attributes: { element: 'Ice', future: 'Unknown metadata' }, abilities: [{ id: 'ability', name: 'Ability', category: 'active', progressionTrackId: 'skill' }, { id: 'passive', name: 'Fixed passive', category: 'passive' }], resources: [{ id: 'lore', title: 'Story', category: 'official-lore', sourceType: 'internal', contentId: 'story' }] });
+await test('independent abilities and resources validate and unknown fields are rejected', () => {
+    const rules = profileRules('genshin', [track('skill', 5)]);
+    const data = definition({ abilities: [{ id: 'ability', name: 'Ability', category: 'active', progressionTrackId: 'skill' }, { id: 'passive', name: 'Fixed passive', category: 'passive' }], resources: [{ id: 'lore', title: 'Story', category: 'official-lore', sourceType: 'internal', contentId: 'story' }] });
     assert.equal(validCharacterDefinition(data), true); assert.equal(characterDefinitionFits(data, 5, rules), true);
-    assert.equal(characterDefinitionFits({ ...data, attributes: { element: 'Unknown' } }, 5, rules), false);
+    assert.equal(validCharacterDefinition({ ...data, attributes: { element: 'Unknown' } }), false);
     assert.equal(characterDefinitionFits({ ...data, progressionProfileId: 'missing' }, 5, rules), false);
     assert.equal(characterDefinitionFits({ ...data, abilities: [{ id: 'a', name: 'A', category: 'skill', progressionTrackId: 'missing' }] }, 5, rules), false);
     assert.equal(validCharacterDefinition({ ...data, owned: true }), false);

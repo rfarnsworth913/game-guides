@@ -1,4 +1,4 @@
-import type { CharacterAttributeDefinition, CharacterProgressionProfile, CharacterResource, CharacterAbility, ProgressionTrackDefinition, CharacterExtension } from '@lib/types/character-extension.type';
+import type { CharacterProgressionProfile, CharacterResource, CharacterAbility, ProgressionTrackDefinition, CharacterExtension } from '@lib/types/character-extension.type';
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const only = (value: Record<string, unknown>, fields: string[]) => Object.keys(value).every(key => fields.includes(key));
@@ -16,13 +16,6 @@ const url = (value: unknown) => {
 const unique = <T extends { id: string }>(values: T[]) => new Set(values.map(value => value.id)).size === values.length;
 export function characterHeadshotUrl(value: string): string | null {
     return url(value) || /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value) || /^\/api\/games\/[a-z][a-z0-9-]*\/images\/[a-z0-9][a-z0-9-]*\.(?:png|jpg|webp|gif)$/.test(value) ? value : null;
-}
-export function validCharacterAttributes(value: unknown): value is CharacterAttributeDefinition[] {
-    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'label', 'type', 'options', 'displayOrder', 'filterable', 'visibleInHeader', 'searchable', 'visibleInDetails', 'required']) &&
-        key(item['id']) && label(item['label']) && ['string', 'number', 'boolean', 'enum', 'multi-select'].includes(String(item['type'])) &&
-        ['searchable', 'visibleInDetails', 'required'].every(field => optional(item[field], value => typeof value === 'boolean')) &&
-        number(item['displayOrder']) && typeof item['filterable'] === 'boolean' && typeof item['visibleInHeader'] === 'boolean' &&
-        optional(item['options'], strings) && (!['enum', 'multi-select'].includes(String(item['type'])) || (Array.isArray(item['options']) && item['options'].length > 0))) && unique(value as CharacterAttributeDefinition[]);
 }
 export function validCharacterResources(value: unknown): value is CharacterResource[] {
     return Array.isArray(value) && value.length <= 200 && value.every(item => record(item) && only(item, ['id', 'category', 'title', 'sourceType', 'url', 'contentId', 'description', 'creator', 'language', 'tags', 'isOfficial', 'sortOrder']) &&
@@ -81,6 +74,6 @@ export function validCharacterExtension(value: Record<string, unknown>): value i
     return optional(value['headshot'], value => text(value, 2000) && !!characterHeadshotUrl(value)) &&
         optional(value['banner'], value => text(value, 2000) && !!characterHeadshotUrl(value)) && optional(value['alternateNames'], strings) &&
         optional(value['schemaVersion'], value => value === 2) && optional(value['progressionProfileId'], key) &&
-        optional(value['attributes'], value => record(value) && Object.keys(value).length <= 100 && Object.entries(value).every(([id, value]) => key(id) && (typeof value === 'boolean' || text(value, 160) || number(value) || strings(value)))) &&
+        optional(value['playable'], value => typeof value === 'boolean') &&
         optional(value['resources'], validCharacterResources) && optional(value['abilities'], validCharacterAbilities) && optional(value['progressionOverrides'], validProgressionTracks);
 }

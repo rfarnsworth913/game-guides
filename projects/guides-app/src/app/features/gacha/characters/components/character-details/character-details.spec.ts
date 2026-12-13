@@ -4,7 +4,7 @@ import {signal} from '@angular/core';
 import {CharacterDetails} from './character-details';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
 import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterRules} from '@lib/types/character.type';
+import type {CharacterRules} from '@lib/types/character-editor.type';
 import {emptyCharacterCollection,emptyCharacterDefinition} from '@common/characters/characters';
 import {emptyPatchOverview} from '@common/quests/story-template';
 
@@ -48,14 +48,14 @@ describe('Character Details',() => {
         expect(root.querySelector('.details-attribute img')).toBeNull();expect(root.querySelector('.details-attribute svg')).not.toBeNull();
     });
     it('renders the reference header from shared data without inventing missing metadata',async () => {
-        const entry = {...character,rarity:5,characterDefinition:{...character.characterDefinition!,attributes:{constellation:'Cisoria',organization:'Court of Fontaine',birthday:'August 17'}},characterInformation:{...emptyPatchOverview(),imageUrl:'https://example.com/full-art.webp',subtitle:'The Thundering Seamstress',releaseDate:'2024-03-12'}};
+        const entry = {...character,rarity:5,characterDefinition:{...character.characterDefinition!,},characterInformation:{...emptyPatchOverview(),imageUrl:'https://example.com/full-art.webp',faction:'Court of Fontaine',subtitle:'The Thundering Seamstress',releaseDate:'2024-03-12'}};
         const {fixture,dialog,root} = await setup(entry);
         fixture.componentRef.setInput('gameName','Genshin Impact');fixture.detectChanges();
         expect(root.querySelector('.details-breadcrumb')?.textContent).toContain('Genshin Impact');
         expect(root.querySelector('.details-subtitle')?.textContent).toBe('The Thundering Seamstress');
         expect(root.querySelectorAll('.details-rarity>svg')).toHaveLength(5);
         expect(root.querySelector('.details-header-art')?.getAttribute('src')).toBe('https://example.com/full-art.webp');
-        expect(dialog.headerFacts().map(fact => fact.value)).toEqual(['Cisoria','Court of Fontaine','August 17','Mar 12, 2024']);
+        expect(dialog.headerFacts().map(fact => fact.value)).toEqual(['Court of Fontaine','Mar 12, 2024']);
         const menu = root.querySelector<HTMLDetailsElement>('.details-header-menu')!;
         menu.open = true;root.querySelector('.details-identity')!.dispatchEvent(new MouseEvent('click',{bubbles:true}));expect(menu.open).toBe(false);
         menu.open = true;menu.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));expect(menu.open).toBe(false);expect(dialog.discard).toBe(false);
@@ -91,7 +91,7 @@ describe('Character Details',() => {
         await dialog.save();expect(dialog.dirty()).toBe(true);expect(dialog.build.target?.nodeStates?.['branch'].unlocked).toBe(true);expect(dialog.error).toContain('draft');
     });
     it('keeps unowned planning separate and hides unsupported tabs for nonplayable characters',async () => {
-        const {dialog} = await setup({...character,characterCollection:globalThis.undefined,characterDefinition:{...character.characterDefinition!,attributes:{playable:false}}});
+        const {dialog} = await setup({...character,characterCollection:globalThis.undefined,characterDefinition:{...character.characterDefinition!,playable:false}});
         expect(dialog.build.owned).toBe(false);expect(dialog.tabs()).toEqual([]);
         dialog.build.favorite = true;const closed = vi.fn();dialog.closed.subscribe(closed);dialog.close();expect(dialog.discard).toBe(true);expect(closed).not.toHaveBeenCalled();dialog.finishClose();expect(closed).toHaveBeenCalledOnce();
     });

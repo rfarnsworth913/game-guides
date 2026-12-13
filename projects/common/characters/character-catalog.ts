@@ -1,6 +1,6 @@
 import type { LegacyCatalogEntry } from '@lib/types/workspace.type';
 import type { CharacterResource, CharacterCatalogRecord } from '@lib/types/character-extension.type';
-import type { CharacterRules } from '@lib/types/character.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
 
 /** Public read projection. Existing entry IDs and shared storage remain authoritative. */
 export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: LegacyCatalogEntry[], rules?: CharacterRules): CharacterCatalogRecord {
@@ -15,7 +15,7 @@ export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: Legac
     return {
         id: entry.id, gameId: entry.game,
         identity: { name: entry.name, description: entry.notes, ...(definition?.alternateNames ? { alternateNames: definition.alternateNames } : {}), ...(story?.patchVersion ? { releaseVersion: story.patchVersion } : {}) },
-        classification: { rarity: entry.rarity, attributes: { weaponType: definition?.weaponType ?? '', damageType: definition?.damageType ?? story?.damageType ?? '', roles: definition?.roles ?? [], ...definition?.attributes } },
+        classification: { rarity: entry.rarity, attributes: { weaponType: definition?.weaponType ?? '', damageType: definition?.damageType ?? story?.damageType ?? '', roles: definition?.roles ?? [] } },
         media: { ...(entry.icon ? { icon: entry.icon } : {}), ...(definition?.headshot ? { headshot: definition.headshot } : {}), ...(definition?.banner ? { banner: definition.banner } : {}), ...(story?.imageUrl ? { fullArtwork: story.imageUrl } : {}) },
         abilities: definition?.abilities ?? [...(definition?.skills ?? []).map((skill, index) => ({ id: skill.id ?? `skill-${index}`, name: skill.name, description: skill.description, category: 'active' })),
             ...(definition?.passiveSkills ?? []).map((skill, index) => ({ id: skill.id ?? `passive-${index}`, name: skill.name, description: skill.description, category: 'passive' }))],

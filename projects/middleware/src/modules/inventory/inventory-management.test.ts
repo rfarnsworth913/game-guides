@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type {AddressInfo} from 'node:net';
 import type {Entry, PlayerState} from '@lib/types/workspace.type';
 import type {InventoryConfig, CraftRequest} from '@lib/types/inventory.type';
-import type {CharacterRules} from '@lib/types/character.type';
+import type {CharacterRules} from '@lib/types/character-editor.type';
 import {validInventoryConfig} from '@common/inventory/inventory-config';
 import {craftInventory,craftableBatches} from '@common/inventory/inventory-crafting';
 import {inventoryItems,requirementStatus} from '@common/inventory/inventory-requirements';

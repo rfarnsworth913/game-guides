@@ -1,9 +1,4 @@
 /** Additive character contracts. Identity/game IDs remain on the existing catalog entry. */
-export type CharacterAttributeDefinition = {
-    id: string; label: string; type: 'string' | 'number' | 'boolean' | 'enum' | 'multi-select';
-    options?: string[]; displayOrder: number; filterable: boolean; visibleInHeader: boolean;
-    searchable?: boolean; visibleInDetails?: boolean; required?: boolean;
-};
 export type CharacterResource = {
     id: string; category: string; title: string; sourceType: 'external' | 'internal';
     url?: string; contentId?: string; description?: string; creator?: string; language?: string;
@@ -25,12 +20,12 @@ export type ProgressionTrackDefinition = {
 export type CharacterProgressionProfile = { id: string; gameId: string; tracks: ProgressionTrackDefinition[] };
 export type CharacterNodeState = { unlocked: boolean };
 export type CharacterExtension = {
+    playable?: boolean;
     headshot?: string;
     /** Optional Character Details header background; splash art is the fallback. */
     banner?: string;
     alternateNames?: string[];
     schemaVersion?: 2;
-    attributes?: Record<string, string | number | boolean | string[]>;
     abilities?: CharacterAbility[];
     resources?: CharacterResource[];
     progressionProfileId?: string;

@@ -77,6 +77,11 @@ export class ProgressService {
             const issues = equipmentAccountIssues([...catalog.values()], {...previous.state,...changes}, gameRules.get(game));
             if (issues.length) {throw new ApiError(400, issues.join(' '));}
         }
-        return progress.patch(userId, Number(body.revision), changes);
+        const enhancements = new Map<string,string>();
+        for (const [game,rules] of gameRules) {
+            const track=rules?.progressionTracks.find(t=>/^(constellation|potential|enhancement|eidolon|mindscape cinema|resonance chain)$/i.test(t.label));
+            if (track) {enhancements.set(game,track.id);}
+        }
+        return progress.patch(userId, Number(body.revision), changes, enhancements);
     }
 }

@@ -4,7 +4,7 @@ import {Component, input, output, inject, OnInit, ElementRef} from '@angular/cor
 import {FormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character.type';
+import type {CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character-editor.type';
 import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
@@ -81,16 +81,7 @@ export class CharacterDetails implements OnInit {
     card() {return characterCard(this.entry(),this.rules());}
     gameTitle():string {return this.gameName() || this.store.games?.().find(game => game.gameId === this.entry().game)?.name || this.entry().game;}
     rarityStars():number[] {return Number.isInteger(this.entry().rarity) && this.entry().rarity > 0 && this.entry().rarity <= 20 ? Array.from({length:this.entry().rarity},(_,index) => index) : [];}
-    private headerAttribute(ids:string[]):{id:string;value:string}|null {
-        for (const id of ids) {
-            const match = Object.entries(this.definition().attributes ?? {}).find(([key]) => key.replace(/[-_ ]/g,'').toLowerCase() === id && this.rules()?.attributes?.find(attribute => attribute.id === key)?.visibleInDetails !== false);
-            if (!match || typeof match[1] === 'boolean') {continue;}
-            const value = Array.isArray(match[1]) ? match[1].join(', ') : String(match[1]);
-            if(value.trim()){return {id:match[0],value};}
-        }
-        return null;
-    }
-    subtitle():string {return this.entry().characterInformation?.subtitle || this.headerAttribute(['title','epithet','subtitle'])?.value || '';}
+    subtitle():string {return this.entry().characterInformation?.subtitle || '';}
     headerArtwork():string|null {
         if(this.headerArtworkFailed){return null;}
         const value = !this.headerBannerFailed && this.definition().banner || this.entry().characterInformation?.imageUrl || '';
@@ -103,14 +94,9 @@ export class CharacterDetails implements OnInit {
     }
     headerFacts():{id:string;label:string;value:string;icon:string}[] {
         const facts:{id:string;label:string;value:string;icon:string}[] = [];
-        const constellation = this.headerAttribute(['constellation']);
-        if(constellation){facts.push({id:'constellation',label:'Constellation',value:constellation.value,icon:'m4 4 16 16M20 4 4 20M3 8l5-5M16 21l5-5M3 16l5 5M16 3l5 5'});}
-        const organization = this.headerAttribute(['organization','organisation','affiliation','faction']);
-        const faction = organization?.value || this.entry().characterInformation?.faction;
-        if(faction){facts.push({id:'organization',label:organization ? this.rules()?.attributes?.find(attribute => attribute.id === organization.id)?.label || (organization.id.toLowerCase() === 'faction' ? 'Faction' : 'Organization') : 'Faction',value:faction,icon:'m3 9 9-6 9 6H3ZM5 11v8M10 11v8M14 11v8M19 11v8M3 21h18'});}
-        const birthday = this.headerAttribute(['birthday','birthdate']);
-        if(birthday){facts.push({id:'birthday',label:'Birthday',value:birthday.value,icon:'M4 12h16v9H4zM4 16c2-3 4 3 6 0s4 3 6 0 4 0 4 0M8 12V8m4 4V8m4 4V8M8 3v2m4-2v2m4-2v2'});}
-        const release = this.headerAttribute(['releasedate','release'])?.value || this.entry().characterInformation?.releaseDate;
+        const faction = this.entry().characterInformation?.faction;
+        if(faction){facts.push({id:'organization',label:'Faction',value:faction,icon:'m3 9 9-6 9 6H3ZM5 11v8M10 11v8M14 11v8M19 11v8M3 21h18'});}
+        const release = this.entry().characterInformation?.releaseDate;
         if(release){
             const date = /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(release) ? new Date(release.length === 10 ? `${release}T00:00:00Z` : release) : null;
             const value = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === release.slice(0,10) ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : release;
@@ -139,17 +125,15 @@ export class CharacterDetails implements OnInit {
         return value && value.length <= 16 && !value.includes('/') && !value.includes(':') ? value : null;
     }
     referenceAttributes():{id:string;label:string;value:string}[] {
-        const card = this.card(), configured = this.rules()?.attributes;
-        return configured?.length ? configured.filter(attribute => attribute.visibleInDetails !== false).slice().sort((a,b) => a.displayOrder - b.displayOrder).flatMap(attribute => card.attributeValues[attribute.id]?.length ? [{id:attribute.id,label:attribute.label,value:card.attributeValues[attribute.id]!.join(', ')}] : []) : card.attributes;
+        return this.card().attributes;
     }
-    addPersonalGuide():void {(this.build.personalGuides ??= []).push({title:'',url:''});}
     tracks():ProgressionTrackDefinition[] {return this.rules() ? characterDetailsTracks(this.rules()!,this.definition()) : [];}
     skillTracks():ProgressionTrackDefinition[] {return this.tracks().filter(track => track.type === 'skill' || track.type === 'unlock' || track.storage?.field === 'skillLevels');}
     levelTracks():ProgressionTrackDefinition[] {const skills = new Set(this.skillTracks().map(track => track.id)); return this.tracks().filter(track => !skills.has(track.id));}
     isWeapon(slot:CharacterRules['equipmentSlots'][number]):boolean {return slot.system === 'weapon' || (!slot.system && slot.id.toLowerCase() === 'weapon');}
     slots(weapon:boolean) {return (this.rules()?.equipmentSlots ?? []).filter(slot => this.isWeapon(slot) === weapon);}
     tabs():{id:string;label:string}[] {
-        if (this.definition().attributes?.['playable'] === false) {return [];}
+        if (this.definition().playable === false) {return [];}
         return [...(this.levelTracks().length ? [{id:'level',label:this.levelTracks().some(track => track.type === 'level') ? 'Level & Promotion' : 'Progression'}] : []), ...(this.skillTracks().length ? [{id:'skills',label:'Skills'}] : []), ...(this.slots(true).length ? [{id:'weapon',label:this.slots(true).length === 1 ? this.slots(true)[0]!.label : 'Weapon'}] : []), ...(this.slots(false).length ? [{id:'equipment',label:'Equipment'}] : [])];
     }
     target():CharacterProgression {return this.build.target ? {...this.build,...this.build.target,trackValues:{...this.build.trackValues,...this.build.target.trackValues},nodeStates:{...this.build.nodeStates,...this.build.target.nodeStates}} : this.build;}

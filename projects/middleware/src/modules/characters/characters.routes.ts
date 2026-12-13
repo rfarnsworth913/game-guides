@@ -19,7 +19,7 @@ export async function characterRoutes(request: IncomingMessage, response: Server
             const profile = profiles.find(profile => profile.id === id);
             if (!profile) {throw new ApiError(404, 'Unknown progression profile.');}
             respond(response, 200, { revision: snapshot.revision, profile });
-        } else {respond(response, 200, { revision: snapshot.revision, gameId: game, profiles, attributes: snapshot.characterRules?.attributes ?? [], resourceCategories: snapshot.characterRules?.resourceCategories ?? [], legacyRules: snapshot.characterRules ?? null });}
+        } else {respond(response, 200, { revision: snapshot.revision, gameId: game, profiles, rules: snapshot.characterRules ?? null });}
         return true;
     }
     if (id) {

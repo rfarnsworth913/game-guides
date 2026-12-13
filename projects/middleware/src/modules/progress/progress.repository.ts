@@ -1,21 +1,24 @@
+import {editorProgress,storeProgress,type StoredState} from './character-progress-document';
 import { BSON, Collection } from 'mongodb';
 import type { ProgressSnapshot } from "@lib/types/player-progress.type";
 import { validProgressState } from "@common/player/player-progress";
 import { ApiError } from '../../core/errors/app-error';
 import { progressDates } from '@common/player/progress-activity';
-export type ProgressDocument = ProgressSnapshot & { _id: string };
+export type ProgressDocument = Omit<ProgressSnapshot,'state'> & { _id: string; state:StoredState };
 export class ProgressRepository {
     constructor(private readonly collection: Collection<ProgressDocument>) {}
     async read(user: string): Promise<ProgressSnapshot> {
         const doc = await this.collection.findOne({ _id: user });
-        return { revision: doc?.revision ?? 0, state: doc?.state ?? {}, ...(doc?.gameUpdatedAt ? { gameUpdatedAt: doc.gameUpdatedAt } : {}) };
+        return { revision: doc?.revision ?? 0, state: editorProgress(doc?.state ?? {}), ...(doc?.gameUpdatedAt ? { gameUpdatedAt: doc.gameUpdatedAt } : {}) };
     }
     async patch(
         user: string,
         revision: number,
         changes: ProgressSnapshot['state'],
+        enhancements?:ReadonlyMap<string,string>,
     ): Promise<ProgressSnapshot> {
-        const current = await this.read(user);
+        const doc = await this.collection.findOne({ _id:user });
+        const current = {revision:doc?.revision ?? 0,state:editorProgress(doc?.state ?? {}),gameUpdatedAt:doc?.gameUpdatedAt};
         if (current.revision !== revision) {
             throw new ApiError(409, 'Progress changed in another browser. Reload before retrying.');
         }
@@ -27,9 +30,10 @@ export class ProgressRepository {
         if (!validProgressState(state, null)) {
             throw new ApiError(400, 'Invalid player progress.');
         }
+        const stored={...doc?.state,...storeProgress(changes,enhancements)};
         if (revision === 0) {
             try {
-                await this.collection.insertOne({ _id: user, revision: 1, state, gameUpdatedAt });
+                await this.collection.insertOne({ _id: user, revision: 1, state:stored, gameUpdatedAt });
             } catch (error) {
                 if ((error as { code?: number }).code === 11000) {
                     throw new ApiError(409, 'Progress changed. Reload before retrying.');
@@ -39,7 +43,7 @@ export class ProgressRepository {
         } else {
             const result = await this.collection.updateOne(
                 { _id: user, revision },
-                { $set: { state, gameUpdatedAt }, $inc: { revision: 1 } },
+                { $set: { state:stored, gameUpdatedAt }, $inc: { revision: 1 } },
             );
             if (!result.matchedCount) {
                 throw new ApiError(409, 'Progress changed. Reload before retrying.');

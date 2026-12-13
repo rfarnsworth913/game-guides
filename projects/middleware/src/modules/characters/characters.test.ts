@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AddressInfo } from 'node:net';
 import { Collection, Document } from 'mongodb';
-import type { CharacterRules } from "@lib/types/character.type";
+import type { CharacterRules } from "@lib/types/character-editor.type";
 import { emptyCharacterDefinition, emptyCharacterCollection, validCharacterRules, validCharacterCollection, validCharacterDefinition, characterCollectionFits } from "@common/characters/characters";
 import type { CatalogEntry, GameSnapshot, PlayerState } from "@lib/types/workspace.type";
 import { toCatalog, fromCatalog, validCatalog } from "@common/workspace/workspace";
@@ -95,7 +95,6 @@ await test('development goals and personal data validate independently from shar
         ...current,
         target,
         notes: 'Personal reminder',
-        personalGuides: [{ title: 'Guide', url: 'https://example.com' }],
     };
     assert.equal(validCharacterCollection(plan), true);
     assert.equal(characterCollectionFits(plan, rules, definition), true);
@@ -475,7 +474,6 @@ await test('character API isolates collections, checks shared rules, and keeps c
             progression: { ascension: 6 },
         },
         notes: 'Private development goal',
-        personalGuides: [{ title: 'Private guide', url: 'https://example.com/personal' }],
     };
     assert.equal(
         (await patch({ ...enhanced, target: { ...enhanced.target, level: 49 } }, 'bob')).status,

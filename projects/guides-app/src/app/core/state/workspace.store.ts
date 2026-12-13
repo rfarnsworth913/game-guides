@@ -17,7 +17,7 @@ import {inventoryItems} from '@common/inventory/inventory-requirements';
 import type { Team } from "@lib/types/team.type";
 import { TEAM_PROGRESS_ID } from "@lib/constants/team.constants";
 import { teamSize, validTeams } from "@common/player/teams";
-import type { CharacterCollection, CharacterRules } from "@lib/types/character.type";
+import type { CharacterCollection, CharacterRules } from "@lib/types/character-editor.type";
 import { validCharacterRules } from "@common/characters/characters";
 import {equipmentAccountIssues} from '@common/characters/character-equipment';
 import { mergeUpdates } from "./merge-updates";

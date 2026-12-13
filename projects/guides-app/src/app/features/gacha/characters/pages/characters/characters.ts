@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
 import { DialogFocusDirective } from "../../../../../shared/directives/dialog-focus/dialog-focus";
 import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
-import type { CharacterCollection, CharacterDefinition, CharacterRules, CharacterSkill, CharacterProgression } from "@lib/types/character.type";
+import type { CharacterCollection, CharacterDefinition, CharacterRules, CharacterSkill, CharacterProgression } from "@lib/types/character-editor.type";
 import { emptyCharacterCollection, emptyCharacterDefinition, characterCollectionFits, characterDefinitionFits, validCharacterCollection, validCharacterDefinition, validCharacterRules, guideUrl } from "@common/characters/characters";
 import { storyImageUrl, emptyPatchOverview } from "@common/quests/story-template";
 import { GameRulesEditor } from '../../components/game-rules-editor/game-rules-editor';
@@ -70,8 +70,7 @@ export class Characters {
     readonly ownedCount = computed(() => this.cards().filter(card => card.owned).length);
     readonly maxLevelCount = computed(() => this.cards().filter(card => card.owned && card.maximumLevel !== globalThis.undefined && (card.currentLevel ?? 0) >= card.maximumLevel).length);
     readonly filterDefinitions = computed(() => {
-        const configured = this.rules()?.attributes?.filter(attribute => attribute.filterable).slice().sort((a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id));
-        const definitions = this.rules()?.attributes?.length ? configured ?? [] : [{ id: 'damageType', label: 'Damage type' }, { id: 'weaponType', label: 'Weapon' }, { id: 'roles', label: 'Role' }];
+        const definitions = [{ id: 'damageType', label: 'Damage type' }, { id: 'weaponType', label: 'Weapon' }, { id: 'roles', label: 'Role' }];
         return definitions.map(attribute => ({ ...attribute, values: [...new Set(this.cards().flatMap(card => card.attributeValues[attribute.id] ?? []))].sort((a, b) => a.localeCompare(b)) })).filter(attribute => attribute.values.length);
     });
     readonly activeFilterCount = computed(() => Number(!!this.rarity()) + Number(!!this.damageType()) + Number(this.ownershipFilter() !== 'all') + Number(this.favoritesOnly()) + Number(this.progressionFilter() !== 'all') + Object.values(this.attributeFilters()).filter(Boolean).length);
@@ -126,7 +125,7 @@ export class Characters {
     definitionEditor: Entry | null = null;
     readonly editorSections = [
         { id: 'overview', label: 'Overview', description: 'Basic information shared across the character catalog, planner and story guides.', icon: 'M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4' },
-        { id: 'attributes', label: 'Attributes & Progression', description: 'Choose the progression profile and game-specific character attributes.', icon: 'M4 7h16M4 17h16M8 4v6M16 14v6' },
+        { id: 'attributes', label: 'Progression', description: 'Choose the progression profile.', icon: 'M4 7h16M4 17h16M8 4v6M16 14v6' },
         { id: 'images', label: 'Images', description: 'Manage the character’s artwork used across the site.', icon: 'M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M8 7h.01' },
         { id: 'skills', label: 'Skills', description: 'Define active skills, descriptions and maximum skill levels.', icon: 'M14 3h7v7M21 3 3 21M4 13l7 7' },
         { id: 'passives', label: 'Passive Skills', description: 'Define passive abilities and their maximum levels.', icon: 'm12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z' },
@@ -394,12 +393,9 @@ export class Characters {
         } else {this.error = this.store.error();}
     }
     detailAttributes(entry: Entry): {id: string; label: string; value: string}[] {
-        const definition = this.definition(entry);
-        const values: Record<string, string | number | boolean | string[]> = {weaponType: definition.weaponType, damageType: definition.damageType, roles: definition.roles, ...definition.attributes};
-        return (this.rules()?.attributes ?? []).filter(attribute => attribute.visibleInDetails !== false).slice().sort((a, b) => a.displayOrder - b.displayOrder).flatMap(attribute => {
-            const value = values[attribute.id];
-            return value === globalThis.undefined || value === '' || (Array.isArray(value) && !value.length) ? [] : [{id: attribute.id, label: attribute.label, value: Array.isArray(value) ? value.join(', ') : String(value)}];
-        });
+        const d = this.definition(entry);
+        return [{id:'damageType',label:'Damage type',value:d.damageType},{id:'weaponType',label:'Weapon',value:d.weaponType},{id:'roles',label:'Role',value:d.roles.join(', ')}].filter(item=>item.value);
+
     }
     editRules(): void {
         if (!this.store.canEdit()) {return;}
@@ -500,14 +496,6 @@ export class Characters {
     }
     hasUnsavedChanges(): boolean {
         return JSON.stringify(this.collection) !== this.savedDraft;
-    }
-    addPersonalGuide(): void {
-        if (this.collection) {(this.collection.personalGuides ??= []).push({ title: '', url: '' });}
-    }
-    movePersonalGuide(index: number, offset: number): void {
-        const guides = this.collection?.personalGuides;
-        if (!guides || index + offset < 0 || index + offset >= guides.length) {return;}
-        [guides[index], guides[index + offset]] = [guides[index + offset], guides[index]];
     }
     orphanSkills(): string[] {
         const entry = this.selected();

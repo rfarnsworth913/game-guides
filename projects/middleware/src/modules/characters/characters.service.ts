@@ -1,5 +1,5 @@
 import type { CatalogEntry, PlayerState } from '@lib/types/workspace.type';
-import type { CharacterRules } from '@lib/types/character.type';
+import type { CharacterRules } from '@lib/types/character-editor.type';
 import { ApiError } from '../../core/errors/app-error';
 import { characterCollectionFits } from '@common/characters/characters';
 export function validateCharacterProgress(entry: CatalogEntry, state: PlayerState, rules?: CharacterRules, previous?: PlayerState): void {

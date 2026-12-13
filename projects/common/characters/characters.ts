@@ -1,7 +1,7 @@
 import { validFarmingConfig, validRecipes } from '@common/farming/farming-config';
 import {validInventoryConfig} from '@common/inventory/inventory-config';
-import type { CharacterSkill, CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character.type';
-import { validCharacterExtension, validCharacterAttributes, validProgressionProfiles } from '@common/characters/character-extension';
+import type { CharacterSkill, CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character-editor.type';
+import { validCharacterExtension, validProgressionProfiles } from '@common/characters/character-extension';
 import { characterExtensionFits, characterProgressIssues } from '@common/characters/character-progression';
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -37,7 +37,7 @@ export function guideUrl(value: string): boolean {
 export function validCharacterDefinition(value: unknown): value is CharacterDefinition {
     if (
         !record(value) ||
-        !only(value, ['weaponType', 'damageType', 'roles', 'skills', 'passiveSkills', 'guides', 'recipes', 'schemaVersion', 'attributes', 'abilities', 'resources', 'progressionProfileId', 'progressionOverrides', 'headshot', 'banner', 'alternateNames']) || !validCharacterExtension(value)
+        !only(value, ['weaponType', 'damageType', 'roles', 'skills', 'passiveSkills', 'guides', 'recipes', 'schemaVersion', 'playable', 'abilities', 'resources', 'progressionProfileId', 'progressionOverrides', 'headshot', 'banner', 'alternateNames']) || !validCharacterExtension(value)
     )
         {return false;}
     const skills = (items: unknown) =>
@@ -100,7 +100,7 @@ export function validCharacterRules(value: unknown): value is CharacterRules {
             'equipmentSlots',
             'enhancementCategories',
             'progressionTracks',
-            'attributes', 'resourceCategories', 'progressionProfiles',
+            'progressionProfiles',
             'rarityLabels', 'configurationVersion', 'description', 'defaultProgressionProfileId',
         ])
     )
@@ -133,8 +133,6 @@ export function validCharacterRules(value: unknown): value is CharacterRules {
         (value['description'] === globalThis.undefined || text(value['description'])) &&
         (value['defaultProgressionProfileId'] === globalThis.undefined || (typeof value['defaultProgressionProfileId'] === 'string' && characterKey(value['defaultProgressionProfileId']) && Array.isArray(value['progressionProfiles']) && value['progressionProfiles'].some((profile: Record<string, unknown>) => profile['id'] === value['defaultProgressionProfileId']))) &&
         (value['rarityLabels'] === globalThis.undefined || (record(value['rarityLabels']) && Object.keys(value['rarityLabels']).length <= 20 && Object.entries(value['rarityLabels']).every(([rarity, display]) => /^\d+$/.test(rarity) && Array.isArray(value['rarities']) && value['rarities'].includes(Number(rarity)) && label(display)))) &&
-        (value['attributes'] === globalThis.undefined || validCharacterAttributes(value['attributes'])) &&
-        (value['resourceCategories'] === globalThis.undefined || labels(value['resourceCategories'])) &&
         (value['progressionProfiles'] === globalThis.undefined || validProgressionProfiles(value['progressionProfiles'])) &&
         integer(value['levelCap'], 1, 1000) &&
         (typeof value['farming'] === 'undefined' || validFarmingConfig(value['farming'])) &&
@@ -180,7 +178,6 @@ export function validCharacterCollection(value: unknown): value is CharacterColl
             'skillLevels',
             'target',
             'notes',
-            'personalGuides',
             'favorite', 'trackValues', 'nodeStates', 'completedGoals',
         ]) &&
         (value['favorite'] === globalThis.undefined || typeof value['favorite'] === 'boolean') &&
@@ -188,17 +185,6 @@ export function validCharacterCollection(value: unknown): value is CharacterColl
         (value['trackValues'] === globalThis.undefined || (record(value['trackValues']) && Object.keys(value['trackValues']).length <= 200 && Object.entries(value['trackValues']).every(([id, amount]) => characterKey(id) && integer(amount, 0, 1000000)))) &&
         (value['nodeStates'] === globalThis.undefined || (record(value['nodeStates']) && Object.keys(value['nodeStates']).length <= 200 && Object.entries(value['nodeStates']).every(([id, state]) => characterKey(id) && record(state) && only(state, ['unlocked']) && typeof state['unlocked'] === 'boolean'))) &&
         (typeof value['notes'] === 'undefined' || text(value['notes'])) &&
-        (typeof value['personalGuides'] === 'undefined' ||
-            (Array.isArray(value['personalGuides']) &&
-                value['personalGuides'].length <= 30 &&
-                value['personalGuides'].every(
-                    (guide) =>
-                        record(guide) &&
-                        only(guide, ['title', 'url']) &&
-                        label(guide['title']) &&
-                        typeof guide['url'] === 'string' &&
-                        guideUrl(guide['url']),
-                ))) &&
         (typeof value['target'] === 'undefined' ||
             (record(value['target']) &&
                 only(value['target'], [

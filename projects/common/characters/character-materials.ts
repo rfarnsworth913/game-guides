@@ -1,4 +1,4 @@
-import type {CharacterDefinition, CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character.type';
+import type {CharacterDefinition, CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character-editor.type';
 import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import type {CharacterCost} from '@lib/types/farming.type';
 import {characterTrackValue} from '@common/characters/character-progression';

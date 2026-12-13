@@ -1,4 +1,4 @@
-import type { CharacterCollection, CharacterDefinition, CharacterProgression, CharacterRules } from '@lib/types/character.type';
+import type { CharacterCollection, CharacterDefinition, CharacterProgression, CharacterRules } from '@lib/types/character-editor.type';
 import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { trackAllows, trackMaximum, trackMinimum, validProgressionGraph } from '@common/characters/character-extension';
 
@@ -25,16 +25,7 @@ export function characterExtensionFits(definition: CharacterDefinition, rules: C
     if (!validProgressionGraph(tracks)) {return false;}
     if (definition.abilities?.some(ability => ability.progressionTrackId && !tracks.some(track => track.id === ability.progressionTrackId))) {return false;}
     if (tracks.some(track => track.abilityId && !definition.abilities?.some(ability => ability.id === track.abilityId))) {return false;}
-    const values = { weaponType: definition.weaponType, damageType: definition.damageType, roles: definition.roles, ...definition.attributes };
-    if (rules.attributes?.some(attribute => attribute.required && (values[attribute.id as keyof typeof values] === globalThis.undefined || values[attribute.id as keyof typeof values] === '' || (Array.isArray(values[attribute.id as keyof typeof values]) && !(values[attribute.id as keyof typeof values] as string[]).length)))) {return false;}
-    return Object.entries(definition.attributes ?? {}).every(([id, value]) => {
-        const attribute = rules.attributes?.find(attribute => attribute.id === id);
-        if (!attribute) {return true;} // Preserve safe unknown metadata for fallback rendering.
-        if (attribute.type === 'number') {return typeof value === 'number';}
-        if (attribute.type === 'boolean') {return typeof value === 'boolean';}
-        if (attribute.type === 'multi-select') {return Array.isArray(value) && value.every(item => attribute.options?.includes(item));}
-        return typeof value === 'string' && (attribute.type !== 'enum' || !!attribute.options?.includes(value));
-    });
+    return true;
 }
 export type CharacterProgressIssue = { trackId: string; state: 'current' | 'target'; message: string };
 /** Invested numeric values and independent unlock nodes share dependency checking. */
