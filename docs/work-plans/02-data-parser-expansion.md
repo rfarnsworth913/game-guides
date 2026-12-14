@@ -84,7 +84,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/character-display.type.ts](../../projects/lib/types/character-display.type.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Planned edit / compatibility check.

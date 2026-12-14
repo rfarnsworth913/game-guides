@@ -171,7 +171,7 @@
     },
     "AR-T02-005": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null

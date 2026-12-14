@@ -7,13 +7,13 @@
             <button type="button" class="details-close" aria-label="Close character details" [disabled]="busy()" (click)="close()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
             <nav class="details-breadcrumb" aria-label="Character location"><span>{{gameTitle()}}</span><span aria-hidden="true">/</span><strong>Characters</strong></nav>
             <div class="details-header-identity">
-                <div class="details-headshot">@if (card().headshotUrl && !headshotFailed) { <img [src]="card().headshotUrl" [alt]="character.name + ' headshot'" width="104" height="104" (error)="headshotFailed = true" /> } @else { <span aria-hidden="true">{{character.name.slice(0,1)}}</span> }</div>
+                <div class="details-headshot">@if (card().art.headshot && !headshotFailed) { <img [src]="card().art.headshot" [alt]="character.name + ' headshot'" width="104" height="104" (error)="headshotFailed = true" /> } @else { <span aria-hidden="true">{{character.name.slice(0,1)}}</span> }</div>
                 <div class="details-identity">
                     <h2 id="character-details-title">{{character.name}}</h2>
                     @if (subtitle()) { <p class="details-subtitle">{{subtitle()}}</p> }
                     <div class="details-classification">
                         <span class="details-rarity" [attr.aria-label]="card().rarityLabel" [title]="card().rarityLabel">@for (star of rarityStars(); track star) { <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1Z" /></svg> }@if (rarityStars().length) { <span class="details-rarity-count" aria-hidden="true">({{character.rarity}})</span> } @else { {{card().rarityLabel}} }</span>
-                    @for (attribute of card().attributes; track attribute.id) {
+                    @for (attribute of classifications(); track attribute.id) {
                         <span class="details-attribute" [title]="attribute.label">
                             @if (classificationIcon(attribute.id); as icon) { <img [src]="icon" alt="" width="18" height="18" (error)="failedClassificationIcons.add(attribute.id)" /> }
                             @else if (classificationSymbol(attribute.id); as symbol) { <span class="details-attribute-symbol" aria-hidden="true">{{symbol}}</span> }
@@ -111,7 +111,7 @@
             <div role="complementary" class="planner-sidebar details-sidebar" aria-label="Character artwork and resources">
                 @if (artwork()) { <figure class="details-artwork"><img [src]="artwork()" [alt]="character.name + ' artwork'" loading="lazy" (error)="failArtwork()" />@if (character.characterInformation?.sourceName) { <figcaption>Source: @if (validGuide(character.characterInformation!.sourceUrl)) { <a [href]="character.characterInformation!.sourceUrl" target="_blank" rel="noopener noreferrer">{{character.characterInformation!.sourceName}}</a> } @else { {{character.characterInformation!.sourceName}} }</figcaption> }</figure> } @else { <div class="details-artwork-fallback">{{character.name}}</div> }
                 <button type="button" class="character-reference-button" [attr.aria-expanded]="showReference" aria-controls="character-reference" (click)="showReference = !showReference">Character information</button>
-                @if (showReference) { <section id="character-reference" class="details-reference"><p>{{character.notes}}</p>@for (attribute of referenceAttributes(); track attribute.id) { <p>{{attribute.label}}: {{attribute.value}}</p> }@for (skill of definition().skills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }@for (skill of definition().passiveSkills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }</section> }
+                @if (showReference) { <section id="character-reference" class="details-reference"><p>{{character.notes}}</p>@for (attribute of classifications(); track attribute.id) { <p>{{attribute.label}}: {{attribute.value}}</p> }@for (skill of definition().skills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }@for (skill of definition().passiveSkills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }</section> }
                 <gg-character-resources [entry]="character" [entries]="entries()" />
                 @if (canEdit()) { <button type="button" [disabled]="busy()" (click)="close(true)">Edit shared information &amp; resources</button> }
             </div>

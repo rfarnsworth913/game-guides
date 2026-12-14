@@ -282,7 +282,7 @@ _Add evidence or decisions here._
 - [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Review exported declaration; update affected contracts.
-- [projects/lib/types/character-display.type.ts](../../projects/lib/types/character-display.type.ts) — Review exported declaration; update affected contracts.
+- [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Review exported declaration; update affected contracts.
@@ -382,7 +382,7 @@ _Add evidence or decisions here._
     - Preserve story and planner character references.
   - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-005 -->
-_Add evidence or decisions here._
+2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.
   <!-- /notes:AR-T02-005 -->
 
 - [ ] **[AR-T02-006] Normalize event definition and occurrence contracts**
@@ -2494,14 +2494,15 @@ Source: [dashboard.type.ts](../../projects/lib/types/dashboard.type.ts). Support
 These contracts are read models, not new database collections. `StoryPosition` also has a pure shared declaration in `common/dashboard/story-dashboard.ts` so server projections do not import Angular services.
 
 <a id="reference-docs-application-type-checklist-md--character-displaytypets"></a>
-##### [character-display.type.ts](../../projects/lib/types/character-display.type.ts)
+##### [character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts)
 
-Source: `projects/lib/types/character-display.type.ts`.
+Source: `projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts`.
 
 Supporting modules: [characters.ts](../../projects/common/characters/characters.ts), [character-extension.ts](../../projects/common/characters/character-extension.ts), [character-progression.ts](../../projects/common/characters/character-progression.ts), [character-equipment.ts](../../projects/common/characters/character-equipment.ts), [character-catalog.ts](../../projects/common/characters/character-catalog.ts), [character-story.ts](../../projects/common/characters/character-story.ts).
 
-- [ ] **CharacterCardViewModel** (type) — Derived character inventory/card presentation with search attributes, ownership and progression summaries.
-  Fields: `entry`, `characterId`, `gameId`, `name`, `headshotUrl`, `rarity`, `rarityLabel`, `attributes`, `attributeValues`, `searchText`, `owned`, `planned`, `favorite`, `hasGoal`, `unfinished`, `currentLevel?`, `targetLevel?`, `maximumLevel?`, `progressionPercent?`. Related contracts: `Entry`.
+- [x] **CharacterCardViewModel** uses the character ID, artwork, classifications, ownership, goal status and search text.
+- [x] **CharacterLevelViewModel** groups the current level, optional target, maximum and percentage.
+- [x] **CharacterOwnershipStatus** and **CharacterGoalStatus** belong to the character feature.
 
 <a id="reference-docs-application-type-checklist-md--character-extensiontypets"></a>
 ##### [character-extension.type.ts](../../projects/lib/types/character-extension.type.ts)

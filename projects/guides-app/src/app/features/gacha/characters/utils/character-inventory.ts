@@ -1,17 +1,17 @@
+import { CharacterGoalStatus, CharacterOwnershipStatus } from '../enums/characters.enum';
 import type { Entry } from '@lib/types/workspace.type';
 import type { CharacterRules } from '@lib/types/character-editor.type';
-import type { CharacterCardViewModel } from '@lib/types/character-display.type';
+import type { CharacterCardViewModel } from '@guides-app/features/gacha/characters/types/character-display.type';
 import { characterProfileTracks, characterTrackValue, characterTrackProgress } from '@common/characters/character-progression';
 import { trackMaximum, trackMinimum, characterHeadshotUrl } from '@common/characters/character-extension';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
 
-export function characterCard(entry: Entry, rules?: CharacterRules, inventory:Entry[] = []): CharacterCardViewModel {
+export function characterCard(entry: Entry, rules?: CharacterRules, inventory: Entry[] = [], owned = entry.characterCollection?.owned ?? false): CharacterCardViewModel {
     const definition = entry.characterDefinition, collection = entry.characterCollection;
     // Older stored characters still need this fallback; an explicit canonical value takes precedence.
-    const values = { damageType: definition?.damageType ?? entry.characterInformation?.damageType ?? '', weaponType: definition?.weaponType ?? '', roles: definition?.roles ?? [] };
-    const attributeValues = Object.fromEntries(Object.entries(values).map(([id, value]) => [id, (Array.isArray(value) ? value : [String(value)]).filter(value => !!value.trim())]));
-    const headers = [{ id: 'damageType', label: 'Damage type' }, { id: 'weaponType', label: 'Weapon' }];
-    const attributes = headers.flatMap(attribute => attributeValues[attribute.id]?.length ? [{ ...attribute, value: attributeValues[attribute.id].join(', ') }] : []).slice(0, 2);
+    const damageType = definition?.damageType ?? entry.characterInformation?.damageType ?? '';
+    const weaponType = definition?.weaponType ?? '';
+    const roles = definition?.roles ?? [];
     const level = rules ? characterProfileTracks(rules, definition).find(track => track.type === 'level' || track.storage?.field === 'level') : null;
     const maximumLevel = level ? trackMaximum(level) : rules?.levelCap;
     const currentLevel = collection ? level ? characterTrackValue(collection, level) : collection.level : globalThis.undefined;
@@ -25,15 +25,28 @@ export function characterCard(entry: Entry, rules?: CharacterRules, inventory:En
         Object.entries(target.gear).some(([key, value]) => JSON.stringify(value) !== JSON.stringify(collection.gear[key] ?? [])) ||
         (!!rules && characterTrackProgress(collection, rules, definition).some(track => !track.reached)));
     let progressionPercent: number | undefined;
-    if (collection?.owned && currentLevel !== globalThis.undefined && targetLevel !== globalThis.undefined && maximumLevel !== globalThis.undefined && targetLevel <= maximumLevel) {
+    if (owned && currentLevel !== globalThis.undefined && targetLevel !== globalThis.undefined && maximumLevel !== globalThis.undefined && targetLevel >= minimum && targetLevel <= maximumLevel) {
         progressionPercent = targetLevel <= minimum ? currentLevel >= targetLevel ? 100 : 0 : Math.max(0, Math.min(100, (currentLevel - minimum) / (targetLevel - minimum) * 100));
     }
     // Older story migrations sometimes placed full artwork in icon; never use it as a headshot fallback.
     const icon = entry.icon && entry.icon !== entry.characterInformation?.imageUrl && !/(?:splash|full[-_ ]?(?:art|body))/i.test(entry.icon) ? entry.icon : null;
     const image = definition?.headshot || icon;
-    return { entry, name: entry.name, rarity: entry.rarity, rarityLabel: rules?.rarityLabels?.[String(entry.rarity)] ?? (entry.rarity ? `${entry.rarity} ★` : 'Rarity not set'),
-        headshotUrl: image && characterHeadshotUrl(image) ? image : null, attributes, attributeValues,
-        searchText: [entry.name, ...(definition?.alternateNames ?? []), ...Object.entries(attributeValues).flatMap(([, values]) => values)].join(' ').toLocaleLowerCase(),
-        owned: collection?.owned ?? false, planned: !collection?.owned && !!collection?.target, favorite: collection?.favorite ?? false, hasGoal: !!target || equipmentGoal, unfinished,
-        currentLevel, targetLevel, maximumLevel, progressionPercent };
+    return { id: entry.id, name: entry.name, rarity: entry.rarity, rarityLabel: rules?.rarityLabels?.[String(entry.rarity)] ?? (entry.rarity ? `${entry.rarity} ★` : 'Rarity not set'),
+        art: {
+            headshot: image && characterHeadshotUrl(image) ? image : '',
+            splashArt: entry.characterInformation?.imageUrl ?? '',
+            banner: definition?.banner,
+        },
+        damageType, weaponType, roles,
+        searchText: [entry.name, ...(definition?.alternateNames ?? []), damageType, weaponType, ...roles].join(' ').toLocaleLowerCase(),
+        ownershipStatus: owned ? CharacterOwnershipStatus.Owned : target ? CharacterOwnershipStatus.Planned : CharacterOwnershipStatus.NotOwned,
+        favorite: collection?.favorite ?? false,
+        goalStatus: unfinished ? CharacterGoalStatus.InProgress : target ? CharacterGoalStatus.Completed : CharacterGoalStatus.None,
+        level: currentLevel === globalThis.undefined || currentLevel < 0 ? globalThis.undefined : {
+            current: currentLevel,
+            target: targetLevel !== globalThis.undefined && targetLevel >= 0 ? targetLevel : globalThis.undefined,
+            maximum: maximumLevel !== globalThis.undefined && maximumLevel >= 0 ? maximumLevel : globalThis.undefined,
+            percentage: progressionPercent,
+        },
+    };
 }

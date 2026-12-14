@@ -6,7 +6,7 @@ This is evidence of implemented work, not blanket completion of the remaining re
 
 ## Completed changes
 
-- Character storage now separates catalog data, per-game rules and private progression. Content Review lists all migrated characters. Personal links belong in notes. Character filters use damage, weapon and role classifications.
+- Character storage now separates catalog data, per-game rules and private progression. Content Review lists all migrated characters. Personal links belong in notes. Character filters use damage, weapon and role classifications. 2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
 - AchievementCategory, Achievement, AchievementReward and the AchievementType enum are the shared achievement contracts. Workspace/API projections require canonical nested definitions. Legacy types, converters, startup migration and migration commands were removed; IDs, completion keys and array order are preserved.
 - Achievement validators use predicate names: isValidAchievement, isValidAchievementCategory, isValidOptionalHttpUrl, isValidAchievementRewards and hasValidAchievementBaseFields. Imports and calls were updated throughout their consumers and tests.

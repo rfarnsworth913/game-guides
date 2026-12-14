@@ -1,6 +1,6 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
-import {Component, input, output, inject, OnInit, ElementRef} from '@angular/core';
+import {Component, computed, input, output, inject, OnInit, ElementRef} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import type {Entry} from '@lib/types/workspace.type';
@@ -78,7 +78,7 @@ export class CharacterDetails implements OnInit {
         (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
     }
     definition() {return this.entry().characterDefinition ?? emptyCharacterDefinition();}
-    card() {return characterCard(this.entry(),this.rules());}
+    readonly card = computed(() => characterCard(this.entry(), this.rules()));
     gameTitle():string {return this.gameName() || this.store.games?.().find(game => game.gameId === this.entry().game)?.name || this.entry().game;}
     rarityStars():number[] {return Number.isInteger(this.entry().rarity) && this.entry().rarity > 0 && this.entry().rarity <= 20 ? Array.from({length:this.entry().rarity},(_,index) => index) : [];}
     subtitle():string {return this.entry().characterInformation?.subtitle || '';}
@@ -124,9 +124,10 @@ export class CharacterDetails implements OnInit {
         const value = id === 'damageType' ? this.entry().characterInformation?.damageTypeIcon : null;
         return value && value.length <= 16 && !value.includes('/') && !value.includes(':') ? value : null;
     }
-    referenceAttributes():{id:string;label:string;value:string}[] {
-        return this.card().attributes;
-    }
+    readonly classifications = computed(() => [
+        { id: 'damageType', label: 'Damage type', value: this.card().damageType },
+        { id: 'weaponType', label: 'Weapon', value: this.card().weaponType },
+    ].filter(item => item.value.trim()));
     tracks():ProgressionTrackDefinition[] {return this.rules() ? characterDetailsTracks(this.rules()!,this.definition()) : [];}
     skillTracks():ProgressionTrackDefinition[] {return this.tracks().filter(track => track.type === 'skill' || track.type === 'unlock' || track.storage?.field === 'skillLevels');}
     levelTracks():ProgressionTrackDefinition[] {const skills = new Set(this.skillTracks().map(track => track.id)); return this.tracks().filter(track => !skills.has(track.id));}
@@ -161,7 +162,12 @@ export class CharacterDetails implements OnInit {
         const result = characterMaterialCosts(this.definition(),this.build,this.rules()!,[track.id]);
         return {issues:result.issues,materials:[...result.costs].map(([id,required]) => ({id,name:this.inventory.find(item => item.id === id)?.name ?? 'Missing material',required}))};
     }
-    artwork():string|null {return this.artworkFailed ? this.fallbackArtworkFailed ? null : this.card().headshotUrl : storyImageUrl(this.entry().characterInformation?.imageUrl ?? '') || this.card().headshotUrl;}
+    artwork(): string | null {
+        const art = this.card().art;
+        const splash = storyImageUrl(art.splashArt);
+        if (!this.artworkFailed && splash) { return splash; }
+        return this.fallbackArtworkFailed ? null : art.headshot || null;
+    }
     failArtwork():void {if(this.artworkFailed){this.fallbackArtworkFailed = true;}else{this.artworkFailed = true;}}
     snapshot():string {return JSON.stringify({build:this.build,inventory:this.inventory.map(item => ({id:item.id,instances:item.equipmentInstances}))});}
     dirty():boolean {return this.snapshot() !== this.baseline;}

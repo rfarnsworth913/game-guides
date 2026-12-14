@@ -1,3 +1,4 @@
+import { CharacterOwnershipStatus, CharacterGoalStatus } from '../../enums/characters.enum';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
@@ -33,7 +34,6 @@ export class Characters {
     readonly tab = signal<'collection' | 'catalog'>('collection');
     readonly search = signal('');
     readonly rarity = signal('');
-    readonly damageType = signal('');
     readonly filtersOpen = signal(false);
     readonly ownershipFilter = signal('all');
     readonly favoritesOnly = signal(false);
@@ -54,54 +54,54 @@ export class Characters {
             .filter((e) => e.game === this.game() && e.kind === 'characters')
             .sort((a, b) => a.name.localeCompare(b.name)),
     );
-    readonly owned = computed(() => this.catalog().filter((e) => e.characterCollection?.owned));
     readonly rules = computed<CharacterRules | undefined>(
         () => this.store.characterRules()[this.game()],
     );
     readonly busy = computed(
         () => this.pending() || this.store.saving() || this.store.loading() || !this.store.initialized() || this.imageUploads.busy(),
     );
-    readonly cards = computed(() => this.catalog().map(entry => {
-        const owned = this.optimisticOwnership()[entry.id];
-        const card = characterCard(entry, this.rules(),this.store.entries());
-        return owned === globalThis.undefined ? card : { ...card, owned, planned: !owned && !!entry.characterCollection?.target };
-    }));
-    readonly collectionCards = computed(() => this.cards().filter(card => card.owned || card.planned));
-    readonly ownedCount = computed(() => this.cards().filter(card => card.owned).length);
-    readonly maxLevelCount = computed(() => this.cards().filter(card => card.owned && card.maximumLevel !== globalThis.undefined && (card.currentLevel ?? 0) >= card.maximumLevel).length);
+    readonly cards = computed(() => this.catalog().map(entry =>
+        characterCard(entry, this.rules(), this.store.entries(), this.optimisticOwnership()[entry.id])));
+    readonly collectionCards = computed(() => this.cards().filter(card => card.ownershipStatus !== CharacterOwnershipStatus.NotOwned));
+    readonly ownedCount = computed(() => this.cards().filter(card => card.ownershipStatus === CharacterOwnershipStatus.Owned).length);
+    readonly maxLevelCount = computed(() => this.cards().filter(card =>
+        card.ownershipStatus === CharacterOwnershipStatus.Owned && card.level?.maximum !== globalThis.undefined && card.level.current >= card.level.maximum).length);
     readonly filterDefinitions = computed(() => {
-        const definitions = [{ id: 'damageType', label: 'Damage type' }, { id: 'weaponType', label: 'Weapon' }, { id: 'roles', label: 'Role' }];
-        return definitions.map(attribute => ({ ...attribute, values: [...new Set(this.cards().flatMap(card => card.attributeValues[attribute.id] ?? []))].sort((a, b) => a.localeCompare(b)) })).filter(attribute => attribute.values.length);
+        const cards = this.cards();
+        return [
+            { id: 'damageType', label: 'Damage type', values: cards.map(card => card.damageType) },
+            { id: 'weaponType', label: 'Weapon', values: cards.map(card => card.weaponType) },
+            { id: 'roles', label: 'Role', values: cards.flatMap(card => card.roles) },
+        ].map(filter => ({ ...filter, values: [...new Set(filter.values.filter(value => value.trim()))].sort((a, b) => a.localeCompare(b)) }))
+            .filter(filter => filter.values.length);
     });
-    readonly activeFilterCount = computed(() => Number(!!this.rarity()) + Number(!!this.damageType()) + Number(this.ownershipFilter() !== 'all') + Number(this.favoritesOnly()) + Number(this.progressionFilter() !== 'all') + Object.values(this.attributeFilters()).filter(Boolean).length);
+    readonly activeFilterCount = computed(() => Number(!!this.rarity()) + Number(this.ownershipFilter() !== 'all') + Number(this.favoritesOnly()) + Number(this.progressionFilter() !== 'all') + Object.values(this.attributeFilters()).filter(Boolean).length);
     readonly filteredCards = computed(() => {
-        const cards = (this.tab() === 'collection' ? this.collectionCards() : this.cards()).filter(card =>
-            card.searchText.includes(this.search().trim().toLocaleLowerCase()) && (!this.rarity() || card.rarity === Number(this.rarity())) &&
-            (!this.damageType() || card.attributeValues['damageType']?.includes(this.damageType())) &&
-            (this.ownershipFilter() === 'all' || (this.ownershipFilter() === 'owned' ? card.owned : !card.owned)) && (!this.favoritesOnly() || card.favorite) &&
-            (this.progressionFilter() === 'all' || (this.progressionFilter() === 'planned' ? card.planned : this.progressionFilter() === 'unfinished' ? card.unfinished : card.hasGoal && !card.unfinished)) &&
-            Object.entries(this.attributeFilters()).every(([id, value]) => !value || card.attributeValues[id]?.includes(value)));
+        const filters = this.attributeFilters();
+        const query = this.search().trim().toLocaleLowerCase();
+        const cards = (this.tab() === 'collection' ? this.collectionCards() : this.cards()).filter(card => {
+            const owned = card.ownershipStatus === CharacterOwnershipStatus.Owned;
+            if (this.ownershipFilter() !== 'all' && owned !== (this.ownershipFilter() === 'owned')) { return false; }
+            if (this.progressionFilter() === 'planned' && card.ownershipStatus !== CharacterOwnershipStatus.Planned) { return false; }
+            if (this.progressionFilter() === 'unfinished' && card.goalStatus !== CharacterGoalStatus.InProgress) { return false; }
+            if (this.progressionFilter() === 'reached' && card.goalStatus !== CharacterGoalStatus.Completed) { return false; }
+            return card.searchText.includes(query) && (!this.rarity() || card.rarity === Number(this.rarity())) &&
+                (!this.favoritesOnly() || card.favorite) &&
+                (!filters['damageType'] || card.damageType === filters['damageType']) &&
+                (!filters['weaponType'] || card.weaponType === filters['weaponType']) &&
+                (!filters['roles'] || card.roles.includes(filters['roles']));
+        });
         return cards.slice().sort((a, b) => {
-            const order = this.sort() === 'name-desc' ? b.name.localeCompare(a.name) : this.sort() === 'rarity-desc' ? b.rarity - a.rarity : this.sort() === 'rarity-asc' ? a.rarity - b.rarity : this.sort() === 'level-desc' ? (b.currentLevel ?? -1) - (a.currentLevel ?? -1) : this.sort() === 'favorites' ? Number(b.favorite) - Number(a.favorite) : 0;
-            return order || a.name.localeCompare(b.name) || a.entry.id.localeCompare(b.entry.id);
+            const order = this.sort() === 'name-desc' ? b.name.localeCompare(a.name) : this.sort() === 'rarity-desc' ? b.rarity - a.rarity : this.sort() === 'rarity-asc' ? a.rarity - b.rarity : this.sort() === 'level-desc' ? (b.level?.current ?? -1) - (a.level?.current ?? -1) : this.sort() === 'favorites' ? Number(b.favorite) - Number(a.favorite) : 0;
+            return order || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
         });
     });
-    readonly visible = computed(() => this.filteredCards().map(card => card.entry));
     readonly pageCount = computed(() => Math.max(1, Math.ceil(this.filteredCards().length / (this.pageSize() || Math.max(1, this.filteredCards().length)))));
     readonly currentPage = computed(() => Math.min(Math.max(1, this.page()), this.pageCount()));
     readonly resultStart = computed(() => this.filteredCards().length ? (this.currentPage() - 1) * (this.pageSize() || this.filteredCards().length) + 1 : 0);
     readonly pageCards = computed(() => this.pageSize() ? this.filteredCards().slice(this.resultStart() - 1, this.resultStart() - 1 + this.pageSize()) : this.filteredCards());
     readonly resultEnd = computed(() => this.resultStart() ? this.resultStart() + this.pageCards().length - 1 : 0);
     readonly pageNumbers = computed(() => Array.from({ length: Math.min(5, this.pageCount()) }, (_, index) => Math.max(1, Math.min(this.currentPage() - 2, this.pageCount() - 4)) + index));
-    readonly damageTypes = computed(() =>
-        [
-            ...new Set(
-                this.catalog()
-                    .map((e) => this.definition(e).damageType)
-                    .filter((v): v is string => !!v),
-            ),
-        ].sort(),
-    );
     readonly rarities = computed(() =>
         [...new Set(this.catalog().map((e) => e.rarity))].sort((a, b) => b - a),
     );
@@ -149,7 +149,6 @@ export class Characters {
             this.error = '';
             this.search.set('');
             this.rarity.set('');
-            this.damageType.set('');
             this.clearFilters(); this.sort.set('name-asc'); this.viewMode.set('grid'); this.page.set(1); this.filtersOpen.set(false);
             this.message.set('');
         });
@@ -163,7 +162,7 @@ export class Characters {
             if (!this.focusId()) {this.lastFocus = '';}
         });
         effect(() => {
-            this.tab(); this.search(); this.rarity(); this.damageType(); this.ownershipFilter(); this.favoritesOnly(); this.progressionFilter(); this.attributeFilters(); this.sort(); this.pageSize();
+            this.tab(); this.search(); this.rarity(); this.ownershipFilter(); this.favoritesOnly(); this.progressionFilter(); this.attributeFilters(); this.sort(); this.pageSize();
             untracked(() => this.page.set(1));
         });
         effect(() => {try {localStorage.setItem('gg-characters-page-size-v1', String(this.pageSize()));} catch { /* Browsing remains available without storage. */ }});
@@ -171,10 +170,14 @@ export class Characters {
     private savedPageSize(): number {
         try {const raw = localStorage.getItem('gg-characters-page-size-v1'); const value = raw === null ? 24 : Number(raw); return [0, 12, 24, 48].includes(value) ? value : 24;} catch {return 24;}
     }
-    clearFilters(): void {this.rarity.set(''); this.damageType.set(''); this.ownershipFilter.set('all'); this.favoritesOnly.set(false); this.progressionFilter.set('all'); this.attributeFilters.set({});}
+    clearFilters(): void {this.rarity.set(''); this.ownershipFilter.set('all'); this.favoritesOnly.set(false); this.progressionFilter.set('all'); this.attributeFilters.set({});}
     setAttributeFilter(id: string, value: string): void {this.attributeFilters.update(filters => ({ ...filters, [id]: value }));}
     dismissMenus(event: MouseEvent): void {
         for (const menu of this.hostElement.nativeElement.querySelectorAll<HTMLDetailsElement>('.character-manage[open]')) {if (!event.composedPath().includes(menu)) {menu.open = false;}}
+    }
+    handleCardAction(id: string, action: 'details' | 'toggleOwnership' | 'toggleFavorite'): void | Promise<void> {
+        const entry = this.catalog().find(item => item.id === id);
+        if (entry) { return this[action](entry); }
     }
     async toggleOwnership(entry: Entry): Promise<void> {
         if (this.busy()) {return;}

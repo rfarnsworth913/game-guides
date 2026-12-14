@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-12 (America/New_York). **96 files; 242 declarations.**
+Generated 2026-12-14 (America/New_York). **97 files; 245 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -35,6 +35,8 @@ Generated 2026-12-12 (America/New_York). **96 files; 242 declarations.**
 | [projects/guides-app/src/app/core/auth/auth.store.ts](#types-projects-guides-app-src-app-core-auth-auth-store-ts) | 1 |
 | [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](#types-projects-guides-app-src-app-core-state-services-guest-progress-storage-ts) | 1 |
 | [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](#types-projects-guides-app-src-app-features-gacha-characters-components-character-details-character-details-ts) | 1 |
+| [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](#types-projects-guides-app-src-app-features-gacha-characters-enums-characters-enum-ts) | 2 |
+| [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](#types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts) | 2 |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-balance-ts) | 3 |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-calendar-ts) | 1 |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-list-ts) | 1 |
@@ -59,7 +61,6 @@ Generated 2026-12-12 (America/New_York). **96 files; 242 declarations.**
 | [projects/lib/enums/games.enum.ts](#types-projects-lib-enums-games-enum-ts) | 2 |
 | [projects/lib/enums/story-tracking.enum.ts](#types-projects-lib-enums-story-tracking-enum-ts) | 3 |
 | [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 3 |
-| [projects/lib/types/character-display.type.ts](#types-projects-lib-types-character-display-type-ts) | 1 |
 | [projects/lib/types/character-editor.type.ts](#types-projects-lib-types-character-editor-type-ts) | 7 |
 | [projects/lib/types/character-extension.type.ts](#types-projects-lib-types-character-extension-type-ts) | 9 |
 | [projects/lib/types/character-progress.type.ts](#types-projects-lib-types-character-progress-type-ts) | 3 |
@@ -171,7 +172,7 @@ Generated 2026-12-12 (America/New_York). **96 files; 242 declarations.**
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | AchievementSource | type | local / ambient | 3 | [12](../../projects/data-parser/src/sync/achievement-source.ts#L12) |
 | ☐ | CategorySource | type | local / ambient | 5 | [23](../../projects/data-parser/src/sync/achievement-source.ts#L23) |
-| ☐ | Dependencies | type | local / ambient | 2 | [108](../../projects/data-parser/src/sync/achievement-source.ts#L108) |
+| ☐ | Dependencies | type | local / ambient | 2 | [124](../../projects/data-parser/src/sync/achievement-source.ts#L124) |
 
 Re-exports:
 
@@ -297,7 +298,7 @@ Re-exports:
 | ☐ | SourceImage | type | exported | 2 | [20](../../projects/data-parser/src/sync/types.ts#L20) |
 | ☐ | Cell | type | exported | 8 | [21](../../projects/data-parser/src/sync/types.ts#L21) |
 | ☐ | YouTubeListingScan | type | exported | 2 | [22](../../projects/data-parser/src/sync/types.ts#L22) |
-| ☐ | SourcePage | type | exported | 66 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
+| ☐ | SourcePage | type | exported | 68 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
 | ☐ | SkippedRow | type | exported | 3 | [31](../../projects/data-parser/src/sync/types.ts#L31) |
 | ☐ | SourceOutcome | type | exported | 3 | [32](../../projects/data-parser/src/sync/types.ts#L32) |
 | ☐ | GameReport | type | exported | 4 | [33](../../projects/data-parser/src/sync/types.ts#L33) |
@@ -352,6 +353,28 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | EquipmentCopy | type | local / ambient | 4 | [24](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts#L24) |
+
+<!-- type-file:projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts -->
+<a id="types-projects-guides-app-src-app-features-gacha-characters-enums-characters-enum-ts"></a>
+## [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts)
+
+- [x] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☑ | CharacterOwnershipStatus | enum | exported | 10 | [1](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts#L1) |
+| ☑ | CharacterGoalStatus | enum | exported | 6 | [7](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts#L7) |
+
+<!-- type-file:projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts -->
+<a id="types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts"></a>
+## [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts)
+
+- [x] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☑ | CharacterCardViewModel | type | exported | 2 | [6](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts#L6) |
+| ☑ | CharacterLevelViewModel | type | exported | 1 | [27](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts#L27) |
 
 <!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts -->
 <a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-balance-ts"></a>
@@ -552,7 +575,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | YouTubeStorySource | type | exported | 1 | [23](../../projects/lib/constants/story-video-sources.constants.ts#L23) |
+| ☐ | YouTubeStorySource | type | exported | 1 | [24](../../projects/lib/constants/story-video-sources.constants.ts#L24) |
 
 <!-- type-file:projects/lib/enums/achievements.enum.ts -->
 <a id="types-projects-lib-enums-achievements-enum-ts"></a>
@@ -608,18 +631,8 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☑ | AchievementCategory | type | exported | 21 | [3](../../projects/lib/types/achievements.type.ts#L3) |
-| ☑ | Achievement | type | exported | 9 | [16](../../projects/lib/types/achievements.type.ts#L16) |
+| ☑ | Achievement | type | exported | 10 | [16](../../projects/lib/types/achievements.type.ts#L16) |
 | ☑ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
-
-<!-- type-file:projects/lib/types/character-display.type.ts -->
-<a id="types-projects-lib-types-character-display-type-ts"></a>
-## [projects/lib/types/character-display.type.ts](../../projects/lib/types/character-display.type.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | CharacterCardViewModel | type | exported | 2 | [4](../../projects/lib/types/character-display.type.ts#L4) |
 
 <!-- type-file:projects/lib/types/character-editor.type.ts -->
 <a id="types-projects-lib-types-character-editor-type-ts"></a>
@@ -689,7 +702,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☑ | Character | type | exported | 2 | [5](../../projects/lib/types/character.type.ts#L5) |
-| ☑ | CharacterArt | type | exported | 1 | [31](../../projects/lib/types/character.type.ts#L31) |
+| ☑ | CharacterArt | type | exported | 2 | [31](../../projects/lib/types/character.type.ts#L31) |
 | ☑ | CharacterGuide | type | exported | 1 | [37](../../projects/lib/types/character.type.ts#L37) |
 | ☑ | CharacterAscension | type | exported | 1 | [42](../../projects/lib/types/character.type.ts#L42) |
 | ☑ | CharacterEnhancement | type | exported | 1 | [47](../../projects/lib/types/character.type.ts#L47) |
@@ -1043,7 +1056,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | Kind | type | exported | 4 | [11](../../projects/lib/types/workspace.type.ts#L11) |
-| ☐ | Entry | type | exported | 382 | [22](../../projects/lib/types/workspace.type.ts#L22) |
+| ☐ | Entry | type | exported | 378 | [22](../../projects/lib/types/workspace.type.ts#L22) |
 | ☐ | PlayerState | type | exported | 80 | [71](../../projects/lib/types/workspace.type.ts#L71) |
 | ☐ | LegacyCatalogEntry | type | exported | 6 | [83](../../projects/lib/types/workspace.type.ts#L83) |
 | ☐ | DomainField | type | local / ambient | 3 | [86](../../projects/lib/types/workspace.type.ts#L86) |
