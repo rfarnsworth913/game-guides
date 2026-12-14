@@ -1,5 +1,6 @@
 {
     "id": "Fate Grand Order",
+    "gameId": "fgo",
     "sourceList": [
         {
             "id": "Version",
@@ -9,6 +10,5 @@
             "id": "Events",
             "url": "https://fategrandorder.fandom.com/wiki/Event_List_(US)"
         }
-    ],
-    "gameId": "fgo"
+    ]
 }

@@ -134,6 +134,19 @@ export function extractGf2Banners(page: SourcePage, now: Date, game = "gf2"): Ev
 export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = ""): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
     const today = now.toISOString().slice(0, 10);
+    // Game8 publishes a reset boundary, while the calendar stores the last playable day.
+    if (game === 'wuwa' && source === 'Tower of Adversity') {
+        const cycle = page.text.match(/Hazard Zone of Tower of Adversity will reset on\s+([A-Za-z]+\s+\d{1,2},\s+20\d{2}),\s+running for a total of\s+(\d{1,3})\s+days\b/i);
+        const reset = cycle && datesIn(cycle[1], now.getUTCFullYear())[0];
+        if (cycle && reset && Number(cycle[2]) > 0) {
+            const beforeReset = (days: number) => new Date(Date.parse(reset) - days * 86400000).toISOString().slice(0, 10);
+            result.recognizedTables++;
+            if (reset > today) {
+                result.events.push(sourceEvent(game, source, page.url, beforeReset(Number(cycle[2])), beforeReset(1), classify('', source)));
+            }
+            return result;
+        }
+    }
     const recognized = /\b(?:dates?|duration|period|window|schedule|starts?|ends?|starting|ending)\b/i;
     // Historical version windows can encompass several rotations. Prefer the published current cycle.
     const hasCurrentCycle = classify('', source).type === EventType.EndGame && page.tables.some(table =>
@@ -145,7 +158,10 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
         if ((/^versions?(?: history)?$/i).test(table.heading.trim())) {continue;}
         if ((/\bpermanent\b/i).test(table.heading)) {continue;}
         if (hasCurrentCycle && (/\bhistory\b/i).test(table.heading)) {continue;}
-        if (table.headers.some(header => (/^version$/i).test(header.trim()))) { continue; }
+        const versionIndex = table.headers.findIndex(header => /^version$/i.test(header.trim()));
+        const eventSchedule = source === 'Events' && table.headers.some(header => /^event(?: name)?$/i.test(header.trim()))
+            && table.headers.some(header => /^(duration|period|start date)$/i.test(header.trim()));
+        if (versionIndex >= 0 && !eventSchedule) { continue; }
         const dateIndexes = table.headers.flatMap((header, index) => recognized.test(header) ? [index] : []);
         if (!dateIndexes.length && !table.periods?.some(period => datesIn(period, now.getUTCFullYear()).length)) { continue; }
         result.recognizedTables++;
@@ -167,6 +183,10 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
+            if (game === 'wuwa' && eventSchedule && /^TBA\s*[-\u2013\u2014]\s*TBA$/i.test(period.trim())) {
+                (result.skipped ??= []).push({title, period, reason: "Schedule not announced"});
+                continue;
+            }
             const dates = datesIn(period, now.getUTCFullYear());
             if (dates.length < 2 || dates[1] < dates[0]) {
                 result.undated++;
@@ -176,7 +196,10 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (dates[1] < today) { continue; }
             const banners = (/banners/i).test(source) ? (cell?.links.filter(item => articleLink([item])) ?? []) : [];
             for (const entry of banners.length ? banners : [{text: title, url: link?.url ?? page.url}]) {
-                result.events.push(sourceEvent(game, entry.text, entry.url, dates[0], dates[1], classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source)));
+                const event = sourceEvent(game, entry.text, entry.url, dates[0], dates[1], classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source));
+                const version = row[versionIndex]?.text.trim();
+                if (version && /^\d+(?:\.\d+)*$/.test(version)) {event.version = version;}
+                result.events.push(event);
             }
         }
     }

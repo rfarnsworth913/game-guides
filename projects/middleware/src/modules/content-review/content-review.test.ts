@@ -314,3 +314,24 @@ for (const [gameId, gameName, domain, title, category] of [
         assert.equal(withAchievementCategoryReviews(data,[{...game,achievements:[],achievementCheckpoint:checkpoint}]).sources.length,1);
     });
 }
+
+await test('individual achievements match by game and article across discovery pages', () => {
+    const url = 'https://genshin-impact.fandom.com/wiki/Eternal_Youth';
+    const row = {
+        id:'indexed', gameId:'genshin', gameName:'Genshin Impact', title:'Eternal Youth', url,
+        sourceUrl:'https://genshin-impact.fandom.com/wiki/Book', system:'fandom',
+        category:'Achievements[]', status:'needs-comparison' as const, capturedAt:'2026-12-14', detail:'',
+    };
+    const items = [
+        row, {...row,id:'encoded',category:'Achievements',url:url.replace('_','%20')},
+        {...row,id:'missing',url:url+'_II'}, {...row,id:'different-game',gameId:'hsr'},
+        {...row,id:'different-section',category:'Books'}, {...row,id:'anchor',url:url+'#Tier_2'},
+        {...row,id:'invalid',url:''},
+    ];
+    const data = {available:true,scannedAt:'2026-12-14',games:[],sources:[],items};
+    const achievements = ['first','second'].map(id => ({...achievementFixture(),id,url}));
+    const catalog = [{...achievementCategoryFixture(),achievements}];
+    const result = withAchievementCategoryReviews(data,[{id:'genshin',achievements:catalog}]);
+    assert.deepEqual(result.items,items.slice(2));
+    assert.equal(data.items.length,7);
+});

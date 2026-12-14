@@ -19,6 +19,31 @@ const versions = page(["Version", "Release Date"], [
     [cell("Previous"), cell("September 30, 2026")],
 ], "Version History");
 
+describe('Wuthering Waves schedules', () => {
+    const scan = new Date('2026-12-12T12:00:00Z');
+    it('reads versioned event durations and reports unannounced rows without importing them', () => {
+        const source = page(['Event', 'Duration', 'Version'], [
+            [cell('Pioneer Podcast'), cell('November 12, 2026 - December 20, 2026'), cell('3.8')],
+            [cell('Cubie Wars'), cell('TBA \u2013 TBA'), cell('3.7')],
+            [cell('Ended'), cell('July 10, 2026 - August 7, 2026'), cell('3.5')],
+        ], 'Current[]');
+        const result = extractEvents(source, 'Events', scan, 'EN', 'wuwa');
+        expect(result.events).toMatchObject([{name:'Pioneer Podcast', version:'3.8', schedule:{startDate:'2026-11-12',endDate:'2026-12-20'}}]);
+        expect(result.skipped).toHaveLength(1);
+        expect(result.undated).toBe(0);
+        expect(extractEvents(versions, 'Events', scan, 'EN', 'wuwa').events).toEqual([]);
+    });
+
+    it('uses the Game8 Hazard Zone reset as an exclusive boundary and requires a confirmed duration', () => {
+        const source = page([], []);
+        const extract = () => extractEvents(source, 'Tower of Adversity', scan, 'EN', 'wuwa');
+        source.text = 'The Hazard Zone of Tower of Adversity will reset on January 4, 2027';
+        expect(extract().recognizedTables).toBe(0);
+        source.text += ', running for a total of 28 days.';
+        expect(extract().events).toMatchObject([{name:'Tower of Adversity',schedule:{startDate:'2026-12-07',endDate:'2027-01-03'}}]);
+    });
+});
+
 describe("server calendar recurrence", () => {
     it('classifies Endfield Weekly Routine as Weekly Task while retaining Monday resets', () => {
         const events = recurringEvents(GAME_PROFILES[0], now).filter(event => event.name === 'Weekly Routine');
