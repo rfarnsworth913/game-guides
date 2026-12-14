@@ -98,6 +98,10 @@ export class BrowserSource {
                         if (id && !excludedYouTubeFormat(link.url, url.replace(/\/(videos|shorts)$/, "")) && (link.title || link.text).trim()) { listingLinks.set(id, link); }
                     }
                     console.log(`YouTube ${listing.mode}: ${target.pathname}, ${listingLinks.size} video IDs collected (page ${iteration + 1}).`);
+                    if (listing.baselineOnly && listingLinks.size) {
+                        youtubeListing = { mode: listing.mode, reachedEnd: false, stoppedAtKnown: false };
+                        break;
+                    }
                     const stoppedAtKnown = listing.mode === "incremental" && current.links.some(link => known.has(youtubeVideoId(link.url) ?? ""));
                     if (stoppedAtKnown) { youtubeListing = { mode: listing.mode, reachedEnd: false, stoppedAtKnown: true }; break; }
                     if (iteration > 0 && listingLinks.size === before && !current.continuation) {

@@ -19,7 +19,7 @@ export type GameProfile = {
 export type Link = { text: string; url: string; title: string };
 export type SourceImage = { url: string; alt: string; rarity?: number };
 export type Cell = { text: string; links: Array<Link>; images?: Array<SourceImage> };
-export type YouTubeListingScan = { mode: "incremental" | "full"; knownVideoIds: Array<string> };
+export type YouTubeListingScan = { mode: "incremental" | "full"; knownVideoIds: Array<string>; baselineOnly?: boolean };
 export type SourcePage = { url: string; title: string; text: string; links: Array<Link>;
     infobox?: Array<{ label: string; value: string; links?: Array<Link> }>;
     infoboxText?: string;
