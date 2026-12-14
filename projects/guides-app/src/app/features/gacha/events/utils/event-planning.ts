@@ -9,7 +9,7 @@ export function eventPlanning(entries: Entry[], now: Date, account: string, scop
     const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 30);
     const relevant = entries.filter(entry => (eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity) > now.getTime() &&
         (eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime() ?? 0) < end.getTime());
-    const signature = JSON.stringify({ version: 2, datePolicy: 'local-calendar-end-2359-v1', account, scope, today: balanceDay(now), pins: options.pins ?? {}, capacity: options.maxPerDay ?? 0,
+    const signature = JSON.stringify({ version: 3, datePolicy: 'local-calendar-end-2359-v1', account, scope, today: balanceDay(now), pins: options.pins ?? {}, capacity: options.maxPerDay ?? 0,
         ...(options.preferWeekdays ? { preferWeekdays: true } : {}),
         entries: relevant.map(entry => ({ key: balanceKey(entry), start: entry.eventDefinition?.schedule.startDate, end: entry.eventDefinition?.schedule.endDate, schedule: entry.eventDefinition?.schedule })).sort((a, b) => a.key.localeCompare(b.key)) });
     const key = `gg-event-plan-v1:${account}:${scope || 'global'}`;

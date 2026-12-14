@@ -71,7 +71,7 @@
         }
         @if (summaryFilter() !== 'all') { <div class="events-summary-filter" role="status">Showing {{ summaryFilter() }} events <button type="button" (click)="summaryFilter.set('all')">Show all events</button></div> }
         @if (balanceEnabled()) {
-            <p class="events-help">Balanced plan · Next 30 days · Up to {{ maxPerDay() || balancePlan().dailyLimit }} tasks/day. The date range shows assigned days. Manual dates are kept; checking off events does not move other tasks.</p>
+            <p class="events-help">Balanced plan · Next 30 days · Up to {{ maxPerDay() || balancePlan().dailyLimit }} tasks/day. Limited-time events are scheduled at least 7 days before expiry when possible. The date range shows assigned days. Manual dates are kept. Checking off events does not move other tasks.</p>
             @for (conflict of balancePlan().conflicts; track conflict) { <p class="alert" role="alert">{{ conflict }}</p> }
         }
         @if (view() === 'calendar') {
