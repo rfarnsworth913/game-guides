@@ -1,6 +1,8 @@
-import type { Entry } from '@lib/types/workspace.type';
+import type {
+    Entry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import type { Team } from '@lib/types/team.type';
-import type { CharacterRules } from '@lib/types/character-editor.type';
 import { teamSize, validTeams } from '@common/player/teams';
 
 export function mergeTeamEdits(value: unknown, entries: Entry[], gameIds: string[], rules: Record<string, CharacterRules>, teams: Record<string, Team[]>): Record<string, Team[]> {

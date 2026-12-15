@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
 import { DialogFocusDirective } from "../../../../../shared/directives/dialog-focus/dialog-focus";
 import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
-import type { CharacterCollection, CharacterDefinition, CharacterRules, CharacterSkill, CharacterProgression } from "@lib/types/character-editor.type";
+import type { WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterRules as CharacterRules, WorkspaceCharacterSkill as CharacterSkill, WorkspaceCharacterProgression as CharacterProgression } from "@lib/types/workspace.type";
 import { emptyCharacterCollection, emptyCharacterDefinition, characterCollectionFits, characterDefinitionFits, validCharacterCollection, validCharacterDefinition, validCharacterRules, guideUrl } from "@common/characters/characters";
 import { storyImageUrl, emptyPatchOverview } from "@common/quests/story-template";
 import { GameRulesEditor } from '../../components/game-rules-editor/game-rules-editor';

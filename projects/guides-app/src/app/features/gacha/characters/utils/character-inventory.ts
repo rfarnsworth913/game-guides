@@ -1,6 +1,8 @@
 import { CharacterGoalStatus, CharacterOwnershipStatus } from '../enums/characters.enum';
-import type { Entry } from '@lib/types/workspace.type';
-import type { CharacterRules } from '@lib/types/character-editor.type';
+import type {
+    Entry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import type { CharacterCardViewModel } from '@guides-app/features/gacha/characters/types/character-display.type';
 import { characterProfileTracks, characterTrackValue, characterTrackProgress } from '@common/characters/character-progression';
 import { trackMaximum, trackMinimum, characterHeadshotUrl } from '@common/characters/character-extension';

@@ -1,3 +1,4 @@
+import { enhancementTrack } from '../documents/character-document';
 import { linkedEventCompletionChanges } from '@common/events/linked-events';
 import {currentEventState, eventCycle} from '@common/events/event-definition';
 import { validateInventoryProgress } from '../inventory/inventory.service';
@@ -79,7 +80,7 @@ export class ProgressService {
         }
         const enhancements = new Map<string,string>();
         for (const [game,rules] of gameRules) {
-            const track=rules?.progressionTracks.find(t=>/^(constellation|potential|enhancement|eidolon|mindscape cinema|resonance chain)$/i.test(t.label));
+            const track=enhancementTrack(rules?.progressionTracks ?? []);
             if (track) {enhancements.set(game,track.id);}
         }
         return progress.patch(userId, Number(body.revision), changes, enhancements);

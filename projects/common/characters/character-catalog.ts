@@ -1,6 +1,8 @@
-import type { LegacyCatalogEntry } from '@lib/types/workspace.type';
+import type {
+    LegacyCatalogEntry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import type { CharacterResource, CharacterCatalogRecord } from '@lib/types/character-extension.type';
-import type { CharacterRules } from '@lib/types/character-editor.type';
 
 /** Public read projection. Existing entry IDs and shared storage remain authoritative. */
 export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: LegacyCatalogEntry[], rules?: CharacterRules): CharacterCatalogRecord {

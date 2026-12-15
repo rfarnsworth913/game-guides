@@ -1,6 +1,11 @@
-import type {EquipmentDefinition, EquipmentInstance, EquipmentStat} from '@lib/types/equipment.type';
-import type {CatalogEntry, PlayerState, Entry} from '@lib/types/workspace.type';
-import type {CharacterRules, CharacterDefinition} from '@lib/types/character-editor.type';
+import type {EquipmentDefinition, EquipmentInstance, EquipmentStat, EquipmentProgression} from '@lib/types/equipment.type';
+import type {
+    CatalogEntry,
+    PlayerState,
+    Entry,
+    WorkspaceCharacterRules as CharacterRules,
+    WorkspaceCharacterDefinition as CharacterDefinition
+} from '@lib/types/workspace.type';
 import {characterKey, validCharacterCollection} from '@common/characters/characters';
 import {validProgressionTracks, validProgressionGraph} from '@common/characters/character-extension';
 import {characterProgressIssues,characterTrackValue} from '@common/characters/character-progression';
@@ -22,9 +27,21 @@ export function validEquipmentDefinition(value: unknown): value is EquipmentDefi
         (value['stats'] === globalThis.undefined || (Array.isArray(value['stats']) && value['stats'].length <= 30 && value['stats'].every(stat))) &&
         (value['setBonuses'] === globalThis.undefined || (Array.isArray(value['setBonuses']) && value['setBonuses'].length <= 20 && value['setBonuses'].every(bonus => record(bonus) && only(bonus,['pieces','description']) && Number.isSafeInteger(bonus['pieces']) && Number(bonus['pieces']) > 0 && Number(bonus['pieces']) <= 30 && text(bonus['description'],5000))));
 }
+const equipmentTracks = (state:EquipmentProgression) => ({
+    ...state, gear:state.gear ?? {}, progression:state.progression ?? {}
+});
+function validEquipmentLevel(value:unknown):boolean {
+    if (!record(value)) {return false;}
+    const {ascensionRankId,enhancementId,enhancementRank,...tracks}=value;
+    return (ascensionRankId===globalThis.undefined || key(ascensionRankId)) &&
+        (enhancementId===globalThis.undefined || key(enhancementId)) &&
+        (enhancementRank===globalThis.undefined || (Number.isSafeInteger(enhancementRank) && Number(enhancementRank)>=0)) &&
+        only(tracks,['level','currentExp','gear','progression','ascensionRank','skillLevels','trackValues','nodeStates']) &&
+        validCharacterCollection({gear:{},progression:{},...tracks,owned:true});
+}
 export function validEquipmentInstances(value: unknown): value is EquipmentInstance[] {
     return Array.isArray(value) && value.length <= 1000 && value.every(instance => record(instance) && only(instance,['id','current','target','mainStat','substats']) && key(instance['id']) && record(instance['current']) &&
-        only(instance['current'],['level','gear','progression','ascensionRank','skillLevels','trackValues','nodeStates']) && validCharacterCollection({...instance['current'],owned:true, ...(instance['target'] !== globalThis.undefined ? {target:instance['target']} : {})}) &&
+        validEquipmentLevel(instance['current']) && (instance['target']===globalThis.undefined || validEquipmentLevel(instance['target'])) &&
         (instance['mainStat'] === globalThis.undefined || stat(instance['mainStat'])) && (instance['substats'] === globalThis.undefined || (Array.isArray(instance['substats']) && instance['substats'].length <= 20 && instance['substats'].every(stat)))) && new Set((value as EquipmentInstance[]).map(instance => instance.id)).size === value.length;
 }
 export function equipmentFits(slot: CharacterRules['equipmentSlots'][number], item: Pick<Entry,'equipmentDefinition'>, character?: CharacterDefinition): boolean {
@@ -34,7 +51,7 @@ export function equipmentFits(slot: CharacterRules['equipmentSlots'][number], it
 export function equipmentInstanceIssues(item:Pick<Entry,'game'|'equipmentDefinition'>,instance:EquipmentInstance):string[] {
     const tracks = item.equipmentDefinition?.progressionTracks ?? [];
     const rules:CharacterRules = {levelCap:1000,rarities:[],weaponTypes:[],damageTypes:[],roles:[],equipmentSlots:[],progressionTracks:[],progressionProfiles:[{id:'equipment',gameId:item.game,tracks}]};
-    return characterProgressIssues({...instance.current,owned:true,...(instance.target ? {target:instance.target} : {})},rules,{weaponType:'',damageType:'',roles:[],skills:[],passiveSkills:[],guides:[],progressionProfileId:'equipment'}).map(issue => issue.message);
+    return characterProgressIssues({...equipmentTracks(instance.current),owned:true,...(instance.target ? {target:equipmentTracks(instance.target)} : {})},rules,{weaponType:'',damageType:'',roles:[],skills:[],passiveSkills:[],guides:[],progressionProfileId:'equipment'}).map(issue => issue.message);
 }
 /** Validate the whole proposed account state so assignment and quantity updates remain atomic. */
 export function equipmentAccountIssues(catalog: CatalogEntry[], state: Record<string, PlayerState>, rules?: CharacterRules): string[] {

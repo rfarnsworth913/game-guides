@@ -1,7 +1,7 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import {Component, input, output} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import type {CharacterProgression} from '@lib/types/character-editor.type';
+import type {TrackState} from '@lib/types/character-progress.type';
 import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import {characterTrackValue} from '@common/characters/character-progression';
 import {trackMinimum,trackMaximum} from '@common/characters/character-extension';
@@ -14,8 +14,8 @@ import {trackMinimum,trackMaximum} from '@common/characters/character-extension'
 export class CharacterTrackEditor {
     readonly track = input.required<ProgressionTrackDefinition>();
     readonly tracks = input<ProgressionTrackDefinition[]>([]);
-    readonly current = input.required<CharacterProgression>();
-    readonly target = input.required<CharacterProgression>();
+    readonly current = input.required<TrackState>();
+    readonly target = input.required<TrackState>();
     readonly owned = input(true);
     readonly disabled = input(false);
     readonly currentCap = input<number>();

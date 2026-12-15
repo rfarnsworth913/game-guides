@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { GameRulesEditor } from './game-rules-editor';
 import { By } from '@angular/platform-browser';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
-import type { CharacterRules } from '@lib/types/character-editor.type';
+import type { WorkspaceCharacterRules as CharacterRules } from '@lib/types/workspace.type';
 
 const rules: CharacterRules = {levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: []};
 async function setup(original = rules, inventorySection: 'all' | 'categories' | 'recipes' = 'all') {

@@ -1,4 +1,4 @@
-import type { CharacterProgression } from '@lib/types/character-editor.type';
+import type { TrackState } from './character-progress.type';
 import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 
 export type EquipmentStat = { name: string; value: string };
@@ -14,10 +14,11 @@ export type EquipmentDefinition = {
 /** An owned copy stays on its inventory record when equipped, replaced or unequipped. */
 export type EquipmentInstance = {
     id: string;
-    current: CharacterProgression;
-    target?: CharacterProgression;
+    current: EquipmentProgression;
+    target?: EquipmentProgression;
     mainStat?: EquipmentStat;
     substats?: EquipmentStat[];
+
 };
 
 
@@ -29,8 +30,7 @@ export type Equipment = {
     url: string;                                           // URL to the equipment's official page or profile
     version: string;                                       // Version the equipment was introduced in
 
-    maxExp?: number;                                       // Maximum experience points the equipment can gain
-    maxLevel?: number;                                     // Current level of the equipment
+    maxLevel?: number;                                     // Maximum level of the equipment
 
     categoryId: string;                                    // Category of the equipment
     rarityId: string;                                      // Rarity of the equipment
@@ -51,6 +51,7 @@ export type EquipmentSlot = {
     perSlot: number;                                       // Maximum number of equipment items allowed per slot
 
     allowedCategoryIds: Array<string>;                     // List of allowed equipment category IDs for this slot
+    allowedTypeIds: Array<string>;                         // List of allowed equipment type IDs for this slot
 };
 
 export type EquipmentSet = {
@@ -63,4 +64,12 @@ export type EquipmentSet = {
         pieces: number;
         description: string;
     }>;
+};
+
+export type EquipmentProgression = TrackState & {
+    ascensionRankId?: string;
+    enhancementRank?: number;
+    enhancementId?: string;
+    /** Older inventory snapshots included an empty gear map. */
+    gear?: Record<string,string[]>;
 };

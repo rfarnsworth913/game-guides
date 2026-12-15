@@ -1,12 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character-editor.type';
+import type {
+    WorkspaceCharacterDefinition as CharacterDefinition,
+    WorkspaceCharacterRules as CharacterRules,
+    WorkspaceCharacterCollection as CharacterCollection,
+    CatalogEntry
+} from '@lib/types/workspace.type';
 import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { emptyCharacterCollection, emptyCharacterDefinition, validCharacterCollection, validCharacterDefinition, validCharacterRules, characterCollectionFits, characterDefinitionFits } from '@common/characters/characters';
 import { validProgressionProfiles, validCharacterResources } from '@common/characters/character-extension';
 import { characterProgressIssues, characterTrackProgress } from '@common/characters/character-progression';
 import { characterCatalogRecord } from '@common/characters/character-catalog';
-import type { CatalogEntry } from '@lib/types/workspace.type';
 import { validCatalog } from '@common/workspace/workspace';
 import { ProgressService } from '../progress/progress.service';
 import type { CatalogRepository, AccountProgressRepository } from '../../app/app.types';

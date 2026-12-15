@@ -2,9 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AddressInfo } from 'node:net';
 import { Collection, Document } from 'mongodb';
-import type { CharacterRules } from "@lib/types/character-editor.type";
+import type {
+    WorkspaceCharacterRules as CharacterRules,
+    CatalogEntry,
+    GameSnapshot,
+    PlayerState
+} from '@lib/types/workspace.type';
 import { emptyCharacterDefinition, emptyCharacterCollection, validCharacterRules, validCharacterCollection, validCharacterDefinition, characterCollectionFits } from "@common/characters/characters";
-import type { CatalogEntry, GameSnapshot, PlayerState } from "@lib/types/workspace.type";
 import { toCatalog, fromCatalog, validCatalog } from "@common/workspace/workspace";
 
 import { validProgressState } from "@common/player/player-progress";

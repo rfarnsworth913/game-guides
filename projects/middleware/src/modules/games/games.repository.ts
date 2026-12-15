@@ -1,4 +1,4 @@
-import {editorCharacter,editorRules,storeCharacter,storeRules,type StoredRules,type StoredCharacter} from '../documents/character-document';
+import {toWorkspaceCharacter,toWorkspaceRules,storeCharacter,storeRules,type StoredRules,type StoredCharacter} from '../documents/character-document';
 import { GameVisibility } from '@lib/enums/games.enum';
 import { catalogEventScheduleIssues, eventCollectionIssues } from '@common/events/event-catalog-validation';
 import {validEventProgressAliases} from '@common/events/event-progress-migration';
@@ -7,11 +7,14 @@ import {validEventDefinition} from '@common/events/event-definition';
 import { ApiError } from '../../core/errors/app-error';
 import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 import { BSON, Collection, Document } from 'mongodb';
-import type { CatalogEntry, GameSnapshot } from "@lib/types/workspace.type";
+import type {
+    CatalogEntry,
+    GameSnapshot,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { GAMES } from "@lib/constants/workspace.constants";
 import { decodeEntries, mergeEntries, migrateDocument } from "../documents/game-document";
 import { normalizeStory } from "../documents/stories/story-document";
-import type { CharacterRules } from "@lib/types/character-editor.type";
 import { characterDefinitionFits, validCharacterRules } from "@common/characters/characters";
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 import type { GameRegistration } from '@lib/types/games.type';
@@ -118,8 +121,8 @@ export class GameRepository {
         const flat=flatGameDocument(document);
         if (flat['characterSchema'] === 1) {
             flat['storedCharacterRules']=flat['characterRules'] as StoredRules;
-            flat['characterRules']=editorRules(flat['characterRules'] as StoredRules);
-            flat['characters']=(flat['characters'] as StoredCharacter[]).map(x=>editorCharacter(x,id));
+            flat['characterRules']=toWorkspaceRules(flat['characterRules'] as StoredRules);
+            flat['characters']=(flat['characters'] as StoredCharacter[]).map(x=>toWorkspaceCharacter(x,id,flat['storedCharacterRules'] as StoredRules));
         }
         const events=flat['events'] as unknown[] | undefined;
         if (Array.isArray(events)) {
@@ -236,10 +239,11 @@ export class GameRepository {
         const characters=merged.characters.filter(x=>x.kind==='characters');
         const prior=document['storedCharacterRules'] as StoredRules | undefined;
         const previous=prior ? (document['content'] as Document)['characters'] as StoredCharacter[] : [];
-        const stored=characters.map(entry=>storeCharacter(entry,previous.find(x=>x.id===entry.id)));
+        const storedRules=storeRules(id,rules,characters,prior);
+        const stored=characters.map(entry=>storeCharacter(entry,previous.find(x=>x.id===entry.id),storedRules));
         const fields = document['gameId'] && (prior || characters.length || rules) ? {
             content:{...document['content'] as Document,...merged,characters:stored},
-            characterRules:storeRules(id,rules,characters,prior),characterSchema:1,_revision:revision+1
+            characterRules:storedRules,characterSchema:1,_revision:revision+1
         } : { ...(document['gameId'] ? { content: { ...document['content'] as Document, ...merged } } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
         this.checkSize({ ...document, ...fields });
         const result = await this.collection.updateOne(

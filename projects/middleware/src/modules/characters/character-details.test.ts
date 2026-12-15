@@ -5,8 +5,12 @@ import {characterMaterialCosts,progressionMaterialCosts} from '@common/character
 import {validEquipmentDefinition,validEquipmentInstances,equipmentAccountIssues} from '@common/characters/character-equipment';
 import {emptyCharacterCollection,emptyCharacterDefinition,characterCollectionFits,validCharacterCollection} from '@common/characters/characters';
 import {toCatalog,fromCatalog,validCatalog} from '@common/workspace/workspace';
-import type {CharacterRules} from '@lib/types/character-editor.type';
-import type {Entry,PlayerState,CatalogEntry} from '@lib/types/workspace.type';
+import type {
+    WorkspaceCharacterRules as CharacterRules,
+    Entry,
+    PlayerState,
+    CatalogEntry
+} from '@lib/types/workspace.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {ProgressService} from '../progress/progress.service';
 import type {CatalogRepository,AccountProgressRepository} from '../../app/app.types';

@@ -17,14 +17,19 @@ import {inventoryItems} from '@common/inventory/inventory-requirements';
 import type { Team } from "@lib/types/team.type";
 import { TEAM_PROGRESS_ID } from "@lib/constants/team.constants";
 import { teamSize, validTeams } from "@common/player/teams";
-import type { CharacterCollection, CharacterRules } from "@lib/types/character-editor.type";
+import type {
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterRules as CharacterRules,
+    PlayerState,
+    Entry,
+    GameSnapshot
+} from '@lib/types/workspace.type';
 import { validCharacterRules } from "@common/characters/characters";
 import {equipmentAccountIssues} from '@common/characters/character-equipment';
 import { mergeUpdates } from "./merge-updates";
 import type { ProgressSnapshot } from "@lib/types/player-progress.type";
 import { validProgressState } from "@common/player/player-progress";
 import { inject, Injectable, computed, signal } from '@angular/core';
-import type { PlayerState, Entry, GameSnapshot } from "@lib/types/workspace.type";
 
 import { GAMES } from "@lib/constants/workspace.constants";
 import { validEntries, parseBackup, toCatalog, fromCatalog } from "@common/workspace/workspace";

@@ -1,6 +1,6 @@
 import { validFarmingConfig, validRecipes } from '@common/farming/farming-config';
 import {validInventoryConfig} from '@common/inventory/inventory-config';
-import type { CharacterSkill, CharacterDefinition, CharacterRules, CharacterCollection } from '@lib/types/character-editor.type';
+import type { WorkspaceCharacterSkill as CharacterSkill, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterRules as CharacterRules, WorkspaceCharacterCollection as CharacterCollection } from '@lib/types/workspace.type';
 import { validCharacterExtension, validProgressionProfiles } from '@common/characters/character-extension';
 import { characterExtensionFits, characterProgressIssues } from '@common/characters/character-progression';
 
@@ -174,7 +174,7 @@ export function validCharacterCollection(value: unknown): value is CharacterColl
             'level',
             'gear',
             'progression',
-            'ascensionRank',
+            'currentExp', 'ascensionRank',
             'skillLevels',
             'target',
             'notes',
@@ -191,11 +191,12 @@ export function validCharacterCollection(value: unknown): value is CharacterColl
                     'level',
                     'gear',
                     'progression',
-                    'ascensionRank',
+                    'currentExp', 'ascensionRank',
                     'skillLevels',
                     'trackValues', 'nodeStates',
                 ]) &&
                 validCharacterCollection({ ...value['target'], owned: true }))) &&
+        (value['currentExp'] === globalThis.undefined || integer(value['currentExp'], 0, Number.MAX_SAFE_INTEGER)) &&
         (typeof value['ascensionRank'] === 'undefined' || integer(value['ascensionRank'], 0, 29)) &&
         (typeof value['skillLevels'] === 'undefined' ||
             (record(value['skillLevels']) &&

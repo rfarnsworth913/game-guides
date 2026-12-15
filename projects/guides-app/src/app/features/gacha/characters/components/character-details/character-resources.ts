@@ -1,7 +1,7 @@
 import {Component, computed, input} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterGuide} from '@lib/types/character-editor.type';
+import type {CharacterGuide} from '@lib/types/character.type';
 import {characterCatalogRecord} from '@common/characters/character-catalog';
 import {guideUrl} from '@common/characters/characters';
 

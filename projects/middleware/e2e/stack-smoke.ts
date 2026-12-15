@@ -15,7 +15,10 @@ import { GameRepository } from "../src/modules/games/games.repository";
 import { ProgressRepository, type ProgressDocument } from "../src/modules/progress/progress.repository";
 import { createApi } from "../src/app/server";
 import { GAMES } from '@lib/constants/workspace.constants';
-import type { CatalogEntry } from '@lib/types/workspace.type';
+import type {
+    CatalogEntry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
 import { AUTH0_PUBLIC } from './auth0-config';
 import { defaultGameOverview } from '@common/workspace/game-overview';
@@ -23,7 +26,6 @@ import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game
 import { migrateStoryCharacters } from '@common/characters/character-story';
 import { linkStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
-import type { CharacterRules } from '@lib/types/character-editor.type';
 import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 
 // Do not load .env: never inherit the application's database name, assets, or tenant.

@@ -2,8 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import type { Collection, Document } from 'mongodb';
-import type { CatalogEntry, GameSnapshot } from '@lib/types/workspace.type';
-import type { CharacterRules } from '@lib/types/character-editor.type';
+import type {
+    CatalogEntry,
+    GameSnapshot,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { createApi } from '../../app/server';
 import { defaultGameOverview } from '@common/workspace/game-overview';
 import { emptyCharacterDefinition } from '@common/characters/characters';

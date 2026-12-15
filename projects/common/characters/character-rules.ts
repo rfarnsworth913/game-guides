@@ -1,4 +1,4 @@
-import type { CharacterRules } from '@lib/types/character-editor.type';
+import type { WorkspaceCharacterRules as CharacterRules } from '@lib/types/workspace.type';
 import { trackMinimum, trackMaximum } from '@common/characters/character-extension';
 
 /** Conservative protection for shared definitions: account progress may exist outside the loaded catalog. */

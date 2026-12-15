@@ -1,4 +1,5 @@
-import type { CharacterDefinition, CharacterProgression, CharacterCollection, CharacterRules } from '@lib/types/character-editor.type';
+import type { TrackState } from '@lib/types/character-progress.type';
+import type { WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterProgression as CharacterProgression, WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterRules as CharacterRules } from '@lib/types/workspace.type';
 import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { characterProfileTracks, characterTrackValue } from '@common/characters/character-progression';
 import { trackMinimum, trackMaximum } from '@common/characters/character-extension';
@@ -22,7 +23,7 @@ export function characterTarget(collection: CharacterCollection): CharacterProgr
     collection.target ??= structuredClone({level, ...(ascensionRank !== globalThis.undefined ? {ascensionRank} : {}), ...(skillLevels ? {skillLevels} : {}), gear, progression, ...(trackValues ? {trackValues} : {}), ...(nodeStates ? {nodeStates} : {})});
     return collection.target;
 }
-export function setCharacterTrack(state: CharacterProgression, track: ProgressionTrackDefinition, value: number): void {
+export function setCharacterTrack(state: TrackState, track: ProgressionTrackDefinition, value: number): void {
     const storage = track.storage ?? (track.type === 'level' ? {field:'level' as const} : track.type === 'ascension' ? {field:'ascensionRank' as const} : null);
     if (storage?.field === 'level') {state.level = value;}
     else if (storage?.field === 'ascensionRank') {state.ascensionRank = value;}

@@ -1,5 +1,5 @@
 import {TestBed} from '@angular/core/testing';
-import type {CharacterRules} from '@lib/types/character-editor.type';
+import type {WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 import {InventoryRulesEditor} from './inventory-rules-editor';
 
 describe('Inventory category editor', () => {

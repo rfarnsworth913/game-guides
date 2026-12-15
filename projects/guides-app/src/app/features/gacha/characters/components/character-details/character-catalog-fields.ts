@@ -1,9 +1,12 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import {Component,input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import type {CharacterDefinition,CharacterRules} from '@lib/types/character-editor.type';
+import type {
+    WorkspaceCharacterDefinition as CharacterDefinition,
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 import type {CharacterResource} from '@lib/types/character-extension.type';
-import type {Entry} from '@lib/types/workspace.type';
 
 /** Shared editor fields; opened after leaving Character Details, never as a nested modal. */
 @Component({selector:'gg-character-catalog-fields',imports:[SelectDirective, FormsModule],templateUrl:'./character-catalog-fields.html',styles:[`

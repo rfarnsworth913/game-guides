@@ -1,5 +1,8 @@
-import type { CharacterCollection, CharacterRules } from '@lib/types/character-editor.type';
-import type { Entry } from '@lib/types/workspace.type';
+import type {
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 import { characterCollectionFits, validCharacterCollection } from '@common/characters/characters';
 import { equipmentAccountIssues } from '@common/characters/character-equipment';
 import { toCatalog } from '@common/workspace/workspace';

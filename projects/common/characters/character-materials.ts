@@ -1,4 +1,5 @@
-import type {CharacterDefinition, CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character-editor.type';
+import type { TrackState } from '@lib/types/character-progress.type';
+import type {WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import type {CharacterCost} from '@lib/types/farming.type';
 import {characterTrackValue} from '@common/characters/character-progression';
@@ -6,7 +7,7 @@ import {trackMinimum} from '@common/characters/character-extension';
 import {characterDetailsTracks} from '@common/characters/character-details';
 
 /** Cost each required track once, including shared prerequisites. Missing/ambiguous paths stay explicit. */
-export function progressionMaterialCosts(tracks: ProgressionTrackDefinition[], current: CharacterProgression, target: CharacterProgression, selected?:string[]): CharacterCost {
+export function progressionMaterialCosts(tracks: ProgressionTrackDefinition[], current: TrackState, target: TrackState, selected?:string[]): CharacterCost {
     const costs = new Map<string, number>(), issues: string[] = [], desired = new Map<string, number>();
     const visiting = new Set<string>();
     const requireTrack = (track: ProgressionTrackDefinition, value: number) => {

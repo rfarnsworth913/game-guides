@@ -1,7 +1,7 @@
 import {TestBed} from '@angular/core/testing';
 import {CharacterCatalogFields} from './character-catalog-fields';
 import {emptyCharacterDefinition,validCharacterDefinition} from '@common/characters/characters';
-import type {CharacterRules} from '@lib/types/character-editor.type';
+import type {WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 
 describe('Shared character catalog fields',() => {
     it('edits profile references and resource destinations without nested dialogs',() => {

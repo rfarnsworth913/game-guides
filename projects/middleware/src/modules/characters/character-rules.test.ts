@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {characterRulesCompatibility} from '@common/characters/character-rules';
 import {validCharacterRules, emptyCharacterDefinition, characterDefinitionFits} from '@common/characters/characters';
 import {characterProfileTracks} from '@common/characters/character-progression';
-import type {CharacterRules} from '@lib/types/character-editor.type';
+import type {WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 
 const rules: CharacterRules = {levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [],
     configurationVersion: 1, description: 'Synthetic test configuration',

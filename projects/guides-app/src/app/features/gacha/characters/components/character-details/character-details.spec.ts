@@ -3,8 +3,10 @@ import {provideRouter} from '@angular/router';
 import {signal} from '@angular/core';
 import {CharacterDetails} from './character-details';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
-import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterRules} from '@lib/types/character-editor.type';
+import type {
+    Entry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import {emptyCharacterCollection,emptyCharacterDefinition} from '@common/characters/characters';
 import {emptyPatchOverview} from '@common/quests/story-template';
 

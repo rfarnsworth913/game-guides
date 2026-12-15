@@ -3,8 +3,12 @@ import { CheckboxDirective } from '../../../../../shared/directives/checkbox/che
 import {Component, computed, input, output, inject, OnInit, ElementRef} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
-import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character-editor.type';
+import type {
+    Entry,
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterRules as CharacterRules,
+    WorkspaceCharacterProgression as CharacterProgression
+} from '@lib/types/workspace.type';
 import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
@@ -199,7 +203,7 @@ export class CharacterDetails implements OnInit {
             const item = this.compatible(slot).find(item => item.id === value.slice(4));
             if (!item || (item.equipmentInstances?.length ?? 0) >= item.quantity) {this.error = 'No untracked owned copies remain for this item.';return;}
             const level = item.equipmentDefinition?.progressionTracks?.find(track => track.type === 'level');
-            const instance:EquipmentInstance = {id:`equipment-${crypto.randomUUID()}`,current:{level:level ? trackMinimum(level) : 1,gear:{},progression:{}}};
+            const instance:EquipmentInstance = {id:`equipment-${crypto.randomUUID()}`,current:{level:level ? trackMinimum(level) : 1,currentExp:0}};
             (item.equipmentInstances ??= []).push(instance);value = instance.id;
         } else if (!this.copy(value) || this.assignedTo(value)) {this.error = 'That copy is already equipped. Unequip it before reassigning it.';return;}
         ids[index] = value;this.reopen();

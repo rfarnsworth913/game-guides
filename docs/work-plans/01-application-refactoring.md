@@ -382,7 +382,7 @@ _Add evidence or decisions here._
     - Preserve story and planner character references.
   - Individual files: [AR-T02 file list](#files-ar-t02).
   <!-- notes:AR-T02-005 -->
-2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.
+2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress. Follow the [character data unification checklist](character-unification.md) for contract design and mapping. 2026-12-15 - Removed character-editor.type.ts and migrated all imports. Covered rank IDs, EXP, rarity, skill types and equipment restrictions with round-trip tests.
   <!-- /notes:AR-T02-005 -->
 
 - [ ] **[AR-T02-006] Normalize event definition and occurrence contracts**
@@ -2062,7 +2062,7 @@ _Add evidence or decisions here._
     - Shared definitions, personal progression, game rules and image references are separated and tested through current dialogs.
   - Individual files: [AR-OTH file list](#files-ar-oth).
   <!-- notes:AR-OTH-005 -->
-_Add evidence or decisions here._
+Follow the [character data unification checklist](character-unification.md) for adapter retirement and cutover. The workspace API still uses compatibility projections pending a separate stored-data audit.
   <!-- /notes:AR-OTH-005 -->
 
 - [ ] **[AR-OTH-006] Refactor team and planner state adapters**

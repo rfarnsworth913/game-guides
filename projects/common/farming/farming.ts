@@ -1,7 +1,11 @@
-import type { CharacterCollection, CharacterDefinition, CharacterRules } from '@lib/types/character-editor.type';
+import type {
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterDefinition as CharacterDefinition,
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 import {characterMaterialCosts,progressionMaterialCosts} from '@common/characters/character-materials';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
-import type { Entry } from '@lib/types/workspace.type';
 import type { FarmingConfig, FarmingServer, FarmingSource, UpgradeRecipe } from '@lib/types/farming-config.type';
 import type { CostIssue, CharacterCost, FarmingMaterial, FarmingGroup } from '@lib/types/farming.type';
 

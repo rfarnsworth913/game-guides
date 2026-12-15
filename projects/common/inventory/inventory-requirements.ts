@@ -1,6 +1,8 @@
-import { Entry } from '@lib/types/workspace.type';
+import type {
+    Entry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { characterCosts, hasCharacterGoal, farmingRequirements } from '@common/farming/farming';
-import type {CharacterRules} from '@lib/types/character-editor.type';
 import {progressionMaterialCosts} from '@common/characters/character-materials';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
 

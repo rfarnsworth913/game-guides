@@ -1,5 +1,5 @@
 import type { EquipmentCategory, EquipmentSlot } from "./equipment.type";
-import type { DamageType, Rarity, WeaponType } from "./item.type";
+import type { DamageType, ItemRequirement, Rarity, WeaponType } from "./item.type";
 
 
 /** Types defining the rules and constraints for characters in the game */
@@ -20,6 +20,11 @@ export type CharacterRules = {
         weapon?: string;
     };
 
+    exp: {                                                 // Tracks experience needed to level up a character or weapon
+        character: Array<ExperienceTable>;
+        weapon: Array<ExperienceTable>;
+    };
+
     roles: Array<CharacterRole>;                           // List of character roles associated with the character
     skillTypes: Array<SkillType>;                          // List of skill types associated with the character
     weaponTypes: Array<WeaponType>;                        // List of weapon types associated with the character
@@ -27,6 +32,14 @@ export type CharacterRules = {
 
     equipmentCategories: Array<EquipmentCategory>;         // List of equipment categories associated with the character
     equipmentSlots: Array<EquipmentSlot>;                  // List of equipment slots associated with the character
+};
+
+export type ExperienceTable = {
+    level: number;                                         // Level of the character or weapon
+    expRequired: number;                                   // Experience required to reach the next level
+
+    rarityId?: string;                                     // Optional identifier for the rarity associated with this experience table entry
+    materials?: Array<ItemRequirement>;                    // Optional list of materials required for this experience table entry
 };
 
 
@@ -55,4 +68,5 @@ export type SkillType = {
     id: string;                                            // Unique identifier for the skill type
     name: string;                                          // Name of the skill type (e.g., Normal Attack, Elemental Skill, Ultimate)
     icon?: string;                                         // Optional URL or path to the skill type's icon
+    passive: boolean;                                      // Indicates if the skill type is passive
 };
