@@ -76,7 +76,13 @@ export class PatchOverviewTemplate {
     readonly editing = input(false);
     readonly overviewFields = input<TemplateRef<unknown> | null>(null);
     readonly editorSelection = signal<string | null>(null);
-    readonly templateDetailsOpen = signal(false);
+    private readonly detailsSelected = signal(false);
+    readonly displaysSummary = computed(() => ['character-information', 'events', 'endgame-activity', 'world-quests'].includes(this.entry().category));
+    readonly detailsLabel = computed(() => this.entry().category === 'lore' ? 'Preserved Content' : 'Template Details');
+    hasTemplateDetails(): boolean {
+        return this.entry().category !== 'lore' || !!this.preservedFields().length || !!this.legacyDrafts().length;
+    }
+    templateDetailsOpen(): boolean { return this.detailsSelected() && this.hasTemplateDetails(); }
     readonly draggingGroup = signal('');
     readonly groupDropTarget = signal('');
     readonly groupDropAfter = signal(false);
@@ -124,9 +130,14 @@ export class PatchOverviewTemplate {
     editorContext(): StoryContext { const data = this.data(); data.context ??= {}; return data.context; }
     rowContext(row: StoryTableRow): StoryContext { row.context ??= {}; return row.context; }
     readonly patchHelp = signal('');
+    groupReference(group: StoryGroup): string {
+        const title = group.trackHeaderCompletion ? group.headerTask : this.isQuestGroup(group) ? group.mainQuest : undefined;
+        return title?.contentUrl || group.contentUrl || '';
+    }
     setGroupReference(group: StoryGroup, url: string): void {
+        if (group.trackHeaderCompletion && group.headerTask) {group.headerTask.contentUrl = url;}
         if (this.isQuestGroup(group)) {this.ensureMainQuest(group).contentUrl = url;}
-        else {group.contentUrl = url;}
+        if (!this.isQuestGroup(group) || group.contentUrl) {group.contentUrl = url;}
     }
     setHeaderTracking(group: StoryGroup, enabled: boolean): void {
         group.trackHeaderCompletion = enabled;
@@ -362,13 +373,13 @@ export class PatchOverviewTemplate {
         this.groupAnnouncement.set(`${groups[target].title} moved to position ${target + 1} of ${groups.length}.`);
     }
     editorPanelTitle(): string {
-        if (this.templateDetailsOpen()) {return 'Template Details';}
+        if (this.templateDetailsOpen()) {return this.detailsLabel();}
         const selected = this.editorSelection();
         return selected === null ? 'Overview' : selected === '' ? 'Ungrouped content'
             : this.data().groups?.find(group => group.id === selected)?.title || 'Content group';
     }
     selectEditorPanel(id: string | null): void {
-        this.templateDetailsOpen.set(false);
+        this.detailsSelected.set(false);
         this.editorSelection.set(id);
         afterNextRender(() => {
             const pane = this.host.nativeElement.querySelector<HTMLElement>('.section-editor-main');
@@ -377,7 +388,7 @@ export class PatchOverviewTemplate {
     }
     selectTemplateDetails(): void {
         this.selectEditorPanel(null);
-        this.templateDetailsOpen.set(true);
+        this.detailsSelected.set(this.hasTemplateDetails());
     }
     startGroupDrag(event: DragEvent, group: StoryGroup): void {
         if (!this.editing()) {event.preventDefault(); return;}

@@ -17,6 +17,43 @@ describe('Content section editor workspace', () => {
         fixture.componentRef.setInput('entry', entry); fixture.componentRef.setInput('editing', true); fixture.detectChanges();
         return { fixture, component: fixture.componentInstance, root: fixture.nativeElement as HTMLElement, data: entry.patchOverview!, entry, save };
     }
+    it('keeps template-specific fields and artwork in the shared details layout', () => {
+        const { fixture, root, entry, component } = setup();
+        for (const [category, artwork] of [
+            ['patch-overview', 1], ['main-story', 1], ['side-stories', 1], ['world-quests', 1],
+            ['events', 1], ['character-information', 1], ['endgame-activity', 2], ['lore', 0],
+        ] as const) {
+            fixture.componentRef.setInput('entry', { ...entry, category, storyContent: emptyPatchOverview() });
+            fixture.detectChanges();
+            const details = root.querySelector('.section-editor-template-details')!;
+            expect(details.querySelectorAll('fieldset > gg-image-selector[embedded]').length, category).toBe(artwork);
+            expect(!!details.querySelector('input[name=releaseDate]'), category).toBe(category === 'patch-overview');
+            expect(details.querySelector('[name=patchTitle]')).toBeNull();
+            expect(!!details.querySelector('#damage-type'), category).toBe(category === 'character-information');
+            expect(!!details.querySelector('gg-story-context-editor input[type=date]'), category).toBe(category === 'events');
+            expect(!!root.querySelector('.editor-template-details-link'), category).toBe(category !== 'lore');
+            component.selectTemplateDetails();
+            fixture.detectChanges();
+            expect(component.templateDetailsOpen(), category).toBe(category !== 'lore');
+        }
+    });
+
+    it('edits a tracked group link once and keeps non-objective rows free of reference panels', () => {
+        const { fixture, component, root, data } = setup();
+        const group = data.groups![0];
+        component.setHeaderTracking(group, true);
+        component.selectEditorPanel(group.id);
+        component.setGroupReference(group, 'https://example.com/guide');
+        data.rows[0].rowType = 'heading';
+        data.rows[1].rowType = 'note';
+        fixture.detectChanges();
+        expect(group.headerTask?.contentUrl).toBe('https://example.com/guide');
+        expect(root.querySelector('.group-settings-panel')?.textContent).not.toContain('Header Content Link');
+        expect(root.querySelector('.row-context')).toBeNull();
+        component.setHeaderTracking(group, false);
+        expect(component.groupReference(group)).toBe('https://example.com/guide');
+    });
+
     it('only offers template requirements and related links for sections that display them', () => {
         const { fixture, root, entry } = setup();
         for (const category of ['side-stories', 'main-story', 'world-quests', 'patch-overview', 'events', 'endgame-activity']) {

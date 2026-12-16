@@ -8,10 +8,11 @@
             <button type="button" class="editor-overview-link" [class.selected]="editorSelection() === null && !templateDetailsOpen()" [attr.aria-current]="editorSelection() === null && !templateDetailsOpen() ? 'page' : null" (click)="selectEditorPanel(null)">
                 <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H5v20h14V7Zm0 0v5h5M8 12h8M8 16h8" /></svg>Overview
             </button>
-            <button type="button" class="editor-overview-link editor-template-details-link" [class.selected]="templateDetailsOpen()" [attr.aria-current]="templateDetailsOpen() ? 'page' : null" (click)="selectTemplateDetails()">
-                <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7v1" /></svg>Template Details
-            </button>
-            @if (preservedFields().length || legacyDrafts().length) { <button type="button" class="editor-overview-link" (click)="selectTemplateDetails()">Preserved Content <small>{{ preservedFields().length + legacyDrafts().length }}</small></button> }
+            @if (hasTemplateDetails()) {
+                <button type="button" class="editor-overview-link editor-template-details-link" [class.selected]="templateDetailsOpen()" [attr.aria-current]="templateDetailsOpen() ? 'page' : null" (click)="selectTemplateDetails()">
+                    <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7v1" /></svg> {{ detailsLabel() }}
+                </button>
+            }
             <h3 class="editor-groups-label">Content Groups</h3>
             <div class="editor-group-list">
                 @for (group of data().groups; track group.id; let index = $index) {
@@ -40,133 +41,124 @@
             </div>
             <div class="section-editor-overview" [hidden]="editorSelection() !== null || templateDetailsOpen()">
                 <ng-container *ngTemplateOutlet="overviewFields()" />
-    <label>Guide summary<textarea [ngModelOptions]="standalone" [(ngModel)]="data().summary" rows="2" placeholder="Optional introduction or release summary (Markdown)"></textarea></label>
+                <label>{{ displaysSummary() ? 'Guide summary' : 'Search summary' }}
+                    <textarea [ngModelOptions]="standalone" [(ngModel)]="data().summary" rows="2"
+                        [placeholder]="displaysSummary() ? 'Optional introduction (Markdown)' : 'Optional excerpt for guide search results'"></textarea>
+                </label>
             </div>
             <div class="section-editor-template-details" [hidden]="!templateDetailsOpen()">
-    @if (preservedFields().length || legacyDrafts().length) {
-        <fieldset class="preserved-content"><legend>Preserved Content</legend><p>Retained data that this presentation does not display. Switching templates restores compatible fields.</p>
-            @for (key of preservedFields(); track key) {
-                <details><summary>{{ key }}</summary><pre>{{ preservedValue(key) | json }}</pre>
-                    <button type="button" (click)="copyPreservedToSummary(key)">Copy to summary</button>
-                    <button type="button" (click)="removingPreserved.set(key)">Remove field</button>
-                </details>
-            }
-            @for (draft of legacyDrafts(); track $index) { <details><summary>Previous {{ draft.template }} draft</summary><pre>{{ draft.content | json }}</pre><button type="button" (click)="restoreArchived($index)">Restore this content (keep current content in archive)</button><button type="button" (click)="removingArchive.set($index)">Remove archived draft</button></details> }
-            @if (removingArchive() !== null) { <p role="alert">Remove this archived draft? Its content will be removed when you save.</p><button type="button" (click)="removingArchive.set(null)">Keep draft</button><button type="button" (click)="removeArchive()">Confirm removal</button> }
-            @if (removingPreserved(); as key) { <p role="alert">Remove {{ key }} from this draft? This takes effect when you save.</p><button type="button" (click)="removingPreserved.set(null)">Keep field</button><button type="button" (click)="removePreserved()">Confirm removal</button> }
-        </fieldset>
-    }
-    @if (activity()) {
-        <fieldset><legend>Activity Details</legend>
-            <div class="patch-fields"><label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" /></label><label>Activity Type<input [ngModelOptions]="standalone" [(ngModel)]="editorContext().subtype" placeholder="e.g. Combat simulation" /></label><label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" /></label></div>
-        </fieldset>
-        <fieldset>
-            <legend>Header Background</legend>
-            <gg-image-selector embedded preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
-                [value]="data().headerImageUrl || ''" (valueChange)="data().headerImageUrl = $event"
-                [description]="data().headerImageAlt || ''" (descriptionChange)="data().headerImageAlt = $event"
-                [sourceName]="data().headerSourceName || ''" (sourceNameChange)="data().headerSourceName = $event"
-                [sourceUrl]="data().headerSourceUrl || ''" (sourceUrlChange)="data().headerSourceUrl = $event" />
-        </fieldset>
-        <fieldset>
-            <legend>Supporting Artwork</legend>
-            <gg-image-selector embedded preset="character-full-art" [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
-        </fieldset>
-    }
-    @if (eventTemplate()) {
-        <fieldset><legend>Event Details</legend>
-            <label>Shared Event<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
-                <option value="" [disabled]="!!entry().eventId">Create an event from this section on save</option>
-                @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.eventDefinition?.schedule.startDate) { ({{ event.eventDefinition!.schedule.startDate | date: 'MMM d, y' }}) }</option> }
-            </select></label>
-            <p class="guide-help">Event details and content groups are shared with the event catalog. Guide order and player completion remain separate.</p>
-            <div class="patch-fields">
-                <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
-                <label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" placeholder="Event overview and progression" /></label>
-            </div>
-        </fieldset>
-    }
-    @if (entry().category === 'character-information') {
-        <fieldset>
-            <legend>Character Full Art</legend>
-            <label>Shared Character<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
-                <option value="" [disabled]="!!entry().characterId">Create a character from this section on save</option>
-                @for (character of availableCharacters(); track character.id) { <option [value]="character.id">{{ character.name }}</option> }
-            </select></label>
-            <p class="guide-help">Character details and content groups are shared with the character catalog and planner. Changes here update that character everywhere; guide order and completion remain separate.</p>
-            <gg-image-selector preset="character-full-art" [game]="entry().game" label="Character image" imagePurpose="fullArt" [(value)]="data().imageUrl" />
-            <label>Character Name<input [ngModelOptions]="standalone" [(ngModel)]="data().characterName" /></label>
-            <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
-            <div class="patch-fields character-metadata-fields">
-                <div class="character-metadata-field">
-                    <label for="damage-type">Damage Type <small>Optional icon</small></label>
-                    <div class="character-metadata-control">
-                        <input id="damage-type" [ngModelOptions]="standalone" [(ngModel)]="data().damageType" placeholder="e.g. Physical" />
-                        <gg-image-selector preset="attribute-icon" [game]="entry().game" label="Damage Type Icon" [compact]="true"
-                            [value]="data().damageTypeIcon ?? ''" (valueChange)="data().damageTypeIcon = $event" />
-                    </div>
-                </div>
-                <div class="character-metadata-field">
-                    <label for="character-faction">Faction <small>Optional icon</small></label>
-                    <div class="character-metadata-control">
-                        <input id="character-faction" [ngModelOptions]="standalone" [(ngModel)]="data().faction" placeholder="e.g. Rhodes Island" />
-                        <gg-image-selector preset="faction-icon" [game]="entry().game" label="Faction Icon" [compact]="true"
-                            [value]="data().factionIcon ?? ''" (valueChange)="data().factionIcon = $event" />
-                    </div>
-                </div>
-            </div>
-            <p>Icons are optional. Characters can be saved without them.</p>
-        </fieldset>
-    }
-    @if (entry().category === 'world-quests') {
-        <p class="guide-help">Optional background for the compact header.</p>
-        <fieldset>
-            <legend>Header Background</legend>
-            <gg-image-selector embedded class="world-header-image-editor" preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
-                [(value)]="data().imageUrl" [(description)]="data().imageAlt"
-                [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
-        </fieldset>
-    }
-    @if (!groupedTemplate() && !activity()) {
-        <fieldset>
-            <legend>{{ storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner' }}</legend>
-            <gg-image-selector embedded class="patch-image-editor" preset="story-banner" [game]="entry().game" [label]="storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner'" [banner]="true"
-                [(value)]="data().imageUrl" [(description)]="data().imageAlt"
-                [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl"
-                [positionX]="data().imagePositionX ?? 50" (positionXChange)="data().imagePositionX = $event"
-                [positionY]="data().imagePositionY ?? 50" (positionYChange)="data().imagePositionY = $event" />
-        </fieldset>
-    @if (!storyBanner()) {
-    <fieldset>
-        <legend>Patch Details</legend>
-        <div class="patch-fields">
-            <label
-                >Version<input
-                    name="patchVersion"
-                    [ngModelOptions]="standalone"
-                    [(ngModel)]="data().patchVersion"
-                    placeholder="e.g. 1.0"
-            /></label>
-            <label
-                >Release Date<input
-                    name="releaseDate"
-                    type="date"
-                    [ngModelOptions]="standalone"
-                    [(ngModel)]="data().releaseDate"
-            /></label>
-        </div>
-        <label
-            >Title<input
-                name="patchTitle"
-                [ngModelOptions]="standalone"
-                [(ngModel)]="data().patchTitle"
-        /></label>
-    </fieldset>
-    }
-    }
-    @if (entry().category !== 'patch-overview') {
-        <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="editorContext()" [inline]="true" [showAvailabilityFields]="!['main-story', 'side-stories', 'character-information', 'world-quests', 'endgame-activity'].includes(entry().category)" [showReferences]="eventTemplate() || activity()" />
-    }
+                @if (activity()) {
+                    <fieldset><legend>Activity Details</legend>
+                        <div class="patch-fields"><label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" /></label><label>Activity Type<input [ngModelOptions]="standalone" [(ngModel)]="editorContext().subtype" placeholder="e.g. Combat simulation" /></label><label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" /></label></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Header Background</legend>
+                        <gg-image-selector embedded preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+                            [value]="data().headerImageUrl || ''" (valueChange)="data().headerImageUrl = $event"
+                            [description]="data().headerImageAlt || ''" (descriptionChange)="data().headerImageAlt = $event"
+                            [sourceName]="data().headerSourceName || ''" (sourceNameChange)="data().headerSourceName = $event"
+                            [sourceUrl]="data().headerSourceUrl || ''" (sourceUrlChange)="data().headerSourceUrl = $event" />
+                    </fieldset>
+                    <fieldset>
+                        <legend>Supporting Artwork</legend>
+                        <gg-image-selector embedded preset="character-full-art" [game]="entry().game" label="Supporting Artwork" imagePurpose="fullArt" [(value)]="data().imageUrl" [(description)]="data().imageAlt" [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
+                    </fieldset>
+                }
+                @if (eventTemplate()) {
+                    <fieldset><legend>Event Details</legend>
+                        <label>Shared Event<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().eventId || ''" (ngModelChange)="selectEvent($event)">
+                            <option value="" [disabled]="!!entry().eventId">Create an event from this section on save</option>
+                            @for (event of availableEvents(); track event.id) { <option [value]="event.id">{{ event.name }}@if (event.eventDefinition?.schedule.startDate) { ({{ event.eventDefinition!.schedule.startDate | date: 'MMM d, y' }}) }</option> }
+                        </select></label>
+                        <p class="guide-help">Event details and content groups are shared with the event catalog. Guide order and player completion remain separate.</p>
+                        <div class="patch-fields">
+                            <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
+                            <label>Subtitle<input [ngModelOptions]="standalone" [(ngModel)]="data().subtitle" placeholder="Event overview and progression" /></label>
+                        </div>
+                    </fieldset>
+                }
+                @if (entry().category === 'character-information') {
+                    <fieldset>
+                        <legend>Character Details</legend>
+                        <label>Shared Character<select ggSelect [ngModelOptions]="standalone" [ngModel]="entry().characterId || ''" (ngModelChange)="selectCharacter($event)">
+                            <option value="" [disabled]="!!entry().characterId">Create a character from this section on save</option>
+                            @for (character of availableCharacters(); track character.id) { <option [value]="character.id">{{ character.name }}</option> }
+                        </select></label>
+                        <p class="guide-help">Character details and content groups are shared with the character catalog and planner. Changes here update that character everywhere; guide order and completion remain separate.</p>
+                        <div class="patch-fields">
+                            <label>Character Name<input [ngModelOptions]="standalone" [(ngModel)]="data().characterName" /></label>
+                            <label>Introduced Patch<input [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
+                        </div>
+                        <div class="patch-fields character-metadata-fields">
+                            <div class="character-metadata-field">
+                                <label for="damage-type">Damage Type <small>Optional icon</small></label>
+                                <div class="character-metadata-control">
+                                    <input id="damage-type" [ngModelOptions]="standalone" [(ngModel)]="data().damageType" placeholder="e.g. Physical" />
+                                    <gg-image-selector preset="attribute-icon" [game]="entry().game" label="Damage Type Icon" [compact]="true"
+                                        [value]="data().damageTypeIcon ?? ''" (valueChange)="data().damageTypeIcon = $event" />
+                                </div>
+                            </div>
+                            <div class="character-metadata-field">
+                                <label for="character-faction">Faction <small>Optional icon</small></label>
+                                <div class="character-metadata-control">
+                                    <input id="character-faction" [ngModelOptions]="standalone" [(ngModel)]="data().faction" placeholder="e.g. Rhodes Island" />
+                                    <gg-image-selector preset="faction-icon" [game]="entry().game" label="Faction Icon" [compact]="true"
+                                        [value]="data().factionIcon ?? ''" (valueChange)="data().factionIcon = $event" />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Character Full Art</legend>
+                        <gg-image-selector embedded preset="character-full-art" [game]="entry().game" label="Character Full Art" imagePurpose="fullArt"
+                            [(value)]="data().imageUrl" [(description)]="data().imageAlt"
+                            [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
+                    </fieldset>
+                }
+                @if (entry().category === 'world-quests') {
+                    <fieldset>
+                        <legend>Header Background</legend>
+                        <gg-image-selector embedded class="world-header-image-editor" preset="region-banner" [game]="entry().game" label="Header Background" [banner]="true" imagePurpose="header"
+                            [(value)]="data().imageUrl" [(description)]="data().imageAlt"
+                            [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl" />
+                    </fieldset>
+                }
+                @if (entry().category === 'patch-overview') {
+                    <fieldset>
+                        <legend>Patch Details</legend>
+                        <div class="patch-fields">
+                            <label>Version<input name="patchVersion" [ngModelOptions]="standalone" [(ngModel)]="data().patchVersion" placeholder="e.g. 1.0" /></label>
+                            <label>Release Date<input name="releaseDate" type="date" [ngModelOptions]="standalone" [(ngModel)]="data().releaseDate" /></label>
+                        </div>
+                    </fieldset>
+                }
+                @if (storyBanner() || entry().category === 'patch-overview') {
+                    <fieldset>
+                        <legend>{{ storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner' }}</legend>
+                        <gg-image-selector embedded class="patch-image-editor" preset="story-banner" [game]="entry().game" [label]="storyBanner() ? storyTemplateName() + ' Banner' : 'Patch Overview Banner'" [banner]="true"
+                            [(value)]="data().imageUrl" [(description)]="data().imageAlt"
+                            [(sourceName)]="data().sourceName" [(sourceUrl)]="data().sourceUrl"
+                            [positionX]="data().imagePositionX ?? 50" (positionXChange)="data().imagePositionX = $event"
+                            [positionY]="data().imagePositionY ?? 50" (positionYChange)="data().imagePositionY = $event" />
+                    </fieldset>
+                }
+                @if (eventTemplate() || activity()) {
+                    <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="editorContext()"
+                        [inline]="true" [showAvailabilityFields]="eventTemplate()" />
+                }
+                @if (preservedFields().length || legacyDrafts().length) {
+                    <fieldset class="preserved-content"><legend>Preserved Content</legend><p>Retained data that this presentation does not display. Switching templates restores compatible fields.</p>
+                        @for (key of preservedFields(); track key) {
+                            <details><summary>{{ key }}</summary><pre>{{ preservedValue(key) | json }}</pre>
+                                <button type="button" (click)="copyPreservedToSummary(key)">Copy to summary</button>
+                                <button type="button" (click)="removingPreserved.set(key)">Remove field</button>
+                            </details>
+                        }
+                        @for (draft of legacyDrafts(); track $index) { <details><summary>Previous {{ draft.template }} draft</summary><pre>{{ draft.content | json }}</pre><button type="button" (click)="restoreArchived($index)">Restore this content (keep current content in archive)</button><button type="button" (click)="removingArchive.set($index)">Remove archived draft</button></details> }
+                        @if (removingArchive() !== null) { <p role="alert">Remove this archived draft? Its content will be removed when you save.</p><button type="button" (click)="removingArchive.set(null)">Keep draft</button><button type="button" (click)="removeArchive()">Confirm removal</button> }
+                        @if (removingPreserved(); as key) { <p role="alert">Remove {{ key }} from this draft? This takes effect when you save.</p><button type="button" (click)="removingPreserved.set(null)">Keep field</button><button type="button" (click)="removePreserved()">Confirm removal</button> }
+                    </fieldset>
+                }
             </div>
     <fieldset class="patch-group-editor" aria-label="Content group details" [hidden]="editorSelection() === null || editorSelection() === ''">
         @for (group of data().groups; track group.id) {
@@ -189,24 +181,22 @@
                 <label class="group-icon-field">Group Icon<div class="group-icon-select"><select ggSelect aria-label="Group Icon" [ngModelOptions]="standalone" [ngModel]="group.icon || ''" (ngModelChange)="group.icon = $event"><option value="" [attr.data-icon-path]="isQuestGroup(group) ? groupIconPreset('preset:book')?.paths?.join(' ') : null">Default</option>@if (group.icon && !groupIconPreset(group.icon)) { <option [attr.data-icon]="group.icon" [value]="group.icon">Current custom icon</option> }@for (icon of groupIconPresets; track icon.id) { <option [attr.data-icon-path]="icon.paths.join(' ')" [value]="'preset:' + icon.id">{{ icon.label }}</option> }</select></div></label>
             </div>
             @if (patchHelp() === group.id) { <p class="editor-settings-help">Default Patch prefills new rows. Existing rows keep their own patch.</p> }
-            @if (isQuestGroup(group) || eventTemplate() || activity() || ['character-information', 'side-stories'].includes(entry().category)) {
-                @let quest = isQuestGroup(group);
-                @let reference = (quest ? group.mainQuest?.contentUrl : group.contentUrl) || '';
-                <div class="group-reference">
-                    <label>{{ quest ? 'Reference URL' : 'Group Title Link' }}
-                        <span class="reference-input">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></svg>
-                            <input type="url" [ngModelOptions]="standalone" [ngModel]="reference"
-                                (ngModelChange)="setGroupReference(group, $event)" placeholder="https://..." />
-                        </span>
-                    </label>
-                    @if (httpUrl(reference); as url) {
-                        <a [href]="url" target="_blank" rel="noopener noreferrer" title="Open reference in a new tab" aria-label="Open reference in a new tab">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14m0-9H4v15h15v-6"/></svg>
-                        </a>
-                    }
-                </div>
-            }
+            @let quest = isQuestGroup(group);
+            @let reference = groupReference(group);
+            <div class="group-reference">
+                <label>{{ quest ? 'Reference URL' : 'Group Title Link' }}
+                    <span class="reference-input">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></svg>
+                        <input type="url" [ngModelOptions]="standalone" [ngModel]="reference"
+                            (ngModelChange)="setGroupReference(group, $event)" placeholder="https://..." />
+                    </span>
+                </label>
+                @if (httpUrl(reference); as url) {
+                    <a [href]="url" target="_blank" rel="noopener noreferrer" title="Open reference in a new tab" aria-label="Open reference in a new tab">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14m0-9H4v15h15v-6"/></svg>
+                    </a>
+                }
+            </div>
             <h5 class="settings-label behavior-heading">Group Behavior</h5>
             <div class="group-header-tracking-settings">
                 <label class="group-tracking-toggle"><span><strong>Track group header completion</strong><small>Allow the group itself to be marked complete.</small></span><input role="switch" type="checkbox" [ngModelOptions]="standalone" [ngModel]="group.trackHeaderCompletion || false" (ngModelChange)="setHeaderTracking(group, $event)" /></label>
@@ -234,7 +224,7 @@
                                 <p class="editor-settings-help">Manual completion only changes this route header. Automatic completion follows the same required-row and alternative rules as a group header. Turn tracking off to restore the original derived route behavior; settings and history are retained.</p>
                                 <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="routeTask.notes" rows="2"></textarea></label>
                                 <gg-checklist-editor [row]="routeTask" />
-                                <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(routeTask)" [row]="true" [showSubtype]="false" [panels]="true" />
+                                <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [showRelated]="false" [context]="rowContext(routeTask)" [row]="true" [showSubtype]="false" [panels]="true" />
                             }
                             </div>
                         }
@@ -248,10 +238,9 @@
                         <label>Header Patch<input [ngModelOptions]="standalone" [(ngModel)]="task.patch" [attr.list]="patchListId" [placeholder]="group.defaultPatch || 'Optional version'" /></label>
                     </div>
                     <p class="editor-settings-help">Manual completion only changes the header. Automatic completion uses required rows and required alternatives; it does not add an extra item to totals. With routes enabled, finish one route and all shared required objectives.</p>
-                    <label>Header Content Link<input type="url" [ngModelOptions]="standalone" [(ngModel)]="task.contentUrl" placeholder="https://..." /></label>
                     <label>Header Notes (Markdown)<textarea [ngModelOptions]="standalone" [(ngModel)]="task.notes" rows="2"></textarea></label>
 
-                    <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(task)" [row]="true" [showSubtype]="false" [panels]="true" />
+                    <gg-story-context-editor [game]="entry().game" [entries]="relatedEntries()" [showRelated]="false" [context]="rowContext(task)" [row]="true" [showSubtype]="false" [panels]="true" />
                 }
             </div>
             <gg-chain-requirements class="chain-settings" [game]="entry().game" [entries]="relatedEntries()"
@@ -397,7 +386,9 @@
                             }
                         </section>
                     }
-                    <gg-story-context-editor class="row-context" [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(row)" [row]="true" [showSubtype]="false" [panels]="true" [worldQuest]="entry().category === 'world-quests'" />
+                    @if (row.rowType !== 'heading' && row.rowType !== 'note') {
+                        <gg-story-context-editor class="row-context" [game]="entry().game" [entries]="relatedEntries()" [context]="rowContext(row)" [row]="true" [showSubtype]="false" [panels]="true" [worldQuest]="entry().category === 'world-quests'" />
+                    }
                     <div class="patch-row-actions">
                         @if (!child && questGroup && row.groupId && (!row.rowType || row.rowType === 'quest')) { <button type="button" (click)="promoteMainQuest(row)">Use as {{ questEditorLabel() }}</button> }
                         <button type="button" [disabled]="rowTarget(data().rows.indexOf(row), -1) < 0" (click)="moveRow(data().rows.indexOf(row), -1)" [attr.aria-label]="'Move row ' + (index + 1) + ' up'">&#8593;</button>
