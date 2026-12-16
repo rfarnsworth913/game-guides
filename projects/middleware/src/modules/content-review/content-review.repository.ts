@@ -42,6 +42,7 @@ export class ContentReviewRepository {
                 data.sources.push(row);
                 if (row.status !== "needs-review") { continue; }
                 const pageUrl = new URL(source.url); pageUrl.hash = "";
+                const gf2Events = game.gameId === "gf2" && pageUrl.href === "https://iopwiki.com/wiki/GFL2_Events";
                 const file = join(this.directory, game.gameId, `page-${pageUrl.hostname.replace(/[^a-z0-9.-]/gi, "-")}-${hash(pageUrl.href)}.json`);
                 let capture: Capture;
                 try { capture = JSON.parse(await readFile(file, "utf8")) as Capture; }
@@ -49,7 +50,10 @@ export class ContentReviewRepository {
                 for (const table of capture.data.tables) {
                     if (source.ignoredSections?.some(heading => [table.heading, ...table.sectionPath ?? []].some(parent => sectionName(parent) === sectionName(heading)))) { continue; }
                     for (const cells of table.rows) {
-                        const link = cells.flatMap(cell => cell.links).find(item => item.text.trim() && /^https?:\/\//.test(item.url) && !/(?:\/wiki\/)(?:File|Category|Template|Special):/i.test(item.url));
+                        const link = cells.flatMap(cell => cell.links).find(item =>
+                            item.text.trim() && !(gf2Events && (/^\[\d+\]$/.test(item.text.trim()) ||
+                                item.url === 'https://iopwiki.com/wiki/Sakura_(GFL2)')) &&
+                            /^https?:\/\//.test(item.url) && !/(?:\/wiki\/)(?:File|Category|Template|Special):/i.test(item.url));
                         if (!link) { continue; }
                         const id = hash(`${game.gameId}/${link.url}`);
                         if (seen.has(id)) { continue; } seen.add(id);

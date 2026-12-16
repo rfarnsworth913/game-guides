@@ -11,6 +11,40 @@ import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManag
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
 
+await test('GF2 Events skips numeric citations and keeps named event links in the same row', async () => {
+    const url = 'https://iopwiki.com/wiki/GFL2_Events';
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'gf2'));
+        await writeFile(join(directory, 'report.json'), JSON.stringify({results:[{gameId:'gf2',url,status:'captured'}]}));
+        const citation = {text:'[65]',url:'https://x.com/EXILIUMJP/status/2014263013826822430'};
+        const event = {text:'Dawnforger',url:'https://iopwiki.com/wiki/Dawnforger'};
+        const rows = [[{text:'[65]',links:[citation]}],[{text:'Dawnforger',links:[citation,event]}]];
+        const file = join(directory, 'gf2', `page-iopwiki.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+        await writeFile(file, JSON.stringify({data:{tables:[{heading:'Events',rows}]}}));
+        const result = await new ContentReviewRepository(directory, resolve('docs/work-plans/reference-data/delta-indexing-sources.json')).read();
+        assert.deepEqual(result.items.map(item => item.title), ['Dawnforger']);
+    } finally { await rm(directory, {recursive:true,force:true}); }
+});
+
+await test('GF2 reviews Sakura only through the Doll Index when mentioned in Advance! Miss Courier!', async () => {
+    const events = 'https://iopwiki.com/wiki/GFL2_Events';
+    const index = 'https://iopwiki.com/wiki/GFL2_Doll_Index';
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'gf2'));
+        const sakura = {text:'Sakura', url:'https://iopwiki.com/wiki/Sakura_(GFL2)'};
+        for (const url of [events,index]) {
+            const file = join(directory, 'gf2', `page-iopwiki.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+            const heading = url === events ? 'Advance! Miss Courier!' : 'By Ammo Type and Phase';
+            await writeFile(file, JSON.stringify({data:{tables:[{heading,rows:[[{text:'Sakura', links:[sakura]}]]}]}}));
+            await writeFile(join(directory, 'report.json'), JSON.stringify({results:[{gameId:'gf2',url,status:'captured'}]}));
+            const result = await new ContentReviewRepository(directory, resolve('docs/work-plans/reference-data/delta-indexing-sources.json')).read();
+            assert.deepEqual(result.items.map(item => item.sourceUrl), url === events ? [] : [index]);
+        }
+    } finally { await rm(directory, {recursive:true,force:true}); }
+});
+
 await test('Penacony ignores reviewed sections and their nested tables in existing captures', async () => {
     const url = 'https://honkai-star-rail.fandom.com/wiki/Penacony';
     const registryPath = resolve('docs/work-plans/reference-data/delta-indexing-sources.json');
