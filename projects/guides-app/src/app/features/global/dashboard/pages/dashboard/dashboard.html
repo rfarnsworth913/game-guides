@@ -29,7 +29,7 @@
 <div class="dashboard-layout">
     <div class="widget-column">
         @if (supports('events')) {
-            <gg-dashboard-section class="events-panel" title="Today's Tasks" [link]="link('events')" [query]="{ period: 'today', view: 'list' }" action="View schedule" [count]="todayTasks().length" [loading]="data.eventsLoading() || store.loading()">
+            <gg-dashboard-section class="events-panel scrollable-tasks" title="Today's Tasks" [link]="link('events')" [query]="{ period: 'today', view: 'list' }" action="View schedule" [count]="todayTasks().length" [loading]="data.eventsLoading() || store.loading()">
                 <div class="today-heading"><span>{{ date() }}</span><strong>{{ todayCompleted() }} / {{ todayTasks().length }} complete</strong></div>
                 @if (data.eventsError()) {<p class="widget-error" role="alert">{{ data.eventsError() }} <button (click)="data.refreshEvents()">Retry tasks</button></p>}
                 @for (error of data.events().errors; track error.gameId) {<p class="widget-error">{{ error.message }} <button (click)="data.refreshEvents()">Retry</button></p>}

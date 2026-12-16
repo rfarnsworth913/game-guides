@@ -29,6 +29,7 @@ describe('Game dashboard', () => {
     }
     it('integrates the linked version and uses editor-only compact settings, with no standalone patch widget', () => {
         const {fixture,root,store} = setup();
+        expect(root.querySelector('.game-header .dashboard-stats .summary-story')).not.toBeNull();
         expect(root.querySelector('.version')?.getAttribute('href')).toContain('story-template-patch');
         expect(root.querySelector('.version')?.textContent).toContain('Version 6.2');
         expect(root.querySelector('.settings-button')).toBeNull();
@@ -36,8 +37,46 @@ describe('Game dashboard', () => {
         expect(root.querySelector('[aria-label="Patch Overview"]')).toBeNull();
         expect(root.querySelector('.summary-achievements')).toBeNull();
     });
+    it('shows an initial for missing portraits and separates scheduled completions from other events', () => {
+        const {fixture,root,data} = setup();
+        data.summary.update(value => ({...value, games: value.games.map(item => ({...item,
+            characters: {owned: 1, total: 1, entries: [{id: 'amber', name: 'Amber', level: 10}]},
+        }))}));
+        const done = event('done', {completed: true});
+        fixture.componentRef.setInput('tasks', [done, event('next')]);
+        fixture.componentRef.setInput('events', [done]);
+        fixture.detectChanges();
+        expect(root.querySelector('.portrait')?.textContent).toBe('A');
+        expect(root.querySelector('.events-panel progress')?.getAttribute('max')).toBe('2');
+        expect(root.querySelector('.events-panel .task-meta svg')).not.toBeNull();
+        expect(root.querySelector('.active-events details')).toBeNull();
+    });
+    it('uses the configured statistic label while retaining the feature route', () => {
+        const {fixture, root, game} = setup();
+        fixture.componentRef.setInput('game', {...game, features: {...game.features,
+            story: {...game.features.story!, alias: 'Quests'},
+        }});
+        fixture.detectChanges();
+        expect(root.querySelector('.summary-story b')?.textContent).toBe('Quests');
+        expect(root.querySelector('.summary-story')?.getAttribute('href')).toBe('/games/genshin/story');
+    });
+    it('orders tasks by deadline and highlights only countdowns due before local midnight', () => {
+        const {fixture, root} = setup();
+        const task = (id: string, day: number, hour: number) => {
+            const entry = event(id);
+            entry.eventDefinition!.schedule.endDate = new Date(2026, 10, day, hour).toISOString();
+            return entry;
+        };
+        fixture.componentRef.setInput('tasks', [task('tomorrow', 27, 1), task('later', 26, 20), task('soon', 26, 13)]);
+        fixture.detectChanges();
+        const rows = [...root.querySelectorAll('.events-panel .task-row')];
+        expect(rows.map(row => row.querySelector('a')?.textContent)).toEqual(['soon', 'later', 'tomorrow']);
+        expect(rows.map(row => !!row.querySelector('.due-today'))).toEqual([true, true, false]);
+    });
     it('uses canonical resume fragments and distinguishes start, resume and completion', () => {
         const {fixture,root,data} = setup();
+        expect(root.querySelector('.story-resume small')?.textContent).toBe('Region');
+        expect(root.querySelector('.story-resume h3')?.textContent).toBe('Quest');
         expect(root.querySelector('.story-resume a')?.textContent).toContain('Resume Story');
         expect(root.querySelector('.story-resume a')?.getAttribute('href')).toContain('story-row-quest-row');
         data.summary.update(value=>({...value,games:value.games.map(item=>({...item,story:{...item.story!,started:false,completed:0}}))}));fixture.detectChanges();

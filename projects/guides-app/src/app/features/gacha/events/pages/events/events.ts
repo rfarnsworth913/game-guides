@@ -1,4 +1,4 @@
-import { eventSubtypeIcon } from '../../utils/event-subtype-icon';
+import { eventSubtypeIcon, eventTypeIcon } from '../../utils/event-subtype-icon';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { SelectComponent } from '../../../../../shared/components/select/select';
 import type { SelectConfig, SelectOption } from '../../../../../shared/components/select/select.models';
@@ -256,17 +256,7 @@ export class Events {
         const icon = this.games().find(game => game.gameId === id)?.icon;
         return icon && !this.failedImages().has('game:' + id) && (guideUrl(icon) || /^\/api\/games\/[\w-]+\/images\/[\w.-]+\.(?:webp|png|jpe?g|gif)$/i.test(icon) || /^\/?(?:icons|images|assets)\/[\w/.,% -]+$/i.test(icon)) ? icon : null;
     }
-    typeIcon(type: string): string {
-        if (['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(type)) {return 'M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2';}
-        if (type === 'temporary' || type === 'permanent' || type === 'web' || type === 'tcg' || type === 'crafting') {return this.subtypeIcon(type);}
-        if (type === 'combat') {return this.subtypeIcon('combat');}
-        if (type === 'shop') {return this.subtypeIcon('supply');}
-        if (type === 'battle-pass') {return this.subtypeIcon('challenge');}
-        if (type === 'end-game') {return 'm4 3 7 7-3 3-7-7Zm16 0-7 7 3 3 7-7ZM8 16l-5 5m13-5 5 5M3 16l5 5m8 0 5-5';}
-        if (type === 'story') {return 'M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v16';}
-        if (type === 'banner') {return 'm12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z';}
-        return 'm12 3 9 5v8l-9 5-9-5V8Zm0 0v18M3 8l9 5 9-5';
-    }
+    readonly typeIcon = eventTypeIcon;
     showSummary(filter: 'scheduled' | 'completed'): void {
         this.summaryFilter.set(filter); this.view.set('list');
         if (filter === 'completed') {this.showCompleted.set(true); this.expandGroups();}

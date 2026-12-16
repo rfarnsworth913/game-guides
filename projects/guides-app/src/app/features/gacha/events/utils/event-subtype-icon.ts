@@ -31,3 +31,15 @@ const tag = 'M3 3h9l10 10-9 9L3 12ZM8 8h.1';
 export function eventSubtypeIcon(subtype: string): string {
     return icons.get(subtype.trim().toLowerCase()) ?? tag;
 }
+
+export function eventTypeIcon(type: string): string {
+    if (['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(type)) {return 'M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2';}
+    if (type === 'temporary' || type === 'permanent' || type === 'web' || type === 'tcg' || type === 'crafting') {return eventSubtypeIcon(type);}
+    if (type === 'combat') {return eventSubtypeIcon('combat');}
+    if (type === 'shop') {return eventSubtypeIcon('supply');}
+    if (type === 'battle-pass') {return eventSubtypeIcon('challenge');}
+    if (type === 'end-game') {return 'm4 3 7 7-3 3-7-7Zm16 0-7 7 3 3 7-7ZM8 16l-5 5m13-5 5 5M3 16l5 5m8 0 5-5';}
+    if (type === 'story') {return 'M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v16';}
+    if (type === 'banner') {return 'm12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z';}
+    return 'm12 3 9 5v8l-9 5-9-5V8Zm0 0v18M3 8l9 5 9-5';
+}

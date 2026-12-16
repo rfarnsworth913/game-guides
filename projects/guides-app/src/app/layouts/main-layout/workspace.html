@@ -135,7 +135,7 @@
             @if (page() === 'content-review') {
                 @if(store.canEdit()) { @defer (on immediate) { <gg-content-review /> } @placeholder { <p role="status">Loading review...</p> } }
             } @else if (page() === 'dashboard') {
-                @defer (on immediate) { <gg-dashboard [context]="context()" (manageGame)="gameManagement = {action: 'edit', id: $event}" /> } @placeholder { <p role="status">Loading dashboard...</p> }
+                @defer (on immediate) { <gg-dashboard [class.game-overview]="!!context()" [context]="context()" (manageGame)="gameManagement = {action: 'edit', id: $event}" /> } @placeholder { <p role="status">Loading dashboard...</p> }
             } @else if (page() === 'games' || page() === 'library') {
                 @defer (on immediate) { <gg-game-library /> } @placeholder { <p role="status">Loading games...</p> }
             } @else if (page() === 'farming') {
