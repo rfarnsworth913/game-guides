@@ -46,7 +46,7 @@ export function renderDataTypes(root, files, date, previous = '') {
         '- Zero usages flag review candidates, not proof of safe deletion. Angular template-only enum access, external consumers, runtime reflection and generated code are outside this count.',
         '- Check the file review box after reviewing ownership, naming, validation and consumers. Change a declaration review cell from ☐ to ☑ when reviewed.',
         '- Regenerate with `npm run plans:generate`. File and declaration checkmarks survive regeneration; inspect changes even in previously checked files.',
-        '- Follow the data-type phases in [Application Refactoring](01-application-refactoring.md). See [current implementation status](implementation-status.md).', '',
+        '- Follow the data-type phases in [Application Refactoring](01-application-refactoring.md). See [current implementation status](full-task-list.md#implementation-evidence).', '',
         '| File | Declarations |', '| --- | ---: |',
         ...records.map(file => `| [${file.path}](#${anchor(file.path)}) | ${file.declarations.length} |`), ''];
     for (const file of records) {

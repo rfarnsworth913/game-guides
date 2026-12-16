@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-15 (America/New_York), checkout dev @ a02aab75ce8a440ad25834ed0a64badcad63e8f9. **0/60 complete**; 40 tasks in the current combined active batch.
+Generated 2026-12-15 (America/New_York), checkout dev @ aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -12,7 +12,7 @@ Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR
 
 Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
 
-See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
+See [current implementation status](full-task-list.md#implementation-evidence) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
 
 See the [data types tracker](data-types-tracker.md) for declarations in each source file.
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-15",
   "git": {
-    "sha": "a02aab75ce8a440ad25834ed0a64badcad63e8f9",
+    "sha": "aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4",
     "branch": "dev",
     "refs": [
       {
@@ -27,7 +27,7 @@
         "name": "backup/dev-before-pipeline-20261019",
         "sha": "bbba64e",
         "upstream": "origin/dev",
-        "tracking": "[behind 150]"
+        "tracking": "[behind 163]"
       },
       {
         "name": "backup/main-before-pipeline-20261019",
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "a02aab7",
+        "sha": "aa2ffe7",
         "upstream": "origin/dev",
-        "tracking": "[ahead 12]"
+        "tracking": ""
       },
       {
         "name": "main",
@@ -181,7 +181,7 @@
       },
       {
         "name": "origin/dev",
-        "sha": "2deb643",
+        "sha": "aa2ffe7",
         "upstream": "",
         "tracking": ""
       },
@@ -453,15 +453,15 @@
     "DP-EVD-009",
     "DP-EVD-010"
   ],
-  "files": 7829,
+  "files": 7903,
   "kinds": {
     "generated-or-cache": 4683,
-    "maintained": 661,
+    "maintained": 663,
     "environment-contract": 2,
-    "vcs-metadata": 905,
+    "vcs-metadata": 975,
     "database-or-backup": 197,
-    "planning-output": 34,
-    "asset-or-sidecar": 1347
+    "planning-output": 32,
+    "asset-or-sidecar": 1351
   },
   "maintainedFiles": [
     {
@@ -3731,18 +3731,23 @@
     },
     {
       "path": "tooling/planning/data-types.mjs",
-      "bytes": 8144,
-      "mtime": 1796604458373.6653
+      "bytes": 8161,
+      "mtime": 1797393992987.066
+    },
+    {
+      "path": "tooling/planning/file-reviews.mjs",
+      "bytes": 7764,
+      "mtime": 1797393229032.111
     },
     {
       "path": "tooling/planning/generate-plans.mjs",
-      "bytes": 40792,
-      "mtime": 1796778214598.4512
+      "bytes": 40821,
+      "mtime": 1797393992986.5635
     },
     {
       "path": "tooling/planning/generate-plans.test.mjs",
-      "bytes": 19383,
-      "mtime": 1796778111259.405
+      "bytes": 22366,
+      "mtime": 1797393318571.5366
     },
     {
       "path": "tooling/planning/plan-details.mjs",
@@ -3758,6 +3763,11 @@
       "path": "tooling/planning/reference-material.mjs",
       "bytes": 10282,
       "mtime": 1795976664786.896
+    },
+    {
+      "path": "tooling/planning/tracking-summary.mjs",
+      "bytes": 5538,
+      "mtime": 1797393992986.5635
     },
     {
       "path": "tooling/README.md",

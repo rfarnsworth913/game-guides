@@ -31,6 +31,8 @@ test('type tracker parses real declarations and preserves file review state',()=
     ]);
     generate(options(root));
     const trackerPath=output(root,'data-types-tracker.md');
+    const completed = text => text.match(/^- \[x\] \*\*\[.+$/gm) ?? [];
+    const before = completed(readFileSync(output(root,'full-task-list.md'),'utf8'));
     let tracker=readFileSync(trackerPath,'utf8');
     assert.match(tracker,/2 files; 5 declarations/);
     assert.match(tracker,/export type \{ Actual \}/);
@@ -38,7 +40,14 @@ test('type tracker parses real declarations and preserves file review state',()=
     assert.match(tracker,/## \[projects\/lib\/types\/example.type.ts\]/);
     tracker=tracker.replace('- [ ] Reviewed this file.', '- [x] Reviewed this file.').replace('| ☐ | Actual |', '| ☑ | Actual |');
     writeFileSync(trackerPath,tracker);
+    writeFileSync(output(root,'character-unification.md'), '- [x] Existing review\n- [ ] Remaining work\n');
     generate(options(root));
+    const full = readFileSync(output(root,'full-task-list.md'),'utf8');
+    assert.ok(full.includes('[Type files](#type-reviews) | 1 | 1 | 2 |'));
+    assert.ok(full.includes('[Declarations](#type-reviews) | 1 | 4 | 5 |'));
+    assert.ok(full.includes('[Character unification](#character-unification) | 1 | 1 | 2 |'));
+    assert.ok(full.includes('- [x] · Existing review'));
+    assert.deepEqual(completed(full), before);
     assert.match(readFileSync(trackerPath,'utf8'),/- \[x\] Reviewed this file\./);
     assert.match(readFileSync(trackerPath,'utf8'),/\| ☑ \| Actual \|/);
     assert.doesNotThrow(()=>generate({...options(root),check:true}));
@@ -101,7 +110,7 @@ test('full checklist includes every task in dependency order and preserves compl
     assert.equal(entries.find(entry=>entry[2]==='AR-T01-002')[1],'x');
     const active=JSON.parse(readFileSync(output(root,'snapshot.json'),'utf8')).active;
     assert.ok(entries.some(entry=>entry[1]===' '&&!active.includes(entry[2])));
-    assert.match(text,/Record completion and notes in the owning master/);
+    assert.match(text,/Check items here and write evidence/);
     for(const doc of documents)assert.ok(text.includes(`](${doc.file}#files-`));
     assert.doesNotThrow(()=>generate({...options(root),check:true}));
 }));
@@ -265,4 +274,44 @@ test('type-first planning has short actions and exact consumer file manifests',(
     assert.match(rows[0][2],/Individual files: 01-application-refactoring.md#files-ar-t01/);
     assert.ok(rows.slice(0,29).every(row=>row[1].startsWith('[AR-T')&&row[3]==='1'));
     for(const task of taskGraph())for(const action of actionsFor(task))assert.ok(action.split(/\s+/).length<=30,task.id+' needs shorter action bullets');
+}));
+
+test('the master updates reviews independently and carries unique source renames through regeneration',()=>sandbox(root=>{
+    const dir=join(root,'projects/lib/types');
+    mkdirSync(dir,{recursive:true});
+    const code='export type First = string;';
+    writeFileSync(join(dir,'first.type.ts'),code);
+    writeFileSync(join(root,'.editorconfig'),'root = true');
+    generate(options(root));
+    const path=output(root,'full-task-list.md');
+    const read=()=>readFileSync(path,'utf8');
+    writeFileSync(output(root,'character-unification.md'),'- [ ] **CU-01** Review sample\n');
+    generate(options(root));
+    writeFileSync(path,read().replace('- [ ] [first.type.ts]', '- [x] [first.type.ts]')
+        .replace('- [ ] First ', '- [x] First ')
+        .replace('- [ ] **[AR-T01-002]', '- [x] **[AR-T01-002]')
+        .replace('<!-- notes:AR-T01-002 -->\n_Add evidence or decisions here._','<!-- notes:AR-T01-002 -->\nConfirmed')
+        .replace('- [ ] planning-output', '- [x] planning-output')
+        .replace(/- \[ \] (.*Review sample)/,'- [x] $1'));
+    generate(options(root));
+    assert.match(readFileSync(output(root,'character-unification.md'),'utf8'),/^- \[x\]/);
+    assert.match(readFileSync(output(root,'data-types-tracker.md'),'utf8'),/\| ☑ \| First /);
+    assert.match(readFileSync(output(root,'data-types-tracker.md'),'utf8'),/\[x\] Reviewed this file/);
+    const tasks=JSON.parse(readFileSync(output(root,'progress.json'),'utf8')).tasks;
+    assert.equal(tasks['AR-T01-002'].notes,'Confirmed');
+    assert.equal(tasks['AR-T01-002'].completed,true);
+    assert.equal(tasks['AR-T01-010'].completed,false);
+    assert.ok(read().includes('- [x] planning-output'));
+    assert.ok(read().includes('- [ ] [.editorconfig]'));
+    rmSync(join(dir,'first.type.ts'));
+    writeFileSync(join(dir,'second.type.ts'),code);
+    writeFileSync(join(dir,'new.type.ts'),'export type New = number;');
+    generate(options(root));
+    assert.match(read(),/Renamed .*first.type.ts .*second.type.ts/);
+    assert.ok(read().includes('- [x] [second.type.ts]'));
+    assert.ok(read().includes('- [ ] [new.type.ts]'));
+    rmSync(join(dir,'second.type.ts'));
+    generate(options(root));
+    assert.match(read(),/Removed .*second.type.ts \(reviewed\)/);
+    generate({...options(root),check:true});
 }));

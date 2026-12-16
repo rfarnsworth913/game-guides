@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-15 (America/New_York), checkout dev @ a02aab75ce8a440ad25834ed0a64badcad63e8f9. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-15 (America/New_York), checkout dev @ aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4. **0/110 complete**; 90 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -12,7 +12,7 @@ Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR
 
 Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
 
-See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
+See [current implementation status](full-task-list.md#implementation-evidence) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
 
 See the [data types tracker](data-types-tracker.md) for declarations in each source file.
 
@@ -26,13 +26,13 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
 | 05 - Data Parsers: refactor the existing pipeline | 0/10 | [75 paths](#files-ar-par) |
 | 06 - Events Management | 0/10 | [44 paths](#files-ar-evt) |
-| 07 - Games Management | 0/10 | [24 paths](#files-ar-gam) |
+| 07 - Games Management | 0/10 | [27 paths](#files-ar-gam) |
 | 08 - Story Guides: contracts and progression | 0/10 | [26 paths](#files-ar-st1) |
 | 09 - Story Guides: templates and editors | 0/10 | [91 paths](#files-ar-st2) |
-| 10 - Remaining runtime and UI | 0/10 | [315 paths](#files-ar-oth) |
-| 11 - Remaining files, tooling and operations | 0/10 | [132 paths](#files-ar-ops) |
+| 10 - Remaining runtime and UI | 0/10 | [429 paths](#files-ar-oth) |
+| 11 - Remaining files, tooling and operations | 0/10 | [172 paths](#files-ar-ops) |
 
-Repository coverage: **7829 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **7903 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -1255,7 +1255,7 @@ _Add evidence or decisions here._
 ### 07 - Games Management
 
 <a id="files-ar-gam"></a>
-<details><summary>Individual files for AR-GAM (24)</summary>
+<details><summary>Individual files for AR-GAM (27)</summary>
 
 - [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Planned edit / compatibility check.
 - [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Planned edit / compatibility check.
@@ -1281,6 +1281,9 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/games/games.routes.ts](../../projects/middleware/src/modules/games/games.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/games/games.service.test.ts](../../projects/middleware/src/modules/games/games.service.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/games/games.service.ts](../../projects/middleware/src/modules/games/games.service.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.spec.ts) — Review with AR-GAM-010.
+- [projects/guides-app/src/app/core/state/game-navigation-preferences.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.ts) — Review with AR-GAM-010.
+- [projects/guides-app/src/app/core/state/game-navigation.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation.spec.ts) — Review with AR-GAM-010.
 
 </details>
 
@@ -1769,7 +1772,7 @@ _Add evidence or decisions here._
 ### 10 - Remaining runtime and UI
 
 <a id="files-ar-oth"></a>
-<details><summary>Individual files for AR-OTH (315)</summary>
+<details><summary>Individual files for AR-OTH (429)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -2086,6 +2089,120 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/shared/directives/select/select.ts](../../projects/guides-app/src/app/shared/directives/select/select.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.ts) — Planned edit / compatibility check.
+- [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Review with AR-OTH-010.
+- [projects/common/achievements/achievement-rewards.ts](../../projects/common/achievements/achievement-rewards.ts) — Review with AR-OTH-010.
+- [projects/common/achievements/achievements.ts](../../projects/common/achievements/achievements.ts) — Review with AR-OTH-010.
+- [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) — Review with AR-OTH-010.
+- [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Review with AR-OTH-010.
+- [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts) — Review with AR-OTH-010.
+- [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Review with AR-OTH-010.
+- [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts) — Review with AR-OTH-010.
+- [projects/common/player/player-progress.ts](../../projects/common/player/player-progress.ts) — Review with AR-OTH-010.
+- [projects/common/player/progress-activity.ts](../../projects/common/player/progress-activity.ts) — Review with AR-OTH-010.
+- [projects/common/player/teams.ts](../../projects/common/player/teams.ts) — Review with AR-OTH-010.
+- [projects/common/testing/achievement-fixture.ts](../../projects/common/testing/achievement-fixture.ts) — Review with AR-OTH-010.
+- [projects/common/testing/event-fixture.ts](../../projects/common/testing/event-fixture.ts) — Review with AR-OTH-010.
+- [projects/common/testing/story-checklist-fixture.ts](../../projects/common/testing/story-checklist-fixture.ts) — Review with AR-OTH-010.
+- [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Review with AR-OTH-010.
+- [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.config.ts](../../projects/guides-app/src/app/app.config.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.html](../../projects/guides-app/src/app/app.html) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.routes.spec.ts](../../projects/guides-app/src/app/app.routes.spec.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.routes.ts](../../projects/guides-app/src/app/app.routes.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.scss](../../projects/guides-app/src/app/app.scss) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/app.ts](../../projects/guides-app/src/app/app.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/games/registry/game-themes.ts](../../projects/guides-app/src/app/games/registry/game-themes.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/models/types/index.ts](../../projects/guides-app/src/app/models/types/index.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/models/types/theme.type.ts](../../projects/guides-app/src/app/models/types/theme.type.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/routes/features.ts](../../projects/guides-app/src/app/routes/features.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/routes/global.ts](../../projects/guides-app/src/app/routes/global.ts) — Review with AR-OTH-010.
+- [projects/guides-app/src/app/routes/index.ts](../../projects/guides-app/src/app/routes/index.ts) — Review with AR-OTH-010.
+- [projects/middleware/e2e/auth0-config.ts](../../projects/middleware/e2e/auth0-config.ts) — Review with AR-OTH-010.
+- [projects/middleware/e2e/stack-smoke.ts](../../projects/middleware/e2e/stack-smoke.ts) — Review with AR-OTH-010.
+- [projects/middleware/e2e/tsconfig.json](../../projects/middleware/e2e/tsconfig.json) — Review with AR-OTH-010.
+- [projects/middleware/README.md](../../projects/middleware/README.md) — Review with AR-OTH-010.
+- [projects/middleware/scripts/audits/story-link-sources.ts](../../projects/middleware/scripts/audits/story-link-sources.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/database.mjs](../../projects/middleware/scripts/database.mjs) — Review with AR-OTH-010.
+- [projects/middleware/scripts/migrate.ts](../../projects/middleware/scripts/migrate.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/migrations/event-schedule-audit.ts](../../projects/middleware/scripts/migrations/event-schedule-audit.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/migrations/image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) — Review with AR-OTH-010.
+- [projects/middleware/scripts/stack-smoke.mjs](../../projects/middleware/scripts/stack-smoke.mjs) — Review with AR-OTH-010.
+- [projects/middleware/scripts/start.mjs](../../projects/middleware/scripts/start.mjs) — Review with AR-OTH-010.
+- [projects/middleware/scripts/test.mjs](../../projects/middleware/scripts/test.mjs) — Review with AR-OTH-010.
+- [projects/middleware/src/app/app.ts](../../projects/middleware/src/app/app.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/app/app.types.ts](../../projects/middleware/src/app/app.types.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/app/routes.ts](../../projects/middleware/src/app/routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/app/server.ts](../../projects/middleware/src/app/server.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/config/cors.ts](../../projects/middleware/src/config/cors.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/config/environment.ts](../../projects/middleware/src/config/environment.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/auth/auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/auth/auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/auth/providers/auth0.provider.test.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/auth/providers/auth0.provider.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/database/connection.ts](../../projects/middleware/src/core/database/connection.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/errors/app-error.ts](../../projects/middleware/src/core/errors/app-error.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/errors/error-handler.ts](../../projects/middleware/src/core/errors/error-handler.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/http/rate-limit.ts](../../projects/middleware/src/core/http/rate-limit.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/http/request-body.ts](../../projects/middleware/src/core/http/request-body.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/core/http/response.ts](../../projects/middleware/src/core/http/response.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/auth/auth.routes.ts](../../projects/middleware/src/modules/auth/auth.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/character-extension.test.ts](../../projects/middleware/src/modules/characters/character-extension.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/character-rules.test.ts](../../projects/middleware/src/modules/characters/character-rules.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/character-story-migration.ts](../../projects/middleware/src/modules/characters/character-story-migration.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/character-story.test.ts](../../projects/middleware/src/modules/characters/character-story.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/characters.routes.test.ts](../../projects/middleware/src/modules/characters/characters.routes.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/characters.routes.ts](../../projects/middleware/src/modules/characters/characters.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/characters.service.ts](../../projects/middleware/src/modules/characters/characters.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/characters/characters.test.ts](../../projects/middleware/src/modules/characters/characters.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/content-review/achievement-category-review.ts](../../projects/middleware/src/modules/content-review/achievement-category-review.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/content-review/content-review.repository.ts](../../projects/middleware/src/modules/content-review/content-review.repository.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/content-review/content-review.routes.ts](../../projects/middleware/src/modules/content-review/content-review.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/content-review/content-review.test.ts](../../projects/middleware/src/modules/content-review/content-review.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/content-review/event-classification-review.ts](../../projects/middleware/src/modules/content-review/event-classification-review.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/dashboard/dashboard.routes.ts](../../projects/middleware/src/modules/dashboard/dashboard.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/character-document.ts](../../projects/middleware/src/modules/documents/character-document.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/farming/farming.test.ts](../../projects/middleware/src/modules/farming/farming.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/health/health.routes.ts](../../projects/middleware/src/modules/health/health.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/image-category-migration.test.ts](../../projects/middleware/src/modules/images/image-category-migration.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/image-category-migration.ts](../../projects/middleware/src/modules/images/image-category-migration.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.controller.ts](../../projects/middleware/src/modules/images/images.controller.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.repository.test.ts](../../projects/middleware/src/modules/images/images.repository.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.repository.ts](../../projects/middleware/src/modules/images/images.repository.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.routes.ts](../../projects/middleware/src/modules/images/images.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.schema.ts](../../projects/middleware/src/modules/images/images.schema.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/images/images.service.ts](../../projects/middleware/src/modules/images/images.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/inventory/inventory-management.test.ts](../../projects/middleware/src/modules/inventory/inventory-management.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/inventory/inventory.routes.ts](../../projects/middleware/src/modules/inventory/inventory.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/inventory/inventory.service.ts](../../projects/middleware/src/modules/inventory/inventory.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/inventory/inventory.test.ts](../../projects/middleware/src/modules/inventory/inventory.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/character-progress-document.ts](../../projects/middleware/src/modules/progress/character-progress-document.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/progress.controller.ts](../../projects/middleware/src/modules/progress/progress.controller.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/progress.repository.ts](../../projects/middleware/src/modules/progress/progress.repository.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/progress.routes.ts](../../projects/middleware/src/modules/progress/progress.routes.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/progress.service.test.ts](../../projects/middleware/src/modules/progress/progress.service.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/progress/progress.service.ts](../../projects/middleware/src/modules/progress/progress.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/teams/teams.service.ts](../../projects/middleware/src/modules/teams/teams.service.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/modules/teams/teams.test.ts](../../projects/middleware/src/modules/teams/teams.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/tests/helpers/test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/tests/integration/auth.integration.test.ts](../../projects/middleware/src/tests/integration/auth.integration.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/tests/integration/games.integration.test.ts](../../projects/middleware/src/tests/integration/games.integration.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/tests/integration/images.integration.test.ts](../../projects/middleware/src/tests/integration/images.integration.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/tsconfig.json](../../projects/middleware/tsconfig.json) — Review with AR-OTH-010.
+- [projects/middleware/tsconfig.lint.json](../../projects/middleware/tsconfig.lint.json) — Review with AR-OTH-010.
 
 </details>
 
@@ -2204,7 +2321,7 @@ _Add evidence or decisions here._
 ### 11 - Remaining files, tooling and operations
 
 <a id="files-ar-ops"></a>
-<details><summary>Individual files for AR-OPS (132)</summary>
+<details><summary>Individual files for AR-OPS (172)</summary>
 
 - [.env.example](../../.env.example) — Review contract only.
 - [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
@@ -2331,13 +2448,53 @@ _Add evidence or decisions here._
 - [tooling/planning/character-files.mjs](../../tooling/planning/character-files.mjs) — Planned edit / compatibility check.
 - [tooling/planning/current-state.json](../../tooling/planning/current-state.json) — Planned edit / compatibility check.
 - [tooling/planning/data-types.mjs](../../tooling/planning/data-types.mjs) — Planned edit / compatibility check.
+- [tooling/planning/file-reviews.mjs](../../tooling/planning/file-reviews.mjs) — Planned edit / compatibility check.
 - [tooling/planning/generate-plans.mjs](../../tooling/planning/generate-plans.mjs) — Planned edit / compatibility check.
 - [tooling/planning/generate-plans.test.mjs](../../tooling/planning/generate-plans.test.mjs) — Planned edit / compatibility check.
 - [tooling/planning/plan-details.mjs](../../tooling/planning/plan-details.mjs) — Planned edit / compatibility check.
 - [tooling/planning/reference-material.json](../../tooling/planning/reference-material.json) — Planned edit / compatibility check.
 - [tooling/planning/reference-material.mjs](../../tooling/planning/reference-material.mjs) — Planned edit / compatibility check.
+- [tooling/planning/tracking-summary.mjs](../../tooling/planning/tracking-summary.mjs) — Planned edit / compatibility check.
 - [tooling/README.md](../../tooling/README.md) — Planned edit / compatibility check.
 - [tsconfig.json](../../tsconfig.json) — Planned edit / compatibility check.
+- [.dockerignore](../../.dockerignore) — Review with AR-OPS-002.
+- [.editorconfig](../../.editorconfig) — Review with AR-OPS-002.
+- [.gitignore](../../.gitignore) — Review with AR-OPS-002.
+- [.node-version](../../.node-version) — Review with AR-OPS-002.
+- [.vscode/extensions.json](../../.vscode/extensions.json) — Review with AR-OPS-002.
+- [.vscode/launch.json](../../.vscode/launch.json) — Review with AR-OPS-002.
+- [.vscode/mcp.json](../../.vscode/mcp.json) — Review with AR-OPS-002.
+- [.vscode/tasks.json](../../.vscode/tasks.json) — Review with AR-OPS-002.
+- [CHANGLOG.md](../../CHANGLOG.md) — Review with AR-OPS-003.
+- [eslint.config.js](../../eslint.config.js) — Review with AR-OPS-002.
+- [package-lock.json](../../package-lock.json) — Review with AR-OPS-002.
+- [projects/guides-app/proxy.conf.cjs](../../projects/guides-app/proxy.conf.cjs) — Review with AR-OPS-002.
+- [projects/guides-app/public/favicon.svg](../../projects/guides-app/public/favicon.svg) — Review with AR-OPS-002.
+- [projects/guides-app/public/source-icons/game8.webp](../../projects/guides-app/public/source-icons/game8.webp) — Review with AR-OPS-002.
+- [projects/guides-app/public/source-icons/hoyolab.webp](../../projects/guides-app/public/source-icons/hoyolab.webp) — Review with AR-OPS-002.
+- [projects/guides-app/src/index.html](../../projects/guides-app/src/index.html) — Review with AR-OPS-002.
+- [projects/guides-app/src/main.ts](../../projects/guides-app/src/main.ts) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/_form-controls.scss](../../projects/guides-app/src/styles/_form-controls.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/_story-layout.scss](../../projects/guides-app/src/styles/_story-layout.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/_story-reading.scss](../../projects/guides-app/src/styles/_story-reading.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/_workspace.scss](../../projects/guides-app/src/styles/_workspace.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/components/_checkbox.scss](../../projects/guides-app/src/styles/components/_checkbox.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/components/_dropdown-control.scss](../../projects/guides-app/src/styles/components/_dropdown-control.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/components/_dropdown.scss](../../projects/guides-app/src/styles/components/_dropdown.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/components/_select.scss](../../projects/guides-app/src/styles/components/_select.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/styles.scss](../../projects/guides-app/src/styles/styles.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_dark-theme.scss](../../projects/guides-app/src/styles/themes/_dark-theme.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_game-themes.scss](../../projects/guides-app/src/styles/themes/_game-themes.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_light-theme.scss](../../projects/guides-app/src/styles/themes/_light-theme.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_story-topics.scss](../../projects/guides-app/src/styles/themes/_story-topics.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_theme-mixin.scss](../../projects/guides-app/src/styles/themes/_theme-mixin.scss) — Review with AR-OPS-002.
+- [projects/guides-app/src/styles/themes/_variables.scss](../../projects/guides-app/src/styles/themes/_variables.scss) — Review with AR-OPS-002.
+- [projects/guides-app/tsconfig.app.json](../../projects/guides-app/tsconfig.app.json) — Review with AR-OPS-002.
+- [projects/guides-app/tsconfig.lint.json](../../projects/guides-app/tsconfig.lint.json) — Review with AR-OPS-002.
+- [projects/guides-app/tsconfig.spec.json](../../projects/guides-app/tsconfig.spec.json) — Review with AR-OPS-002.
+- [projects/lib/tsconfig.lib.json](../../projects/lib/tsconfig.lib.json) — Review with AR-OPS-002.
+- [projects/lib/tsconfig.lint.json](../../projects/lib/tsconfig.lint.json) — Review with AR-OPS-002.
+- [README.md](../../README.md) — Review with AR-OPS-003.
 
 </details>
 

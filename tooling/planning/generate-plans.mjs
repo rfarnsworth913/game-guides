@@ -7,6 +7,8 @@ import { documents, sections } from './catalog.mjs';
 import { loadReferences, referenceTarget, renderMigrationMap, renderReferences } from './reference-material.mjs';
 import { actionsFor, phaseFileLists, renderFileList } from './plan-details.mjs';
 import { renderDataTypes } from './data-types.mjs';
+import { fileReviews, reviewEdits, specialistPlan } from './file-reviews.mjs';
+import { trackingSummary } from './tracking-summary.mjs';
 
 export const outputDirectory = 'docs/work-plans';
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -149,7 +151,7 @@ function renderMaster(doc, tasks, state, active, snapshot, files, date, referenc
         'This checkout and its existing branches are the accepted starting point. No branch synchronization, reset or recreation is a prerequisite. MongoDB is deployed on the NAS. The app, parsers and deployment automation are not deployed yet. See GL-BAS-003.', '',
         'Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR-LNT. Then continue with parsers, events, games and story guides. Other masters wait for the shared lint gate.', '',
         'Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.', '',
-        'See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.', '',
+        'See [current implementation status](full-task-list.md#implementation-evidence) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.', '',
         'See the [data types tracker](data-types-tracker.md) for declarations in each source file.', '',
         '## Sequence and files', '', '| Phase | Complete | Individual files |', '| --- | ---: | --- |'];
     for (const section of sections.filter(section=>section.document===doc.id)) {
@@ -189,6 +191,22 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
             edits.set(id,edit);
         }
     }
+    const readPlan = name => existsSync(join(output, name)) ? readFileSync(join(output, name), 'utf8') : '';
+    const master = readPlan('full-task-list.md');
+    const checks = reviewEdits(master);
+    if (master.includes('<!-- editable-master -->')) {
+        for (const [id, change] of masterEdits(master)) {
+            const base = state.tasks[id];
+            if (!base) continue;
+            const merged = edits.get(id) ?? { completed: base.completed, notes: base.notes };
+            for (const field of ['completed', 'notes']) {
+                if (change[field] === base[field]) continue;
+                if (merged[field] !== base[field] && merged[field] !== change[field]) throw new Error('Conflicting edits for ' + id);
+                merged[field] = change[field];
+            }
+            edits.set(id, merged);
+        }
+    }
     for(const id of [...complete,...reopen]) if(!known.has(id)) throw new Error(`Unknown task ID ${id}.`);
     for(const task of tasks) {
         const previous=state.tasks[task.id];
@@ -207,7 +225,7 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     const outputs = new Map();
     const snapshot=gitSnapshot(root);
     const files=inventory(root);
-    const expected=['README.md','progress.json','full-task-list.md','active-250.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','retired-tasks.md','documentation-migration.md','file-modification-plan.json','planning-policy.md','data-types-tracker.md','implementation-status.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
+    const expected=['file-reviews.json','README.md','progress.json','full-task-list.md','active-250-todoist.csv','file-coverage.csv','coverage-summary.md','snapshot.json','documentation-migration.md','file-modification-plan.json','planning-policy.md','data-types-tracker.md',...documents.map(doc=>doc.file),...references.sources.filter(source=>source.path.endsWith('.csv')).map(source=>'reference-data/'+source.path.split('/').at(-1))];
     for(const name of expected) {
         const path=`${outputDirectory}/${name}`;
         if(!files.some(file=>file.path===path)) files.push({path,bytes:0,mtime:0,...classify(path),symlink:false});
@@ -224,36 +242,51 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
     state.followups=[...followups.values()].sort((a,b)=>a.path.localeCompare(b.path));
     const counts={};for(const file of files)counts[file.kind]=(counts[file.kind]??0)+1;
     const fileLists=phaseFileLists(root,sections,files,references);
+    const review = fileReviews(root, files, fileLists, readJson(join(output,'file-reviews.json'), null), readPlan('data-types-tracker.md'), checks, date);
+    outputs.set('file-reviews.json', json(review.ledger));
     outputs.set('file-modification-plan.json',json({schemaVersion:1,phases:fileLists,tasks:Object.fromEntries(tasks.map(task=>[task.id,{phase:task.section,files:fileLists[task.section].map(item=>item.path)}]))}));
     outputs.set('planning-policy.md',renderPolicy(snapshot,date));
     for(const doc of documents) outputs.set(doc.file,renderMaster(doc,tasks,state,active,snapshot,files,date,references,fileLists));
     outputs.set('documentation-migration.md',renderMigrationMap(references,root));
     for(const source of references.sources.filter(source=>source.path.endsWith('.csv'))) outputs.set('reference-data/'+source.path.split('/').at(-1),source.content);
     outputs.set('progress.json',json(state));
+
+    const tracker = renderDataTypes(root, files, date, review.synced);
+    const current = JSON.parse(readFileSync(new URL('./current-state.json', import.meta.url), 'utf8'));
+    const seenSections = new Set();
     outputs.set('full-task-list.md', [
-        '# Full task checklist', '',
+        '# Full task checklist', '', '<!-- editable-master -->', '',
         `Generated ${date}. **${tasks.length} tasks; ${tasks.filter(task => state.tasks[task.id].completed).length} completed; ${tasks.filter(task => !state.tasks[task.id].completed).length} unfinished.**`, '',
         ...(state.planningReset ? [`Planning baseline reset ${state.planningReset.date}: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](${state.planningReset.archive}). Existing implementation is reference material, not proof that a task is complete.`, ''] : []),
-        'This is a generated view of all four masters in dependency order. Record completion and notes in the owning master, then regenerate. The Todoist batch remains capped at 250 unfinished tasks.', '',
+        ...trackingSummary(tasks, state, documents, tracker, current, review, path => {
+            const text = readPlan(path);
+            const { rows, updated } = specialistPlan(path, text, checks);
+            if (text !== updated) outputs.set(path, updated);
+            return rows;
+        }),
         ...tasks.flatMap((task, index) => {
             const record = state.tasks[task.id];
             const master = documents.find(doc => doc.id === task.document).file;
+            const first = !seenSections.has(task.section);
+            seenSections.add(task.section);
             return [
+                ...(first ? [`### ${task.section}`, '', task.phase, '', '[Contents](#contents) ? [Phase index](#phase-progress) ? [File reviews](#file-reviews)', ''] : []),
+                '<a id="task-' + task.id.toLowerCase() + '"></a>',
                 `- [${record.completed ? 'x' : ' '}] **[${task.id}] ${task.title}**`,
                 `  - Sequence: ${index + 1}. Priority: p${task.priority}.`,
                 `  - After: ${task.after.join(', ') || 'Start here'}.`,
                 `  - Master and individual files: [${task.phase}](${master}#files-${task.section.toLowerCase()}).`,
                 ...actionsFor(task).map(action => `  - ${action}`),
-                ...(record.completed ? [`  - Completion recorded: ${record.completedAt}. See the master for evidence.`] : []), '',
+                ...(record.completed ? [`  - Completion recorded: ${record.completedAt}. See the master for evidence.`] : []),
+                '<!-- notes:' + task.id + ' -->', record.notes || '_Add evidence or decisions here._', '<!-- /notes:' + task.id + ' -->', '',
             ];
         }),
+        '## Active queue', '', '[Contents](#contents) | [Todoist CSV](active-250-todoist.csv)', '',
+        'The batch contains up to 250 unfinished tasks in dependency order. Follow a task for its dependencies, files and notes.', '',
+        ...activeTasks.map((task, index) => `${index + 1}. [${task.id}](#task-${task.id.toLowerCase()}) ${task.title}`), '',
+        '## Retired task history', '', '[Contents](#contents)', '',
+        ...(retired.length ? retired.map(id => `- **${id}** (${state.tasks[id].completed ? 'completed' : 'open'}) - ${state.tasks[id].notes || 'No additional notes.'}`) : ['No retired task IDs.']), '',
     ].join('\n'));
-    outputs.set('active-250.md',[
-        '# Combined active work queue','',`Generated ${date}. **${activeTasks.length} unfinished tasks**, capped at 250. This is one combined batch from all four masters, not 250 per document.`,
-        '', 'Read in queue order. After/dependency IDs are instructions, not enforced Todoist dependencies. Complete/check evidence in the owning master, then regenerate. This file is a generated view; edits here are not a source of completion state.', '',
-        '| Queue | Task | Master | After | Individual files |','| ---: | --- | --- | --- | --- |',
-        ...activeTasks.map((task,index)=>`| ${index+1} | [${task.id}] ${task.title} | [${task.document}](${documents.find(doc=>doc.id===task.document).file}) | ${task.after.join(', ') || 'Start here'} | [${fileLists[task.section].length} paths](${documents.find(doc=>doc.id===task.document).file}#files-${task.section.toLowerCase()}) |`), '',
-        `${tasks.filter(task=>!state.tasks[task.id].completed).length-activeTasks.length} unfinished master tasks remain outside this batch. No filler tasks are generated if fewer than 250 remain.`,''].join('\n'));
     // One ordered section avoids regrouping tasks by document and breaking dependency order.
     outputs.set('active-250-todoist.csv',csv([
         ['TYPE','CONTENT','DESCRIPTION','PRIORITY','INDENT','AUTHOR','RESPONSIBLE','DATE','DATE_LANG','TIMEZONE','DURATION','DURATION_UNIT'],
@@ -261,9 +294,10 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
         ...activeTasks.map((task,index)=>csvTask(task,index+1)),
     ]));
     outputs.set('file-coverage.csv',csv([
-        ['PATH','KIND','REVIEW_OWNER','OWNER_COMPLETE','REVIEW_STATUS','SYMLINK'],
+        ['PATH','KIND','REVIEW_OWNER','OWNER_COMPLETE','REVIEW_STATUS','SYMLINK','FILE_REVIEW'],
         ...files.map(file=>[file.path,file.kind,file.owner,state.tasks[file.owner].completed?'yes':'no',
-            followups.has(file.path)?'changed-since-completed-owner; follow-up required':state.tasks[file.owner].completed?'owner-complete; verify recorded evidence':'assigned; review pending',file.symlink?'yes':'no']),
+            followups.has(file.path)?'changed-since-completed-owner; follow-up required':state.tasks[file.owner].completed?'owner-complete; verify recorded evidence':'assigned; review pending',file.symlink?'yes':'no',
+            review.ledger.files[file.path] ? (review.ledger.files[file.path].done ? 'reviewed' : 'open') : 'lifecycle']),
     ]));
     const roots={};for(const file of files){const key=file.path.startsWith('projects/')?file.path.split('/').slice(0,2).join('/'):file.path.split('/')[0];roots[key]=(roots[key]??0)+1;}
     outputs.set('coverage-summary.md',[
@@ -275,20 +309,11 @@ export function generate({root=resolve(fileURLToPath(new URL('../..',import.meta
         '', '## Changes under completed review owners','',
         ...(state.followups.length?state.followups.map(file=>`- [ ] Reopen ${file.owner} or add a new stable-ID task for changed/new file: ${file.path}.`):['No maintained-file changes under completed review owners were detected against the preceding generated snapshot.']),
         '', 'This comparison uses size/mtime, not semantic hashes. For final acceptance use Git diffs and actual review; generated output changes are not treated as code changes. Follow-ups survive regeneration until the review owner is explicitly reopened. Record the follow-up decision in its notes before reopening.',''].join('\n'));
-    outputs.set('retired-tasks.md',['# Retired task history','', 'Tasks removed from the catalog retain their progress/evidence here. Never reuse their IDs for different work.','',
-        ...(retired.length?retired.map(id=>`- [${state.tasks[id].completed?'x':' '}] **[${id}]** ${state.tasks[id].notes || 'No additional notes.'}`):['No retired task IDs.']),''].join('\n'));
     outputs.set('snapshot.json',json({schemaVersion:1,date,git:snapshot,taskCount:tasks.length,completed:tasks.filter(task=>state.tasks[task.id].completed).length,active:activeTasks.map(task=>task.id),
         files:files.length,kinds:counts,maintainedFiles:files.filter(file=>file.kind==='maintained').map(({path,bytes,mtime})=>({path,bytes,mtime})),
         changedUnderCompleted:state.followups}));
     outputs.set('README.md',renderReadme(tasks,state,activeTasks,files,date,references));
-    const trackerPath = join(output, 'data-types-tracker.md');
-    outputs.set('data-types-tracker.md', renderDataTypes(root, files, date, existsSync(trackerPath) ? readFileSync(trackerPath, 'utf8') : ''));
-    const current = JSON.parse(readFileSync(new URL('./current-state.json', import.meta.url), 'utf8'));
-    outputs.set('implementation-status.md', ['# Current implementation status', '', `Source review: ${current.reviewedAt}. Plan generated: ${date} (America/New_York).`, '',
-        'This is evidence of implemented work, not blanket completion of the remaining refactor. Task IDs, recorded completions and notes remain authoritative.', '',
-        ...[['Completed changes', current.completed], ['Verification evidence', current.verification], ['Next steps and retained compatibility', current.remaining]]
-            .flatMap(([title, items]) => [`## ${title}`, '', ...items.map(item => `- ${item}`), '']),
-        'Maintain tooling/planning/current-state.json and regenerate with `npm run plans:generate`. No migration, parser run, branch change or deployment is executed by this report.', ''].join('\n'));
+    outputs.set('data-types-tracker.md', tracker);
     if(check) {
         const stale=[...outputs].filter(([name,text])=>!existsSync(join(output,name)) || readFileSync(join(output,name),'utf8').replaceAll('\r\n','\n')!==text.replaceAll('\r\n','\n')).map(([name])=>name);
         if(stale.length) throw new Error(`Regenerate working plans; stale outputs: ${stale.join(', ')}`);
@@ -358,6 +383,8 @@ function renderPolicy(snapshot,date) {
 function renderReadme(tasks,state,active,files,date,references) {
     return `# Game Guides working plans
 
+Start with the [unified refactoring tracker](full-task-list.md) for progress, next tasks, type reviews and specialist plans.
+
 Updated ${date} (America/New_York).
 
 ${state.planningReset ? `Planning baseline reset ${state.planningReset.date}. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](${state.planningReset.archive}). Existing implementation facts remain documented; they do not automatically complete tasks.\n` : ''}
@@ -384,7 +411,7 @@ ${documents.map(doc=>`| [${doc.title}](${doc.file}) | ${tasks.filter(task=>task.
 
 ## Individual files
 
-- [Current implementation status](implementation-status.md) records recent schema work, validation evidence and remaining gaps.
+- [Current implementation status](full-task-list.md#implementation-evidence) records recent schema work, validation evidence and remaining gaps.
 - [Data types tracker](data-types-tracker.md) lists each declaration file and its type aliases, interfaces and enums. File checkmarks survive regeneration.
 - Expand the file list at the start of each phase.
 - Each task links to that list.
@@ -397,13 +424,13 @@ ${documents.map(doc=>`| [${doc.title}](${doc.file}) | ${tasks.filter(task=>task.
 
 ## Track completed work
 
-1. Check a task in its master using \`- [x]\`.
+1. Check a task in [the master checklist](full-task-list.md) using \`- [x]\`.
 2. Add evidence inside that task's \`<!-- notes:ID -->\` markers.
 3. Keep task IDs and markers intact.
 4. Run \`npm run plans:generate\`.
 5. Review the generated diff.
 
-Regeneration preserves completion, notes and retired IDs. Current master checkboxes take precedence over the [progress ledger](progress.json). Missing masters retain their ledger state. [Retired task history](retired-tasks.md) preserves removed IDs.
+Regeneration preserves completion, notes and retired IDs. The full checklist accepts task checkboxes, marked notes, file, declaration, lifecycle and specialist checks. Linked plan edits also sync against the [progress ledger](progress.json). Keep review markers intact. Missing masters retain their ledger state. [Retired task history](full-task-list.md#retired-task-history) preserves removed IDs.
 
 Use these commands for manual Todoist updates:
 
@@ -427,11 +454,11 @@ Repeat flags for multiple IDs. Definition changes under completed tasks are flag
 ## Todoist import and manual synchronization
 
 - Upload [active-250-todoist.csv](active-250-todoist.csv) into an empty project.
-- Use [active-250.md](active-250.md) to inspect execution order and file-list links.
+- Use [Active queue](full-task-list.md#active-queue) to inspect execution order and file-list links.
 - Use [full-task-list.md](full-task-list.md) for the complete checklist, including completed tasks and work outside the active batch.
 - The batch contains at most 250 unfinished tasks across all four masters.
 - Dependencies are descriptive. Todoist does not enforce them through this CSV.
-- Copy completed IDs and evidence back to the masters before regeneration.
+- Copy completed IDs and evidence back to the full checklist before regeneration.
 - Standard Todoist CSV export omits completed tasks. Missing rows do not prove completion.
 - Re-importing creates tasks; it does not update existing ones.
 - Use a fresh project per batch, or manually add only new IDs.
