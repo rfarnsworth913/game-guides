@@ -1,3 +1,4 @@
+import { eventSubtypeIcon } from '../../utils/event-subtype-icon';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { SelectComponent } from '../../../../../shared/components/select/select';
 import type { SelectConfig, SelectOption } from '../../../../../shared/components/select/select.models';
@@ -28,6 +29,7 @@ const EVENT_GROUPS_KEY = 'gg-events-groups-v1';
     host: { '(document:click)': 'closeGroups($event)' },
 })
 export class Events {
+    readonly subtypeIcon = eventSubtypeIcon;
     private readonly route = inject(ActivatedRoute, { optional: true });
     readonly game = input('');
     readonly selectedGame = signal('');
@@ -42,6 +44,8 @@ export class Events {
     readonly period = signal<EventDateRange>('all');
     readonly periodBounds = computed(() => eventRange(this.period(), new Date(this.now())));
     readonly search = signal('');
+    readonly showRowIcons = signal(true);
+    readonly showEventTypes = signal(true);
     readonly showCompleted = signal(true);
     readonly showExpired = signal(false);
     readonly now = signal(Date.now());
@@ -87,7 +91,7 @@ export class Events {
     readonly groupSelectConfig: SelectConfig = { multiple: true, searchable: true, selectAll: true, clearable: true, groupSelection: true, selectionLabel: 'event types', searchPlaceholder: 'Search event types...' };
     readonly groupOptions = computed<SelectOption<string>[]>(() => this.types().map(type => ({
         value: type, label: eventTypeLabel(type), icon: { path: this.typeIcon(type) },
-        group: ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(type) ? 'Recurring' : ['permanent', 'end-game', 'story'].includes(type) ? 'Permanent' : 'Limited-time',
+        group: ['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(type) ? 'Recurring' : ['permanent', 'end-game', 'story'].includes(type) ? 'Permanent' : 'Limited-time',
     })).sort((a, b) => a.group!.localeCompare(b.group!) || a.label.localeCompare(b.label)));
     readonly groupSelection = computed(() => this.selectedGroups().length ? this.selectedGroups().filter(group => group !== '__none__') : this.types());
     setGroupSelection(value: string[] | string | null): void {
@@ -246,14 +250,18 @@ export class Events {
     deadlineTime(entry: Entry): number {return (eventStatus(entry, this.now()) === 'Upcoming' ? eventDate(entry.eventDefinition?.schedule.startDate, false) : eventDate(entry.eventDefinition?.schedule.endDate, true))?.getTime() ?? Infinity;}
     deadlineLabel(entry: Entry): string {
         const label = this.availability(entry);
-        return ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(eventType(entry)) ? label.replace('Ends in', 'Resets in') : label;
+        return ['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(eventType(entry)) ? label.replace('Ends in', 'Resets in') : label;
     }
     gameIcon(id: string): string | null {
         const icon = this.games().find(game => game.gameId === id)?.icon;
-        return icon && !this.failedImages().has('game:' + id) && (guideUrl(icon) || /^\/?(?:icons|images|assets)\/[\w/.,% -]+$/i.test(icon)) ? icon : null;
+        return icon && !this.failedImages().has('game:' + id) && (guideUrl(icon) || /^\/api\/games\/[\w-]+\/images\/[\w.-]+\.(?:webp|png|jpe?g|gif)$/i.test(icon) || /^\/?(?:icons|images|assets)\/[\w/.,% -]+$/i.test(icon)) ? icon : null;
     }
     typeIcon(type: string): string {
-        if (['daily', 'weekly', 'weekly-linked', 'monthly'].includes(type)) {return 'M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2';}
+        if (['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(type)) {return 'M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2';}
+        if (type === 'temporary' || type === 'permanent' || type === 'web' || type === 'tcg' || type === 'crafting') {return this.subtypeIcon(type);}
+        if (type === 'combat') {return this.subtypeIcon('combat');}
+        if (type === 'shop') {return this.subtypeIcon('supply');}
+        if (type === 'battle-pass') {return this.subtypeIcon('challenge');}
         if (type === 'end-game') {return 'm4 3 7 7-3 3-7-7Zm16 0-7 7 3 3 7-7ZM8 16l-5 5m13-5 5 5M3 16l5 5m8 0 5-5';}
         if (type === 'story') {return 'M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v16';}
         if (type === 'banner') {return 'm12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z';}
@@ -272,7 +280,8 @@ export class Events {
     gameColor(id: string): string {return this.games().find(game => game.gameId === id)?.color || 'var(--muted)';}
     tooltip(entry: Entry): string {
         const progress = this.progress(entry);
-        return [entry.name, this.gameName(entry.game), this.plannedDate(entry) ? 'Suggested: ' + this.plannedDateLabel(entry) : 'Dates: ' + this.dateRange(entry),
+        const subtype = entry.eventDefinition?.classification.subType?.trim();
+        return [entry.name, ...(subtype ? [subtype] : []), this.gameName(entry.game), this.plannedDate(entry) ? 'Suggested: ' + this.plannedDateLabel(entry) : 'Dates: ' + this.dateRange(entry),
             'Deadline: ' + (entry.eventDefinition?.schedule.endDate || 'Not specified'), progress.total ? `${progress.completed} / ${progress.total} required objectives` : entry.completed ? 'Completed' : 'Incomplete',
             ...(progress.optionalTotal ? [`${progress.optionalCompleted} / ${progress.optionalTotal} optional objectives`] : [])].join('\n');
     }

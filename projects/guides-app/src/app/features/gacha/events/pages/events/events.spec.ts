@@ -258,6 +258,41 @@ describe('Event tracking', () => {
         actions.querySelector<HTMLButtonElement>('button')!.click(); expect(edit).toHaveBeenCalledWith(expect.objectContaining({ id: event.id }));
         expect(actions.open).toBe(false);
     });
+    it('uses game artwork in groups and rows and falls back to initials on error', () => {
+        const { fixture, store, root } = setup();
+        const icon = '/api/games/genshin/images/test.webp';
+        store.games.update(games => games.map(game => ({ ...game, icon })));
+        fixture.detectChanges();
+        expect(root.querySelector('.event-group-icon img')?.getAttribute('src')).toBe(icon);
+        const image = root.querySelector('.event-row .event-game-badge img');
+        expect(image?.getAttribute('src')).toBe(icon);
+        image!.dispatchEvent(new Event('error'));
+        fixture.detectChanges();
+        expect(root.querySelector('.event-row .event-game-badge')?.textContent.trim()).toBe('GI');
+    });
+
+    it('shows a subtype in list and calendar views and skips blank values', () => {
+        const { fixture, store, root } = setup();
+        const entries = structuredClone(store.entries());
+        entries[0].eventDefinition!.classification.subType = 'Fun & Games';
+        entries[1].eventDefinition!.classification.subType = '   ';
+        store.entries.set(entries);
+        fixture.detectChanges();
+        expect(root.querySelectorAll('.event-row .event-subtype')).toHaveLength(1);
+        const badge = root.querySelector('.event-timing .event-subtype')!;
+        expect(root.querySelector('.event-meta .event-kind svg')).toBeTruthy();
+        fixture.componentInstance.showRowIcons.set(false);
+        fixture.detectChanges();
+        expect(root.querySelector('.event-row .event-game-badge')).toBeNull();
+        expect(badge.textContent.trim()).toBe('Fun & Games');
+        const icon = badge.querySelector('svg path')?.getAttribute('d');
+        expect(icon).toBeTruthy();
+        expect(icon).not.toBe(fixture.componentInstance.subtypeIcon('Challenge'));
+        fixture.componentInstance.month.set(new Date(2026, 9, 1));
+        fixture.componentInstance.view.set('calendar');
+        fixture.detectChanges();
+        expect(root.querySelector('.calendar-event .event-subtype path')?.getAttribute('d')).toBe(icon);
+    });
     it('shows scoped database events, opens their links and persists completion separately', async () => {
         const { fixture, store, root } = setup();
         expect(root.querySelectorAll('.event-row')).toHaveLength(2);

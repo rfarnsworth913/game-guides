@@ -86,7 +86,7 @@
                             <div class="calendar-event" [class.is-completed]="entry.completed" [class.is-pinned]="!!manualPins()[eventKey(entry)]" [style.--event-game-color]="gameColor(entry.game)" [title]="tooltip(entry)">
                                 <input ggCheckbox type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" />
                                 <span class="event-game-badge" [title]="gameName(entry.game)" [attr.aria-label]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>
-                                <a [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-describedby]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ entry.name }}</a>
+                                <a [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-describedby]="'event-tooltip-' + eventKey(entry) + '-' + day.key"><span class="calendar-event-name">{{ entry.name }}</span>@if (entry.eventDefinition?.classification?.subType?.trim(); as subtype) { <ng-container *ngTemplateOutlet="subtypeBadge; context: { $implicit: subtype }" /> }</a>
                                 <span role="tooltip" class="event-focus-tooltip" [id]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ tooltip(entry) }}</span>
                                 @if (timing(entry).urgent && !entry.completed) { <span class="event-deadline-warning" [attr.aria-label]="timing(entry).label">!</span> }
                                 @if (manualPins()[eventKey(entry)]) { <span class="event-pinned-mark" aria-label="Manually scheduled">&#9670;</span> }
@@ -110,11 +110,16 @@
                         <button type="button" [attr.aria-pressed]="period() === 'all'" (click)="selectPeriod('all')">Full plan</button>
                     }
                 </div>
+                <div class="event-list-planning event-display-options">
+                    <label><input ggCheckbox type="checkbox" [(ngModel)]="showRowIcons" />Row game icons</label>
+                    <label><input ggCheckbox type="checkbox" [(ngModel)]="showEventTypes" />Event types</label>
+                    <label><input ggCheckbox type="checkbox" [ngModel]="!showCompleted()" (ngModelChange)="showCompleted.set(!$event)" />Hide completed</label>
+                </div>
             <div class="event-groups" aria-label="Events">@for (group of listGroups(); track group.id) {
-                <details class="event-list-group" [attr.data-group]="group.id" [open]="!collapsedGroups().includes(group.id)" (toggle)="setGroupOpen(group.id, $event)">
+                <details class="event-list-group" [style.--event-game-color]="gameColor(group.id)" [attr.data-group]="group.id" [open]="!collapsedGroups().includes(group.id)" (toggle)="setGroupOpen(group.id, $event)">
                     <summary>
                         <span class="event-group-icon" [style.--event-game-color]="gameColor(group.id)">@if (gameIcon(group.id); as icon) {<img [src]="icon" alt="" (error)="imageFailed('game:' + group.id)" />} @else { {{ gameShort(group.id) }} }</span>
-                        <h2>{{ group.title }}</h2><span class="event-group-count">{{ group.entries.length }} {{ group.entries.length === 1 ? 'item' : 'items' }}</span>
+                        <h2>{{ group.title }}</h2>
                         <span class="event-group-completed">{{ group.completed }} / {{ group.entries.length }} <span>Completed</span></span>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                     </summary>
@@ -141,13 +146,46 @@
     }
 </section>
 
+<ng-template #subtypeBadge let-subtype>
+    <span class="event-subtype">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="subtypeIcon(subtype)" /></svg>
+        <span>{{ subtype }}</span>
+    </span>
+</ng-template>
 <ng-template #eventRow let-entry let-schedule="schedule">
-    <article class="event-row" role="listitem" [class.has-scheduling]="balanceEnabled() && schedule" [class.is-completed]="entry.completed" [style.--event-game-color]="gameColor(entry.game)" [title]="tooltip(entry)">
+    <article class="event-row" [class.no-row-icon]="!showRowIcons()" role="listitem" [class.has-scheduling]="balanceEnabled() && schedule" [class.is-completed]="entry.completed" [style.--event-game-color]="gameColor(entry.game)" [title]="tooltip(entry)">
         <label class="event-completion"><input ggCheckbox type="checkbox" [checked]="entry.completed" [indeterminate]="progress(entry).completed > 0 && !entry.completed" [disabled]="busy()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" /></label>
-        <span class="event-game-badge" [title]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>
-        <a class="event-body" [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-description]="tooltip(entry)" [title]="entry.name"><span class="event-title"><strong>{{ entry.name }}</strong>@if (balanceEnabled() && plannedDate(entry)) {<small class="event-suggested">{{ manualPins()[eventKey(entry)] ? 'Pinned:' : 'Scheduled:' }} {{ plannedDateLabel(entry) }}</small>}</span></a>
+        @if (showRowIcons()) {
+            <span class="event-game-badge" [title]="gameName(entry.game)">
+                @if (gameIcon(entry.game); as icon) {
+                    <img [src]="icon" [alt]="gameName(entry.game)" (error)="imageFailed('game:' + entry.game)" />
+                } @else {<ng-container>{{ gameShort(entry.game) }}</ng-container>}
+            </span>
+        }
+        <a class="event-body" [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-description]="tooltip(entry)" [title]="entry.name">
+            <span class="event-title">
+                <strong>{{ entry.name }}</strong>
+                @let scheduled = balanceEnabled() && plannedDate(entry);
+                @if (showEventTypes() || scheduled) {
+                    <small class="event-meta">
+                        @if (showEventTypes()) {
+                            <span class="event-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="typeIcon(eventType(entry))" /></svg>{{ typeLabel(eventType(entry)) }}</span>
+                        }
+                        @if (scheduled) {
+                            @if (showEventTypes()) { <span aria-hidden="true">&middot;</span> }
+                            <span class="event-suggested">@if (manualPins()[eventKey(entry)]) {Pinned: }{{ plannedDateLabel(entry) }}</span>
+                        }
+                    </small>
+                }
+            </span>
+        </a>
         <span class="event-objectives">@if (progress(entry).total) {<span>{{ progress(entry).completed }} / {{ progress(entry).total }}</span><span class="event-objective-track" role="progressbar" [attr.aria-label]="entry.name + ' objectives'" [attr.aria-valuenow]="progress(entry).completed" [attr.aria-valuemax]="progress(entry).total" aria-valuemin="0"><span [style.width.%]="progress(entry).completed / progress(entry).total * 100"></span></span>}</span>
-        <span class="event-deadline" [class.urgent]="timing(entry).urgent && !entry.completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg><span>{{ deadlineLabel(entry) }}</span></span>
+        <span class="event-timing">
+            <span class="event-deadline" [class.urgent]="timing(entry).urgent && !entry.completed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg><span>{{ deadlineLabel(entry) }}</span></span>
+            @if (showEventTypes() && entry.eventDefinition?.classification?.subType?.trim(); as subtype) {
+                <ng-container *ngTemplateOutlet="subtypeBadge; context: { $implicit: subtype }" />
+            }
+        </span>
         @if (balanceEnabled() && schedule) {
             <details #scheduler class="event-schedule-actions" (keydown.escape)="scheduler.open = false; scheduleSummary.focus(); $event.stopPropagation()">
                 <summary #scheduleSummary [attr.aria-label]="'Schedule ' + entry.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 2v6m8-6v6M4 11h16m-8 3v5m-3-2h6"/></svg></summary>
