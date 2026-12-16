@@ -1,6 +1,6 @@
 # Full task checklist
 
-Generated 2026-12-09. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-15. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -125,7 +125,9 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-T01-010, AR-T02-004.
   - Master and individual files: [02 - Data Types: shared content and account contracts](01-application-refactoring.md#files-ar-t02).
   - Separate shared character definitions from personal builds.
-  - Define artwork, skills and attribute contracts.
+  - Review artwork, skills, ranks and experience costs against the shared character rules.
+  - Round-trip incomplete imports through unrelated saves.
+  - Preserve metadata, artwork, role IDs and review flags when rarity is unknown.
   - Preserve story and planner character references.
 
 - [ ] **[AR-T02-006] Normalize event definition and occurrence contracts**
@@ -643,6 +645,9 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-T03-010, AR-LNT-010, AR-PAR-005.
   - Master and individual files: [05 - Data Parsers: refactor the existing pipeline](01-application-refactoring.md#files-ar-par).
   - A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
+  - Verify one Endfield Daily Activities and Weekly Routine per reset.
+  - Check the FGO weekly mission link.
+  - Confirm four weekly tasks and alternating Expansion Drills and Extreme Peak resets for Girls Frontline 2.
 
 - [ ] **[AR-PAR-007] Protect catalog and personal data during imports**
   - Sequence: 87. Priority: p1.
@@ -829,6 +834,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - Document current 23:59 date-only display behavior.
   - Test DST, server offsets and inclusive boundaries.
   - Renaming EventSchedule must preserve serialized metadata.
+  - Test biweekly anchors, reset boundaries and schedule audits against parser output.
 
 - [ ] **[AR-EVT-003] Unify event classification and source normalization**
   - Sequence: 113. Priority: p2.
@@ -844,6 +850,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-003.
   - Master and individual files: [06 - Events Management](01-application-refactoring.md#files-ar-evt).
   - Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
+  - Check seven-day lead times against short windows, daily limits and manual assignments.
 
 - [ ] **[AR-EVT-005] Stabilize completion updates and conflict recovery**
   - Sequence: 115. Priority: p2.
@@ -863,6 +870,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-006.
   - Master and individual files: [06 - Events Management](01-application-refactoring.md#files-ar-evt).
   - Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
+  - Verify game artwork fallbacks, subtype icons, countdown alignment and display toggles in both themes.
 
 - [ ] **[AR-EVT-008] Harden event reconciliation migrations**
   - Sequence: 118. Priority: p1.
@@ -1024,6 +1032,8 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-GAM-010, AR-LNT-010.
   - Master and individual files: [08 - Story Guides: contracts and progression](01-application-refactoring.md#files-ar-st1).
   - Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
+  - Validate parentRowId within one group.
+  - Reject missing parents, nested grandchildren and grids below child quests.
 
 - [ ] **[AR-ST1-002] Consolidate template-to-domain adapters**
   - Sequence: 142. Priority: p2.
@@ -1036,6 +1046,8 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-002.
   - Master and individual files: [08 - Story Guides: contracts and progression](01-application-refactoring.md#files-ar-st1).
   - Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
+  - Count child quests once.
+  - Test grid inclusion settings, route assignment and preserved completion after parent removal.
 
 - [ ] **[AR-ST1-004] Make requirements lookup use canonical references**
   - Sequence: 144. Priority: p2.
@@ -1043,6 +1055,8 @@ This is a generated view of all four masters in dependency order. Record complet
   - Master and individual files: [08 - Story Guides: contracts and progression](01-application-refactoring.md#files-ar-st1).
   - Main quest/group headers and individual quests are searchable by title.
   - unresolved IDs preserve readable fallback text.
+  - Review chainRequirements and older quest references.
+  - Suppress duplicate prerequisites while retaining unique links and notes.
 
 - [ ] **[AR-ST1-005] Specify branching route rules and reversibility**
   - Sequence: 145. Priority: p2.
@@ -1087,12 +1101,16 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-ST1-010, AR-LNT-010.
   - Master and individual files: [09 - Story Guides: templates and editors](01-application-refactoring.md#files-ar-st2).
   - Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
+  - Test isolated requirement drafts, linked descriptions, keyboard ordering and cancellation.
+  - Block parent saves during unfinished edits.
 
 - [ ] **[AR-ST2-002] Share content row and header presentation consistently**
   - Sequence: 152. Priority: p2.
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-001.
   - Master and individual files: [09 - Story Guides: templates and editors](01-application-refactoring.md#files-ar-st2).
   - Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
+  - Check the shared quest editor, child quest controls and Checklist Grid menu.
+  - Verify parent moves keep children together and deletion retains independent rows.
 
 - [ ] **[AR-ST2-003] Keep shared selector configuration centralized**
   - Sequence: 153. Priority: p2.
@@ -1100,6 +1118,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - Master and individual files: [09 - Story Guides: templates and editors](01-application-refactoring.md#files-ar-st2).
   - Image and dropdown presets replace local variants.
   - pending uploads survive panel switches and failed saves.
+  - Verify embedded banner legends, group icon previews, sidebar defaults and reference URL actions.
 
 - [ ] **[AR-ST2-004] Make navigation reflect page order and hash links**
   - Sequence: 154. Priority: p2.
@@ -1130,6 +1149,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-007.
   - Master and individual files: [09 - Story Guides: templates and editors](01-application-refactoring.md#files-ar-st2).
   - Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
+  - Review Group Settings switches, expandable requirement rows and nested editors at mobile widths.
 
 - [ ] **[AR-ST2-009] Replace brittle browser selectors with behavior contracts**
   - Sequence: 159. Priority: p2.
@@ -1787,6 +1807,7 @@ This is a generated view of all four masters in dependency order. Record complet
   - Separate captures, comparisons and approved deltas.
   - Record source scope, extraction version and identity rules without personal data.
   - Historical scan counts are dated evidence.
+  - Verify excluded Administrative District links stay out of the review queue after rescans.
 
 - [ ] **[DP-DEL-002] Generate field-level additions updates and unchanged sets**
   - Sequence: 262. Priority: p2.

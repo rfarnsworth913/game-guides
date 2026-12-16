@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-12-09: 10670 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-12-15: 7829 file paths; 0 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -8,22 +8,22 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 
 | Kind | Files |
 | --- | ---: |
-| asset-or-sidecar | 1295 |
-| database-or-backup | 192 |
+| asset-or-sidecar | 1347 |
+| database-or-backup | 197 |
 | environment-contract | 2 |
-| generated-or-cache | 2444 |
-| maintained | 629 |
-| planning-output | 32 |
-| vcs-metadata | 6076 |
+| generated-or-cache | 4683 |
+| maintained | 661 |
+| planning-output | 34 |
+| vcs-metadata | 905 |
 
 | Root | Files |
 | --- | ---: |
-| .angular | 46 |
+| .angular | 1233 |
 | .dockerignore | 1 |
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 6076 |
+| .git | 905 |
 | .github | 6 |
 | .gitignore | 1 |
 | .node-version | 1 |
@@ -31,21 +31,21 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | CHANGLOG.md | 1 |
 | README.md | 1 |
 | angular.json | 1 |
-| backups | 85 |
-| coverage | 526 |
-| dist | 76 |
-| docs | 33 |
+| backups | 90 |
+| coverage | 1064 |
+| dist | 70 |
+| docs | 36 |
 | eslint.config.js | 1 |
 | package-lock.json | 1 |
 | package.json | 1 |
-| projects/common | 57 |
-| projects/data-parser | 56 |
+| projects/common | 59 |
+| projects/data-parser | 61 |
 | projects/database | 107 |
-| projects/guides-app | 1619 |
-| projects/lib | 56 |
-| projects/middleware | 103 |
-| tmp | 1796 |
-| tooling | 11 |
+| projects/guides-app | 1684 |
+| projects/lib | 61 |
+| projects/middleware | 108 |
+| tmp | 2316 |
+| tooling | 12 |
 | tsconfig.json | 1 |
 
 ## Changes under completed review owners
