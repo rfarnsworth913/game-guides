@@ -3,7 +3,11 @@
     <section class="game-manager-panel" [class.game-editor]="!!draft" [style.--editor-accent]="draft ? previewColor() : null" role="dialog" aria-modal="true" aria-labelledby="game-manager-title" ggDialogFocus (keydown.escape)="$event.stopPropagation(); close()">
         <div class="game-manager-header">
             <div><h2 id="game-manager-title">{{ draft ? creating ? 'Add Game' : 'Edit Game Overview' : 'Manage Games' }}</h2><p>Manage game information, appearance and available features.</p></div>
-            <button type="button" aria-label="Close game manager" [disabled]="busy()" (click)="close()">&#215;</button>
+            <button type="button" aria-label="Close game manager" [disabled]="busy()" (click)="close()">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M5 5L15 15M15 5L5 15" />
+                </svg>
+            </button>
         </div>
         @if (error()) { <p class="game-manager-error" role="alert">{{ error() }}</p> }
         @if (loading()) { <p role="status">Loading games...</p> }
@@ -16,19 +20,20 @@
             </div>
             <form class="game-editor-form" novalidate (ngSubmit)="save()">
             <fieldset class="game-editor-content" [disabled]="busy()">
+            <div class="game-panels">
             @if (showErrors() && !valid()) {
                 <div class="game-validation-summary" role="alert"><strong>Check the following fields:</strong><ul>
                     @for (problem of errorEntries(); track problem.field) { <li><button type="button" (click)="focusError(problem.field)">{{ problem.message }}</button></li> }
                 </ul></div>
             }
-                <section id="game-overview-panel" class="game-tab-panel" role="tabpanel" aria-labelledby="game-overview-tab" [hidden]="tab() !== 'overview'">
+                <section [attr.inert]="tab() === 'overview' ? null : ''" id="game-overview-panel" class="game-tab-panel" role="tabpanel" aria-labelledby="game-overview-tab" [hidden]="tab() !== 'overview'">
                     <div class="game-overview-grid">
                         <div>
                             <label><span>Name / Title <span aria-hidden="true">*</span></span><input name="game-title" required aria-required="true" maxlength="120" aria-describedby="game-name-error" [attr.aria-invalid]="!!fieldError('name')" [ngModelOptions]="{standalone:true}" [ngModel]="game.name" (ngModelChange)="setTitle($event)" (blur)="touched.add('name')" placeholder="e.g. Genshin Impact" /></label>
                             <p class="field-error" id="game-name-error">{{ fieldError('name') }}</p>
                             <label>Genres<input name="game-type" list="game-type-options" aria-describedby="game-type-error" [attr.aria-invalid]="!!fieldError('genres')" [ngModelOptions]="{standalone:true}" [ngModel]="game.genres.join(', ')" (ngModelChange)="setGenres($event)" (blur)="touched.add('genres')" maxlength="2458" placeholder="e.g. RPG, JRPG" /></label>
                             <p class="field-error" id="game-type-error">{{ fieldError('genres') }}</p>
-                            <small>Separate multiple genres with commas, e.g. RPG, Open World.</small>
+                            <small class="game-field-help">Separate multiple genres with commas, e.g. RPG, Open World.</small>
                             <datalist id="game-type-options">@for (type of gameTypes; track type) { <option [value]="type"></option> }</datalist>
                             <label>Description<textarea name="game-description" [ngModelOptions]="{standalone:true}" [(ngModel)]="game.description" (blur)="touched.add('description')" aria-describedby="game-description-error" [attr.aria-invalid]="!!fieldError('description')" maxlength="500" rows="4" placeholder="About this game"></textarea></label>
                             <p class="field-error" id="game-description-error">{{ fieldError('description') }}</p><small>{{ game.description.length }} / 500</small>
@@ -60,6 +65,11 @@
                         <div class="game-feature-grid">@for (feature of features; track feature.id) {
                             <div class="game-feature-row" [class.is-enabled]="!!game.features[feature.id]">
                                 <label class="game-feature"><input ggCheckbox type="checkbox" [attr.aria-label]="'Enable ' + feature.title" [checked]="!!game.features[feature.id]" (change)="toggleFeature(feature.id)" /><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon" /></svg><span><strong>{{ feature.title }}</strong><small>{{ feature.description }}</small></span></label>
+                                <label class="feature-alias">Display alias
+                                    <input type="text" maxlength="48" [attr.aria-label]="feature.title + ' alias'" [placeholder]="feature.title"
+                                        [disabled]="!game.features[feature.id]" [ngModelOptions]="{standalone:true}"
+                                        [ngModel]="game.features[feature.id]?.alias ?? ''" (ngModelChange)="setFeatureAlias(feature.id, $event)" />
+                                </label>
                                 <label class="game-feature-visibility">{{ feature.title }} Visibility
                                     <select ggSelect [ngModelOptions]="{standalone:true}" [ngModel]="game.features[feature.id]?.visibility ?? gameVisibility.Public" (ngModelChange)="setFeatureVisibility(feature.id, $event)" [disabled]="!game.features[feature.id]" [attr.aria-label]="feature.title + ' Visibility'">
                                         <option [value]="gameVisibility.Public">Public</option><option [value]="gameVisibility.Editors">Editors only</option>
@@ -78,6 +88,7 @@
                     <label>Short Name<input name="game-short" [ngModelOptions]="{standalone:true}" [ngModel]="game.short" (ngModelChange)="game.short = $event; shortEdited = true" (blur)="touched.add('short')" aria-describedby="game-short-error" [attr.aria-invalid]="!!fieldError('short')" maxlength="8" placeholder="e.g. GI" /></label>
                     <p class="field-error" id="game-short-error">{{ fieldError('short') }}</p>
                 </section>
+            </div>
             </fieldset>
             <div class="game-manager-footer">
                 <div class="game-manager-buttons"><button type="button" [disabled]="busy()" (click)="cancelEdit()">Cancel</button>

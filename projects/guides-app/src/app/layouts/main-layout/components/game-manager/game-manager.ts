@@ -106,6 +106,12 @@ export class GameManager implements OnInit {
         }
         else {this.draft.features[id] = { feature: id, visibility: GameVisibility.Public };}
     }
+    setFeatureAlias(id: GameFeature, value: string): void {
+        const config = this.draft?.features[id];
+        if (!config) {return;}
+        if (value.trim()) {config.alias = value;}
+        else {delete config.alias;}
+    }
     setFeatureVisibility(id: GameFeature, visibility: GameVisibility): void {
         const feature = this.draft?.features[id];
         if (feature) {feature.visibility = visibility;}
@@ -170,6 +176,9 @@ export class GameManager implements OnInit {
         let created = false;
         try {
             let working = this.draft;
+            for (const config of Object.values(working.features)) {
+                if (config?.alias) {config.alias = config.alias.trim();}
+            }
             const pendingUploads = !!this.iconPicker()?.pendingFile() || !!this.bannerPicker()?.pendingFile();
             if (this.creating) {
                 working = await this.store.saveGameOverview(working, true);

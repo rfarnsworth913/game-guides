@@ -65,7 +65,8 @@ export function gameOverviewErrors(value: unknown): Partial<Record<GameOverviewF
     if (!game.features || typeof game.features !== 'object' || Array.isArray(game.features) ||
         !Object.entries(game.features).every(([key, value]) => isGameFeature(key) &&
             value && typeof value === 'object' && value.feature === key && [GameVisibility.Public, GameVisibility.Editors].includes(value.visibility) &&
-            Object.keys(value).every(field => ['feature', 'visibility'].includes(field)))) {errors.features = 'Choose supported features with matching IDs and public or editor visibility.';}
+            (!Object.hasOwn(value, 'alias') || (typeof value.alias === 'string' && value.alias.length <= 48 && !!value.alias.trim())) &&
+            Object.keys(value).every(field => ['feature', 'visibility', 'alias'].includes(field)))) {errors.features = 'Choose supported features with matching IDs and public or editor visibility.';}
     if (typeof game.color !== 'string' || (!normalizeGameColor(game.color) && game.color !== defaultGameOverview(typeof game.gameId === 'string' ? game.gameId : '').color)) {errors.color = 'Choose an opaque highlight color or enter #RRGGBB, rgb(r, g, b) or rgba(r, g, b, 1).';}
     for(const field of ['createdAt','updatedAt'] as const) {
         if(game[field]!==globalThis.undefined && (typeof game[field]!=='string' || !Number.isFinite(Date.parse(game[field]!)))) {errors.form='Invalid game timestamps.';}
@@ -77,6 +78,10 @@ export function gameOverviewErrors(value: unknown): Partial<Record<GameOverviewF
 export function validGameOverview(value: unknown): value is GameRegistration {
     return Object.keys(gameOverviewErrors(value)).length === 0;
 }
+export function featureAlias(game: GameRegistration | null | undefined, feature: string): string | undefined {
+    return isGameFeature(feature) ? game?.features[feature]?.alias?.trim() || globalThis.undefined : globalThis.undefined;
+}
+
 export function gameSupports(game: Pick<GameRegistration, 'features'> | undefined, feature: string): boolean {
     return !!game && (feature === 'dashboard' || Object.hasOwn(game.features, feature));
 }
