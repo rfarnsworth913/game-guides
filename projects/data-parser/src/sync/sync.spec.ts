@@ -82,13 +82,28 @@ describe("server calendar recurrence", () => {
         const profile = GAME_PROFILES.find(game => game.id === "endfield")!;
         const incoming = recurringEvents(profile, now);
         const daily = incoming.filter(event => event.schedule.recurrence === "daily");
-        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Activities"]);
+        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Missions"]);
         expect(daily[0].classification.subType).toBe("Daily");
         const old = ["Daily Routine", "Stamina Spend", "Stock Redistribution"].map((name, index) =>
             ({ ...daily[0], name, id: "old-" + index }));
         const merged = mergeEventDefinitions(old, incoming, profile.id, now);
         expect(merged.filter(event => event.schedule.recurrence === "daily")).toEqual([{ ...daily[0], id: "old-0" }]);
         expect(mergeEventDefinitions(merged, incoming, profile.id, now)).toEqual(merged);
+    });
+    it.each([
+        ["endfield", "Daily Activities", "Daily Missions"],
+        ["gf2", "Daily Missions", "Daily Objectives"],
+        ["gf2", "Daily Mission", "Daily Objectives"],
+        ["nte", "Daily Quests", "Daily Activities"],
+    ])("preserves %s progress when renaming %s", (game, name, current) => {
+        const profile = GAME_PROFILES.find(item => item.id === game)!;
+        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === "daily");
+        expect(incoming[0].name).toBe(current);
+        if (game === "nte") { expect(incoming[0].url).toBe("https://nteguide.com/en/guides/daily-routine/"); }
+        const previous = { ...incoming[0], id: "previous", name, url: game === "nte" ? "https://nte.perfectworld.com/en/index.html" : incoming[0].url };
+        const merged = mergeEventDefinitions([previous], incoming, game, now);
+        expect(merged).toEqual([{ ...incoming[0], id: "previous" }]);
+        expect(mergeEventDefinitions(merged, incoming, game, now)).toEqual(merged);
     });
     it('merges both Endfield Weekly Routine URLs and keeps the dedicated page on subsequent imports', () => {
         const weekly = recurringEvents(GAME_PROFILES[0], now).find(event => event.name === 'Weekly Routine')!;

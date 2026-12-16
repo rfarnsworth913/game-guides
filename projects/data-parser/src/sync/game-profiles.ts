@@ -14,7 +14,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Arknights: Endfield",
         resetClock: EVENT_SCHEDULES["endfield"],
         recurring: [
-            daily("Daily Activities", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
+            daily("Daily Missions", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
             weekly("Weekly Routine", "https://endfield.wiki.gg/wiki/Weekly_Routine"),
         ]
     },
@@ -45,7 +45,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Girls Frontline 2",
         resetClock: EVENT_SCHEDULES["gf2"],
         recurring: [
-            daily("Daily Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Daily_Missions"),
+            daily("Daily Objectives", "https://iopwiki.com/wiki/GFL2_Main_Screen#Daily_Missions"),
             weekly("Boss Fight", "https://iopwiki.com/wiki/GFL2_Main_Screen#Combat_Simulations"),
             weekly("Peak Value Assessment", "https://iopwiki.com/wiki/GFL2_Main_Screen#Combat_Simulations"),
             weekly("Boundary Push", "https://iopwiki.com/wiki/Boundary_Push"),
@@ -76,7 +76,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Neverness to Everness",
         resetClock: EVENT_SCHEDULES["nte"],
         recurring: [
-            daily("Daily Quests", "https://nte.perfectworld.com/en/index.html"),
+            daily("Daily Activities", "https://nteguide.com/en/guides/daily-routine/"),
             weekly("City Stamina", "https://nte.perfectworld.com/en/index.html"),
             weekly("Circle Bounty Weekly Quests", "https://nte.perfectworld.com/en/index.html"),
         ]

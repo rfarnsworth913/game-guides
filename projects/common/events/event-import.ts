@@ -12,8 +12,14 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     for (const event of [...existing, ...incoming]) {
         if (!validEventDefinition(event)) { throw new Error(`Invalid event definition: ${String(Reflect.get(event, "name"))}. Existing records retained.`); }
     }
-    const consolidate = game === 'endfield' && incoming.some(event =>
-        event.name === 'Daily Activities' && event.schedule.recurrence === EventRecurrence.Daily);
+    const rename = new Map([
+        ['endfield', { previous: ['Daily Activities'], current: 'Daily Missions' }],
+        ['gf2', { previous: ['Daily Mission', 'Daily Missions'], current: 'Daily Objectives' }],
+        ['nte', { previous: ['Daily Quests'], current: 'Daily Activities' }],
+    ]).get(game);
+    const daily = rename && incoming.find(event => event.source === 'parser' &&
+        event.schedule.recurrence === EventRecurrence.Daily && event.name === rename.current);
+    const consolidate = game === 'endfield' && !!daily;
     const retired = (event: Event) => consolidate && event.source === 'parser' &&
         event.schedule.recurrence === EventRecurrence.Daily &&
         ['Daily Routine', 'Stock Redistribution', 'Stamina Spend'].includes(event.name);
@@ -22,6 +28,15 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     const genericMission = (event: Event) => splitMissions && event.source === 'parser' &&
         event.name === 'Weekly Missions' && event.schedule.recurrence === EventRecurrence.Weekly;
     const result = structuredClone(existing.filter(event => !genericMission(event)));
+    // Match the renamed definition before merging so existing personal progress retains its ID.
+    if (daily && rename) {
+        for (const event of result) {
+            if (event.source === 'parser' && event.schedule.recurrence === EventRecurrence.Daily && rename.previous.includes(event.name)) {
+                event.name = daily.name;
+                event.url = daily.url;
+            }
+        }
+    }
     const weeklyUrl = 'https://endfield.wiki.gg/wiki/Weekly_Routine';
     const weeklyRoutine = (event: Event) => game === 'endfield' && event.source === 'parser' &&
         event.name === 'Weekly Routine' && event.schedule.recurrence === EventRecurrence.Weekly &&
@@ -38,10 +53,10 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         }
     }
     if (consolidate) {
-        const keep = result.find(event => event.name === 'Daily Activities' && event.schedule.recurrence === EventRecurrence.Daily)
+        const keep = result.find(event => event.name === daily.name && event.schedule.recurrence === EventRecurrence.Daily)
             ?? result.find(event => retired(event) && event.name === 'Daily Routine');
         for (const event of result.filter(retired)) {
-            if (event === keep) { event.name = 'Daily Activities'; }
+            if (event === keep) { event.name = daily.name; }
             else { result.splice(result.indexOf(event), 1); }
         }
     }
