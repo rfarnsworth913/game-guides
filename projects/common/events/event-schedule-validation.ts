@@ -16,6 +16,9 @@ export function eventScheduleIssues(input: unknown): string[] {
     const schedule = input as Record<string, unknown>;
     const issues: string[] = [];
     const recurrence = schedule['recurrence'];
+    if (recurrence === EventRecurrence.Biweekly && !/^\d{4}-\d{2}-\d{2}$/.test(dateText(schedule['startDate']))) {
+        issues.push('Every two weeks requires a starting calendar date to determine the reset week.');
+    }
     if (!Object.values(EventRecurrence).includes(recurrence as EventRecurrence)) { return ['Select a valid event recurrence.']; }
     if (!validDate(schedule['startDate'])) { issues.push('Enter a valid start date, or leave it unset.'); }
     if (!validDate(schedule['endDate'])) { issues.push('Enter a valid end date, or leave it unset.'); }

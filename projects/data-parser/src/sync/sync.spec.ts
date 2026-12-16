@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { readdir, readFile } from "node:fs/promises";
 import { GAME_PROFILES } from "./game-profiles";
 import { addCalendarMonths, recurringEvents } from "./recurring-events";
+import { mergeEventDefinitions } from "@common/events/event-import";
+import { EventType } from "@lib/enums/event-types.enum";
+import { currentEventOccurrence } from "@common/events/event-occurrence";
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion } from "./extract";
 import { GameSync } from "./game-sync";
 import { parseOptions } from "./runner";
@@ -45,6 +48,56 @@ describe('Wuthering Waves schedules', () => {
 });
 
 describe("server calendar recurrence", () => {
+    it("keeps monthly shop IDs and the authored Theater guide across repeat imports", () => {
+        const incoming = recurringEvents(GAME_PROFILES.find(game => game.id === "genshin")!, now)
+            .filter(event => event.name === "Paimon's Bargains" || event.name === "Imaginarium Theater");
+        const shop = incoming.find(event => event.name === "Paimon's Bargains")!;
+        const theater = incoming.find(event => event.name === "Imaginarium Theater")!;
+        const guide = { ...theater, id: "guide", source: "editor" as const, url: theater.url + "/Seasons", banner: "/art" };
+        const legacy = { ...shop, id: "old-shop", classification: { ...shop.classification, type: EventType.Activity } };
+        const merged = mergeEventDefinitions([legacy, guide], incoming, "genshin", now);
+        expect(merged).toEqual([{ ...shop, id: legacy.id }, guide]);
+        expect(mergeEventDefinitions(merged, incoming, "genshin", now)).toEqual(merged);
+    });
+    it("replaces GF2 Weekly Missions with four weeklies and alternating two-week rotations", () => {
+        const profile = GAME_PROFILES.find(game => game.id === "gf2")!;
+        const at = new Date("2026-12-15T08:00:00Z");
+        const incoming = recurringEvents(profile, at);
+        const old = { ...incoming.find(event => event.name === "Boss Fight")!, id: "generic", name: "Weekly Missions" };
+        const merged = mergeEventDefinitions([old], incoming, profile.id, at);
+        expect(merged.filter(e => e.schedule.recurrence === "weekly").map(e => e.name))
+            .toEqual(["Boss Fight", "Peak Value Assessment", "Boundary Push", "Phase Clash"]);
+        expect(merged.filter(e => e.schedule.recurrence === "biweekly")).toHaveLength(2);
+        const drills = merged.find(e => e.name === "Expansion Drills")!;
+        const peak = merged.find(e => e.name === "Extreme Peak")!;
+        expect(drills.schedule.startDate).toBe("2026-12-15");
+        expect(peak.schedule.startDate).toBe("2026-12-08");
+        const reset = new Date("2026-12-22T08:00:00Z");
+        expect(currentEventOccurrence(drills, reset)).toEqual(drills);
+        expect(currentEventOccurrence(peak, new Date(reset.getTime() - 1))).toEqual(peak);
+        expect(currentEventOccurrence(peak, reset).schedule.startDate).toBe("2026-12-22");
+        expect(mergeEventDefinitions(merged, incoming, profile.id, at)).toEqual(merged);
+    });
+    it("consolidates Endfield dailies once and retains Daily Routine progress IDs", () => {
+        const profile = GAME_PROFILES.find(game => game.id === "endfield")!;
+        const incoming = recurringEvents(profile, now);
+        const daily = incoming.filter(event => event.schedule.recurrence === "daily");
+        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Activities"]);
+        expect(daily[0].classification.subType).toBe("Daily");
+        const old = ["Daily Routine", "Stamina Spend", "Stock Redistribution"].map((name, index) =>
+            ({ ...daily[0], name, id: "old-" + index }));
+        const merged = mergeEventDefinitions(old, incoming, profile.id, now);
+        expect(merged.filter(event => event.schedule.recurrence === "daily")).toEqual([{ ...daily[0], id: "old-0" }]);
+        expect(mergeEventDefinitions(merged, incoming, profile.id, now)).toEqual(merged);
+    });
+    it('merges both Endfield Weekly Routine URLs and keeps the dedicated page on subsequent imports', () => {
+        const weekly = recurringEvents(GAME_PROFILES[0], now).find(event => event.name === 'Weekly Routine')!;
+        const manual = { ...weekly, id: 'old-weekly', url: 'https://endfield.wiki.gg/wiki/Operational_Manual#Weekly' };
+        const merged = mergeEventDefinitions([manual, weekly], [weekly, manual], 'endfield', now);
+        expect(merged).toEqual([weekly]);
+        expect(mergeEventDefinitions(merged, [weekly], 'endfield', now)).toEqual(merged);
+        expect(mergeEventDefinitions([manual], [weekly], 'endfield', now)).toEqual([{ ...weekly, id: manual.id }]);
+    });
     it('classifies Endfield Weekly Routine as Weekly Task while retaining Monday resets', () => {
         const events = recurringEvents(GAME_PROFILES[0], now).filter(event => event.name === 'Weekly Routine');
         expect(events.length).toBeGreaterThan(0);

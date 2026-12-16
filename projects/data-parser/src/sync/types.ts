@@ -5,7 +5,9 @@ import type { CollectibleSourceReview, StorySourceReview, YouTubeStoryReview } f
 export type Recurrence = {
     title: string;
     url: string;
-    cadence: "daily" | "weekly" | "monthly";
+    cadence: "daily" | "weekly" | "monthly" | "biweekly";
+    anchor?: string;
+    resetClock?: Event["schedule"]["resetClock"];
     day?: number;
     type: Event["classification"]["type"];
     linked?: boolean;

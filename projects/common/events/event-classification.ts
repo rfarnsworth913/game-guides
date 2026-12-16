@@ -39,7 +39,7 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
         if (/^Umbral Monument\b/i.test(title)) { return { ...classification, subType: 'Combat' }; }
         if (/^Carly['’]s\b/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Camera' }; }
         if (/^Cleanse and Rinse$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
-        if (/^Daily Routine$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Daily' }; }
+        if (/^Daily (Routine|Activities)$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Daily' }; }
         if (/^Arena of Games$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
         if (reviewedEventIdentity(game, title) === 'Array Building: Mend the Old Gash') {
             return { type: EventType.Activity, subType: 'Building', availability: EventAvailability.Permanent };

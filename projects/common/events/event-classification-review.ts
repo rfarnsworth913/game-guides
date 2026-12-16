@@ -8,7 +8,7 @@ export function eventClassificationIssues(event: Event): string[] {
     if (event.classification.type === EventType.Activity && !subtype) {
         issues.push('Generic Activity classification: verify the main type and add a descriptive subtype if applicable.');
     }
-    if (subtype && ['temporary', 'permanent', 'limited', 'limited-time', 'daily', 'weekly', 'weekly-linked', 'monthly', 'custom'].includes(subtype)) {
+    if (subtype && ['temporary', 'permanent', 'limited', 'limited-time', 'daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly', 'custom'].includes(subtype)) {
         issues.push(`Subtype '${subtype}' describes availability or recurrence. Verify the main type and replace it with a descriptive subtype, or remove it.`);
     }
     return issues;

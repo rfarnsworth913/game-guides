@@ -12,7 +12,39 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     for (const event of [...existing, ...incoming]) {
         if (!validEventDefinition(event)) { throw new Error(`Invalid event definition: ${String(Reflect.get(event, "name"))}. Existing records retained.`); }
     }
-    const result = structuredClone([...existing]);
+    const consolidate = game === 'endfield' && incoming.some(event =>
+        event.name === 'Daily Activities' && event.schedule.recurrence === EventRecurrence.Daily);
+    const retired = (event: Event) => consolidate && event.source === 'parser' &&
+        event.schedule.recurrence === EventRecurrence.Daily &&
+        ['Daily Routine', 'Stock Redistribution', 'Stamina Spend'].includes(event.name);
+    const splitMissions = game === 'gf2' && ['Boss Fight', 'Peak Value Assessment', 'Boundary Push', 'Phase Clash', 'Expansion Drills', 'Extreme Peak']
+        .every(name => incoming.some(event => event.name === name && event.source === 'parser'));
+    const genericMission = (event: Event) => splitMissions && event.source === 'parser' &&
+        event.name === 'Weekly Missions' && event.schedule.recurrence === EventRecurrence.Weekly;
+    const result = structuredClone(existing.filter(event => !genericMission(event)));
+    const weeklyUrl = 'https://endfield.wiki.gg/wiki/Weekly_Routine';
+    const weeklyRoutine = (event: Event) => game === 'endfield' && event.source === 'parser' &&
+        event.name === 'Weekly Routine' && event.schedule.recurrence === EventRecurrence.Weekly &&
+        (event.url === weeklyUrl || event.url === 'https://endfield.wiki.gg/wiki/Operational_Manual#Weekly');
+    if (incoming.some(weeklyRoutine)) {
+        const keep = result.find(event => weeklyRoutine(event) && event.url === weeklyUrl) ?? result.find(weeklyRoutine);
+        if (keep) {
+            keep.url = weeklyUrl;
+            for (const duplicate of result.filter(event => event !== keep && weeklyRoutine(event))) {
+                if (duplicate.content) { keep.content ??= duplicate.content; }
+                if (duplicate.banner) { keep.banner ??= duplicate.banner; }
+                result.splice(result.indexOf(duplicate), 1);
+            }
+        }
+    }
+    if (consolidate) {
+        const keep = result.find(event => event.name === 'Daily Activities' && event.schedule.recurrence === EventRecurrence.Daily)
+            ?? result.find(event => retired(event) && event.name === 'Daily Routine');
+        for (const event of result.filter(retired)) {
+            if (event === keep) { event.name = 'Daily Activities'; }
+            else { result.splice(result.indexOf(event), 1); }
+        }
+    }
     // Endfield detail pages refine date-only server dates into UTC timestamps.
     // Use their published server-calendar days for identity so enrichment cannot duplicate an occurrence.
     const identityDate = (value: Event['schedule']['startDate']): string => {
@@ -20,8 +52,22 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         if (game !== 'endfield' || /^\d{4}-\d{2}-\d{2}$/.test(text) || !Number.isFinite(Date.parse(text))) { return text; }
         return new Date(Date.parse(text) + EVENT_SCHEDULES['endfield'].utcOffset * 60_000).toISOString().slice(0, 10);
     };
-    const identity = (event: Event) => reviewedEventIdentity(game, event.name) ?? JSON.stringify([event.name.normalize('NFKC').trim().toLowerCase(), event.url, event.classification.type,
-        ...(event.schedule.recurrence === EventRecurrence.None ? [identityDate(event.schedule.startDate), identityDate(event.schedule.endDate)] : [])]);
+    const identity = (event: Event) => {
+        const name = event.name.normalize('NFKC').trim().toLowerCase();
+        if (game === 'hsr' && name === 'apocalyptic shadow' && event.schedule.recurrence === EventRecurrence.Custom) {
+            const url = event.url.replace(/\/Stages\/\d+\.\d+\/?$/, '/Stages');
+            return JSON.stringify([name, url, event.classification.type, identityDate(event.schedule.startDate), identityDate(event.schedule.endDate)]);
+        }
+        if (event.schedule.recurrence === EventRecurrence.Monthly) {
+            // Monthly shops used to be activities. Theater's authored guide points to its seasons page.
+            const url = game === 'genshin' && name === 'imaginarium theater'
+                ? event.url.replace(/\/Imaginarium_Theater\/Seasons\/?$/, '/Imaginarium_Theater') : event.url;
+            const type = event.classification.type === 'shop' ? 'activity' : event.classification.type;
+            return JSON.stringify(['monthly', name, url, type, event.schedule.resetDayOfMonth]);
+        }
+        return reviewedEventIdentity(game, event.name) ?? JSON.stringify([name, event.url, event.classification.type,
+            ...(event.schedule.recurrence === EventRecurrence.None ? [identityDate(event.schedule.startDate), identityDate(event.schedule.endDate)] : [])]);
+    };
     // The listing uses Asia dates; Americas infobox times can fall on the previous day.
     // Match only a date-only definition being refined to timestamps, with both boundaries
     // within two days. Do not merge independently timed rotations or other games.
@@ -36,12 +82,15 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
             return /^\d{4}-\d{2}-\d{2}$/.test(before) && after.includes('T')
                 && Math.abs(Date.parse(before) - Date.parse(after)) <= 48 * 60 * 60 * 1000;
         });
-    for (const candidate of incoming) {
-        if (excludedReviewedEvent(game, candidate.name)) { continue; }
+    for (const source of incoming) {
+        const candidate = weeklyRoutine(source) ? { ...source, url: weeklyUrl } : source;
+        if (genericMission(candidate) || retired(candidate) || excludedReviewedEvent(game, candidate.name)) { continue; }
         const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate) || refinesRegionalDates(event, candidate));
         if (index < 0) { result.push(structuredClone(candidate)); continue; }
         const previous = result[index];
         if (previous.source === 'editor') { continue; }
+        if (game === 'hsr' && candidate.name === 'Apocalyptic Shadow' && candidate.schedule.recurrence === EventRecurrence.Custom &&
+            previous.schedule.resetClock && !candidate.schedule.resetClock && identity(previous) === identity(candidate)) { continue; }
         // Explicit future cycles must not displace the currently playable occurrence.
         const start = eventDateText(candidate.schedule.startDate);
         const clock = candidate.schedule.resetClock;

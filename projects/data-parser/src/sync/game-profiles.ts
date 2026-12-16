@@ -14,9 +14,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Arknights: Endfield",
         resetClock: EVENT_SCHEDULES["endfield"],
         recurring: [
-            daily("Stock Redistribution", "https://endfield.wiki.gg/wiki/Stock_Redistribution"),
-            daily("Daily Routine", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
-            daily("Stamina Spend", "https://endfield.wiki.gg/wiki/Sanity"),
+            daily("Daily Activities", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
             weekly("Weekly Routine", "https://endfield.wiki.gg/wiki/Weekly_Routine"),
         ]
     },
@@ -26,7 +24,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["fgo"],
         recurring: [
             daily("Daily Quests", "https://fategrandorder.fandom.com/wiki/Daily_Event_Quests"),
-            weekly("Weekly Master Missions", "https://fategrandorder.fandom.com/wiki/Master_Missions"),
+            weekly("Weekly Master Missions", "https://www.reddit.com/r/grandorder/search/?q=NA+Mission+author%3Ablazethefallen&sort=relevance&restrict_sr=on&t=week"),
             monthly("Da Vinci's Workshop", "https://fategrandorder.fandom.com/wiki/Da_Vinci%27s_Workshop"),
         ]
     },
@@ -48,7 +46,17 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["gf2"],
         recurring: [
             daily("Daily Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Daily_Missions"),
-            weekly("Weekly Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Weekly_Missions"),
+            weekly("Boss Fight", "https://iopwiki.com/wiki/GFL2_Main_Screen#Combat_Simulations"),
+            weekly("Peak Value Assessment", "https://iopwiki.com/wiki/GFL2_Main_Screen#Combat_Simulations"),
+            weekly("Boundary Push", "https://iopwiki.com/wiki/Boundary_Push"),
+            weekly("Phase Clash", "https://iopwiki.com/wiki/Boundary_Push#Phase_Clash"),
+            // Global phase changes at 08:00 UTC, alternating Tuesdays (gagether.wiki/en/games/gfl2).
+            ...["Expansion Drills", "Extreme Peak"].map((title, index): Recurrence => ({
+                title, type: EventType.Activity, cadence: "biweekly",
+                url: "https://iopwiki.com/wiki/GFL2_Main_Screen#Combat_Simulations",
+                anchor: index === 0 ? "2026-12-15" : "2026-12-08",
+                resetClock: { utcOffset: 0, hour: 8, minute: 0, second: 0 }
+            })),
         ]
     },
     {

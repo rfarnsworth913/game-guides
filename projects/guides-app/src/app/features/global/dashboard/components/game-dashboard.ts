@@ -36,7 +36,7 @@ export class GameDashboard {
     readonly completedTasks = computed(() => this.scopedTasks().filter(item => item.completed));
     readonly eventView = signal<'Active' | 'Upcoming'>('Active');
     readonly timedEvents = computed(() => this.events().filter(item => item.game === this.game().gameId &&
-        !['daily', 'weekly', 'weekly-linked', 'monthly', 'permanent'].includes(eventType(item)) &&
+        !['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly', 'permanent'].includes(eventType(item)) &&
         Number.isFinite(this.end(item))));
     readonly upcoming = computed(() => this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Upcoming'));
     readonly eventItems = computed(() => {

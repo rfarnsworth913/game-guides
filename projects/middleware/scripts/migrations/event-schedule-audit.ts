@@ -19,7 +19,7 @@ try {
         const issues = [...events.flatMap(event => eventScheduleIssues(event.schedule).map(issue => `${event.name}: ${issue}`)), ...eventCollectionIssues(events)];
         for (const event of events) { const name = event.name; if (!validEventDefinition(event)) { issues.push(`${name}: Invalid event definition.`); } }
         return { game: storedGameId(document), events: events.length,
-            automatic: events.filter(event => ['daily', 'weekly', 'weekly-linked', 'monthly'].includes(event.schedule.recurrence)).length,
+            automatic: events.filter(event => ['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly'].includes(event.schedule.recurrence)).length,
             custom: events.filter(event => event.schedule.recurrence === EventRecurrence.Custom).length, issues: [...new Set(issues)] };
     });
     console.log(JSON.stringify({ auditedAt: new Date().toISOString(), totalEvents: games.reduce((sum, game) => sum + game.events, 0),
