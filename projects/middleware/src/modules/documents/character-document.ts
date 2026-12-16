@@ -77,6 +77,9 @@ export function toWorkspaceRules(r:StoredRules):WorkspaceCharacterRules | undefi
 
 export function storeCharacter(x:CharacterCatalogEntry, prior?:StoredCharacter,rules?:CharacterRules):StoredCharacter {
     const info=x.characterInformation;
+    // Incomplete catalog imports are intentionally omitted from the workspace definition.
+    // Keep their source metadata when an unrelated edit saves the entire game.
+    const partial = !x.characterDefinition && x.rarity === 0 ? prior : globalThis.undefined;
     const {weaponType,damageType,roles,skills,passiveSkills,guides,alternateNames,headshot,banner,...details}=x.characterDefinition ?? {};
     const skill=(passive:boolean)=>(value:CharacterSkill,index:number):StoredSkill=>{
         const id=value.id ?? (passive?'passive-':'skill-')+index;
@@ -99,19 +102,23 @@ export function storeCharacter(x:CharacterCatalogEntry, prior?:StoredCharacter,r
     };
     const profile=info?.rows?.find(row=>row.content==='Character Profile')?.contentUrl;
     return {
-        ...(prior?.reviewRequestedAt ? {reviewRequestedAt:prior.reviewRequestedAt}:{}),...(prior?.tagline ? {tagline:prior.tagline}:{}),id:x.id,name:x.name,order:x.order,overview:x.notes,altNames:alternateNames ?? [],
+        ...(prior?.reviewRequestedAt ? {reviewRequestedAt:prior.reviewRequestedAt}:{}),...(prior?.tagline ? {tagline:prior.tagline}:{}),id:x.id,name:x.name,order:x.order,overview:x.notes,altNames:alternateNames ?? partial?.altNames ?? [],
         version:info?.patchVersion || prior?.version || '',url:profile || prior?.url || '',
         affiliations:info?.faction ? [info.faction,...prior?.affiliations.slice(1).filter(a=>a!==info.faction) ?? []] : prior?.affiliations ?? [],
-        guides:guides ?? [],roleIds:roles ?? [],rarityId:x.rarity>0 ? rules?.rarities.find(r=>r.stars===x.rarity)?.id ?? String(x.rarity) : (prior?.rarityId && !rules?.rarities.some(r=>r.id===prior.rarityId) && !Number(prior.rarityId) ? prior.rarityId : ''),
-        weaponTypeId:weaponType ?? '',damageTypeId:damageType || info?.damageType || '',
-        art:{headshot:headshot || x.icon || '',splashArt:info?.imageUrl ?? prior?.art.splashArt ?? '',...(banner ? {banner}: {})},
-        ...(x.icon ? {icon:x.icon}:{}),...(info ? {characterInformation:info}:{}),...(x.characterDefinition ? {details}:{}),
-        skills:[...(skills ?? []).map(skill(false)),...(passiveSkills ?? []).map(skill(true))],
+        guides:guides ?? partial?.guides ?? [],roleIds:roles ?? partial?.roleIds ?? [],rarityId:x.rarity>0 ? rules?.rarities.find(r=>r.stars===x.rarity)?.id ?? String(x.rarity) : (prior?.rarityId && !rules?.rarities.some(r=>r.id===prior.rarityId) && !Number(prior.rarityId) ? prior.rarityId : ''),
+        weaponTypeId:weaponType ?? partial?.weaponTypeId ?? '',damageTypeId:damageType || info?.damageType || partial?.damageTypeId || '',
+        art:{headshot:headshot || partial?.art.headshot || x.icon || '',splashArt:info?.imageUrl ?? prior?.art.splashArt ?? '',...(banner ? {banner}: partial?.art.banner ? {banner:partial.art.banner} : {})},
+        ...(x.icon ? {icon:x.icon}:{}),...(info ? {characterInformation:info}:{}),...(x.characterDefinition ? {details}:partial?.details ? {details:partial.details}:{}),
+        skills:partial?.skills ?? [...(skills ?? []).map(skill(false)),...(passiveSkills ?? []).map(skill(true))],
         enhancements:prior?.enhancements ?? [],ascensions:prior?.ascensions ?? []
     };
 }
 
 export function toWorkspaceCharacter(x:StoredCharacter,game:string,rules?:CharacterRules):CharacterCatalogEntry {
+    const rarity = rules?.rarities.find(r=>r.id===x.rarityId)?.stars ?? (Number(x.rarityId) || 0);
+    const hasDefinition = rarity > 0 && (x.details || x.skills.length || x.guides.length ||
+        x.roleIds.length || x.weaponTypeId || x.damageTypeId || x.altNames?.length ||
+        x.art.banner || (x.art.headshot && x.art.headshot!==x.icon));
     const passive=(s:StoredSkill)=>rules?.skillTypes.find(t=>t.id===s.typeId)?.passive ?? s.passive ?? false;
     const skill=(s:StoredSkill)=>{
         const maxLevel=s.maxLevel ?? Math.max(0,...(s.skillLevels ?? []).map(step=>step.level));
@@ -119,9 +126,9 @@ export function toWorkspaceCharacter(x:StoredCharacter,game:string,rules?:Charac
     };
     return {
         id:x.id,game,kind:'characters',name:x.name,notes:x.overview ?? '',order:x.order,category:'',members:[],requirements:[],day:'',
-        rarity:rules?.rarities.find(r=>r.id===x.rarityId)?.stars ?? (Number(x.rarityId) || 0),...(x.icon ? {icon:x.icon}:{}),
+        rarity,...(x.icon ? {icon:x.icon}:{}),
         ...(x.characterInformation ? {characterInformation:x.characterInformation}:{}),
-        ...(x.details || x.skills.length || x.guides.length || x.roleIds.length || x.weaponTypeId || x.damageTypeId || x.altNames?.length || x.art.banner || (x.art.headshot && x.art.headshot!==x.icon) ? {characterDefinition:{
+        ...(hasDefinition ? {characterDefinition:{
             ...x.details,weaponType:x.weaponTypeId,damageType:x.damageTypeId,roles:x.roleIds,guides:x.guides,
             ...(x.altNames?.length ? {alternateNames:x.altNames}:{}),
             ...(x.art.headshot && x.art.headshot!==x.icon ? {headshot:x.art.headshot}:{}),

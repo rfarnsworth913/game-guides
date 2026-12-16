@@ -1,3 +1,4 @@
+import { validCatalog } from '@common/workspace/workspace';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { CharacterCatalogEntry } from '@lib/types/workspace.type';
@@ -22,7 +23,7 @@ await test('incomplete characters keep review flags and empty classifications ac
 });
 
 await test('skill costs and artwork survive editing the character title', () => {
-    const hero = storeCharacter({...entry,characterDefinition:{
+    const hero = storeCharacter({...entry,rarity:5,characterDefinition:{
         weaponType:'Bow',damageType:'Ice',roles:[],guides:[{title:'Guide',url:'https://example.org'}],banner:'/banner',
         passiveSkills:[{id:'aura',name:'Aura',description:'Passive',maxLevel:3}],
         skills:[{name:'Strike',description:'Attack',maxLevel:5}]
@@ -90,4 +91,15 @@ await test('non-positional rank IDs and partial EXP survive current and target s
     const saved=storeProgress(state,new Map(),ranks);
     assert.equal(saved['example/hero'].characterProgress?.target?.ascensionRankId,'promoted');
     assert.deepEqual(toWorkspaceProgress(saved,ranks),state);
+});
+
+await test('partial imports with no rarity remain valid and keep metadata on catalog saves', () => {
+    const hero = storeCharacter(entry);
+    hero.damageTypeId = 'Physical';
+    hero.art.banner = '/banner';
+    hero.skills = [{id:'strike', name:'Strike', typeId:'attack', skillLevels:[]}];
+    const projected = toWorkspaceCharacter(hero, entry.game);
+    assert.equal(projected.characterDefinition, globalThis.undefined);
+    assert.equal(validCatalog([projected], entry.game), true);
+    assert.deepEqual(storeCharacter(projected, hero), hero);
 });
