@@ -55,7 +55,7 @@ export class GameSync {
                 report.status = "failed";
             }
         }
-        if (!version) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
+        if (!version && !this.profile.recurringOnly) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
         const failedDetailIds = new Set<string>();
         if (this.profile.id === 'endfield') {
             const details = await enrichEndfieldEvents(dynamic, this.dependencies.read, this.profile.resetClock.utcOffset, versionPage);

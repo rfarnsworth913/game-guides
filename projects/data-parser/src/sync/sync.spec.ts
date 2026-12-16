@@ -327,13 +327,33 @@ describe("weekly synchronization", () => {
         expect(theater.find(event => event.schedule.startDate === '2026-12-01')?.schedule.endDate).toBe('2026-12-31');
         expect(report.dynamic).toBe(0);
     });
-    it("has exactly one profile for every config, excludes FFXIV and requires version sources", async () => {
+    it("generates only Silver Palace daily activities across the 20:00 UTC reset without fetching a patch", async () => {
+        const profile = GAME_PROFILES.find(game => game.id === "silver-palace")!;
+        const read = vi.fn();
+        const sync = new GameSync(profile, { id: profile.name, sourceList: [] }, { read, json: vi.fn() });
+        const before = await sync.run(new Date("2026-12-16T19:59:59Z"));
+        const after = await sync.run(new Date("2026-12-16T20:00:00Z"));
+        expect(after).toMatchObject({ status: "ok", dynamic: 0, errors: [] });
+        expect(read).not.toHaveBeenCalled();
+        expect(new Set(after.events!.map(event => event.id))).toEqual(new Set([before.events![0].id]));
+        expect(before.events![0].schedule.startDate).toBe("2026-12-16");
+        expect(after.events![0]).toMatchObject({
+            name: "Daily Activities", url: "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/",
+            classification: { type: EventType.Activity, subType: "Daily" },
+            schedule: { recurrence: "daily", startDate: "2026-12-17", endDate: "2026-12-17" }
+        });
+    });
+    it("requires version sources except for recurring-only games", async () => {
         const folder = new URL("../../config/", import.meta.url);
         const files = (await readdir(folder)).filter(name => name.endsWith(".json"));
         const configs = await Promise.all(files.map(async name => JSON.parse(await readFile(new URL(name, folder), "utf8")) as DataFile));
         expect(configs.map(item => item.id).sort()).toEqual(GAME_PROFILES.map(profile => profile.name).sort());
-        expect(configs.every(item => item.sourceList.some(source => source.id === "Version"))).toBe(true);
-        expect(GAME_PROFILES).toHaveLength(8);
+        for (const profile of GAME_PROFILES) {
+            const config = configs.find(item => item.gameId === profile.id)!;
+            if (profile.recurringOnly) { expect(config.sourceList).toEqual([]); }
+            else { expect(config.sourceList.some(source => source.id === "Version")).toBe(true); }
+        }
+        expect(GAME_PROFILES).toHaveLength(9);
     });
     it("validates CLI game selection, horizon and unknown flags", () => {
         expect(parseOptions(["--videos-only", "--game=genshin", "--initial-history"])).toMatchObject({ videosOnly: true, games: ["genshin"], initialHistory: true, videoMode: "full" });

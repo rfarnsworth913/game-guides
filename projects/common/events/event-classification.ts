@@ -19,6 +19,9 @@ export function excludedReviewedEvent(game: string, name: string): boolean {
 
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
+    if (game === 'silver-palace' && name === 'Daily Activities') {
+        return { ...classification, type: EventType.Activity, subType: 'Daily' };
+    }
     if (game === 'endfield') {
         const title = name.trim();
         if (/^Season of Fervor$/i.test(title)) { return { ...classification, subType: 'Echoes of War', availability: EventAvailability.Limited }; }

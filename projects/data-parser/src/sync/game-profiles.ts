@@ -103,4 +103,13 @@ export const GAME_PROFILES: Array<GameProfile> = [
             monthly("Signal Shop", "https://zenless-zone-zero.fandom.com/wiki/Signal_Shop"),
         ]
     },
+    {
+        id: "silver-palace",
+        name: "Silver Palace",
+        resetClock: EVENT_SCHEDULES["silver-palace"],
+        recurringOnly: true,
+        recurring: [
+            daily("Daily Activities", "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/"),
+        ]
+    },
 ];

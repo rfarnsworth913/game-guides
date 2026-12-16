@@ -133,7 +133,8 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
         for (const profile of profiles) {
             if (interrupted) { break; }
             const config = configs.get(profile.id);
-            if (profile.id !== "global" && !config?.sourceList.some(source => source.id === "Version")) { errors.push(`${profile.name}: a Version source is required.`); continue; }
+            if (profile.id !== "global" && !config) { errors.push(`${profile.name}: missing parser configuration.`); continue; }
+            if (profile.id !== "global" && !profile.recurringOnly && !config?.sourceList.some(source => source.id === "Version")) { errors.push(`${profile.name}: a Version source is required.`); continue; }
             let service: DataService | undefined;
             try {
                 if (!options.dryRun) { service = new DataService(profile.id); await service.connect(); }

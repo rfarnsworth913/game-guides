@@ -13,6 +13,7 @@ export type Recurrence = {
     linked?: boolean;
 };
 export type GameProfile = {
+    recurringOnly?: boolean;
     id: string;
     name: string;
     resetClock: NonNullable<Event["schedule"]["resetClock"]>;
