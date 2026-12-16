@@ -1051,6 +1051,7 @@
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/Jarilo-VI",
+          "ignoredSections": ["Administrative District"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
