@@ -20,3 +20,6 @@ details { position: relative; }
 .editor-entries.columns-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @container (max-width: 800px) { .editor-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (max-width: 480px) { .editor-entries, .editor-entries.columns-two { grid-template-columns: minmax(0, 1fr); } }
+
+.checklist-editor.embedded { margin: 0; padding: 0; border: 0; }
+.embedded .editor-checklist { padding-inline: 12px; }

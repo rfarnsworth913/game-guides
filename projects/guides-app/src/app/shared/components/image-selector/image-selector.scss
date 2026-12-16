@@ -58,3 +58,10 @@ summary { cursor:pointer; color:var(--color-text-primary); font-size:13px; paddi
 @container (max-width:500px) { .image-control-row { flex-wrap:wrap; align-items:start; } .image-actions { width:100%; } [data-variant=artwork] .image-selector-body { grid-template-columns:1fr; } [data-variant=artwork] .image-preview-area { width:100%; height:min(320px,90cqw); } }
 @container (max-width:340px) { [data-variant=compact] .image-selector-body { grid-template-columns:1fr; } .image-url-entry { flex-wrap:wrap; } }
 @media (prefers-reduced-motion:reduce) { .image-spinner { animation:none; } }
+
+:host([embedded]) .image-selector {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    > .image-selector-heading { display: none; }
+}

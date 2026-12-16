@@ -138,6 +138,13 @@ export class StoryContentList {
         return this.contextNotes(row.context).filter(item => item.text.trim());
     }
     hasWorldNotes(row: StoryTableRow): boolean {return !!(row.notes.trim() || row.notesRight?.trim() || this.worldNotes(row).length);}
+    additionalQuestRequirements(id: string, context?: StoryContext) {
+        const shared = this.groupDefinition(id)?.chainRequirements;
+        return context?.requirements?.filter(item => !shared?.some(gate =>
+            gate.type === item.type && gate.text.trim() === item.text.trim() &&
+            (!item.targetId || gate.targetId === item.targetId)
+        )) ?? [];
+    }
     visiblePrerequisites(context?: StoryContext) {
         return (worldQuestPrerequisites(context) ?? []).filter(item => item.text.trim() || this.requirementTarget(item.targetId));
     }
@@ -166,7 +173,7 @@ export class StoryContentList {
             .some(section => section.entries.length > 0);
     }
     headerOnly(id: string): boolean {
-        return !this.routesEnabled(id) && !this.hasGroupChecklistEntries(id)
+        return !this.groupDefinition(id)?.chainRequirements?.length && !this.routesEnabled(id) && !this.hasGroupChecklistEntries(id)
             && !(this.worldQuest() ? this.worldGroups() : patchGroups(this.data())).find(group => group.id === id)?.rows.length;
     }
     hasHeaderDetails(id: string, routeTask?: StoryTableRow): boolean {const task = routeTask ?? this.headerTask(id); return !!task && !!(task.notes.trim() || task.notesRight?.trim() || this.worldNotes(task).length || this.visiblePrerequisites(task.context).length);}

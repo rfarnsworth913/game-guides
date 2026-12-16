@@ -47,3 +47,20 @@
         .guide-content-row:not(.guide-row-heading):not(:has(.guide-global-note)) { padding-inline: 12px; gap: 10px; .patch-media-provider { flex: 0 1 auto; max-width: 100%; } }
     }
 }
+
+.chain-requirements {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 16px;
+    background: color-mix(in srgb, var(--story-topic-accent) 5%, var(--guide-nested));
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    strong, span { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    strong { color: var(--muted); font-size: 12px; border-inline-end: 1px solid var(--line); padding-inline-end: 12px; }
+    svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--muted); }
+}
+
+.guide-content-row.child-quest { margin-inline-start: clamp(12px, 3vw, 32px); border-inline-start: 2px solid var(--story-topic-accent); }

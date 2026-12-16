@@ -6,7 +6,44 @@
 .group-icon-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.4; }
 .group-icon-select { display: flex; align-items: center; gap: 10px; min-width: 0; select { flex: 1; min-width: 0; margin: 0; min-height: 44px; } }
 .editor-settings-help { margin: 12px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; }
-.group-header-tracking-settings { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+
+.settings-label { margin: 0 0 16px; color: var(--color-text-secondary); text-transform: uppercase; font-size: 12px; font-weight: 600; }
+.behavior-heading { border-top: 1px solid var(--color-border); margin-top: 22px; padding-top: 22px; }
+.group-settings-body {
+    .compact-group-header > label, .group-default-patch, .group-reference label { font-size: 14px; font-weight: 600; }
+    .group-default-patch, .group-reference label { display: grid; gap: 8px; min-width: 0; margin: 0; line-height: 1.4; }
+    .group-default-patch > span { display: flex; align-items: center; gap: 4px; }
+    .group-default-patch label { width: auto; flex: none; display: inline; font: inherit; margin: 0; }
+    .compact-group-header > label > input, .group-default-patch input { font-weight: 400; }
+    .group-default-patch input { min-height: 44px; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; }
+    .patch-help, .group-reference a { display: grid; place-items: center; background: transparent; border: 0; padding: 0; color: var(--color-text-secondary); cursor: pointer; }
+    .patch-help { width: 18px; height: 18px; min-height: 0; }
+
+    .group-reference { position: relative; margin-top: 18px; }
+    .reference-input { display: flex; position: relative; align-items: center; min-width: 0; }
+    .reference-input svg { position: absolute; inset-inline-start: 12px; color: var(--color-text-secondary); }
+    .reference-input input { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding-inline: 38px 44px; min-height: 44px; font-weight: 400; }
+    .group-reference a { position: absolute; inset-inline-end: 0; bottom: 0; width: 44px; height: 44px; }
+    .group-reference a:hover, .patch-help:hover { color: var(--color-primary); }
+}
+.group-header-tracking-settings {
+    margin-bottom: 20px;
+    > .group-tracking-toggle { display: flex; justify-content: space-between; align-items: center; margin: 0 0 16px; cursor: pointer; font-size: 14px; }
+    small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--color-text-secondary); }
+    input[role=switch] {
+        appearance: none; flex: none; width: 40px; height: 22px; min-height: 0; box-sizing: border-box; margin: 0; padding: 3px;
+        border: 0; border-radius: 20px; background: var(--color-border); cursor: pointer;
+        &::before { content: ''; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--color-text-secondary); }
+        &:checked { background: var(--color-primary); }
+        &:checked::before { margin-inline-start: auto; background: var(--color-bg-primary); }
+        &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    }
+}
+.patch-help svg, .group-reference svg, .quest-details summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.quest-details { padding-inline: 16px; border-top: 1px solid var(--color-border); margin-top: 8px; padding-top: 8px; }
+.quest-details summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
+.quest-details[open] summary svg:first-child { transform: rotate(90deg); }
+
 .group-tracking-toggle { display: flex; align-items: center; gap: 8px; }
 .header-task-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
 .header-task-fields > label { display: grid; gap: 8px; min-width: 0; margin: 0; line-height: 1.4; }

@@ -12,6 +12,8 @@ export type StoryTableRow = {
     progressionRole?: 'required' | 'optional' | 'alternative' | 'untracked';
     rowType?: 'quest' | 'heading' | 'note';
     groupId?: string;
+    /** A direct child of a top-level quest in the same group. */
+    parentRowId?: string;
     contentUrl?: string;
     thumbnailUrl?: string;
     duration?: string;

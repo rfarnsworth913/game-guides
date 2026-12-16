@@ -224,6 +224,43 @@ describe('Story incomplete filter', () => {
         expect(fixture.componentInstance.expandedOutline()).toBe('');
         viewportHeight.mockRestore();
     });
+    it('blocks submission during a chain draft and discards parent edits on cancel', async () => {
+        const entry: Entry = { id: 'saved', game: 'genshin', kind: 'story', category: 'main-story', name: 'Existing quest',
+            mainStory: { ...emptyPatchOverview(), groups: [{ id: 'chain', title: 'Chapter' }] },
+            notes: '', quantity: 0, target: 0, rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '' };
+        const save = vi.fn();
+        TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: WorkspaceStore, useValue: {
+            save, entries: signal([entry]), initialized: signal(true), loading: signal(false), saving: signal(false), error: signal(''),
+        } }] });
+        const fixture = TestBed.createComponent(Story);
+        fixture.componentRef.setInput('game', 'genshin');
+        fixture.detectChanges();
+        const component = fixture.componentInstance;
+        component.editMode.set(true);
+        component.open('story', entry);
+        fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        root.querySelector<HTMLButtonElement>('[data-editor-group="chain"] .editor-group-link')!.click();
+        fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.chain-settings .add')!.click();
+        fixture.detectChanges();
+        expect(component.chainEdit.active()).toBe('Chapter');
+        expect(root.querySelector<HTMLButtonElement>('.modal-actions button[type=submit]')?.disabled).toBe(true);
+        await component.save();
+        expect(save).not.toHaveBeenCalled();
+        const field = root.querySelector<HTMLTextAreaElement>('.chain-settings textarea')!;
+        field.value = 'Reach rank 8';
+        field.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.chain-settings .confirm')!.click();
+        fixture.detectChanges();
+        expect(component.chainEdit.active()).toBe('');
+        root.querySelector<HTMLButtonElement>('.modal-actions button[type=button]')!.click();
+        fixture.detectChanges();
+        expect(component.editor).toBeNull();
+        expect(entry.mainStory?.groups?.[0].chainRequirements).toBeUndefined();
+        expect(save).not.toHaveBeenCalled();
+    });
     it('retains the conversion notice and undo action when changing an existing section', () => {
         const entry: Entry = { id: 'saved', game: 'genshin', kind: 'story', category: 'main-story', name: 'Existing quest', mainStory: emptyPatchOverview(),
             notes: '', quantity: 0, target: 0, rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '' };

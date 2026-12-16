@@ -20,6 +20,7 @@ import { worldQuestPrerequisites } from "@common/quests/world-quest";
 import { PatchBadge } from "../../../../shared/components/patch-badge/patch-badge";
 import type { StoryGroup, StoryRoute } from "@lib/types/story-group.type";
 import { StoryAvailability, StoryTrackingMode } from "@lib/enums/story-tracking.enum";
+import { ChainRequirements } from '../../context-editor/chain-requirements';
 import type { StoryContext } from "@lib/types/story-context.type";
 import { storyCompletionKey, storyRowDone, storyTemplateFor, storyTrackingMode } from "@common/quests/story-guide";
 import { emptyPatchOverview, httpUrl, storyImageUrl, patchGroups, preparePatchGroups } from "@common/quests/story-template";
@@ -27,11 +28,12 @@ import type { PatchOverview, StoryTableRow } from "@lib/types/story-template.typ
 import { characterStoryProfile } from '@common/characters/character-story';
 import { WORLD_QUEST_GROUP_TYPES } from '@lib/constants/world-quest.constants';
 import { hasGroupTracking, storyTemplateProgress } from '@common/quests/story-group-progress';
+import { StoryGroupIcon } from '../../group-icon/story-group-icon';
 import { STORY_GROUP_ICONS, storyGroupIconPreset } from '@lib/constants/story-group-icons.constants';
 
 @Component({
     selector: 'gg-patch-overview',
-    imports: [ChecklistEditor, SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
+    imports: [ChainRequirements, StoryGroupIcon, ChecklistEditor, SelectDirective, CheckboxDirective, FormsModule, DatePipe, JsonPipe, NgTemplateOutlet, ImageSelector, StoryContentList, StoryContextEditor, StorySubtypeEditor, MarkdownPipe, PatchBadge],
     templateUrl: "./patch-overview.html",
     styleUrls: ["./patch-overview.scss", "./patch-hero.scss", "./primary-quest-hero.scss", "./event-reading.scss", "./character-profile.scss", "./world-quest-title.scss", "./section-editor.scss", "./section-editor-nav.scss", "./group-editor-cards.scss", "./row-editor-list.scss", "./row-editor-fields.scss", "./endgame-activity.scss"],
 })
@@ -121,6 +123,11 @@ export class PatchOverviewTemplate {
     readonly canTrack = (row: StoryTableRow) => storyCompletionKey(this.entry(), row) !== null;
     editorContext(): StoryContext { const data = this.data(); data.context ??= {}; return data.context; }
     rowContext(row: StoryTableRow): StoryContext { row.context ??= {}; return row.context; }
+    readonly patchHelp = signal('');
+    setGroupReference(group: StoryGroup, url: string): void {
+        if (this.isQuestGroup(group)) {this.ensureMainQuest(group).contentUrl = url;}
+        else {group.contentUrl = url;}
+    }
     setHeaderTracking(group: StoryGroup, enabled: boolean): void {
         group.trackHeaderCompletion = enabled;
         if (enabled && !group.headerTask) {
@@ -158,9 +165,10 @@ export class PatchOverviewTemplate {
     routeGroup(row: StoryTableRow) {return this.data().groups?.find(group => group.id === row.groupId);}
     assignedRoute(row: StoryTableRow): string {return this.routeGroup(row)?.routes?.find(route => route.objectiveIds.includes(row.id))?.id ?? '';}
     assignRoute(row: StoryTableRow, id: string): void {
+        const ids = [row.id, ...this.childRows(row.id).map(child => child.id)];
         for (const route of this.routeGroup(row)?.routes ?? []) {
-            route.objectiveIds = route.objectiveIds.filter(objectiveId => objectiveId !== row.id);
-            if (route.id === id) {route.objectiveIds.push(row.id);}
+            route.objectiveIds = route.objectiveIds.filter(objectiveId => !ids.includes(objectiveId));
+            if (route.id === id) {route.objectiveIds.push(...ids);}
         }
     }
     readonly mainQuestTemplate = computed(() => ['main-story', 'side-stories'].includes(this.entry().category));
@@ -194,6 +202,17 @@ export class PatchOverviewTemplate {
     isQuestGroup(group: StoryGroup): boolean {
         return this.mainQuestTemplate() && group.groupType !== 'content';
     }
+    gridCount(group?: StoryGroup): number {
+        if (!group) {return 0;}
+        return (this.isQuestGroup(group) ? group.mainQuest?.checklists?.length ?? 0 : 0)
+            + (group.trackHeaderCompletion ? group.headerTask?.checklists?.length ?? 0 : 0);
+    }
+    existingQuestDetails(group: StoryGroup): StoryTableRow | undefined {
+        const row = group.mainQuest;
+        const context = row?.context;
+        return row && (row.notes || row.notesRight || context?.subtype || context?.requirements?.length ||
+            context?.relatedContentIds?.length) ? row : globalThis.undefined;
+    }
     ensureMainQuest(group: StoryGroup): StoryTableRow {
         group.mainQuest ??= { id: crypto.randomUUID(), groupId: group.id, content: group.title, contentUrl: '', contentType: '', patch: group.defaultPatch ?? '', notes: '' };
         return group.mainQuest;
@@ -204,7 +223,7 @@ export class PatchOverviewTemplate {
     }
     promoteMainQuest(row: StoryTableRow): void {
         const group = this.data().groups?.find(group => group.id === row.groupId);
-        if (!group || !this.isQuestGroup(group)) {return;}
+        if (row.parentRowId || !group || !this.isQuestGroup(group)) {return;}
         const previous = group.mainQuest;
         this.removeRow(row.id);
         if (previous) {this.data().rows.unshift({ ...previous, groupId: group.id, subQuest: false });}
@@ -217,6 +236,7 @@ export class PatchOverviewTemplate {
     }
     readonly failedImage = signal('');
     readonly failedHeaderImage = signal('');
+    readonly expandedChild = signal('');
     readonly expandedRow = signal('');
     readonly multilineRows = signal<string[]>([]);
     readonly draggingRow = signal('');
@@ -241,25 +261,29 @@ export class PatchOverviewTemplate {
         const menu = event.currentTarget as HTMLDetailsElement;
         if (!(event.relatedTarget instanceof Node) || !menu.contains(event.relatedTarget)) {menu.open = false;}
     }
-    toggleRow(event: Event, id: string): void {
+    toggleRow(event: Event, id: string, child = false): void {
         event.preventDefault();
-        this.expandedRow.set(this.expandedRow() === id ? '' : id);
+        const expanded = child ? this.expandedChild : this.expandedRow;
+        expanded.set(expanded() === id ? '' : id);
     }
     resizeNotes(event: Event): void {
         const input = event.target as HTMLTextAreaElement;
         input.style.height = 'auto';
         input.style.height = `${input.scrollHeight}px`;
     }
+    draggingChild(): boolean {
+        return !!this.data().rows.find(row => row.id === this.draggingRow())?.parentRowId;
+    }
     startRowDrag(event: DragEvent, row: StoryTableRow): void {
         if (!this.editing()) { event.preventDefault(); return; }
         event.dataTransfer?.setData('text/plain', row.id);
         if (event.dataTransfer) {event.dataTransfer.effectAllowed = 'move';}
         this.draggingRow.set(row.id);
-        this.expandedRow.set('');
+        if (row.parentRowId) {this.expandedChild.set('');} else {this.expandedRow.set('');}
     }
     allowRowDrop(event: DragEvent, row: StoryTableRow): void {
         const source = this.data().rows.find((item) => item.id === this.draggingRow());
-        if (!source || (source.groupId ?? '') !== (row.groupId ?? '')) {return;}
+        if (!source || source.parentRowId !== row.parentRowId || (source.groupId ?? '') !== (row.groupId ?? '')) {return;}
         event.preventDefault();
         if (event.dataTransfer) {event.dataTransfer.dropEffect = 'move';}
         const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect();
@@ -270,9 +294,11 @@ export class PatchOverviewTemplate {
         event.preventDefault();
         const rows = this.data().rows;
         const source = rows.find((row) => row.id === this.draggingRow());
-        if (source && source !== target && (source.groupId ?? '') === (target.groupId ?? '')) {
-            const next = rows.filter((row) => row !== source);
-            next.splice(next.indexOf(target) + (this.rowDropAfter() ? 1 : 0), 0, source);
+        if (source && source !== target && source.parentRowId === target.parentRowId && (source.groupId ?? '') === (target.groupId ?? '')) {
+            const block = rows.filter(row => row === source || row.parentRowId === source.id);
+            const next = rows.filter(row => row !== source && row.parentRowId !== source.id);
+            const last = this.childRows(target.id).at(-1) ?? target;
+            next.splice(this.rowDropAfter() ? next.indexOf(last) + 1 : next.indexOf(target), 0, ...block);
             this.data().rows = next;
             afterNextRender(() => {
                 const card = [...this.host.nativeElement.querySelectorAll<HTMLElement>('[data-story-editor-row]')]
@@ -398,8 +424,8 @@ export class PatchOverviewTemplate {
             button?.scrollIntoView?.({ block: 'center', behavior: 'instant' });
         }, { injector: this.injector });
     }
-    rowsForGroup(id: string): StoryTableRow[] {
-        return this.data().rows.filter((row) => (row.groupId ?? '') === id);
+    rowsForGroup(id: string, rootsOnly = false): StoryTableRow[] {
+        return this.data().rows.filter((row) => (row.groupId ?? '') === id && (!rootsOnly || !row.parentRowId));
     }
     addRow(groupId = '', rowType: StoryTableRow['rowType'] = 'quest'): void {
         const id = crypto.randomUUID();
@@ -414,7 +440,24 @@ export class PatchOverviewTemplate {
         });
         this.expandedRow.set(id);
     }
+    childRows(id: string): StoryTableRow[] {
+        return this.data().rows.filter(row => row.parentRowId === id);
+    }
+    addChild(parent: StoryTableRow): void {
+        const rows = this.data().rows;
+        if (!rows.includes(parent) || parent.parentRowId || (parent.rowType && parent.rowType !== 'quest')) {return;}
+        const last = this.childRows(parent.id).at(-1) ?? parent;
+        const child: StoryTableRow = {
+            id: crypto.randomUUID(), parentRowId: parent.id, rowType: 'quest', content: '', contentType: '', notes: '',
+            patch: parent.patch || this.routeGroup(parent)?.defaultPatch || '',
+            ...(parent.groupId ? { groupId: parent.groupId } : {}),
+        };
+        rows.splice(rows.indexOf(last) + 1, 0, child);
+        this.assignRoute(child, this.assignedRoute(parent));
+        this.expandedChild.set(child.id);
+    }
     removeRow(id: string): void {
+        for (const child of this.childRows(id)) {delete child.parentRowId;}
         this.data().rows = this.data().rows.filter((row) => row.id !== id);
         for (const group of this.data().groups ?? []) {
             for (const route of group.routes ?? []) {route.objectiveIds = route.objectiveIds.filter(objectiveId => objectiveId !== id);}
@@ -427,7 +470,13 @@ export class PatchOverviewTemplate {
         const rows = this.data().rows;
         const target = this.rowTarget(index, direction);
         if (target < 0) {return;}
-        [rows[index], rows[target]] = [rows[target], rows[index]];
+        const source = rows[index];
+        const sibling = rows[target];
+        const children = this.childRows(source.id);
+        const remaining = rows.filter(row => row !== source && row.parentRowId !== source.id);
+        const last = this.childRows(sibling.id).at(-1) ?? sibling;
+        remaining.splice(direction > 0 ? remaining.indexOf(last) + 1 : remaining.indexOf(sibling), 0, source, ...children);
+        this.data().rows = remaining;
     }
     rowTarget(index: number, direction: number): number {
         const rows = this.data().rows;
@@ -436,7 +485,7 @@ export class PatchOverviewTemplate {
             target >= 0 && target < rows.length;
             target += direction
         ) {
-            if (rows[target].groupId === rows[index].groupId) {return target;}
+            if (rows[target].groupId === rows[index].groupId && rows[target].parentRowId === rows[index].parentRowId) {return target;}
         }
         return -1;
     }

@@ -265,7 +265,7 @@ try {
     assert.equal(seeded.status, 200, await seeded.text());
     console.log('PASS API authentication: real RS256 validation, guest denial, editor allowlist, invalid claims/signature denial.');
 
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: process.env['E2E_HEADED'] !== '1' });
     const { page: guest } = await newPage();
     await openStory(guest);
     assert.equal(await guest.$('gg-story .story-mode-toggle'), null);
@@ -341,10 +341,58 @@ try {
     assert.ok(editorLayout.sidebarLeft >= editorLayout.dialogLeft && editorLayout.paneLeft >= editorLayout.sidebarRight - 1 && editorLayout.paneWidth > 400, 'Editor panes must stay inside the dialog and use separate columns.');
     const beforeGroupEdits = await repository.read('genshin');
     await editor.click(`${workspace} [data-editor-group="quest-group"] .editor-group-link`);
+    const chain = editor.locator(workspace + ' .patch-edit-group:not([hidden]) gg-chain-requirements');
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Adventure Rank 8');
+    assert.ok(await editor.locator('gg-story [role=dialog] .modal-actions button[type=submit]').isDisabled());
+    const desktop = editor.viewportSize()!;
+    for (const width of [desktop.width, 390]) {
+        await editor.setViewportSize({ width, height: desktop.height });
+        for (const theme of ['light', 'dark']) {
+            const layout = await chain.evaluate((element, mode) => {
+                const root = document.documentElement;
+                const classes = root.className;
+                const previous = root.dataset['theme'];
+                root.classList.remove('theme-dark', 'theme-light');
+                root.classList.add('theme-' + mode);
+                root.dataset['theme'] = mode;
+                const fields = element.querySelector('.fields')!;
+                const type = [...fields.querySelectorAll('select, button, [role=combobox]')]
+                    .find(control => !control.closest('.description') && control.getBoundingClientRect().width > 50);
+                const description = fields.querySelector('textarea')!.getBoundingClientRect();
+                const result = {
+                    offset: Math.abs((type?.getBoundingClientRect().top ?? -1) - description.top),
+                    fits: element.scrollWidth <= element.clientWidth,
+                    columns: getComputedStyle(fields).gridTemplateColumns.split(' ').length,
+                    surface: getComputedStyle(element.querySelector('.draft')!).backgroundColor,
+                };
+                root.className = classes;
+                if (previous) {root.dataset['theme'] = previous;} else {delete root.dataset['theme'];}
+                return result;
+            }, theme);
+            assert.ok(layout.fits, theme + ' requirement overflow at ' + width);
+            if (width !== 390) {assert.ok(layout.offset <= 1, 'Requirement control offset ' + layout.offset);}
+            assert.equal(layout.columns, width === 390 ? 1 : 2);
+            assert.notEqual(layout.surface, 'rgba(0, 0, 0, 0)');
+        }
+    }
+    await editor.setViewportSize(desktop);
+    await chain.locator('textarea').press('Escape');
+    await chain.locator('.toggle').click();
     const rowEditor = `${workspace} [data-story-editor-row="e2e-row"]`;
     await editor.click(`${rowEditor} [aria-label="Edit E2E Objective"]`);
     await editor.waitForSelector(`${rowEditor} .compact-row-fields`, { state: 'visible' });
     assert.equal(await editor.$$eval(`${rowEditor} .context-panel-toggle`, buttons => buttons.every(button => button.getAttribute('aria-expanded') === 'false')), true);
+    await editor.click(rowEditor + ' .add-child');
+    const childEditor = editor.locator(rowEditor + ' [data-story-editor-row]');
+    await childEditor.locator('.row-title-field input').fill('Optional exploration');
+    assert.equal(await childEditor.locator('.child-content').count(), 0);
+    assert.equal(await childEditor.locator('.compact-row-fields').isVisible(), true);
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.ok(await childEditor.evaluate(element => element.scrollWidth <= element.clientWidth), 'Nested quest must fit mobile editor');
+    await editor.setViewportSize(desktop);
+    await childEditor.locator('.row-remove').click();
+    await childEditor.waitFor({ state: 'detached' });
     await editor.click(`${rowEditor} .context-panel-toggle`);
     await editor.waitForSelector(`${rowEditor} .context-panel-body.expanded`);
     await editor.$eval(`${workspace} .section-editor-main`, element => { element.scrollTop = 0; });
@@ -411,30 +459,19 @@ try {
     const guideContext = 'gg-story [role=dialog] .section-editor-template-details > gg-story-context-editor';
     const contextLabels = await editor.$$eval(`${guideContext} label`, labels => labels.map(label => label.textContent ?? '').join('\n'));
     assert.ok(!/Tracking mode|Current cycle ID|Reset schedule|Chapter \/ act|Quest chain|Region|Area/.test(contextLabels));
-    await editor.$eval(guideContext, element => {
-        const button = [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === '+ Add requirement');
-        if (!button) throw new Error('Add requirement control is missing.');
-        button.click();
-    });
-    await editor.waitForSelector(`${guideContext} gg-requirement-picker input`, { state: 'visible' });
-    await editor.type(`${guideContext} gg-requirement-picker input`, 'objective');
-    await editor.waitForFunction((selector: string) => document.querySelector(selector)?.textContent?.includes('E2E Objective'), `${guideContext} [role=listbox]`, {});
-    await editor.locator(`${guideContext} [role=option]`).filter({hasText: 'E2E Objective'}).click();
-    await editor.waitForSelector(`${guideContext} .requirement-selected`);
-    assert.match(await editor.$eval(`${guideContext} .requirement-selected`, element => element.textContent ?? ''), /E2E Objective/);
-    assert.equal(await editor.$(`${guideContext} [role=listbox]`), null);
-    await editor.$eval(guideContext, element => {
-        const button = [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === '+ Add requirement');
-        if (!button) throw new Error('Add requirement control is missing.');
-        button.click();
-    });
-    await editor.waitForFunction((selector: string) => document.querySelectorAll(selector).length === 2, `${guideContext} .guide-requirement-editor`, {});
-    await editor.$$eval(`${guideContext} .guide-requirement-editor textarea`, elements => {
-        const input = elements.at(-1) as HTMLTextAreaElement;
-        input.value = 'Reach Adventure Rank 25'; input.dispatchEvent(new Event('input', { bubbles: true }));
-        input.scrollIntoView({ block: 'center' });
-    });
-    assert.equal(await editor.$(`${guideContext} .guide-requirement-editor:last-of-type details.requirement-link-options`), null);
+    assert.doesNotMatch(contextLabels, /Related content IDs/);
+    await editor.click(workspace + ' [data-editor-group="quest-group"] .editor-group-link');
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Complete the objective');
+    await chain.locator('.link-action').click();
+    await chain.locator('input[type=search]').fill('objective');
+    await chain.getByRole('option').filter({ hasText: 'E2E Objective' }).click();
+    assert.match(await chain.locator('.linked').innerText(), /E2E Objective/);
+    await chain.locator('.confirm').click();
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Reach Adventure Rank 25');
+    assert.equal(await chain.locator('gg-requirement-picker').count(), 0);
+    await chain.locator('.confirm').click();
     await editor.screenshot({ path: join(artifacts, 'section-editor-requirements.png') });
     await editor.click(`${workspace} .editor-overview-link:not(.editor-template-details-link)`);
     await editor.$eval('gg-story [role=dialog] input[name=title]', element => {
@@ -448,7 +485,7 @@ try {
     const png = await sharp({ create: { width: 12, height: 4, channels: 4, background: { r: 80, g: 120, b: 160, alpha: 1 } } }).png().toBuffer();
     await writeFile(imagePath, png);
     await editor.click(`${workspace} .editor-template-details-link`);
-    const fileInput = await editor.$('gg-story [role=dialog] .patch-image-editor gg-image-selector input[type=file]');
+    const fileInput = await editor.$('gg-story [role=dialog] gg-image-selector.patch-image-editor input[type=file]');
     assert.ok(fileInput);
     await fileInput.setInputFiles(imagePath);
     await editor.waitForFunction(() => document.querySelector('gg-story [role=dialog] .patch-image-editor .pending-image, gg-story [role=dialog] .patch-image-editor .image-error'));
@@ -478,10 +515,12 @@ try {
     await editor.screenshot({ path: join(artifacts, 'primary-quest-reading-mobile.png') });
     await editor.setViewportSize({ width: 1440, height: 1000 });
     assert.equal((await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.imageUrl, image.url);
-    const savedContext = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.context;
-    assert.equal(savedContext?.requirements?.[0].targetId, 'quest:e2e-quest:e2e-row');
-    assert.equal(savedContext?.requirements?.[1].text, 'Reach Adventure Rank 25');
-    assert.equal(savedContext?.requirements?.[1].targetId, globalThis.undefined);
+    const savedStory = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory;
+    const savedContext = savedStory?.context;
+    const savedGroup = savedStory?.groups?.find(group => group.id === 'quest-group');
+    assert.equal(savedGroup?.chainRequirements?.[0].targetId, 'quest:e2e-quest:e2e-row');
+    assert.equal(savedGroup?.chainRequirements?.[1].text, 'Reach Adventure Rank 25');
+    assert.equal(savedGroup?.chainRequirements?.[1].targetId, globalThis.undefined);
     assert.equal(savedContext?.region, 'Original region');
     assert.equal(savedContext?.area, 'Original area');
     assert.equal(savedContext?.chain, 'Original chain');

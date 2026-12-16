@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { StoryChecklist, StoryChecklistEntry } from '@lib/types/story-checklist.type';
 import type { StoryTableRow } from '@lib/types/story-template.type';
@@ -16,7 +16,9 @@ import { StoryGroupIcon } from '../group-icon/story-group-icon';
     styleUrl: './checklist-editor.scss',
 })
 export class ChecklistEditor {
-    readonly row = input.required<StoryTableRow>();
+    readonly row = input.required<StoryTableRow | undefined>();
+    readonly embedded = input(false);
+    readonly created = output<StoryChecklist>();
     readonly icons = STORY_GROUP_ICONS;
     readonly mode = signal<'section' | 'entry' | 'bulk' | 'delete-section' | 'delete-entry' | null>(null);
     readonly selected = signal<string>('');
@@ -27,7 +29,7 @@ export class ChecklistEditor {
     readonly error = signal('');
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
     private drag: { sectionId: string; itemId?: string } | null = null;
-    sections(): StoryChecklist[] { return this.row().checklists ?? []; }
+    sections(): StoryChecklist[] { return this.row()?.checklists ?? []; }
     section(): StoryChecklist | undefined { return this.sections().find(section => section.id === this.selected()); }
     close(): void { this.mode.set(null); this.error.set(''); }
     editSection(section?: StoryChecklist): void {
@@ -42,7 +44,13 @@ export class ChecklistEditor {
         const index = sections.findIndex(section => section.id === draft.id);
         if (index < 0 && sections.length >= 100) { this.error.set('A row supports up to 100 checklist sections.'); return; }
         const saved = { ...draft, title: draft.title.trim() };
-        this.row().checklists = index < 0 ? [...sections, saved] : sections.map(section => section.id === draft.id ? { ...saved, entries: section.entries } : section);
+        const row = this.row();
+        if (!row) {
+            this.created.emit(saved);
+            this.close();
+            return;
+        }
+        row.checklists = index < 0 ? [...sections, saved] : sections.map(section => section.id === draft.id ? { ...saved, entries: section.entries } : section);
         this.close();
     }
     editItem(section: StoryChecklist, item?: StoryChecklistEntry): void {
@@ -83,11 +91,11 @@ export class ChecklistEditor {
         this.selected.set(section.id); this.itemDraft.set(item ?? null); this.mode.set(item ? 'delete-entry' : 'delete-section');
     }
     deleteSelected(): void {
-        if (this.mode() === 'delete-section') { this.row().checklists = this.sections().filter(section => section.id !== this.selected()); }
+        if (this.mode() === 'delete-section') { this.row()!.checklists = this.sections().filter(section => section.id !== this.selected()); }
         else { const section = this.section(); if (section) { section.entries = section.entries.filter(item => item.id !== this.itemDraft()?.id); } }
         this.close();
     }
-    moveSection(index: number, delta: number): void { const sections = [...this.sections()]; this.move(sections, index, index + delta); this.row().checklists = sections; }
+    moveSection(index: number, delta: number): void { const sections = [...this.sections()]; this.move(sections, index, index + delta); this.row()!.checklists = sections; }
     moveItem(section: StoryChecklist, index: number, delta: number): void { const items = [...section.entries]; this.move(items, index, index + delta); section.entries = items; }
     private move<T>(items: T[], from: number, to: number): void {
         if (from >= 0 && from < items.length && to >= 0 && to < items.length) { const [item] = items.splice(from, 1); items.splice(to, 0, item); }
@@ -115,7 +123,7 @@ export class ChecklistEditor {
         if (this.drag?.itemId && item && this.drag.sectionId === section.id) {
             const items = [...section.entries]; this.move(items, items.findIndex(entry => entry.id === this.drag?.itemId), items.indexOf(item)); section.entries = items;
         } else if (this.drag && !this.drag.itemId && !item) {
-            const sections = [...this.sections()]; this.move(sections, sections.findIndex(entry => entry.id === this.drag?.sectionId), sections.indexOf(section)); this.row().checklists = sections;
+            const sections = [...this.sections()]; this.move(sections, sections.findIndex(entry => entry.id === this.drag?.sectionId), sections.indexOf(section)); this.row()!.checklists = sections;
         }
         this.drag = null;
     }

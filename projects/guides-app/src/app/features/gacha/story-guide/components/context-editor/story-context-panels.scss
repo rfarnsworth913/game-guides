@@ -8,3 +8,11 @@
 .context-panel-content { display: grid; gap: 16px; padding: 16px; .guide-help { margin: 0; } > label { margin: 0; } > button { justify-self: start; } }
 @media (max-width: 650px) { .context-panel-content { padding: 12px; } }
 @media (prefers-reduced-motion: reduce) { .context-panel-body, .context-panel-chevron { transition: none; } }
+
+:host(.row-context) {
+    .guide-panel-context { gap: 0; margin: 0; }
+    .context-panel { border: 0; border-top: 1px solid var(--color-border); border-radius: 0; }
+    .context-panel-toggle { background: transparent; padding-inline: 0; }
+    .context-panel-chevron { order: -1; margin: 0; }
+    .context-panel-count { margin-inline-start: auto; }
+}
