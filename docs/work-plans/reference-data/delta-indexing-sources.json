@@ -102,12 +102,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://www.youtube.com/@mugmoth",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://www.youtube.com/@Tsunul",
           "system": "youtube",
           "kind": "channel",
@@ -2281,6 +2275,7 @@
           "url": "https://zenless-zone-zero.fandom.com/wiki/Deadly_Assault",
           "system": "fandom",
           "kind": "page",
+          "ignoredSections": ["Adversity Mode"],
           "verificationStatus": "unverified"
         },
         {
