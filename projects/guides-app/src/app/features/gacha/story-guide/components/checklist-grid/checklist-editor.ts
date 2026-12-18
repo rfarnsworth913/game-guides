@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { StoryChecklist, StoryChecklistEntry } from '@lib/types/story-checklist.type';
@@ -33,7 +34,7 @@ export class ChecklistEditor {
     section(): StoryChecklist | undefined { return this.sections().find(section => section.id === this.selected()); }
     close(): void { this.mode.set(null); this.error.set(''); }
     editSection(section?: StoryChecklist): void {
-        this.sectionDraft.set(section ? structuredClone(section) : { id: crypto.randomUUID(), template: 'checklist-grid', title: '', columns: 3,
+        this.sectionDraft.set(section ? structuredClone(section) : { id: generateId(EntityType.Checklist), template: 'checklist-grid', title: '', columns: 3,
             collapsible: true, showCount: true, showPercentage: true, includeInParentProgress: false, entries: [] });
         this.error.set(''); this.mode.set('section');
     }
@@ -55,7 +56,7 @@ export class ChecklistEditor {
     }
     editItem(section: StoryChecklist, item?: StoryChecklistEntry): void {
         this.selected.set(section.id); this.editingItem.set(!!item);
-        this.itemDraft.set(item ? structuredClone(item) : { id: crypto.randomUUID(), title: '' });
+        this.itemDraft.set(item ? structuredClone(item) : { id: generateId(EntityType.ChecklistEntry), title: '' });
         this.error.set(''); this.mode.set('entry');
     }
     saveItem(another = false): void {
@@ -69,7 +70,7 @@ export class ChecklistEditor {
             ...(draft.referenceUrl?.trim() ? { referenceUrl: draft.referenceUrl.trim() } : {}), ...(draft.missable ? { missable: true } : {}) };
         section.entries = this.editingItem() ? section.entries.map(item => item.id === draft.id ? saved : item) : [...section.entries, saved];
         if (another) {
-            this.itemDraft.set({ id: crypto.randomUUID(), title: '' }); this.editingItem.set(false); this.error.set('');
+            this.itemDraft.set({ id: generateId(EntityType.ChecklistEntry), title: '' }); this.editingItem.set(false); this.error.set('');
             queueMicrotask(() => this.host.nativeElement.querySelector<HTMLInputElement>('[data-checklist-title]')?.focus());
         } else { this.close(); }
     }
@@ -85,7 +86,7 @@ export class ChecklistEditor {
     }
     duplicate(section: StoryChecklist, item: StoryChecklistEntry): void {
         if (section.entries.length >= 1000) { return; }
-        const entries = [...section.entries]; entries.splice(entries.indexOf(item) + 1, 0, { ...structuredClone(item), id: crypto.randomUUID() }); section.entries = entries;
+        const entries = [...section.entries]; entries.splice(entries.indexOf(item) + 1, 0, { ...structuredClone(item), id: generateId(EntityType.ChecklistEntry) }); section.entries = entries;
     }
     confirmDelete(section: StoryChecklist, item?: StoryChecklistEntry): void {
         this.selected.set(section.id); this.itemDraft.set(item ?? null); this.mode.set(item ? 'delete-entry' : 'delete-section');

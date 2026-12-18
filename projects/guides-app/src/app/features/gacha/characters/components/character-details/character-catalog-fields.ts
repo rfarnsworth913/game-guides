@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import {Component,input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
@@ -20,7 +21,7 @@ export class CharacterCatalogFields {
     readonly entries = input<Entry[]>([]);
     readonly standalone = {standalone:true};
     setProfile(id:string):void {if(id){this.definition().progressionProfileId = id;}else{delete this.definition().progressionProfileId;}}
-    addResource():void {(this.definition().resources ??= []).push({id:`resource-${crypto.randomUUID()}`,category:'build-guides',title:'',sourceType:'external',url:'',sortOrder:this.definition().resources?.length ?? 0});}
+    addResource():void {(this.definition().resources ??= []).push({id:generateId(EntityType.Resource),category:'build-guides',title:'',sourceType:'external',url:'',sortOrder:this.definition().resources?.length ?? 0});}
     setSource(resource:CharacterResource,type:'internal'|'external'):void {
         resource.sourceType = type;if(type === 'external'){delete resource.contentId;resource.url = '';}else{delete resource.url;resource.contentId = '';}
     }

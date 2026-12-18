@@ -1,3 +1,4 @@
+import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { eventCollectionIssues } from '@common/events/event-catalog-validation';
 import { eventScheduleIssues } from '@common/events/event-schedule-validation';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
@@ -152,7 +153,7 @@ export class Workspace {
         this.editor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(catalogTypes[kind as Kind]),
                   kind: kind as Kind,
                   game: this.context()?.gameId ?? 'genshin',
                   name: '',

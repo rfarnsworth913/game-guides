@@ -7,16 +7,6 @@ import type { Event } from "@lib/types/events.type";
 
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
 export const eventDateText = (value: unknown): string => (value instanceof Date ? value.toISOString() : text(value));
-const key = (value: string) => value.normalize("NFKC").trim().replace(/\s+/g, " ")
-    .toLowerCase();
-
-/** Portable deterministic identity; occurrence dates deliberately do not participate. */
-export function eventDefinitionId (game: string, name: string, url: string): string {
-    let hash = 0xcbf29ce484222325n;
-    for (const char of `${game}\n${key(name)}\n${url.trim()}`) { hash = BigInt.asUintN(64, hash * 0x100000001b3n + BigInt(char.codePointAt(0)!)); }
-    return `event-${hash.toString(16).padStart(16, "0")}`;
-}
-
 /** A period change invalidates personal completion and scheduling without retaining old catalog occurrences. */
 export function eventCycle (event: Event): string | undefined {
     return event.schedule.recurrence === EventRecurrence.None ? globalThis.undefined

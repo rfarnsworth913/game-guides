@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { Component, inject, input, output, OnInit } from '@angular/core';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -78,15 +79,15 @@ export class GameRulesEditor implements OnInit {
     select(tab: string): void { this.snapshot(); this.tab = tab; if (tab === 'Inventory') {this.inventoryVisited = true;} }
     csv(value: string): string[] { return value.split(',').map(value => value.trim()).filter(Boolean); }
     numbers(value: string): number[] { return this.csv(value).map(Number); }
-    addProfile(): void { (this.draft().progressionProfiles ??= []).push({ id: `profile-${crypto.randomUUID()}`, gameId: this.game(), tracks: [] }); }
+    addProfile(): void { (this.draft().progressionProfiles ??= []).push({ id: generateId(EntityType.Profile), gameId: this.game(), tracks: [] }); }
     cleanAbility(track: ProgressionTrackDefinition): void { if (!track.abilityId?.trim()) {delete track.abilityId;} }
     addDependency(track: ProgressionTrackDefinition): void { (track.dependencies ??= []).push({ trackId: '', requiredValue: 0 }); }
     addCost(track: ProgressionTrackDefinition): void { (track.upgradeCosts ??= []).push({ fromValue: 0, toValue: 1, materials: [{itemId: '', quantity: 1}] }); }
-    addSlot(): void { this.draft().equipmentSlots.push({id: `slot-${crypto.randomUUID()}`, label: '', limit: 1}); }
-    addLegacyTrack(): void { this.draft().progressionTracks.push({id: `track-${crypto.randomUUID()}`, label: '', max: 1}); }
+    addSlot(): void { this.draft().equipmentSlots.push({id: generateId(EntityType.Slot), label: '', limit: 1}); }
+    addLegacyTrack(): void { this.draft().progressionTracks.push({id: generateId(EntityType.Track), label: '', max: 1}); }
     addRank(): void { (this.draft().ascensionRanks ??= []).push({levelCap: this.draft().levelCap, skillLevelCap: 1}); }
     addTrack(profile: CharacterProgressionProfile): void {
-        profile.tracks.push({ id: `track-${crypto.randomUUID()}`, label: '', type: 'custom', minValue: 0, maxValue: 1, displayOrder: profile.tracks.length });
+        profile.tracks.push({ id: generateId(EntityType.Track), label: '', type: 'custom', minValue: 0, maxValue: 1, displayOrder: profile.tracks.length });
     }
     setType(track: ProgressionTrackDefinition, type: ProgressionTrackDefinition['type']): void {
         track.type = type;

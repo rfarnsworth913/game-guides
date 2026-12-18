@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import type { CatalogEntry, Entry, PlayerState } from '@lib/types/workspace.type';
 import { eventCatalogProjection, eventDateText } from './event-definition';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
@@ -68,7 +69,7 @@ function mergeProfiles(left: PatchOverview, right: PatchOverview, name: string):
 }
 
 /** Preserve placement IDs and row IDs so existing player progress remains valid. */
-export function linkStoryEvents(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => crypto.randomUUID()) {
+export function linkStoryEvents(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => generateId(EntityType.Event)) {
     const result = structuredClone(entries);
     let created = 0, linked = 0;
     for (const story of result.filter(entry => entry.kind === 'story' && entry.category === 'events' && !entry.eventId && !entry.characterId)) {

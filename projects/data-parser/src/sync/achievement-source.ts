@@ -1,3 +1,5 @@
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import { ACHIEVEMENT_SOURCES, getAchievementSource } from '@lib/constants/achievement-sources.constants';
 import { createHash } from 'node:crypto';
 import { parseAchievementCategories } from '@common/achievements/achievement-catalog';
@@ -12,7 +14,7 @@ export { GENSHIN_ACHIEVEMENT_SOURCE, HSR_ACHIEVEMENT_SOURCE } from '@lib/constan
 type AchievementSource = typeof ACHIEVEMENT_SOURCES[number];
 const heading = (text: string) => text.replace(/\[\s*(?:edit)?\s*\]/gi, '').trim().toLowerCase();
 const text = (value: string) => value.replace(/\s+/g, ' ').trim();
-const id = (gameId: string, kind: string, key: string) => `${gameId}-${kind}-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
+const id = (gameId: string, kind: string, key: string) => sourceId(kind === 'category' ? EntityType.AchievementCategory : EntityType.Achievement, `${gameId}-${kind}-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`);
 const article = (cell: Cell | undefined, source: AchievementSource) => cell?.links.find(link => {
     try {
         const url = new URL(link.url);

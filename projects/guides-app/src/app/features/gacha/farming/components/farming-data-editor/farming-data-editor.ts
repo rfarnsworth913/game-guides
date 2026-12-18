@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, effect, inject, input, output, signal } from '@angular/core';
@@ -82,7 +83,7 @@ export class FarmingDataEditor {
     }
     addSource(): void {
         this.data.sources.push({
-            id: crypto.randomUUID(),
+            id: generateId(EntityType.FarmingSource),
             name: '',
             category: '',
             region: '',
@@ -105,7 +106,7 @@ export class FarmingDataEditor {
     }
     addServer(): void {
         this.data.servers.push({
-            id: crypto.randomUUID(),
+            id: generateId(EntityType.Server),
             name: '',
             timeZone: '',
             resetHour: 0,

@@ -1,4 +1,4 @@
-import { eventDefinitionId } from '@common/events/event-definition';
+import { eventDefinitionId } from './source-id';
 import { biweeklyStart } from '@common/events/event-occurrence';
 import { classifyGameEvent } from '@common/events/event-classification';
 import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';

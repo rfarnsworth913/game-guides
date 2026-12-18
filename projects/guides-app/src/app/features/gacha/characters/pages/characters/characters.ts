@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { CharacterOwnershipStatus, CharacterGoalStatus } from '../../enums/characters.enum';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
@@ -304,7 +305,7 @@ export class Characters {
         this.definitionEditor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(EntityType.Character),
                   game: this.game(),
                   kind: 'characters',
                   name: '',
@@ -446,7 +447,7 @@ export class Characters {
         } else {this.error = this.store.error();}
     }
     addSkill(skills: CharacterSkill[]): void {
-        skills.push({ id: crypto.randomUUID(), name: '', description: '', maxLevel: 1 });
+        skills.push({ id: generateId(EntityType.Skill), name: '', description: '', maxLevel: 1 });
     }
     characterLevelCap(target = false): number {
         return (

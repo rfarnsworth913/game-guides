@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { ChecklistEditor } from '../../checklist-grid/checklist-editor';
 import { checklistTasks } from '@common/quests/story-checklist';
 import { SelectDirective } from '../../../../../../shared/directives/select/select';
@@ -142,7 +143,7 @@ export class PatchOverviewTemplate {
     setHeaderTracking(group: StoryGroup, enabled: boolean): void {
         group.trackHeaderCompletion = enabled;
         if (enabled && !group.headerTask) {
-            group.headerTask = { ...structuredClone(group.mainQuest ?? { contentType: '', content: group.title, patch: group.defaultPatch || '', notes: '', contentUrl: group.contentUrl || '' }), id: crypto.randomUUID() };
+            group.headerTask = { ...structuredClone(group.mainQuest ?? { contentType: '', content: group.title, patch: group.defaultPatch || '', notes: '', contentUrl: group.contentUrl || '' }), id: generateId(EntityType.ContentRow) };
             delete group.headerTask.checklists;
             delete group.headerTask.groupId;
             delete group.headerTask.progressionRole;
@@ -160,12 +161,12 @@ export class PatchOverviewTemplate {
     }
     addRoute(group: StoryGroup): void {
         group.routes ??= [];
-        if (group.routes.length < 26) {group.routes.push({ id: crypto.randomUUID(), title: `Route ${String.fromCharCode(65 + group.routes.length)}`, objectiveIds: [] });}
+        if (group.routes.length < 26) {group.routes.push({ id: generateId(EntityType.Route), title: `Route ${String.fromCharCode(65 + group.routes.length)}`, objectiveIds: [] });}
     }
     setRouteTracking(route: StoryRoute, enabled: boolean): void {
         route.trackHeaderCompletion = enabled;
         if (enabled && !route.headerTask) {
-            route.headerTask = { id: crypto.randomUUID(), content: route.title, contentType: '', patch: '', notes: '' };
+            route.headerTask = { id: generateId(EntityType.ContentRow), content: route.title, contentType: '', patch: '', notes: '' };
         }
     }
     removeRoute(group: StoryGroup, id: string): void {group.routes = group.routes?.filter(route => route.id !== id);}
@@ -225,7 +226,7 @@ export class PatchOverviewTemplate {
             context?.relatedContentIds?.length) ? row : globalThis.undefined;
     }
     ensureMainQuest(group: StoryGroup): StoryTableRow {
-        group.mainQuest ??= { id: crypto.randomUUID(), groupId: group.id, content: group.title, contentUrl: '', contentType: '', patch: group.defaultPatch ?? '', notes: '' };
+        group.mainQuest ??= { id: generateId(EntityType.ContentRow), groupId: group.id, content: group.title, contentUrl: '', contentType: '', patch: group.defaultPatch ?? '', notes: '' };
         return group.mainQuest;
     }
     setMainQuestTitle(group: StoryGroup, title: string): void {
@@ -352,7 +353,7 @@ export class PatchOverviewTemplate {
     addGroup(groupType: 'quest' | 'content' = 'quest'): void {
         preparePatchGroups(this.data());
         const narrative = this.mainQuestTemplate();
-        const group: StoryGroup = { id: crypto.randomUUID(), title: narrative && groupType === 'quest' ? 'New ' + this.questEditorLabel().toLowerCase() : 'New group', ...(narrative ? { groupType } : {}) };
+        const group: StoryGroup = { id: generateId(EntityType.ContentGroup), title: narrative && groupType === 'quest' ? 'New ' + this.questEditorLabel().toLowerCase() : 'New group', ...(narrative ? { groupType } : {}) };
         if (this.isQuestGroup(group)) {this.ensureMainQuest(group);}
         this.data().groups!.push(group);
         this.selectEditorPanel(group.id);
@@ -439,7 +440,7 @@ export class PatchOverviewTemplate {
         return this.data().rows.filter((row) => (row.groupId ?? '') === id && (!rootsOnly || !row.parentRowId));
     }
     addRow(groupId = '', rowType: StoryTableRow['rowType'] = 'quest'): void {
-        const id = crypto.randomUUID();
+        const id = generateId(EntityType.ContentRow);
         this.data().rows.push({
             id,
             rowType,
@@ -459,7 +460,7 @@ export class PatchOverviewTemplate {
         if (!rows.includes(parent) || parent.parentRowId || (parent.rowType && parent.rowType !== 'quest')) {return;}
         const last = this.childRows(parent.id).at(-1) ?? parent;
         const child: StoryTableRow = {
-            id: crypto.randomUUID(), parentRowId: parent.id, rowType: 'quest', content: '', contentType: '', notes: '',
+            id: generateId(EntityType.ContentRow), parentRowId: parent.id, rowType: 'quest', content: '', contentType: '', notes: '',
             patch: parent.patch || this.routeGroup(parent)?.defaultPatch || '',
             ...(parent.groupId ? { groupId: parent.groupId } : {}),
         };

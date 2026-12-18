@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import {Component, computed, input, output, inject, OnInit, ElementRef} from '@angular/core';
@@ -203,7 +204,7 @@ export class CharacterDetails implements OnInit {
             const item = this.compatible(slot).find(item => item.id === value.slice(4));
             if (!item || (item.equipmentInstances?.length ?? 0) >= item.quantity) {this.error = 'No untracked owned copies remain for this item.';return;}
             const level = item.equipmentDefinition?.progressionTracks?.find(track => track.type === 'level');
-            const instance:EquipmentInstance = {id:`equipment-${crypto.randomUUID()}`,current:{level:level ? trackMinimum(level) : 1,currentExp:0}};
+            const instance:EquipmentInstance = {id:generateId(EntityType.Equipment),current:{level:level ? trackMinimum(level) : 1,currentExp:0}};
             (item.equipmentInstances ??= []).push(instance);value = instance.id;
         } else if (!this.copy(value) || this.assignedTo(value)) {this.error = 'That copy is already equipped. Unequip it before reassigning it.';return;}
         ids[index] = value;this.reopen();

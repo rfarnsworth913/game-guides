@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import type { StoryChecklist, StoryChecklistEntry } from '@lib/types/story-checklist.type';
 import type { PatchOverview, StoryTableRow } from '@lib/types/story-template.type';
 
@@ -52,6 +53,6 @@ export function hasUniqueChecklistIds(data: PatchOverview): boolean {
     return new Set(ids).size === ids.length;
 }
 
-export function bulkChecklistEntries(text: string, id: () => string = () => crypto.randomUUID()): StoryChecklistEntry[] {
+export function bulkChecklistEntries(text: string, id: () => string = () => generateId(EntityType.ChecklistEntry)): StoryChecklistEntry[] {
     return text.split(/\r?\n/).map(title => title.trim()).filter(Boolean).map(title => ({ id: id(), title }));
 }

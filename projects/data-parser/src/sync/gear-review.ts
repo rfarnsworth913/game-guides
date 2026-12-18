@@ -1,3 +1,5 @@
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import { createHash } from "node:crypto";
 import type { GearSource } from "@lib/constants/gear-sources.constants";
 import type { GearSourceItem, GearSourceReview } from "@lib/types/gear-source.type";
@@ -7,7 +9,7 @@ import type { Cell, SourcePage } from "./types";
 
 const clean = (text: string) => text.replace(/\[.*?\]/g, "").replace(/\s+/g, " ").trim();
 const key = (url: string) => wikiArticleUrl(url);
-const id = (game: string, url: string) => createHash("sha256").update(`${game}/${key(url)}`).digest("hex").slice(0, 24);
+const id = (game: string, url: string) => sourceId(EntityType.Equipment, createHash("sha256").update(`${game}/${key(url)}`).digest("hex").slice(0, 24));
 const article = (cell?: Cell) => cell?.links.find(link => key(link.url) && !/\/wiki\/(?:File|Category|Template|Special):/i.test(link.url));
 const maximum = (values: number[]) => values.length ? Math.max(...values) : null;
 

@@ -1,3 +1,4 @@
+import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { ChainEditState } from '../../components/context-editor/chain-requirements';
 import { checklistTasks } from '@common/quests/story-checklist';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -494,7 +495,7 @@ export class Story {
         this.editor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(catalogTypes[kind]),
                   game: this.game(),
                   kind,
                   name: '',

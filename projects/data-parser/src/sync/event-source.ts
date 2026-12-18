@@ -1,6 +1,6 @@
 import { EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import type { Event, EventClassification } from '@lib/types/events.type';
-import { eventDefinitionId } from '@common/events/event-definition';
+import { eventDefinitionId } from './source-id';
 import { classifyGameEvent } from '@common/events/event-classification';
 
 /** Source adapters supply confirmed dates; only configured reset rules repeat. */

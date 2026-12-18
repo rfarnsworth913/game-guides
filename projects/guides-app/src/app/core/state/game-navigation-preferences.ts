@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { computed, effect, inject, Injectable, signal, DestroyRef } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { AuthStore } from '../auth/auth.store';
@@ -130,7 +131,7 @@ export class GameNavigationPreferences {
     }
     reorderPins(ids:string[]):void {this.change(draft=>{draft.pinnedOrder=ids;});}
     saveCollections(collections:UserGameCollection[]):Promise<boolean> {return this.update(draft=>{draft.collections=collections;});}
-    addCollection():UserGameCollection {const now=new Date().toISOString();return {id:'collection-'+crypto.randomUUID(),label:'New Collection',icon:'▦',gameIds:[],createdAt:now,updatedAt:now};}
+    addCollection():UserGameCollection {const now=new Date().toISOString();return {id:generateId(EntityType.Collection),label:'New Collection',icon:'▦',gameIds:[],createdAt:now,updatedAt:now};}
     setMembership(collectionId:string,gameId:string,checked:boolean):void {this.change(draft=>{const item=draft.collections.find(item=>item.id===collectionId);if(item) {item.gameIds=checked?[...new Set([...item.gameIds,gameId])]:item.gameIds.filter(id=>id!==gameId);item.updatedAt=new Date().toISOString();}});}
     importBrowserFavorites(knownIds:string[]):void {
         try {const old=JSON.parse(this.window?.localStorage.getItem('gg-game-navigation-v1')??'null') as {favorites?:string[]}|null;

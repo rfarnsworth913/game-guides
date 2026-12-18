@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import {Component,input} from '@angular/core';
@@ -39,8 +40,8 @@ export class InventoryRulesEditor {
     }
     config() {this.rules().inventory ??= {categories:[],rarities:[],recipes:[]};return this.rules().inventory!;}
     materials() {return this.entries().filter(entry => entry.game === this.game() && entry.kind === 'inventory' && !entry.equipmentDefinition);}
-    addCategory():void {this.config().categories.push({id:crypto.randomUUID(),label:'',displayOrder:this.config().categories.length,enabled:true});}
-    addRecipe():void {this.config().recipes.push({id:crypto.randomUUID(),outputItemId:'',outputQuantity:1,ingredients:[{itemId:'',quantity:1}],enabled:true});}
+    addCategory():void {this.config().categories.push({id:generateId(EntityType.InventoryCategory),label:'',displayOrder:this.config().categories.length,enabled:true});}
+    addRecipe():void {this.config().recipes.push({id:generateId(EntityType.Recipe),outputItemId:'',outputQuantity:1,ingredients:[{itemId:'',quantity:1}],enabled:true});}
     setUnlocks(recipe:InventoryRecipe,value:string):void {recipe.unlockContentIds = value.split(',').map(value => value.trim()).filter(Boolean);}
     setParent(index:number,value:string):void {const category=this.config().categories[index];if(value){category.parentCategoryId=value;}else{delete category.parentCategoryId;}}
 }

@@ -8,6 +8,7 @@
     "lint": "npm run lint:ci",
     "lint:ci": "eslint projects/lib projects/common projects/middleware/src projects/middleware/scripts projects/data-parser/src projects/guides-app/src",
     "middleware:characters": "tsx projects/middleware/scripts/migrations/character-story-migration.ts",
+    "middleware:entity-ids": "tsx projects/middleware/scripts/migrations/entity-ids.ts",
     "middleware:check": "tsc -p projects/middleware/tsconfig.json",
     "middleware:event-schedule-audit": "tsx projects/middleware/scripts/migrations/event-schedule-audit.ts",
     "middleware:image-categories": "tsx projects/middleware/scripts/migrations/image-category-migration.ts",

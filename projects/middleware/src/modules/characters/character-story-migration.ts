@@ -1,5 +1,6 @@
 import { flatGameDocument } from '../documents/game-configuration-document';
-import { createHash } from 'node:crypto';
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import type { StoredStory } from '../documents/stored-document.types';
 import { decodeEntries } from '../documents/game-document';
 import { migrateStoryCharacters, characterNameKey } from '@common/characters/character-story';
@@ -14,7 +15,7 @@ export function migrateCharacterDocument(document: Record<string, unknown>) {
     if (!hasLegacy) {return { story: existingStory, characters: (document['characters'] ?? []) as Record<string, unknown>[], linked: 0, created: 0 };}
     const game = typeof document['_gameId'] === 'string' ? document['_gameId'] : GAMES.find(item => item.name.replace(':', '') === String(document['name']).replace(':', ''))?.id;
     if (!game) {throw new Error(`Unknown game document: ${String(document['name'])}`);}
-    const migrated = migrateStoryCharacters(decodeEntries(document, game), (id, name) => 'character-' + createHash('sha256').update(id + '/' + characterNameKey(name)).digest('hex').slice(0, 24));
+    const migrated = migrateStoryCharacters(decodeEntries(document, game), (id, name) => sourceId(EntityType.Character, id + '/' + characterNameKey(name)));
     if (!validCatalog(migrated.entries, game)) {throw new Error(`Migrated catalog validation failed: ${String(document['name'])}. Original data has not been changed.`);}
     const byId = new Map(migrated.entries.map(entry => [entry.id, entry]));
     const rewrite = (entry: Record<string, unknown>) => {
