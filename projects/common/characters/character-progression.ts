@@ -1,6 +1,5 @@
-import type { TrackState } from '@lib/types/character-progress.type';
+import type { ProgressionTrackDefinition, TrackState } from '@lib/types/character-progress.type';
 import type { WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterProgression as CharacterProgression, WorkspaceCharacterRules as CharacterRules } from '@lib/types/workspace.type';
-import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
 import { trackAllows, trackMaximum, trackMinimum, validProgressionGraph } from '@common/characters/character-extension';
 
 export function characterTrackValue(state: TrackState, track: ProgressionTrackDefinition): number {

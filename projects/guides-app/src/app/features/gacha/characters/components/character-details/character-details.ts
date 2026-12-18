@@ -10,7 +10,7 @@ import type {
     WorkspaceCharacterRules as CharacterRules,
     WorkspaceCharacterProgression as CharacterProgression
 } from '@lib/types/workspace.type';
-import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
+import type {ProgressionTrackDefinition} from '@lib/types/character-progress.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
 import {DialogFocusDirective} from '../../../../../shared/directives/dialog-focus/dialog-focus';

@@ -1,8 +1,7 @@
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import {Component, input, output} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import type {TrackState} from '@lib/types/character-progress.type';
-import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
+import type { ProgressionTrackDefinition, TrackState } from '@lib/types/character-progress.type';
 import {characterTrackValue} from '@common/characters/character-progression';
 import {trackMinimum,trackMaximum} from '@common/characters/character-extension';
 

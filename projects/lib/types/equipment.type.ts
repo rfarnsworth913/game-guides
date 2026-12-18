@@ -1,5 +1,4 @@
-import type { TrackState } from './character-progress.type';
-import type { ProgressionTrackDefinition } from '@lib/types/character-extension.type';
+import type { ProgressionTrackDefinition, TrackState } from './character-progress.type';
 
 export type EquipmentStat = { name: string; value: string };
 /** Shared inventory catalog metadata; player upgrades never change this definition. */

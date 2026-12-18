@@ -7,7 +7,7 @@ import type {
     WorkspaceCharacterRules as CharacterRules,
     Entry
 } from '@lib/types/workspace.type';
-import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
+import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-progress.type';
 import { validCharacterRules } from '@common/characters/characters';
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 import { DialogFocusDirective } from '../../../../../shared/directives/dialog-focus/dialog-focus';

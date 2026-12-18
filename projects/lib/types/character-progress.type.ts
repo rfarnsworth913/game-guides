@@ -1,4 +1,4 @@
-import type { CharacterNodeState } from './character-extension.type';
+import type { ItemRequirement } from './item.type';
 
 /** Character Progression Definitions */
 export type CharacterProgress = {
@@ -27,7 +27,7 @@ export type CharacterProgression = {
     gear?: Record<string, Array<string>>;
     progression?: Record<string, number>;
     trackValues?: Record<string, number>;
-    nodeStates?: Record<string, CharacterNodeState>;
+    nodeStates?: Record<string, { unlocked: boolean }>;
 
     skillLevels: Array<SkillProgression>;                  // List of skill progressions for the character
 };
@@ -43,3 +43,14 @@ export type TrackState = Pick<CharacterProgression,'level'|'trackValues'|'nodeSt
         ascensionRank?: number;
         skillLevels?: Record<SkillProgression['skillId'], SkillProgression['level']>;
     };
+
+/** Configurable tracks shared by character and equipment progression. */
+export type ProgressionTrackDefinition = {
+    id: string; label: string; type: 'level' | 'ascension' | 'skill' | 'unlock' | 'enhancement' | 'equipment' | 'custom';
+    minValue?: number; maxValue?: number; levels?: number[]; displayOrder: number; abilityId?: string;
+    dependencies?: Array<{ trackId: string; requiredValue: number }>;
+    upgradeCosts?: Array<{ fromValue: number; toValue: number; materials: ItemRequirement[] }>;
+    /** Bind a track to an existing progress field. */
+    storage?: { field: 'level' | 'ascensionRank' | 'skillLevels' | 'progression'; key?: string };
+};
+export type CharacterProgressionProfile = { id: string; gameId: string; tracks: ProgressionTrackDefinition[] };

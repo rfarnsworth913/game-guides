@@ -1,6 +1,5 @@
-import type { TrackState } from '@lib/types/character-progress.type';
+import type { ProgressionTrackDefinition, TrackState } from '@lib/types/character-progress.type';
 import type {WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
-import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
 import type {CharacterCost} from '@lib/types/farming.type';
 import {characterTrackValue} from '@common/characters/character-progression';
 import {trackMinimum} from '@common/characters/character-extension';

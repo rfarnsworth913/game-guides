@@ -1,7 +1,6 @@
 import type { EquipmentSystem } from '@lib/enums/equipment.enum';
-import type { Character, Skill } from './character.type';
-import type { CharacterExtension, CharacterProgressionProfile } from './character-extension.type';
-import type { CharacterProgress, CharacterProgression, TrackState } from './character-progress.type';
+import type { Character, CharacterArt, Skill } from './character.type';
+import type { CharacterProgress, CharacterProgression, CharacterProgressionProfile, ProgressionTrackDefinition, TrackState } from './character-progress.type';
 import type { CharacterRules } from './character-rules.type';
 import type { FarmingConfig, UpgradeRecipe } from './farming-config.type';
 import type { InventoryConfig } from './inventory.type';
@@ -16,10 +15,28 @@ import type { GameRegistration } from '@lib/types/games.type';
 import type { EquipmentDefinition, EquipmentInstance, EquipmentSlot } from '@lib/types/equipment.type';
 import type {InventoryMetadata} from '@lib/types/inventory.type';
 
+/** Shared links and internal story references for the workspace catalog. */
+export type CharacterResource = {
+    id: string; category: string; title: string; sourceType: 'external' | 'internal';
+    url?: string; contentId?: string; description?: string; creator?: string; language?: string;
+    tags?: string[]; isOfficial?: boolean; sortOrder?: number;
+};
+
 /** Wire projections for existing workspace clients. Catalog and player documents own the full records. */
 export type WorkspaceCharacterSkill = Pick<Skill, 'name'> & Partial<Pick<Skill,'id'>> &
     Required<Pick<Skill,'description'>> & { maxLevel?: number };
-export type WorkspaceCharacterDefinition = CharacterExtension & Pick<Character,'guides'> & {
+export type WorkspaceCharacterDefinition = Pick<Character, 'guides'> &
+    Partial<Pick<CharacterArt, 'headshot' | 'banner'>> & {
+    resources?: CharacterResource[];
+    abilities?: Array<Pick<Skill, 'id' | 'name' | 'description' | 'icon'> & {
+        category: string; sourceUrl?: string;
+        progressionTrackId?: string; unlockRequirements?: string[];
+    }>;
+    progressionOverrides?: ProgressionTrackDefinition[];
+    alternateNames?: Character['altNames'];
+    playable?: boolean;
+    schemaVersion?: 2;
+    progressionProfileId?: string;
     recipes?: UpgradeRecipe[];
     weaponType: Character['weaponTypeId'];
     damageType: Character['damageTypeId'];

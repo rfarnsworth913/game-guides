@@ -6,7 +6,7 @@ import type {
     WorkspaceCharacterCollection as CharacterCollection,
     CatalogEntry
 } from '@lib/types/workspace.type';
-import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-extension.type';
+import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-progress.type';
 import { emptyCharacterCollection, emptyCharacterDefinition, validCharacterCollection, validCharacterDefinition, validCharacterRules, characterCollectionFits, characterDefinitionFits } from '@common/characters/characters';
 import { validProgressionProfiles, validCharacterResources } from '@common/characters/character-extension';
 import { characterProgressIssues, characterTrackProgress } from '@common/characters/character-progression';

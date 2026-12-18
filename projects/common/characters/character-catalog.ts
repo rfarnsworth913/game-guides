@@ -1,11 +1,11 @@
 import type {
+    CharacterResource,
     LegacyCatalogEntry,
     WorkspaceCharacterRules as CharacterRules
 } from '@lib/types/workspace.type';
-import type { CharacterResource, CharacterCatalogRecord } from '@lib/types/character-extension.type';
 
 /** Public read projection. Existing entry IDs and shared storage remain authoritative. */
-export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: LegacyCatalogEntry[], rules?: CharacterRules): CharacterCatalogRecord {
+export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: LegacyCatalogEntry[], rules?: CharacterRules) {
     const definition = entry.characterDefinition, story = entry.characterInformation;
     const resources: CharacterResource[] = structuredClone(definition?.resources ?? []);
     for (const [index, guide] of (definition?.guides ?? []).entries()) {
