@@ -97,11 +97,11 @@
       "done": false
     },
     "projects/common/characters/character-catalog.ts": {
-      "hash": "d1d2db88d38671da776e9bc2d16c0135a438048d9f609848c0b473f7e14e58f0",
+      "hash": "08dd637676ac5a198111b1ecc8dfb339dadd217cb1eee1fe3cc5430470333885",
       "done": false
     },
     "projects/common/characters/character-details.ts": {
-      "hash": "163ad985e433778597b465990a859fba2b31d7e7874566fdd09deddabf11b1d6",
+      "hash": "d4781cb1c0f6d4276478a99576d896b59577395795eea276af8ac9f7193d73ee",
       "done": false
     },
     "projects/common/characters/character-equipment.ts": {
@@ -109,15 +109,15 @@
       "done": false
     },
     "projects/common/characters/character-extension.ts": {
-      "hash": "600f332dcb3b9d1cfe6202ee8bcba6b3cef903479d830e07588ef00a897acfb5",
+      "hash": "3a95ac137895c0549059e094af377b8f129fdbb98edd35d14d6429ced77406cc",
       "done": false
     },
     "projects/common/characters/character-materials.ts": {
-      "hash": "72f76649708b69b16194007d50b90d7d2abd71ab3b3a7bb8bfa18eef7b1a4e27",
+      "hash": "674439018c2778f2fab1d2d4bf7fcf97ab80877cc283724c0c53c32b5712a4dc",
       "done": false
     },
     "projects/common/characters/character-progression.ts": {
-      "hash": "5533d1e2da01cdc4820db36cb6d84d687171a2df0fc85e3994da7c0727fb1d7b",
+      "hash": "8a1b5f117cf831afd34dca4f88d93a1056a89100da6127b3ce2861cf0fb82f66",
       "done": false
     },
     "projects/common/characters/character-rules.ts": {
@@ -153,7 +153,7 @@
       "done": false
     },
     "projects/common/events/event-classification.ts": {
-      "hash": "cceee3c55d364a790a8f8b94a71e22b1f0d2d063d5dc1119e4a20a8181d1714d",
+      "hash": "1fb652de5bda93f6f180fef89c0429741417ec20c48330770ff7478396090eb2",
       "done": false
     },
     "projects/common/events/event-dates.ts": {
@@ -165,7 +165,7 @@
       "done": false
     },
     "projects/common/events/event-import.ts": {
-      "hash": "272cc4b0f5f2b996b4054ecfb539740951df3575aede2d78ed0940f1ca843a66",
+      "hash": "6e4f811a56eb02b2dd53ba56624db33559d4cd88b2d1a78f69960492c3df6abd",
       "done": false
     },
     "projects/common/events/event-occurrence.ts": {
@@ -185,7 +185,7 @@
       "done": false
     },
     "projects/common/events/event-story.ts": {
-      "hash": "21eca16326f6b507f68136f8833b90530094c1e5cecbb262f165b5da94e1e79e",
+      "hash": "7b09bea546ee766e66e20da59262a9c1a4415d00b8762b14c000ac598bdc1990",
       "done": false
     },
     "projects/common/events/linked-events.ts": {
@@ -381,7 +381,7 @@
       "done": false
     },
     "projects/data-parser/src/services/data-service.ts": {
-      "hash": "fc6179d53a776fe038e00d2eabdab720715bc951b4bfcbc96a1c8fe3974c2cb8",
+      "hash": "fcecb63b402e852260d09525d79a310ad1d7a28d73d87a660dd850dfb2b1c657",
       "done": false
     },
     "projects/data-parser/src/services/index.ts": {
@@ -781,7 +781,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts": {
-      "hash": "4d46e76db772c54151bb6eb7356583d715b36639edc26812d818c7205add83bc",
+      "hash": "d8116195c4704b2e08c053457b193c2bc36be85187debbc8de6905fc5ae705aa",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss": {
@@ -817,7 +817,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts": {
-      "hash": "cd21e0bd2a5bec946c55025143383a2a6ee50946a8e0a46de9c81ba206dc6604",
+      "hash": "544efa58467cd4f84271a70eca16ea4e655075ed87d6beff01f559fe29fb2267",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html": {
@@ -833,7 +833,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts": {
-      "hash": "8ea5c75c558a5f01939b545276c4c7391d6b159a9b76c46d634879ed9638c35a",
+      "hash": "2ce06825ae1ac0fdd47b0f187441736481160fd2ae970bed094385b91c26edc6",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html": {
@@ -849,7 +849,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts": {
-      "hash": "c32909891256fbf32560872d7bb1ca57ec8d47ed272d6430c44a04e2d6eb595e",
+      "hash": "9bf52c8c270cad78d95ee95b8e06bb246f57c70f0259ec96dc50bd1966b6db0e",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss": {
@@ -2044,12 +2044,8 @@
       "hash": "a3f8d882a438659943e15b3146f154aeb7cf07a15a8d4a5c296973c704baaa60",
       "done": true
     },
-    "projects/lib/types/character-extension.type.ts": {
-      "hash": "9450d12ce105c468fb49f82e04f28cddd1ef58a6701f0c06559489b44b1c835f",
-      "done": false
-    },
     "projects/lib/types/character-progress.type.ts": {
-      "hash": "5157bbcfde8f4a1d17b4bd17288b1f5d40053b01dc54c27aed5858d08ebfaad1",
+      "hash": "fe38e6e9d3f84ae95162d0933206738e6c2eaa11bd21de7894db3fd17f381349",
       "done": true
     },
     "projects/lib/types/character-rules.type.ts": {
@@ -2057,7 +2053,7 @@
       "done": true
     },
     "projects/lib/types/character.type.ts": {
-      "hash": "647ecb0f771d0d270fe2e3ed5e0b011e184671155b0dccd2a21adb0eddcbcc31",
+      "hash": "2bf0eeb794771df5c5a2654e863fb2e6c7e3aa9edb790b132702a7be5ae6d77b",
       "done": true
     },
     "projects/lib/types/collectibles.type.ts": {
@@ -2081,7 +2077,7 @@
       "done": false
     },
     "projects/lib/types/equipment.type.ts": {
-      "hash": "afe928235104b8a43ff1c29dc18f66fa6796e1be00919419eefc8c0598fe9559",
+      "hash": "acaba64c85a966202d0099efdbd51b82ed9e6f41883cb88ee56cb47fcfdb340a",
       "done": true
     },
     "projects/lib/types/event-progress-migration.type.ts": {
@@ -2165,7 +2161,7 @@
       "done": true
     },
     "projects/lib/types/workspace.type.ts": {
-      "hash": "17af8ef914932fd71819d3961cdf94b6991b5c42977a614227fbe8769b26c742",
+      "hash": "89a717345df88d9c08f359062f02e7381c3ba69e830e69cf11f0a9886abbed6e",
       "done": false
     },
     "projects/lib/types/world-quest.type.ts": {
@@ -2177,7 +2173,7 @@
       "done": false
     },
     "projects/middleware/e2e/stack-smoke.ts": {
-      "hash": "16cdfcecbbfd2fb14bd3729088797fd33685d4b558a587cb6574ce47d302a8c6",
+      "hash": "c3035ca87dbab85ba6bee0cbaa1493b19d255e327a153dd33424ad733a006b85",
       "done": false
     },
     "projects/middleware/e2e/tsconfig.json": {
@@ -2205,7 +2201,7 @@
       "done": false
     },
     "projects/middleware/scripts/migrations/entity-ids.ts": {
-      "hash": "03d7dcdb44dae996108e89821aae862eccbe8b8085cf7d47a65848d6cbb066b8",
+      "hash": "1dddfe516481fc6cee5ea6c3bda6d8d5e241ab948c41bd64e4f09dad43163c5a",
       "done": false
     },
     "projects/middleware/scripts/migrations/event-schedule-audit.ts": {
@@ -2309,7 +2305,7 @@
       "done": false
     },
     "projects/middleware/src/modules/characters/character-extension.test.ts": {
-      "hash": "7e2e5dc2629a76e4c30dfd873b4e7393696e3fdfb023189e7e5c08e03347593a",
+      "hash": "17a407c1b5d8eb1553c95d4654a1aca13dd2406716ab07a62d5f61a0fac085d8",
       "done": false
     },
     "projects/middleware/src/modules/characters/character-rules.test.ts": {
@@ -2449,7 +2445,7 @@
       "done": false
     },
     "projects/middleware/src/modules/events/event-import.test.ts": {
-      "hash": "17e39de73bc3a6e8c04047ea1998c7f6c16d44471607fa7260c3f6e77cea21ae",
+      "hash": "84c09a6d946d3626b3e4b23c7a54ea438e53ebf9204d87d1ec26632f38a3f5bb",
       "done": false
     },
     "projects/middleware/src/modules/events/event-schedule-validation.test.ts": {
@@ -2625,7 +2621,7 @@
       "done": false
     },
     "tooling/planning/catalog.mjs": {
-      "hash": "72a5bd1ffb59f749755fbcbd11de9b8972750d0bef7447ebe1d07dd2e3963bdc",
+      "hash": "49e39d7d82eff211baa3367da4c4edc18ffec952a5fcbda037fbf0a69b72b5a5",
       "done": false
     },
     "tooling/planning/character-files.mjs": {
@@ -2679,7 +2675,7 @@
   },
   "lifecycle": {
     "generated-or-cache": {
-      "signature": "1c17ea5ad75b8b26f8a75e55908927b23946f32ecb87abdf704d953059b34a2a",
+      "signature": "d7762949cb857dd4b32e25ac1fe7f5f3a714f62a219e0e42d9bac6a6e9b8cd9e",
       "done": false
     },
     "environment-contract": {
@@ -2687,11 +2683,11 @@
       "done": false
     },
     "vcs-metadata": {
-      "signature": "327bc6c81da63bd9c62ce5c75b287ef9638b515a1bd21d1be5ab56cae6037406",
+      "signature": "4522309e4f7aba06a9adb903d9630a5d8a4ee47ec97e52a07f4075755314cad7",
       "done": false
     },
     "database-or-backup": {
-      "signature": "50937f286bcd0af994470511bfeb6f49975aba370ffed0edfcf9aba40a061e55",
+      "signature": "ac2595bec9d8ee347bf3b552a4a4e805377b663c56e046e6e449076893ac33b6",
       "done": false
     },
     "planning-output": {
@@ -2699,7 +2695,7 @@
       "done": false
     },
     "asset-or-sidecar": {
-      "signature": "7ceb15dff2c901aec5d4bde361e74a5ac846d9e7e2c3c9e92c456f6b08dad89d",
+      "signature": "db847b13dd3c6b396eb5be9d803ca3e03b4f7490995c2cd48e2f72753987c5b5",
       "done": false
     }
   },
@@ -2733,6 +2729,12 @@
       "date": "2026-12-17",
       "action": "Added",
       "path": "projects/middleware/src/modules/documents/entity-id.test.ts"
+    },
+    {
+      "date": "2026-12-18",
+      "action": "Removed",
+      "path": "projects/lib/types/character-extension.type.ts",
+      "reviewed": false
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-17 (America/New_York), checkout dev @ 305202ec9c814593c77fe62797b167f26b8f5a03. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-18 (America/New_York), checkout dev @ 0284a5f0c458814c39e05d3c06d8f1806c153845. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,11 +20,11 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Ingestion contracts and source capabilities | 0/10 | [85 paths](#files-dp-con) |
+| 01 - Ingestion contracts and source capabilities | 0/10 | [84 paths](#files-dp-con) |
 | 02 - Materials data parsing | 0/10 | [41 paths](#files-dp-mat) |
 | 03 - Weapons data parsing | 0/10 | [45 paths](#files-dp-wpn) |
 | 04 - Equipment data parsing | 0/10 | [37 paths](#files-dp-eqp) |
-| 05 - Character data parsing | 0/10 | [46 paths](#files-dp-chr) |
+| 05 - Character data parsing | 0/10 | [47 paths](#files-dp-chr) |
 | 06 - Detailed events and recurring activities | 0/10 | [15 paths](#files-dp-evd) |
 | 07 - Content deltas and safe publication | 0/10 | [90 paths](#files-dp-del) |
 | 08 - Per-game rollout and proposed next capabilities | 0/10 | [12 paths](#files-dp-ext) |
@@ -36,7 +36,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 ### 01 - Ingestion contracts and source capabilities
 
 <a id="files-dp-con"></a>
-<details><summary>Individual files for DP-CON (85)</summary>
+<details><summary>Individual files for DP-CON (84)</summary>
 
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
@@ -91,7 +91,6 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
@@ -735,7 +734,7 @@ _Add evidence or decisions here._
 ### 05 - Character data parsing
 
 <a id="files-dp-chr"></a>
-<details><summary>Individual files for DP-CHR (46)</summary>
+<details><summary>Individual files for DP-CHR (47)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -781,8 +780,9 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
-- [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) — Planned edit / compatibility check.
 
 </details>
 
@@ -1400,10 +1400,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-17; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-17; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-17; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-17; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-18; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-18; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-18; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-18; recheck before implementation).
 
 <!-- reference-material:start -->
 

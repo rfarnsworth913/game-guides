@@ -1,6 +1,6 @@
 # Planning policy and accepted baseline
 
-Updated 2026-12-17. Checkout: dev @ 305202ec9c814593c77fe62797b167f26b8f5a03.
+Updated 2026-12-18. Checkout: dev @ 0284a5f0c458814c39e05d3c06d8f1806c153845.
 
 ## Execution order
 
@@ -31,7 +31,7 @@ All data-type tasks have Todoist priority p1. Other phases depend on AR-LNT-010.
 | backup/dev-before-pipeline-20261019 | bbba64e | origin/dev | [behind 163] |
 | backup/main-before-pipeline-20261019 | 737a0a1 | origin/main | [behind 115] |
 | delta-manager | e5b5370 | origin/delta-manager | - |
-| dev | 305202e | origin/dev | [ahead 13] |
+| dev | 0284a5f | origin/dev | [ahead 19] |
 | main | b7e49bf | origin/main | [ahead 7, behind 1] |
 | master | 9070581 | origin/master | - |
 | setup/ci-review | c93e9a3 | origin/setup/ci-review | [gone] |

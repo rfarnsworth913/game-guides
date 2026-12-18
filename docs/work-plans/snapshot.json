@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "git": {
-    "sha": "305202ec9c814593c77fe62797b167f26b8f5a03",
+    "sha": "0284a5f0c458814c39e05d3c06d8f1806c153845",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "305202e",
+        "sha": "0284a5f",
         "upstream": "origin/dev",
-        "tracking": "[ahead 13]"
+        "tracking": "[ahead 19]"
       },
       {
         "name": "main",
@@ -453,15 +453,15 @@
     "DP-EVD-009",
     "DP-EVD-010"
   ],
-  "files": 8781,
+  "files": 7955,
   "kinds": {
-    "generated-or-cache": 5171,
-    "maintained": 669,
+    "generated-or-cache": 4052,
+    "maintained": 668,
     "environment-contract": 2,
-    "vcs-metadata": 1322,
-    "database-or-backup": 209,
+    "vcs-metadata": 1607,
+    "database-or-backup": 210,
     "planning-output": 32,
-    "asset-or-sidecar": 1376
+    "asset-or-sidecar": 1384
   },
   "maintainedFiles": [
     {
@@ -586,13 +586,13 @@
     },
     {
       "path": "projects/common/characters/character-catalog.ts",
-      "bytes": 2935,
-      "mtime": 1797319241673.4375
+      "bytes": 2832,
+      "mtime": 1797570617898.5098
     },
     {
       "path": "projects/common/characters/character-details.ts",
-      "bytes": 4550,
-      "mtime": 1797319241673.4375
+      "bytes": 4491,
+      "mtime": 1797570635049.64
     },
     {
       "path": "projects/common/characters/character-equipment.ts",
@@ -601,18 +601,18 @@
     },
     {
       "path": "projects/common/characters/character-extension.ts",
-      "bytes": 9381,
-      "mtime": 1797133712972.1665
+      "bytes": 9368,
+      "mtime": 1797570617897.007
     },
     {
       "path": "projects/common/characters/character-materials.ts",
-      "bytes": 4656,
-      "mtime": 1797319241674.4917
+      "bytes": 4599,
+      "mtime": 1797570635049.0962
     },
     {
       "path": "projects/common/characters/character-progression.ts",
-      "bytes": 6773,
-      "mtime": 1797319241674.4917
+      "bytes": 6714,
+      "mtime": 1797570635049.0962
     },
     {
       "path": "projects/common/characters/character-rules.ts",
@@ -656,8 +656,8 @@
     },
     {
       "path": "projects/common/events/event-classification.ts",
-      "bytes": 5924,
-      "mtime": 1797539146446.762
+      "bytes": 7901,
+      "mtime": 1797558737940.8213
     },
     {
       "path": "projects/common/events/event-dates.ts",
@@ -671,8 +671,8 @@
     },
     {
       "path": "projects/common/events/event-import.ts",
-      "bytes": 12442,
-      "mtime": 1797539146724.0754
+      "bytes": 13725,
+      "mtime": 1797554087305.0715
     },
     {
       "path": "projects/common/events/event-occurrence.ts",
@@ -696,8 +696,8 @@
     },
     {
       "path": "projects/common/events/event-story.ts",
-      "bytes": 8442,
-      "mtime": 1797540091422.788
+      "bytes": 8571,
+      "mtime": 1797544272923.898
     },
     {
       "path": "projects/common/events/linked-events.ts",
@@ -941,8 +941,8 @@
     },
     {
       "path": "projects/data-parser/src/services/data-service.ts",
-      "bytes": 20489,
-      "mtime": 1797535144444.9175
+      "bytes": 20464,
+      "mtime": 1797553898478.4387
     },
     {
       "path": "projects/data-parser/src/services/index.ts",
@@ -1441,8 +1441,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts",
-      "bytes": 2625,
-      "mtime": 1797540091434.041
+      "bytes": 2615,
+      "mtime": 1797570617899.5112
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss",
@@ -1486,8 +1486,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts",
-      "bytes": 21650,
-      "mtime": 1797540091435.9036
+      "bytes": 21649,
+      "mtime": 1797570617900.0122
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html",
@@ -1497,7 +1497,7 @@
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts",
       "bytes": 2918,
-      "mtime": 1797319241679.0498
+      "mtime": 1797570617900.0122
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html",
@@ -1506,8 +1506,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts",
-      "bytes": 1901,
-      "mtime": 1797319241679.0498
+      "bytes": 1846,
+      "mtime": 1797570635051.187
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html",
@@ -1526,8 +1526,8 @@
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts",
-      "bytes": 8688,
-      "mtime": 1797540091431.3425
+      "bytes": 8687,
+      "mtime": 1797570617899.0105
     },
     {
       "path": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss",
@@ -3020,14 +3020,9 @@
       "mtime": 1796702993338.0857
     },
     {
-      "path": "projects/lib/types/character-extension.type.ts",
-      "bytes": 2727,
-      "mtime": 1797133712971.122
-    },
-    {
       "path": "projects/lib/types/character-progress.type.ts",
-      "bytes": 2385,
-      "mtime": 1797319241684.1301
+      "bytes": 3147,
+      "mtime": 1797570617845.8381
     },
     {
       "path": "projects/lib/types/character-rules.type.ts",
@@ -3036,8 +3031,8 @@
     },
     {
       "path": "projects/lib/types/character.type.ts",
-      "bytes": 4567,
-      "mtime": 1797317560658.9258
+      "bytes": 4490,
+      "mtime": 1797570617900.0122
     },
     {
       "path": "projects/lib/types/collectibles.type.ts",
@@ -3066,8 +3061,8 @@
     },
     {
       "path": "projects/lib/types/equipment.type.ts",
-      "bytes": 3667,
-      "mtime": 1797319241685.1614
+      "bytes": 3608,
+      "mtime": 1797570617896.506
     },
     {
       "path": "projects/lib/types/event-progress-migration.type.ts",
@@ -3171,8 +3166,8 @@
     },
     {
       "path": "projects/lib/types/workspace.type.ts",
-      "bytes": 7091,
-      "mtime": 1797319266670.371
+      "bytes": 7881,
+      "mtime": 1797570617897.007
     },
     {
       "path": "projects/lib/types/world-quest.type.ts",
@@ -3186,8 +3181,8 @@
     },
     {
       "path": "projects/middleware/e2e/stack-smoke.ts",
-      "bytes": 152450,
-      "mtime": 1797386327333.7034
+      "bytes": 152559,
+      "mtime": 1797570452581.2085
     },
     {
       "path": "projects/middleware/e2e/tsconfig.json",
@@ -3221,8 +3216,8 @@
     },
     {
       "path": "projects/middleware/scripts/migrations/entity-ids.ts",
-      "bytes": 11234,
-      "mtime": 1797541377108.689
+      "bytes": 11233,
+      "mtime": 1797559095580.6526
     },
     {
       "path": "projects/middleware/scripts/migrations/event-schedule-audit.ts",
@@ -3351,8 +3346,8 @@
     },
     {
       "path": "projects/middleware/src/modules/characters/character-extension.test.ts",
-      "bytes": 13713,
-      "mtime": 1797319241693.002
+      "bytes": 13712,
+      "mtime": 1797570617898.5098
     },
     {
       "path": "projects/middleware/src/modules/characters/character-rules.test.ts",
@@ -3526,8 +3521,8 @@
     },
     {
       "path": "projects/middleware/src/modules/events/event-import.test.ts",
-      "bytes": 19163,
-      "mtime": 1797538955350.378
+      "bytes": 23744,
+      "mtime": 1797558738255.4663
     },
     {
       "path": "projects/middleware/src/modules/events/event-schedule-validation.test.ts",
@@ -3746,8 +3741,8 @@
     },
     {
       "path": "tooling/planning/catalog.mjs",
-      "bytes": 80031,
-      "mtime": 1797386886564.0237
+      "bytes": 80069,
+      "mtime": 1797570850857.843
     },
     {
       "path": "tooling/planning/character-files.mjs",
@@ -3756,8 +3751,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 8038,
-      "mtime": 1797541406324.828
+      "bytes": 8461,
+      "mtime": 1797570850858.384
     },
     {
       "path": "tooling/planning/data-types.mjs",

@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-17 (America/New_York). **100 files; 251 declarations.**
+Generated 2026-12-18 (America/New_York). **99 files; 245 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -64,8 +64,7 @@ Generated 2026-12-17 (America/New_York). **100 files; 251 declarations.**
 | [projects/lib/enums/games.enum.ts](#types-projects-lib-enums-games-enum-ts) | 2 |
 | [projects/lib/enums/story-tracking.enum.ts](#types-projects-lib-enums-story-tracking-enum-ts) | 3 |
 | [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 3 |
-| [projects/lib/types/character-extension.type.ts](#types-projects-lib-types-character-extension-type-ts) | 9 |
-| [projects/lib/types/character-progress.type.ts](#types-projects-lib-types-character-progress-type-ts) | 4 |
+| [projects/lib/types/character-progress.type.ts](#types-projects-lib-types-character-progress-type-ts) | 6 |
 | [projects/lib/types/character-rules.type.ts](#types-projects-lib-types-character-rules-type-ts) | 5 |
 | [projects/lib/types/character.type.ts](#types-projects-lib-types-character-type-ts) | 7 |
 | [projects/lib/types/collectibles.type.ts](#types-projects-lib-types-collectibles-type-ts) | 2 |
@@ -94,7 +93,7 @@ Generated 2026-12-17 (America/New_York). **100 files; 251 declarations.**
 | [projects/lib/types/story-template.type.ts](#types-projects-lib-types-story-template-type-ts) | 2 |
 | [projects/lib/types/team.type.ts](#types-projects-lib-types-team-type-ts) | 1 |
 | [projects/lib/types/version.type.ts](#types-projects-lib-types-version-type-ts) | 1 |
-| [projects/lib/types/workspace.type.ts](#types-projects-lib-types-workspace-type-ts) | 19 |
+| [projects/lib/types/workspace.type.ts](#types-projects-lib-types-workspace-type-ts) | 20 |
 | [projects/lib/types/world-quest.type.ts](#types-projects-lib-types-world-quest-type-ts) | 3 |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](#types-projects-middleware-scripts-migrations-character-story-migration-ts) | 3 |
 | [projects/middleware/scripts/migrations/entity-ids.ts](#types-projects-middleware-scripts-migrations-entity-ids-ts) | 3 |
@@ -122,7 +121,7 @@ Generated 2026-12-17 (America/New_York). **100 files; 251 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | CharacterProgressIssue | type | exported | 2 | [31](../../projects/common/characters/character-progression.ts#L31) |
+| ☐ | CharacterProgressIssue | type | exported | 2 | [30](../../projects/common/characters/character-progression.ts#L30) |
 
 <!-- type-file:projects/common/dashboard/story-dashboard.ts -->
 <a id="types-projects-common-dashboard-story-dashboard-ts"></a>
@@ -629,7 +628,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | EventType | enum | exported | 95 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
-| ☐ | EventRecurrence | enum | exported | 112 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
+| ☐ | EventRecurrence | enum | exported | 113 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
 | ☐ | EventAvailability | enum | exported | 83 | [21](../../projects/lib/enums/event-types.enum.ts#L21) |
 
 <!-- type-file:projects/lib/enums/games.enum.ts -->
@@ -667,24 +666,6 @@ Re-exports:
 | ☑ | Achievement | type | exported | 10 | [16](../../projects/lib/types/achievements.type.ts#L16) |
 | ☑ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
 
-<!-- type-file:projects/lib/types/character-extension.type.ts -->
-<a id="types-projects-lib-types-character-extension-type-ts"></a>
-## [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | CharacterResource | type | exported | 7 | [2](../../projects/lib/types/character-extension.type.ts#L2) |
-| ☐ | CharacterAbility | type | exported | 4 | [7](../../projects/lib/types/character-extension.type.ts#L7) |
-| ☐ | ProgressionDependency | type | exported | 1 | [11](../../projects/lib/types/character-extension.type.ts#L11) |
-| ☐ | UpgradeCost | type | exported | 1 | [12](../../projects/lib/types/character-extension.type.ts#L12) |
-| ☐ | ProgressionTrackDefinition | type | exported | 44 | [13](../../projects/lib/types/character-extension.type.ts#L13) |
-| ☐ | CharacterProgressionProfile | type | exported | 4 | [20](../../projects/lib/types/character-extension.type.ts#L20) |
-| ☐ | CharacterNodeState | type | exported | 1 | [21](../../projects/lib/types/character-extension.type.ts#L21) |
-| ☐ | CharacterExtension | type | exported | 2 | [22](../../projects/lib/types/character-extension.type.ts#L22) |
-| ☐ | CharacterCatalogRecord | type | exported | 1 | [35](../../projects/lib/types/character-extension.type.ts#L35) |
-
 <!-- type-file:projects/lib/types/character-progress.type.ts -->
 <a id="types-projects-lib-types-character-progress-type-ts"></a>
 ## [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts)
@@ -697,6 +678,8 @@ Re-exports:
 | ☑ | CharacterProgression | type | exported | 7 | [19](../../projects/lib/types/character-progress.type.ts#L19) |
 | ☑ | SkillProgression | type | exported | 3 | [35](../../projects/lib/types/character-progress.type.ts#L35) |
 | ☐ | TrackState | type | exported | 8 | [41](../../projects/lib/types/character-progress.type.ts#L41) |
+| ☐ | ProgressionTrackDefinition | type | exported | 43 | [48](../../projects/lib/types/character-progress.type.ts#L48) |
+| ☐ | CharacterProgressionProfile | type | exported | 4 | [56](../../projects/lib/types/character-progress.type.ts#L56) |
 
 <!-- type-file:projects/lib/types/character-rules.type.ts -->
 <a id="types-projects-lib-types-character-rules-type-ts"></a>
@@ -720,12 +703,12 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | Character | type | exported | 7 | [5](../../projects/lib/types/character.type.ts#L5) |
-| ☑ | CharacterArt | type | exported | 2 | [31](../../projects/lib/types/character.type.ts#L31) |
+| ☑ | Character | type | exported | 8 | [5](../../projects/lib/types/character.type.ts#L5) |
+| ☑ | CharacterArt | type | exported | 3 | [31](../../projects/lib/types/character.type.ts#L31) |
 | ☑ | CharacterGuide | type | exported | 2 | [37](../../projects/lib/types/character.type.ts#L37) |
 | ☑ | CharacterAscension | type | exported | 1 | [42](../../projects/lib/types/character.type.ts#L42) |
 | ☑ | CharacterEnhancement | type | exported | 1 | [47](../../projects/lib/types/character.type.ts#L47) |
-| ☑ | Skill | type | exported | 5 | [61](../../projects/lib/types/character.type.ts#L61) |
+| ☑ | Skill | type | exported | 6 | [61](../../projects/lib/types/character.type.ts#L61) |
 | ☑ | SkillLevel | type | exported | 1 | [74](../../projects/lib/types/character.type.ts#L74) |
 
 <!-- type-file:projects/lib/types/collectibles.type.ts -->
@@ -797,14 +780,14 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | EquipmentStat | type | exported | 4 | [4](../../projects/lib/types/equipment.type.ts#L4) |
-| ☑ | EquipmentDefinition | type | exported | 3 | [6](../../projects/lib/types/equipment.type.ts#L6) |
-| ☑ | EquipmentInstance | type | exported | 8 | [15](../../projects/lib/types/equipment.type.ts#L15) |
-| ☑ | Equipment | type | exported | 0 | [26](../../projects/lib/types/equipment.type.ts#L26) |
-| ☑ | EquipmentCategory | type | exported | 1 | [40](../../projects/lib/types/equipment.type.ts#L40) |
-| ☑ | EquipmentSlot | type | exported | 2 | [46](../../projects/lib/types/equipment.type.ts#L46) |
-| ☑ | EquipmentSet | type | exported | 0 | [57](../../projects/lib/types/equipment.type.ts#L57) |
-| ☐ | EquipmentProgression | type | exported | 3 | [69](../../projects/lib/types/equipment.type.ts#L69) |
+| ☑ | EquipmentStat | type | exported | 4 | [3](../../projects/lib/types/equipment.type.ts#L3) |
+| ☑ | EquipmentDefinition | type | exported | 3 | [5](../../projects/lib/types/equipment.type.ts#L5) |
+| ☑ | EquipmentInstance | type | exported | 8 | [14](../../projects/lib/types/equipment.type.ts#L14) |
+| ☑ | Equipment | type | exported | 0 | [25](../../projects/lib/types/equipment.type.ts#L25) |
+| ☑ | EquipmentCategory | type | exported | 1 | [39](../../projects/lib/types/equipment.type.ts#L39) |
+| ☑ | EquipmentSlot | type | exported | 2 | [45](../../projects/lib/types/equipment.type.ts#L45) |
+| ☑ | EquipmentSet | type | exported | 0 | [56](../../projects/lib/types/equipment.type.ts#L56) |
+| ☐ | EquipmentProgression | type | exported | 3 | [68](../../projects/lib/types/equipment.type.ts#L68) |
 
 <!-- type-file:projects/lib/types/event-progress-migration.type.ts -->
 <a id="types-projects-lib-types-event-progress-migration-type-ts"></a>
@@ -968,7 +951,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | ItemRequirement | type | exported | 3 | [2](../../projects/lib/types/item.type.ts#L2) |
+| ☑ | ItemRequirement | type | exported | 4 | [2](../../projects/lib/types/item.type.ts#L2) |
 | ☑ | Rarity | type | exported | 1 | [7](../../projects/lib/types/item.type.ts#L7) |
 | ☑ | WeaponType | type | exported | 1 | [16](../../projects/lib/types/item.type.ts#L16) |
 | ☑ | DamageType | type | exported | 1 | [22](../../projects/lib/types/item.type.ts#L22) |
@@ -1075,25 +1058,26 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | WorkspaceCharacterSkill | type | exported | 9 | [20](../../projects/lib/types/workspace.type.ts#L20) |
-| ☐ | WorkspaceCharacterDefinition | type | exported | 18 | [22](../../projects/lib/types/workspace.type.ts#L22) |
-| ☐ | WorkspaceCharacterRules | type | exported | 78 | [30](../../projects/lib/types/workspace.type.ts#L30) |
-| ☐ | WorkspaceCharacterProgression | type | exported | 16 | [49](../../projects/lib/types/workspace.type.ts#L49) |
-| ☐ | WorkspaceCharacterCollection | type | exported | 23 | [50](../../projects/lib/types/workspace.type.ts#L50) |
-| ☐ | Kind | type | exported | 6 | [55](../../projects/lib/types/workspace.type.ts#L55) |
-| ☐ | Entry | type | exported | 383 | [66](../../projects/lib/types/workspace.type.ts#L66) |
-| ☐ | PlayerState | type | exported | 80 | [115](../../projects/lib/types/workspace.type.ts#L115) |
-| ☐ | LegacyCatalogEntry | type | exported | 6 | [127](../../projects/lib/types/workspace.type.ts#L127) |
-| ☐ | DomainField | type | local / ambient | 3 | [130](../../projects/lib/types/workspace.type.ts#L130) |
-| ☐ | CatalogFields | type | local / ambient | 5 | [132](../../projects/lib/types/workspace.type.ts#L132) |
-| ☐ | DomainFields | type | local / ambient | 5 | [133](../../projects/lib/types/workspace.type.ts#L133) |
-| ☐ | CharacterCatalogEntry | type | exported | 8 | [134](../../projects/lib/types/workspace.type.ts#L134) |
-| ☐ | EventCatalogEntry | type | exported | 3 | [135](../../projects/lib/types/workspace.type.ts#L135) |
-| ☐ | StoryCatalogEntry | type | exported | 1 | [136](../../projects/lib/types/workspace.type.ts#L136) |
-| ☐ | InventoryCatalogEntry | type | exported | 1 | [137](../../projects/lib/types/workspace.type.ts#L137) |
-| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [138](../../projects/lib/types/workspace.type.ts#L138) |
-| ☐ | CatalogEntry | type | exported | 77 | [139](../../projects/lib/types/workspace.type.ts#L139) |
-| ☐ | GameSnapshot | type | exported | 21 | [140](../../projects/lib/types/workspace.type.ts#L140) |
+| ☐ | CharacterResource | type | exported | 6 | [19](../../projects/lib/types/workspace.type.ts#L19) |
+| ☐ | WorkspaceCharacterSkill | type | exported | 9 | [26](../../projects/lib/types/workspace.type.ts#L26) |
+| ☐ | WorkspaceCharacterDefinition | type | exported | 20 | [28](../../projects/lib/types/workspace.type.ts#L28) |
+| ☐ | WorkspaceCharacterRules | type | exported | 78 | [47](../../projects/lib/types/workspace.type.ts#L47) |
+| ☐ | WorkspaceCharacterProgression | type | exported | 16 | [66](../../projects/lib/types/workspace.type.ts#L66) |
+| ☐ | WorkspaceCharacterCollection | type | exported | 23 | [67](../../projects/lib/types/workspace.type.ts#L67) |
+| ☐ | Kind | type | exported | 6 | [72](../../projects/lib/types/workspace.type.ts#L72) |
+| ☐ | Entry | type | exported | 383 | [83](../../projects/lib/types/workspace.type.ts#L83) |
+| ☐ | PlayerState | type | exported | 80 | [132](../../projects/lib/types/workspace.type.ts#L132) |
+| ☐ | LegacyCatalogEntry | type | exported | 6 | [144](../../projects/lib/types/workspace.type.ts#L144) |
+| ☐ | DomainField | type | local / ambient | 3 | [147](../../projects/lib/types/workspace.type.ts#L147) |
+| ☐ | CatalogFields | type | local / ambient | 5 | [149](../../projects/lib/types/workspace.type.ts#L149) |
+| ☐ | DomainFields | type | local / ambient | 5 | [150](../../projects/lib/types/workspace.type.ts#L150) |
+| ☐ | CharacterCatalogEntry | type | exported | 8 | [151](../../projects/lib/types/workspace.type.ts#L151) |
+| ☐ | EventCatalogEntry | type | exported | 3 | [152](../../projects/lib/types/workspace.type.ts#L152) |
+| ☐ | StoryCatalogEntry | type | exported | 1 | [153](../../projects/lib/types/workspace.type.ts#L153) |
+| ☐ | InventoryCatalogEntry | type | exported | 1 | [154](../../projects/lib/types/workspace.type.ts#L154) |
+| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [155](../../projects/lib/types/workspace.type.ts#L155) |
+| ☐ | CatalogEntry | type | exported | 77 | [156](../../projects/lib/types/workspace.type.ts#L156) |
+| ☐ | GameSnapshot | type | exported | 21 | [157](../../projects/lib/types/workspace.type.ts#L157) |
 
 <!-- type-file:projects/lib/types/world-quest.type.ts -->
 <a id="types-projects-lib-types-world-quest-type-ts"></a>

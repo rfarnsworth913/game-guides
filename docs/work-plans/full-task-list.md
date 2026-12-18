@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-17. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-18. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,12 +31,12 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 0 | 330 | 330 |
-| [Type files](#type-reviews) | 13 | 87 | 100 |
-| [Declarations](#type-reviews) | 44 | 207 | 251 |
+| [Type files](#type-reviews) | 13 | 86 | 99 |
+| [Declarations](#type-reviews) | 44 | 201 | 245 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
-| [Character file reviews](#character-unification-files) | 0 | 192 | 192 |
+| [Character file reviews](#character-unification-files) | 0 | 194 | 194 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 656 | 669 |
+| [Source and configuration files](#file-reviews) | 13 | 655 | 668 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -90,7 +90,7 @@ Check files independently after reviewing their implementation and consumers. Ty
 | Phase and feature | Reviewed |
 | --- | ---: |
 | [AR-T01 · lib](#feature-35741b648bf5bddca8fc) | 2/2 · 100% |
-| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/37 · 24% |
+| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/36 · 25% |
 | [AR-T03 · lib](#feature-1d56b4a15bcaf0b53ea0) | 0/20 · 0% |
 | [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/63 · 0% |
 | [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/37 · 0% |
@@ -136,6 +136,7 @@ Check files independently after reviewing their implementation and consumers. Ty
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-18 · Removed · projects/lib/types/character-extension.type.ts (open)
 - 2026-12-17 · Added · projects/middleware/src/modules/documents/entity-id.test.ts
 - 2026-12-17 · Added · projects/middleware/scripts/migrations/entity-ids.ts
 - 2026-12-17 · Added · projects/data-parser/src/sync/source-id.ts
@@ -147,12 +148,12 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 5171 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 4052 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 1322 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
-- [ ] database-or-backup · 209 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
+- [ ] vcs-metadata · 1607 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
-- [ ] asset-or-sidecar · 1376 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
+- [ ] asset-or-sidecar · 1384 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
 
 <a id="feature-35741b648bf5bddca8fc"></a>
 ### AR-T01 · lib
@@ -185,10 +186,9 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/lib/types · 8/31 · 26%</summary>
+<summary>projects/lib/types · 8/30 · 27%</summary>
 
 - [x] [achievements.type.ts](../../projects/lib/types/achievements.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:bfe9e2f6ac641f022ce3:1 -->
-- [ ] [character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:eecc4605c1cd31bdf7fa:0 -->
 - [x] [character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:9c969532c1cbb3c53403:1 -->
 - [x] [character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:735fb5a19f6a30a5110f:1 -->
 - [x] [character.type.ts](../../projects/lib/types/character.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:b3df15ba21358cda54ae:1 -->
@@ -1871,10 +1871,11 @@ Check each group after verifying retention, ownership and handling. A membership
 
 [Contents](#contents)
 
-Recorded implementation and verification · Source review 2026-12-17. These notes can predate recent changes.
+Recorded implementation and verification · Source review 2026-12-18. These notes can predate recent changes.
 
 ### Delivered
 
+- 2026-12-18 - Retired the character extension type file (e39235e). Character and Skill remain the shared definitions. Track rules live in character-progress.type.ts. Workspace resources and ability fields live in workspace.type.ts. Verified all 1,104 tests, the production build and headed browser checks including character editing, ownership and progress persistence. Updated dashboard layout assertions (0284a5f).
 - 2026-12-17 — Standardized application entity IDs with category prefixes and UUIDs. Editors generate UUIDv4 IDs and parsers use deterministic UUIDv8 IDs. Migrated 11,050 identifiers in 23 documents. Verified 6,857 progress entries and 432 row completion flags. A repeat preview found zero changes. Preserved 36 historical progress keys with unknown categories. Use npm run middleware:entity-ids to preview and append -- --apply to back up and migrate.
 - Character storage now separates catalog data, per-game rules and private progression. Content Review lists all migrated characters. Personal links belong in notes. Character filters use damage, weapon and role classifications. 2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
@@ -1925,7 +1926,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 | [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts) | Reviewed | 2 / 2 | — |
 | [projects/lib/enums/games.enum.ts](data-types-tracker.md#types-projects-lib-enums-games-enum-ts) | Reviewed | 2 / 2 | — |
 | [projects/lib/types/achievements.type.ts](data-types-tracker.md#types-projects-lib-types-achievements-type-ts) | Reviewed | 3 / 3 | — |
-| [projects/lib/types/character-progress.type.ts](data-types-tracker.md#types-projects-lib-types-character-progress-type-ts) | Reviewed | 3 / 4 | TrackState |
+| [projects/lib/types/character-progress.type.ts](data-types-tracker.md#types-projects-lib-types-character-progress-type-ts) | Reviewed | 3 / 6 | TrackState, ProgressionTrackDefinition, CharacterProgressionProfile |
 | [projects/lib/types/character-rules.type.ts](data-types-tracker.md#types-projects-lib-types-character-rules-type-ts) | Reviewed | 4 / 5 | ExperienceTable |
 | [projects/lib/types/character.type.ts](data-types-tracker.md#types-projects-lib-types-character-type-ts) | Reviewed | 7 / 7 | — |
 | [projects/lib/types/collectibles.type.ts](data-types-tracker.md#types-projects-lib-types-collectibles-type-ts) | Reviewed | 2 / 2 | — |
@@ -1981,7 +1982,6 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 | [projects/lib/enums/equipment.enum.ts](data-types-tracker.md#types-projects-lib-enums-equipment-enum-ts) | Open | 0 / 1 | EquipmentSystem |
 | [projects/lib/enums/event-types.enum.ts](data-types-tracker.md#types-projects-lib-enums-event-types-enum-ts) | Open | 0 / 3 | EventType, EventRecurrence, EventAvailability |
 | [projects/lib/enums/story-tracking.enum.ts](data-types-tracker.md#types-projects-lib-enums-story-tracking-enum-ts) | Open | 0 / 3 | StoryTrackingMode, StoryAvailability, StoryRequirementType |
-| [projects/lib/types/character-extension.type.ts](data-types-tracker.md#types-projects-lib-types-character-extension-type-ts) | Open | 0 / 9 | CharacterResource, CharacterAbility, ProgressionDependency, UpgradeCost, ProgressionTrackDefinition, CharacterProgressionProfile, CharacterNodeState, CharacterExtension, CharacterCatalogRecord |
 | [projects/lib/types/content-review.type.ts](data-types-tracker.md#types-projects-lib-types-content-review-type-ts) | Open | 0 / 5 | ContentReviewRow, ContentReviewData, CollectibleSourceReview, YouTubeStoryReview, StorySourceReview |
 | [projects/lib/types/dashboard.type.ts](data-types-tracker.md#types-projects-lib-types-dashboard-type-ts) | Open | 0 / 6 | DashboardProgress, DashboardLink, DashboardPlan, DashboardGame, DashboardSummary, DashboardEvents |
 | [projects/lib/types/data-collections.type.ts](data-types-tracker.md#types-projects-lib-types-data-collections-type-ts) | Open | 0 / 1 | RootDocument |
@@ -2002,7 +2002,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 | [projects/lib/types/story-link-source.type.ts](data-types-tracker.md#types-projects-lib-types-story-link-source-type-ts) | Open | 0 / 1 | StoryLinkSource |
 | [projects/lib/types/story-template.type.ts](data-types-tracker.md#types-projects-lib-types-story-template-type-ts) | Open | 0 / 2 | StoryTableRow, PatchOverview |
 | [projects/lib/types/team.type.ts](data-types-tracker.md#types-projects-lib-types-team-type-ts) | Open | 0 / 1 | Team |
-| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 19 | WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterProgression, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
+| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 20 | CharacterResource, WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterProgression, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
 | [projects/lib/types/world-quest.type.ts](data-types-tracker.md#types-projects-lib-types-world-quest-type-ts) | Open | 0 / 3 | WorldQuestGroupType, WorldQuestSection, WorldQuestGroup |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-character-story-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
 | [projects/middleware/scripts/migrations/entity-ids.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-entity-ids-ts) | Open | 0 / 3 | CatalogData, Game, Change |
@@ -2064,6 +2064,8 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 - [x] CharacterProgression <!-- review:4f21618406ec24ee1c00:1 -->
 - [x] SkillProgression <!-- review:efcf2065897e9a60a164:1 -->
 - [ ] TrackState <!-- review:7ec8f83167159a80055c:0 -->
+- [ ] ProgressionTrackDefinition <!-- review:c60df6c1e1ba4f63a008:0 -->
+- [ ] CharacterProgressionProfile <!-- review:c1967a19a2dacd81c66a:0 -->
 
 </details>
 
@@ -2513,21 +2515,6 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 </details>
 
 <details>
-<summary>projects/lib/types/character-extension.type.ts</summary>
-
-- [ ] CharacterResource <!-- review:ef8d031740d256d808d0:0 -->
-- [ ] CharacterAbility <!-- review:6228f721076f312a22d9:0 -->
-- [ ] ProgressionDependency <!-- review:e8d0b753669604b55351:0 -->
-- [ ] UpgradeCost <!-- review:df0a8709e0a99ef750a1:0 -->
-- [ ] ProgressionTrackDefinition <!-- review:d1e33bc4b6b9c7863626:0 -->
-- [ ] CharacterProgressionProfile <!-- review:304940c796bc6713799f:0 -->
-- [ ] CharacterNodeState <!-- review:e2dab8086319e839c9b7:0 -->
-- [ ] CharacterExtension <!-- review:77ab3678cd37a13b87ce:0 -->
-- [ ] CharacterCatalogRecord <!-- review:45923610505bde9b19f0:0 -->
-
-</details>
-
-<details>
 <summary>projects/lib/types/content-review.type.ts</summary>
 
 - [ ] ContentReviewRow <!-- review:e5a39e934ea409328e78:0 -->
@@ -2696,6 +2683,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 <details>
 <summary>projects/lib/types/workspace.type.ts</summary>
 
+- [ ] CharacterResource <!-- review:a19da119b0425596e99c:0 -->
 - [ ] WorkspaceCharacterSkill <!-- review:da756e1cae12f5f8d7c2:0 -->
 - [ ] WorkspaceCharacterDefinition <!-- review:92f8d63156b4ae390b01:0 -->
 - [ ] WorkspaceCharacterRules <!-- review:27785940c16b1807132f:0 -->
@@ -2922,7 +2910,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 ## [Character file reviews](character-unification-files.md)
 
 <details>
-<summary>Show all 192 checklist items</summary>
+<summary>Show all 194 checklist items</summary>
 
 - [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) <!-- review:7c9620cbbe6aae10b871:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss) <!-- review:d428957b18ea2c3f45a4:0 -->
@@ -3002,6 +2990,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) <!-- review:d1cda80847e20f74181f:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts) <!-- review:df71a3a9b4a9edd758de:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts) <!-- review:4622491067fa37c69271:0 -->
+- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts) <!-- review:fc3967f3d32e1164350d:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts) <!-- review:420750348b75c8f9b1c9:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts) <!-- review:fb6fe5fce6fecbaa6f96:0 -->
 - [ ] · [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts) <!-- review:8b79b402875f9568f5db:0 -->
@@ -3055,6 +3044,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 - [ ] · [projects/common/quests/story-guide.ts](../../projects/common/quests/story-guide.ts) <!-- review:4eac85f753b1c9b5c153:0 -->
 - [ ] · [projects/common/quests/story-template.ts](../../projects/common/quests/story-template.ts) <!-- review:6e914f18d49c199ef6c9:0 -->
 - [ ] · [projects/common/quests/template-conversion.ts](../../projects/common/quests/template-conversion.ts) <!-- review:4bfcc11f23ff61b1f424:0 -->
+- [ ] · [projects/common/workspace/entity-id.ts](../../projects/common/workspace/entity-id.ts) <!-- review:1f5a82650a9a189fed1b:0 -->
 - [ ] · [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) <!-- review:7b202f28e2099cd295f9:0 -->
 - [ ] · [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) <!-- review:b71ff1e58e3a903f219c:0 -->
 - [ ] · [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts) <!-- review:77592c03e6c78e2cdf3c:0 -->
@@ -3085,7 +3075,6 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 - [ ] · [projects/lib/constants/story-preservation.constants.ts](../../projects/lib/constants/story-preservation.constants.ts) <!-- review:39e3dd7d608de7d1f969:0 -->
 - [ ] · [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts) <!-- review:d3983c13b9e79a6f40bd:0 -->
 - [ ] · [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) <!-- review:d0cd19f9dfaed3b07c8d:0 -->
-- [ ] · [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) <!-- review:0fa11a3d732fd3559797:0 -->
 - [ ] · [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) <!-- review:bafb8d1911f7d085f4ec:0 -->
 - [ ] · [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) <!-- review:775bab1acd2a75e91018:0 -->
 - [ ] · [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) <!-- review:a39e3c26f222100b1274:0 -->
@@ -3098,6 +3087,7 @@ Recorded implementation and verification · Source review 2026-12-17. These note
 - [ ] · [projects/lib/types/story-template.type.ts](../../projects/lib/types/story-template.type.ts) <!-- review:2595393c9cd932ec02ae:0 -->
 - [ ] · [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) <!-- review:2ff23d559b243a2a1b9b:0 -->
 - [ ] · [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) <!-- review:7b30c929d9949e9e8a66:0 -->
+- [ ] · [projects/middleware/scripts/migrations/entity-ids.ts](../../projects/middleware/scripts/migrations/entity-ids.ts) <!-- review:2dce668ca996a985655e:0 -->
 - [ ] · [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) <!-- review:a54afe4c8bd4c1de28b9:0 -->
 - [ ] · [projects/middleware/src/app/routes.ts](../../projects/middleware/src/app/routes.ts) <!-- review:2f8b4e4e2f3d0fefff4f:0 -->
 - [ ] · [projects/middleware/src/modules/characters/character-story-migration.ts](../../projects/middleware/src/modules/characters/character-story-migration.ts) <!-- review:09ac4f0b8108d8cc2557:0 -->

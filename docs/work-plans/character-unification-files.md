@@ -2,7 +2,7 @@
 
 [Return to the plan](character-unification.md)
 
-Review 192 tracked source and test files. A checked path means its impact has been reviewed. Some matches may be unrelated, including character-count text. Follow indirect imports and inspect stored data separately.
+Review 194 tracked source and test files. A checked path means its impact has been reviewed. Some matches may be unrelated, including character-count text. Follow indirect imports and inspect stored data separately.
 
 Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and exceptions to the plan execution log.
 
@@ -116,6 +116,7 @@ Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and e
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts)
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts)
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts)
+- [ ] [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts)
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts)
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts)
 - [ ] [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts)
@@ -172,6 +173,7 @@ Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and e
 - [ ] [projects/common/quests/story-guide.ts](../../projects/common/quests/story-guide.ts)
 - [ ] [projects/common/quests/story-template.ts](../../projects/common/quests/story-template.ts)
 - [ ] [projects/common/quests/template-conversion.ts](../../projects/common/quests/template-conversion.ts)
+- [ ] [projects/common/workspace/entity-id.ts](../../projects/common/workspace/entity-id.ts)
 - [ ] [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts)
 - [ ] [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts)
 - [ ] [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts)
@@ -211,7 +213,6 @@ Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and e
 - [ ] [projects/lib/constants/story-preservation.constants.ts](../../projects/lib/constants/story-preservation.constants.ts)
 - [ ] [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts)
 - [ ] [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts)
-- [ ] [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts)
 - [ ] [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts)
 - [ ] [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts)
 - [ ] [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts)
@@ -227,6 +228,7 @@ Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and e
 ## middleware
 
 - [ ] [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts)
+- [ ] [projects/middleware/scripts/migrations/entity-ids.ts](../../projects/middleware/scripts/migrations/entity-ids.ts)
 - [ ] [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts)
 - [ ] [projects/middleware/src/app/routes.ts](../../projects/middleware/src/app/routes.ts)
 - [ ] [projects/middleware/src/modules/characters/character-story-migration.ts](../../projects/middleware/src/modules/characters/character-story-migration.ts)

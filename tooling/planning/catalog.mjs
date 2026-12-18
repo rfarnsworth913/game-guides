@@ -217,7 +217,7 @@ GATE import shared equipment only | Imports preserve every personal EquipmentIns
 `);
 
 section('parsers','DP-CHR','05 - Character data parsing',110,
-    ['projects/data-parser/src/sync','projects/lib/types/character.type.ts','projects/lib/types/character-extension.type.ts','projects/common/characters'],['DP-EQP-010'],`
+    ['projects/data-parser/src/sync','projects/lib/types/character.type.ts','projects/lib/types/character-progress.type.ts','projects/lib/types/workspace.type.ts','projects/common/characters'],['DP-EQP-010'],`
 Map shared character IDs to existing story references | An alias/identity report resolves current story/catalog characters before new source candidates are admitted.
 Extract character name rarity and classification | Weapon/damage types, roles and affiliations use configured game-rule vocabularies with unresolved-value diagnostics.
 Extract character release version and date precision | Introduced patch, actual date and unknown dates remain separate and retain region/source meaning.

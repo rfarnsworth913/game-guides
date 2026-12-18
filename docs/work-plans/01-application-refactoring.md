@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-17 (America/New_York), checkout dev @ 305202ec9c814593c77fe62797b167f26b8f5a03. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-18 (America/New_York), checkout dev @ 0284a5f0c458814c39e05d3c06d8f1806c153845. **0/110 complete**; 90 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -21,7 +21,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
 | 01 - Data Types: Game Overview first | 0/10 | [46 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [88 paths](#files-ar-t02) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [87 paths](#files-ar-t02) |
 | 03 - Data Types: location, constants and runtime boundaries | 0/10 | [91 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
 | 05 - Data Parsers: refactor the existing pipeline | 0/10 | [77 paths](#files-ar-par) |
@@ -32,7 +32,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 10 - Remaining runtime and UI | 0/10 | [431 paths](#files-ar-oth) |
 | 11 - Remaining files, tooling and operations | 0/10 | [174 paths](#files-ar-ops) |
 
-Repository coverage: **8781 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **7955 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -240,7 +240,7 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (88)</summary>
+<details><summary>Individual files for AR-T02 (87)</summary>
 
 - [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
@@ -290,7 +290,6 @@ _Add evidence or decisions here._
 - [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Review exported declaration; update affected contracts.
-- [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Review exported declaration; update affected contracts.
@@ -2633,10 +2632,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-17; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-17; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-17; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-17; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-18; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-18; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-18; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-18; recheck before implementation).
 
 <!-- reference-material:start -->
 

@@ -475,11 +475,6 @@
         "exists": true
       },
       {
-        "path": "projects/lib/types/character-extension.type.ts",
-        "role": "Review exported declaration; update affected contracts",
-        "exists": true
-      },
-      {
         "path": "projects/lib/types/character-progress.type.ts",
         "role": "Review exported declaration; update affected contracts",
         "exists": true
@@ -5885,11 +5880,6 @@
         "exists": true
       },
       {
-        "path": "projects/lib/types/character-extension.type.ts",
-        "role": "Planned edit / compatibility check",
-        "exists": true
-      },
-      {
         "path": "projects/lib/types/character-progress.type.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -6888,12 +6878,17 @@
         "exists": true
       },
       {
-        "path": "projects/lib/types/character-extension.type.ts",
+        "path": "projects/lib/types/character-progress.type.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
       {
         "path": "projects/lib/types/character.type.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/lib/types/workspace.type.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       }
@@ -10312,11 +10307,6 @@
         "exists": true
       },
       {
-        "path": "projects/lib/types/character-extension.type.ts",
-        "role": "Planned edit / compatibility check",
-        "exists": true
-      },
-      {
         "path": "projects/lib/types/character-progress.type.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -12125,7 +12115,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12218,7 +12207,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12311,7 +12299,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12404,7 +12391,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12497,7 +12483,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12590,7 +12575,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12683,7 +12667,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12776,7 +12759,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12869,7 +12851,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -12962,7 +12943,6 @@
         "projects/lib/enums/index.ts",
         "projects/lib/enums/story-tracking.enum.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -15031,7 +15011,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -15565,7 +15544,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -16099,7 +16077,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -16633,7 +16610,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -17167,7 +17143,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -17701,7 +17676,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -18235,7 +18209,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -18769,7 +18742,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -19303,7 +19275,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -19837,7 +19808,6 @@
         "projects/lib/tsconfig.lib.json",
         "projects/lib/tsconfig.lint.json",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21020,7 +20990,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21110,7 +21079,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21200,7 +21168,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21290,7 +21257,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21380,7 +21346,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21470,7 +21435,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21560,7 +21524,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21650,7 +21613,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21740,7 +21702,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -21830,7 +21791,6 @@
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
         "projects/lib/types/achievements.type.ts",
-        "projects/lib/types/character-extension.type.ts",
         "projects/lib/types/character-progress.type.ts",
         "projects/lib/types/character-rules.type.ts",
         "projects/lib/types/character.type.ts",
@@ -26211,8 +26171,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-002": {
@@ -26262,8 +26223,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-003": {
@@ -26313,8 +26275,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-004": {
@@ -26364,8 +26327,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-005": {
@@ -26415,8 +26379,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-006": {
@@ -26466,8 +26431,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-007": {
@@ -26517,8 +26483,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-008": {
@@ -26568,8 +26535,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-009": {
@@ -26619,8 +26587,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "DP-CHR-010": {
@@ -26670,8 +26639,9 @@
         "projects/data-parser/src/sync/youtube-story-review.spec.ts",
         "projects/data-parser/src/sync/youtube-story-review.ts",
         "projects/data-parser/src/sync/zzz-achievement-source.spec.ts",
-        "projects/lib/types/character-extension.type.ts",
-        "projects/lib/types/character.type.ts"
+        "projects/lib/types/character-progress.type.ts",
+        "projects/lib/types/character.type.ts",
+        "projects/lib/types/workspace.type.ts"
       ]
     },
     "AI-CHR-001": {
