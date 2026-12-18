@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-15 (America/New_York), checkout dev @ aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-17 (America/New_York), checkout dev @ 305202ec9c814593c77fe62797b167f26b8f5a03. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,14 +20,14 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Ingestion contracts and source capabilities | 0/10 | [83 paths](#files-dp-con) |
-| 02 - Materials data parsing | 0/10 | [40 paths](#files-dp-mat) |
-| 03 - Weapons data parsing | 0/10 | [44 paths](#files-dp-wpn) |
-| 04 - Equipment data parsing | 0/10 | [36 paths](#files-dp-eqp) |
-| 05 - Character data parsing | 0/10 | [45 paths](#files-dp-chr) |
+| 01 - Ingestion contracts and source capabilities | 0/10 | [85 paths](#files-dp-con) |
+| 02 - Materials data parsing | 0/10 | [41 paths](#files-dp-mat) |
+| 03 - Weapons data parsing | 0/10 | [45 paths](#files-dp-wpn) |
+| 04 - Equipment data parsing | 0/10 | [37 paths](#files-dp-eqp) |
+| 05 - Character data parsing | 0/10 | [46 paths](#files-dp-chr) |
 | 06 - Detailed events and recurring activities | 0/10 | [15 paths](#files-dp-evd) |
-| 07 - Content deltas and safe publication | 0/10 | [87 paths](#files-dp-del) |
-| 08 - Per-game rollout and proposed next capabilities | 0/10 | [11 paths](#files-dp-ext) |
+| 07 - Content deltas and safe publication | 0/10 | [90 paths](#files-dp-del) |
+| 08 - Per-game rollout and proposed next capabilities | 0/10 | [12 paths](#files-dp-ext) |
 
 Supported source scope starts with every parser configuration: Endfield, FGO, Genshin, GF2, Star Rail, NTE, Wuthering Waves and ZZZ. Final Fantasy XIV is excluded by the existing parser scope; new game configurations must be added to the capability matrix. Unsupported systems are explicit, not fabricated universal weapon/equipment rules.
 
@@ -36,7 +36,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 ### 01 - Ingestion contracts and source capabilities
 
 <a id="files-dp-con"></a>
-<details><summary>Individual files for DP-CON (83)</summary>
+<details><summary>Individual files for DP-CON (85)</summary>
 
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
@@ -44,6 +44,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/config/girls-frontline-2.json](../../projects/data-parser/config/girls-frontline-2.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/honkai-star-rail.json](../../projects/data-parser/config/honkai-star-rail.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/neverness-to-everness.json](../../projects/data-parser/config/neverness-to-everness.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/silver-palace.json](../../projects/data-parser/config/silver-palace.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/wuthering-waves.json](../../projects/data-parser/config/wuthering-waves.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/zenless-zone-zero.json](../../projects/data-parser/config/zenless-zone-zero.json) — Planned edit / compatibility check.
 - [projects/data-parser/src/services/data-service.spec.ts](../../projects/data-parser/src/services/data-service.spec.ts) — Planned edit / compatibility check.
@@ -80,6 +81,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -246,7 +248,7 @@ _Add evidence or decisions here._
 ### 02 - Materials data parsing
 
 <a id="files-dp-mat"></a>
-<details><summary>Individual files for DP-MAT (40)</summary>
+<details><summary>Individual files for DP-MAT (41)</summary>
 
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
@@ -279,6 +281,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -406,7 +409,7 @@ _Add evidence or decisions here._
 ### 03 - Weapons data parsing
 
 <a id="files-dp-wpn"></a>
-<details><summary>Individual files for DP-WPN (44)</summary>
+<details><summary>Individual files for DP-WPN (45)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -443,6 +446,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -574,7 +578,7 @@ _Add evidence or decisions here._
 ### 04 - Equipment data parsing
 
 <a id="files-dp-eqp"></a>
-<details><summary>Individual files for DP-EQP (36)</summary>
+<details><summary>Individual files for DP-EQP (37)</summary>
 
 - [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
@@ -602,6 +606,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -730,7 +735,7 @@ _Add evidence or decisions here._
 ### 05 - Character data parsing
 
 <a id="files-dp-chr"></a>
-<details><summary>Individual files for DP-CHR (45)</summary>
+<details><summary>Individual files for DP-CHR (46)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -767,6 +772,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -1033,7 +1039,7 @@ _Add evidence or decisions here._
 ### 07 - Content deltas and safe publication
 
 <a id="files-dp-del"></a>
-<details><summary>Individual files for DP-DEL (87)</summary>
+<details><summary>Individual files for DP-DEL (90)</summary>
 
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
@@ -1077,6 +1083,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
@@ -1095,6 +1102,7 @@ _Add evidence or decisions here._
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/content-review.type.ts](../../projects/lib/types/content-review.type.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) — Planned edit / compatibility check.
+- [projects/middleware/scripts/migrations/entity-ids.ts](../../projects/middleware/scripts/migrations/entity-ids.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/event-schedule-audit.ts](../../projects/middleware/scripts/migrations/event-schedule-audit.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/migrations/main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) — Planned edit / compatibility check.
@@ -1106,6 +1114,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/character-document.ts](../../projects/middleware/src/modules/documents/character-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/entity-id.test.ts](../../projects/middleware/src/modules/documents/entity-id.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
@@ -1256,7 +1265,7 @@ _Add evidence or decisions here._
 ### 08 - Per-game rollout and proposed next capabilities
 
 <a id="files-dp-ext"></a>
-<details><summary>Individual files for DP-EXT (11)</summary>
+<details><summary>Individual files for DP-EXT (12)</summary>
 
 - [docs/work-plans/02-data-parser-expansion.md](../../docs/work-plans/02-data-parser-expansion.md) — Regenerate reference chapter.
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
@@ -1265,6 +1274,7 @@ _Add evidence or decisions here._
 - [projects/data-parser/config/girls-frontline-2.json](../../projects/data-parser/config/girls-frontline-2.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/honkai-star-rail.json](../../projects/data-parser/config/honkai-star-rail.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/neverness-to-everness.json](../../projects/data-parser/config/neverness-to-everness.json) — Planned edit / compatibility check.
+- [projects/data-parser/config/silver-palace.json](../../projects/data-parser/config/silver-palace.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/wuthering-waves.json](../../projects/data-parser/config/wuthering-waves.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/zenless-zone-zero.json](../../projects/data-parser/config/zenless-zone-zero.json) — Planned edit / compatibility check.
 - [projects/data-parser/Dockerfile](../../projects/data-parser/Dockerfile) — Planned edit / compatibility check.
@@ -1390,10 +1400,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-15; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-15; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-15; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-15; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-17; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-17; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-17; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-17; recheck before implementation).
 
 <!-- reference-material:start -->
 

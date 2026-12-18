@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-15. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-17. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,12 +31,12 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 0 | 330 | 330 |
-| [Type files](#type-reviews) | 13 | 85 | 98 |
-| [Declarations](#type-reviews) | 44 | 203 | 247 |
+| [Type files](#type-reviews) | 13 | 87 | 100 |
+| [Declarations](#type-reviews) | 44 | 207 | 251 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
 | [Character file reviews](#character-unification-files) | 0 | 192 | 192 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 650 | 663 |
+| [Source and configuration files](#file-reviews) | 13 | 656 | 669 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -92,12 +92,12 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-T01 · lib](#feature-35741b648bf5bddca8fc) | 2/2 · 100% |
 | [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/37 · 24% |
 | [AR-T03 · lib](#feature-1d56b4a15bcaf0b53ea0) | 0/20 · 0% |
-| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/61 · 0% |
+| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/63 · 0% |
 | [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/37 · 0% |
 | [AR-GAM · game-library](#feature-2cc0c0ce86353e2b50ed) | 0/10 · 0% |
 | [AR-GAM · games](#feature-8533ceeeb5582c323305) | 0/6 · 0% |
 | [AR-GAM · guides-app](#feature-60e32750ac834afa402e) | 0/8 · 0% |
-| [AR-GAM · workspace](#feature-8c1f6354ba0473f2e616) | 0/3 · 0% |
+| [AR-GAM · workspace](#feature-8c1f6354ba0473f2e616) | 0/5 · 0% |
 | [AR-ST1 · documents](#feature-e786b4ccdd41e2158b6f) | 0/9 · 0% |
 | [AR-ST1 · quests](#feature-1d5e1afae36bb8213021) | 0/14 · 0% |
 | [AR-ST2 · story-guide](#feature-437b560ea35e5c86ac84) | 0/89 · 0% |
@@ -107,14 +107,14 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/54 · 4% |
 | [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/9 · 0% |
 | [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/24 · 0% |
-| [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/10 · 0% |
+| [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/11 · 0% |
 | [AR-OTH · errors](#feature-627702d1f1a879c320a8) | 0/5 · 0% |
 | [AR-OTH · farming](#feature-3574b5f465a4ba5d1f4b) | 0/11 · 0% |
 | [AR-OTH · guides-app](#feature-8197e4297556c8f2a30b) | 0/79 · 0% |
 | [AR-OTH · health](#feature-1a32dda86083c19923ce) | 0/1 · 0% |
 | [AR-OTH · images](#feature-92ea0d90b5bc9a87a839) | 0/10 · 0% |
 | [AR-OTH · inventory](#feature-6b5de25e161c9e734917) | 0/22 · 0% |
-| [AR-OTH · middleware](#feature-3e386361eaa45e973b05) | 0/37 · 0% |
+| [AR-OTH · middleware](#feature-3e386361eaa45e973b05) | 0/38 · 0% |
 | [AR-OTH · player](#feature-5f68f52f1cc273c40a87) | 0/3 · 0% |
 | [AR-OTH · progress](#feature-963891a56404d678fab7) | 0/6 · 0% |
 | [AR-OTH · progression](#feature-2848f418f75d5b44774c) | 0/3 · 0% |
@@ -136,18 +136,23 @@ Check files independently after reviewing their implementation and consumers. Ty
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
-No changes since the baseline.
+- 2026-12-17 · Added · projects/middleware/src/modules/documents/entity-id.test.ts
+- 2026-12-17 · Added · projects/middleware/scripts/migrations/entity-ids.ts
+- 2026-12-17 · Added · projects/data-parser/src/sync/source-id.ts
+- 2026-12-17 · Added · projects/data-parser/config/silver-palace.json
+- 2026-12-17 · Added · projects/common/workspace/source-id.ts
+- 2026-12-17 · Added · projects/common/workspace/entity-id.ts
 
 ### Lifecycle reviews
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 4683 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 5171 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 975 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
-- [ ] database-or-backup · 197 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
+- [ ] vcs-metadata · 1322 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] database-or-backup · 209 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
-- [ ] asset-or-sidecar · 1351 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
+- [ ] asset-or-sidecar · 1376 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
 
 <a id="feature-35741b648bf5bddca8fc"></a>
 ### AR-T01 · lib
@@ -253,7 +258,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/data-parser/config · 0/8 · 0%</summary>
+<summary>projects/data-parser/config · 0/9 · 0%</summary>
 
 - [ ] [arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:f0e3f3cc5e02f457232b:0 -->
 - [ ] [fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:1703d2e2830ea7b1d9b9:0 -->
@@ -261,6 +266,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [girls-frontline-2.json](../../projects/data-parser/config/girls-frontline-2.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:83c72a313ecd8053e2c6:0 -->
 - [ ] [honkai-star-rail.json](../../projects/data-parser/config/honkai-star-rail.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:8b3dbde1fc4808d9135a:0 -->
 - [ ] [neverness-to-everness.json](../../projects/data-parser/config/neverness-to-everness.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:0c6ccba611316314a4d3:0 -->
+- [ ] [silver-palace.json](../../projects/data-parser/config/silver-palace.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:a360be744ace3bf2e7e9:0 -->
 - [ ] [wuthering-waves.json](../../projects/data-parser/config/wuthering-waves.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:7edf527a7a62d9149da1:0 -->
 - [ ] [zenless-zone-zero.json](../../projects/data-parser/config/zenless-zone-zero.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:b8786d6fe219aae70dde:0 -->
 
@@ -307,7 +313,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/src/sync · 0/34 · 0%</summary>
+<summary>projects/data-parser/src/sync · 0/35 · 0%</summary>
 
 - [ ] [achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:d4dc59ffa08c30b73c09:0 -->
 - [ ] [achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ecbfd95eb1a03cd214a:0 -->
@@ -335,6 +341,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:2a1e7482f3f78c32fae2:0 -->
 - [ ] [source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ca0dfd12faa15dfa2f5:0 -->
 - [ ] [source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:99761499a8b36b59c873:0 -->
+- [ ] [source-id.ts](../../projects/data-parser/src/sync/source-id.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:86bd50781141993e4b4f:0 -->
 - [ ] [story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b1a1bc4ace72a4fa76ed:0 -->
 - [ ] [story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b6faee32a72c1b5ca510:0 -->
 - [ ] [sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:4ae02108ec4f027b1667:0 -->
@@ -514,10 +521,12 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/workspace · 0/3 · 0%</summary>
+<summary>projects/common/workspace · 0/5 · 0%</summary>
 
+- [ ] [entity-id.ts](../../projects/common/workspace/entity-id.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:2f5e264def8312f21d54:0 -->
 - [ ] [game-library.ts](../../projects/common/workspace/game-library.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:61e1acd551ade06cbd37:0 -->
 - [ ] [game-overview.ts](../../projects/common/workspace/game-overview.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:e5dc000a0c903134452d:0 -->
+- [ ] [source-id.ts](../../projects/common/workspace/source-id.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:7ec3f3841f2aaffae03f:0 -->
 - [ ] [workspace.ts](../../projects/common/workspace/workspace.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:10cf80f697a8339eebfa:0 -->
 
 </details>
@@ -1012,11 +1021,12 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/middleware/src/modules/documents · 0/8 · 0%</summary>
+<summary>projects/middleware/src/modules/documents · 0/9 · 0%</summary>
 
 - [ ] [achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:860d0e76026ccee537de:0 -->
 - [ ] [character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5bcc6916912eefc956a4:0 -->
 - [ ] [character-document.ts](../../projects/middleware/src/modules/documents/character-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7b9118add45c92345cd0:0 -->
+- [ ] [entity-id.test.ts](../../projects/middleware/src/modules/documents/entity-id.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f8428eff7d7175e48e39:0 -->
 - [ ] [game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:38a2bd1811a6020f360b:0 -->
 - [ ] [game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:68e9ff291f1b8150d86d:0 -->
 - [ ] [game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0b51cd31a8376694bfdf:0 -->
@@ -1431,9 +1441,10 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/middleware/scripts/migrations · 0/4 · 0%</summary>
+<summary>projects/middleware/scripts/migrations · 0/5 · 0%</summary>
 
 - [ ] [character-story-migration.ts](../../projects/middleware/scripts/migrations/character-story-migration.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a4b29e5f73b5312db514:0 -->
+- [ ] [entity-ids.ts](../../projects/middleware/scripts/migrations/entity-ids.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8571faa41f5da762e86e:0 -->
 - [ ] [event-schedule-audit.ts](../../projects/middleware/scripts/migrations/event-schedule-audit.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:82eb213aff593beaf55e:0 -->
 - [ ] [image-category-migration.ts](../../projects/middleware/scripts/migrations/image-category-migration.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5ee40f60aa850d7f53b8:0 -->
 - [ ] [main-quest-migration.ts](../../projects/middleware/scripts/migrations/main-quest-migration.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1a4efbbf4686ba970de9:0 -->
@@ -1860,10 +1871,11 @@ Check each group after verifying retention, ownership and handling. A membership
 
 [Contents](#contents)
 
-Recorded implementation and verification · Source review 2026-12-12. These notes can predate recent changes.
+Recorded implementation and verification · Source review 2026-12-17. These notes can predate recent changes.
 
 ### Delivered
 
+- 2026-12-17 — Standardized application entity IDs with category prefixes and UUIDs. Editors generate UUIDv4 IDs and parsers use deterministic UUIDv8 IDs. Migrated 11,050 identifiers in 23 documents. Verified 6,857 progress entries and 432 row completion flags. A repeat preview found zero changes. Preserved 36 historical progress keys with unknown categories. Use npm run middleware:entity-ids to preview and append -- --apply to back up and migrate.
 - Character storage now separates catalog data, per-game rules and private progression. Content Review lists all migrated characters. Personal links belong in notes. Character filters use damage, weapon and role classifications. 2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.
 - GameDocument.content now types achievements, collectibles and events explicitly. GameConfiguration uses genres, public/editors visibility and feature-specific configuration.
 - AchievementCategory, Achievement, AchievementReward and the AchievementType enum are the shared achievement contracts. Workspace/API projections require canonical nested definitions. Legacy types, converters, startup migration and migration commands were removed; IDs, completion keys and array order are preserved.
@@ -1926,6 +1938,7 @@ Recorded implementation and verification · Source review 2026-12-12. These note
 | [projects/common/dashboard/story-dashboard.ts](data-types-tracker.md#types-projects-common-dashboard-story-dashboard-ts) | Open | 0 / 1 | StoryPosition |
 | [projects/common/images/image-categories.ts](data-types-tracker.md#types-projects-common-images-image-categories-ts) | Open | 0 / 1 | ImageUse |
 | [projects/common/inventory/inventory-requirements.ts](data-types-tracker.md#types-projects-common-inventory-inventory-requirements-ts) | Open | 0 / 2 | MaterialUsage, InventoryItemView |
+| [projects/common/workspace/entity-id.ts](data-types-tracker.md#types-projects-common-workspace-entity-id-ts) | Open | 0 / 1 | EntityType |
 | [projects/common/workspace/game-overview.ts](data-types-tracker.md#types-projects-common-workspace-game-overview-ts) | Open | 0 / 1 | GameOverviewField |
 | [projects/data-parser/src/sync/achievement-source.ts](data-types-tracker.md#types-projects-data-parser-src-sync-achievement-source-ts) | Open | 0 / 3 | AchievementSource, CategorySource, Dependencies |
 | [projects/data-parser/src/sync/browser-source.ts](data-types-tracker.md#types-projects-data-parser-src-sync-browser-source-ts) | Open | 0 / 2 | SourceCapture, BrowserOptions |
@@ -1992,6 +2005,7 @@ Recorded implementation and verification · Source review 2026-12-12. These note
 | [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 19 | WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterProgression, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
 | [projects/lib/types/world-quest.type.ts](data-types-tracker.md#types-projects-lib-types-world-quest-type-ts) | Open | 0 / 3 | WorldQuestGroupType, WorldQuestSection, WorldQuestGroup |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-character-story-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
+| [projects/middleware/scripts/migrations/entity-ids.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-entity-ids-ts) | Open | 0 / 3 | CatalogData, Game, Change |
 | [projects/middleware/scripts/migrations/main-quest-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-main-quest-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
 | [projects/middleware/src/app/app.types.ts](data-types-tracker.md#types-projects-middleware-src-app-app-types-ts) | Open | 0 / 3 | CatalogRepository, AccountProgressRepository, ApiDependencies |
 | [projects/middleware/src/core/auth/auth.types.ts](data-types-tracker.md#types-projects-middleware-src-core-auth-auth-types-ts) | Open | 0 / 6 | AuthConfig, Identity, SessionDocument, LoginDocument, Security, Auth0Config |
@@ -2161,6 +2175,13 @@ Recorded implementation and verification · Source review 2026-12-12. These note
 
 - [ ] MaterialUsage <!-- review:1315ea839d1fc920d8f3:0 -->
 - [ ] InventoryItemView <!-- review:1690a1dde6cd7b1b0e9c:0 -->
+
+</details>
+
+<details>
+<summary>projects/common/workspace/entity-id.ts</summary>
+
+- [ ] EntityType <!-- review:17b61f3ef7dd556eeb6d:0 -->
 
 </details>
 
@@ -2712,6 +2733,15 @@ Recorded implementation and verification · Source review 2026-12-12. These note
 - [ ] Document <!-- review:bc5b3c8ec30cd131b003:0 -->
 - [ ] BackupCollection <!-- review:a4f5ec8a0217d78aeeb7:0 -->
 - [ ] BackupManifest <!-- review:ce70f9164e732b4c6521:0 -->
+
+</details>
+
+<details>
+<summary>projects/middleware/scripts/migrations/entity-ids.ts</summary>
+
+- [ ] CatalogData <!-- review:6cf39770df40fc8856c7:0 -->
+- [ ] Game <!-- review:d9c7740fc9b15ff56798:0 -->
+- [ ] Change <!-- review:d124c94cb2579093b6fb:0 -->
 
 </details>
 
