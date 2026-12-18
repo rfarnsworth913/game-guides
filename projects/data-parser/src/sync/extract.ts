@@ -131,7 +131,8 @@ export function extractGf2Banners(page: SourcePage, now: Date, game = "gf2"): Ev
     return result;
 }
 /** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
-export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = ""): EventExtraction {
+export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = "",
+    missingPeriod?: (url: string) => string[] | undefined): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
     const today = now.toISOString().slice(0, 10);
     // Game8 publishes a reset boundary, while the calendar stores the last playable day.
@@ -180,6 +181,14 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             const rotation = link?.url.match(/\/(20\d{2}-\d{2}-\d{2})(?:[?#]|$)/)?.[1];
             if (rotation && title.endsWith(' ' + rotation)) {title = title.slice(0, -rotation.length).trim();}
             if (!title) { continue; }
+            if (game === 'endfield' && /^Combat Drills$/i.test(title)) {
+                const operator = cell?.text.match(/^Combat Drills(?:\s+for\s+|\s*[:–—-]\s*)([^\n]+)$/i)?.[1]?.trim();
+                if (!operator) {
+                    (result.skipped ??= []).push({title, period: '', reason: 'Combat Drills operator missing'});
+                    continue;
+                }
+                title = `Combat Drills: ${operator}`;
+            }
             if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
@@ -187,7 +196,10 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
                 (result.skipped ??= []).push({title, period, reason: "Schedule not announced"});
                 continue;
             }
-            const dates = datesIn(period, now.getUTCFullYear());
+            let dates = datesIn(period, now.getUTCFullYear());
+            if (game === 'endfield' && link && (dates.length < 2 || dates[1] < dates[0])) {
+                dates = missingPeriod?.(link.url) ?? dates;
+            }
             if (dates.length < 2 || dates[1] < dates[0]) {
                 result.undated++;
                 (result.skipped ??= []).push({title, period, reason: "Missing or invalid start/end dates"});

@@ -35,6 +35,7 @@ export type SkippedRow = {title: string; period: string; reason: string};
 export type SourceOutcome = { id: string; url: string; status: "ok" | "failed"; count: number; error?: string; skipped?: Array<SkippedRow> };
 export type GameReport = { game: string; name: string; status: "ok" | "failed"; version?: Version; events?: Array<Event>; gearReviews?: Array<{ review: GearSourceReview; fetched: boolean }>; storySourceReviews?: Array<StorySourceReview>; collectibleReviews?: Array<{ review: CollectibleSourceReview; fetched: boolean }>; videoReview?: YouTubeStoryReview; videoReviews?: Array<YouTubeStoryReview>; recurring: number; dynamic: number; sources: Array<SourceOutcome>; errors: Array<string> };
 export type ImportService = {
+    storedEvents?: (name: string) => Promise<Event[]>;
     addRecords: (name: string, topic: string, records: Array<Event>) => Promise<void>;
     updateVersion: (name: string, version: Version) => Promise<boolean>;
     disconnect: () => Promise<void>;

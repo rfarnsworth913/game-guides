@@ -3,11 +3,93 @@ import { test } from 'node:test';
 import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
-import { mergeEventDefinitions } from '@common/events/event-import';
+import { clearExpiredReviewedEvents, mergeEventDefinitions } from '@common/events/event-import';
 import { classifyGameEvent, excludedReviewedEvent } from '@common/events/event-classification';
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('FGO maps recurring titles and treats the winter campaign as a login event', () => {
+    const base = eventFixture('Example').classification;
+    for (const [name, subType] of [
+        ["Da Vinci's Workshop", 'Shop'], ['Daily Quest', 'Daily'], ['Daily Quests', 'Daily'],
+        ['Weekly Master Missions', 'Weekly Mission'],
+        ['Winter Reinforcements & Story Clear Support Campaign 2026 (US)', 'Login Event'],
+    ]) {
+        assert.deepEqual(classifyGameEvent('fgo', name, base), {...base, subType});
+        assert.deepEqual(classifyGameEvent('genshin', name, base), base);
+    }
+});
+await test('FGO clears expired interludes and support campaigns but keeps narratives and linked events', () => {
+    const names = ['Interlude Campaign 21', 'Lostbelt No.6 Clear Support Campaign', 'Lostbelt No.7 Clear Support Campaign',
+        'Mystery House Crafters', 'Space Phantasmoon'];
+    const events = names.map(name => eventFixture(name + ' (US)', {startDate:'2026-11-01',endDate:'2026-12-03'}));
+    const merged = mergeEventDefinitions([], events, 'fgo', now);
+    assert.deepEqual(merged.map(e=>e.classification.subType), ['Interludes', 'Support Campaign', 'Support Campaign', 'Narrative Event', 'Narrative Event']);
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [{eventId:merged[2].id}], now), merged.slice(2));
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], new Date('2026-12-04T07:59:59Z')), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('endfield', merged, [], now), merged);
+});
+await test('FGO clears unlinked login events after the final Pacific day', () => {
+    const names = ['Another Christmas Countdown Calendar 2026', 'Christmas 2026 Pre-Release Campaign',
+        'FGO Advent Calendar 2026', 'FGO Thanksgiving Special 2026', 'Christmas 2026 Event'];
+    const events = names.map(name => eventFixture(name + ' (US)', {startDate:'2026-12-01',endDate:'2026-12-17'}));
+    const merged = mergeEventDefinitions([], events, 'fgo', now);
+    assert.deepEqual(merged.map(e=>e.classification.subType), [...Array(4).fill('Login Event'), 'Narrative Event']);
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], new Date('2026-12-18T07:59:59Z')), merged);
+    const after = new Date('2026-12-18T08:00:00Z');
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [{eventId:merged[0].id}], after), [merged[0],merged[4]]);
+    assert.deepEqual(clearExpiredReviewedEvents('endfield', merged, [], after), merged);
+});
+await test('FGO merges the US listing aliases and corrected Christmas dates without merging separate campaigns', () => {
+    const mystery = eventFixture('Mystery House Crafters', {startDate:'2026-11-13',endDate:'2026-12-03'}, {source:'editor'});
+    const us = eventFixture('Mystery House Crafters (US)', mystery.schedule, {url:'https://example.com/us'});
+    const christmas = eventFixture('Christmas 2026 Event (US)', {startDate:'2026-12-12',endDate:'2026-12-24'});
+    const corrected = eventFixture(christmas.name, {...christmas.schedule,startDate:'2026-12-11'}, {id:'corrected'});
+    const campaign = eventFixture('Christmas 2026 Pre-Release Campaign (US)', christmas.schedule);
+    const rerun = eventFixture(us.name, {startDate:'2027-11-13',endDate:'2027-12-03'}, {id:'rerun'});
+    const merged = mergeEventDefinitions([mystery, christmas], [us, corrected, campaign, rerun], 'fgo', now);
+    assert.deepEqual(merged.map(item => item.id), [mystery.id, christmas.id, campaign.id, rerun.id]);
+    assert.equal(merged[0].url, mystery.url);
+    assert.equal(merged[1].schedule.startDate, '2026-12-11');
+    assert.equal(mergeEventDefinitions([mystery, christmas], [us, corrected], 'genshin', now).length, 4);
+});
+await test('Endfield reviewed subtypes override generic wiki values only for the specified titles', () => {
+    const base = eventFixture('Example').classification;
+    for (const [name, subType] of [
+        ['Delver of the Cryptic: Grotto Survey', 'Delver of the Cryptic'], ['Echoes of War', 'Combat'],
+        ['Etchings of Our Cosmic Dreams', 'Space Exploration'], ['Etchspace Salvage', 'Etchspace Salvage'],
+        ['Monumental Revelation: Tyranny', 'Challenge'], ['Purry Big Feline! RAWR!', 'Giveaway'],
+    ]) {
+        assert.deepEqual(classifyGameEvent('endfield', name, base), {...base, subType});
+        assert.equal(excludedReviewedEvent('endfield', name), subType === 'Giveaway');
+        assert.deepEqual(classifyGameEvent('zzz', name, base), base);
+    }
+});
+await test('Endfield preserves reviewed IDs when Arena and Wilderpaw return in the feed', () => {
+    const existing = ['RISE! MEGA ARENA!', 'Roaming Wilderpaw'].map(name => eventFixture(name, {}, {source:'editor'}));
+    const incoming = ['RISE! MEGA ARENA!', 'Roaming Wilderpaw Sign-In'].map((name,i) => eventFixture(name, {}, {id:'incoming-'+i}));
+    assert.deepEqual(mergeEventDefinitions(existing, incoming, 'endfield', now).map(e=>e.id), existing.map(e=>e.id));
+});
+await test('Endfield keeps named Delver events and consolidates reviewed activities', () => {
+    const existing = ["Endmin! Let's Sort the Prezzies!", "Lucky Carrot's Games of Wonder"].map(name =>
+        eventFixture(name, {}, {source: 'editor'}));
+    const incoming = existing.map(item => eventFixture(item.name, {}, {id: item.id + '-parsed'}));
+    const result = mergeEventDefinitions(existing, [...incoming, eventFixture('Delver of the Cryptic'),
+        eventFixture('Delver of the Cryptic: Artful Realm of Six Cardinals')], 'endfield', now);
+    assert.deepEqual(result.map(item => item.name), [...existing.map(item => item.name), 'Delver of the Cryptic: Artful Realm of Six Cardinals']);
+    assert.equal(excludedReviewedEvent('zzz', 'Delver of the Cryptic'), false);
+});
+
+await test('Endfield removes only expired, unreferenced one-off events in reviewed categories', () => {
+    const entries = ['Combat Drills: Kay', 'Contingency Contract: Indigo', 'Curious Use of Xiranite', 'New Era for the Myriad Souls']
+        .map(name => eventFixture(name, {startDate:'2026-11-01', endDate:'2026-11-24'}));
+    const merged = mergeEventDefinitions([], entries, 'endfield', now);
+    assert.deepEqual(merged.map(item => item.classification.subType), ['Combat','Combat','Guide','Fun & Games']);
+    const narrative = eventFixture('Back to the Rustics', entries[0].schedule);
+    narrative.classification.subType = 'Narrative';
+    assert.deepEqual(clearExpiredReviewedEvents('endfield', [...merged, narrative], [{eventId:merged[1].id}], now), [merged[1], merged[3]]);
+    assert.equal(clearExpiredReviewedEvents('endfield', merged, [], new Date('2026-11-12')).length, 4);
+});
 await test('Endfield infobox timestamps refine a date-only occurrence without duplicating it or changing its ID', () => {
     const existing = eventFixture('Survival Training', {startDate:'2026-04-09',endDate:'2026-04-30'}, {id:'stable'});
     const detailed = {...existing,id:'source-id',version:'1.1',banner:'https://endfield.wiki.gg/images/banner.png',

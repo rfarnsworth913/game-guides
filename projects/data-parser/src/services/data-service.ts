@@ -2,7 +2,7 @@ import {isDeepStrictEqual} from 'node:util';
 import { mergeAchievementCategories } from '../sync/achievement-source';
 import { getAchievementSource } from '@lib/constants/achievement-sources.constants';
 import type { AchievementCategory } from '@lib/types/achievements.type';
-import {mergeEventDefinitions} from '@common/events/event-import';
+import {clearExpiredReviewedEvents, mergeEventDefinitions} from '@common/events/event-import';
 import {validEventDefinition} from '@common/events/event-definition';
 import type { GearSourceReview } from "@lib/types/gear-source.type";
 import * as dotenv from "dotenv";
@@ -327,6 +327,11 @@ export class DataService {
     }
 
     /** Store one current occurrence per recurrence. Never clear unrelated or editor-authored events. */
+    async storedEvents(name: string): Promise<Event[]> {
+        const document = await this.getRootDocument(name, 'events');
+        return (document['events'] ?? []) as Event[];
+    }
+
     private async upsertEvents(name: string, records: Array<Event>): Promise<void> {
         const collection = this.db.collection(process.env["DB_COLLECTION"] ?? "");
         for (let attempt=0; attempt<3; attempt++) {
@@ -334,7 +339,8 @@ export class DataService {
             const before = (document['events'] ?? []) as Event[];
             const identity: unknown = document['gameId'] ?? document['_gameId'];
             const game = typeof identity === 'string' ? identity : this.gameId ?? name;
-            const events = mergeEventDefinitions(before, records, game);
+            const merged = mergeEventDefinitions(before, records, game);
+            const events = clearExpiredReviewedEvents(game, merged, document['story']);
             const path=document['content'] ? 'content.events' : 'events';
             if (isDeepStrictEqual(before, events)) {return;}
             const result=await collection.updateOne({_id:document._id,_revision:document['_revision'] ?? {$exists:false}},{$set:{[path]:events},$inc:{_revision:1}});

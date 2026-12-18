@@ -1,5 +1,6 @@
 import { classifyGameEvent } from '@common/events/event-classification';
-import { EventRecurrence } from '@lib/enums/event-types.enum';
+import { eventBoundary } from '@common/events/event-dates';
+import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import type { Event } from '@lib/types/events.type';
 import type { SourcePage, SourceOutcome } from './types';
 
@@ -49,12 +50,12 @@ async function patchNumber(page: SourcePage, read: (url: string) => Promise<Sour
 }
 
 /** Parse only explicit server-local timestamps with a published UTC offset. */
-export function endfieldDuration(text: string, utcOffset: number): { startDate: string; endDate: string } | undefined {
+export function endfieldDuration(text: string, utcOffset?: number): { startDate: string; endDate: string } | undefined {
     const stamp = '(20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}\\s+\\d{1,2}:\\d{2}(?::\\d{2})?)';
     const ranges = new RegExp(`${stamp}\\s*(?:–|—|−|-|~|to)\\s*${stamp}\\s*\\(UTC\\s*([+-]\\d{1,2})(?::(\\d{2}))?\\)`, 'gi');
     for (const match of text.replace(/−/g, '-').matchAll(ranges)) {
         const offset = Number(match[3]) * 60 + Math.sign(Number(match[3])) * Number(match[4] ?? 0);
-        if (offset !== utcOffset) { continue; }
+        if (utcOffset !== globalThis.undefined && offset !== utcOffset) { continue; }
         const timestamps = match.slice(1, 3).map(value => {
             const parts = value.split(/\D+/).map(Number);
             const [year, month, day, hour, minute, second = 0] = parts;
@@ -62,13 +63,68 @@ export function endfieldDuration(text: string, utcOffset: number): { startDate: 
             if (local.getUTCFullYear() !== year || local.getUTCMonth() !== month - 1 || local.getUTCDate() !== day || hour > 23 || minute > 59 || second > 59) { return null; }
             return new Date(local.getTime() - offset * 60_000).toISOString();
         });
-        if (timestamps[0] && timestamps[1] && timestamps[1] >= timestamps[0]) { return { startDate: timestamps[0], endDate: timestamps[1] }; }
+        if (timestamps[0] && timestamps[1] && timestamps[1] > timestamps[0]) { return { startDate: timestamps[0], endDate: timestamps[1] }; }
     }
     return globalThis.undefined;
 }
 
+export function detailDuration(page: SourcePage, utcOffset: number) {
+    const fields = page.infobox ?? [];
+    const global = fields.find(field => /^(?:global|all servers?|worldwide)\b/i.test(field.label.trim()));
+    const americas = fields.find(field => /\bAmericas?\b/i.test(field.label));
+    const text = page.infoboxText || fields.map(item => item.label + '\n' + item.value).join('\n');
+    const sections = text.split(/\b(Global|All Servers?|Worldwide|Americas?(?:\s*\/\s*Europe)?|Asia|Europe|China)\s*(?:Servers?)?\b/i);
+    const section = (pattern: RegExp) => {
+        const index = sections.findIndex((value, i) => i % 2 === 1 && pattern.test(value));
+        return index < 0 ? '' : sections[index + 1];
+    };
+    return endfieldDuration(global?.value ?? '') ?? endfieldDuration(section(/^(global|all|worldwide)/i)) ??
+        endfieldDuration(sections[0], 0) ??
+        endfieldDuration(americas?.value ?? '') ?? endfieldDuration(section(/^America/i)) ?? endfieldDuration(text, utcOffset);
+}
+
+export async function missingEventDates(url: string, read: (url: string) => Promise<SourcePage>, offset: number) {
+    if (!wikiArticle(url)) {return undefined;}
+    const page = await read(address(url));
+    if (!wikiArticle(page.url) || !sameArticle(url, page.url)) {return undefined;}
+    const range = detailDuration(page, offset);
+    return range && [range.startDate.slice(0, 10), range.endDate.slice(0, 10)];
+}
+
+/** Resolve missing links only from unique dated listings, never navigation links or ambiguous reruns. */
+export function durationCandidates(stored: Event[], listing?: SourcePage, now = new Date()): Event[] {
+    const rows = listing?.tables.filter(table => /^event$/i.test(table.headers[0]) && table.heading !== 'Version')
+        .flatMap(table => table.rows) ?? [];
+    return stored.flatMap(event => {
+        if (completePastEvent(event, now)) {return [];}
+        if (event.schedule.recurrence !== EventRecurrence.None || event.classification.availability !== EventAvailability.Limited ||
+            ![event.schedule.startDate, event.schedule.endDate].every(value => !value || /^\d{4}-\d{2}-\d{2}$/.test(String(value)))) {return [];}
+        const matches = rows.filter(row => row[0]?.text.trim() === event.name.trim());
+        if (event.url) {
+            const occurrences = matches.filter(row => row[0].links.some(link => link.url === event.url));
+            return wikiArticle(event.url) && occurrences.length <= 1 ? [event] : [];
+        }
+        if (matches.length !== 1 || stored.some(other => other.id !== event.id && other.name === event.name)) {return [];}
+        const [cell, period] = matches[0];
+        const dates = period?.text.match(/20\d\d-\d\d-\d\d/g);
+        const urls = new Set(cell.links.filter(link => wikiArticle(link.url)).map(link => address(link.url)));
+        const [url] = urls;
+        if (urls.size !== 1 || dates?.length !== 2 || stored.some(other => other.url === url)) {return [];}
+        return [{...event, url, schedule: {...event.schedule, startDate: event.schedule.startDate ?? dates[0],
+            endDate: event.schedule.endDate ?? dates[1]}}];
+    });
+}
+
+export function completePastEvent(event: Event, now: Date): boolean {
+    const start = eventBoundary(event.schedule.startDate);
+    const end = eventBoundary(event.schedule.endDate, true);
+    return !!start && !!end && start <= end && end < now && event.schedule.recurrence === EventRecurrence.None &&
+        !!event.url && !!event.classification.subType?.trim() && !!event.banner?.trim() &&
+        !!event.version && event.version !== '0';
+}
+
 /** Enrich dynamic Endfield events only. Failed details remain visible in reports but are not written. */
-export async function enrichEndfieldEvents(events: readonly Event[], read: (url: string) => Promise<SourcePage>, utcOffset: number, versions?: SourcePage): Promise<{
+export async function enrichEndfieldEvents(events: readonly Event[], read: (url: string) => Promise<SourcePage>, utcOffset: number, versions?: SourcePage, backfill = new Set<string>()): Promise<{
     events: Event[]; outcomes: SourceOutcome[]; failedIds: Set<string>;
 }> {
     const cache = new Map<string, Promise<SourcePage>>();
@@ -84,15 +140,20 @@ export async function enrichEndfieldEvents(events: readonly Event[], read: (url:
         try {
             const page = await cachedRead(url);
             if (!wikiArticle(page.url) || !sameArticle(url, page.url) || /just a moment|access denied|verify.*human/i.test(page.title)) { throw new Error('Unexpected or blocked event detail page.'); }
-            const subType = page.infobox?.find(item => /^type:?$/i.test(item.label.trim()))?.value.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
-            if (!subType || subType.length > 160) { throw new Error('Event infobox Type is missing or invalid.'); }
-            const version = await patchNumber(page, cachedRead, versions);
-            if (!version) { throw new Error('Event infobox Version could not be resolved to a patch number.'); }
-            const schedule = endfieldDuration(page.infoboxText ?? page.infobox?.map(item => `${item.label}\n${item.value}`).join('\n') ?? '', utcOffset);
+            const schedule = detailDuration(page, utcOffset);
             if (!schedule) { throw new Error('No valid infobox duration for the configured server UTC offset.'); }
             const originalStart = new Date(event.schedule.startDate ?? '').getTime();
             const originalEnd = new Date(event.schedule.endDate ?? '').getTime() + 86_400_000;
             if (Date.parse(schedule.startDate) > originalEnd || Date.parse(schedule.endDate) < originalStart) { throw new Error('Infobox duration does not match the listed event occurrence.'); }
+            if (backfill.has(event.id)) {
+                output.push({ ...event, schedule: { ...event.schedule, ...schedule } });
+                outcomes.push({ id: `Event duration: ${event.name}`, url, status: 'ok', count: 1 });
+                continue;
+            }
+            const subType = page.infobox?.find(item => /^type:?$/i.test(item.label.trim()))?.value.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
+            if (!subType || subType.length > 160) { throw new Error('Event infobox Type is missing or invalid.'); }
+            const version = await patchNumber(page, cachedRead, versions);
+            if (!version) { throw new Error('Event infobox Version could not be resolved to a patch number.'); }
             const banner = page.infoboxImages?.find(image => /^https?:\/\//i.test(image.url))?.url;
             output.push({ ...event, version, classification: classifyGameEvent('endfield', event.name, { ...event.classification, subType }),
                 schedule: { ...event.schedule, ...schedule }, ...(banner ? { banner } : {}) });

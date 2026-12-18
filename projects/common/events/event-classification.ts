@@ -5,6 +5,8 @@ import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 export function reviewedEventIdentity(game: string, name: string): string | undefined {
     if (game !== 'endfield') { return globalThis.undefined; }
     const title = name.trim().replace(/\s+/g, ' ');
+    if (/^Endmin! Let['’]s Sort the Prezzies!$/i.test(title)) { return "Endmin! Let's Sort the Prezzies!"; }
+    if (/^Lucky Carrot['’]s Games of Wonder$/i.test(title)) { return "Lucky Carrot's Games of Wonder"; }
     if (/^Yuanyuan['’]s Blazing Stoves$/i.test(title)) { return "Yuanyuan's Blazing Stoves"; }
     if (/^Array Building: Mend(?:ing)? the Old Gash$/i.test(title)) { return 'Array Building: Mend the Old Gash'; }
     if (/^Caps! Shrooms! FUNGI!$/i.test(title)) { return 'Caps! Shrooms! FUNGI!'; }
@@ -13,17 +15,49 @@ export function reviewedEventIdentity(game: string, name: string): string | unde
 
 /** Editor-requested exclusions; other games and similarly named activities remain untouched. */
 export function excludedReviewedEvent(game: string, name: string): boolean {
-    if (game === 'endfield' && /^The Stars Are With Me$/i.test(name.trim())) { return true; }
+    if (game === 'endfield' && /^(?:The Stars Are With Me|Delver of the Cryptic|Purry Big Feline! RAWR!)$/i.test(name.trim())) { return true; }
     return game === 'endfield' && /^Workers?\s+Guards?:\s*Roll Call$/i.test(name.split(/\s*File:/i)[0].replace(/['’]/g, '').trim());
 }
 
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
+    if (game === 'fgo') {
+        const title = name.trim().replace(/\s+\(US\)$/i, '');
+        if (/^Da Vinci['\u2019]s Workshop$/i.test(title)) { return { ...classification, subType: 'Shop' }; }
+        if (/^Daily Quests?$/i.test(title)) { return { ...classification, subType: 'Daily' }; }
+        if (/^Weekly Master Missions$/i.test(title)) { return { ...classification, subType: 'Weekly Mission' }; }
+        if (/^Winter Reinforcements & Story Clear Support Campaign 2026$/i.test(title)) {
+            return { ...classification, subType: 'Login Event' };
+        }
+        if (/^Interlude Campaign 21$/i.test(title)) { return { ...classification, subType: 'Interludes' }; }
+        if (/^Lostbelt No\.\s*[67] Clear Support Campaign$/i.test(title)) { return { ...classification, subType: 'Support Campaign' }; }
+        if (/^(?:Christmas 2026 Event|Mystery House Crafters|Space Phantasmoon)$/i.test(title)) {
+            return { ...classification, subType: 'Narrative Event' };
+        }
+        if (/^(?:Another Christmas Countdown Calendar 2026|Christmas 2026 Pre-Release Campaign|FGO Advent Calendar 2026|FGO Thanksgiving Special 2026)$/i.test(title)) {
+            return { ...classification, subType: 'Login Event' };
+        }
+    }
     if (game === 'silver-palace' && name === 'Daily Activities') {
         return { ...classification, type: EventType.Activity, subType: 'Daily' };
     }
     if (game === 'endfield') {
         const title = name.trim();
+        if (/^Delver of the Cryptic\s*:/i.test(title)) { return { ...classification, subType: 'Delver of the Cryptic' }; }
+        if (/^Echoes of War$/i.test(title)) { return { ...classification, subType: 'Combat' }; }
+        if (/^Etchings of Our Cosmic Dreams$/i.test(title)) { return { ...classification, subType: 'Space Exploration' }; }
+        if (/^Etchspace Salvage$/i.test(title)) { return { ...classification, subType: 'Etchspace Salvage' }; }
+        if (/^Monumental Revelation: Tyranny$/i.test(title)) { return { ...classification, subType: 'Challenge' }; }
+        if (/^Purry Big Feline! RAWR!$/i.test(title)) { return { ...classification, subType: 'Giveaway' }; }
+        if (/^(?:Combat Drills|Contin?gency Contract)\b/i.test(title)) {
+            return { type: EventType.Combat, subType: 'Combat', availability: EventAvailability.Limited };
+        }
+        if (/^Curious Use of Xiranite$/i.test(title)) {
+            return { type: EventType.Activity, subType: 'Guide', availability: EventAvailability.Limited };
+        }
+        if (/^New Era for the Myriad Souls$/i.test(title) || /^(Endmin!|Lucky Carrot)/.test(reviewedEventIdentity(game, title) ?? '')) {
+            return { ...classification, type: EventType.Activity, subType: 'Fun & Games' };
+        }
         if (/^Season of Fervor$/i.test(title)) { return { ...classification, subType: 'Echoes of War', availability: EventAvailability.Limited }; }
         if (/^(?:Sanity Supply|Roaming Wilderpaw(?: Sign-In)?)$/i.test(title)) { return { ...classification, subType: 'Login Event', availability: EventAvailability.Limited }; }
         if (/^Runners['\u2019] Steeplechase$/i.test(title)) { return { ...classification, subType: 'Fun & Games' }; }
@@ -38,7 +72,7 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
         if (/^Survival Training$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
         if (reviewedEventIdentity(game, title) === "Yuanyuan's Blazing Stoves") { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }
         if (/^Trial of the Bow$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Challenge' }; }
-        if (excludedReviewedEvent(game, title)) { return { ...classification, type: EventType.Activity, subType: 'Giveaway', availability: EventAvailability.Limited }; }
+        if (/^Workers?/i.test(title) && excludedReviewedEvent(game, title)) { return { ...classification, type: EventType.Activity, subType: 'Giveaway', availability: EventAvailability.Limited }; }
         if (/^Umbral Monument\b/i.test(title)) { return { ...classification, subType: 'Combat' }; }
         if (/^Carly['’]s\b/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Camera' }; }
         if (/^Cleanse and Rinse$/i.test(title)) { return { ...classification, type: EventType.Activity, subType: 'Fun & Games' }; }

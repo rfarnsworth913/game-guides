@@ -6,7 +6,8 @@ import { EventRecurrence } from '@lib/enums/event-types.enum';
 import { GAME_PROFILES } from './game-profiles';
 import { GameSync } from './game-sync';
 import { extractInfobox } from './infobox';
-import { endfieldDuration, enrichEndfieldEvents } from './endfield-event-details';
+import { detailDuration, durationCandidates, endfieldDuration, enrichEndfieldEvents } from './endfield-event-details';
+import { mergeEventDefinitions } from '@common/events/event-import';
 import type { ImportService, SourcePage } from './types';
 
 const article = 'https://endfield.wiki.gg/wiki/Survival_Training';
@@ -24,6 +25,14 @@ const versions: SourcePage = {url:'https://endfield.wiki.gg/wiki/Version',title:
 }]};
 
 describe('Endfield event infobox extraction', () => {
+    it('skips complete archived records even with calendar-only dates', () => {
+        const saved = {...event(), banner:'https://example.com/banner.png', version:'1.1'};
+        saved.classification.subType = 'Challenge';
+        const now = new Date('2026-12-17T12:00:00Z');
+        expect(durationCandidates([saved], undefined, now)).toEqual([]);
+        saved.schedule.startDate = null;
+        expect(durationCandidates([saved], undefined, now)).toEqual([saved]);
+    });
     it('reads the Druid infobox layout verified on the live Endfield wiki', () => {
         document.body.innerHTML = `<div class="druid-infobox druid-container-event">
             <div class="druid-main-image"><img src="https://endfield.wiki.gg/images/banner.png" alt="Banner"></div>
@@ -52,6 +61,36 @@ describe('Endfield event infobox extraction', () => {
     it('retains portable-infobox capture used by other sources', () => {
         document.body.innerHTML = '<aside class="portable-infobox"><div class="pi-data"><h3 class="pi-data-label">Type</h3><div class="pi-data-value">Combat</div></div></aside>';
         expect(extractInfobox(document).infobox).toEqual([{label:'Type',value:'Combat',links:[]}]);
+    });
+    it('prefers Global and otherwise selects Americas even when Asia appears first', () => {
+        const regional = 'Asia Server\n2026/09/16 12:00 – 2026/09/30 16:00 (UTC+8)\nAmericas / Europe Server\n2026/09/16 12:00 – 2026/09/30 16:00 (UTC-5)';
+        expect(detailDuration({...detail(),infoboxText:regional},-300)).toEqual({
+            startDate:'2026-09-16T17:00:00.000Z',endDate:'2026-09-30T21:00:00.000Z',
+        });
+        const global = regional + '\nGlobal Server\n2026/09/16 12:00 – 2026/09/30 16:00 (UTC+0)';
+        expect(detailDuration({...detail(),infoboxText:global},-300)?.endDate).toBe('2026-09-30T16:00:00.000Z');
+    });
+    it('fills a stored schedule without replacing editor details or requiring a version lookup', async () => {
+        const saved = eventFixture('Trial', {}, {source:'editor', url:article});
+        const result = await enrichEndfieldEvents([saved], async()=>({...detail(),infobox:[]}), -300, versions, new Set([saved.id]));
+        expect(result.events[0]).toEqual({...saved,schedule:{...saved.schedule,startDate:'2026-04-09T17:00:00.000Z',endDate:'2026-04-30T09:00:00.000Z'}});
+    });
+    it('matches an unlinked editor entry to a unique historic listing and preserves its identity', async () => {
+        const saved = eventFixture('Survival Training', {}, {source:'editor', url:'', id:'authored'});
+        saved.classification.subType = 'Challenge';
+        const page = detail();
+        page.tables = [{heading:'Event', headers:['Event','Release date'], rows:[[
+            {text:saved.name,links:[{url:article,title:saved.name,text:saved.name}]},
+            {text:'2026-04-09 – 2026-04-30',links:[]},
+        ]]}];
+        const candidates = durationCandidates([saved], page);
+        const result = await enrichEndfieldEvents(candidates, async()=>page,-300,versions,new Set([saved.id]));
+        const merged = mergeEventDefinitions([saved],result.events,'endfield');
+        expect(merged).toEqual([{...saved,url:article,schedule:{...saved.schedule,startDate:'2026-04-09T17:00:00.000Z',endDate:'2026-04-30T09:00:00.000Z'}}]);
+        expect(durationCandidates(merged,page)).toEqual([]);
+        expect(durationCandidates([saved,{...saved,id:'rerun'}],page)).toEqual([]);
+        page.tables[0].rows.push(page.tables[0].rows[0]);
+        expect(durationCandidates([saved],page)).toEqual([]);
     });
     it('selects the configured region and converts its explicit offset to UTC', () => {
         expect(endfieldDuration(duration,-300)).toEqual({startDate:'2026-04-09T17:00:00.000Z',endDate:'2026-04-30T09:00:00.000Z'});
@@ -130,6 +169,13 @@ describe('Endfield event infobox extraction', () => {
         expect(result.status).toBe('ok');
         expect(result.events?.find(item=>item.name==='Survival Training')?.version).toBe('1.1');
         expect(read).toHaveBeenCalledWith(article);
+        const period = listing.tables[0].rows[0][1];
+        const original = period.text;
+        period.text = '';
+        const recovered = await new GameSync(GAME_PROFILES[0],config,dependencies).run(now);
+        expect(recovered.status).toBe('ok');
+        expect(recovered.events?.find(item=>item.name==='Survival Training')?.schedule.startDate).toBe('2026-04-09T17:00:00.000Z');
+        period.text = original;
         read.mockImplementation(async(url:string)=>{if(url===article) {throw new Error('HTTP 403');}return url===versions.url?versions:listing;});
         addRecords.mockClear();
         const failed=await new GameSync(GAME_PROFILES[0],config,dependencies).run(now);

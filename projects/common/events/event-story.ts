@@ -1,6 +1,7 @@
 import { EntityType, generateId } from '@common/workspace/entity-id';
 import type { CatalogEntry, Entry, PlayerState } from '@lib/types/workspace.type';
 import { eventCatalogProjection, eventDateText } from './event-definition';
+import { excludedReviewedEvent } from './event-classification';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import { StoryAvailability } from '@lib/enums/story-tracking.enum';
@@ -75,6 +76,7 @@ export function linkStoryEvents(entries: CatalogEntry[], makeId: (game: string, 
     for (const story of result.filter(entry => entry.kind === 'story' && entry.category === 'events' && !entry.eventId && !entry.characterId)) {
         const profile = structuredClone(story.storyContent ?? story.eventStory ?? emptyPatchOverview());
         const name = story.name.trim();
+        if (excludedReviewedEvent(story.game, name)) {continue;}
         if (!name) {throw new Error('An event story has no title.');}
         const matches = result.filter(entry => entry.kind === 'events' && entry.game === story.game && eventNameKey(entry.name) === eventNameKey(name));
         if (matches.length > 1) {throw new Error(`Event ${name}: multiple event periods match; select a specific event before migrating.`);}

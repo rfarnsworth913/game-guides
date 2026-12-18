@@ -1,4 +1,6 @@
 import type { DataSource, Version } from '@lib/types';
+import { completePastEvent, missingEventDates } from './endfield-event-details';
+import type { Event } from '@lib/types/events.type';
 import type { GameProfile, SourcePage } from './types';
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion, type EventExtraction } from './extract';
 
@@ -13,7 +15,7 @@ const object = (value: unknown): Record<string, unknown> => {
 const string = (value: unknown): string => typeof value === 'string' ? value : '';
 
 /** Source-specific extraction; scheduling, persistence and run outcomes belong to GameSync. */
-export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies): Promise<{version: Version | null; events: EventExtraction | null; versionPage?: SourcePage}> {
+export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies, stored: readonly Event[] = []): Promise<{version: Version | null; events: EventExtraction | null; versionPage?: SourcePage; eventPage?: SourcePage}> {
     let version: Version | null = null;
     let events: EventExtraction | null = null;
     if (new URL(source.url).hostname === "itunes.apple.com") {
@@ -65,6 +67,26 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
         if (source.id === "Version") { version = extractVersion(page, now); return { version, events, versionPage: page }; }
         else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now, profile.id);}
         else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now, profile.id);}
+        else if (profile.id === 'endfield' && source.id === 'Events') {
+            const missing = new Set<string>();
+            events = extractEvents(page, source.id, now, "EN", profile.id, url => {
+                missing.add(url);
+                return undefined;
+            });
+            const periods = new Map<string, string[]>();
+            for (const url of missing) {
+                const matches = stored.filter(event => event.url === url);
+                if (matches.length === 1 && completePastEvent(matches[0], now)) {continue;}
+                try {
+                    const dates = await missingEventDates(url, dependencies.read, profile.resetClock.utcOffset);
+                    if (dates) {periods.set(url, dates);}
+                } catch {
+                    // Keep unresolved rows in the standard skipped-row report.
+                }
+            }
+            if (periods.size) {events = extractEvents(page, source.id, now, "EN", profile.id, url => periods.get(url));}
+            return {version, events, eventPage: page};
+        }
         else { events = extractEvents(page, source.id, now, "EN", profile.id); }
     }
     return { version, events };
