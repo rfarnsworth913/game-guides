@@ -1101,11 +1101,11 @@ try {
     await editor.waitForSelector('gg-dashboard .game-header');
     assert.ok(await editor.$('gg-dashboard .continue-story'));
     assert.equal(await editor.$('gg-dashboard #continue-playing'), null);
-    assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), true, 'Game dashboard uses internal panel scrolling on desktop.');
-    assert.equal(await editor.$eval('gg-game-dashboard .events-panel .section-content', content => content.scrollHeight > content.clientHeight), true, 'Long game task lists scroll inside their widget.');
-    assert.equal(await editor.$eval('gg-game-dashboard .active-events', panel => panel.getBoundingClientRect().bottom <= innerHeight), true, 'Active Events remains visible below long task lists.');
+    assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight > innerHeight), true, 'Long game dashboards scroll with the page.');
+    assert.equal(await editor.$eval('gg-game-dashboard .events-panel .section-content', content => content.scrollHeight <= content.clientHeight + 1), true, 'Long game task lists expand without internal scrolling.');
+    assert.equal(await editor.$eval('gg-game-dashboard .active-events', panel => panel.getBoundingClientRect().top >= document.querySelector('gg-game-dashboard .events-panel')!.getBoundingClientRect().bottom), true, 'Active Events follows the entire task list.');
     assert.ok(await editor.$('gg-game-dashboard .settings-button'));
-    assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height <= 140), true);
+    assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height >= 400 && header.scrollHeight <= header.clientHeight + 1), true);
     assert.equal(await editor.$('gg-game-dashboard [aria-label="Patch Overview"]'), null);
     assert.equal(await editor.$$eval('gg-game-dashboard .active-events .event-row', rows => rows.length), 0, 'Routine daily tasks are not duplicated in Active Events.');
     await editor.click('gg-game-dashboard .events-panel .dashboard-event-completion');
