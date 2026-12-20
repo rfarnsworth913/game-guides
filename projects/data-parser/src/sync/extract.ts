@@ -1,6 +1,9 @@
 import { EventAvailability, EventType } from "@lib/enums/event-types.enum";
 import type { EventClassification } from "@lib/types/events.type";
 import { sourceEvent } from "./event-source";
+import { conveneSubtype } from './wuwa-event-types';
+import { zzzSourceSubtype } from './zzz-event-types';
+import { nteSubtype } from '@common/events/nte-classification';
 import { excludedReviewedEvent } from '@common/events/event-classification';
 import type { Event, Version } from "@lib/types";
 import type { Link, SkippedRow, SourcePage } from "./types";
@@ -131,6 +134,24 @@ export function extractGf2Banners(page: SourcePage, now: Date, game = "gf2"): Ev
     return result;
 }
 /** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
+/** Star Rail lists broad channels alongside more specific modes. */
+export function starRailSourceSubtype(source: string, label: string): string | undefined {
+    const types = label.trim().replace(/\s+/g, ' ').toLowerCase().split(/,\s*/);
+    if (source === 'Banners') {
+        switch (types[0]) {
+            case 'character event': return 'Character Warp';
+            case 'light cone event': return 'Light Cone Warp';
+            case 'character collaboration': return 'Character Collaboration Warp';
+            case 'light cone collaboration': return 'Light Cone Collaboration Warp';
+        }
+    }
+    if (source !== 'Events') { return undefined; }
+    if (types.includes('nameless honor')) { return 'Battle Pass'; }
+    return ['Login', 'Divergent Universe', 'Simulated Universe', 'Currency Wars', 'Cyclical Extrapolation', 'Collaboration', 'Web']
+        .find(type => types.includes(type.toLowerCase()));
+}
+
+/** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
 export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = "",
     missingPeriod?: (url: string) => string[] | undefined): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
@@ -166,6 +187,8 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
         const dateIndexes = table.headers.flatMap((header, index) => recognized.test(header) ? [index] : []);
         if (!dateIndexes.length && !table.periods?.some(period => datesIn(period, now.getUTCFullYear()).length)) { continue; }
         result.recognizedTables++;
+        const typeIndex = game === 'hsr' || game === 'zzz' || (game === 'wuwa' && source === 'Banners')
+            ? table.headers.findIndex(header => /^type(?:\(s\)|s)?$/i.test(header.trim())) : -1;
         const serverIndex = table.headers.findIndex(header => (/server|region/i).test(header));
         const titleIndex = table.headers.findIndex(header => (/^(?:event|name|title|banner|warp|wish|board|program|convene)/i).test(header.trim()));
         for (const [rowIndex, row] of table.rows.entries()) {
@@ -175,6 +198,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             let title = classify("", source).type === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
             // Broken wiki thumbnails can contribute a literal File: caption before
             // the real event title, even when the cell has no usable article link.
+            if (game === 'wuwa' && !link && /^File:/i.test(title)) { continue; }
             title = title.replace(/^File:[\s\S]*?\.(?:png|webp|jpe?g|gif|svg)\s*/i, '').trim();
             // Wiki rotation links sometimes expose their /YYYY-MM-DD suffix as
             // visible text. The dates already identify the occurrence separately.
@@ -192,7 +216,9 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
-            if (game === 'wuwa' && eventSchedule && /^TBA\s*[-\u2013\u2014]\s*TBA$/i.test(period.trim())) {
+            if ((game === 'wuwa' && eventSchedule && /^TBA\s*[-\u2013\u2014]\s*TBA$/i.test(period.trim())) ||
+                (['genshin', 'zzz'].includes(game) && eventSchedule && /[-\u2013\u2014]\s*TBA$/i.test(period.trim()) &&
+                    datesIn(period, now.getUTCFullYear()).length === 1)) {
                 (result.skipped ??= []).push({title, period, reason: "Schedule not announced"});
                 continue;
             }
@@ -208,7 +234,11 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (dates[1] < today) { continue; }
             const banners = (/banners/i).test(source) ? (cell?.links.filter(item => articleLink([item])) ?? []) : [];
             for (const entry of banners.length ? banners : [{text: title, url: link?.url ?? page.url}]) {
-                const event = sourceEvent(game, entry.text, entry.url, dates[0], dates[1], classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source));
+                const classification = classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source);
+                const kind = row[typeIndex]?.text ?? '';
+                const subType = game === 'zzz' ? zzzSourceSubtype(kind) :
+                    game === 'wuwa' ? conveneSubtype(kind) : typeIndex >= 0 ? starRailSourceSubtype(source, kind) : undefined;
+                const event = sourceEvent(game, entry.text, entry.url, dates[0], dates[1], subType ? {...classification, subType} : classification);
                 const version = row[versionIndex]?.text.trim();
                 if (version && /^\d+(?:\.\d+)*$/.test(version)) {event.version = version;}
                 result.events.push(event);
@@ -227,10 +257,13 @@ export function extractNoticeEvents (text: string, url: string, published: Date,
     let undated = 0;
     let recognized = 0;
     const skipped: Array<SkippedRow> = [];
-    const blocks = text.split(/(?=^[●■]|^#{1,4}\s)/m);
+    const blocks = game === 'nte'
+        ? text.split(/(?=^[ \t]*(?:[●■]|#{1,4}\s|\d+[.)]\s+))/m)
+        : text.split(/(?=^[●■]|^#{1,4}\s)/m);
     for (const block of blocks) {
         const lines = block.split("\n").map(line => line.trim()).filter(Boolean);
-        const title = lines[0]?.replace(/^[●■#\s]+/, "").trim();
+        const heading = lines[0]?.replace(/^[●■#\s]+/, "").trim();
+        const title = game === 'nte' ? heading?.replace(/^\d+[.)]\s+/, '') : heading;
         const durationIndex = lines.findIndex(line => (/(?:duration|availability|period|event time|submission)\s*[:：]|^(?:\[|▌)?\s*(?:event duration|available)\s*\]?$/i).test(line));
         const duration = durationIndex >= 0 ? `${lines[durationIndex]} ${lines[durationIndex + 1] ?? ""}` : "";
         if (!title || !duration) { continue; }
@@ -242,7 +275,15 @@ export function extractNoticeEvents (text: string, url: string, published: Date,
             undated++; skipped.push({title, period: duration, reason: "Missing or invalid start/end dates"}); continue;
         }
         if (dates[1] < now.toISOString().slice(0, 10)) { continue; }
-        events.push(sourceEvent(game, title, url, dates[0], dates[1], classify(title, "Events")));
+        const classification = classify(title, "Events");
+        if (game === 'nte') {
+            const details = lines.find(line => /^Details\s*[:：]/i.test(line)) ?? '';
+            const subType = nteSubtype(title, details);
+            if (subType) { classification.subType = subType; }
+        }
+        const name = game === 'nte' && classification.subType === 'Mystery Box'
+            ? title.match(/^New Mystery Box Event\s+["“](.+)["”]$/i)?.[1] ?? title : title;
+        events.push(sourceEvent(game, name, url, dates[0], dates[1], classification));
     }
     return { events, undated, recognizedTables: recognized, skipped };
 }

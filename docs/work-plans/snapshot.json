@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "git": {
-    "sha": "0284a5f0c458814c39e05d3c06d8f1806c153845",
+    "sha": "02f1848ba9f596a849f259814925272dd9c969a8",
     "branch": "dev",
     "refs": [
       {
@@ -43,9 +43,9 @@
       },
       {
         "name": "dev",
-        "sha": "0284a5f",
+        "sha": "02f1848",
         "upstream": "origin/dev",
-        "tracking": "[ahead 19]"
+        "tracking": "[ahead 20]"
       },
       {
         "name": "main",
@@ -453,15 +453,15 @@
     "DP-EVD-009",
     "DP-EVD-010"
   ],
-  "files": 7955,
+  "files": 8078,
   "kinds": {
-    "generated-or-cache": 4052,
-    "maintained": 668,
+    "generated-or-cache": 4145,
+    "maintained": 674,
     "environment-contract": 2,
-    "vcs-metadata": 1607,
+    "vcs-metadata": 1629,
     "database-or-backup": 210,
     "planning-output": 32,
-    "asset-or-sidecar": 1384
+    "asset-or-sidecar": 1386
   },
   "maintainedFiles": [
     {
@@ -651,13 +651,13 @@
     },
     {
       "path": "projects/common/events/event-classification-review.ts",
-      "bytes": 943,
-      "mtime": 1797360006328.204
+      "bytes": 1373,
+      "mtime": 1797689987337.5112
     },
     {
       "path": "projects/common/events/event-classification.ts",
-      "bytes": 7901,
-      "mtime": 1797558737940.8213
+      "bytes": 13730,
+      "mtime": 1797689971238.5063
     },
     {
       "path": "projects/common/events/event-dates.ts",
@@ -671,8 +671,8 @@
     },
     {
       "path": "projects/common/events/event-import.ts",
-      "bytes": 13725,
-      "mtime": 1797554087305.0715
+      "bytes": 18041,
+      "mtime": 1797689987019.4944
     },
     {
       "path": "projects/common/events/event-occurrence.ts",
@@ -703,6 +703,11 @@
       "path": "projects/common/events/linked-events.ts",
       "bytes": 5647,
       "mtime": 1796592130847.9827
+    },
+    {
+      "path": "projects/common/events/nte-classification.ts",
+      "bytes": 1496,
+      "mtime": 1797689970957.0215
     },
     {
       "path": "projects/common/farming/farming-config.ts",
@@ -886,8 +891,8 @@
     },
     {
       "path": "projects/data-parser/config/genshin-impact.json",
-      "bytes": 448,
-      "mtime": 1797442984412.6382
+      "bytes": 453,
+      "mtime": 1797604558428.5796
     },
     {
       "path": "projects/data-parser/config/girls-frontline-2.json",
@@ -911,8 +916,8 @@
     },
     {
       "path": "projects/data-parser/config/wuthering-waves.json",
-      "bytes": 878,
-      "mtime": 1795761119002.9739
+      "bytes": 994,
+      "mtime": 1797642483058.265
     },
     {
       "path": "projects/data-parser/config/zenless-zone-zero.json",
@@ -986,8 +991,8 @@
     },
     {
       "path": "projects/data-parser/src/sync/browser-source.ts",
-      "bytes": 16662,
-      "mtime": 1797251386673.3657
+      "bytes": 16806,
+      "mtime": 1797643647700.4612
     },
     {
       "path": "projects/data-parser/src/sync/collectible-review.spec.ts",
@@ -1016,23 +1021,23 @@
     },
     {
       "path": "projects/data-parser/src/sync/event-source.ts",
-      "bytes": 977,
-      "mtime": 1797540108545.2732
+      "bytes": 1059,
+      "mtime": 1797609791328.418
     },
     {
       "path": "projects/data-parser/src/sync/extract.ts",
-      "bytes": 18071,
-      "mtime": 1797536147144.856
+      "bytes": 20350,
+      "mtime": 1797690122647.9773
     },
     {
       "path": "projects/data-parser/src/sync/game-profiles.ts",
-      "bytes": 6057,
-      "mtime": 1797399875489.5918
+      "bytes": 6185,
+      "mtime": 1797643543544.6003
     },
     {
       "path": "projects/data-parser/src/sync/game-sync.ts",
-      "bytes": 6281,
-      "mtime": 1797538940209.641
+      "bytes": 7104,
+      "mtime": 1797643647700.4612
     },
     {
       "path": "projects/data-parser/src/sync/gear-icons.spec.ts",
@@ -1055,14 +1060,24 @@
       "mtime": 1797540675007.857
     },
     {
+      "path": "projects/data-parser/src/sync/genshin-event-types.spec.ts",
+      "bytes": 4287,
+      "mtime": 1797605603043.5159
+    },
+    {
+      "path": "projects/data-parser/src/sync/genshin-event-types.ts",
+      "bytes": 7326,
+      "mtime": 1797604561113.6775
+    },
+    {
       "path": "projects/data-parser/src/sync/hsr-achievement-source.spec.ts",
       "bytes": 5275,
       "mtime": 1797541027435.1758
     },
     {
       "path": "projects/data-parser/src/sync/index-sources.ts",
-      "bytes": 4549,
-      "mtime": 1796583158149.806
+      "bytes": 4901,
+      "mtime": 1797643577360.044
     },
     {
       "path": "projects/data-parser/src/sync/infobox.ts",
@@ -1086,13 +1101,13 @@
     },
     {
       "path": "projects/data-parser/src/sync/runner.ts",
-      "bytes": 22684,
-      "mtime": 1797397478326.8708
+      "bytes": 24010,
+      "mtime": 1797643682794.634
     },
     {
       "path": "projects/data-parser/src/sync/source-adapters.ts",
-      "bytes": 6858,
-      "mtime": 1797538940510.2778
+      "bytes": 7393,
+      "mtime": 1797604559219.196
     },
     {
       "path": "projects/data-parser/src/sync/source-archive.spec.ts",
@@ -1103,6 +1118,16 @@
       "path": "projects/data-parser/src/sync/source-archive.ts",
       "bytes": 3516,
       "mtime": 1796583158152.532
+    },
+    {
+      "path": "projects/data-parser/src/sync/source-health.spec.ts",
+      "bytes": 2157,
+      "mtime": 1797643665277.092
+    },
+    {
+      "path": "projects/data-parser/src/sync/source-health.ts",
+      "bytes": 3434,
+      "mtime": 1797643682796.6448
     },
     {
       "path": "projects/data-parser/src/sync/source-id.ts",
@@ -1121,8 +1146,8 @@
     },
     {
       "path": "projects/data-parser/src/sync/sync.spec.ts",
-      "bytes": 33774,
-      "mtime": 1797399876102.7163
+      "bytes": 37965,
+      "mtime": 1797690160621.7778
     },
     {
       "path": "projects/data-parser/src/sync/types.ts",
@@ -2881,8 +2906,8 @@
     },
     {
       "path": "projects/lib/constants/achievement-sources.constants.ts",
-      "bytes": 995,
-      "mtime": 1797199560172.4192
+      "bytes": 1034,
+      "mtime": 1797643543545.4976
     },
     {
       "path": "projects/lib/constants/auth0-config.constants.ts",
@@ -2901,8 +2926,8 @@
     },
     {
       "path": "projects/lib/constants/gear-sources.constants.ts",
-      "bytes": 669,
-      "mtime": 1796567253092.9917
+      "bytes": 729,
+      "mtime": 1797643543544.6003
     },
     {
       "path": "projects/lib/constants/image-category.constants.ts",
@@ -2936,8 +2961,8 @@
     },
     {
       "path": "projects/lib/constants/story-page-sources.constants.ts",
-      "bytes": 2041,
-      "mtime": 1796682233673.2864
+      "bytes": 2125,
+      "mtime": 1797643543546.0007
     },
     {
       "path": "projects/lib/constants/story-preservation.constants.ts",
@@ -2963,6 +2988,11 @@
       "path": "projects/lib/constants/team.constants.ts",
       "bytes": 43,
       "mtime": 1795760945658.0056
+    },
+    {
+      "path": "projects/lib/constants/wiki-domains.ts",
+      "bytes": 1355,
+      "mtime": 1797643502446.9744
     },
     {
       "path": "projects/lib/constants/workspace.constants.ts",
@@ -3391,23 +3421,23 @@
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.repository.ts",
-      "bytes": 5676,
-      "mtime": 1797428685689.4885
+      "bytes": 6850,
+      "mtime": 1797643682797.2173
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.routes.ts",
-      "bytes": 13803,
-      "mtime": 1797133219093.6567
+      "bytes": 13845,
+      "mtime": 1797643590007.5676
     },
     {
       "path": "projects/middleware/src/modules/content-review/content-review.test.ts",
-      "bytes": 29362,
-      "mtime": 1797428699894.1084
+      "bytes": 30212,
+      "mtime": 1797643647701.464
     },
     {
       "path": "projects/middleware/src/modules/content-review/event-classification-review.ts",
-      "bytes": 2860,
-      "mtime": 1796590324077.8699
+      "bytes": 2869,
+      "mtime": 1797651836238.8157
     },
     {
       "path": "projects/middleware/src/modules/dashboard/dashboard.routes.ts",
@@ -3521,8 +3551,8 @@
     },
     {
       "path": "projects/middleware/src/modules/events/event-import.test.ts",
-      "bytes": 23744,
-      "mtime": 1797558738255.4663
+      "bytes": 40724,
+      "mtime": 1797690135778.977
     },
     {
       "path": "projects/middleware/src/modules/events/event-schedule-validation.test.ts",
@@ -3751,8 +3781,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 8461,
-      "mtime": 1797570850858.384
+      "bytes": 9569,
+      "mtime": 1797716181793.9614
     },
     {
       "path": "tooling/planning/data-types.mjs",

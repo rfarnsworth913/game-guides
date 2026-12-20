@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="4" fill="white"/>
+  <defs>
+    <path id="sword" d="M0 0 2 2 1 4 1 13 3 12 5 14 4 16 2 15 1.5 17 1.2 55 0 59 -1.2 55 -1.5 17 -2 15 -4 16 -5 14 -3 12 -1 13 -1 4 -2 2Z"/>
+  </defs>
+  <use href="#sword" transform="translate(4 1) rotate(-40)"/>
+  <use href="#sword" transform="translate(44 1) rotate(40)" fill="red"/>
+</svg>

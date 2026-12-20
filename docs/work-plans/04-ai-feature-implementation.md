@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-18 (America/New_York), checkout dev @ 0284a5f0c458814c39e05d3c06d8f1806c153845. **0/60 complete**; 40 tasks in the current combined active batch.
+Generated 2026-12-19 (America/New_York), checkout dev @ 02f1848ba9f596a849f259814925272dd9c969a8. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 0/10 | [528 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 0/10 | [530 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
 | 03 - Weapons and equipment tracking: domain/API only | 0/10 | [23 paths](#files-ai-eqp) |
 | 04 - Character management completion | 0/10 | [55 paths](#files-ai-chr) |
@@ -34,7 +34,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (528)</summary>
+<details><summary>Individual files for AI-LEG (530)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
@@ -64,6 +64,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/events/event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
 - [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
+- [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
 - [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Planned edit / compatibility check.
@@ -429,6 +430,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/constants/story-video-exclusions.constants.ts](../../projects/lib/constants/story-video-exclusions.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/story-video-sources.constants.ts](../../projects/lib/constants/story-video-sources.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/team.constants.ts](../../projects/lib/constants/team.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/wiki-domains.ts](../../projects/lib/constants/wiki-domains.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/world-quest.constants.ts](../../projects/lib/constants/world-quest.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts) — Planned edit / compatibility check.
@@ -1417,10 +1419,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-18; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-18; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-18; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-18; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-19; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-19; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-19; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-19; recheck before implementation).
 
 <!-- reference-material:start -->
 

@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-18 (America/New_York). **99 files; 245 declarations.**
+Generated 2026-12-19 (America/New_York). **102 files; 248 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -15,6 +15,7 @@ Generated 2026-12-18 (America/New_York). **99 files; 245 declarations.**
 | --- | ---: |
 | [projects/common/characters/character-progression.ts](#types-projects-common-characters-character-progression-ts) | 1 |
 | [projects/common/dashboard/story-dashboard.ts](#types-projects-common-dashboard-story-dashboard-ts) | 1 |
+| [projects/common/events/event-classification.ts](#types-projects-common-events-event-classification-ts) | 1 |
 | [projects/common/images/image-categories.ts](#types-projects-common-images-image-categories-ts) | 1 |
 | [projects/common/inventory/inventory-requirements.ts](#types-projects-common-inventory-inventory-requirements-ts) | 2 |
 | [projects/common/workspace/entity-id.ts](#types-projects-common-workspace-entity-id-ts) | 1 |
@@ -25,10 +26,12 @@ Generated 2026-12-18 (America/New_York). **99 files; 245 declarations.**
 | [projects/data-parser/src/sync/extract.ts](#types-projects-data-parser-src-sync-extract-ts) | 1 |
 | [projects/data-parser/src/sync/game-sync.ts](#types-projects-data-parser-src-sync-game-sync-ts) | 1 |
 | [projects/data-parser/src/sync/gear-review.ts](#types-projects-data-parser-src-sync-gear-review-ts) | 1 |
+| [projects/data-parser/src/sync/genshin-event-types.ts](#types-projects-data-parser-src-sync-genshin-event-types-ts) | 1 |
 | [projects/data-parser/src/sync/index-sources.ts](#types-projects-data-parser-src-sync-index-sources-ts) | 4 |
 | [projects/data-parser/src/sync/runner.ts](#types-projects-data-parser-src-sync-runner-ts) | 1 |
 | [projects/data-parser/src/sync/source-adapters.ts](#types-projects-data-parser-src-sync-source-adapters-ts) | 1 |
 | [projects/data-parser/src/sync/source-archive.ts](#types-projects-data-parser-src-sync-source-archive-ts) | 2 |
+| [projects/data-parser/src/sync/source-health.ts](#types-projects-data-parser-src-sync-source-health-ts) | 1 |
 | [projects/data-parser/src/sync/story-source-review.ts](#types-projects-data-parser-src-sync-story-source-review-ts) | 1 |
 | [projects/data-parser/src/sync/types.ts](#types-projects-data-parser-src-sync-types-ts) | 11 |
 | [projects/data-parser/src/sync/youtube-story-review.ts](#types-projects-data-parser-src-sync-youtube-story-review-ts) | 1 |
@@ -133,6 +136,16 @@ Generated 2026-12-18 (America/New_York). **99 files; 245 declarations.**
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | StoryPosition | type | exported | 3 | [3](../../projects/common/dashboard/story-dashboard.ts#L3) |
 
+<!-- type-file:projects/common/events/event-classification.ts -->
+<a id="types-projects-common-events-event-classification-ts"></a>
+## [projects/common/events/event-classification.ts](../../projects/common/events/event-classification.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventReview | type | local / ambient | 3 | [23](../../projects/common/events/event-classification.ts#L23) |
+
 <!-- type-file:projects/common/images/image-categories.ts -->
 <a id="types-projects-common-images-image-categories-ts"></a>
 ## [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts)
@@ -198,8 +211,8 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SourceCapture | type | exported | 3 | [12](../../projects/data-parser/src/sync/browser-source.ts#L12) |
-| ☐ | BrowserOptions | type | local / ambient | 1 | [14](../../projects/data-parser/src/sync/browser-source.ts#L14) |
+| ☐ | SourceCapture | type | exported | 3 | [13](../../projects/data-parser/src/sync/browser-source.ts#L13) |
+| ☐ | BrowserOptions | type | local / ambient | 1 | [15](../../projects/data-parser/src/sync/browser-source.ts#L15) |
 
 <!-- type-file:projects/data-parser/src/sync/collectible-review.ts -->
 <a id="types-projects-data-parser-src-sync-collectible-review-ts"></a>
@@ -220,7 +233,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventExtraction | type | exported | 11 | [82](../../projects/data-parser/src/sync/extract.ts#L82) |
+| ☐ | EventExtraction | type | exported | 11 | [83](../../projects/data-parser/src/sync/extract.ts#L83) |
 
 <!-- type-file:projects/data-parser/src/sync/game-sync.ts -->
 <a id="types-projects-data-parser-src-sync-game-sync-ts"></a>
@@ -230,7 +243,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Dependencies | type | local / ambient | 1 | [8](../../projects/data-parser/src/sync/game-sync.ts#L8) |
+| ☐ | Dependencies | type | local / ambient | 1 | [10](../../projects/data-parser/src/sync/game-sync.ts#L10) |
 
 <!-- type-file:projects/data-parser/src/sync/gear-review.ts -->
 <a id="types-projects-data-parser-src-sync-gear-review-ts"></a>
@@ -242,6 +255,16 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | Dependencies | type | local / ambient | 1 | [94](../../projects/data-parser/src/sync/gear-review.ts#L94) |
 
+<!-- type-file:projects/data-parser/src/sync/genshin-event-types.ts -->
+<a id="types-projects-data-parser-src-sync-genshin-event-types-ts"></a>
+## [projects/data-parser/src/sync/genshin-event-types.ts](../../projects/data-parser/src/sync/genshin-event-types.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | Index | type | local / ambient | 5 | [23](../../projects/data-parser/src/sync/genshin-event-types.ts#L23) |
+
 <!-- type-file:projects/data-parser/src/sync/index-sources.ts -->
 <a id="types-projects-data-parser-src-sync-index-sources-ts"></a>
 ## [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts)
@@ -250,10 +273,10 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Source | type | local / ambient | 2 | [7](../../projects/data-parser/src/sync/index-sources.ts#L7) |
-| ☐ | Registry | type | local / ambient | 1 | [8](../../projects/data-parser/src/sync/index-sources.ts#L8) |
-| ☐ | Result | type | local / ambient | 2 | [9](../../projects/data-parser/src/sync/index-sources.ts#L9) |
-| ☐ | Report | type | local / ambient | 2 | [10](../../projects/data-parser/src/sync/index-sources.ts#L10) |
+| ☐ | Source | type | local / ambient | 2 | [8](../../projects/data-parser/src/sync/index-sources.ts#L8) |
+| ☐ | Registry | type | local / ambient | 1 | [9](../../projects/data-parser/src/sync/index-sources.ts#L9) |
+| ☐ | Result | type | local / ambient | 2 | [10](../../projects/data-parser/src/sync/index-sources.ts#L10) |
+| ☐ | Report | type | local / ambient | 2 | [11](../../projects/data-parser/src/sync/index-sources.ts#L11) |
 
 <!-- type-file:projects/data-parser/src/sync/runner.ts -->
 <a id="types-projects-data-parser-src-sync-runner-ts"></a>
@@ -263,7 +286,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Options | type | exported | 2 | [27](../../projects/data-parser/src/sync/runner.ts#L27) |
+| ☐ | Options | type | exported | 2 | [29](../../projects/data-parser/src/sync/runner.ts#L29) |
 
 <!-- type-file:projects/data-parser/src/sync/source-adapters.ts -->
 <a id="types-projects-data-parser-src-sync-source-adapters-ts"></a>
@@ -273,7 +296,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SourceDependencies | type | exported | 1 | [7](../../projects/data-parser/src/sync/source-adapters.ts#L7) |
+| ☐ | SourceDependencies | type | exported | 1 | [8](../../projects/data-parser/src/sync/source-adapters.ts#L8) |
 
 <!-- type-file:projects/data-parser/src/sync/source-archive.ts -->
 <a id="types-projects-data-parser-src-sync-source-archive-ts"></a>
@@ -285,6 +308,16 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | Sources | type | local / ambient | 1 | [7](../../projects/data-parser/src/sync/source-archive.ts#L7) |
 | ☐ | Snapshot | type | local / ambient | 4 | [8](../../projects/data-parser/src/sync/source-archive.ts#L8) |
+
+<!-- type-file:projects/data-parser/src/sync/source-health.ts -->
+<a id="types-projects-data-parser-src-sync-source-health-ts"></a>
+## [projects/data-parser/src/sync/source-health.ts](../../projects/data-parser/src/sync/source-health.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | Health | type | local / ambient | 4 | [9](../../projects/data-parser/src/sync/source-health.ts#L9) |
 
 <!-- type-file:projects/data-parser/src/sync/story-source-review.ts -->
 <a id="types-projects-data-parser-src-sync-story-source-review-ts"></a>
@@ -310,10 +343,10 @@ Re-exports:
 | ☐ | SourceImage | type | exported | 2 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
 | ☐ | Cell | type | exported | 8 | [24](../../projects/data-parser/src/sync/types.ts#L24) |
 | ☐ | YouTubeListingScan | type | exported | 2 | [25](../../projects/data-parser/src/sync/types.ts#L25) |
-| ☐ | SourcePage | type | exported | 73 | [26](../../projects/data-parser/src/sync/types.ts#L26) |
+| ☐ | SourcePage | type | exported | 77 | [26](../../projects/data-parser/src/sync/types.ts#L26) |
 | ☐ | SkippedRow | type | exported | 3 | [34](../../projects/data-parser/src/sync/types.ts#L34) |
-| ☐ | SourceOutcome | type | exported | 3 | [35](../../projects/data-parser/src/sync/types.ts#L35) |
-| ☐ | GameReport | type | exported | 4 | [36](../../projects/data-parser/src/sync/types.ts#L36) |
+| ☐ | SourceOutcome | type | exported | 4 | [35](../../projects/data-parser/src/sync/types.ts#L35) |
+| ☐ | GameReport | type | exported | 7 | [36](../../projects/data-parser/src/sync/types.ts#L36) |
 | ☐ | ImportService | type | exported | 2 | [37](../../projects/data-parser/src/sync/types.ts#L37) |
 
 <!-- type-file:projects/data-parser/src/sync/youtube-story-review.ts -->
@@ -577,7 +610,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | GearSource | type | exported | 2 | [8](../../projects/lib/constants/gear-sources.constants.ts#L8) |
+| ☐ | GearSource | type | exported | 2 | [9](../../projects/lib/constants/gear-sources.constants.ts#L9) |
 
 <!-- type-file:projects/lib/constants/story-page-sources.constants.ts -->
 <a id="types-projects-lib-constants-story-page-sources-constants-ts"></a>
@@ -587,7 +620,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | StoryPageSource | type | exported | 4 | [19](../../projects/lib/constants/story-page-sources.constants.ts#L19) |
+| ☐ | StoryPageSource | type | exported | 4 | [20](../../projects/lib/constants/story-page-sources.constants.ts#L20) |
 
 <!-- type-file:projects/lib/constants/story-video-sources.constants.ts -->
 <a id="types-projects-lib-constants-story-video-sources-constants-ts"></a>
@@ -627,9 +660,9 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventType | enum | exported | 95 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
-| ☐ | EventRecurrence | enum | exported | 113 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
-| ☐ | EventAvailability | enum | exported | 83 | [21](../../projects/lib/enums/event-types.enum.ts#L21) |
+| ☐ | EventType | enum | exported | 109 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
+| ☐ | EventRecurrence | enum | exported | 123 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
+| ☐ | EventAvailability | enum | exported | 89 | [21](../../projects/lib/enums/event-types.enum.ts#L21) |
 
 <!-- type-file:projects/lib/enums/games.enum.ts -->
 <a id="types-projects-lib-enums-games-enum-ts"></a>
@@ -730,8 +763,8 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | ContentReviewRow | type | exported | 6 | [4](../../projects/lib/types/content-review.type.ts#L4) |
-| ☐ | ContentReviewData | type | exported | 21 | [18](../../projects/lib/types/content-review.type.ts#L18) |
+| ☐ | ContentReviewRow | type | exported | 8 | [4](../../projects/lib/types/content-review.type.ts#L4) |
+| ☐ | ContentReviewData | type | exported | 23 | [18](../../projects/lib/types/content-review.type.ts#L18) |
 | ☐ | CollectibleSourceReview | type | exported | 13 | [26](../../projects/lib/types/content-review.type.ts#L26) |
 | ☐ | YouTubeStoryReview | type | exported | 19 | [40](../../projects/lib/types/content-review.type.ts#L40) |
 | ☐ | StorySourceReview | type | exported | 19 | [59](../../projects/lib/types/content-review.type.ts#L59) |
@@ -769,7 +802,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | DataFile | type | exported | 10 | [1](../../projects/lib/types/data-file.type.ts#L1) |
+| ☐ | DataFile | type | exported | 11 | [1](../../projects/lib/types/data-file.type.ts#L1) |
 | ☐ | DataSource | type | exported | 2 | [10](../../projects/lib/types/data-file.type.ts#L10) |
 
 <!-- type-file:projects/lib/types/equipment.type.ts -->
@@ -807,7 +840,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | Event | type | exported | 67 | [5](../../projects/lib/types/events.type.ts#L5) |
+| ☑ | Event | type | exported | 75 | [5](../../projects/lib/types/events.type.ts#L5) |
 | ☑ | EventClassification | type | exported | 5 | [22](../../projects/lib/types/events.type.ts#L22) |
 | ☑ | EventSchedule | type | exported | 2 | [29](../../projects/lib/types/events.type.ts#L29) |
 
@@ -1172,9 +1205,9 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Registry | type | local / ambient | 1 | [7](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L7) |
-| ☐ | Scan | type | local / ambient | 2 | [8](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L8) |
-| ☐ | Capture | type | local / ambient | 2 | [9](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L9) |
+| ☐ | Registry | type | local / ambient | 1 | [8](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L8) |
+| ☐ | Scan | type | local / ambient | 2 | [9](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L9) |
+| ☐ | Capture | type | local / ambient | 2 | [10](../../projects/middleware/src/modules/content-review/content-review.repository.ts#L10) |
 
 <!-- type-file:projects/middleware/src/modules/content-review/event-classification-review.ts -->
 <a id="types-projects-middleware-src-modules-content-review-event-classification-review-ts"></a>

@@ -1,6 +1,9 @@
 {
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-12-19",
   "completed": [
+    "Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.",
+    "Weekly parser runs now report unexpected redirects, failed sources, repeated empty listings and stale versions in Content Review.",
+    "Updated event classification and expiry rules for Genshin Impact, Girls' Frontline 2, Honkai: Star Rail and Neverness to Everness. Consolidated three Star Rail pairs. Corrected NTE notice boundaries so Open Roads Ahead has its own event record.",
     "2026-12-18 - Retired the character extension type file (e39235e). Character and Skill remain the shared definitions. Track rules live in character-progress.type.ts. Workspace resources and ability fields live in workspace.type.ts. Verified all 1,104 tests, the production build and headed browser checks including character editing, ownership and progress persistence. Updated dashboard layout assertions (0284a5f).",
     "2026-12-17 — Standardized application entity IDs with category prefixes and UUIDs. Editors generate UUIDv4 IDs and parsers use deterministic UUIDv8 IDs. Migrated 11,050 identifiers in 23 documents. Verified 6,857 progress entries and 432 row completion flags. A repeat preview found zero changes. Preserved 36 historical progress keys with unknown categories. Use npm run middleware:entity-ids to preview and append -- --apply to back up and migrate.",
     "Character storage now separates catalog data, per-game rules and private progression. Content Review lists all migrated characters. Personal links belong in notes. Character filters use damage, weapon and role classifications. 2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress.",
@@ -18,6 +21,7 @@
     "Checklist Grid sub-template delivered for story rows and tracked headers/routes. It supports independent private progress, optional parent totals, responsive columns, bulk entry creation, duplication, ordering, references and missable indicators. Existing content needs no migration."
   ],
   "verification": [
+    "2026-12-19 - The NTE update passed 254 parser tests, 229 middleware tests and both TypeScript checks. The event report lists 251 records, 34 missing subtypes and six possible duplicate groups.",
     "2026-12-12 - Restored the pre-migration database on an isolated server. Checked all 134 characters across eight games, 319 story rows, two private builds and 5,955 account entries. Repeating the migration produced zero pending writes. Verified Hydro and Nature corrections.",
     "2026-12-10: Completed the events.type.ts file review. Event, EventClassification and EventSchedule are checked in the type tracker. Recorded review completion only; event content/classification audits and broader refactoring gates remain open.",
     "2026-12-10: Recorded Checklist Grid implementation and follow-up fixes. Verified 188 middleware, 607 UI and 217 parser tests, type checks, repository lint and production build. Local browser fixtures passed responsive layouts, dark/light themes, collapse animation, reduced motion and busy-state opacity checks. Test examples were not seeded into game content.",
@@ -34,7 +38,9 @@
     "Stabilize the remaining unknown[] fields in GameDocument.content: inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.",
     "Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.",
     "Older achievement backups require separate conversion before import. Keep recovery backups; do not reintroduce automatic legacy achievement conversion into runtime readers.",
-    "Complete event classification/content review in Content Review. Generic activity subtypes and source mappings still require editorial decisions; structural validation does not verify source accuracy.",
+    "Review unmapped event subtypes in Genshin Impact (1), Wuthering Waves (22) and Zenless Zone Zero (11). Check one possible duplicate group in Wuthering Waves and five in Zenless Zone Zero against the source dates.",
+    "Confirm the inferred NTE classifications for City Logistics (Management) and Full Tank Ahead (Racing). Verify the next live notice against the archived parser results.",
+    "Check the next weekly source health report in Content Review. Verify that recovered sources clear their warnings and that partial scans retain unvisited sources.",
     "Retain read-only guest-progress aliases until a deliberate retirement strategy protects dormant browser saves. Do not restore old event payload adapters or remove recovery backups as routine cleanup.",
     "Verify fresh parser sync/replay, scheduling stability, editor ownership and current-cycle progress after future contract changes. Resolve the temporary browser launcher exit status before treating it as a required green gate.",
     "Continue domain naming/location cleanup, then adopt the parent shared ESLint package through a pinned dependency and scoped adapters.",

@@ -7,7 +7,11 @@
         },
         {
             "id": "Events",
-            "url": "https://wutheringwaves.fandom.com/wiki/Event"
+            "url": "https://wutheringwaves.wiki.gg/wiki/Event"
+        },
+        {
+            "id": "Events",
+            "url": "https://wutheringwaves.wiki.gg/wiki/In-Game_Events"
         },
         {
             "id": "Tower of Adversity",
@@ -15,7 +19,7 @@
         },
         {
             "id": "Version",
-            "url": "https://wutheringwaves.fandom.com/wiki/Version"
+            "url": "https://wutheringwaves.wiki.gg/wiki/Version"
         },
         {
             "id": "Whimpering Wastes",
@@ -23,7 +27,7 @@
         },
         {
             "id": "Banners",
-            "url": "https://wutheringwaves.fandom.com/wiki/Convene/List"
+            "url": "https://wutheringwaves.wiki.gg/wiki/Convene/List"
         }
     ],
     "gameId": "wuwa"

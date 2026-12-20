@@ -1,4 +1,7 @@
 import type { EventClassification } from '@lib/types/events.type';
+import { nteSubtype } from './nte-classification';
+import { wuwaNeedsSubtype, wuwaSubtype } from './wuwa-classification';
+import { zzzNeedsSubtype, zzzSubtype } from './zzz-classification';
 import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 
 /** Only these reviewed titles represent one enduring definition across source listings. */
@@ -15,12 +18,124 @@ export function reviewedEventIdentity(game: string, name: string): string | unde
 
 /** Editor-requested exclusions; other games and similarly named activities remain untouched. */
 export function excludedReviewedEvent(game: string, name: string): boolean {
+    if (game === 'zzz') { return /^(?:Angels Support Operation|Watch Your Step)$/i.test(name.trim()); }
     if (game === 'endfield' && /^(?:The Stars Are With Me|Delver of the Cryptic|Purry Big Feline! RAWR!)$/i.test(name.trim())) { return true; }
     return game === 'endfield' && /^Workers?\s+Guards?:\s*Roll Call$/i.test(name.split(/\s*File:/i)[0].replace(/['’]/g, '').trim());
 }
 
+type EventReview = {subType: string; clearAfterExpiry?: true | 'season'};
+
+const gf2Reviews = new Map<string, EventReview>([
+    ['boss fight', {subType: 'Combat'}],
+    ['boundary push', {subType: 'Combat'}],
+    ['custom procurement', {subType: 'Summoning', clearAfterExpiry: true}],
+    ['daily objectives', {subType: 'Daily'}],
+    ['expansion drills', {subType: 'Combat'}],
+    ['extreme peak', {subType: 'Combat'}],
+    ['glittering starwish', {subType: 'Combat', clearAfterExpiry: true}],
+    ['glittering starwish: stargazing pilgrimage', {subType: 'Combat', clearAfterExpiry: true}],
+    ['iliad - part 1', {subType: 'Story'}],
+    ['iliad - part 1.5', {subType: 'Story'}],
+    ['iliad - part 2', {subType: 'Story'}],
+    ['koleda procurement', {subType: 'Summoning', clearAfterExpiry: true}],
+    ['nikketa procurement', {subType: 'Summoning', clearAfterExpiry: true}],
+    ['ots-14 procurement', {subType: 'Summoning', clearAfterExpiry: true}],
+    ['peak value assessment', {subType: 'Combat'}],
+    ['phase clash', {subType: 'Combat'}],
+]);
+
+const genshinReviews = new Map<string, EventReview>([
+    ['stygian onslaught: battle amid the great waves', {subType: 'Combat', clearAfterExpiry: 'season'}],
+    ['test run - mitya, furina, valeriy, charlotte, rosaria', {subType: 'Test Run', clearAfterExpiry: true}],
+    ['test run - zibai, linnea, illuga, aino, ningguang', {subType: 'Test Run', clearAfterExpiry: true}],
+    ['the chalk prince and the dragon', {subType: 'Flagship'}],
+    ['trial of the bastion', {subType: 'Puzzle'}],
+    ['serenitea pot', {subType: 'Serenitea Pot'}],
+    ['silverwing in pursuit of the moon', {subType: 'Flagship'}],
+    ['spiral abyss', {subType: 'Combat'}],
+    ['starlight voyage: spontaneous composition', {subType: 'Miliastra Wonderland', clearAfterExpiry: true}],
+    ['stress block smashing project', {subType: 'Puzzle'}],
+    ['mutual aid in bloom: into the frostlands', {subType: 'Guide'}],
+    ['overflowing favor', {subType: 'Overflowing Favor', clearAfterExpiry: true}],
+    ["paimon's bargains", {subType: 'Shop'}],
+    ['predictive victory dynamics', {subType: 'Ranking'}],
+    ['raiment collection: radiance ablaze', {subType: 'Miliastra Wonderland', clearAfterExpiry: true}],
+    ['imaginarium theater', {subType: 'Combat'}],
+    ['ley line overflow', {subType: 'Farming', clearAfterExpiry: true}],
+    ['long night', {subType: 'Web', clearAfterExpiry: true}],
+    ['miliastra wonderland', {subType: 'Miliastra Wonderland'}],
+    ['miliastra wonderland: moments to treasure', {subType: 'Web', clearAfterExpiry: true}],
+    ['daily commissions', {subType: 'Daily'}],
+    ['encounter: interlude of the long journey', {subType: 'Repertoire of Myriad Melodies', clearAfterExpiry: true}],
+    ['genius invokation tcg', {subType: 'TCG'}],
+    ['great expeditionist challenge', {subType: 'Flagship Event'}],
+    ['hour of ruin', {subType: 'Story', clearAfterExpiry: true}],
+    ['trounce domain', {subType: 'Combat'}],
+    ['unreconciled stars', {subType: 'Story'}],
+    ['wishful drops', {subType: 'Story'}],
+    ['where kristall roots run deep', {subType: 'Exploration'}],
+    ['ya-hoho! compendium', {subType: 'Character Wish'}],
+    ['carefree snowball fight', {subType: 'Co-op Event'}],
+    ['chronicle of polyphony', {subType: 'Battle Pass'}],
+]);
+
+export function genshinEventTitle(name: string): string {
+    if (/^Overflowing Favor(?: \d{4}-\d{2}-\d{2})?$/i.test(name.trim())) {return 'Overflowing Favor';}
+    return /^Ley Line Overflow(?: \d{4}-\d{2}-\d{2})?$/i.test(name.trim()) ? 'Ley Line Overflow' : name;
+}
+
+export function gameEventReview(game: string, name: string): EventReview | undefined {
+    const title = name.trim().replace(/\s+/g, ' ').replaceAll('’', "'").toLowerCase();
+    if (game === 'wuwa' && title === 'glamour couture') {return {subType: 'Costume Trial', clearAfterExpiry: true};}
+    if (game === 'gf2') {return gf2Reviews.get(title);}
+    if (game === 'genshin') {return genshinReviews.get(genshinEventTitle(title).toLowerCase());}
+    return undefined;
+}
+
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */
+const starRailTasks = new Map([
+    ['interastral peace gala: road to fame', 'Combat'],
+    ['the fluffy movie: overheated', 'Flagship'],
+    ['cosmic aesthetics: phantasia showstage', 'Costume Warp'],
+    ['myriad symphony', 'Login'],
+    ['relic recon', 'Relic Recon'],
+    ['stellar companions', 'Character Selector'],
+    ['daily training', 'Daily'], ['echo of war', 'Combat'], ['currency wars', 'Currency Wars'],
+    ['simulated universe', 'Simulated Universe'], ['embers exchange', 'Shop'],
+    ['anomaly arbitration', 'Combat'], ['apocalyptic shadow', 'Combat'],
+    ['forgotten hall', 'Combat'], ['pure fiction', 'Combat'],
+]);
+
+function starRailSubtype(title: string): string | undefined {
+    if (/^Cyclical Extrapolation(?:\s*:|$)/i.test(title)) { return 'Cyclical Extrapolation'; }
+    if (/^Aptitude Showcase(?:\s*[-\u2013\u2014:]|$)/i.test(title)) { return 'Character Trial'; }
+    if (/^Realm of the Strange$/i.test(title)) { return 'Farming'; }
+    return starRailTasks.get(title.toLowerCase());
+}
+
 export function classifyGameEvent(game: string, name: string, classification: EventClassification): EventClassification {
+    if (game === 'zzz' && zzzNeedsSubtype(classification.subType)) {
+        const subType = zzzSubtype(name);
+        if (subType) { return { ...classification, subType }; }
+    }
+    if (game === 'wuwa' && wuwaNeedsSubtype(classification.subType)) {
+        const subType = wuwaSubtype(name);
+        if (subType) { return { ...classification, subType }; }
+    }
+    if (game === 'nte' && !classification.subType?.trim()) {
+        const subType = nteSubtype(name.trim());
+        if (subType) { return { ...classification, subType }; }
+    }
+    if (game === 'hsr' && (!classification.subType?.trim() || classification.subType.trim().toLowerCase() === 'temporary')) {
+        const subType = starRailSubtype(name.trim());
+        if (subType) { return { ...classification, subType }; }
+    }
+    const review = gameEventReview(game, name);
+    if (review) { return { ...classification, subType: review.subType }; }
+    if (game === 'genshin') {
+        if (/^crafting$/i.test(classification.subType?.trim() ?? '')) { return { ...classification, subType: 'Crafting' }; }
+        return classification;
+    }
     if (game === 'fgo') {
         const title = name.trim().replace(/\s+\(US\)$/i, '');
         if (/^Da Vinci['\u2019]s Workshop$/i.test(title)) { return { ...classification, subType: 'Shop' }; }
@@ -37,6 +152,12 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
         if (/^(?:Another Christmas Countdown Calendar 2026|Christmas 2026 Pre-Release Campaign|FGO Advent Calendar 2026|FGO Thanksgiving Special 2026)$/i.test(title)) {
             return { ...classification, subType: 'Login Event' };
         }
+    }
+    if (game === 'silver-palace' && name === 'Starlight Gleaning') {
+        return { ...classification, subType: 'Skin Gacha' };
+    }
+    if (game === 'silver-palace' && name === "Hilbert's Hotel") {
+        return { ...classification, type: EventType.EndGame, subType: 'Roguelike' };
     }
     if (game === 'silver-palace' && name === 'Daily Activities') {
         return { ...classification, type: EventType.Activity, subType: 'Daily' };

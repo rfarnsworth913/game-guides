@@ -1,3 +1,4 @@
+import { checkDestination } from "./source-health";
 import { createHash, randomInt } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -59,6 +60,7 @@ export class BrowserSource {
             response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: this.timeout });
             // Wait even for an initial error response: the page can subsequently navigate.
             await this.pause(10_000);
+            checkDestination(url, page.url());
             if (!response?.ok()) {
                 const title = await page.title();
                 const body = (await page.locator("body").innerText({timeout: this.timeout}).catch(() => "")).replace(/\s+/g, " ").slice(0, 400);
@@ -202,6 +204,7 @@ export class BrowserSource {
                 }));
                 return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections, infobox };
             });
+            checkDestination(url, data.url);
             Object.assign(data, await page.evaluate(extractInfobox));
             if (youtubeListing) {
                 Object.assign(data, { youtubeListing, links: [...listingLinks.values()] });

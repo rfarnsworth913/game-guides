@@ -20,7 +20,7 @@ export function withEventClassificationReviews(data: ContentReviewData, games: r
                 && Object.values(EventAvailability).includes(classification.availability)
                 && (classification.subType === globalThis.undefined || typeof classification.subType === 'string')
                 && !!event.schedule && Object.values(EventRecurrence).includes(event.schedule.recurrence);
-            const issues = [...(valid ? eventClassificationIssues(event as Event) : ['Missing or invalid event classification/recurrence. Review the source and repair the definition.']), ...eventScheduleIssues(event.schedule)];
+            const issues = [...(valid ? eventClassificationIssues(event as Event, game.id) : ['Missing or invalid event classification/recurrence. Review the source and repair the definition.']), ...eventScheduleIssues(event.schedule)];
             if (!issues.length) { continue; }
             result.items.push({
                 id: `event-classification:${game.id}:${event.id ?? index}`, gameId: game.id, gameName: game.name,

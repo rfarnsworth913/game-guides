@@ -149,11 +149,11 @@
       "done": false
     },
     "projects/common/events/event-classification-review.ts": {
-      "hash": "e09327c678a582608211ad166d5ae912f868e4ee154dae1cc883fccb70a17841",
+      "hash": "0eca123f9e2609e1ebfbb7a004ee2adabd957d6c02208f27c095dde25baac08b",
       "done": false
     },
     "projects/common/events/event-classification.ts": {
-      "hash": "1fb652de5bda93f6f180fef89c0429741417ec20c48330770ff7478396090eb2",
+      "hash": "ef42baef3b628b01b25aaee24006180be7f81488a4e8fdbd368fe48ad4110dcc",
       "done": false
     },
     "projects/common/events/event-dates.ts": {
@@ -165,7 +165,7 @@
       "done": false
     },
     "projects/common/events/event-import.ts": {
-      "hash": "6e4f811a56eb02b2dd53ba56624db33559d4cd88b2d1a78f69960492c3df6abd",
+      "hash": "d11f216d5a158be871cf52c33bfb6720daf96961ea4466f086c166e8ef1131cf",
       "done": false
     },
     "projects/common/events/event-occurrence.ts": {
@@ -190,6 +190,10 @@
     },
     "projects/common/events/linked-events.ts": {
       "hash": "a53272c4eb10b2360e9b567595e7473e92d009cad6fe680047401a663b858028",
+      "done": false
+    },
+    "projects/common/events/nte-classification.ts": {
+      "hash": "afa7f201f0dcfa31ff7049986149757250eb50c1bf8a65ef96778db18d6e1ed9",
       "done": false
     },
     "projects/common/farming/farming-config.ts": {
@@ -417,7 +421,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/browser-source.ts": {
-      "hash": "a310a0d35f92ffaeaff03981d6a2e7ab42cefcef6c0f394756ea570ff68fa25e",
+      "hash": "4f1e9e2cd90258820b8f8ffb35e0cd3bc114af1a5b5ec42a271d25383caf4483",
       "done": false
     },
     "projects/data-parser/src/sync/collectible-review.spec.ts": {
@@ -441,19 +445,19 @@
       "done": false
     },
     "projects/data-parser/src/sync/event-source.ts": {
-      "hash": "19776db068d0ab463da4cfe267641c1a4c212d443c2b0e8aa0d2672404848906",
+      "hash": "e8a284bc1f492e5de1c96742b4a840c21a938eaa9f0e808f809cf72510b39510",
       "done": false
     },
     "projects/data-parser/src/sync/extract.ts": {
-      "hash": "e72f0aff89ced7f1f98fc94621c2478ff5cab8756f984c70401b6e29b680cf42",
+      "hash": "af4f5adf5a68b00e1b7869326a933f6b6b496f1a301d3579bc90900d83dc4b7c",
       "done": false
     },
     "projects/data-parser/src/sync/game-profiles.ts": {
-      "hash": "aa5194d72331f03ab6039639ac28da21ab0e16a54c929369e6a5b82acc7d5466",
+      "hash": "b8129c56a47c30b2c8674563d0f4e3ded6eee44e8f5f214c343166486e7a3079",
       "done": false
     },
     "projects/data-parser/src/sync/game-sync.ts": {
-      "hash": "ef3fe2ab1023d753a475ff7c9c06e57e27c0719eaf2274b4ae178e31e95170a3",
+      "hash": "182bedf2ad72221978782aa3eea13d3b57bdb72176347a3e46f4468e19bdef34",
       "done": false
     },
     "projects/data-parser/src/sync/gear-icons.spec.ts": {
@@ -472,12 +476,20 @@
       "hash": "8c30f49e4574696338e1573f6e4ab20229180061c2b9dc6bffdcefaa5591928a",
       "done": false
     },
+    "projects/data-parser/src/sync/genshin-event-types.spec.ts": {
+      "hash": "d95e3ab43993e521dcfb05c2e181361cab10a45153c26ffdd64167bae50947ba",
+      "done": false
+    },
+    "projects/data-parser/src/sync/genshin-event-types.ts": {
+      "hash": "9ceb2a62f4781584f8f4a643d2c652e14e2fd361e47df2d4bc6eb12ecf9c58f8",
+      "done": false
+    },
     "projects/data-parser/src/sync/hsr-achievement-source.spec.ts": {
       "hash": "6ec26294d4aa3f6c3165d5b1ed79edccc24f791cdf8f6f6156820fd78df0149e",
       "done": false
     },
     "projects/data-parser/src/sync/index-sources.ts": {
-      "hash": "58a5b748b329deb3c89f44e633bd225ded5fdc4b273883a48fa5b6c96661819f",
+      "hash": "3cd19650cda0bdbad0d67eed28eac44a6036e4485d5be002ae8594d7632e59d8",
       "done": false
     },
     "projects/data-parser/src/sync/infobox.ts": {
@@ -497,11 +509,11 @@
       "done": false
     },
     "projects/data-parser/src/sync/runner.ts": {
-      "hash": "4b6d39f023e98212c12c127de164eedfbc0c907e5d577f519ac2d28475a2b024",
+      "hash": "a20f7fee4a09aadb75980733b531d6969a6e668d7e410fd011e5dfc0878348e2",
       "done": false
     },
     "projects/data-parser/src/sync/source-adapters.ts": {
-      "hash": "94a20fac05f08500dd1042d71c3b48b1fc830ec2b260b0560f4587991034dae3",
+      "hash": "08dc26e4405f09ab3afd42035d534609fdcb79e8decc6aa66398fc218581e38e",
       "done": false
     },
     "projects/data-parser/src/sync/source-archive.spec.ts": {
@@ -510,6 +522,14 @@
     },
     "projects/data-parser/src/sync/source-archive.ts": {
       "hash": "ce160a634315fc9f6f7757885ba47efcd9e07bd9864d8faba02f5fa876aa21e4",
+      "done": false
+    },
+    "projects/data-parser/src/sync/source-health.spec.ts": {
+      "hash": "41398b66e3e4051e28fd5abaa01c588e42d152b98f1798dbd6e3b8eaf3d0fa16",
+      "done": false
+    },
+    "projects/data-parser/src/sync/source-health.ts": {
+      "hash": "4c98f7fe0fb1516c791862222717a3d8f2e85023fb6bef1c881c665e06cf46f1",
       "done": false
     },
     "projects/data-parser/src/sync/source-id.ts": {
@@ -525,7 +545,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/sync.spec.ts": {
-      "hash": "246f7d12b71060e022a40faf8e9b02684e8511f04243f38d23bd60f30ccead49",
+      "hash": "f5dda0b5f5f6a6a7203ce4526f4569c8ef7b240dce215153420c9b7c98cf4d44",
       "done": false
     },
     "projects/data-parser/src/sync/types.ts": {
@@ -1933,7 +1953,7 @@
       "done": false
     },
     "projects/lib/constants/achievement-sources.constants.ts": {
-      "hash": "8fc0c87fc8b8ca2c32deb4bda4e5af09415caf0d8b7f6338ee98817124329111",
+      "hash": "90e3a0ad31880d2e4809954d61f1949c569d4716bf5d28c938975dd6379ba0cb",
       "done": false
     },
     "projects/lib/constants/auth0-config.constants.ts": {
@@ -1949,7 +1969,7 @@
       "done": false
     },
     "projects/lib/constants/gear-sources.constants.ts": {
-      "hash": "890abbe8404efb6cbf4fefed243b3f1be6aae1d8da978c350ab240879a1459f2",
+      "hash": "993d8210df2ff387bb3b5f2275ef4296969fffdc0f4be1c09addfeddd708a7e6",
       "done": false
     },
     "projects/lib/constants/image-category.constants.ts": {
@@ -1977,7 +1997,7 @@
       "done": false
     },
     "projects/lib/constants/story-page-sources.constants.ts": {
-      "hash": "c9cfe69b87f6188421feea7064106ae36d5a5b4dde3f2f6f98286170ad831df2",
+      "hash": "c9e9eb6aa59bd8b3bfa375965b044d5e70787bc8763b7e94f3ab3e9cd20431cd",
       "done": false
     },
     "projects/lib/constants/story-preservation.constants.ts": {
@@ -1998,6 +2018,10 @@
     },
     "projects/lib/constants/team.constants.ts": {
       "hash": "e96eea739282acc023c416502819eec2de84312eb2e0c86f24ac2fffb5c3add5",
+      "done": false
+    },
+    "projects/lib/constants/wiki-domains.ts": {
+      "hash": "f55f28f6752aa9f9b2b94d30538afb38a4b1c6ab3e16febc9b4dedbab7b6dcda",
       "done": false
     },
     "projects/lib/constants/workspace.constants.ts": {
@@ -2341,19 +2365,19 @@
       "done": false
     },
     "projects/middleware/src/modules/content-review/content-review.repository.ts": {
-      "hash": "5c91ed27b00913f0829250e0460fb20e022f44dde281b55df4677f058b38c5b1",
+      "hash": "ed45d7a09581dab6ba5435d54440f8b538d9755f5e483b6da356ab218de33609",
       "done": false
     },
     "projects/middleware/src/modules/content-review/content-review.routes.ts": {
-      "hash": "99f3226867a0f30a2ea9f2c707cd263082afb0ff8c4ace42a86d39d8921e0c9e",
+      "hash": "7a120542406e575efb4860e04b9fcc4852cb61f25f471fee3af157b53b1c7975",
       "done": false
     },
     "projects/middleware/src/modules/content-review/content-review.test.ts": {
-      "hash": "e46f928f87e5a36a9791f90aa59a2e64b83c697bb99a5ff73dc7ff794457c7bf",
+      "hash": "7cc996728cc2e85f95f85bb54150c56f25eecc414d0dea4ad2647261ed301353",
       "done": false
     },
     "projects/middleware/src/modules/content-review/event-classification-review.ts": {
-      "hash": "e8a46c00511f136412550910a11dc9f1ca1a1308e929dea4605803741d5c8967",
+      "hash": "da4b8d0e82145770357aae185ba3e1b27c86922154474342dbd32cd74fc21072",
       "done": false
     },
     "projects/middleware/src/modules/dashboard/dashboard.routes.ts": {
@@ -2445,7 +2469,7 @@
       "done": false
     },
     "projects/middleware/src/modules/events/event-import.test.ts": {
-      "hash": "84c09a6d946d3626b3e4b23c7a54ea438e53ebf9204d87d1ec26632f38a3f5bb",
+      "hash": "649072cc15ceafec01b87cee67f8bb4ed321e7ca697c139a37337168ca37f0ec",
       "done": false
     },
     "projects/middleware/src/modules/events/event-schedule-validation.test.ts": {
@@ -2675,7 +2699,7 @@
   },
   "lifecycle": {
     "generated-or-cache": {
-      "signature": "d7762949cb857dd4b32e25ac1fe7f5f3a714f62a219e0e42d9bac6a6e9b8cd9e",
+      "signature": "05f56bacc045df69a73edb16388e63f8615b9823735746067ed894111c8c1ed7",
       "done": false
     },
     "environment-contract": {
@@ -2683,7 +2707,7 @@
       "done": false
     },
     "vcs-metadata": {
-      "signature": "4522309e4f7aba06a9adb903d9630a5d8a4ee47ec97e52a07f4075755314cad7",
+      "signature": "0a6adea1daaaa40faf8139c7ecff31fc624a58210d3db75597440ca514ed6374",
       "done": false
     },
     "database-or-backup": {
@@ -2695,7 +2719,7 @@
       "done": false
     },
     "asset-or-sidecar": {
-      "signature": "db847b13dd3c6b396eb5be9d803ca3e03b4f7490995c2cd48e2f72753987c5b5",
+      "signature": "2ad6b4f649d88149520e87c8eaa2fc67af1fc9b12098efb9391bdbd6a0dbf667",
       "done": false
     }
   },
@@ -2735,6 +2759,36 @@
       "action": "Removed",
       "path": "projects/lib/types/character-extension.type.ts",
       "reviewed": false
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/common/events/nte-classification.ts"
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/genshin-event-types.spec.ts"
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/genshin-event-types.ts"
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/source-health.spec.ts"
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/source-health.ts"
+    },
+    {
+      "date": "2026-12-19",
+      "action": "Added",
+      "path": "projects/lib/constants/wiki-domains.ts"
     }
   ]
 }

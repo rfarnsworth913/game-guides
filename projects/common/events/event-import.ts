@@ -1,31 +1,78 @@
-import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { eventBoundary } from './event-dates';
 import type { Event } from '@lib/types/events.type';
 import { eventDateText, validEventDefinition } from './event-definition';
 import { currentEventOccurrence } from './event-occurrence';
 import { configureWeeklyEventLinks } from './linked-events';
 import { eventCollectionIssues } from './event-catalog-validation';
-import { classifyGameEvent, reviewedEventIdentity, excludedReviewedEvent } from './event-classification';
+import { classifyGameEvent, gameEventReview, genshinEventTitle, reviewedEventIdentity, excludedReviewedEvent } from './event-classification';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
+import { nteClearable } from './nte-classification';
+import { wuwaClearable, wuwaNeedsSubtype } from './wuwa-classification';
+import { zzzClearable, zzzNeedsSubtype } from './zzz-classification';
 
-/** Only remove reviewed one-off events after a confirmed deadline. Keep authored or linked content. */
+/** Only remove reviewed events after a confirmed deadline. Keep authored or linked content. */
 export function clearExpiredReviewedEvents(game: string, events: Event[], story: unknown, now = new Date()): Event[] {
-    if (game !== 'endfield' && game !== 'fgo') {return events;}
+    if (!['endfield', 'fgo', 'genshin', 'gf2', 'hsr', 'nte', 'silver-palace', 'wuwa', 'zzz'].includes(game)) {return events;}
     const references = JSON.stringify(story ?? []);
     // The FGO US wiki lists inclusive Pacific calendar dates.
-    const today = game === 'fgo' ? new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Los_Angeles'}).format(now) : '';
+    const today = game === 'silver-palace' || game === 'hsr' || game === 'nte' || game === 'wuwa' || game === 'zzz'
+        ? new Date(now.getTime() + EVENT_SCHEDULES[game].utcOffset * 60000).toISOString().slice(0, 10)
+        : game === 'fgo' ? new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Los_Angeles'}).format(now) : '';
     return events.filter(event => {
         const { classification, schedule } = event;
         const subtype = classification.subType?.trim() ?? '';
-        const clearable = game === 'fgo' ? /^(Login Event|Support Campaign|Interludes)$/i.test(subtype) :
-            /^(Narrative|Guide)$/i.test(subtype) || /^(Combat Drills|Contin?gency Contract)\b/i.test(event.name.trim());
-        if (!clearable || classification.availability !== EventAvailability.Limited || schedule.recurrence !== EventRecurrence.None) {return true;}
+        const review = gameEventReview(game, event.name);
+        const starRailCombat = game === 'hsr' && /^Combat$/i.test(subtype);
+        const clearable = review?.clearAfterExpiry || (game === 'zzz' ? event.source === 'parser' && zzzClearable(subtype) :
+            game === 'wuwa' ? event.source === 'parser' && wuwaClearable(subtype) :
+            game === 'silver-palace' ? event.source === 'parser' && classification.type === EventType.Banner : game === 'nte' ? event.source === 'parser' && nteClearable(subtype) : game === 'hsr' ?
+            (starRailCombat && /^Interastral Peace Gala: Road to Fame$/i.test(event.name.trim())) ||
+            event.source === 'parser' && (starRailCombat || /^(Login|(?:Character|Light Cone)(?: Collaboration)? Warp|Battle Pass|Character Trial|Costume Warp)$/i.test(subtype) ||
+                /^(Relic Recon|Stellar Companions)$/i.test(event.name.trim())) :
+            game === 'genshin' ? classification.type === EventType.BattlePass ||
+            /^Anniversary\b/i.test(subtype) || /^(?:Login|Mail|Battle Pass)(?: Event)?$/i.test(subtype) ||
+            /^(?:Character|Weapon)(?: Event)? Wish(?:-\d+)?(?: \(Summoning Banner\))?$/i.test(subtype) :
+            game === 'fgo' ? /^(Login Event|Support Campaign|Interludes)$/i.test(subtype) :
+            game === 'endfield' && (/^(Narrative|Guide)$/i.test(subtype) || /^(Combat Drills|Contin?gency Contract)\b/i.test(event.name.trim())));
+        const oneOff = classification.availability === EventAvailability.Limited && schedule.recurrence === EventRecurrence.None;
+        // A named season can expire independently of its permanent end-game mode.
+        const season = (starRailCombat || review?.clearAfterExpiry === 'season') && classification.type === EventType.EndGame && schedule.recurrence === EventRecurrence.Custom;
+        if (!clearable || !(oneOff || season)) {return true;}
         const end = eventBoundary(schedule.endDate, true);
         const date = eventDateText(schedule.endDate);
         const expired = today && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date < today : end && end < now;
         return !end || !expired || !!event.content || !!event.linkedEventId || references.includes(event.id) ||
             events.some(other => other.linkedEventId === event.id);
     });
+}
+
+// Only these reviewed rotations share a checklist entry. Later reruns remain independent.
+function consolidateStarRailRotations(events: Event[]): void {
+    const windows = [
+        ['Anomaly Arbitration', '2026-11-10', '2026-12-22', '2026-11-11', '2026-12-23'],
+        ['Brilliant Fixation', '2026-11-11', '2026-12-22', '2026-12-23', '2027-02-01'],
+        ['Bygone Reminiscence', '2026-12-23', '2027-01-13', '2027-01-12', '2027-02-01'],
+    ];
+    for (const [name, start, end, otherStart, otherEnd] of windows) {
+        const combat = name === 'Anomaly Arbitration';
+        const combinedEnd = combat ? end : otherEnd;
+        const matches = events.filter(event => event.name === name && event.source === 'parser' &&
+            event.classification.type === (combat ? EventType.EndGame : EventType.Banner) &&
+            event.schedule.recurrence === (combat ? EventRecurrence.Custom : EventRecurrence.None));
+        const keep = matches.find(event => eventDateText(event.schedule.startDate) === start &&
+            [end, combinedEnd].includes(eventDateText(event.schedule.endDate)));
+        if (!keep) { continue; }
+        for (const other of matches) {
+            if (other === keep || other.content || other.linkedEventId || events.some(item => item.linkedEventId === other.id)) { continue; }
+            const from = eventDateText(other.schedule.startDate);
+            const to = eventDateText(other.schedule.endDate);
+            if (!(from === otherStart && to === otherEnd || from === start && to === end)) { continue; }
+            if (from === otherStart) { keep.schedule.endDate = combinedEnd; }
+            if (other.banner) { keep.banner ??= other.banner; }
+            events.splice(events.indexOf(other), 1);
+        }
+    }
 }
 
 /** Merge canonical source definitions without replacing authored content or stable progress IDs. */
@@ -49,6 +96,11 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     const genericMission = (event: Event) => splitMissions && event.source === 'parser' &&
         event.name === 'Weekly Missions' && event.schedule.recurrence === EventRecurrence.Weekly;
     const result = structuredClone(existing.filter(event => !genericMission(event)));
+    if (game === 'genshin') {
+        for (const event of result) {
+            if (event.source === 'parser') {event.name = genshinEventTitle(event.name);}
+        }
+    }
     // Match the renamed definition before merging so existing personal progress retains its ID.
     if (daily && rename) {
         for (const event of result) {
@@ -90,6 +142,15 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     };
     const identity = (event: Event) => {
         const name = event.name.normalize('NFKC').trim().toLowerCase();
+        if (game === 'zzz' && event.source === 'parser' &&
+            (name === 'deadly assault' || name === 'shiyu defense: critical node')) {
+            return JSON.stringify(['zzz rotation', name]);
+        }
+        // A deadline correction on a dated Simulacrum page is the same season.
+        if (game === 'zzz' && name === 'annihilation simulacrum' &&
+            /^https:\/\/zenless-zone-zero\.fandom\.com\/wiki\/Annihilation_Simulacrum\/\d{4}-\d{2}-\d{2}$/.test(event.url)) {
+            return JSON.stringify([name, event.url, event.classification.type, identityDate(event.schedule.startDate)]);
+        }
         if (game === 'fgo' && event.schedule.recurrence === EventRecurrence.None) {
             const start = identityDate(event.schedule.startDate);
             const end = identityDate(event.schedule.endDate);
@@ -138,11 +199,21 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         return !a || !b || Math.abs(a.getTime() - b.getTime()) <= 48 * 60 * 60 * 1000;
     };
     for (const source of incoming) {
-        const candidate = weeklyRoutine(source) ? { ...source, url: weeklyUrl } : source;
+        const candidate = weeklyRoutine(source) ? { ...source, url: weeklyUrl } :
+            game === 'genshin' && source.source === 'parser' ? {...source, name: genshinEventTitle(source.name)} : source;
         if (genericMission(candidate) || retired(candidate) || excludedReviewedEvent(game, candidate.name)) { continue; }
         const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate) || refinesRegionalDates(event, candidate) || sameRun(event, candidate));
         if (index < 0) { result.push(structuredClone(candidate)); continue; }
         const previous = result[index];
+        if (game === 'zzz' && /^(Deadly Assault|Shiyu Defense: Critical Node)$/i.test(candidate.name.trim()) &&
+            (eventDateText(candidate.schedule.startDate) < eventDateText(previous.schedule.startDate) ||
+            (previous.schedule.recurrence === EventRecurrence.Custom && candidate.schedule.recurrence === EventRecurrence.None))) {
+            continue;
+        }
+        if (game === 'hsr' && previous.schedule.recurrence === EventRecurrence.None &&
+            previous.schedule.endDate === '2027-02-01' && previous.schedule.startDate === candidate.schedule.startDate &&
+            (previous.name === 'Brilliant Fixation' || previous.name === 'Bygone Reminiscence') &&
+            eventDateText(candidate.schedule.endDate) < previous.schedule.endDate) { continue; }
         if (previous.source === 'editor') {
             if (game === 'endfield' && candidate.url.startsWith('https://endfield.wiki.gg/wiki/') &&
                 (previous.url === candidate.url || (!previous.url && previous.id === candidate.id)) && previous.name === candidate.name &&
@@ -163,11 +234,16 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         const future = /^\d{4}-\d{2}-\d{2}$/.test(start) ? start > day : Date.parse(start) > now.getTime();
         if (candidate.schedule.recurrence !== EventRecurrence.None && future && eventDateText(previous.schedule.startDate) < start) { continue; }
         result[index] = { ...structuredClone(candidate), id: previous.id,
+            ...(((game === 'zzz' && (!zzzNeedsSubtype(previous.classification.subType) || !candidate.classification.subType)) ||
+                (game === 'wuwa' && (!wuwaNeedsSubtype(previous.classification.subType) || !candidate.classification.subType)) ||
+                (game === 'genshin' && !candidate.classification.subType) || game === 'hsr' || game === 'nte') && previous.classification.subType
+                ? {classification: {...candidate.classification, subType: previous.classification.subType}} : {}),
             version: candidate.version === '0' ? previous.version : candidate.version,
             ...(previous.content ? { content: previous.content } : {}),
             ...(previous.banner ? { banner: previous.banner } : {}),
             ...(previous.linkedEventId ? { linkedEventId: previous.linkedEventId } : {}) };
     }
+    if (game === 'hsr') { consolidateStarRailRotations(result); }
     if (new Set(result.map(event => event.id)).size !== result.length) { throw new Error('Duplicate event IDs; existing records retained.'); }
     const events = configureWeeklyEventLinks(result.map(event => currentEventOccurrence({ ...event,
         classification: classifyGameEvent(game, event.name, event.classification) }, now)), game);

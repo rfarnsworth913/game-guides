@@ -1,3 +1,4 @@
+import { canonicalWikiUrl } from "@lib/constants/wiki-domains";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import puppeteer from "puppeteer";
@@ -49,6 +50,11 @@ async function main (): Promise<void> {
                 json: () => Promise.reject(new Error("This indexing pass reads browser pages only.")),
             });
             for (const source of game.sources) {
+                const canonical = canonicalWikiUrl(source.url);
+                if (canonical !== source.url) {
+                    source.url = canonical;
+                    source.system = new URL(canonical).hostname.endsWith(".wiki.gg") ? "wiki-gg" : source.system;
+                }
                 if (interrupted) { break; }
                 if (report.results.some(item => item.gameId === game.gameId && item.url === source.url)) { continue; }
                 let result: Result;

@@ -24,6 +24,24 @@ const versions = page(["Version", "Release Date"], [
 
 describe('Wuthering Waves schedules', () => {
     const scan = new Date('2026-12-12T12:00:00Z');
+    it('combines the wiki.gg overview and in-game list without duplicating shared rotations', async () => {
+        const config = JSON.parse(await readFile(new URL('../../config/wuthering-waves.json', import.meta.url), 'utf8')) as DataFile;
+        const profile = GAME_PROFILES.find(game => game.id === 'wuwa')!;
+        const sources = config.sourceList.filter(source => ['Events', 'Version'].includes(source.id));
+        const wiki = 'https://wutheringwaves.wiki.gg/wiki/';
+        const podcast = [cell('Pioneer Podcast 2026-11-12', wiki + 'Pioneer_Podcast/2026-11-12'), cell('November 12, 2026 – December 20, 2026'), cell('3.8')];
+        const wind = [cell('Whither the Wind', wiki + 'Whither_the_Wind'), cell('December 7, 2026 – December 21, 2026'), cell('3.8')];
+        const read = async (url: string) => {
+            if (url === wiki + 'Version') { return versions; }
+            const rows = url === wiki + 'In-Game_Events' ? [podcast, wind] : [podcast];
+            return { ...page(['Event', 'Duration', 'Version'], rows), url,
+                links: [{text: 'Login Events', title: 'Login Events', url: wiki + 'Login_Events'}] };
+        };
+        const report = await new GameSync(profile, {...config, sourceList: sources}, {read, json: vi.fn()}).run(scan);
+        expect(report.dynamic).toBe(2);
+        expect(report.events?.find(event => event.name === 'Pioneer Podcast')?.classification.subType).toBe('Battle Pass');
+        expect(report.errors).toEqual([]);
+    });
     it('reads versioned event durations and reports unannounced rows without importing them', () => {
         const source = page(['Event', 'Duration', 'Version'], [
             [cell('Pioneer Podcast'), cell('November 12, 2026 - December 20, 2026'), cell('3.8')],
@@ -293,7 +311,7 @@ describe("dated source extraction", () => {
     });
     it("uses contest submission windows and ignores maintenance-only notices", () => {
         const contest = extractNoticeEvents("Fan Creation Contest\n[Event Duration]\nSubmission: November 5, 2026 – December 13, 2026\nJudging: December 14 – December 30, 2026", "https://example.com/contest", now, now);
-        expect(contest.events[0]).toMatchObject({ schedule: { endDate: "2026-12-13" }, classification: { type: 'activity', subType: 'web' } });
+        expect(contest.events[0]).toMatchObject({ schedule: { endDate: "2026-12-13" }, classification: { type: 'activity', subType: 'Fan Creation' } });
         const maintenance = extractNoticeEvents("Server Maintenance Notice: October 21\n● Duration: October 21, 2026, 06:00 – 11:00", "https://example.com/maintenance", now, now);
         expect(maintenance.undated).toBe(0);
         expect(maintenance.events).toEqual([]);
@@ -342,17 +360,14 @@ describe("weekly synchronization", () => {
         expect(theater.find(event => event.schedule.startDate === '2026-12-01')?.schedule.endDate).toBe('2026-12-31');
         expect(report.dynamic).toBe(0);
     });
-    it("generates only Silver Palace daily activities across the 20:00 UTC reset without fetching a patch", async () => {
+    it("resets Silver Palace daily and weekly tasks at 04:00 server time", () => {
         const profile = GAME_PROFILES.find(game => game.id === "silver-palace")!;
-        const read = vi.fn();
-        const sync = new GameSync(profile, { id: profile.name, sourceList: [] }, { read, json: vi.fn() });
-        const before = await sync.run(new Date("2026-12-16T19:59:59Z"));
-        const after = await sync.run(new Date("2026-12-16T20:00:00Z"));
-        expect(after).toMatchObject({ status: "ok", dynamic: 0, errors: [] });
-        expect(read).not.toHaveBeenCalled();
-        expect(new Set(after.events!.map(event => event.id))).toEqual(new Set([before.events![0].id]));
-        expect(before.events![0].schedule.startDate).toBe("2026-12-16");
-        expect(after.events![0]).toMatchObject({
+        const before = recurringEvents(profile, new Date("2026-12-16T19:59:59Z"));
+        const after = recurringEvents(profile, new Date("2026-12-16T20:00:00Z"));
+        expect(after.map(event => event.id)).toEqual(before.map(event => event.id));
+        expect(after.find(event => event.name === "Hilbert's Hotel")?.schedule).toMatchObject({ recurrence: "weekly", startDate: "2026-12-14" });
+        expect(before[0].schedule.startDate).toBe("2026-12-16");
+        expect(after[0]).toMatchObject({
             name: "Daily Activities", url: "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/",
             classification: { type: EventType.Activity, subType: "Daily" },
             schedule: { recurrence: "daily", startDate: "2026-12-17", endDate: "2026-12-17" }
@@ -422,6 +437,20 @@ describe("weekly synchronization", () => {
         expect(report.version?.title).toBe("Update Contents 11/11");
         expect(report.status).toBe("ok");
     });
+    it('keeps NTE numbered notice dates and details within their own sections', () => {
+        const notice = [
+            '● New Accessory "Eagle Eye"', 'How to Get: Purchase the bundle.',
+            '5. New Mystery Box Event "Open Roads Ahead"', 'Duration: Nov 11 - Dec 23',
+            '6. New Events', '● Gold Clash', 'Duration: Nov 23 - Dec 7', 'Details: Earn Fons at 2x efficiency.',
+            '● Festival', 'Duration: Nov 23 - Dec 7', 'Details: Join the celebration.',
+            '● Circle Gifts Login Event', 'Duration: Nov 23 - Dec 7', 'Details: Clear challenge stages.',
+        ].join('\n');
+        const result = extractNoticeEvents(notice, 'https://nte.perfectworld.com/', now, now);
+        expect(result.events.map(e => [e.name, e.classification.subType])).toEqual([
+            ['Open Roads Ahead', 'Mystery Box'], ['Gold Clash', 'Farming'], ['Festival', undefined], ['Circle Gifts Login Event', 'Login'],
+        ]);
+        expect(result.events[0].schedule.endDate).toBe('2026-12-23');
+    });
     it("extracts NTE patch dates, events and summoning windows from linked official notices", async () => {
         const url = "https://nte.perfectworld.com/en/article/news/gamenews/20261109/1.html";
         const index: SourcePage = {...page([], []), links: [
@@ -438,5 +467,30 @@ describe("weekly synchronization", () => {
         expect(report.version).toEqual({title: "Version 1.5 Patch Notes", releaseDate: "2026-11-11", url});
         expect(report.dynamic).toBe(2);
         expect(report.events?.find(event => event.name.includes("S-Class"))?.classification.type).toBe("banner");
+        expect(report.events?.find(event => event.name.includes("S-Class"))?.classification.subType).toBe("Character Banner");
+    });
+});
+
+describe('Star Rail source labels', () => {
+    it('uses specific labels and title defaults while leaving generic events for review', () => {
+        const data = page(['Event', 'Duration', 'Type(s)'], [
+            ['Gift', 'In-Game, Login'], ['Pass', 'In-Game, Nameless Honor'], ['Tour', 'Web'],
+            ['New activity', 'In-Game'], ['Realm of the Strange', 'In-Game'],
+            ['Aptitude Showcase - A', 'In-Game'], ['Cyclical Extrapolation: A', 'In-Game'],
+            ['Mode', 'In-Game, Simulated Universe, Divergent Universe'],
+        ].map(([name, type]) => [cell(name), cell('November 1, 2026 - December 1, 2026'), cell(type)]));
+        const result = extractEvents(data, 'Events', now, 'EN', 'hsr');
+        expect(result.events.map(event => event.classification.subType)).toEqual([
+            'Login', 'Battle Pass', 'Web', undefined, 'Farming', 'Character Trial', 'Cyclical Extrapolation', 'Divergent Universe',
+        ]);
+        expect(extractEvents(data, 'Events', now, 'EN', 'wuwa').events[0].classification.subType).toBeUndefined();
+    });
+    it('reads multiline warp types for every linked banner', () => {
+        const data = page(['Type', 'Warps', 'Duration'], [
+            [cell('Light\nCone\nEvent'), {...cell('A'), links: [...cell('A','https://example.com/a').links, ...cell('B','https://example.com/b').links]}, cell('November 1, 2026 - December 1, 2026')],
+            [cell('Character Collaboration'), cell('C'), cell('November 1, 2026 - December 1, 2026')],
+        ]);
+        expect(extractEvents(data, 'Banners', now, 'EN', 'hsr').events.map(e => e.classification.subType))
+            .toEqual(['Light Cone Warp', 'Light Cone Warp', 'Character Collaboration Warp']);
     });
 });

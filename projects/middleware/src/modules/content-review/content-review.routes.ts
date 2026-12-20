@@ -9,7 +9,7 @@ import { YOUTUBE_STORY_SOURCES } from "@lib/constants/story-video-sources.consta
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
 import { respond } from "../../core/http/response";
-import { ContentReviewRepository } from "./content-review.repository";
+import { ContentReviewRepository, withSourceHealth } from "./content-review.repository";
 import { ApiError } from "../../core/errors/app-error";
 import type { StorySourceReview, CollectibleSourceReview, ContentReviewData, ContentReviewRow, YouTubeStoryReview } from "@lib/types/content-review.type";
 
@@ -166,6 +166,6 @@ export async function contentReviewRoutes(request: IncomingMessage, response: Se
             });
         }
     }
-    respond(response, 200, result);
+    respond(response, 200, await withSourceHealth(result));
     return true;
 }

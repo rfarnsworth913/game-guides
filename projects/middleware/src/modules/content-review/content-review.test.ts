@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { ContentReviewRepository } from "./content-review.repository";
+import { ContentReviewRepository, withSourceHealth } from "./content-review.repository";
 import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManagedVideoSources, withStorySourceReviews, withVideoReviews } from "./content-review.routes";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
@@ -368,4 +368,18 @@ await test('individual achievements match by game and article across discovery p
     const result = withAchievementCategoryReviews(data,[{id:'genshin',achievements:catalog}]);
     assert.deepEqual(result.items,items.slice(2));
     assert.equal(data.items.length,7);
+});
+
+test('source health updates without refreshing the archived discovery scan', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'health-'));
+    try {
+        const data = { scannedAt: '', available: false, games: [{ id: 'wuwa', name: 'Wuthering Waves' }], sources: [], items: [] };
+        const path = join(directory, 'wuwa.json');
+        await writeFile(path, JSON.stringify({issues: [{category: 'Source health'}]}));
+        const result = await withSourceHealth(data, directory);
+        assert.equal(result.sources[0]?.category, 'Source health');
+        assert.equal(result.available, true);
+        await writeFile(path, JSON.stringify({issues: []}));
+        assert.deepEqual((await withSourceHealth(data, directory)).sources, []);
+    } finally { await rm(directory, {recursive: true, force: true}); }
 });

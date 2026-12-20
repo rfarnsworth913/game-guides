@@ -1,5 +1,22 @@
 {
     "id": "Silver Palace",
     "gameId": "silver-palace",
-    "sourceList": []
+    "sourceList": [
+        {
+            "id": "Version",
+            "url": "https://tooltip.gg/silver-palace/events/"
+        },
+        {
+            "id": "Events",
+            "url": "https://tooltip.gg/silver-palace/calendar/"
+        },
+        {
+            "id": "Banners",
+            "url": "https://silverpalacetracker.com/en/calendar"
+        },
+        {
+            "id": "Brainstorm",
+            "url": "https://tooltip.gg/silver-palace/guides/endgame/"
+        }
+    ]
 }

@@ -103,16 +103,20 @@ describe('Patch overview reading layout', () => {
             row('comic-source', 'notes', 'https://mangadex.org/title/abc'),
             row('generic-source', 'notes', 'https://unknown.example/page'),
             row('hoyolab-source', 'notes', 'https://www.hoyolab.com/article/123'),
+            row('fextralife-source', 'notes', 'https://granbluefantasyrelink.wiki.fextralife.com/Quests'),
         ];
         const updated = { ...data, rows };
         fixture.componentRef.setInput('entry', { ...entry, category, patchOverview: updated, mainStory: updated, sideStories: updated, worldQuests: updated, characterInformation: updated, lore: updated, eventStory: updated });
         fixture.componentRef.setInput('data', updated); fixture.detectChanges();
         const badges = [...root.querySelectorAll('.patch-media-provider')];
-        expect(badges.map(badge => badge.textContent?.trim())).toEqual(['Wiki', 'Game8', 'MangaDex', 'unknown.example', 'HoYoLAB']);
+        expect(badges.map(badge => badge.textContent?.trim())).toEqual(['Wiki', 'Game8', 'MangaDex', 'unknown.example', 'HoYoLAB', 'Fextralife']);
         expect(badges.every(badge => badge.closest('[data-story-row]') !== null)).toBe(true);
         expect(root.querySelector('.guide-section-heading .patch-media-provider')).toBeNull();
         expect(badges.every(badge => getComputedStyle(badge.querySelector('span')!).width === '23px')).toBe(true);
-        expect(badges.map(badge => getComputedStyle(badge.querySelector('svg, img')!).width)).toEqual(['23px', '26px', '16px', '16px', '26px']);
+        expect(badges.map(badge => getComputedStyle(badge.querySelector('svg, img')!).width)).toEqual(['23px', '26px', '16px', '16px', '26px', '26px']);
+        const fextralifeImage = badges[5].querySelector('img')!;
+        expect(fextralifeImage.getAttribute('src')).toBe('source-icons/fextralife.svg');
+        expect(getComputedStyle(fextralifeImage).height).toBe('26px');
         const game8Image = badges[1].querySelector('img')!;
         expect(game8Image.getAttribute('src')).toBe('source-icons/game8.webp');
         expect(getComputedStyle(game8Image).height).toBe('26px');

@@ -1,13 +1,160 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
+import { eventClassificationIssues } from '@common/events/event-classification-review';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
 import { clearExpiredReviewedEvents, mergeEventDefinitions } from '@common/events/event-import';
 import { classifyGameEvent, excludedReviewedEvent } from '@common/events/event-classification';
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('NTE expires only approved, unlinked parser events after the server day', () => {
+    const labels = ['Login','Character Banner','Arc Banner','Battle Pass','Costume','Fan Creation','Farming','Mystery Box',
+        'Combat','Fishing','Milestone','Management','Racing'];
+    const rows = labels.map(subType => eventFixture(subType, {startDate:'2026-11-11',endDate:'2026-12-05'},
+        {classification:{type:EventType.Activity, availability:EventAvailability.Limited, subType}}));
+    assert.deepEqual(clearExpiredReviewedEvents('nte', rows, [], new Date('2026-12-06T04:59:59Z')), rows);
+    assert.deepEqual(clearExpiredReviewedEvents('nte', rows, [rows[0].id], now), [rows[0], ...rows.slice(8)]);
+    assert.deepEqual(rows.filter(row => eventClassificationIssues(row,'nte').length), rows.slice(-2));
+    const editor = {...rows[0], source:'editor' as const};
+    assert.deepEqual(clearExpiredReviewedEvents('nte', [editor], [], now), [editor]);
+    assert.equal(mergeEventDefinitions([editor], [{...rows[1], id:editor.id}], 'nte', now)[0].classification.subType, 'Login');
+});
+await test('GF2 clears expired reviewed procurement banners and retains both combat tasks', () => {
+    const names = ['Koleda Procurement', 'Nikketa Procurement', 'OTs-14 Procurement', 'Peak Value Assessment', 'Phase Clash'];
+    const rows = names.map(name => eventFixture(name, {startDate:'2026-11-18', endDate:'2026-12-09'}));
+    const merged = mergeEventDefinitions(rows, [], 'gf2', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Summoning','Summoning','Summoning','Combat','Combat']);
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], now), merged);
+    const later = new Date('2026-12-18T17:00:00Z');
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], later), merged.slice(3));
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [merged[2].id], later), merged.slice(2));
+});
+await test('GF2 retires both Glittering Starwish events and retains Extreme Peak and all three Iliad parts', () => {
+    const names = ['Glittering Starwish', 'Glittering Starwish: Stargazing Pilgrimage', 'Extreme Peak',
+        'Iliad - Part 1', 'Iliad - Part 1.5', 'Iliad - Part 2'];
+    const rows = names.map((name, index) => eventFixture(name, {startDate:'2026-12-01', endDate:'2026-12-17'}, {id:`gf2-event-${index}`}));
+    const merged = mergeEventDefinitions(rows, [], 'gf2', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Combat','Combat','Combat','Story','Story','Story']);
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], now), merged);
+    const later = new Date('2026-12-18T17:00:00Z');
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], later), merged.slice(2));
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [merged[1].id], later), merged.slice(1));
+});
+await test('GF2 maps reviewed tasks and clears only expired, unlinked Custom Procurement', () => {
+    const names = ['Boss Fight', 'Boundary Push', 'Daily Objectives', 'Expansion Drills', 'Custom Procurement', 'Other Procurement'];
+    const rows = names.map(name => eventFixture(name, {startDate:'2026-12-01', endDate:'2026-12-30'}));
+    rows[5].classification.subType = 'Summoning';
+    const merged = mergeEventDefinitions(rows, [], 'gf2', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Combat','Combat','Daily','Combat','Summoning','Summoning']);
+    const later = new Date('2027-01-01');
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], now), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [merged[4].id], later), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('gf2', merged, [], later), merged.filter(e => e.name !== 'Custom Procurement'));
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], later), merged);
+});
+await test('Genshin retires the reviewed season and Test Runs while preserving the base mode', () => {
+    const names = ['Stygian Onslaught: Battle Amid the Great Waves', 'Test Run - Mitya, Furina, Valeriy, Charlotte, Rosaria',
+        'Test Run - Zibai, Linnea, Illuga, Aino, Ningguang', 'The Chalk Prince and the Dragon', 'Trial of the Bastion', 'Stygian Onslaught'];
+    const rows = names.map(name => eventFixture(name, {startDate:'2026-11-11', endDate:'2026-12-15'}));
+    for (const row of [rows[0], rows[5]]) {
+        row.classification = {type:EventType.EndGame, availability:EventAvailability.Permanent};
+        row.schedule.recurrence = EventRecurrence.Custom;
+    }
+    const merged = mergeEventDefinitions(rows, [], 'genshin', now);
+    assert.deepEqual(merged.slice(0,5).map(e => e.classification.subType), ['Combat','Test Run','Test Run','Flagship','Puzzle']);
+    const later = new Date('2026-12-18');
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], later), merged.slice(3));
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [merged[0].id], later), [merged[0], ...merged.slice(3)]);
+});
+await test('Genshin clears expired Starlight Voyage only when unlinked', () => {
+    const names = ['Serenitea Pot', 'Silverwing in Pursuit of the Moon', 'Spiral Abyss',
+        'Stress Block Smashing Project', 'Starlight Voyage: Spontaneous Composition'];
+    const rows = names.map(name => eventFixture(name, {startDate:'2026-11-01', endDate:'2026-12-14'}));
+    const merged = mergeEventDefinitions(rows, [], 'genshin', now);
+    assert.deepEqual(merged.map(e => e.classification.subType),
+        ['Serenitea Pot', 'Flagship', 'Combat', 'Puzzle', 'Miliastra Wonderland']);
+    const later = new Date('2026-12-18');
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [merged[4].id], later), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], later), merged.slice(0, 4));
+});
+await test('Genshin keeps authored events and limits expiry to reviewed titles and runs', () => {
+    const names = ['Mutual Aid in Bloom: Into the Frostlands', "Paimon's Bargains", 'Predictive Victory Dynamics',
+        'Raiment Collection: Radiance Ablaze', 'Overflowing Favor', 'Miliastra Wonderland'];
+    const rows = names.map(name => eventFixture(name, {startDate:'2026-12-01', endDate:'2026-12-04'}));
+    const next = eventFixture('Overflowing Favor 2027-01-18', {startDate:'2027-01-18', endDate:'2027-01-25'});
+    const merged = mergeEventDefinitions(rows, [next], 'genshin', now);
+    assert.deepEqual(merged.map(e => e.classification.subType),
+        ['Guide', 'Shop', 'Ranking', 'Miliastra Wonderland', 'Overflowing Favor', 'Miliastra Wonderland', 'Overflowing Favor']);
+    assert.equal(merged[6].name, 'Overflowing Favor');
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), [...merged.slice(0,3), ...merged.slice(5)]);
+});
+await test('Genshin merges dated Ley Line titles per run and preserves other Web events', () => {
+    const dates = {startDate:'2026-11-01', endDate:'2026-11-07'};
+    const original = eventFixture('Ley Line Overflow', dates);
+    const dated = eventFixture('Ley Line Overflow 2026-11-01', dates);
+    const next = eventFixture('Ley Line Overflow 2026-12-05', {startDate:'2026-12-05', endDate:'2026-12-12'});
+    const others = ['Imaginarium Theater', 'Long Night', 'Miliastra Wonderland',
+        'Miliastra Wonderland: Moments to Treasure', 'Unrelated'].map(name => eventFixture(name, dates));
+    others[4].classification.subType = 'Web';
+    const merged = mergeEventDefinitions([original], [dated, next, ...others], 'genshin', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Farming', 'Farming', 'Combat', 'Web', 'Miliastra Wonderland', 'Web', 'Web']);
+    assert.equal(merged[0].id, original.id);
+    assert.equal(merged[1].name, 'Ley Line Overflow');
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), [merged[1], merged[2], merged[4], merged[6]]);
+});
+await test('Genshin title-specific expiry preserves other Story events and linked records', () => {
+    const titles = ['Daily Commissions', 'Encounter: Interlude of the Long Journey', 'Genius Invokation TCG',
+        'Great Expeditionist Challenge', 'Hour of Ruin', 'Wishful Drops'];
+    const rows = titles.map(name => eventFixture(name, {startDate:'2026-11-01', endDate:'2026-12-04'}));
+    const merged = mergeEventDefinitions(rows, [], 'genshin', now);
+    assert.deepEqual(merged.map(e => e.classification.subType),
+        ['Daily', 'Repertoire of Myriad Melodies', 'TCG', 'Flagship Event', 'Story', 'Story']);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), [merged[0], merged[2], merged[3], merged[5]]);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [merged[1].id, merged[4].id], now), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], new Date('2026-12-01')), merged);
+});
+await test('Genshin maps reviewed titles and clears only expired, unlinked Wishes', () => {
+    const titles = ['Trounce Domain', 'Unreconciled Stars', 'Where Kristall Roots Run Deep', 'Wishful Drops', 'Ya-hoho! Compendium'];
+    const events = titles.map(name => eventFixture(name, {startDate:'2026-11-24', endDate:'2026-12-05'}));
+    const merged = mergeEventDefinitions([], events, 'genshin', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Combat', 'Story', 'Exploration', 'Story', 'Character Wish']);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), merged.slice(0, 4));
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [{eventId:merged[4].id}], now), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], new Date('2026-12-04')), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], now), merged);
+    assert.equal(classifyGameEvent('fgo', titles[0], events[0].classification).subType, events[0].classification.subType);
+});
+await test('Genshin reviews stored events and clears only expired anniversary and battle pass runs', () => {
+    const schedule = {startDate:'2026-11-01', endDate:'2026-12-04'};
+    const items = ['Carefree Snowball Fight', 'Artifact Extraction', 'Chronicle of Polyphony', 'Festival', 'Pass', 'Selection']
+        .map(name => eventFixture(name, schedule));
+    items[1].classification.subType = 'crafting';
+    items[3].classification.subType = 'Anniversary';
+    items[4].classification.type = EventType.BattlePass;
+    items[5].classification.subType = 'Anniversary 5-Star Character Selection';
+    items[5].schedule.endDate = null;
+    const merged = mergeEventDefinitions(items, [], 'genshin', now);
+    assert.deepEqual(merged.slice(0,3).map(event => event.classification.subType), ['Co-op Event', 'Crafting', 'Battle Pass']);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], now), [merged[0], merged[1], merged[5]]);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', merged, [], new Date('2026-12-01')), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], now), merged);
+});
+await test('Genshin expiry cleanup requires a confirmed one-off Login, Mail or summoning Wish', () => {
+    const expired = ['Login', 'Mail', 'Character Wish', 'Weapon Wish', 'Story', 'Chronicled Wish', 'Web'].map(subType => {
+        const event = eventFixture(subType, {startDate:'2026-11-01', endDate:'2026-12-04'});
+        event.classification.subType = subType;
+        return event;
+    });
+    const noDeadline = {...expired[0], id:'unknown', schedule:{...expired[0].schedule, endDate:null}};
+    const repeating = {...expired[1], id:'repeat', schedule:{...expired[1].schedule, recurrence:EventRecurrence.Weekly}};
+    const keep = [...expired.slice(4), noDeadline, repeating];
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', [...expired.slice(0,4), ...keep], [], now), keep);
+    assert.deepEqual(clearExpiredReviewedEvents('genshin', expired, [{eventId:expired[0].id}], now), [expired[0], ...expired.slice(4)]);
+});
 await test('FGO maps recurring titles and treats the winter campaign as a login event', () => {
     const base = eventFixture('Example').classification;
     for (const [name, subType] of [
@@ -287,4 +434,64 @@ await test('consolidated Sanity Supply keeps its editor ID when the same dated p
     assert.equal(merged.length,1);
     assert.equal(merged[0].id,retained.id);
     assert.equal(merged[0].classification.subType,'Login Event');
+});
+
+await test('Star Rail keeps reviewed labels and clears only eligible expired parser rotations', () => {
+    const event = eventFixture('Gift', {startDate:'2026-12-01', endDate:'2026-12-02'});
+    const labels = ['Login','Character Warp','Light Cone Warp','Battle Pass','Character Trial','Character Collaboration Warp','Light Cone Collaboration Warp','Combat','Web','Farming'];
+    const rows = labels.map((subType, i) => ({...event, id:'event-' + i, classification:{...event.classification, subType}}));
+    const clear = (at: string) => clearExpiredReviewedEvents('hsr', rows, [], new Date(at));
+    assert.deepEqual(clear('2026-12-03T04:59:00Z'), rows);
+    assert.deepEqual(clear('2026-12-03T05:00:00Z'), rows.slice(8));
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', rows, [rows[0].id], now), [rows[0], ...rows.slice(8)]);
+    const reviewed = {...rows[0], source:'editor' as const};
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', [reviewed], [], now), [reviewed]);
+    assert.equal(mergeEventDefinitions([rows[0]], [{...rows[8], id:rows[0].id}], 'hsr', now)[0].classification.subType, 'Login');
+});
+
+await test('Star Rail clears expired Combat seasons but keeps weekly resets and linked seasons', () => {
+    const season = eventFixture('Pure Fiction', { recurrence: EventRecurrence.Custom, endDate:'2026-11-30' }, {
+        classification: { type: EventType.EndGame, availability: EventAvailability.Permanent, subType: 'Combat' },
+    });
+    const weekly = eventFixture('Echo of War', { recurrence: EventRecurrence.Weekly, endDate:'2026-11-30' },
+        { classification: {...season.classification, type: EventType.Activity} });
+    const active = {...season, id:'current', schedule:{...season.schedule, endDate:'2027-01-11'}};
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', [season, weekly, active], [], now), [weekly, active]);
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', [season], [season.id], now), [season]);
+});
+
+await test('Star Rail classifies reviewed activities and keeps them through the final server day', () => {
+    const rows = ['Cosmic Aesthetics: Phantasia Showstage', 'Myriad Symphony', 'Relic Recon', 'Stellar Companions']
+        .map(name => eventFixture(name, {startDate:'2026-11-11', endDate:'2026-12-23'}));
+    const merged = mergeEventDefinitions(rows, [], 'hsr', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Costume Warp', 'Login', 'Relic Recon', 'Character Selector']);
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [], new Date('2026-12-24T04:59:00Z')), merged);
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [], new Date('2026-12-24T05:00:00Z')), []);
+});
+
+await test('Star Rail replaces temporary labels and expires only the approved editor entry', () => {
+    const rows = ['Interastral Peace Gala: Road to Fame', 'The Fluffy Movie: Overheated', 'Other Combat']
+        .map(name => eventFixture(name, {startDate:'2026-11-11', endDate:'2026-12-23'}, {
+            source:'editor', classification:{type:EventType.Activity, availability:EventAvailability.Limited,
+                subType:name === 'Other Combat' ? 'Combat' : 'temporary'},
+        }));
+    const merged = mergeEventDefinitions(rows, [], 'hsr', now);
+    assert.deepEqual(merged.map(e => e.classification.subType), ['Combat','Flagship','Combat']);
+    const expired = new Date('2026-12-24T05:00:00Z');
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [], expired), merged.slice(1));
+    assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [merged[0].id], expired), merged);
+});
+
+await test('Star Rail combines reviewed rotations, retaining the earliest ID across partial refreshes', () => {
+    const banner = (id: string, startDate: string, endDate: string) => eventFixture('Brilliant Fixation',
+        { startDate, endDate }, {id, classification:{type:EventType.Banner, availability:EventAvailability.Limited}});
+    const first = banner('first','2026-11-11','2026-12-22');
+    const second = banner('second','2026-12-23','2027-02-01');
+    const rerun = banner('rerun','2027-03-01','2027-03-21');
+    const combined = mergeEventDefinitions([second, first, rerun], [], 'hsr', now);
+    assert.deepEqual(combined.map(e=>e.id), ['first','rerun']);
+    assert.equal(combined[0].schedule.endDate,'2027-02-01');
+    for (const incoming of [[first], [second], [first, second]]) {
+        assert.deepEqual(mergeEventDefinitions(combined, incoming, 'hsr', now), combined);
+    }
 });

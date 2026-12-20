@@ -1,3 +1,5 @@
+import { canonicalWikiUrl } from "@lib/constants/wiki-domains";
+import { saveHealth } from "./source-health";
 import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
 import { reviewGear } from "./gear-review";
 import { syncAchievements } from './achievement-source';
@@ -85,7 +87,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             const id = config.gameId ?? GAME_PROFILES.find(profile => profile.name === config.id)?.id;
             if (!id || !GAME_PROFILES.some(profile => profile.id === id)) {throw new Error(`Unsupported configuration ${config.id}.`);}
             if (configs.has(id)) {throw new Error(`Duplicate game configuration: ${id}.`);}
-            configs.set(id, config);
+            configs.set(id, { ...config, sourceList: config.sourceList.map(source => ({ ...source, url: canonicalWikiUrl(source.url) })) });
         } catch (error) { errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`); }
     }
     const collectibleRegistry = await collectibleSources();
@@ -98,7 +100,8 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
         throw new Error("Another parser job is running, or .weekly-sync.lock remains from an interrupted run. Check the recorded PID before removing it.");
     });
     await lock.writeFile(JSON.stringify({ pid: process.pid, started: new Date().toISOString() }));
-    const browser = new BrowserSource(options.headless, 45_000, {
+    const headless = options.headless && !profiles.some(profile => ["silver-palace", "wuwa", "zzz"].includes(profile.id));
+    const browser = new BrowserSource(headless, 45_000, {
         navigationDelay: { min: 30_000, max: 60_000 },
         paginationDelay: { min: 10_000, max: 15_000 },
         executablePath, diagnosticsDirectory: join(dirname(options.report), "browser-errors"),
@@ -118,7 +121,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
             replaySources: options.replaySources,
             eventsOnly: !!options.eventsOnly,
             skipGearIcons: !!options.skipGearIcons,
-            headless: options.headless,
+            headless,
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
             success: complete && success,
             interrupted,
@@ -144,6 +147,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                 const report: GameReport = profile.id === "global" || options.achievementsOnly || options.videosOnly || options.collectiblesOnly || options.storySourcesOnly || options.gearOnly
                     ? { game: profile.id, name: profile.name, status: "ok", recurring: 0, dynamic: 0, sources: [], errors: [] }
                     : await new GameSync(profile, config!, {read: sources.read, json: sources.json, service}).run(options.now, options.months);
+
                 if (options.achievementsOnly || options.gearOnly || options.collectiblesOnly || options.storySourcesOnly && STORY_PAGE_SOURCES.some(source => source.gameId === profile.id && source.updatePolicy === "released-patch")) {
                     const versionSource = config!.sourceList.find(source => source.id === "Version")!;
                     const parsed = await readSource(profile, versionSource, options.now, sources);
@@ -159,6 +163,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                         await writeRunReport(join(dirname(options.report), `${profile.id}-achievements.json`), outcome);
                     } catch (error) {
                         report.status = 'failed';
+                        report.sources.push({ id: profile.id + "-achievements", url: getAchievementSource(profile.id)!.url, status: "failed", count: 0, error: error instanceof Error ? error.message : String(error) });
                         report.errors.push(`${profile.id}-achievements: ${error instanceof Error ? error.message : String(error)}`);
                     }
                 }
@@ -173,6 +178,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                             await writeRunReport(join(dirname(options.report), `${source.id}-review.json`), review);
                         } catch (error) {
                             report.status = "failed";
+                            report.sources.push({ id: source.id, url: source.url, status: "failed", count: 0, error: error instanceof Error ? error.message : String(error) });
                             report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
                         }
                     }
@@ -190,6 +196,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                             await writeRunReport(join(dirname(options.report), `${source.id}-collectible-review.json`), outcome);
                         } catch (error) {
                             report.status = "failed";
+                            report.sources.push({ id: source.id, url: source.url, status: "failed", count: 0, error: error instanceof Error ? error.message : String(error) });
                             report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
                         }
                     }
@@ -208,6 +215,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                             await writeRunReport(join(dirname(options.report), `${source.id}-gear-review.json`), outcome);
                         } catch (error) {
                             report.status = "failed";
+                            report.sources.push({ id: source.id, url: source.url, status: "failed", count: 0, error: error instanceof Error ? error.message : String(error) });
                             report.errors.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
                         }
                     }
@@ -245,10 +253,14 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                     } catch (error) {
                         report.status = "failed";
                         console.error(`FAILED ${videoSource.id}: ${error instanceof Error ? error.message : String(error)}`);
+                        report.sources.push({ id: videoSource.id, url: videoSource.url, status: "failed", count: 0, error: error instanceof Error ? error.message : String(error) });
                         report.errors.push(`${videoSource.id} comparison failed: ${error instanceof Error ? error.message : String(error)}`);
                     }
                 }
                 reports.push(report);
+                if (!options.dryRun && !options.replaySources && !interrupted && report.sources.length) {
+                    await saveHealth(report, options.now);
+                }
                 console.log(`${report.status.toUpperCase()} ${profile.name}: ${report.recurring} recurring, ${report.dynamic} dynamic; version ${report.version?.title ?? "unavailable"}`);
             } catch (error) { errors.push(`${profile.name}: ${error instanceof Error ? error.message : String(error)}`); } finally {
                 await service?.disconnect().catch((error) => { errors.push(`${profile.name}: disconnect failed: ${String(error)}`); });

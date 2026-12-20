@@ -5,6 +5,7 @@ export const STORY_LINK_SOURCES = [
     { name: 'Vimeo', kind: 'video', system: 'Video', icon: 'video', hosts: ['vimeo.com'] },
     { name: 'Twitch', kind: 'video', system: 'Video', icon: 'video', hosts: ['twitch.tv'] },
     { name: 'Wiki', kind: 'wiki', system: 'Wiki', icon: 'wiki', hosts: ['wiki.gg', 'fandom.com', 'wikipedia.org', 'miraheze.org', 'iopwiki.com', 'wiki.hoyolab.com'] },
+    { name: 'Fextralife', kind: 'wiki', system: 'Wiki', icon: 'wiki', iconImage: 'source-icons/fextralife.svg', hosts: ['granbluefantasyrelink.wiki.fextralife.com'] },
     { name: 'Game8', kind: 'guide', system: 'Guide', icon: 'guide', iconImage: 'source-icons/game8.webp', hosts: ['game8.co'] },
     { name: 'Neoseeker', kind: 'guide', system: 'Guide', icon: 'guide', hosts: ['neoseeker.com'] },
     { name: 'PowerPyx', kind: 'guide', system: 'Guide', icon: 'guide', hosts: ['powerpyx.com'] },

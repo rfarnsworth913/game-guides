@@ -2,7 +2,7 @@
 
 Start with the [unified refactoring tracker](full-task-list.md) for progress, next tasks, type reviews and specialist plans.
 
-Updated 2026-12-18 (America/New_York).
+Updated 2026-12-19 (America/New_York).
 
 Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation facts remain documented; they do not automatically complete tasks.
 
@@ -10,7 +10,7 @@ Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Pr
 - Master tasks: **330**.
 - Completed tasks: **0**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **7955 files**, excluding node_modules.
+- Repository coverage: **8078 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
