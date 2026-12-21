@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { GameRulesEditor } from './game-rules-editor';
 import { By } from '@angular/platform-browser';
 import { ImageSelector } from '../../../../../shared/components/image-selector/image-selector';
@@ -16,7 +17,10 @@ async function setup(original = rules, inventorySection: 'all' | 'categories' | 
     return {fixture, editor: fixture.componentInstance, root: fixture.nativeElement as HTMLElement};
 }
 describe('Character game rules editor', () => {
-    it('retains pending category images while switching rules tabs', async () => {
+    it('retains pending category images while switching rules tabs', async ({onTestFinished}) => {
+        // Vitest cannot read jsdom's File bytes to create a preview URL.
+        const preview = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:category-preview');
+        onTestFinished(() => preview.mockRestore());
         const {fixture, editor} = await setup({...rules, inventory: {categories:[{id:'currency',label:'Currency',displayOrder:0,enabled:true}],rarities:[],recipes:[]}});
         editor.select('Inventory'); fixture.detectChanges();
         const selector = fixture.debugElement.query(By.directive(ImageSelector)).componentInstance as ImageSelector;
