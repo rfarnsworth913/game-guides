@@ -102,12 +102,6 @@
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://www.youtube.com/@mugmoth",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
           "url": "https://www.youtube.com/@Tsunul",
           "system": "youtube",
           "kind": "channel",
@@ -133,12 +127,6 @@
         },
         {
           "url": "https://www.youtube.com/@lucianimates",
-          "system": "youtube",
-          "kind": "channel",
-          "verificationStatus": "unverified"
-        },
-        {
-          "url": "https://www.youtube.com/@KyoStinV",
           "system": "youtube",
           "kind": "channel",
           "verificationStatus": "unverified"
@@ -1051,12 +1039,14 @@
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/Jarilo-VI",
+          "ignoredSections": ["Administrative District"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
           "url": "https://honkai-star-rail.fandom.com/wiki/The_Xianzhou_Luofu",
+          "ignoredSections": ["Alchemy Commission"],
           "system": "fandom",
           "kind": "page",
           "verificationStatus": "unverified"
@@ -1755,344 +1745,344 @@
       "name": "Wuthering Waves",
       "sources": [
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resonator",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resonator",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Solaris-3",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Solaris-3",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Lore",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Lore",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Timeline",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Timeline",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Game_Systems",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Game_Systems",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Version",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Version",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Main_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Main_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Tutorial_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Tutorial_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Companion_Story",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Companion_Story",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Episodic_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Episodic_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Tales_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Tales_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Event_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Event_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Exploration_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Exploration_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Side_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Side_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Daily_Quest",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Daily_Quest",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Event",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Event",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook/Material_Spots",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Guidebook/Material_Spots",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Guidebook",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Tactical_Hologram",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Tactical_Hologram",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Tower_of_Adversity",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Tower_of_Adversity",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Whimpering_Wastes",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Whimpering_Wastes",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Fantasies_of_the_Thousand_Gateways",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Fantasies_of_the_Thousand_Gateways",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Endstate_Matrix",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Endstate_Matrix",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Phantasma_Dreamland:_Rhapsody",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Phantasma_Dreamland:_Rhapsody",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Exploration_Progress",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Exploration_Progress",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resonance_Nexus",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resonance_Nexus",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resonance_Beacon",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resonance_Beacon",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Sonance_Casket",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Sonance_Casket",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Utility",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Utility",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Union_Level",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Union_Level",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Data_Bank",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Data_Bank",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Guidebook/Milestones",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Guidebook/Milestones",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Intimacy",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Intimacy",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Title",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Title",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Trophies",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Trophies",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Broadblade",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Broadblade",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Gauntlets",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Gauntlets",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Pistols",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Pistols",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Rectifier",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Rectifier",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Sword",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Sword",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Development_Materials",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Development_Materials",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resources",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resources",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Dishes",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Dishes",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Medicine",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Medicine",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Crafting_Method",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Crafting_Method",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Shop",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Shop",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Comics",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Comics",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/WUWA!_Rover!",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/WUWA!_Rover!",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Slice_of_Life",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Slice_of_Life",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Soundtrack",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Soundtrack",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Wuthering_Waves:_Elysium",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Wuthering_Waves:_Elysium",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Extended_Play_Videos",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Extended_Play_Videos",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Geographic_Previews",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Geographic_Previews",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Midnight_Podcasts",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Midnight_Podcasts",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Outfit_Showcases",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Outfit_Showcases",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resonator_Combat_Showcases",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resonator_Combat_Showcases",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
         {
-          "url": "https://wutheringwaves.fandom.com/wiki/Resonator_Showcases",
-          "system": "fandom",
+          "url": "https://wutheringwaves.wiki.gg/wiki/Resonator_Showcases",
+          "system": "wiki-gg",
           "kind": "page",
           "verificationStatus": "unverified"
         },
@@ -2286,6 +2276,7 @@
           "url": "https://zenless-zone-zero.fandom.com/wiki/Deadly_Assault",
           "system": "fandom",
           "kind": "page",
+          "ignoredSections": ["Adversity Mode"],
           "verificationStatus": "unverified"
         },
         {

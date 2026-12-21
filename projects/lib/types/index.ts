@@ -1,5 +1,9 @@
 export type * from "@lib/types/achievements.type";
 export type * from "@lib/types/character.type";
+export type * from "@lib/types/character-rules.type";
+export type * from "@lib/types/character-progress.type";
+export type * from "@lib/types/item.type";
+export type * from "@lib/types/equipment.type";
 export type * from "@lib/types/data-collections.type";
 export type * from "@lib/types/events.type";
 export type * from "@lib/types/data-file.type";

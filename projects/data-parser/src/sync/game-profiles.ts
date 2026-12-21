@@ -1,3 +1,4 @@
+import { wikiDomains } from "@lib/constants/wiki-domains";
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
 import { EventType } from "@lib/enums/event-types.enum";
 import type { GameProfile, Recurrence } from "./types";
@@ -14,10 +15,8 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Arknights: Endfield",
         resetClock: EVENT_SCHEDULES["endfield"],
         recurring: [
-            daily("Stock Redistribution", "https://endfield.wiki.gg/wiki/Stock_Redistribution"),
-            daily("Daily Routine", "https://endfield.wiki.gg/wiki/Operational_Manual#Daily"),
-            daily("Stamina Spend", "https://endfield.wiki.gg/wiki/Sanity"),
-            weekly("Weekly Routine", "https://endfield.wiki.gg/wiki/Weekly_Routine"),
+            daily("Daily Missions", `https://${wikiDomains.endfield.host}/wiki/Operational_Manual#Daily`),
+            weekly("Weekly Routine", `https://${wikiDomains.endfield.host}/wiki/Weekly_Routine`),
         ]
     },
     {
@@ -25,9 +24,9 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Fate Grand Order",
         resetClock: EVENT_SCHEDULES["fgo"],
         recurring: [
-            daily("Daily Quests", "https://fategrandorder.fandom.com/wiki/Daily_Event_Quests"),
-            weekly("Weekly Master Missions", "https://fategrandorder.fandom.com/wiki/Master_Missions"),
-            monthly("Da Vinci's Workshop", "https://fategrandorder.fandom.com/wiki/Da_Vinci%27s_Workshop"),
+            daily("Daily Quests", `https://${wikiDomains.fgo.host}/wiki/Daily_Event_Quests`),
+            weekly("Weekly Master Missions", "https://www.reddit.com/r/grandorder/search/?q=NA+Mission+author%3Ablazethefallen&sort=relevance&restrict_sr=on&t=week"),
+            monthly("Da Vinci's Workshop", `https://${wikiDomains.fgo.host}/wiki/Da_Vinci%27s_Workshop`),
         ]
     },
     {
@@ -35,11 +34,11 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Genshin Impact",
         resetClock: EVENT_SCHEDULES["genshin"],
         recurring: [
-            daily("Daily Commissions", "https://genshin-impact.fandom.com/wiki/Commission"),
-            weekly("Trounce Domain", "https://genshin-impact.fandom.com/wiki/Trounce_Domain"),
-            monthly("Paimon's Bargains", "https://genshin-impact.fandom.com/wiki/Paimon%27s_Bargains"),
-            monthly("Spiral Abyss", "https://genshin-impact.fandom.com/wiki/Spiral_Abyss", 16, EventType.EndGame),
-            monthly("Imaginarium Theater", "https://genshin-impact.fandom.com/wiki/Imaginarium_Theater", 1, EventType.EndGame),
+            daily("Daily Commissions", `https://${wikiDomains.genshin.host}/wiki/Commission`),
+            weekly("Trounce Domain", `https://${wikiDomains.genshin.host}/wiki/Trounce_Domain`),
+            monthly("Paimon's Bargains", `https://${wikiDomains.genshin.host}/wiki/Paimon%27s_Bargains`),
+            monthly("Spiral Abyss", `https://${wikiDomains.genshin.host}/wiki/Spiral_Abyss`, 16, EventType.EndGame),
+            monthly("Imaginarium Theater", `https://${wikiDomains.genshin.host}/wiki/Imaginarium_Theater`, 1, EventType.EndGame),
         ]
     },
     {
@@ -47,8 +46,18 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Girls Frontline 2",
         resetClock: EVENT_SCHEDULES["gf2"],
         recurring: [
-            daily("Daily Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Daily_Missions"),
-            weekly("Weekly Missions", "https://iopwiki.com/wiki/GFL2_Main_Screen#Weekly_Missions"),
+            daily("Daily Objectives", `https://${wikiDomains.gf2.host}/wiki/GFL2_Main_Screen#Daily_Missions`),
+            weekly("Boss Fight", `https://${wikiDomains.gf2.host}/wiki/GFL2_Main_Screen#Combat_Simulations`),
+            weekly("Peak Value Assessment", `https://${wikiDomains.gf2.host}/wiki/GFL2_Main_Screen#Combat_Simulations`),
+            weekly("Boundary Push", `https://${wikiDomains.gf2.host}/wiki/Boundary_Push`),
+            weekly("Phase Clash", `https://${wikiDomains.gf2.host}/wiki/Boundary_Push#Phase_Clash`),
+            // Global phase changes at 08:00 UTC, alternating Tuesdays (gagether.wiki/en/games/gfl2).
+            ...["Expansion Drills", "Extreme Peak"].map((title, index): Recurrence => ({
+                title, type: EventType.Activity, cadence: "biweekly",
+                url: `https://${wikiDomains.gf2.host}/wiki/GFL2_Main_Screen#Combat_Simulations`,
+                anchor: index === 0 ? "2026-12-15" : "2026-12-08",
+                resetClock: { utcOffset: 0, hour: 8, minute: 0, second: 0 }
+            })),
         ]
     },
     {
@@ -56,11 +65,11 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Honkai Star Rail",
         resetClock: EVENT_SCHEDULES["hsr"],
         recurring: [
-            daily("Daily Training", "https://honkai-star-rail.fandom.com/wiki/Interastral_Peace_Guide/Daily_Training"),
-            weekly("Echo of War", "https://honkai-star-rail.fandom.com/wiki/Echo_of_War"),
-            { ...weekly("Currency Wars", "https://honkai-star-rail.fandom.com/wiki/Currency_Wars"), linked: true },
-            { ...weekly("Simulated Universe", "https://honkai-star-rail.fandom.com/wiki/Simulated_Universe"), linked: true },
-            monthly("Embers Exchange", "https://honkai-star-rail.fandom.com/wiki/Embers_Exchange"),
+            daily("Daily Training", `https://${wikiDomains.hsr.host}/wiki/Interastral_Peace_Guide/Daily_Training`),
+            weekly("Echo of War", `https://${wikiDomains.hsr.host}/wiki/Echo_of_War`),
+            { ...weekly("Currency Wars", `https://${wikiDomains.hsr.host}/wiki/Currency_Wars`), linked: true },
+            { ...weekly("Simulated Universe", `https://${wikiDomains.hsr.host}/wiki/Simulated_Universe`), linked: true },
+            monthly("Embers Exchange", `https://${wikiDomains.hsr.host}/wiki/Embers_Exchange`),
         ]
     },
     {
@@ -68,7 +77,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Neverness to Everness",
         resetClock: EVENT_SCHEDULES["nte"],
         recurring: [
-            daily("Daily Quests", "https://nte.perfectworld.com/en/index.html"),
+            daily("Daily Activities", "https://nteguide.com/en/guides/daily-routine/"),
             weekly("City Stamina", "https://nte.perfectworld.com/en/index.html"),
             weekly("Circle Bounty Weekly Quests", "https://nte.perfectworld.com/en/index.html"),
         ]
@@ -78,10 +87,10 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Wuthering Waves",
         resetClock: EVENT_SCHEDULES["wuwa"],
         recurring: [
-            daily("Daily Activities", "https://wutheringwaves.fandom.com/wiki/Guidebook/Activity"),
-            weekly("Weekly Challenge", "https://wutheringwaves.fandom.com/wiki/Weekly_Challenge"),
-            weekly("Fantasies of the Thousand Gateways", "https://wutheringwaves.fandom.com/wiki/Fantasies_of_the_Thousand_Gateways"),
-            monthly("Shop Reset", "https://wutheringwaves.fandom.com/wiki/Store"),
+            daily("Daily Activities", `https://${wikiDomains.wuwa.host}/wiki/Guidebook/Activity`),
+            weekly("Weekly Challenge", `https://${wikiDomains.wuwa.host}/wiki/Weekly_Challenge`),
+            weekly("Fantasies of the Thousand Gateways", `https://${wikiDomains.wuwa.host}/wiki/Fantasies_of_the_Thousand_Gateways`),
+            monthly("Shop Reset", `https://${wikiDomains.wuwa.host}/wiki/Store`),
         ]
     },
     {
@@ -89,10 +98,19 @@ export const GAME_PROFILES: Array<GameProfile> = [
         name: "Zenless Zone Zero",
         resetClock: EVENT_SCHEDULES["zzz"],
         recurring: [
-            daily("Errands", "https://zenless-zone-zero.fandom.com/wiki/Compendium#Errands"),
-            weekly("Notorious Hunt", "https://zenless-zone-zero.fandom.com/wiki/Notorious_Hunt"),
-            weekly("Hollow Zero", "https://zenless-zone-zero.fandom.com/wiki/Hollow_Zero"),
-            monthly("Signal Shop", "https://zenless-zone-zero.fandom.com/wiki/Signal_Shop"),
+            daily("Errands", `https://${wikiDomains.zzz.host}/wiki/Compendium#Errands`),
+            weekly("Notorious Hunt", `https://${wikiDomains.zzz.host}/wiki/Notorious_Hunt`),
+            weekly("Hollow Zero", `https://${wikiDomains.zzz.host}/wiki/Hollow_Zero`),
+            monthly("Signal Shop", `https://${wikiDomains.zzz.host}/wiki/Signal_Shop`),
+        ]
+    },
+    {
+        id: "silver-palace",
+        name: "Silver Palace",
+        resetClock: EVENT_SCHEDULES["silver-palace"],
+        recurring: [
+            daily("Daily Activities", `https://${wikiDomains.silverPalace.host}/guides/daily-and-weekly-routine/`),
+            { ...weekly("Hilbert's Hotel", "https://tooltip.gg/silver-palace/guides/endgame/"), type: EventType.EndGame },
         ]
     },
 ];

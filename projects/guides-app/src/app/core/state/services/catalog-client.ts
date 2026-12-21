@@ -1,8 +1,10 @@
 import {validEventProgressAliases} from '@common/events/event-progress-migration';
 import { RequestError, type WorkspaceApi } from './workspace-api';
 import { mergeUpdates } from '../merge-updates';
-import type { GameSnapshot } from '@lib/types/workspace.type';
-import type { CharacterRules } from '@lib/types/character.type';
+import type {
+    GameSnapshot,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import type { GameRegistration } from '@lib/types/games.type';
 import { GAMES } from '@lib/constants/workspace.constants';
 import { validCatalog } from '@common/workspace/workspace';

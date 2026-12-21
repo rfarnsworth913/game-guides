@@ -2,7 +2,7 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-12-09 (America/New_York), checkout dev @ 29485c11ebc1f30aeb657aa555f6cecda2e197d4. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 074a5c751c84bf8e22e3cefc7c44174db84308a3. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -12,7 +12,7 @@ Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR
 
 Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
 
-See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
+See [current implementation status](full-task-list.md#implementation-evidence) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
 
 See the [data types tracker](data-types-tracker.md) for declarations in each source file.
 
@@ -26,7 +26,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 04 - Release management and changelog lifecycle | 0/10 | [13 paths](#files-gl-rel) |
 | 05 - Private NAS deployment and controlled data | 0/10 | [11 paths](#files-gl-nas) |
 | 06 - NAS crawler scheduling and operational reports | 0/10 | [5 paths](#files-gl-cron) |
-| 07 - Shared catalog publication from NAS to remote DB | 0/10 | [47 paths](#files-gl-sync) |
+| 07 - Shared catalog publication from NAS to remote DB | 0/10 | [67 paths](#files-gl-sync) |
 | 08 - External hosting, friend review and ongoing go-live | 0/10 | [47 paths](#files-gl-pub) |
 
 Public hosting is a later separate decision, not public NAS exposure. There is one active deployment per target and no assumed permanent staging environment. Routine catalog publication must use a shared-data allowlist; a whole local DB restore is not a safe ongoing synchronization mechanism for a remote DB with personal accounts.
@@ -445,7 +445,7 @@ _Add evidence or decisions here._
 - [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
 - [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
 - [.github/workflows/release.yml](../../.github/workflows/release.yml) — Proposed new file (not created yet).
-- [CHANGELOG.md](../../CHANGELOG.md) — Proposed new file (not created yet).
+- [CHANGELOG.md](../../CHANGELOG.md) — Planned edit.
 - [docs/operations/release-manifest.schema.json](../../docs/operations/release-manifest.schema.json) — Proposed new file (not created yet).
 - [docs/operations/release-policy.md](../../docs/operations/release-policy.md) — Proposed new file (not created yet).
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
@@ -849,7 +849,7 @@ _Add evidence or decisions here._
 ### 07 - Shared catalog publication from NAS to remote DB
 
 <a id="files-gl-sync"></a>
-<details><summary>Individual files for GL-SYNC (47)</summary>
+<details><summary>Individual files for GL-SYNC (67)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
@@ -857,6 +857,8 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/browser-source.ts](../../projects/data-parser/src/sync/browser-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.spec.ts](../../projects/data-parser/src/sync/collectible-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/endfield-event-details.spec.ts](../../projects/data-parser/src/sync/endfield-event-details.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/endfield-event-details.ts](../../projects/data-parser/src/sync/endfield-event-details.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/event-dates.spec.ts](../../projects/data-parser/src/sync/event-dates.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/event-source.ts](../../projects/data-parser/src/sync/event-source.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) — Planned edit / compatibility check.
@@ -866,23 +868,40 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/gear-icons.ts](../../projects/data-parser/src/sync/gear-icons.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/gear-review.spec.ts](../../projects/data-parser/src/sync/gear-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/gear-review.ts](../../projects/data-parser/src/sync/gear-review.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/genshin-event-types.spec.ts](../../projects/data-parser/src/sync/genshin-event-types.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/genshin-event-types.ts](../../projects/data-parser/src/sync/genshin-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/hsr-achievement-source.spec.ts](../../projects/data-parser/src/sync/hsr-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/silver-palace.spec.ts](../../projects/data-parser/src/sync/silver-palace.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/silver-palace.ts](../../projects/data-parser/src/sync/silver-palace.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-health.spec.ts](../../projects/data-parser/src/sync/source-health.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-health.ts](../../projects/data-parser/src/sync/source-health.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/source-id.ts](../../projects/data-parser/src/sync/source-id.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/types.ts](../../projects/data-parser/src/sync/types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
 - [projects/middleware/scripts/publish-shared-catalog.ts](../../projects/middleware/scripts/publish-shared-catalog.ts) — Proposed new file (not created yet).
 - [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/character-document.ts](../../projects/middleware/src/modules/documents/character-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/entity-id.test.ts](../../projects/middleware/src/modules/documents/entity-id.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
@@ -890,6 +909,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-checklist.test.ts](../../projects/middleware/src/modules/documents/stories/story-checklist.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
@@ -1191,10 +1211,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-09; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-09; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-09; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-09; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-21; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-21; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-21; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-21; recheck before implementation).
 
 <!-- reference-material:start -->
 

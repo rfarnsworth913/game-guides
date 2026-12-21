@@ -28,6 +28,7 @@ export type EventClassification = {
 
 export type EventSchedule = {
     startDate: string | Date | null;                       // The start date of the event schedule (current occurrence)
+    estimatedEndDate?: true; // Rolling deadline for a started event with an unannounced end.
     endDate: string | Date | null;                         // The end date of the event schedule (current occurrence)
 
     recurrence: EventRecurrence;                           // The recurrence pattern of the event schedule (if applicable)

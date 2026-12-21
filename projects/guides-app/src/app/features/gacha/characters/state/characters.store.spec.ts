@@ -2,9 +2,12 @@ import { Injector, runInInjectionContext, signal } from '@angular/core';
 
 import { WorkspaceStore, GAMES, Entry } from "../../../../core/state/workspace.store";
 import { AuthStore } from "../../../../core/auth/auth.store";
-import type { CharacterRules } from "@lib/types/character.type";
+import type {
+    WorkspaceCharacterRules as CharacterRules,
+    GameSnapshot,
+    PlayerState
+} from '@lib/types/workspace.type';
 import { emptyCharacterCollection, emptyCharacterDefinition } from "@common/characters/characters";
-import type { GameSnapshot, PlayerState } from "@lib/types/workspace.type";
 import { toCatalog, parseBackup } from "@common/workspace/workspace";
 import { emptyPatchOverview } from '@common/quests/story-template';
 
@@ -106,7 +109,7 @@ describe('Character collection persistence', () => {
             toCatalog({ ...character, id: 'placement', kind: 'story', category: 'character-information', storySection: 'section', characterId: 'vesna', name: 'A guide placement', characterDefinition: globalThis.undefined }));
         const editor = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('editor', true) }] }), () => new WorkspaceStore());
         await editor.initialize();
-        await editor.saveCharacterCollection('vesna', { ...emptyCharacterCollection(), level: 30 });
+        await editor.saveCharacterCollection('vesna', { ...emptyCharacterCollection('vesna'), current: {level: 30, experience: 0, skillLevels: []} });
         const draft = structuredClone(editor.entries().find(item => item.id === 'placement')!);
         draft.characterInformation!.characterName = 'Vesna Revised';
         draft.characterInformation!.summary = 'Shared description';
@@ -116,7 +119,7 @@ describe('Character collection persistence', () => {
         expect(canonical.name).toBe('Vesna Revised'); expect(canonical.notes).toBe('Shared description');
         expect(canonical.characterInformation!.rows[0].notes).toBe('Shared updated note');
         expect(game.entries.find(item => item.id === 'placement')!.characterInformation).toBeUndefined();
-        expect(editor.entries().find(item => item.id === 'vesna')!.characterCollection?.level).toBe(30);
+        expect(editor.entries().find(item => item.id === 'vesna')!.characterCollection?.current.level).toBe(30);
         expect(await editor.remove('vesna')).toBe(false);
         const reader = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('reader') }] }), () => new WorkspaceStore());
         await reader.initialize();
@@ -132,7 +135,7 @@ describe('Character collection persistence', () => {
         const alice = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore()); await alice.initialize();
         const team = { id: 'my-team', name: 'My team', members: ['vesna'], notes: 'Rotation' };
         expect(await alice.saveTeam('genshin', team)).toBe(false);
-        await alice.saveCharacterCollection('vesna', emptyCharacterCollection());
+        await alice.saveCharacterCollection('vesna', emptyCharacterCollection('vesna'));
         expect(await alice.saveTeam('genshin', team)).toBe(true);
         const restored = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore()); await restored.initialize();
         expect(restored.teams()['genshin']).toEqual([team]);
@@ -144,7 +147,7 @@ describe('Character collection persistence', () => {
     });
     it('persists guest teams and imports them with owned characters through the explicit account action', async () => {
         const guest = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: null }] }), () => new WorkspaceStore()); await guest.initialize();
-        await guest.saveCharacterCollection('vesna', emptyCharacterCollection());
+        await guest.saveCharacterCollection('vesna', emptyCharacterCollection('vesna'));
         const team = { id: 'guest-team', name: 'Guest team', members: ['vesna'], notes: '' };
         expect(await guest.saveTeam('genshin', team)).toBe(true);
         const restored = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: null }] }), () => new WorkspaceStore()); await restored.initialize();
@@ -160,9 +163,8 @@ describe('Character collection persistence', () => {
         expect(alice.canEdit()).toBe(false);
         expect(
             await alice.saveCharacterCollection('vesna', {
-                ...emptyCharacterCollection(),
-                level: 50,
-                gear: { weapon: ['Excalibur'] },
+                ...emptyCharacterCollection('vesna'),
+                current: {level: 50, experience: 0, skillLevels: [], equipment: { weapon: ['Excalibur'] }},
             }),
         ).toBe(true);
         const bob = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('bob') }] }), () => new WorkspaceStore());
@@ -171,19 +173,17 @@ describe('Character collection persistence', () => {
         const reloaded = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore());
         await reloaded.initialize();
         expect(reloaded.entries()[0].characterCollection).toMatchObject({
-            level: 50,
-            owned: true,
-            gear: { weapon: ['Excalibur'] },
+            owned: true, current:{ level:50, equipment:{ weapon:['Excalibur'] } },
         });
         expect(
             await reloaded.saveCharacterCollection('vesna', {
-                ...emptyCharacterCollection(),
-                level: 60,
+                ...emptyCharacterCollection('vesna'),
+                current: {level: 60, experience: 0, skillLevels: []},
             }),
         ).toBe(true);
         expect(
             await reloaded.saveCharacterCollection('vesna', {
-                ...emptyCharacterCollection(),
+                ...emptyCharacterCollection('vesna'),
                 owned: false,
             }),
         ).toBe(true);
@@ -195,15 +195,15 @@ describe('Character collection persistence', () => {
     it('persists guest collections locally and imports them only with the explicit account action', async () => {
         const guest = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: null }] }), () => new WorkspaceStore());
         await guest.initialize();
-        await guest.saveCharacterCollection('vesna', { ...emptyCharacterCollection(), level: 25 });
+        await guest.saveCharacterCollection('vesna', { ...emptyCharacterCollection('vesna'), current: {level: 25, experience: 0, skillLevels: []} });
         const restored = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: null }] }), () => new WorkspaceStore());
         await restored.initialize();
-        expect(restored.entries()[0].characterCollection?.level).toBe(25);
+        expect(restored.entries()[0].characterCollection?.current.level).toBe(25);
         const alice = runInInjectionContext(Injector.create({ providers: [{ provide: AuthStore, useValue: auth('alice') }] }), () => new WorkspaceStore());
         await alice.initialize();
         expect(alice.entries()[0].characterCollection).toBeUndefined();
         expect(await alice.importGuestProgress()).toBe(true);
-        expect(alice.entries()[0].characterCollection?.level).toBe(25);
+        expect(alice.entries()[0].characterCollection?.current.level).toBe(25);
         expect(local.has('gg-player-v1')).toBe(true);
     });
     it('blocks invalid levels and cross-game slots, and reserves game rules for editors', async () => {
@@ -211,14 +211,14 @@ describe('Character collection persistence', () => {
         await alice.initialize();
         expect(
             await alice.saveCharacterCollection('vesna', {
-                ...emptyCharacterCollection(),
-                level: 91,
+                ...emptyCharacterCollection('vesna'),
+                current: {level: 91, experience: 0, skillLevels: []},
             }),
         ).toBe(false);
         expect(
             await alice.saveCharacterCollection('vesna', {
-                ...emptyCharacterCollection(),
-                gear: { armor: ['Item'] },
+                ...emptyCharacterCollection('vesna'),
+                current: {level:1,experience:0,skillLevels:[],equipment:{armor:['Item']}},
             }),
         ).toBe(false);
         expect(await alice.saveCharacterRules('genshin', rules)).toBe(false);

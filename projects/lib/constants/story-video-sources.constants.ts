@@ -3,6 +3,7 @@ export const YOUTUBE_STORY_SOURCES = [
     { id: "endfield-official", gameId: "endfield", url: "https://www.youtube.com/@arknightsendfieldEN", description: "Official source for Endfield content", category: "Official videos" },
     { id: "endfield-adsik-slake", gameId: "endfield", url: "https://www.youtube.com/@Adsik-Slake", description: "Lore content for Endfield", category: "Lore videos" },
     { id: "endfield-draknus2009", gameId: "endfield", url: "https://www.youtube.com/@draknus2009", description: "Lore about Endfield", category: "Lore videos" },
+    { id: "endfield-kukkikaze", gameId: "endfield", url: "https://www.youtube.com/@kukkikaze", description: "Endfield story and lore from kukkikaze", category: "Lore videos", newUploadsOnly: true },
     { id: "genshin-zagorsek", gameId: "genshin", url: "https://www.youtube.com/@Zagorsek", description: "Genshin Impact community videos: @Zagorsek", category: "Community videos" },
     { id: "genshin-hamelin", gameId: "genshin", url: "https://www.youtube.com/@hamelin_", description: "Genshin Impact community videos: @hamelin_", category: "Community videos" },
     { id: "genshin-ucb7ve", gameId: "genshin", url: "https://www.youtube.com/channel/UCb7ve-ncnLh41F4sYpFTcXA", description: "Genshin Impact community videos: channel/UCb7ve-ncnLh41F4sYpFTcXA", category: "Community videos" },

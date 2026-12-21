@@ -21,7 +21,7 @@ const character: Entry = {
     completed: false,
     quantity: 0,
     target: 0,
-    characterCollection: emptyCharacterCollection(),
+    characterCollection: emptyCharacterCollection('hero'),
 };
 describe('Personal team builder', () => {
     async function setup() {
@@ -33,7 +33,7 @@ describe('Personal team builder', () => {
                 ...character,
                 id: 'unowned',
                 name: 'Unowned',
-                characterCollection: { ...emptyCharacterCollection(), owned: false },
+                characterCollection: { ...emptyCharacterCollection('hero'), owned: false },
             },
             { ...character, id: 'other', game: 'hsr', name: 'Other game' },
         ]);

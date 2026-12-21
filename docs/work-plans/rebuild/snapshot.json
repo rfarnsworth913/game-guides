@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-15",
   "branch": "dev",
-  "sha": "27ac420e9e3978eefaab329f7ac87d61ff257f2b",
-  "files": 10532,
+  "sha": "aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4",
+  "files": 7903,
   "counts": {
-    "asset": 1294,
-    "configuration-or-reference": 53,
-    "git-metadata": 5943,
+    "asset": 1354,
+    "configuration-or-reference": 54,
+    "git-metadata": 975,
     "local-secret": 1,
-    "maintained": 605,
-    "recovery-or-database": 192,
-    "runtime-output": 2444
+    "maintained": 639,
+    "recovery-or-database": 197,
+    "runtime-output": 4683
   },
   "taskCount": 84,
   "phases": [
@@ -23,7 +23,7 @@
         "RB-ST0-004",
         "RB-ST0-005"
       ],
-      "files": 31
+      "files": 34
     },
     {
       "id": "STR",
@@ -34,7 +34,7 @@
         "RB-STR-004",
         "RB-STR-005"
       ],
-      "files": 81
+      "files": 91
     },
     {
       "id": "STE",
@@ -45,7 +45,7 @@
         "RB-STE-004",
         "RB-STE-005"
       ],
-      "files": 25
+      "files": 29
     },
     {
       "id": "FND",
@@ -56,7 +56,7 @@
         "RB-FND-004",
         "RB-FND-005"
       ],
-      "files": 144
+      "files": 147
     },
     {
       "id": "RLS",
@@ -91,7 +91,7 @@
         "RB-EVT-004",
         "RB-EVT-005"
       ],
-      "files": 40
+      "files": 41
     },
     {
       "id": "PAR",
@@ -103,7 +103,7 @@
         "RB-PAR-005",
         "RB-PAR-006"
       ],
-      "files": 60
+      "files": 65
     },
     {
       "id": "ACH",
@@ -113,7 +113,7 @@
         "RB-ACH-003",
         "RB-ACH-004"
       ],
-      "files": 11
+      "files": 12
     },
     {
       "id": "INV",
@@ -133,7 +133,7 @@
         "RB-CHR-003",
         "RB-CHR-004"
       ],
-      "files": 55
+      "files": 58
     },
     {
       "id": "TEAM",
@@ -171,7 +171,7 @@
         "RB-REV-003",
         "RB-REV-004"
       ],
-      "files": 15
+      "files": 16
     },
     {
       "id": "ACC",
@@ -194,7 +194,7 @@
         "RB-OPS-007",
         "RB-OPS-008"
       ],
-      "files": 9935
+      "files": 7274
     },
     {
       "id": "CUT",
@@ -204,7 +204,7 @@
         "RB-CUT-003",
         "RB-CUT-004"
       ],
-      "files": 28
+      "files": 29
     }
   ]
 }

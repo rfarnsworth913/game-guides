@@ -25,28 +25,39 @@ function importedSource (checkpoint: unknown, sourceUrl: string): boolean {
         && Number.isFinite(Date.parse(checkpoint.scannedAt));
 }
 
-/** Hide represented category candidates without changing raw captures or catalog definitions. */
+/** Hide indexed achievements across discovery pages. Only managed indexes can clear source rows. */
 export function withAchievementCategoryReviews (
     data: ContentReviewData, games: ReadonlyArray<AchievementSnapshot>,
 ): ContentReviewData {
     let result = data;
-    for (const source of ACHIEVEMENT_SOURCES) {
-        const snapshot = games.find(game => game.id === source.gameId);
-        const catalog = snapshot?.achievements;
+    for (const snapshot of games) {
+        const catalog = snapshot.achievements;
+        if (!Array.isArray(catalog) || !catalog.length) { continue; }
+        const source = ACHIEVEMENT_SOURCES.find(candidate => candidate.gameId === snapshot.id);
+        const indexed = new Set<string>();
         const known: Map<string, number> = new Map();
-        for (const category of Array.isArray(catalog) ? catalog as Array<unknown> : []) {
+        for (const category of catalog as Array<unknown>) {
             if (!isValidAchievementCategory(category) || !category.achievements.length) { continue; }
+            for (const achievement of category.achievements) {
+                const key = articleUrl(achievement.url);
+                if (key) { indexed.add(key); }
+            }
             const url = articleUrl(category.url);
             if (url) { known.set(url, (known.get(url) ?? 0) + 1); }
         }
-        const imported = known.size > 0 && importedSource(snapshot?.achievementCheckpoint, source.url);
+        const imported = source && known.size > 0 && importedSource(snapshot.achievementCheckpoint, source.url);
         result = {
             ...result,
             sources: imported ? result.sources.filter(item =>
                 item.gameId !== source.gameId || articleUrl(item.url) !== articleUrl(source.url)) : result.sources,
             items: result.items.filter(item => {
+                if (item.gameId !== snapshot.id) { return true; }
                 const section = item.category.replace(/\[\s*(?:edit)?\s*\]/gi, "").trim().toLowerCase();
-                if (item.gameId !== source.gameId || section !== "achievement categories"
+                if (section === "achievements") {
+                    const key = articleUrl(item.url);
+                    return !key || !indexed.has(key);
+                }
+                if (!source || section !== source.section
                     || articleUrl(item.sourceUrl) !== articleUrl(source.url)) { return true; }
                 const url = articleUrl(item.url);
                 return !url || known.get(url) !== 1;

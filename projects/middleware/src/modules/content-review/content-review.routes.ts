@@ -1,3 +1,4 @@
+import type { StoredCharacter } from '../documents/character-document';
 import { withAchievementCategoryReviews } from './achievement-category-review';
 import { withEventClassificationReviews } from "./event-classification-review";
 import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
@@ -8,7 +9,7 @@ import { YOUTUBE_STORY_SOURCES } from "@lib/constants/story-video-sources.consta
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
 import { respond } from "../../core/http/response";
-import { ContentReviewRepository } from "./content-review.repository";
+import { ContentReviewRepository, withSourceHealth } from "./content-review.repository";
 import { ApiError } from "../../core/errors/app-error";
 import type { StorySourceReview, CollectibleSourceReview, ContentReviewData, ContentReviewRow, YouTubeStoryReview } from "@lib/types/content-review.type";
 
@@ -145,8 +146,26 @@ export async function contentReviewRoutes(request: IncomingMessage, response: Se
     const games = await dependencies.repository.list?.(true) ?? [];
     const snapshots = await Promise.all(games.map(async game => {
         const parsed = await dependencies.repository.parsed(game.gameId);
-        return { id: game.gameId, name: game.name, events: parsed['events'], achievements: parsed['achievements'], achievementCheckpoint: parsed['_achievementSourceCheckpoint'] };
+        return { id: game.gameId, name: game.name, characters: parsed['characters'] as StoredCharacter[] | undefined, events: parsed['events'], achievements: parsed['achievements'], achievementCheckpoint: parsed['_achievementSourceCheckpoint'] };
     }));
-    respond(response, 200, withEventClassificationReviews(withAchievementCategoryReviews(data, snapshots), snapshots));
+    const result = withEventClassificationReviews(withAchievementCategoryReviews(data, snapshots), snapshots);
+    for (const game of snapshots) {
+        for (const character of game.characters ?? []) {
+            if (!character.reviewRequestedAt) {continue;}
+            const url = '/games/' + game.id + '/characters';
+            const missing = Object.entries({
+                rarity: character.rarityId, weapon: character.weaponTypeId, damage: character.damageTypeId,
+                roles: character.roleIds.length, version: character.version, headshot: character.art.headshot,
+                artwork: character.art.splashArt, source: character.url, skills: character.skills.length
+            }).filter(([,value])=>!value).map(([key])=>key);
+            result.items.push({
+                id: 'character:' + game.id + ':' + character.id, gameId: game.id, gameName: game.name,
+                title: character.name, category: 'Characters', system: 'catalog', url, sourceUrl: character.url || url,
+                capturedAt: character.reviewRequestedAt, status: 'needs-review',
+                detail: 'Verify migrated character data.' + (missing.length ? ' Missing fields: ' + missing.join(', ') : '')
+            });
+        }
+    }
+    respond(response, 200, await withSourceHealth(result));
     return true;
 }

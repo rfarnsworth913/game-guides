@@ -58,7 +58,7 @@ export function eventStatus(entry: Pick<Entry, 'eventDefinition'>, now: number):
     return typeof start === 'number' || typeof end === 'number' || entry.eventDefinition?.classification.availability === EventAvailability.Permanent ? 'Active' : 'Undated';
 }
 export function eventTypeLabel(type: string): string {
-    const labels: Record<string, string> = { 'end-game': 'Endgame', tcg: 'TCG', temporary: 'Limited-time', 'weekly-linked': 'Weekly linked' };
+    const labels: Record<string, string> = { 'end-game': 'Endgame', tcg: 'TCG', temporary: 'Limited-time', 'weekly-linked': 'Weekly linked', biweekly: 'Every two weeks' };
     return labels[type] ?? type.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
 

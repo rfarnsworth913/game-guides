@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-09 (America/New_York), checkout dev @ 29485c11ebc1f30aeb657aa555f6cecda2e197d4. **0/60 complete**; 40 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 074a5c751c84bf8e22e3cefc7c44174db84308a3. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -12,7 +12,7 @@ Execute the data-type phases first. Complete AR-T01, AR-T02 and AR-T03 before AR
 
 Tasks describe proposed changes. They do not change code, branches or deployment settings. Expand each phase file list for individual paths. A compatibility-check file only needs an edit if the contract change affects it. Proposed new files are labelled. Update the list before adding implementation files.
 
-See [current implementation status](implementation-status.md) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
+See [current implementation status](full-task-list.md#implementation-evidence) for completed schema changes and remaining work. Historical reference chapters below retain their original wording; current status and active task definitions take precedence.
 
 See the [data types tracker](data-types-tracker.md) for declarations in each source file.
 
@@ -20,10 +20,10 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 0/10 | [501 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 0/10 | [535 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
-| 03 - Weapons and equipment tracking: domain/API only | 0/10 | [23 paths](#files-ai-eqp) |
-| 04 - Character management completion | 0/10 | [53 paths](#files-ai-chr) |
+| 03 - Weapons and equipment tracking: domain/API only | 0/10 | [24 paths](#files-ai-eqp) |
+| 04 - Character management completion | 0/10 | [56 paths](#files-ai-chr) |
 | 05 - Team management completion | 0/10 | [8 paths](#files-ai-team) |
 | 06 - Farming planner, gaps and release readiness | 0/10 | [14 paths](#files-ai-gap) |
 
@@ -34,7 +34,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (501)</summary>
+<details><summary>Individual files for AI-LEG (535)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
@@ -48,6 +48,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Planned edit / compatibility check.
@@ -64,6 +65,9 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/events/event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
 - [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
+- [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/zzz-classification.ts](../../projects/common/events/zzz-classification.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
 - [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Planned edit / compatibility check.
@@ -76,6 +80,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/player/teams.ts](../../projects/common/player/teams.ts) — Planned edit / compatibility check.
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
+- [projects/common/quests/story-checklist.ts](../../projects/common/quests/story-checklist.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-content-types.ts](../../projects/common/quests/story-content-types.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-guide.ts](../../projects/common/quests/story-guide.ts) — Planned edit / compatibility check.
@@ -89,10 +94,13 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/quests/youtube-video.ts](../../projects/common/quests/youtube-video.ts) — Planned edit / compatibility check.
 - [projects/common/testing/achievement-fixture.ts](../../projects/common/testing/achievement-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/testing/event-fixture.ts](../../projects/common/testing/event-fixture.ts) — Planned edit / compatibility check.
+- [projects/common/testing/story-checklist-fixture.ts](../../projects/common/testing/story-checklist-fixture.ts) — Planned edit / compatibility check.
 - [projects/common/tsconfig.common.json](../../projects/common/tsconfig.common.json) — Planned edit / compatibility check.
 - [projects/common/tsconfig.lint.json](../../projects/common/tsconfig.lint.json) — Planned edit / compatibility check.
+- [projects/common/workspace/entity-id.ts](../../projects/common/workspace/entity-id.ts) — Planned edit / compatibility check.
 - [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) — Planned edit / compatibility check.
 - [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) — Planned edit / compatibility check.
+- [projects/common/workspace/source-id.ts](../../projects/common/workspace/source-id.ts) — Planned edit / compatibility check.
 - [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/app.config.ts](../../projects/guides-app/src/app/app.config.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/app.html](../../projects/guides-app/src/app/app.html) — Planned edit / compatibility check.
@@ -159,6 +167,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss) — Planned edit / compatibility check.
@@ -168,6 +177,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts](../../projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) — Planned edit / compatibility check.
@@ -188,6 +198,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss) — Planned edit / compatibility check.
@@ -219,6 +230,13 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts](../../projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss) — Planned edit / compatibility check.
@@ -233,6 +251,9 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts) — Planned edit / compatibility check.
@@ -314,6 +335,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) — Planned edit / compatibility check.
@@ -395,6 +417,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/shared/pipes/markdown/markdown.ts](../../projects/guides-app/src/app/shared/pipes/markdown/markdown.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/achievement-rewards.constants.ts](../../projects/lib/constants/achievement-rewards.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/achievement-sources.constants.ts](../../projects/lib/constants/achievement-sources.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/auth0-config.constants.ts](../../projects/lib/constants/auth0-config.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/date.constants.ts](../../projects/lib/constants/date.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/event-schedules.constants.ts](../../projects/lib/constants/event-schedules.constants.ts) — Planned edit / compatibility check.
@@ -411,9 +434,11 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/constants/story-video-exclusions.constants.ts](../../projects/lib/constants/story-video-exclusions.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/story-video-sources.constants.ts](../../projects/lib/constants/story-video-sources.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/team.constants.ts](../../projects/lib/constants/team.constants.ts) — Planned edit / compatibility check.
+- [projects/lib/constants/wiki-domains.ts](../../projects/lib/constants/wiki-domains.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/world-quest.constants.ts](../../projects/lib/constants/world-quest.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts) — Planned edit / compatibility check.
+- [projects/lib/enums/equipment.enum.ts](../../projects/lib/enums/equipment.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) — Planned edit / compatibility check.
 - [projects/lib/enums/index.ts](../../projects/lib/enums/index.ts) — Planned edit / compatibility check.
@@ -421,8 +446,8 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/tsconfig.lib.json](../../projects/lib/tsconfig.lib.json) — Planned edit / compatibility check.
 - [projects/lib/tsconfig.lint.json](../../projects/lib/tsconfig.lint.json) — Planned edit / compatibility check.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/character-display.type.ts](../../projects/lib/types/character-display.type.ts) — Planned edit / compatibility check.
-- [projects/lib/types/character-extension.type.ts](../../projects/lib/types/character-extension.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/content-review.type.ts](../../projects/lib/types/content-review.type.ts) — Planned edit / compatibility check.
@@ -440,7 +465,10 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/types/gear-source.type.ts](../../projects/lib/types/gear-source.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/index.ts](../../projects/lib/types/index.ts) — Planned edit / compatibility check.
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/item.type.ts](../../projects/lib/types/item.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts) — Planned edit / compatibility check.
@@ -477,6 +505,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/characters/characters.routes.ts](../../projects/middleware/src/modules/characters/characters.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/characters.service.ts](../../projects/middleware/src/modules/characters/characters.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/characters.test.ts](../../projects/middleware/src/modules/characters/characters.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/content-review/achievement-category-review.ts](../../projects/middleware/src/modules/content-review/achievement-category-review.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/content-review/content-review.repository.ts](../../projects/middleware/src/modules/content-review/content-review.repository.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/content-review/content-review.routes.ts](../../projects/middleware/src/modules/content-review/content-review.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/content-review/content-review.test.ts](../../projects/middleware/src/modules/content-review/content-review.test.ts) — Planned edit / compatibility check.
@@ -484,6 +513,9 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/dashboard/dashboard.routes.ts](../../projects/middleware/src/modules/dashboard/dashboard.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/character-document.ts](../../projects/middleware/src/modules/documents/character-document.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/entity-id.test.ts](../../projects/middleware/src/modules/documents/entity-id.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) — Planned edit / compatibility check.
@@ -491,6 +523,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/story-checklist.test.ts](../../projects/middleware/src/modules/documents/stories/story-checklist.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-group-progress.test.ts](../../projects/middleware/src/modules/documents/stories/story-group-progress.test.ts) — Planned edit / compatibility check.
@@ -526,6 +559,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/inventory/inventory.routes.ts](../../projects/middleware/src/modules/inventory/inventory.routes.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/inventory/inventory.service.ts](../../projects/middleware/src/modules/inventory/inventory.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/inventory/inventory.test.ts](../../projects/middleware/src/modules/inventory/inventory.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/character-progress-document.ts](../../projects/middleware/src/modules/progress/character-progress-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/progress/progress.controller.ts](../../projects/middleware/src/modules/progress/progress.controller.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/progress/progress.repository.ts](../../projects/middleware/src/modules/progress/progress.repository.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/progress/progress.routes.ts](../../projects/middleware/src/modules/progress/progress.routes.ts) — Planned edit / compatibility check.
@@ -803,7 +837,7 @@ _Add evidence or decisions here._
 ### 03 - Weapons and equipment tracking: domain/API only
 
 <a id="files-ai-eqp"></a>
-<details><summary>Individual files for AI-EQP (23)</summary>
+<details><summary>Individual files for AI-EQP (24)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -813,6 +847,7 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Planned edit / compatibility check.
@@ -950,7 +985,7 @@ _Add evidence or decisions here._
 ### 04 - Character management completion
 
 <a id="files-ai-chr"></a>
-<details><summary>Individual files for AI-CHR (53)</summary>
+<details><summary>Individual files for AI-CHR (56)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -960,6 +995,7 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss) — Planned edit / compatibility check.
@@ -985,6 +1021,7 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss) — Planned edit / compatibility check.
@@ -994,6 +1031,7 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts](../../projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/characters/character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) — Planned edit / compatibility check.
@@ -1388,10 +1426,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-09; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-09; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-09; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-09; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-21; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-21; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-21; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-21; recheck before implementation).
 
 <!-- reference-material:start -->
 

@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Entry } from '@lib/types/workspace.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
-import { emptyPatchOverview, validPatchOverview } from '@common/quests/story-template';
+import { emptyPatchOverview, trimPatchOverviewText, validPatchOverview } from '@common/quests/story-template';
 import { groupHeaderDone, groupHeaderTask, routeHeaderTask, storyRouteDone, storyTemplateProgress } from '@common/quests/story-group-progress';
 import { storyCompletionKey } from '@common/quests/story-guide';
-import { StoryTrackingMode } from '@lib/enums/story-tracking.enum';
+import { StoryRequirementType, StoryTrackingMode } from '@lib/enums/story-tracking.enum';
 import { fromCatalog, toCatalog } from '@common/workspace/workspace';
 import { storyProgress } from '@common/dashboard/story-progress';
 import { eventProgress, setEventCompletion, sharedEventState } from '@common/events/event-progress';
@@ -233,4 +233,18 @@ await test('existing objective memberships share completion and template changes
     assert.deepEqual(converted.storyContent?.groups, data.groups);
     assert.deepEqual(converted.storyRowCompletion, entry.storyRowCompletion);
     assert.equal(groupHeaderDone(converted, converted.storyContent!.groups![0]), true);
+});
+
+await test('quest chain requirements survive catalog storage and use standard validation', () => {
+    const { entry, data, group } = fixture();
+    group.chainRequirements = [{ type: StoryRequirementType.Prerequisite, text: ' Adventure Rank 8 ' }];
+    trimPatchOverviewText(data);
+    assert.equal(validPatchOverview(data), true);
+    const saved = fromCatalog(toCatalog(entry), { completed: false, quantity: 0, target: 0 });
+    assert.equal(saved.storyContent?.groups?.[0].chainRequirements?.[0].text, 'Adventure Rank 8');
+    group.chainRequirements[0].targetId = 'invalid.$id';
+    assert.equal(validPatchOverview(data), false);
+    group.chainRequirements = [];
+    trimPatchOverviewText(data);
+    assert.equal(group.chainRequirements, globalThis.undefined);
 });

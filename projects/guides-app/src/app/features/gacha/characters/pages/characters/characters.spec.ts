@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { Characters } from "./characters";
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
-import type { CharacterRules } from "@lib/types/character.type";
+import type { WorkspaceCharacterRules as CharacterRules } from "@lib/types/workspace.type";
 import { emptyCharacterCollection, emptyCharacterDefinition } from "@common/characters/characters";
 import { characterCard } from '../../utils/character-inventory';
 import { emptyPatchOverview } from '@common/quests/story-template';
@@ -32,9 +32,8 @@ const character: Entry = {
         guides: [{ title: 'Build strategy', url: 'https://example.com/vesna' }],
     },
     characterCollection: {
-        ...emptyCharacterCollection(),
-        level: 50,
-        gear: { weapon: ['Excalibur'] },
+        ...emptyCharacterCollection('vesna'),
+        current: {level: 50, experience: 0, skillLevels: [], equipment: { weapon: ['Excalibur'] }},
     },
 };
 
@@ -142,7 +141,7 @@ describe('Character management', () => {
         expect([...weapon.options].map(option => option.value)).toEqual(['', 'Bow']);
         expect([...damage.options].map(option => option.value)).toEqual(['', 'Fire']);
     });
-    it('separates attributes from resources and saves the entire shared draft together', async () => {
+    it('separates progression from resources and saves the entire shared draft together', async () => {
         const { fixture, root, entries, store } = await setup(true);
         const save = vi.fn(async (_entry: Entry) => true);
         Object.assign(store, { save });
@@ -208,22 +207,21 @@ describe('Character management', () => {
         expect(root.querySelector('[role="dialog"]')).toBeNull();
     });
     it('combines dynamic filters, alternate-name search, sorting and pagination without resetting on layout changes', async () => {
-        const { fixture, root, entries, store } = await setup(); const component = fixture.componentInstance;
+        const { fixture, root, entries } = await setup(); const component = fixture.componentInstance;
         entries.set(Array.from({ length: 30 }, (_, index) => ({ ...structuredClone(character), id: `character-${index}`, name: `Character ${String(index).padStart(2, '0')}`, rarity: index % 2 ? 4 : 5,
-            characterDefinition: { ...character.characterDefinition!, alternateNames: index === 29 ? ['Hidden Alias'] : [], attributes: { path: index % 2 ? 'Harmony' : 'Hunt' } },
-            characterCollection: { ...emptyCharacterCollection(), favorite: index % 2 === 0, level: index + 1 } })));
-        store.characterRules.update(values => ({ ...values, genshin: { ...values['genshin'], attributes: [{ id: 'path', label: 'Path', type: 'enum', options: ['Harmony', 'Hunt'], displayOrder: 0, filterable: true, visibleInHeader: true }] } }));
+            characterDefinition: { ...character.characterDefinition!, alternateNames: index === 29 ? ['Hidden Alias'] : [], roles: [index % 2 ? 'Harmony' : 'Hunt'] },
+            characterCollection: { ...emptyCharacterCollection('vesna'), favorite: index % 2 === 0, current:{level:index+1,experience:0,skillLevels:[]} } })));
         component.pageSize.set(12); fixture.detectChanges();
         expect(component.pageCards()).toHaveLength(12); expect(component.pageCount()).toBe(3);
         component.page.set(2); fixture.detectChanges(); expect(component.resultStart()).toBe(13);
-        component.sort.set('level-desc'); fixture.detectChanges(); expect(component.currentPage()).toBe(1); expect(component.pageCards()[0].currentLevel).toBe(30);
+        component.sort.set('level-desc'); fixture.detectChanges(); expect(component.currentPage()).toBe(1); expect(component.pageCards()[0].level?.current).toBe(30);
         component.page.set(2); component.viewMode.set('list'); fixture.detectChanges();
         expect(component.currentPage()).toBe(2); expect(component.sort()).toBe('level-desc'); expect(root.querySelector('.character-list')).not.toBeNull();
-        component.setAttributeFilter('path', 'Hunt'); component.favoritesOnly.set(true); fixture.detectChanges();
+        component.setAttributeFilter('roles', 'Hunt'); component.favoritesOnly.set(true); fixture.detectChanges();
         expect(component.filteredCards()).toHaveLength(15); expect(component.activeFilterCount()).toBe(2); expect(component.currentPage()).toBe(1);
         component.rarity.set('4'); fixture.detectChanges(); expect(component.filteredCards()).toHaveLength(0);
         component.clearFilters(); component.search.set('  hidden ALIAS  '); fixture.detectChanges();
-        expect(component.pageCards().map(card => card.entry.id)).toEqual(['character-29']);
+        expect(component.pageCards().map(card => card.id)).toEqual(['character-29']);
         component.search.set(''); component.pageSize.set(0); fixture.detectChanges(); expect(component.pageCards()).toHaveLength(30);
         expect(entries()[0].id).toBe('character-0');
     });
@@ -232,7 +230,7 @@ describe('Character management', () => {
         const before = structuredClone(entries()[0].characterCollection!);
         root.querySelector<HTMLButtonElement>('.character-ownership')!.click(); await fixture.whenStable(); fixture.detectChanges();
         expect(root.querySelector('[role="dialog"]')).toBeNull(); expect(saveCharacterCollection).toHaveBeenCalledWith('vesna', { ...before, owned: false });
-        expect(component.ownedCount()).toBe(0); expect(entries()[0].characterCollection!.gear).toEqual(before.gear);
+        expect(component.ownedCount()).toBe(0); expect(entries()[0].characterCollection!.current.equipment).toEqual(before.current.equipment);
         component.tab.set('catalog'); fixture.detectChanges();
         root.querySelector<HTMLButtonElement>('.character-ownership')!.click(); await fixture.whenStable(); fixture.detectChanges();
         expect(component.ownedCount()).toBe(1); expect(root.querySelector('[role="status"]')?.textContent).toContain('added to');
@@ -246,18 +244,18 @@ describe('Character management', () => {
         expect(component.ownedCount()).toBe(0); expect(component.busy()).toBe(true);
         await component.toggleOwnership(entries()[0]); expect(saveCharacterCollection).toHaveBeenCalledTimes(1);
         release(false); await save; fixture.detectChanges(); expect(component.ownedCount()).toBe(1); expect(root.querySelector('[role="alert"]')?.textContent).toContain('Could not save ownership');
-        component.details(entries()[0]); component.collection!.level = 60;
-        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, level: 70 } }))); fixture.detectChanges();
-        expect(component.cards()[0].currentLevel).toBe(70); expect(component.collection!.level).toBe(60);
+        component.details(entries()[0]); component.collection!.current.level = 60;
+        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, current: {level: 70,experience:0,skillLevels:[]} } }))); fixture.detectChanges();
+        expect(component.cards()[0].level?.current).toBe(70); expect(component.collection!.current.level).toBe(60);
     });
     it('includes unowned plans, supports favorites, and filters unfinished or reached goals', async () => {
         const { fixture, entries } = await setup(); const component = fixture.componentInstance;
-        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, owned: false, target: { level: 80, gear: {}, progression: {} } } }))); fixture.detectChanges();
-        expect(component.collectionCards()).toHaveLength(1); expect(component.cards()[0].planned).toBe(true);
+        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, owned: false, target: { level: 80 } } }))); fixture.detectChanges();
+        expect(component.collectionCards()).toHaveLength(1); expect(component.cards()[0].ownershipStatus).toBe('planned');
         await component.toggleFavorite(entries()[0]); fixture.detectChanges(); expect(component.cards()[0].favorite).toBe(true);
-        component.progressionFilter.set('unfinished'); fixture.detectChanges(); expect(component.visible()).toHaveLength(1);
-        component.progressionFilter.set('reached'); fixture.detectChanges(); expect(component.visible()).toHaveLength(0);
-        component.progressionFilter.set('planned'); fixture.detectChanges(); expect(component.visible()).toHaveLength(1);
+        component.progressionFilter.set('unfinished'); fixture.detectChanges(); expect(component.filteredCards()).toHaveLength(1);
+        component.progressionFilter.set('reached'); fixture.detectChanges(); expect(component.filteredCards()).toHaveLength(0);
+        component.progressionFilter.set('planned'); fixture.detectChanges(); expect(component.filteredCards()).toHaveLength(1);
         expect(component.maxLevelCount()).toBe(0);
     });
     it('uses dedicated headshots and handles broken or non-square image sources', async () => {
@@ -273,26 +271,32 @@ describe('Character management', () => {
         Object.defineProperty(tall, 'naturalWidth', { value: 100 }); Object.defineProperty(tall, 'naturalHeight', { value: 300 });
         tall.dispatchEvent(new Event('load')); fixture.detectChanges(); expect(root.querySelector('.character-portrait img')).toBeNull();
     });
+    it('keeps missing levels out of the card and separates reached goals from absent goals', () => {
+        const entry = { ...structuredClone(character), characterCollection: { ...emptyCharacterCollection('vesna'), owned: true, current: {level: -1, experience: 0, skillLevels: []} } };
+        expect(characterCard(entry)).toMatchObject({ ownershipStatus: 'owned', goalStatus: 'none', level: globalThis.undefined });
+        const reached = characterCard({ ...entry, characterCollection: {
+            ...entry.characterCollection, current: {level: 40,experience:0,skillLevels:[]}, target: { level: 40 },
+        } });
+        expect(reached).toMatchObject({ goalStatus: 'completed', level: { current: 40, target: 40 } });
+    });
     it('preserves older display data while respecting intentionally empty canonical fields', () => {
         const older = { ...structuredClone(character), icon: '/assets/portrait.webp', characterInformation: { ...emptyPatchOverview(), damageType: 'Cryo' } };
         delete older.characterDefinition;
         const legacyCard = characterCard(older);
-        expect(legacyCard.attributeValues['damageType']).toEqual(['Cryo']);
-        expect(legacyCard.headshotUrl).toBe('/assets/portrait.webp');
+        expect(legacyCard.damageType).toBe('Cryo');
+        expect(legacyCard.art.headshot).toBe('/assets/portrait.webp');
         const currentCard = characterCard({ ...older, characterDefinition: { ...emptyCharacterDefinition(), damageType: '' } });
-        expect(currentCard.attributeValues['damageType']).toEqual([]);
+        expect(currentCard.damageType).toBe('');
     });
     it.each(['endfield', 'genshin', 'hsr', 'fgo'])('builds cards from the same registry and profile contracts for %s', async game => {
-        const rules: CharacterRules = { levelCap: 100, rarities: [4, 5], rarityLabels: { '5': 'SSR' }, weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [],
-            attributes: [{ id: 'classification', label: 'Classification', type: 'enum', options: ['Configured class'], displayOrder: 0, filterable: true, visibleInHeader: true }],
-            progressionProfiles: [{ id: 'profile', gameId: game, tracks: [{ id: 'level', label: 'Level', type: 'level', minValue: 1, maxValue: 80, displayOrder: 0 }] }] };
-        const entry = { ...structuredClone(character), game, characterDefinition: { ...character.characterDefinition!, progressionProfileId: 'profile', attributes: { classification: 'Configured class' } }, characterCollection: { ...emptyCharacterCollection(), level: 40, target: { level: 80, gear: {}, progression: {} } } };
+        const rules: CharacterRules = { levelCap: 80, rarities: [4, 5], rarityLabels: { '5': 'SSR' }, weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [] };
+        const entry = { ...structuredClone(character), game, characterDefinition: { ...character.characterDefinition!, damageType:'Ice',weaponType:'' }, characterCollection: { ...emptyCharacterCollection('vesna'), current: {level: 40, experience: 0, skillLevels: []}, target: { level: 80 } } };
         const card = characterCard(entry, rules);
-        expect(card.rarityLabel).toBe('SSR'); expect(card.attributes).toEqual([{ id: 'classification', label: 'Classification', value: 'Configured class' }]);
-        expect(card.maximumLevel).toBe(80); expect(card.progressionPercent).toBeCloseTo(39 / 79 * 100);
+        expect(card.rarityLabel).toBe('SSR'); expect(card.damageType).toBe('Ice');
+        expect(card.level?.maximum).toBe(80); expect(card.level?.percentage).toBeCloseTo(39 / 79 * 100);
         const { fixture, store, entries } = await setup(); fixture.componentRef.setInput('game', game); store.characterRules.set({ [game]: rules }); entries.set([entry]); fixture.detectChanges();
         expect(fixture.componentInstance.pageCards()[0].rarityLabel).toBe('SSR');
-        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, level: 80 } }))); fixture.detectChanges();
+        entries.update(values => values.map(entry => ({ ...entry, characterCollection: { ...entry.characterCollection!, current: {level: 80,experience:0,skillLevels:[]} } }))); fixture.detectChanges();
         expect(fixture.componentInstance.maxLevelCount()).toBe(1);
     });
     it('shows game rules for editors and opens the shared rules form', async () => {
@@ -309,7 +313,7 @@ describe('Character management', () => {
         [...dialog!.querySelectorAll<HTMLButtonElement>('nav button')].find(button => button.textContent === 'Progression')!.click();
         fixture.detectChanges();
         expect(dialog?.textContent).toContain('Equipment slots');
-        expect(dialog?.textContent).toContain('Progression tracks');
+        expect(dialog?.textContent).toContain('Enhancement rank');
         expect(fixture.componentInstance.rulesEditor?.levelCap).toBe(90);
     });
     it('keeps shared game rules controls hidden for players', async () => {
@@ -366,7 +370,7 @@ describe('Character management', () => {
         await fixture.componentInstance.saveCollection();
         expect(saveCharacterCollection).not.toHaveBeenCalled();
         const build = fixture.componentInstance.collection!;
-        build.ascensionRank = 1;
+        build.current.ascensionRankId = 'rank-1';
         expect(fixture.componentInstance.characterLevelCap()).toBe(90);
         expect(
             fixture.componentInstance.skillLevelCap(entries()[0].characterDefinition!.skills[0]),
@@ -374,7 +378,7 @@ describe('Character management', () => {
         await fixture.componentInstance.saveCollection();
         expect(saveCharacterCollection).toHaveBeenCalledWith(
             'vesna',
-            expect.objectContaining({ ascensionRank: 1, skillLevels: { strike: 2 } }),
+            expect.objectContaining({ current: expect.objectContaining({ascensionRankId:'rank-1',skillLevels:[{skillId:'strike',level:2}]}) as unknown }),
         );
     });
     it('opens shared information, guide links and a personal draft without requiring editor permission', async () => {
@@ -389,12 +393,12 @@ describe('Character management', () => {
             'https://example.com/vesna',
         );
         expect(root.textContent).not.toContain('Edit shared info');
-        fixture.componentInstance.collection!.level = 60;
-        expect(entries()[0].characterCollection?.level).toBe(50);
+        fixture.componentInstance.collection!.current.level = 60;
+        expect(entries()[0].characterCollection?.current.level).toBe(50);
         await fixture.componentInstance.saveCollection();
         expect(saveCharacterCollection).toHaveBeenCalledWith(
             'vesna',
-            expect.objectContaining({ owned: true, level: 60 }),
+            expect.objectContaining({ owned:true, current:expect.objectContaining({level:60}) as unknown }),
         );
         expect(entries()[0].characterDefinition?.skills[0].description).toBe('Shared skill');
     });
@@ -403,22 +407,16 @@ describe('Character management', () => {
         const component = fixture.componentInstance;
         component.details(entries()[0]);
         component.setTargetLevel(90);
-        component.collection!.notes = 'Farm on Monday';
-        component.addPersonalGuide();
-        component.collection!.personalGuides![0] = {
-            title: 'My guide',
-            url: 'https://example.com/personal',
-        };
-        expect(component.collection!.level).toBe(50);
+        component.collection!.notes = 'Farm on Monday https://example.com/personal';
+        expect(component.collection!.current.level).toBe(50);
         expect(component.hasUnsavedChanges()).toBe(true);
         await component.saveCollection();
         expect(saveCharacterCollection).toHaveBeenCalledWith(
             'vesna',
             expect.objectContaining({
-                level: 50,
+                current: expect.objectContaining({level:50}) as unknown,
                 target: (expect.objectContaining({ level: 90 }) as unknown),
-                notes: 'Farm on Monday',
-                personalGuides: [{ title: 'My guide', url: 'https://example.com/personal' }],
+                notes: 'Farm on Monday https://example.com/personal',
             }),
         );
         expect(component.hasUnsavedChanges()).toBe(false);
@@ -426,7 +424,8 @@ describe('Character management', () => {
         component.details(entries()[0]);
         fixture.detectChanges();
         expect(component.collection!.target!.level).toBe(90);
-        expect(root.querySelector('.planner-sidebar')?.textContent).toContain('My guide');
+        expect(component.collection!.notes).toContain('https://example.com/personal');
+        expect(root.querySelector('.planner-sidebar')?.textContent).not.toContain('https://example.com/personal');
         expect(root.querySelector('.planner-materials')?.textContent).toContain('Unavailable');
         expect(root.querySelector('.planner-skills')).toBeNull();
         expect(entries()[0].notes).toBe('Shared description');
@@ -436,10 +435,10 @@ describe('Character management', () => {
         const { fixture, entries, saveCharacterCollection } = await setup();
         const component = fixture.componentInstance;
         component.details(entries()[0]);
-        component.setTargetLevel(49);
+        component.setTargetLevel(1001);
         await component.saveCollection();
         expect(saveCharacterCollection).not.toHaveBeenCalled();
-        expect(component.error).toContain('Targets cannot be below');
+        expect(component.error).toContain('Check current');
         component.setTargetLevel(90);
         saveCharacterCollection.mockResolvedValueOnce(false);
         await component.saveCollection();
@@ -460,7 +459,7 @@ describe('Character management', () => {
         fixture.detectChanges();
         expect(saveCharacterCollection).toHaveBeenCalledWith(
             'vesna',
-            expect.objectContaining({ owned: false, gear: {} }),
+            expect.objectContaining({ owned: false, current: expect.objectContaining({level:1}) as unknown }),
         );
         expect(root.querySelector('.character-card')).toBeNull();
         fixture.componentInstance.tab.set('catalog');

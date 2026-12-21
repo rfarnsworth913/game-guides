@@ -62,7 +62,7 @@ export class ProgressService {
                 continue;
             }
             validateInventoryProgress(entry, state);
-            validateCharacterProgress(entry, state, gameRules.get(game), previous.state[key]);
+            validateCharacterProgress(entry, state, gameRules.get(game));
             validateStoryProgress(entry, state, previous.state[key]?.storyRowCompletion ?? {});
             changes[key] = state;
         }

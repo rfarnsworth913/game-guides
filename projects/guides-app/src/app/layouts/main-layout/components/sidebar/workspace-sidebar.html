@@ -18,7 +18,7 @@
             <a [routerLink]="sectionLink('dashboard')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="onNavigate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></svg>Overview</a>
             @for(group of workspaceGroups();track group.id;let first=$first) {
                 @if(!first) {<hr class="game-nav-divider"/>}
-                @for(feature of group.links;track feature.id) {<a [routerLink]="sectionLink(feature.id)" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="onNavigate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon"/></svg>{{feature.title}}</a>}
+                @for(feature of group.links;track feature.id) {<a [routerLink]="sectionLink(feature.id)" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="onNavigate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="feature.icon"/></svg>{{game.features[feature.id]?.alias || feature.title}}</a>}
                 @if(group.id==='other' && canManage()) {<button class="configuration-action" type="button" [attr.aria-label]="'Edit '+game.name+' overview'" (click)="manageGame.emit({action:'edit',id:game.gameId})">Game Configuration</button>}
             }
         </section>

@@ -25,7 +25,8 @@ const now = new Date("2026-12-10T12:00:00Z");
 describe("Star Rail achievement source", () => {
     it("reads its category and Name-based achievement tables, hidden flags, patch values and Stellar Jade rewards", () => {
         const [source] = parseHsrAchievementIndex(index); const parsed = parseHsrAchievementCategory(source, category);
-        expect(parsed.id).toMatch(/^hsr-category-/); expect(parsed.achievements).toHaveLength(2);
+        expect(parsed.id).toMatch(/^achievement-category-/); expect(parsed.achievements).toHaveLength(2);
+        expect(parsed.achievements[0].id).toMatch(/^achievement-[0-9a-f]{8}-/);
         expect(parsed.achievements[0]).toMatchObject({ hidden: true, version: "1.0", requirements: [], rewards: [{ name: "Stellar Jade", amount: 20, icon: STELLAR_JADE_ICON }] });
         expect(parsed.achievements[1]).toMatchObject({ hidden: false, version: "0" });
         expect(parsed.achievements[0].id).not.toBe(parsed.achievements[1].id);

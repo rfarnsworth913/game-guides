@@ -1,9 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {AddressInfo} from 'node:net';
-import type {Entry, PlayerState} from '@lib/types/workspace.type';
+import type {
+    Entry,
+    PlayerState,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import type {InventoryConfig, CraftRequest} from '@lib/types/inventory.type';
-import type {CharacterRules} from '@lib/types/character.type';
 import {validInventoryConfig} from '@common/inventory/inventory-config';
 import {craftInventory,craftableBatches} from '@common/inventory/inventory-crafting';
 import {inventoryItems,requirementStatus} from '@common/inventory/inventory-requirements';
@@ -50,16 +53,15 @@ await test('chained crafting uses all costs and requires an explicit choice for 
     assert.equal(validInventoryConfig(cyclic),false);
     const categories=structuredClone(config);categories.categories[0].parentCategoryId='materials';assert.equal(validInventoryConfig(categories),false);
 });
-await test('requirements share profile progression calculations, aggregate equipment once, and do not count unused materials as sufficient', () => {
+await test('requirements share character progression calculations, aggregate equipment once, and do not count unused materials as sufficient', () => {
     const material=item('low',9);
-    const definition={...emptyCharacterDefinition(),progressionProfileId:'standard'};
-    const profile={...rules,progressionProfiles:[{id:'standard',gameId:'genshin',tracks:[{id:'level',label:'Level',type:'level' as const,minValue:1,maxValue:2,displayOrder:0,upgradeCosts:[{fromValue:1,toValue:2,materials:[{itemId:'low',quantity:4}]}]}]}]};
-    const character:Entry={...item('hero',0),kind:'characters',characterDefinition:definition,characterCollection:{...emptyCharacterCollection(),owned:true,target:{level:2,gear:{},progression:{}}}};
+    const definition={...emptyCharacterDefinition(),recipes:[{kind:'level' as const,from:1,to:2,materials:[{item:'low',amount:4}]}]};
+    const character:Entry={...item('hero',0),kind:'characters',characterDefinition:definition,characterCollection:{...emptyCharacterCollection('hero'),owned:true,target:{level:2}}};
     const equipment:Entry={...item('weapon',1),equipmentDefinition:{typeId:'sword',progressionTracks:[{id:'level',label:'Level',type:'level',minValue:1,maxValue:2,displayOrder:0,upgradeCosts:[{fromValue:1,toValue:2,materials:[{itemId:'low',quantity:3}]}]}]},equipmentInstances:[{id:'copy',current:{level:1,gear:{},progression:{}},target:{level:2,gear:{},progression:{}}}]};
     const entries=[material,character,equipment];
-    assert.equal(inventoryItems(entries,'genshin',profile)[0].required,7);
-    character.characterCollection!.gear={weapon:['copy']};
-    assert.equal(inventoryItems(entries,'genshin',profile)[0].required,7);
+    assert.equal(inventoryItems(entries,'genshin',rules)[0].required,7);
+    character.characterCollection!.current.equipment={weapon:['copy']};
+    assert.equal(inventoryItems(entries,'genshin',rules)[0].required,7);
     assert.equal(requirementStatus(100,0),'not-required');assert.equal(requirementStatus(0,4),'missing');assert.equal(requirementStatus(2,4),'partial');assert.equal(requirementStatus(4,4),'sufficient');
 });
 await test('craft API authenticates, validates unlocks and stock, rejects stale revisions and atomically isolates account changes', async () => {

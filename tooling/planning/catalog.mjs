@@ -40,7 +40,7 @@ Inventory every shared type and declaration export | The type checklist lists ev
 Split shared definitions from personal instances | Character, equipment, inventory, team, plan and event contracts identify public shared fields versus account-owned values and prohibit mixed-owner persistence.
 Name canonical material and inventory contracts | Stable material definitions, quantities, currencies, categories and recipes have explicit types; legacy Entry projections are documented as adapters.
 Name weapon and equipment definition and instance contracts | Shared weapon/equipment types reuse existing EquipmentDefinition and owned-copy identities while allowing game-specific progression rules.
-Normalize character definition and collection contracts | Shared identity, attributes, artwork and skills are distinct from ownership, current/target progression and equipment assignments.
+Normalize character definition and collection contracts | Shared identity, attributes, artwork and skills are distinct from ownership, current/target progression and equipment assignments. Round-trip incomplete imports through unrelated saves. Preserve source metadata, artwork, role IDs and review flags when rarity is unknown.
 Normalize event definition and occurrence contracts | Separate broad type, configurable subtype, recurrence, availability and retention. Distinguish shared definitions, cycles, reset clocks and personal assignments. Canonical Event migration is implemented. Review remaining classification mappings and guest-progress recovery without reintroducing flat event adapters. Reuse canonical content groups and rows.
 Normalize quest group route and completion contracts | Row, header and route IDs, requirements, progression roles and optional completion fields retain existing saved identifiers.
 Normalize team plan farming and dashboard contracts | Each model explicitly distinguishes editable data, account goals and derived projections; computed shortages/progress are not new authoritative quantities.
@@ -69,7 +69,7 @@ Centralize parser configuration and capability schemas | Every configuration fil
 Separate browser acquisition from extraction | Saved source documents can be parsed without network access and extraction functions return structured outcomes.
 Separate normalization reconciliation and persistence | Adapters emit canonical candidates; reconciliation produces a reviewable change set before import applies it.
 Unify version and release-date extraction | Configured adapters preserve source meaning, region and precision; absence is reported instead of substituting another version kind silently.
-Make recurring generation deterministic | A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
+Make recurring generation deterministic | A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences. Verify one Endfield Daily Activities and Weekly Routine per reset. Check the FGO weekly mission link. Confirm four weekly tasks and alternating Expansion Drills and Extreme Peak resets for Girls Frontline 2.
 Protect catalog and personal data during imports | Parser writes cannot modify personal progress, manually owned fields or unrelated shared features; recurring retention is explicitly bounded.
 Make partial source coverage visible | Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
 Retire legacy parser code only after parity evidence | Each legacy file has a mapped replacement, fixture parity or explicit retirement reason; remove unused dependencies only after reference checks.
@@ -79,12 +79,12 @@ GATE review every parser file and script | All assigned parser/config/Docker/tes
 section('application','AR-EVT','05 - Events Management',60,
     ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
 Map event definitions occurrences and story references | A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
-Centralize date precision and server-day semantics | Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates. Document current 23:59 date-only display behavior. Test DST, server offsets and inclusive boundaries. Renaming EventSchedule must preserve serialized metadata.
+Centralize date precision and server-day semantics | Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates. Document current 23:59 date-only display behavior. Test DST, server offsets and inclusive boundaries. Renaming EventSchedule must preserve serialized metadata. Test biweekly anchors, reset boundaries and schedule audits against parser output.
 Unify event classification and source normalization | Choose one canonical enum authority for stable classifications. Map per-game and per-source labels without guessing unknown subtypes. Keep recurrence and deletion policy independent. Preserve ZZZ aliases and distinct event occurrences.
-Make balanced scheduling a shared pure service | Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
+Make balanced scheduling a shared pure service | Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics. Check seven-day lead times against short windows, daily limits and manual assignments.
 Stabilize completion updates and conflict recovery | Checking one item preserves other rows, schedule assignments and component identity; concurrent account writes recover without retry loops.
 Normalize filter and calendar preference persistence | Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
-Separate event view models from account write models | Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
+Separate event view models from account write models | Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state. Verify game artwork fallbacks, subtype icons, countdown alignment and display toggles in both themes.
 Harden event reconciliation migrations | Completed event migration commands are retired. Preserve backups, canonical IDs and read-only guest-progress aliases. Test current-cycle rollover and retain non-repeating definitions; do not recreate pruning of one-time events.
 Consolidate event tests and browser scenarios | Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
 GATE review every events-management file | All assigned shared/backend/frontend event files have owners and evidence; current regression suites and calendar browser checks pass.
@@ -106,10 +106,10 @@ GATE review every game-management consumer | Assigned game registry, navigation,
 
 section('application','AR-ST1','07 - Story Guides: content and progression',75,
     ['projects/common/quests','projects/lib/types/story-content.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/world-quest.type.ts','projects/middleware/src/modules/documents/stories'],['AR-GAM-010'],`
-Map canonical content and story placement identities | Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
+Map canonical content and story placement identities | Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links. Validate parentRowId within one group. Reject missing parents, nested grandchildren and grids below child quests.
 Consolidate template-to-domain adapters | Main, character, world, patch, lore, event, endgame and divider templates project shared contracts without duplicating editable records.
-Centralize completion totals and eligibility | Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
-Make requirements lookup use canonical references | Main quest/group headers and individual quests are searchable by title; unresolved IDs preserve readable fallback text.
+Centralize completion totals and eligibility | Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting. Count child quests once. Test grid inclusion settings, route assignment and preserved completion after parent removal.
+Make requirements lookup use canonical references | Main quest/group headers and individual quests are searchable by title; unresolved IDs preserve readable fallback text. Review chainRequirements and older quest references. Suppress duplicate prerequisites while retaining unique links and notes.
 Specify branching route rules and reversibility | Header/route metadata, any/all rules, optional objectives and disabling tracking preserve saved history and traditional defaults.
 Isolate template conversion and preserved-content logic | Switching and undoing templates preserve incompatible fields deliberately; explicit removals stay removed after repeated save/reload.
 Unify character and event reference editing | Editing a referenced shared record updates the canonical definition while placement order and account completion remain independent.
@@ -120,14 +120,14 @@ GATE close story contract and progression migration | Every assigned shared stor
 
 section('application','AR-ST2','08 - Story Guides: editor, templates and navigation',76,
     ['projects/guides-app/src/app/features/gacha/story-guide','projects/common/dashboard/story-progress.ts','docs/story-navigation.md'],['AR-ST1-010'],`
-Split the oversized story editor by responsibility | Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
-Share content row and header presentation consistently | Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
-Keep shared selector configuration centralized | Image and dropdown presets replace local variants; pending uploads survive panel switches and failed saves.
+Split the oversized story editor by responsibility | Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary. Test isolated requirement drafts, linked descriptions, keyboard ordering and cancellation. Block parent saves during unfinished edits.
+Share content row and header presentation consistently | Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules. Check the shared quest editor, child quest controls and Checklist Grid menu. Verify parent moves keep children together and deletion retains independent rows.
+Keep shared selector configuration centralized | Image and dropdown presets replace local variants; pending uploads survive panel switches and failed saves. Verify embedded banner legends, group icon previews, sidebar defaults and reference URL actions.
 Make navigation reflect page order and hash links | Top-level patch/main quests and ordered secondary content support right-click/new-window links and no empty expand controls.
 Stabilize scroll position and active-section detection | Viewport-based highlighting and drag/drop centering coexist with collapsed navigation and the compact header.
 Preserve DOM identity during completion saves | Stable keys and targeted state updates prevent unrelated header/row flicker across templates and routes.
 Consolidate story search and completion filters | Current-game search, incomplete-only rules, suggestions and keyboard handling preserve the same eligibility model.
-Audit light dark and responsive template styling | Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
+Audit light dark and responsive template styling | Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens. Review Group Settings switches, expandable requirement rows and nested editors at mobile widths.
 Replace brittle browser selectors with behavior contracts | E2E scenarios use accessible names or stable test hooks; visual assertions target meaningful layout behavior.
 GATE review every story UI and associated style file | All assigned template/component/spec/style files pass legacy-save, keyboard, mobile, cancellation and completion regression scenarios.
 `);
@@ -217,7 +217,7 @@ GATE import shared equipment only | Imports preserve every personal EquipmentIns
 `);
 
 section('parsers','DP-CHR','05 - Character data parsing',110,
-    ['projects/data-parser/src/sync','projects/lib/types/character.type.ts','projects/lib/types/character-extension.type.ts','projects/common/characters'],['DP-EQP-010'],`
+    ['projects/data-parser/src/sync','projects/lib/types/character.type.ts','projects/lib/types/character-progress.type.ts','projects/lib/types/workspace.type.ts','projects/common/characters'],['DP-EQP-010'],`
 Map shared character IDs to existing story references | An alias/identity report resolves current story/catalog characters before new source candidates are admitted.
 Extract character name rarity and classification | Weapon/damage types, roles and affiliations use configured game-rule vocabularies with unresolved-value diagnostics.
 Extract character release version and date precision | Introduced patch, actual date and unknown dates remain separate and retain region/source meaning.
@@ -246,7 +246,7 @@ GATE validate two-month recurrence and dynamic coverage | A fixed-clock expectat
 
 section('parsers','DP-DEL','07 - Content deltas and safe publication',130,
     ['projects/data-parser/src/sync','projects/data-parser/sources','projects/data-parser/src/services/data-service.ts','projects/lib/types/content-review.type.ts','projects/lib/types/collectibles.type.ts','projects/lib/constants/story-video-sources.constants.ts','projects/lib/constants/story-video-exclusions.constants.ts','projects/lib/constants/story-page-sources.constants.ts','projects/common/quests','projects/middleware/src/modules/content-review','projects/guides-app/src/app/features/global/content-review','projects/middleware/src/modules/documents','projects/middleware/scripts/migrations'],['DP-EVD-010'],`
-Define content snapshot and delta identity | Inventory the existing discovery registry, managed source registries and review collections. Separate captures, comparisons and approved deltas. Record source scope, extraction version and identity rules without personal data. Historical scan counts are dated evidence.
+Define content snapshot and delta identity | Inventory the existing discovery registry, managed source registries and review collections. Separate captures, comparisons and approved deltas. Record source scope, extraction version and identity rules without personal data. Historical scan counts are dated evidence. Verify excluded Administrative District links stay out of the review queue after rescans.
 Generate field-level additions updates and unchanged sets | Build true field-level deltas beyond the existing missing-URL comparisons. Preserve wiki zone fragments and distinct Findings fragments where configured. Compare Game8 mission and chapter URLs without profile/navigation links. Do not infer cross-wiki equivalence from titles.
 Represent missing source records as retirement candidates | Never clear catalog content because a source is absent, blocked or partially paginated. Keep YouTube Videos-only exclusions and ignored-video decisions. Scan patch-gated collectibles only after confirmed releases. Retain unmapped and unlinked evidence for review.
 Provide a review and apply workflow | Extend the existing editor-only global Content Review screen. Add explicit game assignment, ignore, restore and approve actions. Persist decisions across weekly rescans. Require checksum and base-revision validation before imports. A source promotion is not a catalog import.

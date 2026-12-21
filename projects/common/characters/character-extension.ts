@@ -1,4 +1,5 @@
-import type { CharacterAttributeDefinition, CharacterProgressionProfile, CharacterResource, CharacterAbility, ProgressionTrackDefinition, CharacterExtension } from '@lib/types/character-extension.type';
+import type { ProgressionTrackDefinition } from '@lib/types/progression-control.type';
+import type { CharacterResource, WorkspaceCharacterDefinition } from '@lib/types/workspace.type';
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const only = (value: Record<string, unknown>, fields: string[]) => Object.keys(value).every(key => fields.includes(key));
@@ -17,13 +18,6 @@ const unique = <T extends { id: string }>(values: T[]) => new Set(values.map(val
 export function characterHeadshotUrl(value: string): string | null {
     return url(value) || /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value) || /^\/api\/games\/[a-z][a-z0-9-]*\/images\/[a-z0-9][a-z0-9-]*\.(?:png|jpg|webp|gif)$/.test(value) ? value : null;
 }
-export function validCharacterAttributes(value: unknown): value is CharacterAttributeDefinition[] {
-    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'label', 'type', 'options', 'displayOrder', 'filterable', 'visibleInHeader', 'searchable', 'visibleInDetails', 'required']) &&
-        key(item['id']) && label(item['label']) && ['string', 'number', 'boolean', 'enum', 'multi-select'].includes(String(item['type'])) &&
-        ['searchable', 'visibleInDetails', 'required'].every(field => optional(item[field], value => typeof value === 'boolean')) &&
-        number(item['displayOrder']) && typeof item['filterable'] === 'boolean' && typeof item['visibleInHeader'] === 'boolean' &&
-        optional(item['options'], strings) && (!['enum', 'multi-select'].includes(String(item['type'])) || (Array.isArray(item['options']) && item['options'].length > 0))) && unique(value as CharacterAttributeDefinition[]);
-}
 export function validCharacterResources(value: unknown): value is CharacterResource[] {
     return Array.isArray(value) && value.length <= 200 && value.every(item => record(item) && only(item, ['id', 'category', 'title', 'sourceType', 'url', 'contentId', 'description', 'creator', 'language', 'tags', 'isOfficial', 'sortOrder']) &&
         key(item['id']) && label(item['category']) && label(item['title']) &&
@@ -31,11 +25,11 @@ export function validCharacterResources(value: unknown): value is CharacterResou
         optional(item['description'], text) && optional(item['creator'], label) && optional(item['language'], label) && optional(item['tags'], strings) &&
         optional(item['isOfficial'], value => typeof value === 'boolean') && optional(item['sortOrder'], number)) && unique(value as CharacterResource[]);
 }
-export function validCharacterAbilities(value: unknown): value is CharacterAbility[] {
-    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'name', 'category', 'description', 'icon', 'sourceUrl', 'progressionTrackId', 'unlockRequirements']) &&
+export function validCharacterAbilities(value: unknown): value is NonNullable<WorkspaceCharacterDefinition['abilities']> {
+    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'name', 'category', 'description', 'icon', 'sourceUrl', 'unlockRequirements']) &&
         key(item['id']) && label(item['name']) && label(item['category']) && optional(item['description'], text) && optional(item['sourceUrl'], url) &&
-        optional(item['icon'], value => url(value) || (text(value, 2000) && /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value))) && optional(item['progressionTrackId'], key) &&
-        optional(item['unlockRequirements'], strings)) && unique(value as CharacterAbility[]);
+        optional(item['icon'], value => url(value) || (text(value, 2000) && /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value))) &&
+        optional(item['unlockRequirements'], strings)) && unique(value as NonNullable<WorkspaceCharacterDefinition['abilities']>);
 }
 export const trackMinimum = (track: ProgressionTrackDefinition) => track.type === 'unlock' ? 0 : track.minValue ?? track.levels?.[0] ?? 0;
 export const trackMaximum = (track: ProgressionTrackDefinition) => track.type === 'unlock' ? 1 : track.maxValue ?? track.levels?.at(-1) ?? 0;
@@ -73,14 +67,10 @@ export function validProgressionGraph(tracks: ProgressionTrackDefinition[]): boo
     };
     return tracks.every(visit);
 }
-export function validProgressionProfiles(value: unknown): value is CharacterProgressionProfile[] {
-    return Array.isArray(value) && value.length <= 50 && value.every(profile => record(profile) && only(profile, ['id', 'gameId', 'tracks']) && key(profile['id']) &&
-        typeof profile['gameId'] === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(profile['gameId']) && validProgressionTracks(profile['tracks']) && validProgressionGraph(profile['tracks'])) && unique(value as CharacterProgressionProfile[]);
-}
-export function validCharacterExtension(value: Record<string, unknown>): value is Record<string, unknown> & CharacterExtension {
+export function validCharacterExtension(value: Record<string, unknown>): boolean {
     return optional(value['headshot'], value => text(value, 2000) && !!characterHeadshotUrl(value)) &&
         optional(value['banner'], value => text(value, 2000) && !!characterHeadshotUrl(value)) && optional(value['alternateNames'], strings) &&
-        optional(value['schemaVersion'], value => value === 2) && optional(value['progressionProfileId'], key) &&
-        optional(value['attributes'], value => record(value) && Object.keys(value).length <= 100 && Object.entries(value).every(([id, value]) => key(id) && (typeof value === 'boolean' || text(value, 160) || number(value) || strings(value)))) &&
-        optional(value['resources'], validCharacterResources) && optional(value['abilities'], validCharacterAbilities) && optional(value['progressionOverrides'], validProgressionTracks);
+        optional(value['schemaVersion'], value => value === 2) &&
+        optional(value['playable'], value => typeof value === 'boolean') &&
+        optional(value['resources'], validCharacterResources) && optional(value['abilities'], validCharacterAbilities);
 }

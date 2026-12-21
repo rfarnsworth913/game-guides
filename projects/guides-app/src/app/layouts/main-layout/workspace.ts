@@ -1,3 +1,4 @@
+import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { eventCollectionIssues } from '@common/events/event-catalog-validation';
 import { eventScheduleIssues } from '@common/events/event-schedule-validation';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
@@ -33,7 +34,7 @@ import { BackToTop } from "../../shared/components/back-to-top/back-to-top";
 import { DialogFocusDirective } from "../../shared/directives/dialog-focus/dialog-focus";
 import { WorkspaceSidebar } from './components/sidebar/workspace-sidebar';
 import { GameManager, type GameManagementRequest } from './components/game-manager/game-manager';
-import { canAccessGame, canAccessFeature } from '@common/workspace/game-overview';
+import { canAccessGame, canAccessFeature, featureAlias } from '@common/workspace/game-overview';
 import { GameLibraryPage } from '../../features/global/game-library/pages/game-library';
 
 @Component({providers: [ImageUploadScope],
@@ -73,7 +74,7 @@ export class Workspace {
     readonly title = computed(() =>
         this.page() === 'library' ? 'Game Library' : this.page() === 'events' && !this.context() ? 'Events Calendar' : this.page() === 'dashboard' && this.context()
             ? 'Overview'
-            : this.nav.find((n) => n.id === this.page())?.label ?? 'Settings',
+            : featureAlias(this.context(), this.page()) ?? this.nav.find((n) => n.id === this.page())?.label ?? 'Settings',
     );
     readonly context = computed(() => this.games().find((g) => g.gameId === this.params()?.get('game')));
     readonly pageAccessible = computed(() => !this.params()?.get('game') || canAccessFeature(this.context(), this.page(), this.store.canEdit()));
@@ -152,7 +153,7 @@ export class Workspace {
         this.editor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(catalogTypes[kind as Kind]),
                   kind: kind as Kind,
                   game: this.context()?.gameId ?? 'genshin',
                   name: '',

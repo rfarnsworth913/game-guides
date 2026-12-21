@@ -1,3 +1,4 @@
+import { checkDestination } from "./source-health";
 import { createHash, randomInt } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -59,6 +60,7 @@ export class BrowserSource {
             response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: this.timeout });
             // Wait even for an initial error response: the page can subsequently navigate.
             await this.pause(10_000);
+            checkDestination(url, page.url());
             if (!response?.ok()) {
                 const title = await page.title();
                 const body = (await page.locator("body").innerText({timeout: this.timeout}).catch(() => "")).replace(/\s+/g, " ").slice(0, 400);
@@ -98,6 +100,10 @@ export class BrowserSource {
                         if (id && !excludedYouTubeFormat(link.url, url.replace(/\/(videos|shorts)$/, "")) && (link.title || link.text).trim()) { listingLinks.set(id, link); }
                     }
                     console.log(`YouTube ${listing.mode}: ${target.pathname}, ${listingLinks.size} video IDs collected (page ${iteration + 1}).`);
+                    if (listing.baselineOnly && listingLinks.size) {
+                        youtubeListing = { mode: listing.mode, reachedEnd: false, stoppedAtKnown: false };
+                        break;
+                    }
                     const stoppedAtKnown = listing.mode === "incremental" && current.links.some(link => known.has(youtubeVideoId(link.url) ?? ""));
                     if (stoppedAtKnown) { youtubeListing = { mode: listing.mode, reachedEnd: false, stoppedAtKnown: true }; break; }
                     if (iteration > 0 && listingLinks.size === before && !current.continuation) {
@@ -198,6 +204,7 @@ export class BrowserSource {
                 }));
                 return { url: location.href, title: document.title, text: (root as HTMLElement).innerText, links: links(root), tables, sections, infobox };
             });
+            checkDestination(url, data.url);
             Object.assign(data, await page.evaluate(extractInfobox));
             if (youtubeListing) {
                 Object.assign(data, { youtubeListing, links: [...listingLinks.values()] });

@@ -1,6 +1,9 @@
 import { EventAvailability, EventType } from "@lib/enums/event-types.enum";
 import type { EventClassification } from "@lib/types/events.type";
 import { sourceEvent } from "./event-source";
+import { conveneSubtype } from './wuwa-event-types';
+import { zzzSourceSubtype } from './zzz-event-types';
+import { nteSubtype } from '@common/events/nte-classification';
 import { excludedReviewedEvent } from '@common/events/event-classification';
 import type { Event, Version } from "@lib/types";
 import type { Link, SkippedRow, SourcePage } from "./types";
@@ -131,9 +134,42 @@ export function extractGf2Banners(page: SourcePage, now: Date, game = "gf2"): Ev
     return result;
 }
 /** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
-export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = ""): EventExtraction {
+/** Star Rail lists broad channels alongside more specific modes. */
+export function starRailSourceSubtype(source: string, label: string): string | undefined {
+    const types = label.trim().replace(/\s+/g, ' ').toLowerCase().split(/,\s*/);
+    if (source === 'Banners') {
+        switch (types[0]) {
+            case 'character event': return 'Character Warp';
+            case 'light cone event': return 'Light Cone Warp';
+            case 'character collaboration': return 'Character Collaboration Warp';
+            case 'light cone collaboration': return 'Light Cone Collaboration Warp';
+            default: return globalThis.undefined;
+        }
+    }
+    if (source !== 'Events') { return globalThis.undefined; }
+    if (types.includes('nameless honor')) { return 'Battle Pass'; }
+    return ['Login', 'Divergent Universe', 'Simulated Universe', 'Currency Wars', 'Cyclical Extrapolation', 'Collaboration', 'Web']
+        .find(type => types.includes(type.toLowerCase()));
+}
+
+/** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
+export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = "",
+    missingPeriod?: (url: string) => [string, string | null] | undefined): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
     const today = now.toISOString().slice(0, 10);
+    // Game8 publishes a reset boundary, while the calendar stores the last playable day.
+    if (game === 'wuwa' && source === 'Tower of Adversity') {
+        const cycle = page.text.match(/Hazard Zone of Tower of Adversity will reset on\s+([A-Za-z]+\s+\d{1,2},\s+20\d{2}),\s+running for a total of\s+(\d{1,3})\s+days\b/i);
+        const reset = cycle && datesIn(cycle[1], now.getUTCFullYear())[0];
+        if (cycle && reset && Number(cycle[2]) > 0) {
+            const beforeReset = (days: number) => new Date(Date.parse(reset) - days * 86400000).toISOString().slice(0, 10);
+            result.recognizedTables++;
+            if (reset > today) {
+                result.events.push(sourceEvent(game, source, page.url, beforeReset(Number(cycle[2])), beforeReset(1), classify('', source)));
+            }
+            return result;
+        }
+    }
     const recognized = /\b(?:dates?|duration|period|window|schedule|starts?|ends?|starting|ending)\b/i;
     // Historical version windows can encompass several rotations. Prefer the published current cycle.
     const hasCurrentCycle = classify('', source).type === EventType.EndGame && page.tables.some(table =>
@@ -145,10 +181,15 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
         if ((/^versions?(?: history)?$/i).test(table.heading.trim())) {continue;}
         if ((/\bpermanent\b/i).test(table.heading)) {continue;}
         if (hasCurrentCycle && (/\bhistory\b/i).test(table.heading)) {continue;}
-        if (table.headers.some(header => (/^version$/i).test(header.trim()))) { continue; }
+        const versionIndex = table.headers.findIndex(header => /^version$/i.test(header.trim()));
+        const eventSchedule = source === 'Events' && table.headers.some(header => /^event(?: name)?$/i.test(header.trim()))
+            && table.headers.some(header => /^(duration|period|start date)$/i.test(header.trim()));
+        if (versionIndex >= 0 && !eventSchedule) { continue; }
         const dateIndexes = table.headers.flatMap((header, index) => recognized.test(header) ? [index] : []);
         if (!dateIndexes.length && !table.periods?.some(period => datesIn(period, now.getUTCFullYear()).length)) { continue; }
         result.recognizedTables++;
+        const typeIndex = game === 'hsr' || game === 'zzz' || (game === 'wuwa' && source === 'Banners')
+            ? table.headers.findIndex(header => /^type(?:\(s\)|s)?$/i.test(header.trim())) : -1;
         const serverIndex = table.headers.findIndex(header => (/server|region/i).test(header));
         const titleIndex = table.headers.findIndex(header => (/^(?:event|name|title|banner|warp|wish|board|program|convene)/i).test(header.trim()));
         for (const [rowIndex, row] of table.rows.entries()) {
@@ -158,25 +199,56 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             let title = classify("", source).type === EventType.EndGame ? source : (link?.text || cell?.text || "").trim();
             // Broken wiki thumbnails can contribute a literal File: caption before
             // the real event title, even when the cell has no usable article link.
+            if (game === 'wuwa' && !link && /^File:/i.test(title)) { continue; }
             title = title.replace(/^File:[\s\S]*?\.(?:png|webp|jpe?g|gif|svg)\s*/i, '').trim();
             // Wiki rotation links sometimes expose their /YYYY-MM-DD suffix as
             // visible text. The dates already identify the occurrence separately.
             const rotation = link?.url.match(/\/(20\d{2}-\d{2}-\d{2})(?:[?#]|$)/)?.[1];
             if (rotation && title.endsWith(' ' + rotation)) {title = title.slice(0, -rotation.length).trim();}
             if (!title) { continue; }
+            if (game === 'endfield' && /^Combat Drills$/i.test(title)) {
+                const operator = cell?.text.match(/^Combat Drills(?:\s+for\s+|\s*[:–—-]\s*)([^\n]+)$/i)?.[1]?.trim();
+                if (!operator) {
+                    (result.skipped ??= []).push({title, period: '', reason: 'Combat Drills operator missing'});
+                    continue;
+                }
+                title = `Combat Drills: ${operator}`;
+            }
             if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
             const dates = datesIn(period, now.getUTCFullYear());
-            if (dates.length < 2 || dates[1] < dates[0]) {
+            const tbaEnd = dates.length === 1 && /[-\u2013\u2014]\s*TBA$/i.test(period.trim());
+            const pending = /^TBA(?:\s*[-\u2013\u2014]\s*TBA)?$/i.test(period.trim()) ||
+                (/\bupcoming\b/i.test(table.heading) && !period.replace(/[-\u2013\u2014\s]/g, ''));
+            if (pending || (tbaEnd && dates[0] > today)) {
+                (result.skipped ??= []).push({title, period, reason: "Schedule not announced"});
+                continue;
+            }
+            let [start, end] = dates as (string | null)[];
+            if (tbaEnd) {
+                end = new Date(now.getTime() + 7 * 86_400_000).toISOString().slice(0, 10);
+            } else if (game === 'endfield' && link && (!start || !end || end < start)) {
+                [start, end] = missingPeriod?.(link.url) ?? dates;
+            }
+            if (!start || end === globalThis.undefined || (end !== null && end < start)) {
                 result.undated++;
                 (result.skipped ??= []).push({title, period, reason: "Missing or invalid start/end dates"});
                 continue;
             }
-            if (dates[1] < today) { continue; }
+            if (end && end < today) { continue; }
             const banners = (/banners/i).test(source) ? (cell?.links.filter(item => articleLink([item])) ?? []) : [];
             for (const entry of banners.length ? banners : [{text: title, url: link?.url ?? page.url}]) {
-                result.events.push(sourceEvent(game, entry.text, entry.url, dates[0], dates[1], classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source)));
+                const classification = classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source);
+                const kind = row[typeIndex]?.text ?? '';
+                const subType = game === 'zzz' ? zzzSourceSubtype(kind) :
+                    game === 'wuwa' ? conveneSubtype(kind) : typeIndex >= 0 ? starRailSourceSubtype(source, kind) : globalThis.undefined;
+                const event = sourceEvent(game, entry.text, entry.url, start, end, subType ? {...classification, subType} : classification);
+                if (tbaEnd) {event.schedule.estimatedEndDate = true;}
+                if (end === null) {event.classification.availability = EventAvailability.Permanent;}
+                const version = row[versionIndex]?.text.trim();
+                if (version && /^\d+(?:\.\d+)*$/.test(version)) {event.version = version;}
+                result.events.push(event);
             }
         }
     }
@@ -192,10 +264,13 @@ export function extractNoticeEvents (text: string, url: string, published: Date,
     let undated = 0;
     let recognized = 0;
     const skipped: Array<SkippedRow> = [];
-    const blocks = text.split(/(?=^[●■]|^#{1,4}\s)/m);
+    const blocks = game === 'nte'
+        ? text.split(/(?=^[ \t]*(?:[●■]|#{1,4}\s|\d+[.)]\s+))/m)
+        : text.split(/(?=^[●■]|^#{1,4}\s)/m);
     for (const block of blocks) {
         const lines = block.split("\n").map(line => line.trim()).filter(Boolean);
-        const title = lines[0]?.replace(/^[●■#\s]+/, "").trim();
+        const heading = lines[0]?.replace(/^[●■#\s]+/, "").trim();
+        const title = game === 'nte' ? heading?.replace(/^\d+[.)]\s+/, '') : heading;
         const durationIndex = lines.findIndex(line => (/(?:duration|availability|period|event time|submission)\s*[:：]|^(?:\[|▌)?\s*(?:event duration|available)\s*\]?$/i).test(line));
         const duration = durationIndex >= 0 ? `${lines[durationIndex]} ${lines[durationIndex + 1] ?? ""}` : "";
         if (!title || !duration) { continue; }
@@ -207,7 +282,15 @@ export function extractNoticeEvents (text: string, url: string, published: Date,
             undated++; skipped.push({title, period: duration, reason: "Missing or invalid start/end dates"}); continue;
         }
         if (dates[1] < now.toISOString().slice(0, 10)) { continue; }
-        events.push(sourceEvent(game, title, url, dates[0], dates[1], classify(title, "Events")));
+        const classification = classify(title, "Events");
+        if (game === 'nte') {
+            const details = lines.find(line => /^Details\s*[:：]/i.test(line)) ?? '';
+            const subType = nteSubtype(title, details);
+            if (subType) { classification.subType = subType; }
+        }
+        const name = game === 'nte' && classification.subType === 'Mystery Box'
+            ? title.match(/^New Mystery Box Event\s+["“](.+)["”]$/i)?.[1] ?? title : title;
+        events.push(sourceEvent(game, name, url, dates[0], dates[1], classification));
     }
     return { events, undated, recognizedTables: recognized, skipped };
 }

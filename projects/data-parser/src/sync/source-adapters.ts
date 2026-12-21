@@ -1,4 +1,9 @@
+import { readSilverPalace } from './silver-palace';
 import type { DataSource, Version } from '@lib/types';
+import { completePastEvent, missingEventDates } from './endfield-event-details';
+import { mapGenshinWishes } from './genshin-event-types';
+import { mapStoredConvenes } from './wuwa-event-types';
+import type { Event } from '@lib/types/events.type';
 import type { GameProfile, SourcePage } from './types';
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion, type EventExtraction } from './extract';
 
@@ -13,7 +18,7 @@ const object = (value: unknown): Record<string, unknown> => {
 const string = (value: unknown): string => typeof value === 'string' ? value : '';
 
 /** Source-specific extraction; scheduling, persistence and run outcomes belong to GameSync. */
-export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies): Promise<{version: Version | null; events: EventExtraction | null; versionPage?: SourcePage}> {
+export async function readSource(profile: GameProfile, source: DataSource, now: Date, dependencies: SourceDependencies, stored: readonly Event[] = [], calendar?: SourcePage): Promise<{version: Version | null; events: EventExtraction | null; versionPage?: SourcePage; eventPage?: SourcePage}> {
     let version: Version | null = null;
     let events: EventExtraction | null = null;
     if (new URL(source.url).hostname === "itunes.apple.com") {
@@ -61,11 +66,46 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
         }
         events = { events: parsed.flatMap(item => item.events), undated: parsed.reduce((sum, item) => sum + item.undated, 0), recognizedTables: parsed.reduce((sum, item) => sum + item.recognizedTables, 0), skipped: parsed.flatMap(item => item.skipped ?? []) };
     } else {
-        const page = await dependencies.read(source.url.replace("{year}", String(now.getUTCFullYear())));
+        const page = await dependencies.read(source.url);
+        if (profile.id === 'silver-palace') { return readSilverPalace(source.id, page, now, calendar); }
         if (source.id === "Version") { version = extractVersion(page, now); return { version, events, versionPage: page }; }
+        else if (profile.id === 'genshin' && source.id === 'Banners') {
+            const tables = page.tables.filter(table => !/^Past\b/i.test(table.heading));
+            events = extractEvents({...page, tables}, source.id, now, 'EN', profile.id);
+            events.events = mapGenshinWishes(page, events.events, stored);
+        }
         else if (profile.id === "gf2" && source.id === "Banners") {events = extractGf2Banners(page, now, profile.id);}
         else if (profile.id === "fgo" && source.id === "Events") {events = extractFgoEvents(page, now, profile.id);}
-        else { events = extractEvents(page, source.id, now, "EN", profile.id); }
+        else if (profile.id === 'endfield' && source.id === 'Events') {
+            const missing = new Set<string>();
+            events = extractEvents(page, source.id, now, "EN", profile.id, url => {
+                missing.add(url);
+                return globalThis.undefined;
+            });
+            const periods = new Map<string, [string, string | null]>();
+            for (const url of missing) {
+                const matches = stored.filter(event => event.url === url);
+                if (matches.length === 1 && completePastEvent(matches[0], now)) {continue;}
+                try {
+                    const dates = await missingEventDates(url, dependencies.read, profile.resetClock.utcOffset);
+                    if (dates) {periods.set(url, dates);}
+                } catch {
+                    // Keep unresolved rows in the standard skipped-row report.
+                }
+            }
+            if (periods.size) {events = extractEvents(page, source.id, now, "EN", profile.id, url => periods.get(url));}
+            return {version, events, eventPage: page};
+        }
+        else {
+            events = extractEvents(page, source.id, now, "EN", profile.id);
+            if (profile.id === 'wuwa' && source.id === 'Banners') {
+                events.events.push(...mapStoredConvenes(page, stored, events.events));
+            }
+            if (profile.id === 'wuwa' && source.id === 'Events' && source.url.endsWith('/wiki/Event')) {
+                return { version, events, eventPage: page };
+            }
+            if (['genshin', 'zzz'].includes(profile.id) && source.id === 'Events') {return {version, events, eventPage: page};}
+        }
     }
     return { version, events };
 }

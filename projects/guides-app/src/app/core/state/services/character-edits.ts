@@ -1,5 +1,8 @@
-import type { CharacterCollection, CharacterRules } from '@lib/types/character.type';
-import type { Entry } from '@lib/types/workspace.type';
+import type {
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 import { characterCollectionFits, validCharacterCollection } from '@common/characters/characters';
 import { equipmentAccountIssues } from '@common/characters/character-equipment';
 import { toCatalog } from '@common/workspace/workspace';
@@ -8,8 +11,8 @@ import { toCatalog } from '@common/workspace/workspace';
 export function collectionEdit(entries: Entry[], rules: Record<string, CharacterRules>, id: string, collection: CharacterCollection): Entry {
     const entry = entries.find(item => item.id === id && item.kind === 'characters');
     const configuration = entry && rules[entry.game];
-    if (!entry || !validCharacterCollection(collection) || ((collection.owned || collection.target || Object.keys(collection.trackValues ?? {}).length || Object.keys(collection.nodeStates ?? {}).length) &&
-        (!configuration || !characterCollectionFits(collection, configuration, entry.characterDefinition, entry.characterCollection)))) {
+    if (!entry || collection.characterId !== entry.id || !validCharacterCollection(collection) || ((collection.owned || collection.target) &&
+        (!configuration || !characterCollectionFits(collection, configuration, entry.characterDefinition)))) {
         throw new Error("Check this character's level, equipment, and progression against the game rules.");
     }
     return { ...entry, characterCollection: structuredClone(collection) };
@@ -17,7 +20,7 @@ export function collectionEdit(entries: Entry[], rules: Record<string, Character
 
 export function characterDetailsEdits(entries: Entry[], rules: Record<string, CharacterRules>, id: string, collection: CharacterCollection, inventory: Entry[]): Entry[] {
     const entry = entries.find(item => item.id === id && item.kind === 'characters');
-    if (!entry || !validCharacterCollection(collection) || !rules[entry.game] || !characterCollectionFits(collection, rules[entry.game], entry.characterDefinition, entry.characterCollection)) {
+    if (!entry || collection.characterId !== entry.id || !validCharacterCollection(collection) || !rules[entry.game] || !characterCollectionFits(collection, rules[entry.game], entry.characterDefinition)) {
         throw new Error('Check character progression against the game rules.');
     }
     const drafts = new Map(inventory.map(item => [item.id, item]));

@@ -1,3 +1,4 @@
+import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 import { TestBed } from '@angular/core/testing';
 import { PatchOverviewTemplate } from './patch-overview';
 import { Entry, WorkspaceStore } from '../../../../../../core/state/workspace.store';
@@ -6,16 +7,206 @@ import { emptyPatchOverview, validPatchOverview } from '@common/quests/story-tem
 describe('Content section editor workspace', () => {
     function setup() {
         const save = vi.fn();
-        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, saving: () => false, loading: () => false } }] });
         const entry: Entry = { id: 'draft', game: 'genshin', kind: 'story', category: 'patch-overview', name: 'A patch', notes: '', rarity: 1, members: [], requirements: [], order: 0, day: '', completed: false, quantity: 0, target: 0,
             storyRowCompletion: { first: true }, patchOverview: { ...emptyPatchOverview(), groups: [{ id: 'a', title: 'Patch Notes' }, { id: 'b', title: 'Trailers' }, { id: 'c', title: 'Music' }], rows: [
                 { id: 'first', groupId: 'a', content: 'Wiki', contentType: '', contentUrl: 'https://example.com', patch: '1.0', notes: 'Existing note' },
                 { id: 'second', groupId: 'b', content: 'Trailer', contentType: '', patch: '1.0', notes: 'Draft note' },
             ] } };
+        TestBed.configureTestingModule({ providers: [{ provide: WorkspaceStore, useValue: { save, entries: () => [entry], saving: () => false, loading: () => false } }] });
         const fixture = TestBed.createComponent(PatchOverviewTemplate);
         fixture.componentRef.setInput('entry', entry); fixture.componentRef.setInput('editing', true); fixture.detectChanges();
         return { fixture, component: fixture.componentInstance, root: fixture.nativeElement as HTMLElement, data: entry.patchOverview!, entry, save };
     }
+    it('keeps template-specific fields and artwork in the shared details layout', () => {
+        const { fixture, root, entry, component } = setup();
+        for (const [category, artwork] of [
+            ['patch-overview', 1], ['main-story', 1], ['side-stories', 1], ['world-quests', 1],
+            ['events', 1], ['character-information', 1], ['endgame-activity', 2], ['lore', 0],
+        ] as const) {
+            fixture.componentRef.setInput('entry', { ...entry, category, storyContent: emptyPatchOverview() });
+            fixture.detectChanges();
+            const details = root.querySelector('.section-editor-template-details')!;
+            expect(details.querySelectorAll('fieldset > gg-image-selector[embedded]').length).toBe(artwork);
+            expect(!!details.querySelector('input[name=releaseDate]')).toBe(category === 'patch-overview');
+            expect(details.querySelector('[name=patchTitle]')).toBeNull();
+            expect(!!details.querySelector('#damage-type')).toBe(category === 'character-information');
+            expect(!!details.querySelector('gg-story-context-editor input[type=date]')).toBe(category === 'events');
+            expect(!!root.querySelector('.editor-template-details-link')).toBe(category !== 'lore');
+            component.selectTemplateDetails();
+            fixture.detectChanges();
+            expect(component.templateDetailsOpen()).toBe(category !== 'lore');
+        }
+    });
+
+    it('edits a tracked group link once and keeps non-objective rows free of reference panels', () => {
+        const { fixture, component, root, data } = setup();
+        const group = data.groups![0];
+        component.setHeaderTracking(group, true);
+        component.selectEditorPanel(group.id);
+        component.setGroupReference(group, 'https://example.com/guide');
+        data.rows[0].rowType = 'heading';
+        data.rows[1].rowType = 'note';
+        fixture.detectChanges();
+        expect(group.headerTask?.contentUrl).toBe('https://example.com/guide');
+        expect(root.querySelector('.group-settings-panel')?.textContent).not.toContain('Header Content Link');
+        expect(root.querySelector('.row-context')).toBeNull();
+        component.setHeaderTracking(group, false);
+        expect(component.groupReference(group)).toBe('https://example.com/guide');
+    });
+
+    it('only offers template requirements and related links for sections that display them', () => {
+        const { fixture, root, entry } = setup();
+        for (const category of ['side-stories', 'main-story', 'world-quests', 'patch-overview', 'events', 'endgame-activity']) {
+            fixture.componentRef.setInput('entry', { ...entry, category });
+            fixture.detectChanges();
+            const details = root.querySelector('.section-editor-template-details')!;
+            const supportsReferences = ['events', 'endgame-activity'].includes(category);
+            expect(details.textContent?.includes('Add requirement')).toBe(supportsReferences);
+            expect(details.textContent?.includes('Related content IDs')).toBe(supportsReferences);
+
+        }
+    });
+
+    it('places the quest action first and shows the selected group icon', () => {
+        const { fixture, root, entry, data } = setup();
+        data.groups![0].icon = 'preset:book';
+        fixture.componentRef.setInput('entry', { ...entry, category: 'side-stories', storyContent: data });
+        fixture.detectChanges();
+        expect(root.querySelector('.quest-details')).toBeNull();
+        root.querySelector<HTMLButtonElement>('.add-grid')!.click();
+        fixture.detectChanges();
+        expect(data.groups![0].mainQuest).toBeUndefined();
+        root.querySelector<HTMLButtonElement>('.checklist-dialog footer button')!.click();
+        fixture.detectChanges();
+        expect(data.groups![0].mainQuest).toBeUndefined();
+        root.querySelector<HTMLButtonElement>('.add-grid')!.click();
+        fixture.detectChanges();
+        const input = root.querySelector<HTMLInputElement>('[data-checklist-title]')!;
+        input.value = 'Treasure';
+        input.dispatchEvent(new Event('input'));
+        root.querySelector<HTMLButtonElement>('.checklist-dialog footer button:last-child')!.click();
+        fixture.detectChanges();
+        expect(data.groups![0].mainQuest?.checklists?.[0].title).toBe('Treasure');
+        expect(root.querySelector('.group-rows-panel .editor-checklist')?.textContent).toContain('Treasure');
+        expect(root.querySelector('.group-settings-panel .editor-checklist')).toBeNull();
+        expect(root.querySelector('.editor-add-group')?.previousElementSibling?.textContent).toContain('Add Story Quest');
+        expect(root.querySelector('[data-editor-group="a"] .editor-group-link gg-story-group-icon svg')).toBeTruthy();
+    });
+
+    function chain() {
+        const { fixture, root, data, save } = setup();
+        const button = (selector: string) => root.querySelector<HTMLButtonElement>(selector)!;
+        const click = (selector: string) => {button(selector).click(); fixture.detectChanges();};
+        click('[data-editor-group="a"] .editor-group-link');
+        const panel = root.querySelector<HTMLElement>('.chain-settings')!;
+        const type = (text: string) => {
+            const field = panel.querySelector('textarea')!;
+            field.value = text;
+            field.dispatchEvent(new Event('input'));
+            fixture.detectChanges();
+        };
+        return { panel, click, button, type, fixture, group: data.groups![0], save };
+    }
+    it('isolates drafts, validates input and commits only to the parent group', () => {
+        const { panel, click, button, type, group, save } = chain();
+        expect(button('.chain-settings .toggle').getAttribute('aria-expanded')).toBe('false');
+        click('.chain-settings .toggle');
+        expect(panel.textContent).toContain('No requirements');
+        click('.chain-settings .toggle');
+        click('.chain-settings .add');
+        type('   ');
+        expect(button('.chain-settings .confirm').disabled).toBe(true);
+        type('Adventure Rank 8');
+        expect(group.chainRequirements).toBeUndefined();
+        click('.chain-settings .confirm');
+        expect(group.chainRequirements?.[0].text).toBe('Adventure Rank 8');
+        click('[data-edit="0"]');
+        type('Changed');
+        expect(button('.chain-settings .add').disabled).toBe(true);
+        click('.chain-settings .actions button');
+        expect(panel.textContent).toContain('Adventure Rank 8');
+        expect(save).not.toHaveBeenCalled();
+    });
+    it('fills a blank description with the selected quest and keeps the title when unlinked', () => {
+        const { click, panel, fixture } = chain();
+        click('.chain-settings .add');
+        click('.chain-settings .description .link-action');
+        const input = panel.querySelector<HTMLInputElement>('input[type=search]')!;
+        input.value = 'Wiki';
+        input.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        click('.chain-settings [role=option]');
+        expect(panel.querySelector('textarea')?.value).toBe('Wiki');
+        click('.chain-settings .linked button');
+        expect(panel.querySelector('textarea')?.value).toBe('Wiki');
+    });
+    it('links a quest through the picker and keeps its description and patch', () => {
+        const { click, type, panel, group, fixture } = chain();
+        click('.chain-settings .add');
+        type('Read the guide');
+        expect(panel.querySelector('input[type=search]')).toBeNull();
+        click('.chain-settings .link-action');
+        const input = panel.querySelector<HTMLInputElement>('input[type=search]')!;
+        input.value = 'Wiki';
+        input.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+        click('.chain-settings [role=option]');
+        expect(panel.querySelector('input[type=search]')).toBeNull();
+        expect(panel.querySelector('.linked')?.textContent).toContain('Patch 1.0');
+        click('.chain-settings .confirm');
+        expect(group.chainRequirements?.[0]).toMatchObject({ text: 'Read the guide', targetId: 'quest:draft:first' });
+    });
+    it('reorders with the keyboard and confirms removal without losing references', () => {
+        const { click, fixture, button, group, panel } = chain();
+        group.chainRequirements = ['First', 'Second'].map(text => ({ text, type: StoryRequirementType.Unlock, targetId: 'missing' }));
+        fixture.detectChanges();
+        click('.chain-settings .toggle');
+        expect(panel.textContent).toContain('Unavailable content');
+        button('[data-handle="1"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', altKey: true, bubbles: true }));
+        fixture.detectChanges();
+        expect(group.chainRequirements[0].text).toBe('Second');
+        click('[data-delete="0"]');
+        click('.keep');
+        expect(group.chainRequirements).toHaveLength(2);
+        click('[data-delete="0"]');
+        click('.keep + button');
+        expect(group.chainRequirements).toHaveLength(1);
+        click('[data-edit="0"]');
+        click('.chain-settings .linked button:last-child');
+        expect(group.chainRequirements[0].targetId).toBe('missing');
+        click('.chain-settings .confirm');
+        expect(group.chainRequirements[0]).toEqual({ type: StoryRequirementType.Unlock, text: 'First' });
+    });
+
+    it('limits quest content to two levels and preserves children on parent removal', () => {
+        const { fixture, root, data, component } = setup();
+        const parent = data.rows[0];
+        const click = (selector: string) => {root.querySelector<HTMLButtonElement>(selector)!.click(); fixture.detectChanges();};
+        click('[data-editor-group="a"] .editor-group-link');
+        click('[data-story-editor-row="first"] .row-icon-action');
+        click('[data-story-editor-row="first"] .add-child');
+        const child = data.rows[1];
+        child.content = 'Find the key';
+        expect(child.parentRowId).toBe(parent.id);
+        expect(root.querySelector('[data-story-editor-row="first"] [data-story-editor-row] .add-child')).toBeNull();
+        expect(root.querySelector('[data-story-editor-row="first"] [data-story-editor-row] input')).toBeTruthy();
+        component.addChild(child);
+        expect(data.rows).toHaveLength(3);
+        expect(validPatchOverview(data)).toBe(true);
+        child.checklists = [{ id: 'grid', template: 'checklist-grid', title: 'Grid', entries: [] }];
+        expect(validPatchOverview(data)).toBe(false);
+        delete child.checklists;
+        component.addChild(parent);
+        data.rows[2].content = 'Second child';
+        data.rows[2].parentRowId = child.id;
+        expect(validPatchOverview(data)).toBe(false);
+        data.rows[2].parentRowId = parent.id;
+        component.moveRow(2, -1);
+        expect(data.rows[2]).toBe(child);
+        component.removeRow(parent.id);
+        expect(child.parentRowId).toBeUndefined();
+        expect(validPatchOverview(data)).toBe(true);
+    });
     it('shows Overview first, edits only the chosen panel and preserves row drafts when navigating', async () => {
         const { fixture, component, root, data, save } = setup();
         expect(component.editorSelection()).toBeNull();
@@ -24,6 +215,7 @@ describe('Content section editor workspace', () => {
         expect([...root.querySelectorAll<HTMLElement>('.patch-edit-group')].every(group => group.hidden)).toBe(true);
         root.querySelector<HTMLButtonElement>('[data-editor-group="b"] .editor-group-link')!.click(); fixture.detectChanges();
         expect(component.editorSelection()).toBe('b');
+        expect(root.querySelector('.chain-settings')).toBeTruthy();
         expect(root.querySelector('.editor-panel-heading > .editor-delete-group')?.textContent).toBe('Delete Content Group');
         expect(root.querySelector<HTMLElement>('.section-editor-overview')?.hidden).toBe(true);
         expect([...root.querySelectorAll<HTMLElement>('.patch-edit-group')].filter(group => !group.hidden).map(group => group.getAttribute('aria-label'))).toEqual(['Trailers']);
@@ -41,7 +233,8 @@ describe('Content section editor workspace', () => {
         expect(overview.hidden).toBe(false); expect(details.hidden).toBe(true);
         expect(overview.querySelector('fieldset')).toBeNull();
         expect(overview.querySelector('textarea')).not.toBeNull();
-        expect(details.querySelector('.patch-image-editor')).not.toBeNull();
+        expect(details.querySelector('gg-image-selector.patch-image-editor')?.textContent).toContain('Patch Overview Banner');
+        expect(details.querySelector('.patch-image-editor[embedded]')?.closest('fieldset')?.querySelector('legend')?.textContent).toBe('Patch Overview Banner');
         root.querySelector<HTMLButtonElement>('.editor-template-details-link')!.click(); fixture.detectChanges(); await fixture.whenStable();
         expect(overview.hidden).toBe(true); expect(details.hidden).toBe(false);
         expect(root.querySelector('.editor-panel-heading h3')?.textContent).toBe('Template Details');

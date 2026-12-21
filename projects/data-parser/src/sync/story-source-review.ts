@@ -1,3 +1,5 @@
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import { createHash } from "node:crypto";
 import { game8ArticleUrl } from "@common/quests/game8-article-url";
 import { storyArticleUrls, wikiArticleUrl, wikiSectionUrl } from "@common/quests/wiki-article-url";
@@ -28,7 +30,7 @@ async function reviewMissionTables(source: StoryPageSource, page: SourcePage, no
             for (const link of links) {
                 const key = game8ArticleUrl(link.url);
                 if (!key || !key.startsWith("game8.co/games/Arknights-Endfield/archives/") || key === game8ArticleUrl(source.url) || !link.text.trim()) { continue; }
-                items.set(key, { id: createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), title: link.text.trim(), url: link.url, matched: null });
+                items.set(key, { id: sourceId(EntityType.StoryItem, createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24)), title: link.text.trim(), url: link.url, matched: null });
             }
         }
         if (items.size === before) { throw new Error(`Mission table '${heading}' contained no recognizable missions; previous review retained.`); }
@@ -65,7 +67,7 @@ async function reviewArchonQuests(source: StoryPageSource, page: SourcePage, now
                     const url = new URL(link.url);
                     const key = wikiArticleUrl(link.url);
                     if (!key || url.hostname !== new URL(source.url).hostname || url.searchParams.has("redlink") || url.searchParams.get("action") === "edit" || /\/wiki\/(?:File|Category|Template|Special):/i.test(url.pathname)) { continue; }
-                    items.set(key, { id: createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), title, url: link.url, matched: null });
+                    items.set(key, { id: sourceId(EntityType.StoryItem, createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24)), title, url: link.url, matched: null });
                 }
             }
         }
@@ -100,7 +102,7 @@ async function extractStorySource(source: StoryPageSource, now: Date, dependenci
         if (!key || !link.text.trim()) { continue; }
         const url = new URL(link.url);
         if (url.hostname !== host || key === identity(source.url) || url.searchParams.has("redlink") || url.searchParams.get("action") === "edit" || /^\/wiki\/(?:File|Image|Category|Template|Special|Help|User|Talk):/i.test(decodeURIComponent(url.pathname))) { continue; }
-        items.set(key, { id: createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), title: link.text.trim(), url: link.url, matched: null });
+        items.set(key, { id: sourceId(EntityType.StoryItem, createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24)), title: link.text.trim(), url: link.url, matched: null });
     }
     const unlinkedItems = [...new Set(subsections ? [] : section.unlinkedTitles ?? [])].map(title => ({ title }));
     if (!items.size && !unlinkedItems.length) { throw new Error("No named stage or zone links found; previous review retained."); }

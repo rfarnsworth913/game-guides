@@ -1,3 +1,4 @@
+import { eventTypeIcon } from '../../../gacha/events/utils/event-subtype-icon';
 import { GameFeature } from '@lib/enums/games.enum';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
@@ -31,21 +32,31 @@ export class GameDashboard {
     readonly eventsFailed = computed(() => !!this.data.eventsError() || this.data.events().errors.some(item => item.gameId === this.game().gameId));
     readonly loading = computed(() => this.store.loading() || this.data.summaryLoading());
     readonly eventLoading = computed(() => this.store.loading() || this.data.eventsLoading());
-    readonly scopedTasks = computed(() => this.tasks().filter(item => item.game === this.game().gameId));
+    readonly scopedTasks = computed(() => this.tasks()
+        .filter(item => item.game === this.game().gameId)
+        .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)));
     readonly incompleteTasks = computed(() => this.scopedTasks().filter(item => !item.completed));
     readonly completedTasks = computed(() => this.scopedTasks().filter(item => item.completed));
+    readonly location = computed(() => {
+        const resume = this.summary()?.story?.resume;
+        if (resume?.chapter) {return { title: resume.chapter, group: resume.group };}
+        const parts = resume?.name.split(' / ') ?? [];
+        const title = parts.pop();
+        return { title, group: parts.join(' / ') };
+    });
+    readonly todayIds = computed(() => new Set(this.scopedTasks().map(item => item.id)));
     readonly eventView = signal<'Active' | 'Upcoming'>('Active');
     readonly timedEvents = computed(() => this.events().filter(item => item.game === this.game().gameId &&
-        !['daily', 'weekly', 'weekly-linked', 'monthly', 'permanent'].includes(eventType(item)) &&
+        !['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly', 'permanent'].includes(eventType(item)) &&
         Number.isFinite(this.end(item))));
     readonly upcoming = computed(() => this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Upcoming'));
     readonly eventItems = computed(() => {
-        const today = new Set(this.scopedTasks().map(item => item.id));
+        const today = this.todayIds();
         const view = this.eventView() === 'Upcoming' && this.upcoming().length ? 'Upcoming' : 'Active';
         return this.timedEvents().filter(item => !item.completed && !today.has(item.id) && eventStatus(item, this.now()) === view)
             .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)).slice(0, 5);
     });
-    readonly completedEvents = computed(() => this.timedEvents().filter(item => item.completed && eventStatus(item, this.now()) === 'Active').slice(0, 5));
+    readonly completedEvents = computed(() => this.timedEvents().filter(item => item.completed && !this.todayIds().has(item.id) && eventStatus(item, this.now()) === 'Active').slice(0, 5));
     readonly activities = computed(() => (this.supports('story') ? this.summary()?.activities ?? [] : []).filter(item => item.total > 0));
     readonly incompleteActivities = computed(() => this.activities().filter(item => item.completed < item.total)
         .sort((a, b) => Number(b.completed > 0) - Number(a.completed > 0) || a.name.localeCompare(b.name)).slice(0, 4));
@@ -84,6 +95,7 @@ export class GameDashboard {
     query(item?: DashboardLink): Record<string, string> | null {return item?.section ? { section: item.section } : null;}
     end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
+    typeIcon(entry: Entry): string {return eventTypeIcon(eventType(entry));}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(progress: Progress): string {return `${Math.round(progress.completed / progress.total * 100)}%`;}
     hideImage(event: Event): void {if (event.target instanceof HTMLImageElement) {event.target.hidden = true;}}

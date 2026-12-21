@@ -27,12 +27,17 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
     if (shortsOnly) { listingVideoIds["videos"] = []; }
     for (const tab of shortsOnly ? ["shorts"] : includeShorts ? ["videos", "shorts"] : ["videos"]) {
         const knownVideoIds = allowedPrevious?.listingVideoIds?.[tab] ?? [];
-        const page = await dependencies.read(`${source.url}/${tab}`, { mode, knownVideoIds });
+        const newOnly = mode === "incremental" && "newUploadsOnly" in source && source.newUploadsOnly;
+        const baselineOnly = newOnly && !knownVideoIds.length;
+        const page = await dependencies.read(`${source.url}/${tab}`, { mode, knownVideoIds, ...(baselineOnly ? { baselineOnly } : {}) });
         if (!page.youtubeListing || page.youtubeListing.mode !== mode || mode === "full" && !page.youtubeListing.reachedEnd) {
             throw new Error(`YouTube ${tab} scan did not confirm the requested ${mode} coverage; previous comparison retained.`);
         }
         allReachedEnd &&= page.youtubeListing.reachedEnd;
         const tabIds = new Set(allowedPrevious?.listingVideoIds?.[tab] ?? []);
+        if (newOnly && !baselineOnly && !page.links.some(link => tabIds.has(youtubeVideoId(link.url) ?? ""))) {
+            throw new Error("Previous upload checkpoint not found. Review the channel before importing older videos.");
+        }
         let tabVideos = 0;
         for (const link of page.links) {
             const id = youtubeVideoId(link.url);
@@ -40,7 +45,10 @@ export async function reviewEndfieldVideos(dependencies: Dependencies, now: Date
             if (!id || !title || excludedYouTubeFormat(link.url, source.url)) { continue; }
             if (shortsOnly && !new URL(link.url).pathname.startsWith("/shorts/")) { continue; }
             tabVideos++;
+            // The listing is newest first. Ignore the older tail of the page containing the checkpoint.
+            if (newOnly && tabIds.has(id)) { break; }
             tabIds.add(id);
+            if (baselineOnly) { continue; }
             // Keep discovery/checkpoint evidence even for intentionally ignored uploads.
             if (ignoredYouTubeVideo(link.url)) { continue; }
             videos.set(id, { videoId: id, title, url: `https://www.youtube.com/watch?v=${id}`, firstSeenAt: videos.get(id)?.firstSeenAt ?? now.toISOString(), matched: null });

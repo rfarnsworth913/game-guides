@@ -1,3 +1,4 @@
+import { EntityType, isValidId } from '@common/workspace/entity-id';
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,7 +48,7 @@ async function imageResponse(url: URL): Promise<Response> {
 
 /** Controlled source hosts only; redirects cannot fetch internal hosts or write arbitrary paths. */
 export async function downloadGearIcon(source: GearSource, url: string, item: GearSourceItem, root = process.env["PARSER_IMAGES_PATH"] ?? defaultGearImagesPath): Promise<string> {
-    if (!/^[a-z0-9-]+$/.test(source.gameFolder) || !/^[a-f0-9]{24}$/.test(item.id)) { throw new Error("Invalid gear image path."); }
+    if (!/^[a-z0-9-]+$/.test(source.gameFolder) || (!isValidId(EntityType.Equipment, item.id) && !/^[a-f0-9]{24}$/.test(item.id))) { throw new Error("Invalid gear image path."); }
     const name = `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 70) || "gear"}-${item.id}.webp`;
     const folder = resolve(root, source.gameFolder, "icons");
     const target = join(folder, name);

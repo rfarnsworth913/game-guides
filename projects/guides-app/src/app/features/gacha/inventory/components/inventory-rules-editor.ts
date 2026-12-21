@@ -1,10 +1,13 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import {Component,input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {NgTemplateOutlet} from '@angular/common';
-import type {CharacterRules} from '@lib/types/character.type';
-import type {Entry} from '@lib/types/workspace.type';
+import type {
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 import type {InventoryRecipe} from '@lib/types/inventory.type';
 import {ImageSelector} from '../../../../shared/components/image-selector/image-selector';
 @Component({selector:'gg-inventory-rules-editor',imports:[SelectDirective, CheckboxDirective, FormsModule,ImageSelector,NgTemplateOutlet],templateUrl:'./inventory-rules-editor.html',styleUrls:['./inventory-rules-editor.scss'],styles:[`
@@ -37,8 +40,8 @@ export class InventoryRulesEditor {
     }
     config() {this.rules().inventory ??= {categories:[],rarities:[],recipes:[]};return this.rules().inventory!;}
     materials() {return this.entries().filter(entry => entry.game === this.game() && entry.kind === 'inventory' && !entry.equipmentDefinition);}
-    addCategory():void {this.config().categories.push({id:crypto.randomUUID(),label:'',displayOrder:this.config().categories.length,enabled:true});}
-    addRecipe():void {this.config().recipes.push({id:crypto.randomUUID(),outputItemId:'',outputQuantity:1,ingredients:[{itemId:'',quantity:1}],enabled:true});}
+    addCategory():void {this.config().categories.push({id:generateId(EntityType.InventoryCategory),label:'',displayOrder:this.config().categories.length,enabled:true});}
+    addRecipe():void {this.config().recipes.push({id:generateId(EntityType.Recipe),outputItemId:'',outputQuantity:1,ingredients:[{itemId:'',quantity:1}],enabled:true});}
     setUnlocks(recipe:InventoryRecipe,value:string):void {recipe.unlockContentIds = value.split(',').map(value => value.trim()).filter(Boolean);}
     setParent(index:number,value:string):void {const category=this.config().categories[index];if(value){category.parentCategoryId=value;}else{delete category.parentCategoryId;}}
 }

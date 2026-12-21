@@ -1,12 +1,13 @@
-import type {CharacterDefinition, CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character.type';
-import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
+import { controlValues } from './character-values';
+import type { ProgressionTrackDefinition, ControlValues } from '@lib/types/progression-control.type';
+import type {WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 import type {CharacterCost} from '@lib/types/farming.type';
 import {characterTrackValue} from '@common/characters/character-progression';
 import {trackMinimum} from '@common/characters/character-extension';
 import {characterDetailsTracks} from '@common/characters/character-details';
 
 /** Cost each required track once, including shared prerequisites. Missing/ambiguous paths stay explicit. */
-export function progressionMaterialCosts(tracks: ProgressionTrackDefinition[], current: CharacterProgression, target: CharacterProgression, selected?:string[]): CharacterCost {
+export function progressionMaterialCosts(tracks: ProgressionTrackDefinition[], current: ControlValues, target: ControlValues, selected?:string[]): CharacterCost {
     const costs = new Map<string, number>(), issues: string[] = [], desired = new Map<string, number>();
     const visiting = new Set<string>();
     const requireTrack = (track: ProgressionTrackDefinition, value: number) => {
@@ -50,5 +51,5 @@ export function characterMaterialCosts(definition: CharacterDefinition | undefin
         const kind = storage?.field === 'level' ? 'level' : storage?.field === 'ascensionRank' ? 'ascension' : storage?.field === 'skillLevels' ? 'skill' : storage?.field === 'progression' ? 'progression' : null;
         return {...track, upgradeCosts:kind ? (definition?.recipes ?? []).filter(recipe => recipe.kind === kind && (recipe.key ?? '') === ('key' in storage! ? storage!.key : '')).map(recipe => ({fromValue:recipe.from, toValue:recipe.to, materials:recipe.materials.map(material => ({itemId:material.item, quantity:material.amount}))})) : []};
     });
-    return progressionMaterialCosts(tracks, collection, {...collection, ...collection.target, trackValues:{...collection.trackValues, ...collection.target.trackValues}, nodeStates:{...collection.nodeStates, ...collection.target.nodeStates}},selected);
+    return progressionMaterialCosts(tracks, controlValues(collection,rules), controlValues(collection,rules,true), selected);
 }

@@ -1,3 +1,4 @@
+import {storeRules} from '../src/modules/documents/character-document';
 import { eventFixture } from '@common/testing/event-fixture';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import assert from 'node:assert/strict';
@@ -14,7 +15,10 @@ import { GameRepository } from "../src/modules/games/games.repository";
 import { ProgressRepository, type ProgressDocument } from "../src/modules/progress/progress.repository";
 import { createApi } from "../src/app/server";
 import { GAMES } from '@lib/constants/workspace.constants';
-import type { CatalogEntry } from '@lib/types/workspace.type';
+import type {
+    CatalogEntry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
 import { AUTH0_PUBLIC } from './auth0-config';
 import { defaultGameOverview } from '@common/workspace/game-overview';
@@ -22,7 +26,6 @@ import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game
 import { migrateStoryCharacters } from '@common/characters/character-story';
 import { linkStoryEvents } from '@common/events/event-story';
 import { emptyCharacterCollection, emptyCharacterDefinition } from '@common/characters/characters';
-import type { CharacterRules } from '@lib/types/character.type';
 import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 
 // Do not load .env: never inherit the application's database name, assets, or tenant.
@@ -262,7 +265,7 @@ try {
     assert.equal(seeded.status, 200, await seeded.text());
     console.log('PASS API authentication: real RS256 validation, guest denial, editor allowlist, invalid claims/signature denial.');
 
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: process.env['E2E_HEADED'] !== '1' });
     const { page: guest } = await newPage();
     await openStory(guest);
     assert.equal(await guest.$('gg-story .story-mode-toggle'), null);
@@ -338,10 +341,58 @@ try {
     assert.ok(editorLayout.sidebarLeft >= editorLayout.dialogLeft && editorLayout.paneLeft >= editorLayout.sidebarRight - 1 && editorLayout.paneWidth > 400, 'Editor panes must stay inside the dialog and use separate columns.');
     const beforeGroupEdits = await repository.read('genshin');
     await editor.click(`${workspace} [data-editor-group="quest-group"] .editor-group-link`);
+    const chain = editor.locator(workspace + ' .patch-edit-group:not([hidden]) gg-chain-requirements');
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Adventure Rank 8');
+    assert.ok(await editor.locator('gg-story [role=dialog] .modal-actions button[type=submit]').isDisabled());
+    const desktop = editor.viewportSize()!;
+    for (const width of [desktop.width, 390]) {
+        await editor.setViewportSize({ width, height: desktop.height });
+        for (const theme of ['light', 'dark']) {
+            const layout = await chain.evaluate((element, mode) => {
+                const root = document.documentElement;
+                const classes = root.className;
+                const previous = root.dataset['theme'];
+                root.classList.remove('theme-dark', 'theme-light');
+                root.classList.add('theme-' + mode);
+                root.dataset['theme'] = mode;
+                const fields = element.querySelector('.fields')!;
+                const type = [...fields.querySelectorAll('select, button, [role=combobox]')]
+                    .find(control => !control.closest('.description') && control.getBoundingClientRect().width > 50);
+                const description = fields.querySelector('textarea')!.getBoundingClientRect();
+                const result = {
+                    offset: Math.abs((type?.getBoundingClientRect().top ?? -1) - description.top),
+                    fits: element.scrollWidth <= element.clientWidth,
+                    columns: getComputedStyle(fields).gridTemplateColumns.split(' ').length,
+                    surface: getComputedStyle(element.querySelector('.draft')!).backgroundColor,
+                };
+                root.className = classes;
+                if (previous) {root.dataset['theme'] = previous;} else {delete root.dataset['theme'];}
+                return result;
+            }, theme);
+            assert.ok(layout.fits, theme + ' requirement overflow at ' + width);
+            if (width !== 390) {assert.ok(layout.offset <= 1, 'Requirement control offset ' + layout.offset);}
+            assert.equal(layout.columns, width === 390 ? 1 : 2);
+            assert.notEqual(layout.surface, 'rgba(0, 0, 0, 0)');
+        }
+    }
+    await editor.setViewportSize(desktop);
+    await chain.locator('textarea').press('Escape');
+    await chain.locator('.toggle').click();
     const rowEditor = `${workspace} [data-story-editor-row="e2e-row"]`;
     await editor.click(`${rowEditor} [aria-label="Edit E2E Objective"]`);
     await editor.waitForSelector(`${rowEditor} .compact-row-fields`, { state: 'visible' });
     assert.equal(await editor.$$eval(`${rowEditor} .context-panel-toggle`, buttons => buttons.every(button => button.getAttribute('aria-expanded') === 'false')), true);
+    await editor.click(rowEditor + ' .add-child');
+    const childEditor = editor.locator(rowEditor + ' [data-story-editor-row]');
+    await childEditor.locator('.row-title-field input').fill('Optional exploration');
+    assert.equal(await childEditor.locator('.child-content').count(), 0);
+    assert.equal(await childEditor.locator('.compact-row-fields').isVisible(), true);
+    await editor.setViewportSize({ width: 390, height: 844 });
+    assert.ok(await childEditor.evaluate(element => element.scrollWidth <= element.clientWidth), 'Nested quest must fit mobile editor');
+    await editor.setViewportSize(desktop);
+    await childEditor.locator('.row-remove').click();
+    await childEditor.waitFor({ state: 'detached' });
     await editor.click(`${rowEditor} .context-panel-toggle`);
     await editor.waitForSelector(`${rowEditor} .context-panel-body.expanded`);
     await editor.$eval(`${workspace} .section-editor-main`, element => { element.scrollTop = 0; });
@@ -408,30 +459,19 @@ try {
     const guideContext = 'gg-story [role=dialog] .section-editor-template-details > gg-story-context-editor';
     const contextLabels = await editor.$$eval(`${guideContext} label`, labels => labels.map(label => label.textContent ?? '').join('\n'));
     assert.ok(!/Tracking mode|Current cycle ID|Reset schedule|Chapter \/ act|Quest chain|Region|Area/.test(contextLabels));
-    await editor.$eval(guideContext, element => {
-        const button = [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === '+ Add requirement');
-        if (!button) throw new Error('Add requirement control is missing.');
-        button.click();
-    });
-    await editor.waitForSelector(`${guideContext} gg-requirement-picker input`, { state: 'visible' });
-    await editor.type(`${guideContext} gg-requirement-picker input`, 'objective');
-    await editor.waitForFunction((selector: string) => document.querySelector(selector)?.textContent?.includes('E2E Objective'), `${guideContext} [role=listbox]`, {});
-    await editor.locator(`${guideContext} [role=option]`).filter({hasText: 'E2E Objective'}).click();
-    await editor.waitForSelector(`${guideContext} .requirement-selected`);
-    assert.match(await editor.$eval(`${guideContext} .requirement-selected`, element => element.textContent ?? ''), /E2E Objective/);
-    assert.equal(await editor.$(`${guideContext} [role=listbox]`), null);
-    await editor.$eval(guideContext, element => {
-        const button = [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === '+ Add requirement');
-        if (!button) throw new Error('Add requirement control is missing.');
-        button.click();
-    });
-    await editor.waitForFunction((selector: string) => document.querySelectorAll(selector).length === 2, `${guideContext} .guide-requirement-editor`, {});
-    await editor.$$eval(`${guideContext} .guide-requirement-editor textarea`, elements => {
-        const input = elements.at(-1) as HTMLTextAreaElement;
-        input.value = 'Reach Adventure Rank 25'; input.dispatchEvent(new Event('input', { bubbles: true }));
-        input.scrollIntoView({ block: 'center' });
-    });
-    assert.equal(await editor.$(`${guideContext} .guide-requirement-editor:last-of-type details.requirement-link-options`), null);
+    assert.doesNotMatch(contextLabels, /Related content IDs/);
+    await editor.click(workspace + ' [data-editor-group="quest-group"] .editor-group-link');
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Complete the objective');
+    await chain.locator('.link-action').click();
+    await chain.locator('input[type=search]').fill('objective');
+    await chain.getByRole('option').filter({ hasText: 'E2E Objective' }).click();
+    assert.match(await chain.locator('.linked').innerText(), /E2E Objective/);
+    await chain.locator('.confirm').click();
+    await chain.locator('.add').click();
+    await chain.locator('textarea').fill('Reach Adventure Rank 25');
+    assert.equal(await chain.locator('gg-requirement-picker').count(), 0);
+    await chain.locator('.confirm').click();
     await editor.screenshot({ path: join(artifacts, 'section-editor-requirements.png') });
     await editor.click(`${workspace} .editor-overview-link:not(.editor-template-details-link)`);
     await editor.$eval('gg-story [role=dialog] input[name=title]', element => {
@@ -445,7 +485,7 @@ try {
     const png = await sharp({ create: { width: 12, height: 4, channels: 4, background: { r: 80, g: 120, b: 160, alpha: 1 } } }).png().toBuffer();
     await writeFile(imagePath, png);
     await editor.click(`${workspace} .editor-template-details-link`);
-    const fileInput = await editor.$('gg-story [role=dialog] .patch-image-editor gg-image-selector input[type=file]');
+    const fileInput = await editor.$('gg-story [role=dialog] gg-image-selector.patch-image-editor input[type=file]');
     assert.ok(fileInput);
     await fileInput.setInputFiles(imagePath);
     await editor.waitForFunction(() => document.querySelector('gg-story [role=dialog] .patch-image-editor .pending-image, gg-story [role=dialog] .patch-image-editor .image-error'));
@@ -475,10 +515,12 @@ try {
     await editor.screenshot({ path: join(artifacts, 'primary-quest-reading-mobile.png') });
     await editor.setViewportSize({ width: 1440, height: 1000 });
     assert.equal((await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.imageUrl, image.url);
-    const savedContext = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory?.context;
-    assert.equal(savedContext?.requirements?.[0].targetId, 'quest:e2e-quest:e2e-row');
-    assert.equal(savedContext?.requirements?.[1].text, 'Reach Adventure Rank 25');
-    assert.equal(savedContext?.requirements?.[1].targetId, globalThis.undefined);
+    const savedStory = (await repository.read('genshin')).entries.find(entry => entry.id === 'e2e-quest')?.mainStory;
+    const savedContext = savedStory?.context;
+    const savedGroup = savedStory?.groups?.find(group => group.id === 'quest-group');
+    assert.equal(savedGroup?.chainRequirements?.[0].targetId, 'quest:e2e-quest:e2e-row');
+    assert.equal(savedGroup?.chainRequirements?.[1].text, 'Reach Adventure Rank 25');
+    assert.equal(savedGroup?.chainRequirements?.[1].targetId, globalThis.undefined);
     assert.equal(savedContext?.region, 'Original region');
     assert.equal(savedContext?.area, 'Original area');
     assert.equal(savedContext?.chain, 'Original chain');
@@ -1059,11 +1101,11 @@ try {
     await editor.waitForSelector('gg-dashboard .game-header');
     assert.ok(await editor.$('gg-dashboard .continue-story'));
     assert.equal(await editor.$('gg-dashboard #continue-playing'), null);
-    assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), true, 'Game dashboard uses internal panel scrolling on desktop.');
-    assert.equal(await editor.$eval('gg-game-dashboard .events-panel .section-content', content => content.scrollHeight > content.clientHeight), true, 'Long game task lists scroll inside their widget.');
-    assert.equal(await editor.$eval('gg-game-dashboard .active-events', panel => panel.getBoundingClientRect().bottom <= innerHeight), true, 'Active Events remains visible below long task lists.');
+    assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight > innerHeight), true, 'Long game dashboards scroll with the page.');
+    assert.equal(await editor.$eval('gg-game-dashboard .events-panel .section-content', content => content.scrollHeight <= content.clientHeight + 1), true, 'Long game task lists expand without internal scrolling.');
+    assert.equal(await editor.$eval('gg-game-dashboard .active-events', panel => panel.getBoundingClientRect().top >= document.querySelector('gg-game-dashboard .events-panel')!.getBoundingClientRect().bottom), true, 'Active Events follows the entire task list.');
     assert.ok(await editor.$('gg-game-dashboard .settings-button'));
-    assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height <= 140), true);
+    assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height >= 400 && header.scrollHeight <= header.clientHeight + 1), true);
     assert.equal(await editor.$('gg-game-dashboard [aria-label="Patch Overview"]'), null);
     assert.equal(await editor.$$eval('gg-game-dashboard .active-events .event-row', rows => rows.length), 0, 'Routine daily tasks are not duplicated in Active Events.');
     await editor.click('gg-game-dashboard .events-panel .dashboard-event-completion');
@@ -1096,7 +1138,7 @@ try {
     await player.click('[aria-label="Add Inventory Character 01 to collection"]'); assert.equal((await addCharacter).status(), 200);
     assert.equal(await player.$('gg-characters [role="dialog"]'), null);
     const inventoryProgress = await (await api('/api/me/progress', playerToken)).json() as { revision: number; state: Record<string, unknown> };
-    assert.equal((await api('/api/me/progress', playerToken, 'PATCH', { revision: inventoryProgress.revision, changes: { 'genshin/inventory-character-0': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection(), level: 60, target: { level: 100, gear: {}, progression: {} } } } } })).status, 200);
+    assert.equal((await api('/api/me/progress', playerToken, 'PATCH', { revision: inventoryProgress.revision, changes: { 'genshin/inventory-character-0': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection('inventory-character-0'), current: {level: 60, experience: 0, skillLevels: []}, target: { level: 100 } } } } })).status, 200);
     await player.reload({ waitUntil: 'networkidle' }); await player.waitForSelector('gg-character-card');
     assert.ok(await player.$eval('gg-character-card', card => card.textContent?.includes('Lv. 60') && card.textContent.includes('Target 100')));
     await player.click('gg-character-card .character-card');
@@ -1113,8 +1155,11 @@ try {
     await player.waitForSelector('gg-character-details [aria-label="Target Character level"]');
     assert.equal(await player.$eval('gg-character-details [aria-label="Target Character level"]',field => (field as HTMLInputElement).value),'80');
     assert.equal(await player.$eval('gg-character-details .resource-group',group => (group as HTMLDetailsElement).open),true);
-    await clickButton(player,'Mark Goal Complete','gg-character-details');
-    await player.waitForFunction(() => document.querySelector('gg-character-details')?.textContent?.includes('Reopen Goal'));
+    const goalProgress = player.locator('gg-character-details .details-progress');
+    const partial = Number(await goalProgress.getAttribute('aria-valuenow'));
+    assert.ok(partial > 0 && partial < 100, 'Level 60 should be partway to level 80.');
+    await clickButton(player,'Set Current to Target','gg-character-details');
+    await player.waitForSelector('gg-character-details .details-progress[aria-valuenow="100"]');
     await player.click('gg-character-details .details-favorite');
     await player.screenshot({path:join(artifacts,'character-details-desktop.png')});
     await player.setViewportSize({width:390,height:844});
@@ -1126,13 +1171,13 @@ try {
     await clickButton(player,'Close','gg-character-details');await player.waitForSelector('gg-character-details',{state:'hidden'});
     await player.reload({waitUntil:'networkidle'});await player.waitForSelector('gg-character-card');
     await player.click('gg-character-card .character-card');await player.waitForSelector('gg-character-details .details-layout');
-    assert.equal(await player.$eval('gg-character-details [aria-label="Current Character level"]',field => (field as HTMLInputElement).value),'60');
+    assert.equal(await player.$eval('gg-character-details [aria-label="Current Character level"]',field => (field as HTMLInputElement).value),'80');
     assert.equal(await player.$eval('gg-character-details [aria-label="Target Character level"]',field => (field as HTMLInputElement).value),'80');
     assert.equal(await player.$eval('gg-character-details .details-favorite',button => button.getAttribute('aria-pressed')),'true');
-    assert.ok(await player.$eval('gg-character-details',dialog => dialog.textContent?.includes('Reopen Goal')));
+    assert.equal(await goalProgress.getAttribute('aria-valuenow'), '100');
     await clickButton(player,'Close','gg-character-details');await player.waitForSelector('gg-character-details',{state:'hidden'});
     await player.setViewportSize({width:1440,height:1000});
-    console.log('PASS configurable character details: tabs and resources preserve drafts, goal completion stays separate from current level, favorites and targets survive reload, mobile layout fits.');
+    console.log('PASS configurable character details: tabs and resources preserve drafts, goal progress follows current level, favorites and targets survive reload, mobile layout fits.');
     await player.$$eval('.collection-tabs button', buttons => (buttons[1] as HTMLButtonElement).click());
     await player.waitForFunction(() => document.querySelectorAll('gg-character-card').length === 24);
     await player.screenshot({ path: join(artifacts, 'character-inventory-desktop.png'), fullPage: true });
@@ -1162,9 +1207,8 @@ try {
     await editor.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
     await editor.type('gg-game-rules-editor textarea', 'Browser-tested shared rules');
     await editor.keyboard.press('Tab');
-    await clickButton(editor, 'Attributes', 'gg-game-rules-editor');
-    await editor.waitForFunction(() => document.querySelector('gg-game-rules-editor h3')?.textContent === 'Attributes');
-    await clickButton(editor, '+ Add Attribute', 'gg-game-rules-editor');
+    await clickButton(editor, 'Classifications', 'gg-game-rules-editor');
+    await editor.waitForFunction(() => document.querySelector('gg-game-rules-editor h3')?.textContent === 'Classifications');
     await editor.waitForSelector('gg-game-rules-editor .rules-row');
     await editor.click('gg-game-rules-editor .rules-row summary');
     await editor.screenshot({path: join(artifacts, 'character-rules-desktop.png')});
@@ -1175,7 +1219,7 @@ try {
     await editor.waitForSelector('gg-game-rules-editor .discard-prompt');
     await clickButton(editor, 'Discard changes', 'gg-game-rules-editor');
     await editor.waitForSelector('gg-game-rules-editor', { state: 'hidden' });
-    assert.equal((await repository.read('genshin')).characterRules?.attributes, globalThis.undefined, 'Cancelled rules remain local');
+    assert.equal((await repository.read('genshin')).characterRules?.description, beforeInventory.characterRules?.description, 'Cancelled rules remain local');
     await editor.setViewportSize({width: 1440, height: 1000});
     await editor.click('.character-manage summary');
     await clickButton(editor, 'Game rules', 'gg-characters');
@@ -1194,7 +1238,7 @@ try {
     assert.equal(await editor.$eval('gg-game-rules-editor textarea', field => (field as HTMLTextAreaElement).value), 'Browser-tested shared rules');
     await clickButton(editor, 'Cancel', 'gg-game-rules-editor');
     await editor.waitForSelector('gg-game-rules-editor', { state: 'hidden' });
-    console.log('PASS shared game rules editor: Story Guide shell, inline attributes, responsive layout, dirty cancellation and persisted rules after reload.');
+    console.log('PASS shared game rules editor: Story Guide shell, classification fields, responsive layout, dirty cancellation and persisted rules after reload.');
     const beforeEquipment = await repository.read('genshin');
     const equipmentRules:CharacterRules = {...beforeEquipment.characterRules!,equipmentSlots:[{id:'weapon',label:'Weapon',system:'weapon',allowedTypes:['sword'],limit:1}]};
     const equipmentCatalog:CatalogEntry[] = [
@@ -1228,9 +1272,9 @@ try {
     const afterInventory = await repository.read('genshin');
     // This is the disposable test database: restore its fixture rules before removing test-only slots.
     // Production writes still require migration for destructive rules changes.
-    await collection.updateOne({name:'Genshin Impact'},{$set:{characterRules:beforeInventory.characterRules ?? inventoryRules}});
+    await collection.updateOne({name:'Genshin Impact'},{$set:{characterRules:storeRules('genshin',beforeInventory.characterRules ?? inventoryRules,[])}});
     await repository.write('genshin', beforeInventory.entries, afterInventory.revision, beforeInventory.characterRules);
-    if (!beforeInventory.characterRules) {await collection.updateOne({ name: 'Genshin Impact' }, { $unset: { characterRules: '' } });}
+    if (!beforeInventory.characterRules) {await collection.updateOne({ name: 'Genshin Impact' }, { $set: { characterRules: storeRules('genshin',globalThis.undefined,[]) } });}
     await editor.goto(origin + '/games/genshin/achievements', { waitUntil: 'networkidle' });
     console.log('PASS reusable character inventory: catalog ownership, account persistence/isolation, current and target levels, grid/list, pagination, square images and mobile layout.');
 

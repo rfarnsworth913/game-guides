@@ -1,6 +1,8 @@
-import { Entry } from '@lib/types/workspace.type';
+import type {
+    Entry,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { characterCosts, hasCharacterGoal, farmingRequirements } from '@common/farming/farming';
-import type {CharacterRules} from '@lib/types/character.type';
 import {progressionMaterialCosts} from '@common/characters/character-materials';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
 
@@ -71,7 +73,7 @@ export function inventoryItems(entries: Entry[], game: string, rules?: Character
             usageByItem.set(material.item.id, [...(usageByItem.get(material.item.id) ?? []), { id: character.id, name: `${character.name} development`, quantity: material.required, characters: [character.name] }]);
         }
     }
-    const equipped = new Set(entries.filter(entry => entry.game === game && entry.kind === 'characters').flatMap(entry => Object.values(entry.characterCollection?.gear ?? {}).flat()));
+    const equipped = new Set(entries.filter(entry => entry.game === game && entry.kind === 'characters').flatMap(entry => Object.values(entry.characterCollection?.current.equipment ?? {}).flat()));
     for (const equipment of entries.filter(entry => entry.game === game && entry.kind === 'inventory' && entry.equipmentDefinition)) {
         for (const instance of equipment.equipmentInstances ?? []) {
             if (!instance.target || equipped.has(instance.id)) {continue;}

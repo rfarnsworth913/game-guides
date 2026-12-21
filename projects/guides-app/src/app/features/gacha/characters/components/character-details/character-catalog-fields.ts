@@ -1,9 +1,13 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import {Component,input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import type {CharacterDefinition,CharacterRules} from '@lib/types/character.type';
-import type {CharacterResource} from '@lib/types/character-extension.type';
-import type {Entry} from '@lib/types/workspace.type';
+import type {
+    CharacterResource,
+    WorkspaceCharacterDefinition as CharacterDefinition,
+    WorkspaceCharacterRules as CharacterRules,
+    Entry
+} from '@lib/types/workspace.type';
 
 /** Shared editor fields; opened after leaving Character Details, never as a nested modal. */
 @Component({selector:'gg-character-catalog-fields',imports:[SelectDirective, FormsModule],templateUrl:'./character-catalog-fields.html',styles:[`
@@ -16,14 +20,7 @@ export class CharacterCatalogFields {
     readonly game = input.required<string>();
     readonly entries = input<Entry[]>([]);
     readonly standalone = {standalone:true};
-    attributes() {return (this.rules()?.attributes ?? []).filter(attribute => !['rarity','weaponType','damageType','roles'].includes(attribute.id)).slice().sort((a,b) => a.displayOrder - b.displayOrder);}
-    value(id:string) {return this.definition().attributes?.[id] ?? null;}
-    setAttribute(id:string,value:string|number|boolean|string[]|null):void {
-        const attributes = this.definition().attributes ??= {};
-        if(value === null || value === '' || Array.isArray(value) && !value.length){Reflect.deleteProperty(attributes,id);}else{attributes[id] = value;}
-    }
-    setProfile(id:string):void {if(id){this.definition().progressionProfileId = id;}else{delete this.definition().progressionProfileId;}}
-    addResource():void {(this.definition().resources ??= []).push({id:`resource-${crypto.randomUUID()}`,category:'build-guides',title:'',sourceType:'external',url:'',sortOrder:this.definition().resources?.length ?? 0});}
+    addResource():void {(this.definition().resources ??= []).push({id:generateId(EntityType.Resource),category:'build-guides',title:'',sourceType:'external',url:'',sortOrder:this.definition().resources?.length ?? 0});}
     setSource(resource:CharacterResource,type:'internal'|'external'):void {
         resource.sourceType = type;if(type === 'external'){delete resource.contentId;resource.url = '';}else{delete resource.url;resource.contentId = '';}
     }

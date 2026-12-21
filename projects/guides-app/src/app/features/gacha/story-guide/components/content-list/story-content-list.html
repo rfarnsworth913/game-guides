@@ -65,22 +65,24 @@
                 [attr.inert]="collapsed().includes(group.id) ? '' : null">
             <div class="guide-section-clip">
             <div class="guide-row-list">
+                <ng-container *ngTemplateOutlet="chainRequirements; context: { $implicit: group.id }" />
                 @if (group.trackHeaderCompletion) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group }" /> }
                 @if (group.description) { <div class="guide-group-description notes-markdown" [innerHTML]="group.description | ggMarkdown"></div> }
                 @if (group.mainQuest; as mainQuest) {
                     @if (mainQuest.checklists?.length) { <gg-checklist-grid [parent]="mainQuest" [entry]="entry()" [disabled]="disabled()" [busy]="busy()" (toggled)="toggled.emit($event)" /> }
-                    @if (mainQuest.notes || mainQuest.notesRight || mainQuest.context?.requirements?.length) {
+                    @let additional = additionalQuestRequirements(group.id, mainQuest.context);
+                    @if (mainQuest.notes || mainQuest.notesRight || additional.length) {
                         <div class="guide-main-quest-details">
                             <div class="notes-markdown" [innerHTML]="mainQuest.notes | ggMarkdown"></div>
                             @if (mainQuest.notesRight) { <div class="notes-markdown" [innerHTML]="mainQuest.notesRight | ggMarkdown"></div> }
-                            @for (requirement of mainQuest.context?.requirements; track $index) { <p class="guide-requirement"><strong>{{ requirement.type }}:</strong> {{ requirement.text }} @if (requirementTarget(requirement.targetId); as target) { <a [href]="target.url">{{ target.name }}</a> }</p> }
+                            @for (requirement of additional; track $index) { <p class="guide-requirement"><strong>{{ requirement.type }}:</strong> {{ requirement.text }} @if (requirementTarget(requirement.targetId); as target) { <a [href]="target.url">{{ target.name }}</a> }</p> }
                         </div>
                     }
                 }
                 @if (routesEnabled(group.id)) { <ng-container *ngTemplateOutlet="routeList; context: { $implicit: group }" /> }
                 @for (row of outsideRouteRows(group.id, group.rows); track row.id) {
                     <ng-container *ngTemplateOutlet="objective; context: { $implicit: row }" />
-                } @empty { @if (!group.trackHeaderCompletion && !hasGroupChecklistEntries(group.id)) { <p class="guide-empty">No content in this section yet.</p> } }
+                } @empty { @if (!group.trackHeaderCompletion && !groupDefinition(group.id)?.chainRequirements?.length && !hasGroupChecklistEntries(group.id)) { <p class="guide-empty">No content in this section yet.</p> } }
             </div>
             </div>
             </div>
@@ -108,6 +110,25 @@
         </header>
     }
 </ng-template>
+<ng-template #chainRequirements let-id>
+    @if (groupDefinition(id)?.chainRequirements; as gates) {
+        @if (gates.length) {
+            <div class="chain-requirements" role="group" aria-label="Quest chain requirements">
+                <strong><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Requirements</strong>
+                @for (gate of gates; track $index) {
+                    <span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-9m-7 0h7v7"/></svg>
+                        @if (requirementTarget(gate.targetId); as target) {
+                            @if (gate.text !== target.name) { {{ gate.text }} }
+                            <a [href]="target.url">{{ target.name }}</a>
+                        } @else { {{ gate.text }} }
+                    </span>
+                }
+            </div>
+        }
+    }
+</ng-template>
+
 <ng-template #headerDetails let-group let-routeTask="task">
     @if (routeTask || headerTask(group.id); as checklistParent) {
         @if (checklistParent.checklists?.length) { <gg-checklist-grid [parent]="checklistParent" [entry]="entry()" [disabled]="disabled()" [busy]="busy()" (toggled)="toggled.emit($event)" /> }
@@ -170,7 +191,7 @@
     </svg>
 </ng-template>
 <ng-template #objective let-row let-rowAnchor="rowAnchor">
-    <article class="guide-content-row story-search-target" [attr.data-density]="rowDensity(row)" [class.patch-media-row]="mediaRow(row)" [class.guide-row-done]="done(row)" [class.guide-row-heading]="row.rowType === 'heading'" [id]="rowAnchor || anchor(row)" [attr.data-story-row]="row.id" tabindex="-1">
+    <article class="guide-content-row story-search-target" [class.child-quest]="!!row.parentRowId" [attr.data-density]="rowDensity(row)" [class.patch-media-row]="mediaRow(row)" [class.guide-row-done]="done(row)" [class.guide-row-heading]="row.rowType === 'heading'" [id]="rowAnchor || anchor(row)" [attr.data-story-row]="row.id" tabindex="-1">
         @if (row.rowType === 'heading') { <h5>@if (httpUrl(row.contentUrl || ''); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ row.content }}</a> } @else { {{ row.content }} }</h5> }
         @else if (row.rowType === 'note') { <div class="notes-markdown guide-global-note" [innerHTML]="row.notes | ggMarkdown"></div> }
         @else {
@@ -301,6 +322,7 @@
                 @if (!headerOnly(group.id)) {
                 <div class="guide-section-content" [class.collapsed]="collapsed().includes(group.id)" [id]="'guide-world-' + entry().id + '-' + group.id" [attr.inert]="collapsed().includes(group.id) ? '' : null" [attr.aria-hidden]="collapsed().includes(group.id)">
                     <div class="guide-section-clip">
+                        <ng-container *ngTemplateOutlet="chainRequirements; context: { $implicit: group.id }" />
                         @if (groupDefinition(group.id)?.trackHeaderCompletion) { <ng-container *ngTemplateOutlet="headerDetails; context: { $implicit: group }" /> }
                         @if (routesEnabled(group.id)) {
                             <ng-container *ngTemplateOutlet="routeList; context: { $implicit: group }" />

@@ -1,9 +1,19 @@
+import { checkDestination } from "./source-health";
 import type { DataFile, Event, Version } from "@lib/types";
 import type { EventExtraction } from "./extract";
 import { readSource } from "./source-adapters";
 import { recurringEvents } from "./recurring-events";
 import type { GameProfile, GameReport, ImportService, SourcePage } from "./types";
-import { enrichEndfieldEvents } from './endfield-event-details';
+import { durationCandidates, enrichEndfieldEvents } from './endfield-event-details';
+import { enrichGenshinEvents } from './genshin-event-types';
+import { enrichWuwaEvents } from './wuwa-event-types';
+import { enrichZzzEvents } from './zzz-event-types';
+
+const categoryReaders = new Map([
+    ['genshin', enrichGenshinEvents],
+    ['wuwa', enrichWuwaEvents],
+    ['zzz', enrichZzzEvents],
+]);
 
 type Dependencies = {
     read: (url: string) => Promise<SourcePage>;
@@ -15,9 +25,11 @@ export async function jsonSource (url: string): Promise<unknown> {
     for (let attempt = 0; attempt < 3; attempt++) {
         try {
             const response = await fetch(url, { signal: AbortSignal.timeout(30_000), headers: { Accept: "application/json" } });
+            checkDestination(url, response.url || url);
             if (!response.ok) { throw new Error(`HTTP ${response.status} at ${url}.`); }
             return await response.json() as unknown;
         } catch (error) {
+            if (error instanceof Error && error.message.startsWith("Unexpected redirect")) { throw error; }
             last = error;
             if (attempt < 2) { await new Promise((resolve) => { setTimeout(resolve, 1000 * (attempt + 1)); }); }
         }
@@ -35,13 +47,18 @@ export class GameSync {
         const dynamic: Array<Event> = [];
         let version: Version | null = null;
         let versionPage: SourcePage | undefined;
+        let eventPage: SourcePage | undefined;
+        const enrich = categoryReaders.get(this.profile.id);
+        const stored = this.profile.id === 'endfield' || enrich ? await this.dependencies.service?.storedEvents?.(this.profile.name) ?? [] : [];
         const sources = [...new Map(this.config.sourceList.map(source => [`${source.id}\n${source.url}`, source])).values()];
-        for (const source of sources) {
+        for (const configured of sources) {
+            const source = { ...configured, url: configured.url.replace(/\{year\}|%7Byear%7D/gi, String(now.getUTCFullYear())) };
             let events: EventExtraction | null = null;
             try {
-                const result = await readSource(this.profile, source, now, this.dependencies);
+                const result = await readSource(this.profile, source, now, this.dependencies, stored, eventPage);
                 if (result.version) {version = result.version;}
                 if (result.versionPage) { versionPage = result.versionPage; }
+                if (result.eventPage) { eventPage = result.eventPage; }
                 events = result.events;
                 if (events) {
                     if (!events.recognizedTables) { throw new Error("No event schedule recognized; stored events were not cleared."); }
@@ -55,10 +72,26 @@ export class GameSync {
                 report.status = "failed";
             }
         }
-        if (!version) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
+        if (!version && !this.profile.recurringOnly) { report.status = "failed"; report.errors.push("Current version could not be confirmed; previous version remains unchanged."); }
         const failedDetailIds = new Set<string>();
+        if (enrich && eventPage) {
+            const details = await enrich(eventPage, dynamic, stored, this.dependencies.read);
+            dynamic.splice(0, dynamic.length, ...details.events);
+            report.sources.push(...details.outcomes);
+            for (const outcome of details.outcomes.filter(item => item.status === 'failed')) {
+                report.status = 'failed';
+                report.errors.push(`${outcome.id}: ${outcome.error}`);
+            }
+        }
         if (this.profile.id === 'endfield') {
-            const details = await enrichEndfieldEvents(dynamic, this.dependencies.read, this.profile.resetClock.utcOffset, versionPage);
+            const backfill = new Set<string>();
+            for (const event of durationCandidates(stored, eventPage, now)) {
+                if (!dynamic.some(item => item.id === event.id)) {
+                    backfill.add(event.id);
+                    dynamic.push(event);
+                }
+            }
+            const details = await enrichEndfieldEvents(dynamic, this.dependencies.read, this.profile.resetClock.utcOffset, versionPage, backfill);
             dynamic.splice(0, dynamic.length, ...details.events);
             report.sources.push(...details.outcomes);
             for (const outcome of details.outcomes.filter(item => item.status === 'failed')) {

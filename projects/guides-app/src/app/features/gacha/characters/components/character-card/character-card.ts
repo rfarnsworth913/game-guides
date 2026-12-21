@@ -1,6 +1,6 @@
 import { Component, computed, effect, input, output, signal } from '@angular/core';
-import type { CharacterCardViewModel } from '@lib/types/character-display.type';
-import type { Entry } from '@lib/types/workspace.type';
+import type { CharacterCardViewModel } from '@guides-app/features/gacha/characters/types/character-display.type';
+import { CharacterOwnershipStatus } from '../../enums/characters.enum';
 
 @Component({
     selector: 'gg-character-card',
@@ -9,15 +9,16 @@ import type { Entry } from '@lib/types/workspace.type';
     host: { '[class.list-view]': 'list()' },
 })
 export class CharacterCard {
+    readonly status = CharacterOwnershipStatus;
     readonly character = input.required<CharacterCardViewModel>();
     readonly disabled = input(false);
     readonly canAdd = input(true);
     readonly list = input(false);
-    readonly open = output<Entry>();
-    readonly ownership = output<Entry>();
-    readonly favorite = output<Entry>();
+    readonly open = output<string>();
+    readonly ownership = output<string>();
+    readonly favorite = output<string>();
     private readonly failed = signal(false);
-    private readonly source = computed(() => this.character().headshotUrl);
+    private readonly source = computed(() => this.character().art.headshot);
     readonly image = computed(() => this.failed() ? null : this.source());
     constructor() {effect(() => {this.source(); this.failed.set(false);});}
     imageLoaded(event: Event): void {

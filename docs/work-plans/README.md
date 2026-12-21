@@ -1,6 +1,8 @@
 # Game Guides working plans
 
-Updated 2026-12-09 (America/New_York).
+Start with the [unified refactoring tracker](full-task-list.md) for progress, next tasks, type reviews and specialist plans.
+
+Updated 2026-12-21 (America/New_York).
 
 Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Previous completion and evidence are retained in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation facts remain documented; they do not automatically complete tasks.
 
@@ -8,7 +10,7 @@ Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Pr
 - Master tasks: **330**.
 - Completed tasks: **0**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **10670 files**, excluding node_modules.
+- Repository coverage: **9654 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
@@ -30,7 +32,7 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 ## Individual files
 
-- [Current implementation status](implementation-status.md) records recent schema work, validation evidence and remaining gaps.
+- [Current implementation status](full-task-list.md#implementation-evidence) records recent schema work, validation evidence and remaining gaps.
 - [Data types tracker](data-types-tracker.md) lists each declaration file and its type aliases, interfaces and enums. File checkmarks survive regeneration.
 - Expand the file list at the start of each phase.
 - Each task links to that list.
@@ -43,13 +45,13 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 ## Track completed work
 
-1. Check a task in its master using `- [x]`.
+1. Check a task in [the master checklist](full-task-list.md) using `- [x]`.
 2. Add evidence inside that task's `<!-- notes:ID -->` markers.
 3. Keep task IDs and markers intact.
 4. Run `npm run plans:generate`.
 5. Review the generated diff.
 
-Regeneration preserves completion, notes and retired IDs. Current master checkboxes take precedence over the [progress ledger](progress.json). Missing masters retain their ledger state. [Retired task history](retired-tasks.md) preserves removed IDs.
+Regeneration preserves completion, notes and retired IDs. The full checklist accepts task checkboxes, marked notes, file, declaration, lifecycle and specialist checks. Linked plan edits also sync against the [progress ledger](progress.json). Keep review markers intact. Missing masters retain their ledger state. [Retired task history](full-task-list.md#retired-task-history) preserves removed IDs.
 
 Use these commands for manual Todoist updates:
 
@@ -73,11 +75,11 @@ Repeat flags for multiple IDs. Definition changes under completed tasks are flag
 ## Todoist import and manual synchronization
 
 - Upload [active-250-todoist.csv](active-250-todoist.csv) into an empty project.
-- Use [active-250.md](active-250.md) to inspect execution order and file-list links.
+- Use [Active queue](full-task-list.md#active-queue) to inspect execution order and file-list links.
 - Use [full-task-list.md](full-task-list.md) for the complete checklist, including completed tasks and work outside the active batch.
 - The batch contains at most 250 unfinished tasks across all four masters.
 - Dependencies are descriptive. Todoist does not enforce them through this CSV.
-- Copy completed IDs and evidence back to the masters before regeneration.
+- Copy completed IDs and evidence back to the full checklist before regeneration.
 - Standard Todoist CSV export omits completed tasks. Missing rows do not prove completion.
 - Re-importing creates tasks; it does not update existing ones.
 - Use a fresh project per batch, or manually add only new IDs.

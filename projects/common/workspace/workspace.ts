@@ -253,7 +253,6 @@ export function validCatalog(value: unknown, game: string): value is CatalogEntr
             e.members.every((id) => ids.get(id)?.kind === 'characters') &&
             (e.characterDefinition?.recipes ?? []).every(recipe => recipe.materials.every(cost => ids.get(cost.item)?.kind === 'inventory')) &&
             (e.characterDefinition?.resources ?? []).every(resource => resource.sourceType !== 'internal' || (ids.get(resource.contentId!)?.kind === 'story' && ids.get(resource.contentId!)?.game === e.game)) &&
-            (e.characterDefinition?.progressionOverrides ?? []).every(track => (track.upgradeCosts ?? []).every(cost => cost.materials.every(material => ids.get(material.itemId)?.kind === 'inventory'))) &&
             (e.equipmentDefinition?.progressionTracks ?? []).every(track => (track.upgradeCosts ?? []).every(cost => cost.materials.every(material => ids.get(material.itemId)?.kind === 'inventory'))) &&
             e.requirements.every((r) => ids.get(r.item)?.kind === 'inventory'),
     );

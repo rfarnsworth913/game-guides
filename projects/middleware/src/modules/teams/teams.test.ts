@@ -34,7 +34,7 @@ await test('team data rejects duplicate members, invalid names and misplaced per
         validProgressState({
             'genshin/@teams': {
                 ...teamState([team]),
-                characterCollection: emptyCharacterCollection(),
+                characterCollection: emptyCharacterCollection('one'),
             },
         }),
         false,
@@ -129,7 +129,7 @@ await test('team API isolates users and checks game capacity and ownership, incl
         completed: false,
         quantity: 0,
         target: 0,
-        characterCollection: emptyCharacterCollection(),
+        characterCollection: emptyCharacterCollection('one'),
     };
     assert.equal(
         (await patch({ 'genshin/one': owned, 'genshin/@teams': teamState([team]) })).status,
@@ -140,7 +140,7 @@ await test('team API isolates users and checks game capacity and ownership, incl
         (
             await patch(
                 {
-                    'genshin/two': owned,
+                    'genshin/two': {...owned,characterCollection:emptyCharacterCollection('two')},
                     'genshin/@teams': teamState([{ ...team, members: ['one', 'two'] }]),
                 },
                 1,

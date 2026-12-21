@@ -162,7 +162,9 @@ Phase: 02 - Data Types: shared content and account contracts
 After: AR-T01-010, AR-T02-004
 Tasks:
 - Separate shared character definitions from personal builds.
-- Define artwork, skills and attribute contracts.
+- Review artwork, skills, ranks and experience costs against the shared character rules.
+- Round-trip incomplete imports through unrelated saves.
+- Preserve metadata, artwork, role IDs and review flags when rarity is unknown.
 - Preserve story and planner character references.
 Individual files: 01-application-refactoring.md#files-ar-t02
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-T02-005
@@ -893,6 +895,9 @@ Phase: 05 - Data Parsers: refactor the existing pipeline
 After: AR-T03-010, AR-LNT-010, AR-PAR-005
 Tasks:
 - A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
+- Verify one Endfield Daily Activities and Weekly Routine per reset.
+- Check the FGO weekly mission link.
+- Confirm four weekly tasks and alternating Expansion Drills and Extreme Peak resets for Girls Frontline 2.
 Individual files: 01-application-refactoring.md#files-ar-par
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-PAR-006
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1157,6 +1162,7 @@ Tasks:
 - Document current 23:59 date-only display behavior.
 - Test DST, server offsets and inclusive boundaries.
 - Renaming EventSchedule must preserve serialized metadata.
+- Test biweekly anchors, reset boundaries and schedule audits against parser output.
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1178,6 +1184,7 @@ Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-003
 Tasks:
 - Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
+- Check seven-day lead times against short windows, daily limits and manual assignments.
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1206,6 +1213,7 @@ Phase: 06 - Events Management
 After: AR-PAR-010, AR-LNT-010, AR-EVT-006
 Tasks:
 - Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
+- Verify game artwork fallbacks, subtype icons, countdown alignment and display toggles in both themes.
 Individual files: 01-application-refactoring.md#files-ar-evt
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-EVT-007
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1439,6 +1447,8 @@ Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010
 Tasks:
 - Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
+- Validate parentRowId within one group.
+- Reject missing parents, nested grandchildren and grids below child quests.
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1457,6 +1467,8 @@ Phase: 08 - Story Guides: contracts and progression
 After: AR-GAM-010, AR-LNT-010, AR-ST1-002
 Tasks:
 - Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
+- Count child quests once.
+- Test grid inclusion settings, route assignment and preserved completion after parent removal.
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1467,6 +1479,8 @@ After: AR-GAM-010, AR-LNT-010, AR-ST1-003
 Tasks:
 - Main quest/group headers and individual quests are searchable by title.
 - unresolved IDs preserve readable fallback text.
+- Review chainRequirements and older quest references.
+- Suppress duplicate prerequisites while retaining unique links and notes.
 Individual files: 01-application-refactoring.md#files-ar-st1
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST1-004
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1532,6 +1546,8 @@ Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010
 Tasks:
 - Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
+- Test isolated requirement drafts, linked descriptions, keyboard ordering and cancellation.
+- Block parent saves during unfinished edits.
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-001
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1541,6 +1557,8 @@ Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-001
 Tasks:
 - Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
+- Check the shared quest editor, child quest controls and Checklist Grid menu.
+- Verify parent moves keep children together and deletion retains independent rows.
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-002
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1551,6 +1569,7 @@ After: AR-ST1-010, AR-LNT-010, AR-ST2-002
 Tasks:
 - Image and dropdown presets replace local variants.
 - pending uploads survive panel switches and failed saves.
+- Verify embedded banner legends, group icon previews, sidebar defaults and reference URL actions.
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-003
 Record completion by stable ID in the master.","2","1","","","","","","",""
@@ -1596,6 +1615,7 @@ Phase: 09 - Story Guides: templates and editors
 After: AR-ST1-010, AR-LNT-010, AR-ST2-007
 Tasks:
 - Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
+- Review Group Settings switches, expandable requirement rows and nested editors at mobile widths.
 Individual files: 01-application-refactoring.md#files-ar-st2
 Machine-readable file list: file-modification-plan.json -> tasks -> AR-ST2-008
 Record completion by stable ID in the master.","2","1","","","","","","",""

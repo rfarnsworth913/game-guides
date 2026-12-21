@@ -93,7 +93,7 @@ describe('World Quest hierarchy', () => {
         fixture.componentInstance.selectTemplateDetails(); fixture.detectChanges(); await fixture.whenStable();
         const root = fixture.nativeElement as HTMLElement;
         const details = root.querySelector('.section-editor-template-details')!;
-        expect(details.querySelector('.world-header-image-editor legend')?.textContent).toBe('Header Background');
+        expect(details.querySelector('.world-header-image-editor')?.textContent).toContain('Header Background');
         expect(details.querySelector('.world-header-image-editor img.image-preview')?.getAttribute('src')).toBe(data.imageUrl);
         const labels = [...details.querySelectorAll('label')].map(label => label.textContent?.trim());
         expect(labels.some(label => /^(Availability|Start date|End date)/.test(label ?? ''))).toBe(false);

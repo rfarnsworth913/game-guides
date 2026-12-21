@@ -11,6 +11,7 @@ export enum EventType {
 export enum EventRecurrence {
     Daily = "daily",
     Weekly = "weekly",
+    Biweekly = "biweekly",
     WeeklyLinked = "weekly-linked",
     Monthly = "monthly",
     None = "none",

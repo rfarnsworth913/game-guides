@@ -95,13 +95,13 @@ await test('game dashboard projections aggregate shared material needs and prior
         entry('category-a', 'achievements', { category: 'progress-category' }),
         entry('category-b', 'achievements', { category: 'progress-category' }),
     ].map(toCatalog));
-    const collection = { ...emptyCharacterCollection(), owned: true, level: 10, target: { level: 50, gear: {}, progression: {} } };
+    const collection = { ...emptyCharacterCollection('hero'), owned: true, current: {level: 10, experience: 0, skillLevels: []}, target: { level: 50 } };
     const value = dashboardGame(game, {
         'genshin/currency': { completed: false, quantity: 8, target: 0 },
         'genshin/plan-a': { completed: false, quantity: 0, target: 1 },
         'genshin/plan-b': { completed: false, quantity: 0, target: 1 },
         'genshin/hero': { completed: false, quantity: 0, target: 0, characterCollection: collection },
-        'genshin/another': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection(), owned: true } },
+        'genshin/another': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection('hero'), owned: true } },
         'genshin/category-a': { completed: true, quantity: 0, target: 0 },
     }, true);
     assert.deepEqual(value.materials, { sufficient: 0, partial: 1, missing: 0 }, 'eight units cannot satisfy two six-unit plans; unused materials are excluded');

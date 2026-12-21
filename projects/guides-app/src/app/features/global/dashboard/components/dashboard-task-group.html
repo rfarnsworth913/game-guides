@@ -12,7 +12,13 @@
                     <div class="dashboard-event task-row" [class.is-completed]="entry.completed">
                         <input ggCheckbox #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
                         <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}</a>
-                        <span class="type-badge">{{ typeLabel(entry) }}</span>
+                        @if (now(); as time) {
+                            @let deadline = timing(entry, time);
+                            <span class="task-meta">
+                                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="typeIcon(entry)" /></svg> {{ typeLabel(entry) }}</span>
+                                <span [class.due-today]="deadline.dueToday">{{ deadline.label }}</span>
+                            </span>
+                        } @else {<span class="type-badge">{{ typeLabel(entry) }}</span>}
                     </div>
                 }
             </div>

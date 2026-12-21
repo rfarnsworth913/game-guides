@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { ACHIEVEMENT_TYPES, isValidAchievement, isValidAchievementCategory } from '@common/achievements/achievements';
 import { AchievementType } from '@lib/enums/achievements.enum';
 import { requireAchievementDefinition, requireAchievementCategoryDefinition } from '@common/achievements/achievement-catalog';
@@ -223,7 +224,7 @@ export class Achievements {
         this.editor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(category ? EntityType.Achievement : EntityType.AchievementCategory),
                   game: this.game(),
                   kind: category ? 'achievements' : 'achievement-category',
                   name: '',

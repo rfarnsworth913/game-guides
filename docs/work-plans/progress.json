@@ -171,7 +171,7 @@
     },
     "AR-T02-005": {
       "completed": false,
-      "notes": "",
+      "notes": "2026-12-14 - Migrated character cards, filters and details to feature-local display types. Cards emit IDs and use ownership and goal enums. Verified artwork fallbacks, classification filters and level progress. Follow the [character data unification checklist](character-unification.md) for contract design and mapping. 2026-12-15 - Removed character-editor.type.ts and migrated all imports. Covered rank IDs, EXP, rarity, skill types and equipment restrictions with round-trip tests.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null
@@ -1921,7 +1921,7 @@
     },
     "AR-OTH-005": {
       "completed": false,
-      "notes": "",
+      "notes": "Follow the [character data unification checklist](character-unification.md) for adapter retirement and cutover. The workspace API still uses compatibility projections pending a separate stored-data audit.",
       "completedAt": null,
       "initialBaseline": false,
       "completedDefinitionHash": null

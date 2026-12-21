@@ -7,7 +7,7 @@ Superseded guides can be removed once their full content is preserved here. Keep
 | Original source | New location | Source status | Captured | Stored reference SHA-256 |
 | --- | --- | --- | --- | --- |
 | `CHANGLOG.md` | [application](01-application-refactoring.md#reference-changlog-md) | Retained source / entry point | 2026-11-29 | `050fdcad4596eb4f006506e195b39added52c6f3e830c2d7c26fed1848c73b0c` |
-| `docs/application-type-checklist.md` | [application](01-application-refactoring.md#reference-docs-application-type-checklist-md) | Removed; full reference retained | 2026-11-29 | `10ed37474ceea915f3d8c76bac1e2eba96b0d5ccdf8c284737ba888cbb55e2b3` |
+| `docs/application-type-checklist.md` | [application](01-application-refactoring.md#reference-docs-application-type-checklist-md) | Removed; full reference retained | 2026-11-29 | `3e9d0e977c7edcf77e5eb9b37888b620ce32d51156a79c93f1fb770fbb6e5208` |
 | `docs/browser-integration.md` | [launch](03-go-live.md#reference-docs-browser-integration-md) | Removed; full reference retained | 2026-11-29 | `683e5df6815ccd106e80751c5378760294c42cde82c421155adf5b402d6d2524` |
 | `docs/character-details.md` | [features](04-ai-feature-implementation.md#reference-docs-character-details-md) | Removed; full reference retained | 2026-11-29 | `3b3c0d0dc3dbe3bc016ab1b1c764ac02b20898007903c66c655f17b8aeafd909` |
 | `docs/character-management-extension.md` | [features](04-ai-feature-implementation.md#reference-docs-character-management-extension-md) | Removed; full reference retained | 2026-11-29 | `fde82ffcf8d45d42244ffdfe3d69210d6e48c52b4a99ba19b9cf616d7396888e` |

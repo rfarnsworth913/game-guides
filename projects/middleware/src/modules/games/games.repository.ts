@@ -1,3 +1,4 @@
+import {toWorkspaceCharacter,toWorkspaceRules,storeCharacter,storeRules,type StoredRules,type StoredCharacter} from '../documents/character-document';
 import { GameVisibility } from '@lib/enums/games.enum';
 import { catalogEventScheduleIssues, eventCollectionIssues } from '@common/events/event-catalog-validation';
 import {validEventProgressAliases} from '@common/events/event-progress-migration';
@@ -6,11 +7,14 @@ import {validEventDefinition} from '@common/events/event-definition';
 import { ApiError } from '../../core/errors/app-error';
 import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 import { BSON, Collection, Document } from 'mongodb';
-import type { CatalogEntry, GameSnapshot } from "@lib/types/workspace.type";
+import type {
+    CatalogEntry,
+    GameSnapshot,
+    WorkspaceCharacterRules as CharacterRules
+} from '@lib/types/workspace.type';
 import { GAMES } from "@lib/constants/workspace.constants";
 import { decodeEntries, mergeEntries, migrateDocument } from "../documents/game-document";
 import { normalizeStory } from "../documents/stories/story-document";
-import type { CharacterRules } from "@lib/types/character.type";
 import { characterDefinitionFits, validCharacterRules } from "@common/characters/characters";
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 import type { GameRegistration } from '@lib/types/games.type';
@@ -115,6 +119,11 @@ export class GameRepository {
             throw new ApiError(404, 'Game document not found.');
         }
         const flat=flatGameDocument(document);
+        if (flat['characterSchema'] === 1) {
+            flat['storedCharacterRules']=flat['characterRules'] as StoredRules;
+            flat['characterRules']=toWorkspaceRules(flat['characterRules'] as StoredRules);
+            flat['characters']=(flat['characters'] as StoredCharacter[]).map(x=>toWorkspaceCharacter(x,id,flat['storedCharacterRules'] as StoredRules));
+        }
         const events=flat['events'] as unknown[] | undefined;
         if (Array.isArray(events)) {
             const next=events.map(event=>validEventDefinition(event) ? currentEventOccurrence(event) : event);
@@ -188,8 +197,8 @@ export class GameRepository {
     async parsed(id: string): Promise<Record<string, unknown>> {
         const document = await this.document(id);
         return Object.fromEntries(
-            Object.entries(document).filter(
-                ([key]) => !['_eventProgressAliases', '_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
+            Object.entries(document['characterSchema']===1 ? {...document,characters:(document['content'] as Document)['characters'] as StoredCharacter[]} : document).filter(
+                ([key]) => !['storedCharacterRules','_eventProgressAliases', '_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
             ),
         );
     }
@@ -214,12 +223,6 @@ export class GameRepository {
         if (rules && entries.some(entry => entry.characterDefinition && !characterDefinitionFits(entry.characterDefinition, entry.rarity, rules))) {
             throw new ApiError(400, 'Character definitions do not match the game\'s rarity, weapon, damage, or role options. Update the options or definitions together.');
         }
-        const invalidProfiles = rules?.progressionProfiles?.some(profile => profile.gameId !== id ||
-            profile.tracks.some(track => (track.upgradeCosts ?? []).some(cost =>
-                cost.materials.some(material => !entries.some(entry => entry.id === material.itemId && entry.kind === 'inventory')))));
-        if (invalidProfiles) {
-            throw new ApiError(400, 'Progression profiles must belong to this game and reference its inventory materials.');
-        }
         const merged = mergeEntries(document, entries);
         const mergedEvents: unknown = merged.events;
         if (Array.isArray(mergedEvents) && mergedEvents.some((event: unknown) => !!event && typeof event === 'object' && 'classification' in event)) {
@@ -227,7 +230,15 @@ export class GameRepository {
             const issues = eventCollectionIssues(mergedEvents);
             if (issues.length) { throw new ApiError(400, issues.join(' ')); }
         }
-        const fields = { ...(document['gameId'] ? { content: { ...document['content'] as Document, ...merged } } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
+        const characters=merged.characters.filter(x=>x.kind==='characters');
+        const prior=document['storedCharacterRules'] as StoredRules | undefined;
+        const previous=prior ? (document['content'] as Document)['characters'] as StoredCharacter[] : [];
+        const storedRules=storeRules(id,rules,characters,prior);
+        const stored=characters.map(entry=>storeCharacter(entry,previous.find(x=>x.id===entry.id),storedRules));
+        const fields = document['gameId'] && (prior || characters.length || rules) ? {
+            content:{...document['content'] as Document,...merged,characters:stored},
+            characterRules:storedRules,characterSchema:1,_revision:revision+1
+        } : { ...(document['gameId'] ? { content: { ...document['content'] as Document, ...merged } } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
         this.checkSize({ ...document, ...fields });
         const result = await this.collection.updateOne(
             { _id: document['_id'] as import('mongodb').ObjectId, _revision: revision },

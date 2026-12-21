@@ -1,3 +1,4 @@
+import type { StoryContext } from '@lib/types/story-context.type';
 import type { StoryTableRow } from '@lib/types/story-template.type';
 import type { WorldQuestGroupType } from '@lib/types/world-quest.type';
 
@@ -19,6 +20,8 @@ export type StoryGroup = {
     title: string;
     icon?: string;
     description?: string;
+    /** Shared access conditions displayed once above the group's objectives. */
+    chainRequirements?: StoryContext['requirements'];
 
     /** Optional external destination for the group's title. */
     contentUrl?: string;

@@ -322,18 +322,19 @@
                 @if (error) {
                     <p class="error" role="alert">{{ error }}</p>
                 }
+                @if (chainEdit.active(); as group) { <p role="status">Finish or cancel the requirement in {{ group }} before saving.</p> }
                 <div class="modal-actions">
                     @if (entry.kind === 'story-category') {
                         <button type="button" [disabled]="busy()" (click)="editor = null">Cancel</button>
-                        <button type="submit" class="primary" [disabled]="busy() || sectionForm.invalid || !entry.name.trim()">
+                        <button type="submit" class="primary" [disabled]="busy() || !!chainEdit.active() || sectionForm.invalid || !entry.name.trim()">
                             @if (isNewEntry(entry)) { <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v16M4 12h16" /></svg> }
                             {{ isNewEntry(entry) ? 'Create Group' : 'Save Changes' }}
                         </button>
                     } @else if (isNewSubsection()) {
-                        <button type="submit" class="primary" [disabled]="busy() || sectionForm.invalid || !validNewSubsection()">Create Subsection</button>
+                        <button type="submit" class="primary" [disabled]="busy() || !!chainEdit.active() || sectionForm.invalid || !validNewSubsection()">Create Subsection</button>
                         <button type="button" class="cancel-create" (click)="editor = null">Cancel</button>
                     } @else {
-                        <button type="submit" class="primary" [disabled]="busy() || sectionForm.invalid">Save changes</button>
+                        <button type="submit" class="primary" [disabled]="busy() || !!chainEdit.active() || sectionForm.invalid">Save changes</button>
                         <button type="button" (click)="editor = null">Cancel</button>
                     }
                 </div>

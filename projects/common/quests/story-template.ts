@@ -39,6 +39,23 @@ export function storyImageUrl(value: string): string | null {
         ? value
         : httpUrl(value);
 }
+function validQuestChildren(data: PatchOverview): boolean {
+    for (const group of data.groups ?? []) {
+        if (group.mainQuest?.parentRowId || group.headerTask?.parentRowId || group.routes?.some(route => route.headerTask?.parentRowId)) {return false;}
+    }
+    const parents = new Map<string, StoryTableRow>();
+    for (const row of data.rows) {
+        const key = row.groupId ?? '';
+        if (!row.parentRowId) {
+            parents.set(key, row);
+            continue;
+        }
+        const parent = parents.get(key);
+        if (!parent || parent.id !== row.parentRowId || (parent.rowType && parent.rowType !== 'quest')) {return false;}
+    }
+    return true;
+}
+
 export function validStoryTableRow(value: unknown): value is StoryTableRow {
     if (!value || typeof value !== 'object' || Array.isArray(value)) {return false;}
     const row = value as StoryTableRow;
@@ -58,6 +75,7 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                         'notes',
                         'notesRight',
                         'groupId',
+                        'parentRowId',
                         'contentUrl',
                         'thumbnailUrl',
                         'duration',
@@ -81,6 +99,8 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                         (!row.contentUrl || !!httpUrl(row.contentUrl)))) &&
                 (row.thumbnailUrl === globalThis.undefined || (typeof row.thumbnailUrl === 'string' && row.thumbnailUrl.length <= 2048 && (!row.thumbnailUrl || !!storyImageUrl(row.thumbnailUrl)))) &&
                 (row.duration === globalThis.undefined || (typeof row.duration === 'string' && (!row.duration || /^(?:\d{1,3}:[0-5]\d|\d{1,3}:[0-5]\d:[0-5]\d)$/.test(row.duration)))) &&
+                (row.parentRowId === globalThis.undefined || (typeof row.parentRowId === 'string' && !!row.parentRowId &&
+                    (!row.rowType || row.rowType === 'quest') && !row.checklists?.length)) &&
                 (row.groupId === globalThis.undefined || typeof row.groupId === 'string')
     );
 }
@@ -122,6 +142,8 @@ export function trimPatchOverviewText(patch: PatchOverview): void {
         if (group.contentUrl !== globalThis.undefined) {group.contentUrl = group.contentUrl.trim();}
         if (group.defaultPatch !== globalThis.undefined) {group.defaultPatch = group.defaultPatch.trim();}
         if (group.mainQuest) {trimStoryRow(group.mainQuest);}
+        if (group.chainRequirements?.length) {trimStoryContext({ requirements: group.chainRequirements });}
+        else {delete group.chainRequirements;}
         if (group.headerTask) {trimStoryRow(group.headerTask);}
     }
     for (const row of checklistParentRows(patch, true)) {
@@ -239,7 +261,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                 patch.groups.every(
                     (group) =>
                         group &&
-                        Object.keys(group).every((key) => ['id', 'title', 'icon', 'description', 'defaultPatch', 'mainQuest', 'worldQuestMode', 'objectiveIds', 'groupType', 'contentUrl', 'trackHeaderCompletion', 'headerCompletion', 'headerTask', 'routesEnabled', 'routes'].includes(key)) &&
+                        Object.keys(group).every((key) => ['id', 'title', 'icon', 'description', 'chainRequirements', 'defaultPatch', 'mainQuest', 'worldQuestMode', 'objectiveIds', 'groupType', 'contentUrl', 'trackHeaderCompletion', 'headerCompletion', 'headerTask', 'routesEnabled', 'routes'].includes(key)) &&
                         validStoryRoutes(group, patch) &&
                         (group.routes ?? []).every(route => route.contentUrl === globalThis.undefined || typeof route.contentUrl === 'string' && (!route.contentUrl || !!httpUrl(route.contentUrl))) &&
                         (group.routes ?? []).every(route =>
@@ -251,6 +273,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                         (group.headerCompletion === globalThis.undefined || ['manual', 'any-required', 'all-required'].includes(group.headerCompletion)) &&
                         (!group.trackHeaderCompletion || !!group.headerTask) &&
                         (group.headerTask === globalThis.undefined || (validStoryTableRow(group.headerTask) && (!group.headerTask.rowType || group.headerTask.rowType === 'quest') && !group.headerTask.progressionRole && (!group.headerTask.groupId || group.headerTask.groupId === group.id))) &&
+                        validStoryContext({ requirements: group.chainRequirements }) &&
                         [group.icon, group.description].every(value => value === globalThis.undefined || (typeof value === 'string' && value.length <= 4000)) &&
                         (group.contentUrl === globalThis.undefined || (typeof group.contentUrl === 'string' && (!group.contentUrl || !!httpUrl(group.contentUrl)))) &&
                         (group.groupType === globalThis.undefined || ['quest', 'content'].includes(group.groupType)) &&
@@ -273,6 +296,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                     (typeof row.groupId === 'string' &&
                         patch.groups?.some((group) => group.id === row.groupId))),
         ) &&
+        validQuestChildren(patch) &&
         hasUniqueChecklistIds(patch) &&
         new Set([...patch.rows.map((row) => row.id), ...(patch.groups ?? []).flatMap(group => [group.mainQuest?.id, group.headerTask?.id, ...(group.routes ?? []).map(route => route.headerTask?.id)].filter((id): id is string => !!id))]).size === patch.rows.length + (patch.groups ?? []).reduce((sum, group) => sum + Number(!!group.mainQuest) + Number(!!group.headerTask) + (group.routes ?? []).filter(route => !!route.headerTask).length, 0)
     );

@@ -1,0 +1,84 @@
+﻿@let count = rows().length;
+@let busy = !!state.active() || deleting >= 0;
+<header>
+    <button class="toggle" type="button" [attr.aria-expanded]="expanded()" [disabled]="draft() || deleting >= 0" (click)="expanded.set(!expanded())">
+        <svg aria-hidden="true" viewBox="0 0 24 24" [class.open]="expanded()"><path d="m9 5 7 7-7 7"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="types.prerequisite.path"/></svg>
+        Quest Chain Requirements <small>{{ count }}</small>
+    </button>
+    <button class="add" type="button" [disabled]="busy || count >= 100" (click)="begin()">+ Add</button>
+</header>
+@if (expanded()) {
+    @if (!count && !draft()) { <p>No requirements.</p> }
+    @for (item of rows(); track item; let i = $index) {
+        @if (draft() && index === i) {
+            <ng-container *ngTemplateOutlet="editor" />
+        } @else {
+            <div class="line" (dragover)="dragging >= 0 && $event.preventDefault()" (drop)="move(dragging, i, $event)">
+                <button type="button" class="handle" [disabled]="busy" [attr.draggable]="!busy" [attr.data-handle]="i"
+                    title="Reorder with Alt + Up or Down" [attr.aria-label]="'Reorder requirement ' + (i + 1)" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+                    (dragstart)="dragging = i; $event.stopPropagation(); $event.dataTransfer?.setData('text/plain', i.toString())" (dragend)="dragging = -1"
+                    (keydown.alt.arrowup)="move(i, i - 1, $event)" (keydown.alt.arrowdown)="move(i, i + 1, $event)">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1" stroke-width="4"/></svg>
+                </button>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="types[item.type]?.path || types.prerequisite.path"/></svg>
+                <div class="copy">{{ item.text }}<small>{{ types[item.type]?.label || item.type }}
+                    @if (item.targetId) { · Linked to {{ links().get(item.targetId)?.name || 'Unavailable content' }} }
+                </small></div>
+                @if (deleting === i) {
+                    <div class="actions">Delete requirement?
+                        <button type="button" class="keep" (click)="confirmDelete(false)">Cancel</button>
+                        <button type="button" (click)="confirmDelete(true)">Delete</button>
+                    </div>
+                } @else {
+                    <button type="button" [attr.data-edit]="i" [disabled]="busy" title="Edit requirement" [attr.aria-label]="'Edit requirement ' + (i + 1)" (click)="begin(i)">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4-13 13-5 1z M14 6l4 4"/></svg>
+                    </button>
+                    <button type="button" [attr.data-delete]="i" [disabled]="busy" title="Delete requirement" [attr.aria-label]="'Delete requirement ' + (i + 1)" (click)="askDelete(i)">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7"/></svg>
+                    </button>
+                }
+            </div>
+        }
+    }
+    @if (draft() && index === count) { <ng-container *ngTemplateOutlet="editor" /> }
+}
+<ng-template #editor>
+    @if (draft(); as value) {
+        <div class="draft" (keydown.escape)="$event.stopPropagation(); finish(false)">
+            <div class="fields">
+                <label>Type<select ggSelect [ngModelOptions]="{ standalone: true }" [ngModel]="value.type" (ngModelChange)="change({ type: $event })">
+                    @for (type of choices; track type) { <option [value]="type" [attr.data-icon-path]="types[type].path">{{ types[type].label }}</option> }
+                </select></label>
+                <div class="description">
+                    <div class="input-wrap">
+                        <label>Description<textarea #description rows="1" maxlength="4000" aria-required="true"
+                            placeholder="Describe a requirement or link a quest" [value]="value.text" (input)="change({ text: description.value })"></textarea></label>
+                        <button type="button" class="link-action" [class.has-link]="value.targetId"
+                            [attr.aria-expanded]="searching()" [attr.aria-label]="value.targetId ? 'Change linked content' : 'Link existing content'"
+                            [title]="value.targetId ? 'Change linked content' : 'Link existing content'"
+                            (click)="searching() ? link(value.targetId || '') : search()">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></svg>
+                        </button>
+                    </div>
+                    @if (searching()) {
+                        <gg-requirement-picker [entries]="entries()" [game]="game()" (valueChange)="link($event)" />
+                        <button type="button" (click)="link(value.targetId || '')">Close search</button>
+                    } @else if (value.targetId) {
+                        @let target = links().get(value.targetId);
+                        <div class="linked">
+                            <div class="copy">@if (target?.name !== value.text) { {{ target?.name || 'Unavailable content' }} }
+                                <small>{{ target?.detail || value.targetId }} ? {{ game() }} @if (target?.patch) { ? Patch {{ target?.patch }} }</small>
+                            </div>
+                            <button type="button" (click)="link('')">Unlink</button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="actions">
+                <button type="button" (click)="finish(false)">Cancel</button>
+                <button type="button" class="confirm" [disabled]="!valid()" (click)="finish(true)">{{ index === count ? 'Add requirement' : 'Done' }}</button>
+            </div>
+        </div>
+    }
+</ng-template>

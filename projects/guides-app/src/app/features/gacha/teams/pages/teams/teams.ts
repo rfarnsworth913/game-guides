@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -83,7 +84,7 @@ export class Teams {
         this.characterSearch.set('');
         this.draft = team
             ? structuredClone(team)
-            : { id: crypto.randomUUID(), name: '', notes: '', members: [] };
+            : { id: generateId(EntityType.Team), name: '', notes: '', members: [] };
     }
     toggle(id: string): void {
         if (!this.draft || this.busy()) {return;}

@@ -1,11 +1,16 @@
+import { controlValues, writeTrack } from '@common/characters/character-values';
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
-import {Component, input, output, inject, OnInit, ElementRef} from '@angular/core';
+import {Component, computed, input, output, inject, OnInit, ElementRef} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
-import type {Entry} from '@lib/types/workspace.type';
-import type {CharacterCollection, CharacterRules, CharacterProgression} from '@lib/types/character.type';
-import type {ProgressionTrackDefinition} from '@lib/types/character-extension.type';
+import type {
+    Entry,
+    WorkspaceCharacterCollection as CharacterCollection,
+    WorkspaceCharacterRules as CharacterRules,
+} from '@lib/types/workspace.type';
+import type {ProgressionTrackDefinition} from '@lib/types/progression-control.type';
 import type {EquipmentInstance} from '@lib/types/equipment.type';
 import {WorkspaceStore} from '../../../../../core/state/workspace.store';
 import {DialogFocusDirective} from '../../../../../shared/directives/dialog-focus/dialog-focus';
@@ -14,8 +19,8 @@ import {CharacterResources} from './character-resources';
 import {FarmingMaterialTile} from '../../../shared/components/material-tile/farming-material';
 import {characterCard} from '../../utils/character-inventory';
 import {emptyCharacterCollection, emptyCharacterDefinition, characterCollectionFits, validCharacterCollection, guideUrl} from '@common/characters/characters';
-import {characterDetailsTracks, characterTarget, setCharacterTrack, requiredPromotion, trackGoalPercent, progressionCap} from '@common/characters/character-details';
-import {characterTrackValue, characterProgressIssues} from '@common/characters/character-progression';
+import {characterDetailsTracks, setCharacterTrack, requiredPromotion, trackGoalPercent, progressionCap} from '@common/characters/character-details';
+import {characterTrackValue} from '@common/characters/character-progression';
 import {characterMaterialCosts, progressionMaterialCosts} from '@common/characters/character-materials';
 import {equipmentFits,equipmentInstanceIssues} from '@common/characters/character-equipment';
 import {trackMinimum,characterHeadshotUrl} from '@common/characters/character-extension';
@@ -60,10 +65,10 @@ export class CharacterDetails implements OnInit {
     private inventoryBaseline = new Map<string,string>();
     ngOnInit():void {
         const entry = this.entry();
-        this.build = structuredClone(entry.characterCollection ?? {...emptyCharacterCollection(),owned:false});
+        this.build = structuredClone(entry.characterCollection ?? {...emptyCharacterCollection(entry.id),owned:false});
         if (!entry.characterCollection) {
             const level = this.rules() ? characterDetailsTracks(this.rules()!,entry.characterDefinition).find(track => track.type === 'level') : null;
-            if (level) {this.build.level = trackMinimum(level);}
+            if (level) {this.build.current.level = trackMinimum(level);}
         }
         this.inventory = structuredClone(this.entries().filter(item => item.game === entry.game && item.kind === 'inventory'));
         this.inventoryBaseline = new Map(this.inventory.map(item => [item.id,JSON.stringify(item.equipmentInstances ?? [])]));
@@ -78,19 +83,10 @@ export class CharacterDetails implements OnInit {
         (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
     }
     definition() {return this.entry().characterDefinition ?? emptyCharacterDefinition();}
-    card() {return characterCard(this.entry(),this.rules());}
+    readonly card = computed(() => characterCard(this.entry(), this.rules()));
     gameTitle():string {return this.gameName() || this.store.games?.().find(game => game.gameId === this.entry().game)?.name || this.entry().game;}
     rarityStars():number[] {return Number.isInteger(this.entry().rarity) && this.entry().rarity > 0 && this.entry().rarity <= 20 ? Array.from({length:this.entry().rarity},(_,index) => index) : [];}
-    private headerAttribute(ids:string[]):{id:string;value:string}|null {
-        for (const id of ids) {
-            const match = Object.entries(this.definition().attributes ?? {}).find(([key]) => key.replace(/[-_ ]/g,'').toLowerCase() === id && this.rules()?.attributes?.find(attribute => attribute.id === key)?.visibleInDetails !== false);
-            if (!match || typeof match[1] === 'boolean') {continue;}
-            const value = Array.isArray(match[1]) ? match[1].join(', ') : String(match[1]);
-            if(value.trim()){return {id:match[0],value};}
-        }
-        return null;
-    }
-    subtitle():string {return this.entry().characterInformation?.subtitle || this.headerAttribute(['title','epithet','subtitle'])?.value || '';}
+    subtitle():string {return this.entry().characterInformation?.subtitle || '';}
     headerArtwork():string|null {
         if(this.headerArtworkFailed){return null;}
         const value = !this.headerBannerFailed && this.definition().banner || this.entry().characterInformation?.imageUrl || '';
@@ -103,14 +99,9 @@ export class CharacterDetails implements OnInit {
     }
     headerFacts():{id:string;label:string;value:string;icon:string}[] {
         const facts:{id:string;label:string;value:string;icon:string}[] = [];
-        const constellation = this.headerAttribute(['constellation']);
-        if(constellation){facts.push({id:'constellation',label:'Constellation',value:constellation.value,icon:'m4 4 16 16M20 4 4 20M3 8l5-5M16 21l5-5M3 16l5 5M16 3l5 5'});}
-        const organization = this.headerAttribute(['organization','organisation','affiliation','faction']);
-        const faction = organization?.value || this.entry().characterInformation?.faction;
-        if(faction){facts.push({id:'organization',label:organization ? this.rules()?.attributes?.find(attribute => attribute.id === organization.id)?.label || (organization.id.toLowerCase() === 'faction' ? 'Faction' : 'Organization') : 'Faction',value:faction,icon:'m3 9 9-6 9 6H3ZM5 11v8M10 11v8M14 11v8M19 11v8M3 21h18'});}
-        const birthday = this.headerAttribute(['birthday','birthdate']);
-        if(birthday){facts.push({id:'birthday',label:'Birthday',value:birthday.value,icon:'M4 12h16v9H4zM4 16c2-3 4 3 6 0s4 3 6 0 4 0 4 0M8 12V8m4 4V8m4 4V8M8 3v2m4-2v2m4-2v2'});}
-        const release = this.headerAttribute(['releasedate','release'])?.value || this.entry().characterInformation?.releaseDate;
+        const faction = this.entry().characterInformation?.faction;
+        if(faction){facts.push({id:'organization',label:'Faction',value:faction,icon:'m3 9 9-6 9 6H3ZM5 11v8M10 11v8M14 11v8M19 11v8M3 21h18'});}
+        const release = this.entry().characterInformation?.releaseDate;
         if(release){
             const date = /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(release) ? new Date(release.length === 10 ? `${release}T00:00:00Z` : release) : null;
             const value = date && Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === release.slice(0,10) ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : release;
@@ -138,85 +129,88 @@ export class CharacterDetails implements OnInit {
         const value = id === 'damageType' ? this.entry().characterInformation?.damageTypeIcon : null;
         return value && value.length <= 16 && !value.includes('/') && !value.includes(':') ? value : null;
     }
-    referenceAttributes():{id:string;label:string;value:string}[] {
-        const card = this.card(), configured = this.rules()?.attributes;
-        return configured?.length ? configured.filter(attribute => attribute.visibleInDetails !== false).slice().sort((a,b) => a.displayOrder - b.displayOrder).flatMap(attribute => card.attributeValues[attribute.id]?.length ? [{id:attribute.id,label:attribute.label,value:card.attributeValues[attribute.id]!.join(', ')}] : []) : card.attributes;
-    }
-    addPersonalGuide():void {(this.build.personalGuides ??= []).push({title:'',url:''});}
+    readonly classifications = computed(() => [
+        { id: 'damageType', label: 'Damage type', value: this.card().damageType },
+        { id: 'weaponType', label: 'Weapon', value: this.card().weaponType },
+    ].filter(item => item.value.trim()));
     tracks():ProgressionTrackDefinition[] {return this.rules() ? characterDetailsTracks(this.rules()!,this.definition()) : [];}
     skillTracks():ProgressionTrackDefinition[] {return this.tracks().filter(track => track.type === 'skill' || track.type === 'unlock' || track.storage?.field === 'skillLevels');}
     levelTracks():ProgressionTrackDefinition[] {const skills = new Set(this.skillTracks().map(track => track.id)); return this.tracks().filter(track => !skills.has(track.id));}
     isWeapon(slot:CharacterRules['equipmentSlots'][number]):boolean {return slot.system === 'weapon' || (!slot.system && slot.id.toLowerCase() === 'weapon');}
     slots(weapon:boolean) {return (this.rules()?.equipmentSlots ?? []).filter(slot => this.isWeapon(slot) === weapon);}
     tabs():{id:string;label:string}[] {
-        if (this.definition().attributes?.['playable'] === false) {return [];}
+        if (this.definition().playable === false) {return [];}
         return [...(this.levelTracks().length ? [{id:'level',label:this.levelTracks().some(track => track.type === 'level') ? 'Level & Promotion' : 'Progression'}] : []), ...(this.skillTracks().length ? [{id:'skills',label:'Skills'}] : []), ...(this.slots(true).length ? [{id:'weapon',label:this.slots(true).length === 1 ? this.slots(true)[0]!.label : 'Weapon'}] : []), ...(this.slots(false).length ? [{id:'equipment',label:'Equipment'}] : [])];
     }
-    target():CharacterProgression {return this.build.target ? {...this.build,...this.build.target,trackValues:{...this.build.trackValues,...this.build.target.trackValues},nodeStates:{...this.build.nodeStates,...this.build.target.nodeStates}} : this.build;}
+    current() {return controlValues(this.build,this.rules() ?? globalThis.undefined);}
+    target() {return controlValues(this.build,this.rules() ?? globalThis.undefined,true);}
     changeTrack(track:ProgressionTrackDefinition, change:{target:boolean;value:number}):void {
         if (this.busy()) {return;}
-        const state = change.target ? characterTarget(this.build) : this.build;
-        setCharacterTrack(state,track,change.value);
+        const state = change.target ? (this.build.target ??= {}) : this.build.current;
+        writeTrack(state,track,change.value,this.rules()!);
         if (change.target && (track.type === 'level' || track.storage?.field === 'level') && this.rules()?.ascensionRanks?.length) {
             const rank = requiredPromotion(this.rules()!,change.value);
-            if (rank !== null) {state.ascensionRank = Math.max(state.ascensionRank ?? 0,rank);}
+            if (rank !== null) {state.ascensionRankId = this.rules()!.ascensionRanks![rank]?.id ?? 'rank-' + rank;}
         }
-        this.reopen();
+        this.message = '';
     }
-    cap(track:ProgressionTrackDefinition,target=false):number {return progressionCap(this.rules()!,target ? this.target() : this.build,track);}
-    value(track:ProgressionTrackDefinition,target=false):number {return characterTrackValue(target ? this.target() : this.build,track);}
-    percent():number {return trackGoalPercent(this.build,this.target(),this.tab === 'skills' ? this.skillTracks() : this.levelTracks());}
-    milestones():{rank:number;levelCap:number}[] {return (this.rules()?.ascensionRanks ?? []).map((rank,index) => ({rank:index,levelCap:rank.levelCap})).filter(rank => rank.rank > (this.build.ascensionRank ?? 0) && rank.rank <= (this.target().ascensionRank ?? 0));}
+    cap(track:ProgressionTrackDefinition,target=false):number {return progressionCap(this.rules()!,target ? this.target() : this.current(),track);}
+    value(track:ProgressionTrackDefinition,target=false):number {return characterTrackValue(target ? this.target() : this.current(),track);}
+    percent():number {return trackGoalPercent(this.build,this.rules()!,this.tab === 'skills' ? this.skillTracks() : this.levelTracks());}
+    milestones():{rank:number;levelCap:number}[] {return (this.rules()?.ascensionRanks ?? []).map((rank,index) => ({rank:index,levelCap:rank.levelCap})).filter(rank => rank.rank > (this.current().ascensionRank ?? 0) && rank.rank <= (this.target().ascensionRank ?? 0));}
     description(track:ProgressionTrackDefinition):string {
-        const ability = this.definition().abilities?.find(ability => ability.id === track.abilityId || ability.progressionTrackId === track.id);
+        const ability = this.definition().abilities?.find(ability => ability.id === track.abilityId || ability.id === track.storage?.key);
         const skills = [...this.definition().skills,...this.definition().passiveSkills];
         return ability?.description ?? skills.find(skill => skill.id === track.storage?.key || skill.name === track.label)?.description ?? '';
     }
-    skillIcon(track:ProgressionTrackDefinition):string|null {return storyImageUrl(this.definition().abilities?.find(ability => ability.id === track.abilityId || ability.progressionTrackId === track.id)?.icon ?? '');}
+    skillIcon(track:ProgressionTrackDefinition):string|null {return storyImageUrl(this.definition().abilities?.find(ability => ability.id === track.abilityId || ability.id === track.storage?.key)?.icon ?? '');}
     skillCost(track:ProgressionTrackDefinition) {
         const result = characterMaterialCosts(this.definition(),this.build,this.rules()!,[track.id]);
         return {issues:result.issues,materials:[...result.costs].map(([id,required]) => ({id,name:this.inventory.find(item => item.id === id)?.name ?? 'Missing material',required}))};
     }
-    artwork():string|null {return this.artworkFailed ? this.fallbackArtworkFailed ? null : this.card().headshotUrl : storyImageUrl(this.entry().characterInformation?.imageUrl ?? '') || this.card().headshotUrl;}
+    artwork(): string | null {
+        const art = this.card().art;
+        const splash = storyImageUrl(art.splashArt);
+        if (!this.artworkFailed && splash) { return splash; }
+        return this.fallbackArtworkFailed ? null : art.headshot || null;
+    }
     failArtwork():void {if(this.artworkFailed){this.fallbackArtworkFailed = true;}else{this.artworkFailed = true;}}
     snapshot():string {return JSON.stringify({build:this.build,inventory:this.inventory.map(item => ({id:item.id,instances:item.equipmentInstances}))});}
     dirty():boolean {return this.snapshot() !== this.baseline;}
     close(edit=false):void {if(this.busy()){return;} this.editAfterClose = edit; if(this.dirty()){this.discard = true;}else{this.finishClose();}}
     finishClose():void {if(this.editAfterClose){this.editCatalog.emit();}else{this.closed.emit();}}
-    reopen():void {if(this.build.completedGoals){this.build.completedGoals[this.tab] = false;} this.message = '';}
-    goalComplete():void {(this.build.completedGoals ??= {})[this.tab] = !this.build.completedGoals?.[this.tab]; this.message = 'Planning status changed. Save to keep it; actual progression is unchanged.';}
     setCurrentToTarget():void {
         if (!this.build.owned || !this.build.target) {return;}
         const next = structuredClone(this.build);
-        for (const track of this.tab === 'skills' ? this.skillTracks() : this.levelTracks()) {setCharacterTrack(next,track,characterTrackValue(this.target(),track));}
-        if (!this.rules() || !characterCollectionFits(next,this.rules()!,this.definition(),this.entry().characterCollection)) {this.error = 'The target cannot be applied until all progression prerequisites and caps are satisfied.'; return;}
+        for (const track of this.tab === 'skills' ? this.skillTracks() : this.levelTracks()) {const goal = characterTrackValue(this.target(),track); if (goal > this.value(track)) {writeTrack(next.current,track,goal,this.rules()!);}}
+        if (!this.rules() || !characterCollectionFits(next,this.rules()!,this.definition())) {this.error = 'The target cannot be applied until all progression prerequisites and caps are satisfied.'; return;}
         this.build = next; this.message = 'Current progression updated in this draft. Save to keep it.';
     }
     copies():EquipmentCopy[] {return this.inventory.flatMap(item => (item.equipmentInstances ?? []).map(instance => ({item,instance})));}
     copy(id:string):EquipmentCopy|undefined {return this.copies().find(copy => copy.instance.id === id);}
     compatible(slot:CharacterRules['equipmentSlots'][number]):Entry[] {return this.inventory.filter(item => item.quantity > 0 && equipmentFits(slot,item,this.definition()));}
     assignedTo(id:string):string {
-        const other = this.entries().find(entry => entry.game === this.entry().game && entry.kind === 'characters' && entry.id !== this.entry().id && Object.values(entry.characterCollection?.gear ?? {}).some(ids => ids.includes(id)));
+        const other = this.entries().find(entry => entry.game === this.entry().game && entry.kind === 'characters' && entry.id !== this.entry().id && Object.values(entry.characterCollection?.current.equipment ?? {}).some(ids => ids.includes(id)));
         if(other){return other.name;}
-        return Object.values(this.build.gear).some(ids => ids.includes(id)) ? 'this character' : '';
+        return Object.values(this.build.current.equipment ?? {}).some(ids => ids.includes(id)) ? 'this character' : '';
     }
-    positions(slot:CharacterRules['equipmentSlots'][number]):number[] {return Array.from({length:Math.min(slot.limit,Math.max(1,(this.build.gear[slot.id]?.length ?? 0) + 1))},(_,index) => index);}
+    positions(slot:CharacterRules['equipmentSlots'][number]):number[] {return Array.from({length:Math.min(slot.limit,Math.max(1,((this.build.current.equipment ??= {})[slot.id]?.length ?? 0) + 1))},(_,index) => index);}
     assign(slot:CharacterRules['equipmentSlots'][number],index:number,value:string):void {
         if (!this.build.owned && value) {this.error = 'Mark this character owned before equipping an item. Existing equipment can still be unequipped.';return;}
-        const ids = this.build.gear[slot.id] ??= [];
-        if (!value) {ids.splice(index,1);this.reopen();return;}
+        const ids = (this.build.current.equipment ??= {})[slot.id] ??= [];
+        if (!value) {ids.splice(index,1);this.message = '';return;}
         if (value.startsWith('new:')) {
             const item = this.compatible(slot).find(item => item.id === value.slice(4));
             if (!item || (item.equipmentInstances?.length ?? 0) >= item.quantity) {this.error = 'No untracked owned copies remain for this item.';return;}
             const level = item.equipmentDefinition?.progressionTracks?.find(track => track.type === 'level');
-            const instance:EquipmentInstance = {id:`equipment-${crypto.randomUUID()}`,current:{level:level ? trackMinimum(level) : 1,gear:{},progression:{}}};
+            const instance:EquipmentInstance = {id:generateId(EntityType.Equipment),current:{level:level ? trackMinimum(level) : 1}};
             (item.equipmentInstances ??= []).push(instance);value = instance.id;
         } else if (!this.copy(value) || this.assignedTo(value)) {this.error = 'That copy is already equipped. Unequip it before reassigning it.';return;}
-        ids[index] = value;this.reopen();
+        ids[index] = value;this.message = '';
     }
     changeEquipment(copy:EquipmentCopy,track:ProgressionTrackDefinition,change:{target:boolean;value:number}):void {
         const state = change.target ? copy.instance.target ??= structuredClone(copy.instance.current) : copy.instance.current;
-        setCharacterTrack(state,track,change.value);this.reopen();
+        setCharacterTrack(state,track,change.value);this.message = '';
     }
     applyEquipmentTarget(copy:EquipmentCopy):void {
         if (!copy.instance.target) {return;}
@@ -225,7 +219,7 @@ export class CharacterDetails implements OnInit {
         copy.instance.current = proposed.current;this.message = 'Equipment current progression updated in this draft. Save to keep it.';
     }
     sets():{id:string;pieces:number;description:string}[] {
-        const equipped = new Set(Object.values(this.build.gear).flat());
+        const equipped = new Set(Object.values(this.build.current.equipment ?? {}).flat());
         const sets = new Map<string,{count:number;bonuses:NonNullable<NonNullable<Entry['equipmentDefinition']>['setBonuses']>}>();
         for(const copy of this.copies().filter(copy => equipped.has(copy.instance.id))) {
             const definition = copy.item.equipmentDefinition;
@@ -240,7 +234,7 @@ export class CharacterDetails implements OnInit {
     materialPlan() {
         const rules = this.rules();
         const result = rules ? characterMaterialCosts(this.definition(),this.build,rules) : {costs:new Map<string,number>(),issues:['Game progression rules are unavailable.']};
-        for(const copy of this.copies().filter(copy => Object.values(this.build.gear).flat().includes(copy.instance.id) && copy.instance.target)) {
+        for(const copy of this.copies().filter(copy => Object.values(this.build.current.equipment ?? {}).flat().includes(copy.instance.id) && copy.instance.target)) {
             const tracks = copy.item.equipmentDefinition?.progressionTracks ?? [];
             if (!tracks.length) {result.issues.push(`${copy.item.name}: upgrade rules unavailable.`);continue;}
             const costs = progressionMaterialCosts(tracks,copy.instance.current,copy.instance.target!);
@@ -252,9 +246,9 @@ export class CharacterDetails implements OnInit {
     async save():Promise<void> {
         if(this.busy()){return;}this.error = '';this.message = '';
         const rules = this.rules();
-        if (!validCharacterCollection(this.build) || (rules && !characterCollectionFits(this.build,rules,this.definition(),this.entry().characterCollection))) {
-            const issues = rules ? characterProgressIssues(this.build,rules,this.definition()) : [];
-            this.error = issues.length ? issues.map(issue => `${this.tracks().find(track => track.id === issue.trackId)?.label ?? issue.trackId}: ${issue.message}`).join(' ') : 'Check current and target values against level, promotion, skill and equipment limits. Targets cannot be below current progression.';return;
+        if (!validCharacterCollection(this.build) || (rules && !characterCollectionFits(this.build,rules,this.definition()))) {
+            this.error = 'Check level, ascension, skill and equipment limits.';
+            return;
         }
         this.saving = true;
         try {

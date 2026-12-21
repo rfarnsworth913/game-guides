@@ -7,13 +7,13 @@
             <button type="button" class="details-close" aria-label="Close character details" [disabled]="busy()" (click)="close()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
             <nav class="details-breadcrumb" aria-label="Character location"><span>{{gameTitle()}}</span><span aria-hidden="true">/</span><strong>Characters</strong></nav>
             <div class="details-header-identity">
-                <div class="details-headshot">@if (card().headshotUrl && !headshotFailed) { <img [src]="card().headshotUrl" [alt]="character.name + ' headshot'" width="104" height="104" (error)="headshotFailed = true" /> } @else { <span aria-hidden="true">{{character.name.slice(0,1)}}</span> }</div>
+                <div class="details-headshot">@if (card().art.headshot && !headshotFailed) { <img [src]="card().art.headshot" [alt]="character.name + ' headshot'" width="104" height="104" (error)="headshotFailed = true" /> } @else { <span aria-hidden="true">{{character.name.slice(0,1)}}</span> }</div>
                 <div class="details-identity">
                     <h2 id="character-details-title">{{character.name}}</h2>
                     @if (subtitle()) { <p class="details-subtitle">{{subtitle()}}</p> }
                     <div class="details-classification">
                         <span class="details-rarity" [attr.aria-label]="card().rarityLabel" [title]="card().rarityLabel">@for (star of rarityStars(); track star) { <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1Z" /></svg> }@if (rarityStars().length) { <span class="details-rarity-count" aria-hidden="true">({{character.rarity}})</span> } @else { {{card().rarityLabel}} }</span>
-                    @for (attribute of card().attributes; track attribute.id) {
+                    @for (attribute of classifications(); track attribute.id) {
                         <span class="details-attribute" [title]="attribute.label">
                             @if (classificationIcon(attribute.id); as icon) { <img [src]="icon" alt="" width="18" height="18" (error)="failedClassificationIcons.add(attribute.id)" /> }
                             @else if (classificationSymbol(attribute.id); as symbol) { <span class="details-attribute-symbol" aria-hidden="true">{{symbol}}</span> }
@@ -53,17 +53,17 @@
                             @if (tab === 'skills') {
                                 <details class="details-skill"><summary>@if (skillIcon(track); as icon) { <img [src]="icon" alt="" width="20" height="20" /> }<strong>{{track.label}}</strong><small>{{value(track)}} → {{value(track,true)}}</small></summary><div class="details-skill-body">
                                     @if (description(track)) { <p>{{description(track)}}</p> }
-                                    <gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="build" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" />
+                                    <gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="current()" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" />
                                     @let skillMaterials = skillCost(track);
                                     @for (issue of skillMaterials.issues; track $index) { <p class="details-help">{{issue}}</p> }
                                     @for (material of skillMaterials.materials; track material.id) { <p class="details-help">{{material.name}} ? Required {{material.required}}</p> }
                                 </div></details>
                             } @else {
-                                <section class="details-track"><gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="build" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" /></section>
+                                <section class="details-track"><gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="current()" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" /></section>
                             }
                         }
                         @if (tab === 'level' && milestones().length) { <section class="details-milestones"><h4>Required promotion milestones</h4>@for (milestone of milestones(); track milestone.rank) { <span>Rank {{milestone.rank}} · Level cap {{milestone.levelCap}}</span> }</section> }
-                        <div class="details-goal-actions"><button type="button" [disabled]="busy() || !build.target" [attr.aria-pressed]="!!build.completedGoals?.[tab]" (click)="goalComplete()">{{build.completedGoals?.[tab] ? 'Reopen Goal' : 'Mark Goal Complete'}}</button><button type="button" [disabled]="busy() || !build.owned || !build.target" (click)="setCurrentToTarget()">Set Current to Target</button></div>
+                        <div class="details-goal-actions"><button type="button" [disabled]="busy() || !build.owned || !build.target" (click)="setCurrentToTarget()">Set Current to Target</button></div>
                     }
                     @if (tab === 'weapon' || tab === 'equipment') {
                         <h3>{{tab === 'weapon' ? 'Equipped weapon' : 'Equipment slots'}}</h3>
@@ -71,7 +71,7 @@
                         @for (slot of slots(tab === 'weapon'); track slot.id) {
                             <section class="details-equipment-slot"><h4>{{slot.label}}</h4>
                                 @for (position of positions(slot); track position) {
-                                    @let currentId = build.gear[slot.id]?.[position] ?? '';
+                                    @let currentId = build.current.equipment?.[slot.id]?.[position] ?? '';
                                     <label class="details-equipment-selector">{{slot.label}} {{slot.limit > 1 ? position + 1 : ''}}<select ggSelect [ngModel]="currentId" (ngModelChange)="assign(slot,position,$event)" [disabled]="busy() || (!build.owned && !currentId)">
                                         <option value="">Unequipped</option>
                                         @if (currentId && !copy(currentId)) { <option [value]="currentId">{{currentId}} (saved legacy item)</option> }
@@ -93,7 +93,6 @@
                             </section>
                         }
                         @if (sets().length) { <section class="details-milestones"><h4>Active set bonuses</h4>@for (bonus of sets(); track $index) { <p>{{bonus.id}} · {{bonus.pieces}} pieces: {{bonus.description}}</p> }</section> }
-                        <div class="details-goal-actions"><button type="button" [disabled]="busy()" (click)="goalComplete()">{{build.completedGoals?.[tab] ? 'Reopen Goal' : 'Mark Goal Complete'}}</button></div>
                     }
                     @if (!tabs().length) { <p class="details-notice">{{rules() ? 'No applicable progression systems are configured for this character.' : 'An editor must configure game rules before progression can be planned.'}}</p> }
                 </div>
@@ -107,17 +106,12 @@
                     </section>
                 }
                 <details class="details-personal"><summary>Personal notes</summary><label>Only visible to you<textarea rows="3" maxlength="5000" [(ngModel)]="build.notes" [disabled]="busy()"></textarea></label></details>
-                <details class="details-personal"><summary>Personal resources ({{build.personalGuides?.length ?? 0}})</summary>
-                    @for (guide of build.personalGuides ?? []; track $index) { <div class="details-personal-resource"><label>Title<input [(ngModel)]="guide.title" maxlength="160" [disabled]="busy()" /></label><label>URL<input type="url" [(ngModel)]="guide.url" [disabled]="busy()" /></label>@if (validGuide(guide.url)) { <a [href]="guide.url" target="_blank" rel="noopener noreferrer">{{guide.title || 'Open resource'}}</a> }<button type="button" (click)="build.personalGuides!.splice($index,1)" [disabled]="busy()">Remove</button></div> }
-                    <button type="button" (click)="addPersonalGuide()" [disabled]="busy() || (build.personalGuides?.length ?? 0) >= 30">+ Personal resource</button>
-                </details>
             </div>
             <div role="complementary" class="planner-sidebar details-sidebar" aria-label="Character artwork and resources">
                 @if (artwork()) { <figure class="details-artwork"><img [src]="artwork()" [alt]="character.name + ' artwork'" loading="lazy" (error)="failArtwork()" />@if (character.characterInformation?.sourceName) { <figcaption>Source: @if (validGuide(character.characterInformation!.sourceUrl)) { <a [href]="character.characterInformation!.sourceUrl" target="_blank" rel="noopener noreferrer">{{character.characterInformation!.sourceName}}</a> } @else { {{character.characterInformation!.sourceName}} }</figcaption> }</figure> } @else { <div class="details-artwork-fallback">{{character.name}}</div> }
                 <button type="button" class="character-reference-button" [attr.aria-expanded]="showReference" aria-controls="character-reference" (click)="showReference = !showReference">Character information</button>
-                @if (showReference) { <section id="character-reference" class="details-reference"><p>{{character.notes}}</p>@for (attribute of referenceAttributes(); track attribute.id) { <p>{{attribute.label}}: {{attribute.value}}</p> }@for (skill of definition().skills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }@for (skill of definition().passiveSkills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }</section> }
+                @if (showReference) { <section id="character-reference" class="details-reference"><p>{{character.notes}}</p>@for (attribute of classifications(); track attribute.id) { <p>{{attribute.label}}: {{attribute.value}}</p> }@for (skill of definition().skills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }@for (skill of definition().passiveSkills; track $index) { <h4>{{skill.name}}</h4><p>{{skill.description}}</p> }</section> }
                 <gg-character-resources [entry]="character" [entries]="entries()" />
-                @for (guide of build.personalGuides ?? []; track $index) { @if (validGuide(guide.url)) { <p class="details-help"><a [href]="guide.url" target="_blank" rel="noopener noreferrer">{{guide.title}}</a> · Personal resource</p> } }
                 @if (canEdit()) { <button type="button" [disabled]="busy()" (click)="close(true)">Edit shared information &amp; resources</button> }
             </div>
         </div>

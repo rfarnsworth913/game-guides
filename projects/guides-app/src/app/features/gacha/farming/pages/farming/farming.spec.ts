@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { Farming } from "./farming";
 import { FarmingDataEditor } from "../../components/farming-data-editor/farming-data-editor";
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
-import type { CharacterRules } from "@lib/types/character.type";
+import type { WorkspaceCharacterRules as CharacterRules } from "@lib/types/workspace.type";
 import { emptyCharacterCollection, emptyCharacterDefinition } from "@common/characters/characters";
 import type { FarmingConfig } from "@lib/types/farming-config.type";
 
@@ -38,8 +38,8 @@ const character: Entry = {
         ],
     },
     characterCollection: {
-        ...emptyCharacterCollection(),
-        target: { level: 3, gear: {}, progression: {} },
+        ...emptyCharacterCollection('hero'),
+        target: { level: 3 },
     },
 };
 const config: FarmingConfig = {

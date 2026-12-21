@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { readdir, readFile } from "node:fs/promises";
 import { GAME_PROFILES } from "./game-profiles";
 import { addCalendarMonths, recurringEvents } from "./recurring-events";
+import { mergeEventDefinitions } from "@common/events/event-import";
+import { EventRecurrence, EventType } from "@lib/enums/event-types.enum";
+import { currentEventOccurrence } from "@common/events/event-occurrence";
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion } from "./extract";
 import { GameSync } from "./game-sync";
 import { parseOptions } from "./runner";
@@ -19,7 +22,119 @@ const versions = page(["Version", "Release Date"], [
     [cell("Previous"), cell("September 30, 2026")],
 ], "Version History");
 
+describe('Wuthering Waves schedules', () => {
+    const scan = new Date('2026-12-12T12:00:00Z');
+    it('combines the wiki.gg overview and in-game list without duplicating shared rotations', async () => {
+        const config = JSON.parse(await readFile(new URL('../../config/wuthering-waves.json', import.meta.url), 'utf8')) as DataFile;
+        const profile = GAME_PROFILES.find(game => game.id === 'wuwa')!;
+        const sources = config.sourceList.filter(source => ['Events', 'Version'].includes(source.id));
+        const wiki = 'https://wutheringwaves.wiki.gg/wiki/';
+        const podcast = [cell('Pioneer Podcast 2026-11-12', wiki + 'Pioneer_Podcast/2026-11-12'), cell('November 12, 2026 – December 20, 2026'), cell('3.8')];
+        const wind = [cell('Whither the Wind', wiki + 'Whither_the_Wind'), cell('December 7, 2026 – December 21, 2026'), cell('3.8')];
+        const read = async (url: string) => {
+            if (url === wiki + 'Version') { return versions; }
+            const rows = url === wiki + 'In-Game_Events' ? [podcast, wind] : [podcast];
+            return { ...page(['Event', 'Duration', 'Version'], rows), url,
+                links: [{text: 'Login Events', title: 'Login Events', url: wiki + 'Login_Events'}] };
+        };
+        const report = await new GameSync(profile, {...config, sourceList: sources}, {read, json: vi.fn()}).run(scan);
+        expect(report.dynamic).toBe(2);
+        expect(report.events?.find(event => event.name === 'Pioneer Podcast')?.classification.subType).toBe('Battle Pass');
+        expect(report.errors).toEqual([]);
+    });
+    it('reads versioned event durations and reports unannounced rows without importing them', () => {
+        const source = page(['Event', 'Duration', 'Version'], [
+            [cell('Pioneer Podcast'), cell('November 12, 2026 - December 20, 2026'), cell('3.8')],
+            [cell('Cubie Wars'), cell('TBA \u2013 TBA'), cell('3.7')],
+            [cell('Ended'), cell('July 10, 2026 - August 7, 2026'), cell('3.5')],
+        ], 'Current[]');
+        const result = extractEvents(source, 'Events', scan, 'EN', 'wuwa');
+        expect(result.events).toMatchObject([{name:'Pioneer Podcast', version:'3.8', schedule:{startDate:'2026-11-12',endDate:'2026-12-20'}}]);
+        expect(result.skipped).toHaveLength(1);
+        expect(result.undated).toBe(0);
+        expect(extractEvents(versions, 'Events', scan, 'EN', 'wuwa').events).toEqual([]);
+    });
+
+    it('uses the Game8 Hazard Zone reset as an exclusive boundary and requires a confirmed duration', () => {
+        const source = page([], []);
+        const extract = () => extractEvents(source, 'Tower of Adversity', scan, 'EN', 'wuwa');
+        source.text = 'The Hazard Zone of Tower of Adversity will reset on January 4, 2027';
+        expect(extract().recognizedTables).toBe(0);
+        source.text += ', running for a total of 28 days.';
+        expect(extract().events).toMatchObject([{name:'Tower of Adversity',schedule:{startDate:'2026-12-07',endDate:'2027-01-03'}}]);
+    });
+});
+
 describe("server calendar recurrence", () => {
+    it("keeps monthly shop IDs and the authored Theater guide across repeat imports", () => {
+        const incoming = recurringEvents(GAME_PROFILES.find(game => game.id === "genshin")!, now)
+            .filter(event => event.name === "Paimon's Bargains" || event.name === "Imaginarium Theater");
+        const shop = incoming.find(event => event.name === "Paimon's Bargains")!;
+        const theater = incoming.find(event => event.name === "Imaginarium Theater")!;
+        const guide = { ...theater, id: "guide", source: "editor" as const, url: theater.url + "/Seasons", banner: "/art" };
+        const legacy = { ...shop, id: "old-shop", classification: { ...shop.classification, type: EventType.Activity } };
+        const merged = mergeEventDefinitions([legacy, guide], incoming, "genshin", now);
+        expect(merged).toEqual([{ ...shop, id: legacy.id }, guide]);
+        expect(mergeEventDefinitions(merged, incoming, "genshin", now)).toEqual(merged);
+    });
+    it("replaces GF2 Weekly Missions with four weeklies and alternating two-week rotations", () => {
+        const profile = GAME_PROFILES.find(game => game.id === "gf2")!;
+        const at = new Date("2026-12-15T08:00:00Z");
+        const incoming = recurringEvents(profile, at);
+        const old = { ...incoming.find(event => event.name === "Boss Fight")!, id: "generic", name: "Weekly Missions" };
+        const merged = mergeEventDefinitions([old], incoming, profile.id, at);
+        expect(merged.filter(e => e.schedule.recurrence === EventRecurrence.Weekly).map(e => e.name))
+            .toEqual(["Boss Fight", "Peak Value Assessment", "Boundary Push", "Phase Clash"]);
+        expect(merged.filter(e => e.schedule.recurrence === EventRecurrence.Biweekly)).toHaveLength(2);
+        const drills = merged.find(e => e.name === "Expansion Drills")!;
+        const peak = merged.find(e => e.name === "Extreme Peak")!;
+        expect(drills.schedule.startDate).toBe("2026-12-15");
+        expect(peak.schedule.startDate).toBe("2026-12-08");
+        const reset = new Date("2026-12-22T08:00:00Z");
+        expect(currentEventOccurrence(drills, reset)).toEqual(drills);
+        expect(currentEventOccurrence(peak, new Date(reset.getTime() - 1))).toEqual(peak);
+        expect(currentEventOccurrence(peak, reset).schedule.startDate).toBe("2026-12-22");
+        expect(mergeEventDefinitions(merged, incoming, profile.id, at)).toEqual(merged);
+    });
+    it("consolidates Endfield dailies once and retains Daily Routine progress IDs", () => {
+        const profile = GAME_PROFILES.find(game => game.id === "endfield")!;
+        const incoming = recurringEvents(profile, now);
+        const daily = incoming.filter(event => event.schedule.recurrence === EventRecurrence.Daily);
+        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Missions"]);
+        expect(daily[0].classification.subType).toBe("Daily");
+        const old = ["Daily Routine", "Stamina Spend", "Stock Redistribution"].map((name, index) =>
+            ({ ...daily[0], name, id: "old-" + index }));
+        const merged = mergeEventDefinitions(old, incoming, profile.id, now);
+        expect(merged.filter(event => event.schedule.recurrence === EventRecurrence.Daily)).toEqual([{ ...daily[0], id: "old-0" }]);
+        expect(mergeEventDefinitions(merged, incoming, profile.id, now)).toEqual(merged);
+    });
+    it.each([
+        ["endfield", "Daily Activities", "Daily Missions"],
+        ["gf2", "Daily Missions", "Daily Objectives"],
+        ["gf2", "Daily Mission", "Daily Objectives"],
+        ["nte", "Daily Quests", "Daily Activities"],
+    ])("preserves %s progress when renaming %s", (game, name, current) => {
+        const profile = GAME_PROFILES.find(item => item.id === game)!;
+        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === EventRecurrence.Daily);
+        expect(incoming[0].name).toBe(current);
+        const previous = { ...incoming[0], id: "previous", name, url: game === "nte" ? "https://nte.perfectworld.com/en/index.html" : incoming[0].url };
+        const merged = mergeEventDefinitions([previous], incoming, game, now);
+        expect(merged).toEqual([{ ...incoming[0], id: "previous" }]);
+        expect(mergeEventDefinitions(merged, incoming, game, now)).toEqual(merged);
+    });
+    it("uses the NTE daily routine guide", () => {
+        const profile = GAME_PROFILES.find(item => item.id === "nte")!;
+        const daily = recurringEvents(profile, now).find(event => event.schedule.recurrence === EventRecurrence.Daily);
+        expect(daily?.url).toBe("https://nteguide.com/en/guides/daily-routine/");
+    });
+    it('merges both Endfield Weekly Routine URLs and keeps the dedicated page on subsequent imports', () => {
+        const weekly = recurringEvents(GAME_PROFILES[0], now).find(event => event.name === 'Weekly Routine')!;
+        const manual = { ...weekly, id: 'old-weekly', url: 'https://endfield.wiki.gg/wiki/Operational_Manual#Weekly' };
+        const merged = mergeEventDefinitions([manual, weekly], [weekly, manual], 'endfield', now);
+        expect(merged).toEqual([weekly]);
+        expect(mergeEventDefinitions(merged, [weekly], 'endfield', now)).toEqual(merged);
+        expect(mergeEventDefinitions([manual], [weekly], 'endfield', now)).toEqual([{ ...weekly, id: manual.id }]);
+    });
     it('classifies Endfield Weekly Routine as Weekly Task while retaining Monday resets', () => {
         const events = recurringEvents(GAME_PROFILES[0], now).filter(event => event.name === 'Weekly Routine');
         expect(events.length).toBeGreaterThan(0);
@@ -148,8 +263,15 @@ describe("dated source extraction", () => {
             [cell("Unannounced"), cell("TBA"), cell("EN")],
         ]), "Events", now);
         expect(result.events.map(event => event.name)).toEqual(["Global"]);
-        expect(result.undated).toBe(1);
+        expect(result.undated).toBe(0);
         expect(result.recognizedTables).toBe(1);
+    });
+    it("skips blank upcoming schedules but reports reversed dates", () => {
+        const listing = page(["Event", "Duration"], [[cell("Later"), cell("")], [cell("Invalid"), cell("2026-07-10 - 2026-04-16")]]);
+        listing.tables[0].heading = "Upcoming";
+        const result = extractEvents(listing, "Events", now);
+        expect(result.undated).toBe(1);
+        expect(result.skipped?.map(row => row.reason)).toEqual(["Schedule not announced", "Missing or invalid start/end dates"]);
     });
     it("does not mistake a non-schedule for a successful empty import", () => {
         expect(extractEvents(page(["Name", "Reward"], []), "Events", now).recognizedTables).toBe(0);
@@ -200,7 +322,7 @@ describe("dated source extraction", () => {
     });
     it("uses contest submission windows and ignores maintenance-only notices", () => {
         const contest = extractNoticeEvents("Fan Creation Contest\n[Event Duration]\nSubmission: November 5, 2026 – December 13, 2026\nJudging: December 14 – December 30, 2026", "https://example.com/contest", now, now);
-        expect(contest.events[0]).toMatchObject({ schedule: { endDate: "2026-12-13" }, classification: { type: 'activity', subType: 'web' } });
+        expect(contest.events[0]).toMatchObject({ schedule: { endDate: "2026-12-13" }, classification: { type: 'activity', subType: 'Fan Creation' } });
         const maintenance = extractNoticeEvents("Server Maintenance Notice: October 21\n● Duration: October 21, 2026, 06:00 – 11:00", "https://example.com/maintenance", now, now);
         expect(maintenance.undated).toBe(0);
         expect(maintenance.events).toEqual([]);
@@ -230,7 +352,7 @@ describe("weekly synchronization", () => {
         expect(report.recurring).toBeGreaterThan(60);
     });
     it("deduplicates duplicate source records and marks partial extraction as incomplete", async () => {
-        const source = page(["Event", "Duration"], [...events.tables[0].rows, ...events.tables[0].rows, [cell("Unknown"), cell("TBA")]]);
+        const source = page(["Event", "Duration"], [...events.tables[0].rows, ...events.tables[0].rows, [cell("Unknown"), cell("invalid")]]);
         const report = await new GameSync(GAME_PROFILES[2], config, { read: async url => url.endsWith('/version') ? versions : source, json: vi.fn() }).run(now);
         expect(report.status).toBe("failed");
         expect(report.dynamic).toBe(1);
@@ -249,13 +371,32 @@ describe("weekly synchronization", () => {
         expect(theater.find(event => event.schedule.startDate === '2026-12-01')?.schedule.endDate).toBe('2026-12-31');
         expect(report.dynamic).toBe(0);
     });
-    it("has exactly one profile for every config, excludes FFXIV and requires version sources", async () => {
+    it("resets Silver Palace daily and weekly tasks at 04:00 server time", () => {
+        const profile = GAME_PROFILES.find(game => game.id === "silver-palace")!;
+        const before = recurringEvents(profile, new Date("2026-12-16T19:59:59Z"));
+        const after = recurringEvents(profile, new Date("2026-12-16T20:00:00Z"));
+        expect(after.map(event => event.id)).toEqual(before.map(event => event.id));
+        expect(after.find(event => event.name === "Hilbert's Hotel")?.schedule).toMatchObject({ recurrence: "weekly", startDate: "2026-12-14" });
+        expect(before[0].schedule.startDate).toBe("2026-12-16");
+        expect(after[0]).toMatchObject({
+            name: "Daily Activities", url: "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/",
+            classification: { type: EventType.Activity, subType: "Daily" },
+            schedule: { recurrence: "daily", startDate: "2026-12-17", endDate: "2026-12-17" }
+        });
+    });
+    it("requires version sources except for recurring-only games", async () => {
         const folder = new URL("../../config/", import.meta.url);
         const files = (await readdir(folder)).filter(name => name.endsWith(".json"));
         const configs = await Promise.all(files.map(async name => JSON.parse(await readFile(new URL(name, folder), "utf8")) as DataFile));
         expect(configs.map(item => item.id).sort()).toEqual(GAME_PROFILES.map(profile => profile.name).sort());
-        expect(configs.every(item => item.sourceList.some(source => source.id === "Version"))).toBe(true);
-        expect(GAME_PROFILES).toHaveLength(8);
+        for (const profile of GAME_PROFILES) {
+            const config = configs.find(item => item.gameId === profile.id)!;
+            const validSources = profile.recurringOnly
+                ? config.sourceList.length === 0
+                : config.sourceList.some(source => source.id === "Version");
+            expect(validSources).toBe(true);
+        }
+        expect(GAME_PROFILES).toHaveLength(9);
     });
     it("validates CLI game selection, horizon and unknown flags", () => {
         expect(parseOptions(["--videos-only", "--game=genshin", "--initial-history"])).toMatchObject({ videosOnly: true, games: ["genshin"], initialHistory: true, videoMode: "full" });
@@ -309,6 +450,20 @@ describe("weekly synchronization", () => {
         expect(report.version?.title).toBe("Update Contents 11/11");
         expect(report.status).toBe("ok");
     });
+    it('keeps NTE numbered notice dates and details within their own sections', () => {
+        const notice = [
+            '● New Accessory "Eagle Eye"', 'How to Get: Purchase the bundle.',
+            '5. New Mystery Box Event "Open Roads Ahead"', 'Duration: Nov 11 - Dec 23',
+            '6. New Events', '● Gold Clash', 'Duration: Nov 23 - Dec 7', 'Details: Earn Fons at 2x efficiency.',
+            '● Festival', 'Duration: Nov 23 - Dec 7', 'Details: Join the celebration.',
+            '● Circle Gifts Login Event', 'Duration: Nov 23 - Dec 7', 'Details: Clear challenge stages.',
+        ].join('\n');
+        const result = extractNoticeEvents(notice, 'https://nte.perfectworld.com/', now, now);
+        expect(result.events.map(e => [e.name, e.classification.subType])).toEqual([
+            ['Open Roads Ahead', 'Mystery Box'], ['Gold Clash', 'Farming'], ['Festival', globalThis.undefined], ['Circle Gifts Login Event', 'Login'],
+        ]);
+        expect(result.events[0].schedule.endDate).toBe('2026-12-23');
+    });
     it("extracts NTE patch dates, events and summoning windows from linked official notices", async () => {
         const url = "https://nte.perfectworld.com/en/article/news/gamenews/20261109/1.html";
         const index: SourcePage = {...page([], []), links: [
@@ -325,5 +480,30 @@ describe("weekly synchronization", () => {
         expect(report.version).toEqual({title: "Version 1.5 Patch Notes", releaseDate: "2026-11-11", url});
         expect(report.dynamic).toBe(2);
         expect(report.events?.find(event => event.name.includes("S-Class"))?.classification.type).toBe("banner");
+        expect(report.events?.find(event => event.name.includes("S-Class"))?.classification.subType).toBe("Character Banner");
+    });
+});
+
+describe('Star Rail source labels', () => {
+    it('uses specific labels and title defaults while leaving generic events for review', () => {
+        const data = page(['Event', 'Duration', 'Type(s)'], [
+            ['Gift', 'In-Game, Login'], ['Pass', 'In-Game, Nameless Honor'], ['Tour', 'Web'],
+            ['New activity', 'In-Game'], ['Realm of the Strange', 'In-Game'],
+            ['Aptitude Showcase - A', 'In-Game'], ['Cyclical Extrapolation: A', 'In-Game'],
+            ['Mode', 'In-Game, Simulated Universe, Divergent Universe'],
+        ].map(([name, type]) => [cell(name), cell('November 1, 2026 - December 1, 2026'), cell(type)]));
+        const result = extractEvents(data, 'Events', now, 'EN', 'hsr');
+        expect(result.events.map(event => event.classification.subType)).toEqual([
+            'Login', 'Battle Pass', 'Web', globalThis.undefined, 'Farming', 'Character Trial', 'Cyclical Extrapolation', 'Divergent Universe',
+        ]);
+        expect(extractEvents(data, 'Events', now, 'EN', 'wuwa').events[0].classification.subType).toBeUndefined();
+    });
+    it('reads multiline warp types for every linked banner', () => {
+        const data = page(['Type', 'Warps', 'Duration'], [
+            [cell('Light\nCone\nEvent'), {...cell('A'), links: [...cell('A','https://example.com/a').links, ...cell('B','https://example.com/b').links]}, cell('November 1, 2026 - December 1, 2026')],
+            [cell('Character Collaboration'), cell('C'), cell('November 1, 2026 - December 1, 2026')],
+        ]);
+        expect(extractEvents(data, 'Banners', now, 'EN', 'hsr').events.map(e => e.classification.subType))
+            .toEqual(['Light Cone Warp', 'Light Cone Warp', 'Character Collaboration Warp']);
     });
 });

@@ -1,8 +1,8 @@
 # Application rebuild — Story first
 
-Working baseline: 2026-12-08 (America/New_York). Checkout: `dev` at `27ac420e9e39`.
+Working baseline: 2026-12-15 (America/New_York). Checkout: `dev` at `aa2ffe7fe2fc`.
 
-Tasks: **84**; completed: **0**. Filename census: **10532** existing files outside every node_modules directory.
+Tasks: **84**; completed: **0**. Filename census: **7903** existing files outside every node_modules directory.
 
 This is a new implementation plan, not a request to delete the current application. Existing refactoring masters and their completed work remain intact. Rebuild completion must be demonstrated; previous refactoring checkmarks are not automatic rebuild sign-off.
 
@@ -41,13 +41,13 @@ Each phase names proposed replacement entry points below. Consolidate or adjust 
 
 | File class | Count |
 | --- | ---: |
-| asset | 1294 |
-| configuration-or-reference | 53 |
-| git-metadata | 5943 |
+| asset | 1354 |
+| configuration-or-reference | 54 |
+| git-metadata | 975 |
 | local-secret | 1 |
-| maintained | 605 |
-| recovery-or-database | 192 |
-| runtime-output | 2444 |
+| maintained | 639 |
+| recovery-or-database | 197 |
+| runtime-output | 4683 |
 
 ## Delivery order
 

@@ -270,11 +270,16 @@ export class Farming {
     }
     goal(entry: Entry): string {
         const build = entry.characterCollection;
-        return build?.target
-            ? `Level ${build.level} → ${build.target.level} · Ascension ${
-                  build.ascensionRank ?? 0
-              } → ${build.target.ascensionRank ?? 0}`
-            : 'No development goal set';
+        if (!build?.target) {return 'No development goal set';}
+        const goal = build.target;
+        return [
+            goal.level && 'Level ' + build.current.level + ' → ' + goal.level,
+            goal.ascensionRankId && 'Ascension ' + goal.ascensionRankId,
+            goal.skillLevels?.length && 'Skill upgrades',
+            goal.enhancementRankId && 'Enhancement ' + goal.enhancementRankId,
+            goal.equipment && 'Equipment',
+            goal.experience && 'Experience ' + goal.experience,
+        ].filter(Boolean).join(' · ');
     }
     availability(source: FarmingSource): string {
         return sourceAvailability(source, this.now(), this.server());

@@ -1,4 +1,5 @@
-import { eventDefinitionId } from '@common/events/event-definition';
+import { eventDefinitionId } from './source-id';
+import { biweeklyStart } from '@common/events/event-occurrence';
 import { classifyGameEvent } from '@common/events/event-classification';
 import { EventAvailability, EventRecurrence } from '@lib/enums/event-types.enum';
 import type { Event } from "@lib/types";
@@ -18,12 +19,17 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
     if (!Number.isFinite(now.getTime()) || !Number.isInteger(months) || months < 1 || months > 12) {
         throw new Error("Supply a valid date and a horizon of 1–12 months.");
     }
-    const serverClock = new Date(now.getTime() + (profile.resetClock.utcOffset - profile.resetClock.hour * 60 - profile.resetClock.minute) * 60_000);
-    const today = new Date(Date.UTC(serverClock.getUTCFullYear(), serverClock.getUTCMonth(), serverClock.getUTCDate()));
-    const horizon = addCalendarMonths(today, months);
     const events: Array<Event> = [];
     for (const rule of profile.recurring) {
+        const clock = rule.resetClock ?? profile.resetClock;
+        const serverClock = new Date(now.getTime() + (clock.utcOffset - clock.hour * 60 - clock.minute) * 60_000 - clock.second * 1000);
+        const today = new Date(Date.UTC(serverClock.getUTCFullYear(), serverClock.getUTCMonth(), serverClock.getUTCDate()));
+        const horizon = addCalendarMonths(today, months);
         let start = new Date(today);
+        if (rule.cadence === "biweekly") {
+            if (!rule.anchor || !Number.isFinite(Date.parse(rule.anchor))) { throw new Error("Missing two-week anchor for " + rule.title); }
+            start = biweeklyStart(today, rule.anchor);
+        }
         if (rule.cadence === "weekly") { start = new Date(today.getTime() - ((today.getUTCDay() + 6) % 7) * DAY); }
         if (rule.cadence === "monthly") {
             const day = rule.day ?? 1;
@@ -33,7 +39,7 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
         }
         while (start < horizon) {
             const next = rule.cadence === "monthly" ? addCalendarMonths(start, 1)
-                : new Date(start.getTime() + DAY * (rule.cadence === "weekly" ? 7 : 1));
+                : new Date(start.getTime() + DAY * (rule.cadence === "biweekly" ? 14 : rule.cadence === "weekly" ? 7 : 1));
             events.push({
                 id: eventDefinitionId(profile.id, rule.title, rule.url),
                 name: rule.title, version: "0", source: "parser",
@@ -41,7 +47,7 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
                 classification: classifyGameEvent(profile.id, rule.title, { type: rule.type, availability: EventAvailability.Permanent }),
                 schedule: { startDate: dateOnly(start), endDate: dateOnly(new Date(next.getTime() - DAY)),
                     recurrence: rule.linked ? EventRecurrence.WeeklyLinked : rule.cadence as EventRecurrence,
-                    resetClock: { ...profile.resetClock },
+                    resetClock: { ...clock },
                     ...(rule.cadence === "weekly" ? { resetDayOfWeek: 1 } : {}),
                     ...(rule.cadence === "monthly" ? { resetDayOfMonth: rule.day ?? 1 } : {}) }
             });

@@ -1,3 +1,5 @@
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import type { CollectibleCategory } from "@lib/types/collectibles.type";
@@ -58,7 +60,7 @@ export async function reviewCollectibles(source: CollectibleSource, version: Ver
         const previousItems = new Map(items.map(item => [identity(item.url), item]));
         items = [...new Map(sections.flatMap(section => source.listOnly ? section.listLinks! : section.links).filter(link => identity(link.url) && link.text.trim() && new URL(link.url).hostname === host && new URL(link.url).pathname.startsWith("/wiki/") && !/^\/wiki\/(File|Image|Category|Template|Special):/i.test(decodeURIComponent(new URL(link.url).pathname)) && !new URL(link.url).searchParams.has("redlink") && new URL(link.url).searchParams.get("action") !== "edit" && collectibleUrl(link.url) !== collectibleUrl(source.url)).map(link => {
             const key = identity(link.url)!;
-            return [key, { ...previousItems.get(key), id: previousItems.get(key)?.id ?? createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24), name: link.text.trim(), url: link.url, matched: false }];
+            return [key, { ...previousItems.get(key), id: previousItems.get(key)?.id ?? sourceId(EntityType.Collectible, createHash("sha256").update(`${source.gameId}/${key}`).digest("hex").slice(0, 24)), name: link.text.trim(), url: link.url, matched: false }];
         })).values()];
         if (!items.length) { throw new Error("No collectible entries recognized; checkpoint retained."); }
     }

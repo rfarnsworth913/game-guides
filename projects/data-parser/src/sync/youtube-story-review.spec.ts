@@ -9,6 +9,25 @@ import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
 const id = "abcdefghijk", other = "ABCDEFGHIJK";
 const page = (ids: string[]): SourcePage => ({ url: ENDFIELD_CHANNEL, title: "Official channel", text: "Videos", youtubeListing: { mode: "incremental", reachedEnd: true, stoppedAtKnown: false }, tables: [], links: ids.map(id => ({ url: `https://www.youtube.com/watch?v=${id}`, title: `Title ${id}`, text: "" })) });
 describe("Managed story videos", () => {
+    it("baselines kukkikaze and reviews only newer Endfield lore uploads", async () => {
+        const source = YOUTUBE_STORY_SOURCES.find(item => item.id === "endfield-kukkikaze")!;
+        const read = vi.fn(async () => page([id]));
+        const story = async () => [];
+        const first = await reviewEndfieldVideos({ read, story }, new Date(), "incremental", source);
+        expect(read).toHaveBeenCalledWith("https://www.youtube.com/@kukkikaze/videos", expect.objectContaining({ baselineOnly: true }));
+        expect(first).toMatchObject({ gameId: "endfield", category: "Lore videos", videos: [], contentPolicy: "videos-only" });
+        const previous = async () => first;
+        const next = await reviewEndfieldVideos({ previous, story, read: async () => page([other, id, "12345678901"]) }, new Date(), "incremental", source);
+        expect(next.videos.map(video => video.videoId)).toEqual([other]);
+        await expect(reviewEndfieldVideos({ previous, story, read: async () => page([other]) }, new Date(), "incremental", source)).rejects.toThrow("checkpoint");
+        const full = await reviewEndfieldVideos({
+            previous, story, read: async () => ({
+                ...page([other, id, "12345678901"]),
+                youtubeListing: { mode: "full", reachedEnd: true, stoppedAtKnown: false },
+            }),
+        }, new Date(), "full", source);
+        expect(full.videos.map(video => video.videoId)).toEqual([other, id, "12345678901"]);
+    });
     it.each([
         ["FindingPurposes", "variety-findingpurposes"],
         ["GachaGamerYouTube", "variety-gachagamer"],

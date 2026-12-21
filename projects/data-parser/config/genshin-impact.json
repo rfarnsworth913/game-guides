@@ -1,5 +1,6 @@
 {
     "id": "Genshin Impact",
+    "gameId": "genshin",
     "sourceList": [
         {
             "id": "Version",
@@ -7,12 +8,11 @@
         },
         {
             "id": "Banners",
-            "url": "https://genshin-impact.fandom.com/wiki/Wish"
+            "url": "https://genshin-impact.fandom.com/wiki/Wish/List"
         },
         {
             "id": "Events",
             "url": "https://genshin-impact.fandom.com/wiki/Event"
         }
-    ],
-    "gameId": "genshin"
+    ]
 }

@@ -1,5 +1,7 @@
-<div class="checklist-editor">
+<div class="checklist-editor" [class.embedded]="embedded()">
+    @if (!embedded()) {
     <div class="editor-title"><strong>Sub-templates</strong><button type="button" (click)="editSection()">+ Checklist Grid</button></div>
+    }
     @for (section of sections(); track section.id; let index = $index) {
         <section class="editor-checklist" (dragover)="allowDrop($event)" (drop)="drop($event, section)">
             <header>

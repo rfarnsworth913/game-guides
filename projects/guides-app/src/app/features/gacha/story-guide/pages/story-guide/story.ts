@@ -1,3 +1,5 @@
+import { catalogTypes, generateId } from '@common/workspace/entity-id';
+import { ChainEditState } from '../../components/context-editor/chain-requirements';
 import { checklistTasks } from '@common/quests/story-checklist';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
@@ -26,7 +28,7 @@ import { searchStoryGuides, StorySearchResult } from "../../utils/story-search";
 import { emptyPatchOverview, validPatchOverview, trimPatchOverviewText, preparePatchGroups, storyImageUrl } from "@common/quests/story-template";
 import { convertStoryTemplate } from '@common/quests/template-conversion';
 
-@Component({providers: [ImageUploadScope],
+@Component({providers: [ImageUploadScope, ChainEditState],
     selector: 'gg-story',
     imports: [SelectDirective, CheckboxDirective, FormsModule, NgTemplateOutlet, DialogFocusDirective, StoryGuideHeader, PatchOverviewTemplate, StoryDividerTemplate, WorldQuestsTemplate, LoreTemplate, CharacterInformationTemplate, ImageSelector],
     templateUrl: "./story.html",
@@ -34,6 +36,7 @@ import { convertStoryTemplate } from '@common/quests/template-conversion';
     host: { '[style.--story-sticky-height]': "stickyHeight() + 'px'" },
 })
 export class Story {
+    readonly chainEdit = inject(ChainEditState);
     readonly imageUploads = inject(ImageUploadScope);
     private readonly injector = inject(Injector);
     private readonly router = inject(Router);
@@ -492,7 +495,7 @@ export class Story {
         this.editor = entry
             ? structuredClone(entry)
             : {
-                  id: crypto.randomUUID(),
+                  id: generateId(catalogTypes[kind]),
                   game: this.game(),
                   kind,
                   name: '',
@@ -568,6 +571,7 @@ export class Story {
         if (this.editor === entry) {this.editor = { ...entry };}
     }
     async save(): Promise<void> {
+        if (this.chainEdit.active()) {return;}
         const entry = this.editor;
         if (!entry || !this.editMode() || this.busy() || this.pendingConversion) {return;}
         if (this.isNewSubsection() && !this.validNewSubsection()) {

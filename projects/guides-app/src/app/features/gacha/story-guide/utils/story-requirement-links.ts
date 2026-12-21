@@ -2,7 +2,7 @@ import type { Entry } from '@lib/types/workspace.type';
 import { isStoryDivider, storyTemplateFor } from '@common/quests/story-guide';
 import {STORY_REQUIREMENT_TARGET_MAX_LENGTH} from '@lib/constants/story-requirements.constants';
 
-export type RequirementLink = { id: string; name: string; detail: string; url: string };
+export type RequirementLink = { id: string; name: string; detail: string; patch?: string; url: string };
 
 /** References reuse existing records and anchors, never completion records. */
 export function storyRequirementLinks(entries: Entry[], game: string): RequirementLink[] {
@@ -11,7 +11,7 @@ export function storyRequirementLinks(entries: Entry[], game: string): Requireme
         const base = `/games/${encodeURIComponent(game)}/`;
         const url = entry.kind === 'story' ? `${base}story?section=${encodeURIComponent(entry.storySection ?? '')}` : `${base}${entry.kind === 'achievement-category' ? 'achievements' : entry.kind}`;
         if (entry.name.trim()) {
-            links.push({ id: entry.id, name: entry.name, detail: entry.category || entry.kind, url: url + (entry.kind === 'story' ? `#story-content-${encodeURIComponent(entry.id)}` : '') });
+            links.push({ id: entry.id, name: entry.name, patch: storyTemplateFor(entry)?.patchVersion, detail: entry.category || entry.kind, url: url + (entry.kind === 'story' ? `#story-content-${encodeURIComponent(entry.id)}` : '') });
         }
         const template = storyTemplateFor(entry);
         const rows = [
@@ -25,7 +25,7 @@ export function storyRequirementLinks(entries: Entry[], game: string): Requireme
             // Stay within the existing persisted requirement identifier limit.
             if (id.length > STORY_REQUIREMENT_TARGET_MAX_LENGTH) {continue;}
             const questType = parent && entry.category === 'main-story' ? 'Main story quest' : parent && entry.category === 'side-stories' ? 'Story quest' : '';
-            links.push({ id, name, detail: [entry.name, group?.title, questType].filter(Boolean).join(' / '), url: `${url}#story-row-${encodeURIComponent(entry.id)}-${encodeURIComponent(row.id)}` });
+            links.push({ id, name, patch: row.patch || template?.patchVersion, detail: [entry.name, group?.title, questType].filter(Boolean).join(' / '), url: `${url}#story-row-${encodeURIComponent(entry.id)}-${encodeURIComponent(row.id)}` });
         }
     }
     return links.sort((a, b) => a.name.localeCompare(b.name) || a.detail.localeCompare(b.detail));

@@ -1,3 +1,5 @@
+import { EntityType } from '@common/workspace/entity-id';
+import { sourceId } from '@common/workspace/source-id';
 import { ACHIEVEMENT_SOURCES, getAchievementSource } from '@lib/constants/achievement-sources.constants';
 import { createHash } from 'node:crypto';
 import { parseAchievementCategories } from '@common/achievements/achievement-catalog';
@@ -12,7 +14,7 @@ export { GENSHIN_ACHIEVEMENT_SOURCE, HSR_ACHIEVEMENT_SOURCE } from '@lib/constan
 type AchievementSource = typeof ACHIEVEMENT_SOURCES[number];
 const heading = (text: string) => text.replace(/\[\s*(?:edit)?\s*\]/gi, '').trim().toLowerCase();
 const text = (value: string) => value.replace(/\s+/g, ' ').trim();
-const id = (gameId: string, kind: string, key: string) => `${gameId}-${kind}-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`;
+const id = (gameId: string, kind: string, key: string) => sourceId(kind === 'category' ? EntityType.AchievementCategory : EntityType.Achievement, `${gameId}-${kind}-${createHash('sha256').update(key).digest('hex').slice(0, 24)}`);
 const article = (cell: Cell | undefined, source: AchievementSource) => cell?.links.find(link => {
     try {
         const url = new URL(link.url);
@@ -32,10 +34,12 @@ export function achievementSourceUrl(value: string): string {
 
 /** Read category links only from the index table, excluding navigation and unrelated wiki links. */
 function parseAchievementIndex(source: AchievementSource, page: SourcePage): Array<CategorySource> {
-    const table = page.tables.find(table => heading(table.heading) === 'achievement categories');
-    if (!table) { throw new Error('Achievement Categories table missing; previous catalog and checkpoint retained.'); }
-    const category = table.headers.findIndex(header => /^category$/i.test(header.trim()));
-    const total = table.headers.findIndex(header => /^total\s*achievements$/i.test(header.trim()));
+    const table = page.tables.find(table => heading(table.heading) === source.section);
+    if (!table) { throw new Error('Achievement index table missing; previous catalog and checkpoint retained.'); }
+    // ZZZ uses a footer of totals that the browser reports as the table headers.
+    const groups = source.gameId === 'zzz';
+    const category = groups ? 0 : table.headers.findIndex(header => /^category$/i.test(header.trim()));
+    const total = groups ? 1 : table.headers.findIndex(header => /^total\s*achievements$/i.test(header.trim()));
     const icon = table.headers.findIndex(header => /^icon$/i.test(header.trim()));
     if (category < 0 || total < 0) { throw new Error('Achievement category columns changed.'); }
     const result = new Map<string, CategorySource>();
@@ -48,12 +52,19 @@ function parseAchievementIndex(source: AchievementSource, page: SourcePage): Arr
         result.set(key, { name: text(link.text), url: link.url, count, ...(row[icon]?.images?.[0]?.url ? { icon: row[icon].images![0].url } : {}) });
     }
     if (!result.size) { throw new Error('No achievement categories found.'); }
+    const listedGroups = groups && page.text.match(/There are\s+([\d,]+)\s+Achievement Groups/i);
+    if (listedGroups && result.size !== Number(listedGroups[1].replaceAll(',', ''))) {
+        throw new Error('Incomplete achievement group index; previous catalog retained.');
+    }
     return [...result.values()];
 }
 
 /** Count every achievement tier; do not collapse rows sharing a name or article URL. */
 function parseAchievementCategory(profile: AchievementSource, source: CategorySource, page: SourcePage): AchievementCategory {
     const tables = page.tables.filter(table => heading(table.heading) === 'achievement list' || table.headers.some(header => /^(?:achievement|name)$/i.test(header.trim())) && !/navigation|other languages/i.test(table.heading));
+    // The ZZZ index can lag behind the counts published on individual group pages.
+    const groupCount = profile.gameId === 'zzz' ? page.text.match(/Total\s+Achievements\s+([\d,]+)/i)?.[1] : globalThis.undefined;
+    const expected = groupCount ? Number(groupCount.replaceAll(',', '')) : source.count;
     const achievements: Array<Achievement> = [];
     for (const table of tables) {
         const name = table.headers.findIndex(header => /^(?:achievement|name)$/i.test(header.trim()));
@@ -61,6 +72,7 @@ function parseAchievementCategory(profile: AchievementSource, source: CategorySo
         const requirements = table.headers.findIndex(header => /^requirements?$/i.test(header.trim()));
         const hidden = table.headers.findIndex(header => /^hidden\??$/i.test(header.trim()));
         const type = table.headers.findIndex(header => /^type$/i.test(header.trim()));
+        const bonus = profile.gameId === 'zzz' ? table.headers.findIndex(header => /^reward$/i.test(header.trim())) : -1;
         const version = table.headers.findIndex(header => /^version$/i.test(header.trim()));
         if (name < 0 || description < 0) { throw new Error(`${source.name}: achievement columns changed.`); }
         for (const row of table.rows) {
@@ -74,15 +86,21 @@ function parseAchievementCategory(profile: AchievementSource, source: CategorySo
             const rewardCell = row.at(-1);
             const amount = Number(rewardCell?.text.trim());
             const rewardName = rewardCell?.images?.[0]?.alt.replace(/^Item\s+/i, '') || profile.rewardName;
+            const rewards: NonNullable<Achievement['rewards']> = [];
+            if (rewardCell && /^\d+$/.test(rewardCell.text.trim()) && Number.isSafeInteger(amount)) {
+                rewards.push({ name: rewardName, amount });
+            }
+            const extra = text(row[bonus]?.text ?? '');
+            if (extra && !/^[-\u2014]$/.test(extra)) { rewards.push({ name: extra }); }
             achievements.push({ id: id(profile.gameId, 'achievement', `${achievementSourceUrl(source.url)}/${achievementSourceUrl(url)}/${detail}`),
                 name: title, description: detail, url, requirements: requirements >= 0 && text(row[requirements]?.text ?? '') ? [text(row[requirements].text)] : [],
                 hidden: /^(yes|true|hidden)$/i.test(secret),
                 type: Object.values(AchievementType).find(value=>value.toLowerCase()===text(row[type]?.text??'').toLowerCase()) ?? AchievementType.Other,
                 version: version >= 0 && /^\d+(?:\.\d+)*$/.test(row[version]?.text.trim()??'') ? row[version].text.trim() : '0',
-                ...(rewardCell && /^\d+$/.test(rewardCell.text.trim()) && Number.isSafeInteger(amount) ? { rewards: [{ name: rewardName, amount }] } : {}) });
+                ...(rewards.length ? { rewards } : {}) });
         }
     }
-    if (achievements.length !== source.count) { throw new Error(`${source.name}: expected ${source.count} achievements, parsed ${achievements.length}; previous catalog retained.`); }
+    if (!expected || achievements.length !== expected) { throw new Error(`${source.name}: expected ${expected} achievements, parsed ${achievements.length}; previous catalog retained.`); }
     return addAchievementRewardIcons(profile.gameId, [{ id: id(profile.gameId, 'category', achievementSourceUrl(source.url)), name: source.name, description: '', url: source.url,
         ...(source.icon ? {icon:source.icon} : {}), achievements }])[0];
 }

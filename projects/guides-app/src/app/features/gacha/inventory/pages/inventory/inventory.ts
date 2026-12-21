@@ -11,7 +11,7 @@ import { storyImageUrl } from "@common/quests/story-template";
 import { characterCosts, hasCharacterGoal } from "@common/farming/farming";
 import { inventoryItems, InventoryItemView, readyPlans, requirementStatus } from "../../models/inventory-model";
 import {GameRulesEditor} from '../../../characters/components/game-rules-editor/game-rules-editor';
-import type {CharacterRules} from '@lib/types/character.type';
+import type {WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
 import type {CraftRequest} from '@lib/types/inventory.type';
 import {craftInventory, craftableBatches} from '@common/inventory/inventory-crafting';
 import {inventoryRequirementIssues} from '@common/inventory/inventory-requirements';

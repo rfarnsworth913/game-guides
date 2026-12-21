@@ -1,3 +1,4 @@
+import { EntityType, generateId } from '@common/workspace/entity-id';
 import type { CatalogEntry, LegacyCatalogEntry } from '@lib/types/workspace.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
@@ -56,7 +57,7 @@ function mergeProfiles(left: PatchOverview, right: PatchOverview, name: string):
 }
 
 /** Lossless, idempotent conversion. Ambiguous names and conflicting data require review. */
-export function migrateStoryCharacters(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => crypto.randomUUID()): { entries: CatalogEntry[]; created: number; linked: number } {
+export function migrateStoryCharacters(entries: CatalogEntry[], makeId: (game: string, name: string) => string = () => generateId(EntityType.Character)): { entries: CatalogEntry[]; created: number; linked: number } {
     const result = structuredClone(entries);
     let created = 0, linked = 0;
     for (const story of result.filter(item => item.kind === 'story' && item.category === 'character-information' && !item.characterId)) {

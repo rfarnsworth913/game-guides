@@ -73,6 +73,9 @@ describe('Game management editor', () => {
         root.querySelector<HTMLButtonElement>('#game-features-tab')!.click();
         fixture.detectChanges();
         expect(root.querySelector<HTMLElement>('#game-features-panel')!.hidden).toBe(false);
+        const alias = root.querySelector<HTMLInputElement>('[aria-label="Story Guide alias"]')!;
+        alias.value = '  Quests  ';
+        alias.dispatchEvent(new Event('input'));
         component.setFeatureVisibility(GameFeature.Story, GameVisibility.Editors);
         root.querySelector<HTMLInputElement>('[aria-label="Enable Events"]')!.click();
         fixture.detectChanges();
@@ -87,6 +90,7 @@ describe('Game management editor', () => {
         expect(component.draft!.features.story?.visibility).toBe('editors');
         expect(component.draft!.features.events).toBeUndefined();
         await component.save();
+        expect(store.saveGameOverview.mock.calls[0][0].features.story?.alias).toBe('Quests');
         expect(store.saveGameOverview.mock.calls[0][0].features.story?.visibility).toBe('editors');
     });
     it('reports duplicate IDs and invalid advanced fields instead of silently rejecting submission', async () => {

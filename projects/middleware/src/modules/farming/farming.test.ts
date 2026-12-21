@@ -39,9 +39,9 @@ const character: Entry = {
     quantity: 0,
     characterDefinition: { ...emptyCharacterDefinition(), recipes },
     characterCollection: {
-        ...emptyCharacterCollection(),
-        level: 2,
-        target: { level: 4, gear: {}, progression: {} },
+        ...emptyCharacterCollection('hero'),
+        current: {level: 2, experience: 0, skillLevels: []},
+        target: { level: 4 },
     },
 };
 const config: FarmingConfig = {
@@ -77,14 +77,10 @@ const config: FarmingConfig = {
 await test('character recipes sum unconsumed level, ascension, skill and additional progression transitions', () => {
     const collection = {
         ...character.characterCollection!,
-        ascensionRank: 0,
-        skillLevels: { skill: 2 },
-        progression: { rank: 3 },
+        current: {...character.characterCollection!.current,ascensionRankId:'rank-0',skillLevels:[{skillId:'skill',level:2}],enhancementRankId:3},
         target: {
             ...character.characterCollection!.target!,
-            ascensionRank: 1,
-            skillLevels: { skill: 3 },
-            progression: { rank: 4 },
+            ascensionRankId:'rank-1',skillLevels:[{skillId:'skill',level:3}],enhancementRankId:4,
         },
     };
     const definition = {
@@ -120,13 +116,7 @@ await test('character recipes sum unconsumed level, ascension, skill and additio
     assert.equal(
         hasCharacterGoal({
             ...collection,
-            target: {
-                level: collection.level,
-                ascensionRank: collection.ascensionRank,
-                gear: collection.gear,
-                skillLevels: collection.skillLevels,
-                progression: collection.progression,
-            },
+            target: collection.current,
         }),
         false,
     );
@@ -162,14 +152,14 @@ await test('unknown and free recipes remain distinct and saved shared material p
             ...character.characterDefinition!,
             recipes: [{ kind: 'level', from: 2, to: 3, materials: [] }],
         },
-        { ...character.characterCollection!, target: { level: 3, gear: {}, progression: {} } },
+        { ...character.characterCollection!, target: { level: 3 } },
     );
     assert.equal(free.costs.size, 0);
     assert.equal(free.issues.length, 0);
     assert.equal(
         characterCosts(character.characterDefinition, {
             ...character.characterCollection!,
-            target: { level: 1, gear: {}, progression: {} },
+            target: { level: 1 },
         }).issues.length,
         1,
     );

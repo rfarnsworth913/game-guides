@@ -27,9 +27,20 @@
 .editor-panel-heading > .editor-delete-group { flex-shrink: 0; margin: 0; color: #fff; background: #991b1b; border: 1px solid #b91c1c; font-weight: 600; }
 .editor-panel-heading > .editor-delete-group:hover { color: #fff; background: #7f1d1d; border-color: #991b1b; }
 .editor-panel-heading > .editor-delete-group:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-.section-editor-overview > label:first-of-type { margin-top: 0; }
-.section-editor-template-details > fieldset:first-child { margin-top: 0; }
-.section-editor-template-details > gg-story-context-editor { margin-top: 20px; &:first-child { margin-top: 0; } }
+.section-editor-overview, .section-editor-template-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    > fieldset, > label, > gg-story-context-editor { min-width: 0; margin: 0; }
+    > fieldset { display: grid; gap: 16px; padding: 16px; grid-template-columns: minmax(0, 1fr); }
+    .patch-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        align-items: start;
+        gap: 16px;
+    }
+    label, .guide-help, .patch-fields { margin: 0; min-width: 0; }
+}
 .section-editor-main input, .section-editor-main select, .section-editor-main textarea { max-width: 100%; }
 .compact-row-fields > gg-story-subtype-editor { margin-top: 16px; }
 .row-notes-fields { display: grid; gap: 16px; margin-top: 16px; > label { margin: 0; } }

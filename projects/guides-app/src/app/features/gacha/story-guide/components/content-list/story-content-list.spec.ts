@@ -95,6 +95,45 @@ describe('Unified story reading view', () => {
         expect(root.querySelector('.world-group-heading h4 small')).toBeNull();
         expect(data.groups![0].title).toBe('Existing area');
     });
+    for (const category of ['main-story', 'world-quests']) {
+        it('displays shared requirements once without changing progress in ' + category, () => {
+            const { fixture, data, entry, root } = setup(category);
+            const updated = structuredClone(data);
+            const group = updated.groups![0];
+            const progress = fixture.componentInstance.groupProgress(group.id);
+            expect(root.querySelector('.chain-requirements')).toBeNull();
+            group.chainRequirements = [{ type: StoryRequirementType.Prerequisite, text: 'Adventure Rank 8' }];
+            fixture.componentRef.setInput('data', updated);
+            fixture.componentRef.setInput('entry', { ...entry, storyContent: updated });
+            fixture.detectChanges();
+            expect(root.querySelectorAll('.chain-requirements')).toHaveLength(1);
+            expect(root.querySelector('.chain-requirements')?.textContent).toContain('Adventure Rank 8');
+            expect(fixture.componentInstance.groupProgress(group.id)).toEqual(progress);
+        });
+    }
+
+    it('suppresses duplicate main quest requirements without hiding unique conditions', () => {
+        const { fixture, data, entry, root } = setup('side-stories');
+        const updated = structuredClone(data);
+        const group = updated.groups![0];
+        const rank = { type: StoryRequirementType.Prerequisite, text: 'Reach Adventure Rank 5' };
+        group.chainRequirements = [rank];
+        group.mainQuest = { id: 'parent', content: group.title, contentType: '', patch: '', notes: '',
+            context: { requirements: [{ ...rank, text: rank.text + '  ' }] } };
+        fixture.componentRef.setInput('data', updated);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: updated });
+        fixture.detectChanges();
+        expect(root.textContent?.split(rank.text)).toHaveLength(2);
+        expect(root.querySelector('.guide-main-quest-details')).toBeNull();
+        const next = structuredClone(updated);
+        next.groups![0].mainQuest!.context!.requirements!.push({ ...rank, text: 'Finish the prologue' });
+        fixture.componentRef.setInput('data', next);
+        fixture.componentRef.setInput('entry', { ...entry, storyContent: next });
+        fixture.detectChanges();
+        expect(root.querySelector('.guide-main-quest-details')?.textContent).toContain('Finish the prologue');
+        expect(root.textContent?.split(rank.text)).toHaveLength(2);
+    });
+
     it('shows header-only world quest groups and derives automatic route completion without a writable header', () => {
         const { fixture, data, entry, root } = setup('world-quests');
         const updated = structuredClone(data);

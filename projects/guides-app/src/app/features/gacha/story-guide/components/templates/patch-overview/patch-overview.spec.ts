@@ -163,7 +163,11 @@ describe('Patch Overview grouped row editor', () => {
         fixture.detectChanges();
         const root = (fixture.nativeElement as HTMLElement) as HTMLElement;
         expect(root.textContent).toContain(label + ' Title');
-        expect(root.textContent).toContain(label + ' Link');
+        expect(root.textContent).toContain('Reference URL');
+        expect(root.querySelector('.group-reference a')?.getAttribute('href')).toBe(parent.contentUrl);
+        expect(root.querySelectorAll('.group-header-tracking-settings > label input[role=switch]')).toHaveLength(2);
+        expect(root.querySelector('.group-settings-panel .quest-details')).toBeNull();
+        expect(root.querySelector('.group-rows-panel .quest-details')).toBeTruthy();
         expect(root.querySelector('.row-flags')).toBeNull();
         fixture.componentInstance.promoteMainQuest(child);
         expect(data.groups[0].mainQuest.id).toBe('child');

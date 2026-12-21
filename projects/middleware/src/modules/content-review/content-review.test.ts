@@ -6,10 +6,44 @@ import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { ContentReviewRepository } from "./content-review.repository";
+import { ContentReviewRepository, withSourceHealth } from "./content-review.repository";
 import { contentReviewRoutes, withGearReviews, withCollectibleReviews, withManagedVideoSources, withStorySourceReviews, withVideoReviews } from "./content-review.routes";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { ApiDependencies } from "../../app/app.types";
+
+await test('GF2 Events skips numeric citations and keeps named event links in the same row', async () => {
+    const url = 'https://iopwiki.com/wiki/GFL2_Events';
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'gf2'));
+        await writeFile(join(directory, 'report.json'), JSON.stringify({results:[{gameId:'gf2',url,status:'captured'}]}));
+        const citation = {text:'[65]',url:'https://x.com/EXILIUMJP/status/2014263013826822430'};
+        const event = {text:'Dawnforger',url:'https://iopwiki.com/wiki/Dawnforger'};
+        const rows = [[{text:'[65]',links:[citation]}],[{text:'Dawnforger',links:[citation,event]}]];
+        const file = join(directory, 'gf2', `page-iopwiki.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+        await writeFile(file, JSON.stringify({data:{tables:[{heading:'Events',rows}]}}));
+        const result = await new ContentReviewRepository(directory, resolve('docs/work-plans/reference-data/delta-indexing-sources.json')).read();
+        assert.deepEqual(result.items.map(item => item.title), ['Dawnforger']);
+    } finally { await rm(directory, {recursive:true,force:true}); }
+});
+
+await test('GF2 reviews Sakura only through the Doll Index when mentioned in Advance! Miss Courier!', async () => {
+    const events = 'https://iopwiki.com/wiki/GFL2_Events';
+    const index = 'https://iopwiki.com/wiki/GFL2_Doll_Index';
+    const directory = await mkdtemp(join(tmpdir(), 'gg-review-'));
+    try {
+        await mkdir(join(directory, 'gf2'));
+        const sakura = {text:'Sakura', url:'https://iopwiki.com/wiki/Sakura_(GFL2)'};
+        for (const url of [events,index]) {
+            const file = join(directory, 'gf2', `page-iopwiki.com-${createHash('sha256').update(url).digest('hex').slice(0,24)}.json`);
+            const heading = url === events ? 'Advance! Miss Courier!' : 'By Ammo Type and Phase';
+            await writeFile(file, JSON.stringify({data:{tables:[{heading,rows:[[{text:'Sakura', links:[sakura]}]]}]}}));
+            await writeFile(join(directory, 'report.json'), JSON.stringify({results:[{gameId:'gf2',url,status:'captured'}]}));
+            const result = await new ContentReviewRepository(directory, resolve('docs/work-plans/reference-data/delta-indexing-sources.json')).read();
+            assert.deepEqual(result.items.map(item => item.sourceUrl), url === events ? [] : [index]);
+        }
+    } finally { await rm(directory, {recursive:true,force:true}); }
+});
 
 await test('Penacony ignores reviewed sections and their nested tables in existing captures', async () => {
     const url = 'https://honkai-star-rail.fandom.com/wiki/Penacony';
@@ -289,23 +323,63 @@ await test('achievement category review hides only unique populated catalog URL 
     assert.deepEqual(withAchievementCategoryReviews(data,[{id:'genshin',achievements:[{...catalog,achievements:[]}]}]).items,rows);
 });
 
-await test('Star Rail categories reconcile by URL and the source clears only after a successful managed import', () => {
-    const sourceUrl = 'https://honkai-star-rail.fandom.com/wiki/Achievement';
-    const url = 'https://honkai-star-rail.fandom.com/wiki/I,_Trailblazer';
-    const row = { id:'covered-hsr',gameId:'hsr',gameName:'Honkai: Star Rail',title:'I, Trailblazer',url,sourceUrl,system:'fandom',category:'Achievement Categories[]',status:'needs-comparison' as const,capturedAt:'2026-12-10',detail:'' };
-    const catalog = {...achievementCategoryFixture(),url,achievements:[achievementFixture()]};
-    const data = {available:true,scannedAt:'2026-12-10',games:[],sources:[{...row,id:'source',url:sourceUrl}],items:[row,{...row,id:'missing',url:url+'_II'},{...row,id:'other-section',category:'Other Languages'}]};
-    const game = {id:'hsr',achievements:[catalog]};
-    const pending = withAchievementCategoryReviews(data,[game]);
-    assert.deepEqual(pending.items.map(item=>item.id),['missing','other-section']);
-    assert.equal(pending.sources.length,1);
-    const checkpoint = {sourceUrl,patchKey:'patch-4.7',scannedAt:'2026-12-10T14:00:00Z'};
-    const imported = withAchievementCategoryReviews(data,[{...game,achievementCheckpoint:checkpoint}]);
-    assert.equal(imported.sources.length,0);
-    assert.deepEqual(imported.items,pending.items);
-    assert.equal(data.sources.length,1);
-    for (const achievementCheckpoint of [{...checkpoint,sourceUrl:'https://genshin-impact.fandom.com/wiki/Achievement'},{...checkpoint,patchKey:''},{...checkpoint,scannedAt:'invalid'}]) {
-        assert.equal(withAchievementCategoryReviews(data,[{...game,achievementCheckpoint}]).sources.length,1);
-    }
-    assert.equal(withAchievementCategoryReviews(data,[{...game,achievements:[],achievementCheckpoint:checkpoint}]).sources.length,1);
+for (const [gameId, gameName, domain, title, category] of [
+    ['hsr', 'Honkai: Star Rail', 'honkai-star-rail.fandom.com', 'I,_Trailblazer', 'Achievement Categories[]'],
+    ['zzz', 'Zenless Zone Zero', 'zenless-zone-zero.fandom.com', 'Agent_Trust', 'Achievement Groups[]'],
+]) {
+    await test(gameName + ' categories reconcile by URL and clear only imported sources', () => {
+        const sourceUrl = 'https://' + domain + '/wiki/Achievement';
+        const url = 'https://' + domain + '/wiki/' + title;
+        const row = { id:'covered-hsr',gameId,gameName,title,url,sourceUrl,system:'fandom',category,status:'needs-comparison' as const,capturedAt:'2026-12-10',detail:'' };
+        const catalog = {...achievementCategoryFixture(),url,achievements:[achievementFixture()]};
+        const data = {available:true,scannedAt:'2026-12-10',games:[],sources:[{...row,id:'source',url:sourceUrl}],items:[row,{...row,id:'missing',url:url+'_II'},{...row,id:'other-section',category:'Other Languages'}]};
+        const game = {id:gameId,achievements:[catalog]};
+        const pending = withAchievementCategoryReviews(data,[game]);
+        assert.deepEqual(pending.items.map(item=>item.id),['missing','other-section']);
+        assert.equal(pending.sources.length,1);
+        const checkpoint = {sourceUrl,patchKey:'patch-4.7',scannedAt:'2026-12-10T14:00:00Z'};
+        const imported = withAchievementCategoryReviews(data,[{...game,achievementCheckpoint:checkpoint}]);
+        assert.equal(imported.sources.length,0);
+        assert.deepEqual(imported.items,pending.items);
+        assert.equal(data.sources.length,1);
+        for (const achievementCheckpoint of [{...checkpoint,sourceUrl:'https://genshin-impact.fandom.com/wiki/Achievement'},{...checkpoint,patchKey:''},{...checkpoint,scannedAt:'invalid'}]) {
+            assert.equal(withAchievementCategoryReviews(data,[{...game,achievementCheckpoint}]).sources.length,1);
+        }
+        assert.equal(withAchievementCategoryReviews(data,[{...game,achievements:[],achievementCheckpoint:checkpoint}]).sources.length,1);
+    });
+}
+
+await test('individual achievements match by game and article across discovery pages', () => {
+    const url = 'https://genshin-impact.fandom.com/wiki/Eternal_Youth';
+    const row = {
+        id:'indexed', gameId:'genshin', gameName:'Genshin Impact', title:'Eternal Youth', url,
+        sourceUrl:'https://genshin-impact.fandom.com/wiki/Book', system:'fandom',
+        category:'Achievements[]', status:'needs-comparison' as const, capturedAt:'2026-12-14', detail:'',
+    };
+    const items = [
+        row, {...row,id:'encoded',category:'Achievements',url:url.replace('_','%20')},
+        {...row,id:'missing',url:url+'_II'}, {...row,id:'different-game',gameId:'hsr'},
+        {...row,id:'different-section',category:'Books'}, {...row,id:'anchor',url:url+'#Tier_2'},
+        {...row,id:'invalid',url:''},
+    ];
+    const data = {available:true,scannedAt:'2026-12-14',games:[],sources:[],items};
+    const achievements = ['first','second'].map(id => ({...achievementFixture(),id,url}));
+    const catalog = [{...achievementCategoryFixture(),achievements}];
+    const result = withAchievementCategoryReviews(data,[{id:'genshin',achievements:catalog}]);
+    assert.deepEqual(result.items,items.slice(2));
+    assert.equal(data.items.length,7);
+});
+
+await test('source health updates without refreshing the archived discovery scan', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'health-'));
+    try {
+        const data = { scannedAt: '', available: false, games: [{ id: 'wuwa', name: 'Wuthering Waves' }], sources: [], items: [] };
+        const path = join(directory, 'wuwa.json');
+        await writeFile(path, JSON.stringify({issues: [{category: 'Source health'}]}));
+        const result = await withSourceHealth(data, directory);
+        assert.equal(result.sources[0]?.category, 'Source health');
+        assert.equal(result.available, true);
+        await writeFile(path, JSON.stringify({issues: []}));
+        assert.deepEqual((await withSourceHealth(data, directory)).sources, []);
+    } finally { await rm(directory, {recursive: true, force: true}); }
 });

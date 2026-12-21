@@ -10,6 +10,34 @@ const range = { start: new Date(2026, 10, 17), end: new Date(2026, 10, 20) };
 const event = (id: string, startDate = '2026-11-17', endDate = '2026-11-19'): Entry => ({ id, game: 'genshin', kind: 'events', name: id, notes: '', category: '', rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0, eventDefinition: eventFixture(id, { startDate: startDate || null, endDate: endDate || null, recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
 
 describe('Balanced event scheduling', () => {
+    it('sizes automatic capacity to leave a full week for limited events', () => {
+        const entries = Array.from({ length: 6 }, (_, index) => event(String(index), '2026-11-17', '2026-11-25'));
+        const plan = balanceEvents(entries, now);
+        expect(plan.dailyLimit).toBe(3);
+        expect(Object.values(plan.assignments).sort()).toEqual([
+            '2026-11-17', '2026-11-17', '2026-11-17', '2026-11-18', '2026-11-18', '2026-11-18',
+        ]);
+    });
+    it('keeps a weekend buffer ahead of weekday preference and preserves manual dates', () => {
+        const entries = [event('launch', '2026-11-21', '2026-11-28'), event('manual', '2026-11-21', '2026-11-28')];
+        const plan = balanceEvents(entries, now, null, { preferWeekdays: true, pins: { 'genshin/manual': '2026-11-28' } });
+        expect(plan.assignments).toEqual({ 'genshin/launch': '2026-11-21', 'genshin/manual': '2026-11-28' });
+    });
+    it('retains buffers when unrelated single-day tasks exceed the cap', () => {
+        const entries = [event('a', '2026-11-17', '2026-11-17'), event('b', '2026-11-17', '2026-11-17'),
+            event('long', '2026-11-18', '2026-11-25'), event('short', '2026-11-18', '2026-11-19')];
+        const plan = balanceEvents(entries, now, null, { maxPerDay: 1 });
+        expect(plan.assignments['genshin/long']).toBe('2026-11-18');
+        expect(plan.assignments['genshin/short']).toBe('2026-11-19');
+        expect(Object.keys(plan.unscheduled)).toEqual(['genshin/b']);
+    });
+    it('relaxes only the blocked buffer under a fixed daily limit', () => {
+        const entries = [event('today', '2026-11-17', '2026-11-17'), event('blocked', '2026-11-17', '2026-11-24'),
+            event('next', '2026-11-18', '2026-11-25')];
+        const plan = balanceEvents(entries, now, null, { maxPerDay: 1 });
+        expect(plan.assignments).toEqual({ 'genshin/today': '2026-11-17', 'genshin/next': '2026-11-18', 'genshin/blocked': '2026-11-19' });
+        expect(plan.unscheduled).toEqual({});
+    });
     const weekendRange = { start: new Date(2026, 10, 20), end: new Date(2026, 10, 24) };
     const friday = new Date(2026, 10, 20, 12);
     it('uses available weekday capacity before weekends without exceeding the daily maximum', () => {

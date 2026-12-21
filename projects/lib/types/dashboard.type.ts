@@ -11,7 +11,7 @@ export type DashboardGame = {
     hasProgress?: boolean;
     version?: string;
     versionNumber?: string;
-    story?: DashboardProgress & { resume?: DashboardLink; started?: boolean };
+    story?: DashboardProgress & { resume?: DashboardLink & { group?: string; chapter?: string; artwork?: string }; started?: boolean };
     achievements?: DashboardProgress;
     achievementCategories?: (DashboardProgress & { id: string; name: string })[];
     characters?: { owned: number; total: number; entries: { id: string; name: string; icon?: string; level?: number; hasGoal?: boolean; percent?: number }[] };
