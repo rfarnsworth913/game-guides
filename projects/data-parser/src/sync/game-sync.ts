@@ -51,7 +51,8 @@ export class GameSync {
         const enrich = categoryReaders.get(this.profile.id);
         const stored = this.profile.id === 'endfield' || enrich ? await this.dependencies.service?.storedEvents?.(this.profile.name) ?? [] : [];
         const sources = [...new Map(this.config.sourceList.map(source => [`${source.id}\n${source.url}`, source])).values()];
-        for (const source of sources) {
+        for (const configured of sources) {
+            const source = { ...configured, url: configured.url.replace(/\{year\}|%7Byear%7D/gi, String(now.getUTCFullYear())) };
             let events: EventExtraction | null = null;
             try {
                 const result = await readSource(this.profile, source, now, this.dependencies, stored, eventPage);

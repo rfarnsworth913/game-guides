@@ -153,7 +153,7 @@ export function starRailSourceSubtype(source: string, label: string): string | u
 
 /** All published dated rows are inspected; expired rows are excluded from this refresh, not deleted. */
 export function extractEvents (page: SourcePage, source: string, now: Date, server = "EN", game = "",
-    missingPeriod?: (url: string) => string[] | undefined): EventExtraction {
+    missingPeriod?: (url: string) => [string, string | null] | undefined): EventExtraction {
     const result: EventExtraction = { events: [], undated: 0, recognizedTables: 0 };
     const today = now.toISOString().slice(0, 10);
     // Game8 publishes a reset boundary, while the calendar stores the last playable day.
@@ -216,29 +216,35 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             if (excludedReviewedEvent(game, title)) { continue; }
             const period = dateIndexes.length ? dateIndexes.map(index => row[index]?.text ?? "").join(" – ") : table.periods?.[rowIndex] ?? "";
             if ((/indefinite|permanent/i).test(period)) { continue; }
-            if ((game === 'wuwa' && eventSchedule && /^TBA\s*[-\u2013\u2014]\s*TBA$/i.test(period.trim())) ||
-                (['genshin', 'zzz'].includes(game) && eventSchedule && /[-\u2013\u2014]\s*TBA$/i.test(period.trim()) &&
-                    datesIn(period, now.getUTCFullYear()).length === 1)) {
+            const dates = datesIn(period, now.getUTCFullYear());
+            const tbaEnd = dates.length === 1 && /[-\u2013\u2014]\s*TBA$/i.test(period.trim());
+            const pending = /^TBA(?:\s*[-\u2013\u2014]\s*TBA)?$/i.test(period.trim()) ||
+                (/\bupcoming\b/i.test(table.heading) && !period.replace(/[-\u2013\u2014\s]/g, ''));
+            if (pending || (tbaEnd && dates[0] > today)) {
                 (result.skipped ??= []).push({title, period, reason: "Schedule not announced"});
                 continue;
             }
-            let dates = datesIn(period, now.getUTCFullYear());
-            if (game === 'endfield' && link && (dates.length < 2 || dates[1] < dates[0])) {
-                dates = missingPeriod?.(link.url) ?? dates;
+            let [start, end] = dates as (string | null)[];
+            if (tbaEnd) {
+                end = new Date(now.getTime() + 7 * 86_400_000).toISOString().slice(0, 10);
+            } else if (game === 'endfield' && link && (!start || !end || end < start)) {
+                [start, end] = missingPeriod?.(link.url) ?? dates;
             }
-            if (dates.length < 2 || dates[1] < dates[0]) {
+            if (!start || end === undefined || (end !== null && end < start)) {
                 result.undated++;
                 (result.skipped ??= []).push({title, period, reason: "Missing or invalid start/end dates"});
                 continue;
             }
-            if (dates[1] < today) { continue; }
+            if (end && end < today) { continue; }
             const banners = (/banners/i).test(source) ? (cell?.links.filter(item => articleLink([item])) ?? []) : [];
             for (const entry of banners.length ? banners : [{text: title, url: link?.url ?? page.url}]) {
                 const classification = classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source);
                 const kind = row[typeIndex]?.text ?? '';
                 const subType = game === 'zzz' ? zzzSourceSubtype(kind) :
                     game === 'wuwa' ? conveneSubtype(kind) : typeIndex >= 0 ? starRailSourceSubtype(source, kind) : undefined;
-                const event = sourceEvent(game, entry.text, entry.url, dates[0], dates[1], subType ? {...classification, subType} : classification);
+                const event = sourceEvent(game, entry.text, entry.url, start, end, subType ? {...classification, subType} : classification);
+                if (tbaEnd) {event.schedule.estimatedEndDate = true;}
+                if (end === null) {event.classification.availability = EventAvailability.Permanent;}
                 const version = row[versionIndex]?.text.trim();
                 if (version && /^\d+(?:\.\d+)*$/.test(version)) {event.version = version;}
                 result.events.push(event);

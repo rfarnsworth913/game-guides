@@ -1,3 +1,4 @@
+import { mergeEventDefinitions } from '@common/events/event-import';
 ﻿import { describe, expect, it, vi } from 'vitest';
 import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 import { sourceEvent } from './event-source';
@@ -16,15 +17,28 @@ const event = (name: string) => sourceEvent('genshin', name, link(name).url, '20
     {type:EventType.Activity, availability:EventAvailability.Limited});
 
 describe('Genshin event type index', () => {
-    it('reports an unannounced end separately from a completely missing schedule', () => {
+    it('rolls started TBA deadlines forward until a confirmed deadline arrives', () => {
         const master = page();
         master.tables = [{heading:'Current', headers:['Event','Duration'], rows:[
             [cell('Open'), cell('November 04, 2026 – TBA')],
             [cell('Unknown'), cell('TBA')],
+            [cell('Future'), cell('December 25, 2026 - TBA')],
         ]}];
         const parsed = extractEvents(master, 'Events', new Date('2026-12-18'), 'EN', 'genshin');
-        expect(parsed.undated).toBe(1);
-        expect(parsed.skipped?.map(item => item.reason)).toEqual(['Schedule not announced','Missing or invalid start/end dates']);
+        expect(parsed.undated).toBe(0);
+        expect(parsed.events).toHaveLength(1);
+        expect(parsed.events[0].schedule).toMatchObject({endDate:'2026-12-25', estimatedEndDate:true});
+        const later = extractEvents(master, 'Events', new Date('2026-12-19'), 'EN', 'genshin');
+        const updated = mergeEventDefinitions(parsed.events, later.events, 'genshin');
+        expect(updated).toHaveLength(1);
+        expect(updated[0].schedule.endDate).toBe('2026-12-26');
+        master.tables[0].rows[0][1] = cell('November 04, 2026 - December 30, 2026');
+        const confirmed = extractEvents(master, 'Events', new Date('2026-12-20'), 'EN', 'genshin');
+        const final = mergeEventDefinitions(updated, confirmed.events, 'genshin');
+        expect(final.map(item => item.id)).toEqual([parsed.events[0].id]);
+        expect(final[0].schedule.endDate).toBe('2026-12-30');
+        expect(final[0].schedule.estimatedEndDate).toBeUndefined();
+        expect(parsed.skipped?.map(item => item.reason)).toEqual(['Schedule not announced','Schedule not announced']);
     });
     it('distinguishes Wish types by run URL and does not import unrelated past banners', () => {
         const wishes = page();

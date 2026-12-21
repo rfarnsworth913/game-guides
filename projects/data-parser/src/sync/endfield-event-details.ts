@@ -50,9 +50,18 @@ async function patchNumber(page: SourcePage, read: (url: string) => Promise<Sour
 }
 
 /** Parse only explicit server-local timestamps with a published UTC offset. */
-export function endfieldDuration(text: string, utcOffset?: number): { startDate: string; endDate: string } | undefined {
+export function endfieldDuration(text: string, utcOffset?: number): { startDate: string; endDate: string | null } | undefined {
     const stamp = '(20\\d{2}[/-]\\d{1,2}[/-]\\d{1,2}\\s+\\d{1,2}:\\d{2}(?::\\d{2})?)';
     const ranges = new RegExp(`${stamp}\\s*(?:–|—|−|-|~|to)\\s*${stamp}\\s*\\(UTC\\s*([+-]\\d{1,2})(?::(\\d{2}))?\\)`, 'gi');
+    const permanent = new RegExp(`${stamp}\\s*\\(UTC\\s*([+-]\\d{1,2})\\)\\s*[-\\u2013\\u2014]\\s*Remains available thereafter`, 'i');
+    const open = text.match(permanent);
+    if (open && (utcOffset === undefined || Number(open[2]) * 60 === utcOffset)) {
+        const [year, month, day, hour, minute, second = 0] = open[1].split(/\D+/).map(Number);
+        const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+        if (date.getUTCMonth() === month - 1 && date.getUTCDate() === day && hour < 24 && minute < 60 && second < 60) {
+            return { startDate: new Date(date.getTime() - Number(open[2]) * 3600000).toISOString(), endDate: null };
+        }
+    }
     for (const match of text.replace(/−/g, '-').matchAll(ranges)) {
         const offset = Number(match[3]) * 60 + Math.sign(Number(match[3])) * Number(match[4] ?? 0);
         if (utcOffset !== globalThis.undefined && offset !== utcOffset) { continue; }
@@ -88,7 +97,7 @@ export async function missingEventDates(url: string, read: (url: string) => Prom
     const page = await read(address(url));
     if (!wikiArticle(page.url) || !sameArticle(url, page.url)) {return undefined;}
     const range = detailDuration(page, offset);
-    return range && [range.startDate.slice(0, 10), range.endDate.slice(0, 10)];
+    return range && [range.startDate.slice(0, 10), range.endDate?.slice(0, 10) ?? null] as [string, string | null];
 }
 
 /** Resolve missing links only from unique dated listings, never navigation links or ambiguous reruns. */
@@ -140,13 +149,19 @@ export async function enrichEndfieldEvents(events: readonly Event[], read: (url:
         try {
             const page = await cachedRead(url);
             if (!wikiArticle(page.url) || !sameArticle(url, page.url) || /just a moment|access denied|verify.*human/i.test(page.title)) { throw new Error('Unexpected or blocked event detail page.'); }
-            const schedule = detailDuration(page, utcOffset);
+            const confirmed = detailDuration(page, utcOffset);
+            const schedule = confirmed ?? (event.schedule.estimatedEndDate
+                ? { startDate: String(event.schedule.startDate), endDate: String(event.schedule.endDate) } : undefined);
             if (!schedule) { throw new Error('No valid infobox duration for the configured server UTC offset.'); }
             const originalStart = new Date(event.schedule.startDate ?? '').getTime();
             const originalEnd = new Date(event.schedule.endDate ?? '').getTime() + 86_400_000;
-            if (Date.parse(schedule.startDate) > originalEnd || Date.parse(schedule.endDate) < originalStart) { throw new Error('Infobox duration does not match the listed event occurrence.'); }
+            if (Date.parse(schedule.startDate) > originalEnd || (schedule.endDate && Date.parse(schedule.endDate) < originalStart)) { throw new Error('Infobox duration does not match the listed event occurrence.'); }
+            const updated = { ...event.schedule, ...schedule };
+            if (confirmed) {delete updated.estimatedEndDate;}
+            const classification = { ...event.classification };
+            if (schedule.endDate === null) {classification.availability = EventAvailability.Permanent;}
             if (backfill.has(event.id)) {
-                output.push({ ...event, schedule: { ...event.schedule, ...schedule } });
+                output.push({ ...event, classification, schedule: updated });
                 outcomes.push({ id: `Event duration: ${event.name}`, url, status: 'ok', count: 1 });
                 continue;
             }
@@ -155,8 +170,8 @@ export async function enrichEndfieldEvents(events: readonly Event[], read: (url:
             const version = await patchNumber(page, cachedRead, versions);
             if (!version) { throw new Error('Event infobox Version could not be resolved to a patch number.'); }
             const banner = page.infoboxImages?.find(image => /^https?:\/\//i.test(image.url))?.url;
-            output.push({ ...event, version, classification: classifyGameEvent('endfield', event.name, { ...event.classification, subType }),
-                schedule: { ...event.schedule, ...schedule }, ...(banner ? { banner } : {}) });
+            output.push({ ...event, version, classification: classifyGameEvent('endfield', event.name, { ...classification, subType }),
+                schedule: updated, ...(banner ? { banner } : {}) });
             outcomes.push({ id: `Event details: ${event.name}`, url, status: 'ok', count: 1 });
         } catch (error) {
             output.push(event); failedIds.add(event.id);

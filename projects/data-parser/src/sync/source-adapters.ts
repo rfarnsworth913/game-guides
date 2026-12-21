@@ -66,7 +66,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
         }
         events = { events: parsed.flatMap(item => item.events), undated: parsed.reduce((sum, item) => sum + item.undated, 0), recognizedTables: parsed.reduce((sum, item) => sum + item.recognizedTables, 0), skipped: parsed.flatMap(item => item.skipped ?? []) };
     } else {
-        const page = await dependencies.read(source.url.replace("{year}", String(now.getUTCFullYear())));
+        const page = await dependencies.read(source.url);
         if (profile.id === 'silver-palace') { return readSilverPalace(source.id, page, now, calendar); }
         if (source.id === "Version") { version = extractVersion(page, now); return { version, events, versionPage: page }; }
         else if (profile.id === 'genshin' && source.id === 'Banners') {
@@ -82,7 +82,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
                 missing.add(url);
                 return undefined;
             });
-            const periods = new Map<string, string[]>();
+            const periods = new Map<string, [string, string | null]>();
             for (const url of missing) {
                 const matches = stored.filter(event => event.url === url);
                 if (matches.length === 1 && completePastEvent(matches[0], now)) {continue;}

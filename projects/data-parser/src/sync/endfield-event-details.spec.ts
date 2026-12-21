@@ -62,6 +62,12 @@ describe('Endfield event infobox extraction', () => {
         document.body.innerHTML = '<aside class="portable-infobox"><div class="pi-data"><h3 class="pi-data-label">Type</h3><div class="pi-data-value">Combat</div></div></aside>';
         expect(extractInfobox(document).infobox).toEqual([{label:'Type',value:'Combat',links:[]}]);
     });
+    it('keeps confirmed permanent events open after their Americas start', () => {
+        const infoboxText = 'Americas / Europe Server\n2026/07/15 23:00 (UTC-5) - Remains available thereafter';
+        expect(detailDuration({...detail(), infoboxText}, -300)).toEqual({
+            startDate: '2026-07-16T04:00:00.000Z', endDate: null,
+        });
+    });
     it('prefers Global and otherwise selects Americas even when Asia appears first', () => {
         const regional = 'Asia Server\n2026/09/16 12:00 – 2026/09/30 16:00 (UTC+8)\nAmericas / Europe Server\n2026/09/16 12:00 – 2026/09/30 16:00 (UTC-5)';
         expect(detailDuration({...detail(),infoboxText:regional},-300)).toEqual({

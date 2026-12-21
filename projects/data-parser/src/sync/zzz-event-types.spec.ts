@@ -25,7 +25,7 @@ const table = (heading: string, ...names: string[]) => ({ heading, headers: ['Na
 it('uses specific types before history and history before specialized categories', async () => {
     const parsed = extractEvents(master, 'Events', now, 'EN', 'zzz');
     expect(parsed.undated).toBe(0);
-    expect(parsed.events.map(row => row.classification.subType)).toEqual(['Character Trial', undefined]);
+    expect(parsed.events.map(row => row.classification.subType)).toEqual(['Character Trial', undefined, 'Collaboration']);
     const requests: string[] = [];
     const result = await enrichZzzEvents(master, parsed.events, [event('Partner'), event('Puzzle'), event('Unrelated')], async url => {
         requests.push(url);

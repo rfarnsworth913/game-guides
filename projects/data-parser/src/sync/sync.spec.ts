@@ -259,8 +259,15 @@ describe("dated source extraction", () => {
             [cell("Unannounced"), cell("TBA"), cell("EN")],
         ]), "Events", now);
         expect(result.events.map(event => event.name)).toEqual(["Global"]);
-        expect(result.undated).toBe(1);
+        expect(result.undated).toBe(0);
         expect(result.recognizedTables).toBe(1);
+    });
+    it("skips blank upcoming schedules but reports reversed dates", () => {
+        const listing = page(["Event", "Duration"], [[cell("Later"), cell("")], [cell("Invalid"), cell("2026-07-10 - 2026-04-16")]]);
+        listing.tables[0].heading = "Upcoming";
+        const result = extractEvents(listing, "Events", now);
+        expect(result.undated).toBe(1);
+        expect(result.skipped?.map(row => row.reason)).toEqual(["Schedule not announced", "Missing or invalid start/end dates"]);
     });
     it("does not mistake a non-schedule for a successful empty import", () => {
         expect(extractEvents(page(["Name", "Reward"], []), "Events", now).recognizedTables).toBe(0);
@@ -341,7 +348,7 @@ describe("weekly synchronization", () => {
         expect(report.recurring).toBeGreaterThan(60);
     });
     it("deduplicates duplicate source records and marks partial extraction as incomplete", async () => {
-        const source = page(["Event", "Duration"], [...events.tables[0].rows, ...events.tables[0].rows, [cell("Unknown"), cell("TBA")]]);
+        const source = page(["Event", "Duration"], [...events.tables[0].rows, ...events.tables[0].rows, [cell("Unknown"), cell("invalid")]]);
         const report = await new GameSync(GAME_PROFILES[2], config, { read: async url => url.endsWith('/version') ? versions : source, json: vi.fn() }).run(now);
         expect(report.status).toBe("failed");
         expect(report.dynamic).toBe(1);

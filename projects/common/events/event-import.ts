@@ -42,7 +42,7 @@ export function clearExpiredReviewedEvents(game: string, events: Event[], story:
         const end = eventBoundary(schedule.endDate, true);
         const date = eventDateText(schedule.endDate);
         const expired = today && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date < today : end && end < now;
-        return !end || !expired || !!event.content || !!event.linkedEventId || references.includes(event.id) ||
+        return schedule.estimatedEndDate || !end || !expired || !!event.content || !!event.linkedEventId || references.includes(event.id) ||
             events.some(other => other.linkedEventId === event.id);
     });
 }
@@ -202,9 +202,13 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         const candidate = weeklyRoutine(source) ? { ...source, url: weeklyUrl } :
             game === 'genshin' && source.source === 'parser' ? {...source, name: genshinEventTitle(source.name)} : source;
         if (genericMission(candidate) || retired(candidate) || excludedReviewedEvent(game, candidate.name)) { continue; }
-        const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate) || refinesRegionalDates(event, candidate) || sameRun(event, candidate));
+        const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate) || refinesRegionalDates(event, candidate) || sameRun(event, candidate) ||
+            ((event.schedule.estimatedEndDate || candidate.schedule.estimatedEndDate) &&
+                event.name === candidate.name && event.url === candidate.url &&
+                identityDate(event.schedule.startDate) === identityDate(candidate.schedule.startDate)));
         if (index < 0) { result.push(structuredClone(candidate)); continue; }
         const previous = result[index];
+        if (candidate.schedule.estimatedEndDate && previous.schedule.endDate && !previous.schedule.estimatedEndDate) { continue; }
         if (game === 'zzz' && /^(Deadly Assault|Shiyu Defense: Critical Node)$/i.test(candidate.name.trim()) &&
             (eventDateText(candidate.schedule.startDate) < eventDateText(previous.schedule.startDate) ||
             (previous.schedule.recurrence === EventRecurrence.Custom && candidate.schedule.recurrence === EventRecurrence.None))) {
