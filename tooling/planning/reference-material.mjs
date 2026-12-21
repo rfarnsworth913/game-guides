@@ -23,7 +23,7 @@ export function captureReferences(root, date) {
     const previous = existsSync(location) ? JSON.parse(readFileSync(location,'utf8')) : {schemaVersion:1,sources:[]};
     const files = [
         ...readdirSync(resolve(root,'docs'),{withFileTypes:true}).filter(item=>item.isFile() && /\.(md|csv)$/.test(item.name)).map(item=>'docs/'+item.name),
-        ...['README.md','THEME.md','CHANGLOG.md','projects/middleware/README.md','projects/data-parser/src/legacy/README.md'].filter(path=>existsSync(resolve(root,path))),
+        ...['README.md','THEME.md','CHANGELOG.md','projects/middleware/README.md','projects/data-parser/src/legacy/README.md'].filter(path=>existsSync(resolve(root,path))),
     ];
     const records = new Map(previous.sources.map(source=>[source.path,source]));
     for(const path of files) {

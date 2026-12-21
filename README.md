@@ -3,6 +3,8 @@
 A multi-game progression workspace for Genshin Impact, Honkai: Star Rail, Wuthering Waves,
 Zenless Zone Zero, and Arknights: Endfield.
 
+See the [changelog](CHANGELOG.md) and [how to record a change](docs/operations/release-policy.md).
+
 ## Start the application
 
 ```sh

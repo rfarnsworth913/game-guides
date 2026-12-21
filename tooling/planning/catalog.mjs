@@ -287,7 +287,7 @@ GATE approve a recoverable baseline | All baseline evidence is recorded and rest
 `,[1]);
 
 section('launch','GL-ID','02 - Human, AI and automation provenance',35,
-    ['.github','docs/code-organization.md','CHANGLOG.md'],['GL-BAS-010'],`
+    ['.github','docs/code-organization.md','CHANGELOG.md'],['GL-BAS-010'],`
 Define an explicit change-origin declaration | PR templates require human, AI-assisted or agent-generated origin, tools/model where relevant, human reviewer and validation evidence.
 Keep authorship distinct from assistance metadata | Real authors and co-authors remain accurate; AI assistance is declared in PR/trailer metadata without impersonating users or relying on branch names.
 Use dedicated automation service identities | Bots/GitHub Apps have narrowly scoped credentials and auditable ownership separate from human signing and deployment credentials.
@@ -315,7 +315,7 @@ GATE rehearse success failure hotfix and rollback promotion | Failed dev stays u
 `,[1]);
 
 section('launch','GL-REL','04 - Release management and changelog lifecycle',50,
-    ['package.json','package-lock.json','CHANGLOG.md','.github/workflows','.github/rulesets/protected-branches.json','docs/work-plans'],['GL-CI-010'],`
+    ['package.json','package-lock.json','CHANGELOG.md','.github/workflows','.github/rulesets/protected-branches.json','docs/work-plans'],['GL-CI-010'],`
 Define application and data release version policies | Choose version rules for web/API/parser artifacts, schema migrations and shared catalog publication. Keep application versions separate from game patch versions. Record ownership and compatibility guarantees.
 Establish the canonical changelog and preserve history | Adopt CHANGELOG.md as the canonical file. Migrate CHANGLOG.md without dropping dated entries. Define Unreleased, Added, Changed, Fixed, Deprecated, Removed and Security sections and a reviewer.
 Collect reviewed change notes with each pull request | Select one notes workflow such as changesets, release-please or reviewed PR fragments. Require meaningful user-facing changes, migration impact and issue links without exposing secrets or private data.
