@@ -1,3 +1,4 @@
+import {rankIndex,controlValues} from '@common/characters/character-values';
 import type {
     WorkspaceCharacterCollection as CharacterCollection,
     WorkspaceCharacterDefinition as CharacterDefinition,
@@ -10,40 +11,18 @@ import type { FarmingConfig, FarmingServer, FarmingSource, UpgradeRecipe } from 
 import type { CostIssue, CharacterCost, FarmingMaterial, FarmingGroup } from '@lib/types/farming.type';
 
 const gearChanged = (collection: CharacterCollection) =>
-    [
-        ...new Set([
-            ...Object.keys(collection.gear),
-            ...Object.keys(collection.target?.gear ?? {}),
-        ]),
-    ].some(
-        (key) =>
-            JSON.stringify(collection.gear[key] ?? []) !==
-            JSON.stringify(collection.target?.gear[key] ?? []),
-    );
-export function hasCharacterGoal(collection?: CharacterCollection): boolean {
-    const target = collection?.target;
-    if (!collection || !target) {return false;}
-    return (
-        target.level !== collection.level ||
-        Object.entries(target.trackValues ?? {}).some(([id,value]) => value !== collection.trackValues?.[id]) ||
-        Object.entries(target.nodeStates ?? {}).some(([id,value]) => value.unlocked !== collection.nodeStates?.[id]?.unlocked) ||
-        (target.ascensionRank ?? 0) !== (collection.ascensionRank ?? 0) ||
-        [
-            ...new Set([
-                ...Object.keys(target.skillLevels ?? {}),
-                ...Object.keys(collection.skillLevels ?? {}),
-            ]),
-        ].some(
-            (key) => (target.skillLevels?.[key] ?? 1) !== (collection.skillLevels?.[key] ?? 1),
-        ) ||
-        [
-            ...new Set([
-                ...Object.keys(target.progression),
-                ...Object.keys(collection.progression),
-            ]),
-        ].some((key) => (target.progression[key] ?? 0) !== (collection.progression[key] ?? 0)) ||
-        gearChanged(collection)
-    );
+    Object.entries(collection.target?.equipment ?? {}).some(([slot, ids]) =>
+        JSON.stringify(collection.current.equipment?.[slot] ?? []) !== JSON.stringify(ids));
+
+export function hasCharacterGoal(collection?: CharacterCollection, rules?: CharacterRules): boolean {
+    if (!collection?.target) {return false;}
+    const {current, target} = collection;
+    return (target.level ?? 0) > current.level ||
+        ((target.level ?? current.level) === current.level && (target.experience ?? 0) > current.experience) ||
+        (target.enhancementRankId ?? 0) > (current.enhancementRankId ?? 0) ||
+        (!!target.ascensionRankId && rankIndex(target.ascensionRankId, rules) > rankIndex(current.ascensionRankId, rules)) ||
+        !!target.skillLevels?.some(goal => goal.level > (current.skillLevels.find(skill => skill.skillId === goal.skillId)?.level ?? 1)) ||
+        gearChanged(collection);
 }
 /** Sum only the unconsumed transitions. An explicit empty recipe represents a verified free step. */
 export function characterCosts(
@@ -55,7 +34,7 @@ export function characterCosts(
     const costs = new Map<string, number>(),
         issues: string[] = [];
     if (!collection?.target) {return { costs, issues: ['No development goal set.'] };}
-    const target = collection.target;
+    const current = controlValues(collection), target = controlValues(collection, undefined, true);
     const recipes = new Map(
         (definition?.recipes ?? []).map((recipe) => [
             `${recipe.kind}:${recipe.key ?? ''}:${recipe.from}`,
@@ -97,11 +76,11 @@ export function characterCosts(
                 } missing recipes.`,
             );}
     };
-    add('level', '', collection.level, target.level, 'Character level');
+    add('level', '', current.level, target.level, 'Character level');
     add(
         'ascension',
         '',
-        collection.ascensionRank ?? 0,
+        current.ascensionRank ?? 0,
         target.ascensionRank ?? 0,
         'Ascension',
     );
@@ -114,7 +93,7 @@ export function characterCosts(
         ),
     ]);
     for (const key of new Set([
-        ...Object.keys(collection.skillLevels ?? {}),
+        ...Object.keys(current.skillLevels ?? {}),
         ...Object.keys(target.skillLevels ?? {}),
     ])) {
         if (!skills.has(key)) {
@@ -124,22 +103,17 @@ export function characterCosts(
         add(
             'skill',
             key,
-            collection.skillLevels?.[key] ?? 1,
+            current.skillLevels?.[key] ?? 1,
             target.skillLevels?.[key] ?? 1,
             skills.get(key) ?? 'Skill',
         );
     }
-    for (const key of new Set([
-        ...Object.keys(collection.progression),
-        ...Object.keys(target.progression),
-    ]))
-        {add(
-            'progression',
-            key,
-            collection.progression[key] ?? 0,
-            target.progression[key] ?? 0,
-            key,
-        );}
+    if ((collection.target.enhancementRankId ?? 0) > (collection.current.enhancementRankId ?? 0)) {
+        const keys = new Set(definition?.recipes?.filter(recipe=>recipe.kind==='progression').map(recipe=>recipe.key));
+        const [key] = keys;
+        if (keys.size === 1 && key) {add('progression',key,collection.current.enhancementRankId ?? 0,collection.target.enhancementRankId!,'Enhancement');}
+        else {issues.push('Enhancement costs require game rules.');}
+    }
     if (gearChanged(collection))
         {issues.push('Equipment goals do not yet have numeric upgrade recipes.');}
     return { costs, issues };
@@ -183,7 +157,7 @@ export function farmingRequirements(
             );
             result.costs.forEach((amount, id) => add(id, amount, [character.id], []));
             result.issues.forEach((message) => issues.push({ characterId: character.id, message }));
-            const equipped = new Set(Object.values(character.characterCollection?.gear ?? {}).flat());
+            const equipped = new Set(Object.values(character.characterCollection?.current.equipment ?? {}).flat());
             for (const item of entries.filter(item => item.game === game && item.kind === 'inventory')) {
                 for (const instance of item.equipmentInstances ?? []) {
                     if (!equipped.has(instance.id) || !instance.target) {continue;}

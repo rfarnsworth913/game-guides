@@ -6,7 +6,7 @@ import { validGameId } from '@common/workspace/game-overview';
 export function hasProgress(state: PlayerState): boolean {
     const character = state.characterCollection;
     return state.completed || state.quantity > 0 || Object.values(state.storyRowCompletion ?? {}).some(Boolean) ||
-        !!state.teams?.length || !!state.equipmentInstances?.length || !!character && (character.owned || !!character.target || character.level > 1);
+        !!state.teams?.length || !!state.equipmentInstances?.length || !!character && (character.owned || !!character.target || character.current.level > 1);
 }
 export function validProgressDates(value: unknown): value is GameProgressDates {
     return !!value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length <= 1000 &&

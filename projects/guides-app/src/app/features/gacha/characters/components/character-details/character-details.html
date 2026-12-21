@@ -53,17 +53,17 @@
                             @if (tab === 'skills') {
                                 <details class="details-skill"><summary>@if (skillIcon(track); as icon) { <img [src]="icon" alt="" width="20" height="20" /> }<strong>{{track.label}}</strong><small>{{value(track)}} → {{value(track,true)}}</small></summary><div class="details-skill-body">
                                     @if (description(track)) { <p>{{description(track)}}</p> }
-                                    <gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="build" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" />
+                                    <gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="current()" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" />
                                     @let skillMaterials = skillCost(track);
                                     @for (issue of skillMaterials.issues; track $index) { <p class="details-help">{{issue}}</p> }
                                     @for (material of skillMaterials.materials; track material.id) { <p class="details-help">{{material.name}} ? Required {{material.required}}</p> }
                                 </div></details>
                             } @else {
-                                <section class="details-track"><gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="build" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" /></section>
+                                <section class="details-track"><gg-character-track-editor [track]="track" [tracks]="tracks()" [current]="current()" [target]="target()" [currentCap]="cap(track)" [targetCap]="cap(track,true)" [owned]="build.owned" [disabled]="busy()" (valueChanged)="changeTrack(track,$event)" /></section>
                             }
                         }
                         @if (tab === 'level' && milestones().length) { <section class="details-milestones"><h4>Required promotion milestones</h4>@for (milestone of milestones(); track milestone.rank) { <span>Rank {{milestone.rank}} · Level cap {{milestone.levelCap}}</span> }</section> }
-                        <div class="details-goal-actions"><button type="button" [disabled]="busy() || !build.target" [attr.aria-pressed]="!!build.completedGoals?.[tab]" (click)="goalComplete()">{{build.completedGoals?.[tab] ? 'Reopen Goal' : 'Mark Goal Complete'}}</button><button type="button" [disabled]="busy() || !build.owned || !build.target" (click)="setCurrentToTarget()">Set Current to Target</button></div>
+                        <div class="details-goal-actions"><button type="button" [disabled]="busy() || !build.owned || !build.target" (click)="setCurrentToTarget()">Set Current to Target</button></div>
                     }
                     @if (tab === 'weapon' || tab === 'equipment') {
                         <h3>{{tab === 'weapon' ? 'Equipped weapon' : 'Equipment slots'}}</h3>
@@ -71,7 +71,7 @@
                         @for (slot of slots(tab === 'weapon'); track slot.id) {
                             <section class="details-equipment-slot"><h4>{{slot.label}}</h4>
                                 @for (position of positions(slot); track position) {
-                                    @let currentId = build.gear[slot.id]?.[position] ?? '';
+                                    @let currentId = build.current.equipment?.[slot.id]?.[position] ?? '';
                                     <label class="details-equipment-selector">{{slot.label}} {{slot.limit > 1 ? position + 1 : ''}}<select ggSelect [ngModel]="currentId" (ngModelChange)="assign(slot,position,$event)" [disabled]="busy() || (!build.owned && !currentId)">
                                         <option value="">Unequipped</option>
                                         @if (currentId && !copy(currentId)) { <option [value]="currentId">{{currentId}} (saved legacy item)</option> }
@@ -93,7 +93,6 @@
                             </section>
                         }
                         @if (sets().length) { <section class="details-milestones"><h4>Active set bonuses</h4>@for (bonus of sets(); track $index) { <p>{{bonus.id}} · {{bonus.pieces}} pieces: {{bonus.description}}</p> }</section> }
-                        <div class="details-goal-actions"><button type="button" [disabled]="busy()" (click)="goalComplete()">{{build.completedGoals?.[tab] ? 'Reopen Goal' : 'Mark Goal Complete'}}</button></div>
                     }
                     @if (!tabs().length) { <p class="details-notice">{{rules() ? 'No applicable progression systems are configured for this character.' : 'An editor must configure game rules before progression can be planned.'}}</p> }
                 </div>

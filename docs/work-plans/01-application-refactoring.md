@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-19 (America/New_York), checkout dev @ 02f1848ba9f596a849f259814925272dd9c969a8. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 1e309c11ea7f11447466a6a1d69786782d5949e2. **0/110 complete**; 90 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -21,18 +21,18 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
 | 01 - Data Types: Game Overview first | 0/10 | [46 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [87 paths](#files-ar-t02) |
-| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [93 paths](#files-ar-t03) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [88 paths](#files-ar-t02) |
+| 03 - Data Types: location, constants and runtime boundaries | 0/10 | [96 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
-| 05 - Data Parsers: refactor the existing pipeline | 0/10 | [82 paths](#files-ar-par) |
-| 06 - Events Management | 0/10 | [45 paths](#files-ar-evt) |
+| 05 - Data Parsers: refactor the existing pipeline | 0/10 | [90 paths](#files-ar-par) |
+| 06 - Events Management | 0/10 | [47 paths](#files-ar-evt) |
 | 07 - Games Management | 0/10 | [29 paths](#files-ar-gam) |
 | 08 - Story Guides: contracts and progression | 0/10 | [26 paths](#files-ar-st1) |
 | 09 - Story Guides: templates and editors | 0/10 | [91 paths](#files-ar-st2) |
-| 10 - Remaining runtime and UI | 0/10 | [431 paths](#files-ar-oth) |
-| 11 - Remaining files, tooling and operations | 0/10 | [174 paths](#files-ar-ops) |
+| 10 - Remaining runtime and UI | 0/10 | [432 paths](#files-ar-oth) |
+| 11 - Remaining files, tooling and operations | 0/10 | [176 paths](#files-ar-ops) |
 
-Repository coverage: **8078 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **8998 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -240,7 +240,7 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (87)</summary>
+<details><summary>Individual files for AR-T02 (88)</summary>
 
 - [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
@@ -311,6 +311,7 @@ _Add evidence or decisions here._
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/item.type.ts](../../projects/lib/types/item.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Review exported declaration; update affected contracts.
+- [projects/lib/types/progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Review exported declaration; update affected contracts.
 - [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Review exported declaration; update affected contracts.
@@ -485,7 +486,7 @@ _Add evidence or decisions here._
 ### 03 - Data Types: location, constants and runtime boundaries
 
 <a id="files-ar-t03"></a>
-<details><summary>Individual files for AR-T03 (93)</summary>
+<details><summary>Individual files for AR-T03 (96)</summary>
 
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/achievements/achievement-rewards.ts](../../projects/common/achievements/achievement-rewards.ts) — Planned edit / compatibility check.
@@ -498,6 +499,7 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) — Planned edit / compatibility check.
 - [projects/common/dashboard/story-dashboard.ts](../../projects/common/dashboard/story-dashboard.ts) — Planned edit / compatibility check.
@@ -515,6 +517,8 @@ _Add evidence or decisions here._
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
 - [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/zzz-classification.ts](../../projects/common/events/zzz-classification.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
 - [projects/common/images/game-images.ts](../../projects/common/images/game-images.ts) — Planned edit / compatibility check.
@@ -880,7 +884,7 @@ _Add evidence or decisions here._
 ### 05 - Data Parsers: refactor the existing pipeline
 
 <a id="files-ar-par"></a>
-<details><summary>Individual files for AR-PAR (82)</summary>
+<details><summary>Individual files for AR-PAR (90)</summary>
 
 - [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
@@ -895,6 +899,8 @@ _Add evidence or decisions here._
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
 - [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/zzz-classification.ts](../../projects/common/events/zzz-classification.ts) — Planned edit / compatibility check.
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/genshin-impact.json](../../projects/data-parser/config/genshin-impact.json) — Planned edit / compatibility check.
@@ -940,6 +946,8 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/silver-palace.spec.ts](../../projects/data-parser/src/sync/silver-palace.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/silver-palace.ts](../../projects/data-parser/src/sync/silver-palace.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) — Planned edit / compatibility check.
@@ -950,10 +958,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/types.ts](../../projects/data-parser/src/sync/types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/test/browser-smoke.ts](../../projects/data-parser/src/test/browser-smoke.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/test/mocks/chalk.ts](../../projects/data-parser/src/test/mocks/chalk.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/test/mocks/puppeteer.ts](../../projects/data-parser/src/test/mocks/puppeteer.ts) — Planned edit / compatibility check.
@@ -1091,7 +1103,7 @@ _Add evidence or decisions here._
 ### 06 - Events Management
 
 <a id="files-ar-evt"></a>
-<details><summary>Individual files for AR-EVT (45)</summary>
+<details><summary>Individual files for AR-EVT (47)</summary>
 
 - [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
@@ -1106,6 +1118,8 @@ _Add evidence or decisions here._
 - [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) — Planned edit / compatibility check.
 - [projects/common/events/linked-events.ts](../../projects/common/events/linked-events.ts) — Planned edit / compatibility check.
 - [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) — Planned edit / compatibility check.
+- [projects/common/events/zzz-classification.ts](../../projects/common/events/zzz-classification.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss) — Planned edit / compatibility check.
@@ -1787,7 +1801,7 @@ _Add evidence or decisions here._
 ### 10 - Remaining runtime and UI
 
 <a id="files-ar-oth"></a>
-<details><summary>Individual files for AR-OTH (431)</summary>
+<details><summary>Individual files for AR-OTH (432)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -1797,6 +1811,7 @@ _Add evidence or decisions here._
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) — Planned edit / compatibility check.
+- [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) — Planned edit / compatibility check.
 - [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
@@ -2338,7 +2353,7 @@ _Add evidence or decisions here._
 ### 11 - Remaining files, tooling and operations
 
 <a id="files-ar-ops"></a>
-<details><summary>Individual files for AR-OPS (174)</summary>
+<details><summary>Individual files for AR-OPS (176)</summary>
 
 - [.env.example](../../.env.example) — Review contract only.
 - [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
@@ -2489,8 +2504,10 @@ _Add evidence or decisions here._
 - [package-lock.json](../../package-lock.json) — Review with AR-OPS-002.
 - [projects/guides-app/proxy.conf.cjs](../../projects/guides-app/proxy.conf.cjs) — Review with AR-OPS-002.
 - [projects/guides-app/public/favicon.svg](../../projects/guides-app/public/favicon.svg) — Review with AR-OPS-002.
+- [projects/guides-app/public/source-icons/fextralife.svg](../../projects/guides-app/public/source-icons/fextralife.svg) — Review with AR-OPS-002.
 - [projects/guides-app/public/source-icons/game8.webp](../../projects/guides-app/public/source-icons/game8.webp) — Review with AR-OPS-002.
 - [projects/guides-app/public/source-icons/hoyolab.webp](../../projects/guides-app/public/source-icons/hoyolab.webp) — Review with AR-OPS-002.
+- [projects/guides-app/public/source-icons/neoseeker.svg](../../projects/guides-app/public/source-icons/neoseeker.svg) — Review with AR-OPS-002.
 - [projects/guides-app/src/index.html](../../projects/guides-app/src/index.html) — Review with AR-OPS-002.
 - [projects/guides-app/src/main.ts](../../projects/guides-app/src/main.ts) — Review with AR-OPS-002.
 - [projects/guides-app/src/styles/_form-controls.scss](../../projects/guides-app/src/styles/_form-controls.scss) — Review with AR-OPS-002.
@@ -2640,10 +2657,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-19; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-19; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-19; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-19; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-21; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-21; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-21; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-21; recheck before implementation).
 
 <!-- reference-material:start -->
 

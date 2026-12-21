@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-19. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-21. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,12 +31,12 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 0 | 330 | 330 |
-| [Type files](#type-reviews) | 13 | 89 | 102 |
-| [Declarations](#type-reviews) | 44 | 204 | 248 |
+| [Type files](#type-reviews) | 13 | 92 | 105 |
+| [Declarations](#type-reviews) | 44 | 203 | 247 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
 | [Character file reviews](#character-unification-files) | 0 | 194 | 194 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 661 | 674 |
+| [Source and configuration files](#file-reviews) | 13 | 673 | 686 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -90,10 +90,10 @@ Check files independently after reviewing their implementation and consumers. Ty
 | Phase and feature | Reviewed |
 | --- | ---: |
 | [AR-T01 · lib](#feature-35741b648bf5bddca8fc) | 2/2 · 100% |
-| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/36 · 25% |
+| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/37 · 24% |
 | [AR-T03 · lib](#feature-1d56b4a15bcaf0b53ea0) | 0/21 · 0% |
-| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/67 · 0% |
-| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/38 · 0% |
+| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/73 · 0% |
+| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/40 · 0% |
 | [AR-GAM · game-library](#feature-2cc0c0ce86353e2b50ed) | 0/10 · 0% |
 | [AR-GAM · games](#feature-8533ceeeb5582c323305) | 0/6 · 0% |
 | [AR-GAM · guides-app](#feature-60e32750ac834afa402e) | 0/8 · 0% |
@@ -104,7 +104,7 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OTH · accounts](#feature-9a05a3e4f536585efc8c) | 0/4 · 0% |
 | [AR-OTH · achievements](#feature-2ad7eaa4a993cfe11643) | 0/7 · 0% |
 | [AR-OTH · auth](#feature-b9d5a0639fd2254fe432) | 0/1 · 0% |
-| [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/54 · 4% |
+| [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/55 · 4% |
 | [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/9 · 0% |
 | [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/24 · 0% |
 | [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/11 · 0% |
@@ -127,7 +127,7 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OPS · .github](#feature-d36d0cf261ed50617587) | 0/6 · 0% |
 | [AR-OPS · .vscode](#feature-5896b46a8d7c95f640f3) | 0/4 · 0% |
 | [AR-OPS · docs](#feature-9b556399c04e61ff6b71) | 0/2 · 0% |
-| [AR-OPS · guides-app](#feature-07df42aa357f34bcbb5c) | 0/24 · 0% |
+| [AR-OPS · guides-app](#feature-07df42aa357f34bcbb5c) | 0/26 · 0% |
 | [AR-OPS · lib](#feature-e97e92e6d975159b6bf1) | 0/2 · 0% |
 | [AR-OPS · Root](#feature-365412353bb607c3c4bb) | 0/11 · 0% |
 | [AR-OPS · tooling](#feature-d69aa87558fcc2bc52d9) | 0/14 · 0% |
@@ -136,6 +136,18 @@ Check files independently after reviewing their implementation and consumers. Ty
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-21 · Added · projects/lib/types/progression-control.type.ts
+- 2026-12-21 · Added · projects/guides-app/public/source-icons/neoseeker.svg
+- 2026-12-21 · Added · projects/guides-app/public/source-icons/fextralife.svg
+- 2026-12-21 · Added · projects/data-parser/src/sync/zzz-event-types.ts
+- 2026-12-21 · Added · projects/data-parser/src/sync/zzz-event-types.spec.ts
+- 2026-12-21 · Added · projects/data-parser/src/sync/wuwa-event-types.ts
+- 2026-12-21 · Added · projects/data-parser/src/sync/wuwa-event-types.spec.ts
+- 2026-12-21 · Added · projects/data-parser/src/sync/silver-palace.ts
+- 2026-12-21 · Added · projects/data-parser/src/sync/silver-palace.spec.ts
+- 2026-12-21 · Added · projects/common/events/zzz-classification.ts
+- 2026-12-21 · Added · projects/common/events/wuwa-classification.ts
+- 2026-12-21 · Added · projects/common/characters/character-values.ts
 - 2026-12-19 · Added · projects/lib/constants/wiki-domains.ts
 - 2026-12-19 · Added · projects/data-parser/src/sync/source-health.ts
 - 2026-12-19 · Added · projects/data-parser/src/sync/source-health.spec.ts
@@ -154,12 +166,12 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 4145 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 4818 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 1629 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 1820 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
-- [ ] asset-or-sidecar · 1386 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
+- [ ] asset-or-sidecar · 1430 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
 
 <a id="feature-35741b648bf5bddca8fc"></a>
 ### AR-T01 · lib
@@ -192,7 +204,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/lib/types · 8/30 · 27%</summary>
+<summary>projects/lib/types · 8/31 · 26%</summary>
 
 - [x] [achievements.type.ts](../../projects/lib/types/achievements.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:bfe9e2f6ac641f022ce3:1 -->
 - [x] [character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:9c969532c1cbb3c53403:1 -->
@@ -215,6 +227,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [inventory.type.ts](../../projects/lib/types/inventory.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:c4bd23718372140fb010:0 -->
 - [x] [item.type.ts](../../projects/lib/types/item.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:fd0a9acfc0fdf6a93ba6:1 -->
 - [ ] [player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:53a78934ec2faf91085d:0 -->
+- [ ] [progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:ae3fba0f368d5c831089:0 -->
 - [ ] [story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:df39eba0cae86c20fb69:0 -->
 - [ ] [story-content.type.ts](../../projects/lib/types/story-content.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:a08fc077a2bef0310a20:0 -->
 - [ ] [story-context.type.ts](../../projects/lib/types/story-context.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:4bfd8a8eaf2fe3e1cf30:0 -->
@@ -320,7 +333,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/src/sync · 0/39 · 0%</summary>
+<summary>projects/data-parser/src/sync · 0/45 · 0%</summary>
 
 - [ ] [achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:d4dc59ffa08c30b73c09:0 -->
 - [ ] [achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ecbfd95eb1a03cd214a:0 -->
@@ -347,6 +360,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:638be2f851c78f8690e7:0 -->
 - [ ] [run-report.ts](../../projects/data-parser/src/sync/run-report.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:59e6d2a51472f3ac5650:0 -->
 - [ ] [runner.ts](../../projects/data-parser/src/sync/runner.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:c2862a77c6be25eabd79:0 -->
+- [ ] [silver-palace.spec.ts](../../projects/data-parser/src/sync/silver-palace.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:6b2aacb3c18d77882359:0 -->
+- [ ] [silver-palace.ts](../../projects/data-parser/src/sync/silver-palace.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:9672fc6318267602af53:0 -->
 - [ ] [source-adapters.ts](../../projects/data-parser/src/sync/source-adapters.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:2a1e7482f3f78c32fae2:0 -->
 - [ ] [source-archive.spec.ts](../../projects/data-parser/src/sync/source-archive.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ca0dfd12faa15dfa2f5:0 -->
 - [ ] [source-archive.ts](../../projects/data-parser/src/sync/source-archive.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:99761499a8b36b59c873:0 -->
@@ -357,10 +372,14 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b6faee32a72c1b5ca510:0 -->
 - [ ] [sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:4ae02108ec4f027b1667:0 -->
 - [ ] [types.ts](../../projects/data-parser/src/sync/types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:143444a4a3a927a48de4:0 -->
+- [ ] [wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:af23335372aca11a6633:0 -->
+- [ ] [wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:766dbfb68a11a351fff5:0 -->
 - [ ] [youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:2b1e52a16f0d02e7c963:0 -->
 - [ ] [youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:ab225474cba422ecf738:0 -->
 - [ ] [youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:159c6b90282d0789fa69:0 -->
 - [ ] [zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:161f5e415ee58ebf2054:0 -->
+- [ ] [zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:158bc8bf7eda172cac32:0 -->
+- [ ] [zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:e761a938a439750e4e54:0 -->
 
 </details>
 
@@ -385,7 +404,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/events · 0/13 · 0%</summary>
+<summary>projects/common/events · 0/15 · 0%</summary>
 
 - [ ] [event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8c4c30dc641c7b4e33cb:0 -->
 - [ ] [event-classification-review.ts](../../projects/common/events/event-classification-review.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:e5843c340cd746e12c0e:0 -->
@@ -400,6 +419,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [event-story.ts](../../projects/common/events/event-story.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:93792a05b406367fce4d:0 -->
 - [ ] [linked-events.ts](../../projects/common/events/linked-events.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9e82fd8541b9390b22d6:0 -->
 - [ ] [nte-classification.ts](../../projects/common/events/nte-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:10eb17a00d1d29e1d374:0 -->
+- [ ] [wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:b53ab0067c2fed163dd9:0 -->
+- [ ] [zzz-classification.ts](../../projects/common/events/zzz-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:529fc7ff647847db4f0a:0 -->
 
 </details>
 
@@ -829,7 +850,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/characters · 0/9 · 0%</summary>
+<summary>projects/common/characters · 0/10 · 0%</summary>
 
 - [ ] [character-catalog.ts](../../projects/common/characters/character-catalog.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e23e09d013519805cacb:0 -->
 - [ ] [character-details.ts](../../projects/common/characters/character-details.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5b8ffe97b0e32502c35b:0 -->
@@ -839,6 +860,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [character-progression.ts](../../projects/common/characters/character-progression.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:cf6ed0fe965de2405245:0 -->
 - [ ] [character-rules.ts](../../projects/common/characters/character-rules.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:27e3dcaf29b61631867a:0 -->
 - [ ] [character-story.ts](../../projects/common/characters/character-story.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6c2d5376b8720e9a2f1b:0 -->
+- [ ] [character-values.ts](../../projects/common/characters/character-values.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c0fd6b914e0a2679f79f:0 -->
 - [ ] [characters.ts](../../projects/common/characters/characters.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:98727039aa075e571473:0 -->
 
 </details>
@@ -1759,10 +1781,12 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/public/source-icons · 0/2 · 0%</summary>
+<summary>projects/guides-app/public/source-icons · 0/4 · 0%</summary>
 
+- [ ] [fextralife.svg](../../projects/guides-app/public/source-icons/fextralife.svg) · [AR-OPS-002](#task-ar-ops-002) <!-- review:8810c5f0ebf2a960142a:0 -->
 - [ ] [game8.webp](../../projects/guides-app/public/source-icons/game8.webp) · [AR-OPS-002](#task-ar-ops-002) <!-- review:553a67ac313e1811f59f:0 -->
 - [ ] [hoyolab.webp](../../projects/guides-app/public/source-icons/hoyolab.webp) · [AR-OPS-002](#task-ar-ops-002) <!-- review:abbf1614260641e51ec3:0 -->
+- [ ] [neoseeker.svg](../../projects/guides-app/public/source-icons/neoseeker.svg) · [AR-OPS-002](#task-ar-ops-002) <!-- review:8b34081bdc2dbe6e0595:0 -->
 
 </details>
 
@@ -1883,10 +1907,11 @@ Check each group after verifying retention, ownership and handling. A membership
 
 [Contents](#contents)
 
-Recorded implementation and verification · Source review 2026-12-19. These notes can predate recent changes.
+Recorded implementation and verification · Source review 2026-12-21. These notes can predate recent changes.
 
 ### Delivered
 
+- Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.
 - Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.
 - Weekly parser runs now report unexpected redirects, failed sources, repeated empty listings and stale versions in Content Review.
 - Updated event classification and expiry rules for Genshin Impact, Girls' Frontline 2, Honkai: Star Rail and Neverness to Everness. Consolidated three Star Rail pairs. Corrected NTE notice boundaries so Open Roads Ahead has its own event record.
@@ -1944,7 +1969,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts) | Reviewed | 2 / 2 | — |
 | [projects/lib/enums/games.enum.ts](data-types-tracker.md#types-projects-lib-enums-games-enum-ts) | Reviewed | 2 / 2 | — |
 | [projects/lib/types/achievements.type.ts](data-types-tracker.md#types-projects-lib-types-achievements-type-ts) | Reviewed | 3 / 3 | — |
-| [projects/lib/types/character-progress.type.ts](data-types-tracker.md#types-projects-lib-types-character-progress-type-ts) | Reviewed | 3 / 6 | TrackState, ProgressionTrackDefinition, CharacterProgressionProfile |
+| [projects/lib/types/character-progress.type.ts](data-types-tracker.md#types-projects-lib-types-character-progress-type-ts) | Reviewed | 3 / 3 | — |
 | [projects/lib/types/character-rules.type.ts](data-types-tracker.md#types-projects-lib-types-character-rules-type-ts) | Reviewed | 4 / 5 | ExperienceTable |
 | [projects/lib/types/character.type.ts](data-types-tracker.md#types-projects-lib-types-character-type-ts) | Reviewed | 7 / 7 | — |
 | [projects/lib/types/collectibles.type.ts](data-types-tracker.md#types-projects-lib-types-collectibles-type-ts) | Reviewed | 2 / 2 | — |
@@ -1953,7 +1978,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/lib/types/games.type.ts](data-types-tracker.md#types-projects-lib-types-games-type-ts) | Reviewed | 4 / 4 | — |
 | [projects/lib/types/item.type.ts](data-types-tracker.md#types-projects-lib-types-item-type-ts) | Reviewed | 4 / 4 | — |
 | [projects/lib/types/version.type.ts](data-types-tracker.md#types-projects-lib-types-version-type-ts) | Reviewed | 1 / 1 | — |
-| [projects/common/characters/character-progression.ts](data-types-tracker.md#types-projects-common-characters-character-progression-ts) | Open | 0 / 1 | CharacterProgressIssue |
+| [projects/common/characters/character-progression.ts](data-types-tracker.md#types-projects-common-characters-character-progression-ts) | Open | 0 / 1 | EquipmentProgressIssue |
 | [projects/common/dashboard/story-dashboard.ts](data-types-tracker.md#types-projects-common-dashboard-story-dashboard-ts) | Open | 0 / 1 | StoryPosition |
 | [projects/common/events/event-classification.ts](data-types-tracker.md#types-projects-common-events-event-classification-ts) | Open | 0 / 1 | EventReview |
 | [projects/common/images/image-categories.ts](data-types-tracker.md#types-projects-common-images-image-categories-ts) | Open | 0 / 1 | ImageUse |
@@ -1974,7 +1999,9 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/data-parser/src/sync/source-health.ts](data-types-tracker.md#types-projects-data-parser-src-sync-source-health-ts) | Open | 0 / 1 | Health |
 | [projects/data-parser/src/sync/story-source-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-story-source-review-ts) | Open | 0 / 1 | Dependencies |
 | [projects/data-parser/src/sync/types.ts](data-types-tracker.md#types-projects-data-parser-src-sync-types-ts) | Open | 0 / 11 | Recurrence, GameProfile, Link, SourceImage, Cell, YouTubeListingScan, SourcePage, SkippedRow, SourceOutcome, GameReport, ImportService |
+| [projects/data-parser/src/sync/wuwa-event-types.ts](data-types-tracker.md#types-projects-data-parser-src-sync-wuwa-event-types-ts) | Open | 0 / 1 | Index |
 | [projects/data-parser/src/sync/youtube-story-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-youtube-story-review-ts) | Open | 0 / 1 | Dependencies |
+| [projects/data-parser/src/sync/zzz-event-types.ts](data-types-tracker.md#types-projects-data-parser-src-sync-zzz-event-types-ts) | Open | 0 / 1 | Index |
 | [projects/data-parser/src/test/mocks/chalk.ts](data-types-tracker.md#types-projects-data-parser-src-test-mocks-chalk-ts) | Open | 0 / 1 | ChalkFn |
 | [projects/guides-app/src/app/core/auth/auth.store.ts](data-types-tracker.md#types-projects-guides-app-src-app-core-auth-auth-store-ts) | Open | 0 / 1 | Account |
 | [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](data-types-tracker.md#types-projects-guides-app-src-app-core-state-services-guest-progress-storage-ts) | Open | 0 / 1 | State |
@@ -2016,6 +2043,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/lib/types/index.ts](data-types-tracker.md#types-projects-lib-types-index-ts) | Open | 0 / 0 | — |
 | [projects/lib/types/inventory.type.ts](data-types-tracker.md#types-projects-lib-types-inventory-type-ts) | Open | 0 / 5 | InventoryCategory, InventoryRecipe, InventoryConfig, InventoryMetadata, CraftRequest |
 | [projects/lib/types/player-progress.type.ts](data-types-tracker.md#types-projects-lib-types-player-progress-type-ts) | Open | 0 / 2 | GameProgressDates, ProgressSnapshot |
+| [projects/lib/types/progression-control.type.ts](data-types-tracker.md#types-projects-lib-types-progression-control-type-ts) | Open | 0 / 2 | ControlValues, ProgressionTrackDefinition |
 | [projects/lib/types/story-checklist.type.ts](data-types-tracker.md#types-projects-lib-types-story-checklist-type-ts) | Open | 0 / 2 | StoryChecklist, StoryChecklistEntry |
 | [projects/lib/types/story-content.type.ts](data-types-tracker.md#types-projects-lib-types-story-content-type-ts) | Open | 0 / 1 | StoryContentType |
 | [projects/lib/types/story-context.type.ts](data-types-tracker.md#types-projects-lib-types-story-context-type-ts) | Open | 0 / 1 | StoryContext |
@@ -2023,7 +2051,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/lib/types/story-link-source.type.ts](data-types-tracker.md#types-projects-lib-types-story-link-source-type-ts) | Open | 0 / 1 | StoryLinkSource |
 | [projects/lib/types/story-template.type.ts](data-types-tracker.md#types-projects-lib-types-story-template-type-ts) | Open | 0 / 2 | StoryTableRow, PatchOverview |
 | [projects/lib/types/team.type.ts](data-types-tracker.md#types-projects-lib-types-team-type-ts) | Open | 0 / 1 | Team |
-| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 20 | CharacterResource, WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterProgression, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
+| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 19 | CharacterResource, WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
 | [projects/lib/types/world-quest.type.ts](data-types-tracker.md#types-projects-lib-types-world-quest-type-ts) | Open | 0 / 3 | WorldQuestGroupType, WorldQuestSection, WorldQuestGroup |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-character-story-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
 | [projects/middleware/scripts/migrations/entity-ids.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-entity-ids-ts) | Open | 0 / 3 | CatalogData, Game, Change |
@@ -2040,7 +2068,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 | [projects/middleware/src/modules/game-library/game-library.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-game-library-game-library-repository-ts) | Open | 0 / 1 | LibraryDocument |
 | [projects/middleware/src/modules/images/image-category-migration.ts](data-types-tracker.md#types-projects-middleware-src-modules-images-image-category-migration-ts) | Open | 0 / 1 | ImageCategoryPlan |
 | [projects/middleware/src/modules/images/images.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-images-images-repository-ts) | Open | 0 / 1 | FileInfo |
-| [projects/middleware/src/modules/progress/character-progress-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-progress-character-progress-document-ts) | Open | 0 / 3 | State, StoredState, RankIds |
+| [projects/middleware/src/modules/progress/character-progress-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-progress-character-progress-document-ts) | Open | 0 / 2 | State, StoredState |
 | [projects/middleware/src/modules/progress/progress.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-progress-progress-repository-ts) | Open | 0 / 1 | ProgressDocument |
 
 ### Declaration checks
@@ -2084,9 +2112,6 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 - [x] CharacterProgress <!-- review:b4f14a21422491458ff3:1 -->
 - [x] CharacterProgression <!-- review:4f21618406ec24ee1c00:1 -->
 - [x] SkillProgression <!-- review:efcf2065897e9a60a164:1 -->
-- [ ] TrackState <!-- review:7ec8f83167159a80055c:0 -->
-- [ ] ProgressionTrackDefinition <!-- review:c60df6c1e1ba4f63a008:0 -->
-- [ ] CharacterProgressionProfile <!-- review:c1967a19a2dacd81c66a:0 -->
 
 </details>
 
@@ -2175,7 +2200,7 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 <details>
 <summary>projects/common/characters/character-progression.ts</summary>
 
-- [ ] CharacterProgressIssue <!-- review:fe206759e0c0a08b77c0:0 -->
+- [ ] EquipmentProgressIssue <!-- review:930696fa5a5642529d6e:0 -->
 
 </details>
 
@@ -2339,9 +2364,23 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 </details>
 
 <details>
+<summary>projects/data-parser/src/sync/wuwa-event-types.ts</summary>
+
+- [ ] Index <!-- review:78269a9b3058c25bed5b:0 -->
+
+</details>
+
+<details>
 <summary>projects/data-parser/src/sync/youtube-story-review.ts</summary>
 
 - [ ] Dependencies <!-- review:184b7a8d1ffc30c1106d:0 -->
+
+</details>
+
+<details>
+<summary>projects/data-parser/src/sync/zzz-event-types.ts</summary>
+
+- [ ] Index <!-- review:b6c1832086d6327a0754:0 -->
 
 </details>
 
@@ -2671,6 +2710,14 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 </details>
 
 <details>
+<summary>projects/lib/types/progression-control.type.ts</summary>
+
+- [ ] ControlValues <!-- review:b4f15d0811326b197a95:0 -->
+- [ ] ProgressionTrackDefinition <!-- review:fbafbfd46794cde4dfbb:0 -->
+
+</details>
+
+<details>
 <summary>projects/lib/types/story-checklist.type.ts</summary>
 
 - [ ] StoryChecklist <!-- review:50a6207427c093cbaebf:0 -->
@@ -2729,7 +2776,6 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 - [ ] WorkspaceCharacterSkill <!-- review:da756e1cae12f5f8d7c2:0 -->
 - [ ] WorkspaceCharacterDefinition <!-- review:92f8d63156b4ae390b01:0 -->
 - [ ] WorkspaceCharacterRules <!-- review:27785940c16b1807132f:0 -->
-- [ ] WorkspaceCharacterProgression <!-- review:52e4ef02320a42c5437c:0 -->
 - [ ] WorkspaceCharacterCollection <!-- review:39b0b32f9c8fb17e70ab:0 -->
 - [ ] Kind <!-- review:7f24912526bb6488908e:0 -->
 - [ ] Entry <!-- review:4733a03b183ace75bdb7:0 -->
@@ -2888,7 +2934,6 @@ Recorded implementation and verification · Source review 2026-12-19. These note
 
 - [ ] State <!-- review:57791c789702290d5baa:0 -->
 - [ ] StoredState <!-- review:a3de2c473e8c9bfabb9c:0 -->
-- [ ] RankIds <!-- review:09196d3fa861452a6a9e:0 -->
 
 </details>
 

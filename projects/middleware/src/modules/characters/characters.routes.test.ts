@@ -14,7 +14,7 @@ import { GameRepository } from '../games/games.repository';
 import { ApiError } from '../../core/errors/app-error';
 
 const character: CatalogEntry = { id: 'alice', game: 'genshin', kind: 'characters', name: 'Alice', rarity: 5, notes: '', category: '', order: 0, day: '', members: [], requirements: [], characterDefinition: emptyCharacterDefinition() };
-const rules: CharacterRules = { levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [], progressionProfiles: [{ id: 'standard', gameId: 'genshin', tracks: [{ id: 'level', label: 'Level', type: 'level', minValue: 1, maxValue: 100, displayOrder: 0 }] }] };
+const rules: CharacterRules = { levelCap: 100, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [] };
 
 await test('public character projections paginate and filter shared data without reading account state', async t => {
     let snapshot: GameSnapshot = { id: 'genshin', name: 'Game', revision: 3, entries: [character, { ...character, id: 'bob', name: 'Bob' }], characterRules: rules, overview: defaultGameOverview('genshin') };
@@ -30,7 +30,7 @@ await test('public character projections paginate and filter shared data without
     const detail = await (await request('/api/games/genshin/characters/alice')).json() as { character: Record<string, unknown> };
     assert.equal(detail.character['gameId'], 'genshin'); assert.equal('characterCollection' in detail.character, false);
     assert.equal('owned' in detail.character, false); assert.equal('progression' in detail.character, false);
-    assert.equal((await request('/api/games/genshin/character-progression/standard')).status, 200);
+    assert.equal((await request('/api/games/genshin/character-progression')).status, 200);
     assert.equal((await request('/api/games/genshin/character-progression/missing')).status, 404);
     assert.equal((await request('/api/games/genshin/characters/missing')).status, 404);
     assert.equal((await request('/api/games/unknown/characters')).status, 404);
@@ -40,26 +40,22 @@ await test('public character projections paginate and filter shared data without
     assert.equal((await request('/api/games/genshin/characters')).status, 404);
     assert.equal((await request('/api/games/genshin/character-progression')).status, 404);
 });
-await test('profile and resource definitions persist in the existing game document and reject cross-game or missing references', async () => {
+await test('resource definitions persist and level caps cannot be narrowed', async () => {
     let document: Record<string, unknown> = { _id: 'game', name: 'Genshin Impact', _revision: 0, _schemaVersion: 2, characters: [character], story: [], inventory: [], events: [], plans: [], teams: [], achievements: [] };
     const collection = { findOne: async () => structuredClone(document), updateOne: async (filter: Document, update: Document) => {
         if (filter['_revision'] !== document['_revision']) {return { matchedCount: 0 };}
         document = { ...document, ...update['$set'] as Record<string, unknown> }; return { matchedCount: 1 };
     } } as unknown as Collection<Document>;
     const repository = new GameRepository(collection, collection);
-    const shared = { ...character, characterDefinition: { ...emptyCharacterDefinition(), progressionProfileId: 'standard', schemaVersion: 2 as const, resources: [{ id: 'guide', title: 'Guide', category: 'build-guides', sourceType: 'external' as const, url: 'https://example.com/guide', creator: 'Author', sortOrder: 2 }] } };
+    const shared = { ...character, characterDefinition: { ...emptyCharacterDefinition(), schemaVersion: 2 as const, resources: [{ id: 'guide', title: 'Guide', category: 'build-guides', sourceType: 'external' as const, url: 'https://example.com/guide', creator: 'Author', sortOrder: 2 }] } };
     await repository.write('genshin', [shared], 0, rules);
     const restored = await repository.read('genshin');
     assert.deepEqual(restored.characterRules, rules); assert.deepEqual(restored.entries[0].characterDefinition, shared.characterDefinition);
     assert.equal('characterCollection' in restored.entries[0], false);
-    const foreign = { ...rules, progressionProfiles: [{ ...rules.progressionProfiles![0], gameId: 'hsr' }] };
-    await assert.rejects(repository.write('genshin', [shared], 1, foreign), { status: 400 });
-    const missingCost = structuredClone(rules); missingCost.progressionProfiles![0].tracks[0].upgradeCosts = [{ fromValue: 1, toValue: 2, materials: [{ itemId: 'missing', quantity: 1 }] }];
-    await assert.rejects(repository.write('genshin', [shared], 1, missingCost), { status: 400 });
     assert.equal((await repository.read('genshin')).revision, 1);
-    const narrowed = structuredClone(rules); narrowed.progressionProfiles![0].tracks[0].maxValue = 50;
+    const narrowed = structuredClone(rules); narrowed.levelCap = 50;
     await assert.rejects(repository.write('genshin', [shared], 1, narrowed), error => error instanceof ApiError && error.status === 400 && error.message.includes('migration'));
-    const renamed = structuredClone(rules); renamed.progressionProfiles![0].tracks[0].label = 'Character level';
+    const renamed = structuredClone(rules);
     renamed.description = 'Editor configuration'; renamed.configurationVersion = '1.6';
     await repository.write('genshin', [shared], 1, renamed);
     assert.deepEqual((await repository.read('genshin')).characterRules, renamed);

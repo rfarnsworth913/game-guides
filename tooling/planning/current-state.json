@@ -1,6 +1,7 @@
 {
-  "reviewedAt": "2026-12-19",
+  "reviewedAt": "2026-12-21",
   "completed": [
+    "Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.",
     "Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.",
     "Weekly parser runs now report unexpected redirects, failed sources, repeated empty listings and stale versions in Content Review.",
     "Updated event classification and expiry rules for Genshin Impact, Girls' Frontline 2, Honkai: Star Rail and Neverness to Everness. Consolidated three Star Rail pairs. Corrected NTE notice boundaries so Open Roads Ahead has its own event record.",

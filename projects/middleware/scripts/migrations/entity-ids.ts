@@ -170,8 +170,7 @@ try {
             if (key !== `${game}/${id}` || Object.hasOwn(state, next)) { throw Error("Invalid progress key"); }
             state[next] = rewrite(game, item);
         }
-        const ranks: Map<string, Array<string>> = new Map(games.map(g => [g.gameId, g.characterRules?.ascensionRanks?.map(r => r.id) ?? []]));
-        if (!validProgressState(toWorkspaceProgress(state, ranks), null)) { throw Error("Invalid progress"); }
+        if (!validProgressState(toWorkspaceProgress(state), null)) { throw Error("Invalid progress"); }
         stage("_player_progress", doc, { state });
     }
     const map = Object.fromEntries([...mappings].map(([game, ids]) => [game, Object.fromEntries(ids)]));

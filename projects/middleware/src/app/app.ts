@@ -19,7 +19,7 @@ try {
     );
     await repository.initialize();
     const auth = new Auth0Security(config.auth0);
-    const progress = new ProgressRepository(db.collection<ProgressDocument>(`${config.collection}_player_progress`),db.collection(config.collection));
+    const progress = new ProgressRepository(db.collection<ProgressDocument>(`${config.collection}_player_progress`));
     const library=new GameLibraryRepository(db.collection<LibraryDocument>(`${config.collection}_game_libraries`));
     const server = createApi(repository, config.origins, () => db.command({ ping: 1 }), globalThis.undefined, auth, progress, library,
         async () => db.collection<YouTubeStoryReview>(`${config.collection}_content_review`).find({}, { projection: { _id: 0 } }).toArray(),

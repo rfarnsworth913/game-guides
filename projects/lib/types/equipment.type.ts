@@ -1,4 +1,4 @@
-import type { ProgressionTrackDefinition, TrackState } from './character-progress.type';
+import type { ProgressionTrackDefinition, ControlValues } from './progression-control.type';
 
 export type EquipmentStat = { name: string; value: string };
 /** Shared inventory catalog metadata; player upgrades never change this definition. */
@@ -65,7 +65,7 @@ export type EquipmentSet = {
     }>;
 };
 
-export type EquipmentProgression = TrackState & {
+export type EquipmentProgression = ControlValues & {
     ascensionRankId?: string;
     enhancementRank?: number;
     enhancementId?: string;

@@ -70,7 +70,7 @@
                                     <strong>{{ character.name }}</strong>
                                     <small>{{
                                         character.characterCollection?.owned
-                                            ? 'Level ' + character.characterCollection!.level
+                                            ? 'Level ' + character.characterCollection!.current.level
                                             : 'Not in collection'
                                     }}</small>
                                 } @else {
@@ -191,7 +191,7 @@
                         <span
                             ><strong>{{ character.name }}</strong
                             ><small
-                                >Level {{ character.characterCollection!.level }}
+                                >Level {{ character.characterCollection!.current.level }}
                                 @if (character.characterDefinition?.damageType) {
                                     · {{ character.characterDefinition!.damageType }}
                                 }

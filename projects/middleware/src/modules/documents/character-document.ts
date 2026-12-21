@@ -65,7 +65,7 @@ export function toWorkspaceRules(r:StoredRules):WorkspaceCharacterRules | undefi
     if (!r.configured) {return globalThis.undefined;}
     return {
         ...r.settings,levelCap:r.levelCap,...(r.teamSize>0 ? {teamSize:r.teamSize}:{}),
-        ...(r.ascensionRanks.length ? {ascensionRanks:r.ascensionRanks.map(a=>({levelCap:a.maxLevel,skillLevelCap:a.maxSkillLevel}))}:{}),
+        ...(r.ascensionRanks.length ? {ascensionRanks:r.ascensionRanks.map(a=>({id:a.id,levelCap:a.maxLevel,skillLevelCap:a.maxSkillLevel}))}:{}),
         rarities:r.rarities.map(x=>x.stars),roles:r.roles.map(x=>x.id),
         damageTypes:r.damageTypes.map(x=>x.id),weaponTypes:r.weaponTypes.map(x=>x.id),
         equipmentSlots:r.equipmentSlots.map(({id,name,icon,perSlot,allowedCategoryIds,allowedTypeIds,...extra})=>({

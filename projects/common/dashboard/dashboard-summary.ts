@@ -61,17 +61,16 @@ export function dashboardGame(snapshot: GameSnapshot, player: Record<string, Pla
     if (supports('characters')) {
         const characters = entries.filter(entry => entry.kind === 'characters');
         const owned = characters.filter(entry => entry.characterCollection?.owned);
-        const goalPercent = (entry: typeof owned[number]) => snapshot.characterRules && entry.characterCollection?.target ? trackGoalPercent(entry.characterCollection, entry.characterCollection.target,
+        const goalPercent = (entry: typeof owned[number]) => snapshot.characterRules && entry.characterCollection?.target ? trackGoalPercent(entry.characterCollection,snapshot.characterRules,
             characterDetailsTracks(snapshot.characterRules, entry.characterDefinition)) : globalThis.undefined;
-        result.characters = { total: characters.length, owned: owned.length, entries: owned.slice().sort((a, b) => Number(hasCharacterGoal(b.characterCollection)) - Number(hasCharacterGoal(a.characterCollection)) || a.name.localeCompare(b.name)).slice(0, 8).map(entry => ({
-            id: entry.id, name: entry.name, icon: entry.characterDefinition?.headshot || entry.icon, level: snapshot.characterRules ? entry.characterCollection?.level : globalThis.undefined,
-            hasGoal: hasCharacterGoal(entry.characterCollection), percent: goalPercent(entry),
+        result.characters = { total: characters.length, owned: owned.length, entries: owned.slice().sort((a, b) => Number(hasCharacterGoal(b.characterCollection,snapshot.characterRules)) - Number(hasCharacterGoal(a.characterCollection,snapshot.characterRules)) || a.name.localeCompare(b.name)).slice(0, 8).map(entry => ({
+            id: entry.id, name: entry.name, icon: entry.characterDefinition?.headshot || entry.icon, level: snapshot.characterRules ? entry.characterCollection?.current.level : globalThis.undefined,
+            hasGoal: hasCharacterGoal(entry.characterCollection,snapshot.characterRules), percent: goalPercent(entry),
         })) };
-        for (const entry of owned.filter(entry => hasCharacterGoal(entry.characterCollection))) {
+        for (const entry of owned.filter(entry => hasCharacterGoal(entry.characterCollection,snapshot.characterRules))) {
             plans.push({ id: entry.id, name: `${entry.name} progression`, gameId: game.gameId, feature: 'characters', icon: entry.characterDefinition?.headshot || entry.icon,
-                target: `Level ${entry.characterCollection!.level} to ${entry.characterCollection!.target!.level}`,
-                percent: snapshot.characterRules ? trackGoalPercent(entry.characterCollection!, entry.characterCollection!.target!,
-                    characterDetailsTracks(snapshot.characterRules, entry.characterDefinition)) : 0 });
+                target: entry.characterCollection!.target!.level ? 'Level ' + entry.characterCollection!.current.level + ' to ' + entry.characterCollection!.target!.level : 'Character upgrades',
+                percent: goalPercent(entry) ?? 0 });
         }
     }
     if (supports('plans')) {

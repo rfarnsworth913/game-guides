@@ -1,4 +1,3 @@
-import { enhancementTrack } from '../documents/character-document';
 import { linkedEventCompletionChanges } from '@common/events/linked-events';
 import {currentEventState, eventCycle} from '@common/events/event-definition';
 import { validateInventoryProgress } from '../inventory/inventory.service';
@@ -63,7 +62,7 @@ export class ProgressService {
                 continue;
             }
             validateInventoryProgress(entry, state);
-            validateCharacterProgress(entry, state, gameRules.get(game), previous.state[key]);
+            validateCharacterProgress(entry, state, gameRules.get(game));
             validateStoryProgress(entry, state, previous.state[key]?.storyRowCompletion ?? {});
             changes[key] = state;
         }
@@ -78,11 +77,6 @@ export class ProgressService {
             const issues = equipmentAccountIssues([...catalog.values()], {...previous.state,...changes}, gameRules.get(game));
             if (issues.length) {throw new ApiError(400, issues.join(' '));}
         }
-        const enhancements = new Map<string,string>();
-        for (const [game,rules] of gameRules) {
-            const track=enhancementTrack(rules?.progressionTracks ?? []);
-            if (track) {enhancements.set(game,track.id);}
-        }
-        return progress.patch(userId, Number(body.revision), changes, enhancements);
+        return progress.patch(userId, Number(body.revision), changes);
     }
 }

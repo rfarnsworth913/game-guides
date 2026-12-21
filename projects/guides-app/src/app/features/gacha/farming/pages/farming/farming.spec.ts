@@ -38,8 +38,8 @@ const character: Entry = {
         ],
     },
     characterCollection: {
-        ...emptyCharacterCollection(),
-        target: { level: 3, gear: {}, progression: {} },
+        ...emptyCharacterCollection('hero'),
+        target: { level: 3 },
     },
 };
 const config: FarmingConfig = {

@@ -14,7 +14,6 @@
                             @case ('General') {
                                 <div class="rules-grid">
                                     <label>Game identifier<input [value]="game()" readonly /></label><label>Game name<input [value]="gameName()" readonly /></label>
-                                    <label>Default progression profile<select ggSelect [ngModel]="draft().defaultProgressionProfileId ?? ''" (ngModelChange)="setDefault($event)" [ngModelOptions]="{standalone: true}"><option value="">Existing game-wide rules</option>@for (profile of draft().progressionProfiles ?? []; track profile) { <option [value]="profile.id">{{ profile.id }}</option> }</select></label>
                                     <label>Configuration version<input type="text" maxlength="64" [ngModel]="draft().configurationVersion" (ngModelChange)="setVersion($event)" [ngModelOptions]="{standalone: true}" placeholder="e.g. 1.6" /></label>
                                     <label class="full">Configuration description<textarea rows="3" maxlength="5000" [(ngModel)]="draft().description" [ngModelOptions]="{standalone: true}"></textarea></label>
                                 </div>
@@ -29,27 +28,7 @@
                                 </div></details>
                             }
                             @case ('Progression') {
-                                <div class="rules-toolbar"><h4>Progression profiles</h4><button type="button" (click)="addProfile()">+ Add Profile</button></div>
-                                @for (profile of draft().progressionProfiles ?? []; track profile; let p = $index) {
-                                    <section class="rules-profile"><div class="rules-grid"><label>Profile identifier<input [readonly]="existingProfile(profile.id)" [(ngModel)]="profile.id" [ngModelOptions]="{standalone: true}" required /></label><div class="rules-actions"><button type="button" (click)="addTrack(profile)">+ Add Track</button><button type="button" class="danger" (click)="draft().progressionProfiles!.splice(p, 1)">Remove Profile</button></div></div>
-                                        @for (track of profile.tracks; track track; let t = $index) {
-                                            <details class="rules-row" (dragover)="$event.preventDefault()" (drop)="drop($event, profile.tracks, t)"><summary><span draggable="true" class="rules-handle" (dragstart)="drag($event, profile.tracks, t)" aria-hidden="true">⠿</span><span><strong>{{ track.label || 'New track' }}</strong><small>{{ track.type }} · {{ track.type === 'unlock' ? 'Locked / unlocked' : (track.minValue ?? 0) + ' – ' + (track.maxValue ?? track.levels?.at(-1) ?? '?') }}</small></span></summary>
-                                                <div class="rules-fields rules-grid">
-                                                    <label>Identifier<input [readonly]="existingTrack(profile.id, track.id)" [(ngModel)]="track.id" [ngModelOptions]="{standalone: true}" required /></label><label>Label<input [(ngModel)]="track.label" [ngModelOptions]="{standalone: true}" required maxlength="160" /></label>
-                                                    <label>Progression type<select ggSelect [ngModel]="track.type" (ngModelChange)="setType(track, $event)" [ngModelOptions]="{standalone: true}">@for (type of trackTypes; track type) { <option [value]="type">{{ type }}</option> }</select></label>
-                                                    <label>Ability identifier (optional)<input [(ngModel)]="track.abilityId" (blur)="cleanAbility(track)" [ngModelOptions]="{standalone: true}" /></label>
-                                                    @if (track.type !== 'unlock') {
-                                                        <label>Minimum<input type="number" min="0" [(ngModel)]="track.minValue" [ngModelOptions]="{standalone: true}" /></label><label>Maximum<input type="number" min="0" [(ngModel)]="track.maxValue" [ngModelOptions]="{standalone: true}" /></label>
-                                                        <label class="full">Discrete values (optional, comma-separated)<input [ngModel]="(track.levels ?? []).join(', ')" (ngModelChange)="setLevels(track, $event)" [ngModelOptions]="{standalone: true}" /></label>
-                                                    }
-                                                    <p class="rules-help full">Level and ascension tracks use the existing account fields. Other numeric tracks use track values; unlock tracks use independent node states.</p>
-                                                    <div class="rules-actions full"><button type="button" aria-label="Move track up" [disabled]="t === 0" (click)="move(profile.tracks, t, -1)">↑</button><button type="button" aria-label="Move track down" [disabled]="t === profile.tracks.length - 1" (click)="move(profile.tracks, t, 1)">↓</button><button type="button" class="danger" (click)="profile.tracks.splice(t, 1)">Remove Track</button></div>
-                                                </div>
-                                            </details>
-                                        }
-                                    </section>
-                                }
-                                <details class="rules-row"><summary>Existing game-wide progression and equipment</summary><div class="rules-fields"><div class="rules-grid"><label>Maximum team size<input type="number" min="1" max="12" [(ngModel)]="draft().teamSize" [ngModelOptions]="{standalone: true}" /></label><label>Maximum character level<input type="number" min="1" max="1000" [(ngModel)]="draft().levelCap" [ngModelOptions]="{standalone: true}" /></label></div>            <fieldset>
+                                <details class="rules-row"><summary>Game-wide progression and equipment</summary><div class="rules-fields"><div class="rules-grid"><label>Maximum team size<input type="number" min="1" max="12" [(ngModel)]="draft().teamSize" [ngModelOptions]="{standalone: true}" /></label><label>Maximum character level<input type="number" min="1" max="1000" [(ngModel)]="draft().levelCap" [ngModelOptions]="{standalone: true}" /></label></div>            <fieldset>
                 <legend>Enhancement categories</legend>
                 <label
                     >Categories<input
@@ -139,11 +118,7 @@
                 <button type="button" (click)="addRank()">+ Ascension rank</button>
             </fieldset>
             <fieldset>
-                <legend>Progression tracks</legend>
-                <p class="collection-help">
-                    Add game-specific numeric progression such as ascension, constellation,
-                    resonance chain, or skill ranks.
-                </p>
+                <legend>Enhancement rank</legend>
                 @for (track of draft().progressionTracks; track track.id) {
                     <div class="character-editor-row">
                         <label>Track name<input [(ngModel)]="track.label" [ngModelOptions]="{standalone: true}" /></label
@@ -158,33 +133,9 @@
                         </button>
                     </div>
                 }
-                <button type="button" (click)="addLegacyTrack()">+ Progression track</button>
+                @if (!draft().progressionTracks.length) { <button type="button" (click)="addEnhancement()">+ Enhancement rank</button> }
             </fieldset>
 </div></details>
-                            }
-                            @case ('Dependencies') {
-                                <p class="rules-help">A track above its minimum requires every prerequisite below. References must stay within the same profile; circular dependencies are rejected.</p>
-                                @for (profile of draft().progressionProfiles ?? []; track profile) {
-                                    <h4>{{ profile.id }}</h4>
-                                    @for (track of profile.tracks; track track) {
-                                        <details class="rules-row"><summary>{{ track.label || track.id }} · {{ track.dependencies?.length ?? 0 }} dependencies</summary><div class="rules-fields">
-                                            @for (dependency of track.dependencies ?? []; track $index; let d = $index) { <div class="rules-grid"><label>Required track<select ggSelect [(ngModel)]="dependency.trackId" [ngModelOptions]="{standalone: true}"><option value="">Select track</option>@for (source of profile.tracks; track $index) { @if (source !== track) { <option [value]="source.id">{{ source.label || source.id }}</option> } }</select></label><label>Required value<input type="number" min="0" [(ngModel)]="dependency.requiredValue" [ngModelOptions]="{standalone: true}" /></label><button type="button" (click)="track.dependencies!.splice(d, 1)">Remove Dependency</button></div> }
-                                            <button type="button" (click)="addDependency(track)">+ Add Dependency</button>
-                                        </div></details>
-                                    }
-                                } @empty { <p>Add a progression profile first.</p> }
-                            }
-                            @case ('Upgrade Costs') {
-                                <p class="rules-help">Use existing inventory materials and positive whole quantities. Each transition must be unique and within its track's allowed values.</p>
-                                @for (profile of draft().progressionProfiles ?? []; track profile) { <h4>{{ profile.id }}</h4>@for (track of profile.tracks; track track) {
-                                    <details class="rules-row"><summary>{{ track.label || track.id }} · {{ track.upgradeCosts?.length ?? 0 }} transitions</summary><div class="rules-fields">
-                                        @for (cost of track.upgradeCosts ?? []; track $index; let c = $index) { <fieldset><legend>Upgrade transition</legend><div class="rules-grid"><label>From<input type="number" min="0" [(ngModel)]="cost.fromValue" [ngModelOptions]="{standalone: true}" /></label><label>To<input type="number" min="1" [(ngModel)]="cost.toValue" [ngModelOptions]="{standalone: true}" /></label></div>
-                                            @for (material of cost.materials; track $index; let m = $index) { <div class="rules-grid"><label>Inventory item<select ggSelect [(ngModel)]="material.itemId" [ngModelOptions]="{standalone: true}"><option value="">Select material</option>@for (item of materials(); track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></label><label>Quantity<input type="number" min="1" [(ngModel)]="material.quantity" [ngModelOptions]="{standalone: true}" /></label><button type="button" (click)="cost.materials.splice(m, 1)">Remove Material</button></div> }
-                                            <div class="rules-actions"><button type="button" (click)="cost.materials.push({itemId: '', quantity: 1})">+ Add Material</button><button type="button" class="danger" (click)="track.upgradeCosts!.splice(c, 1)">Remove Transition</button></div>
-                                        </fieldset> }
-                                        <button type="button" (click)="addCost(track)">+ Add Upgrade Cost</button>
-                                    </div></details>
-                                } } @empty { <p>Add a progression profile first.</p> }
                             }
                         }
                     </div>

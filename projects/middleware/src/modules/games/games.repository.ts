@@ -223,12 +223,6 @@ export class GameRepository {
         if (rules && entries.some(entry => entry.characterDefinition && !characterDefinitionFits(entry.characterDefinition, entry.rarity, rules))) {
             throw new ApiError(400, 'Character definitions do not match the game\'s rarity, weapon, damage, or role options. Update the options or definitions together.');
         }
-        const invalidProfiles = rules?.progressionProfiles?.some(profile => profile.gameId !== id ||
-            profile.tracks.some(track => (track.upgradeCosts ?? []).some(cost =>
-                cost.materials.some(material => !entries.some(entry => entry.id === material.itemId && entry.kind === 'inventory')))));
-        if (invalidProfiles) {
-            throw new ApiError(400, 'Progression profiles must belong to this game and reference its inventory materials.');
-        }
         const merged = mergeEntries(document, entries);
         const mergedEvents: unknown = merged.events;
         if (Array.isArray(mergedEvents) && mergedEvents.some((event: unknown) => !!event && typeof event === 'object' && 'classification' in event)) {

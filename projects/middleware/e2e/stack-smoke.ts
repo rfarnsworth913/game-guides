@@ -1138,7 +1138,7 @@ try {
     await player.click('[aria-label="Add Inventory Character 01 to collection"]'); assert.equal((await addCharacter).status(), 200);
     assert.equal(await player.$('gg-characters [role="dialog"]'), null);
     const inventoryProgress = await (await api('/api/me/progress', playerToken)).json() as { revision: number; state: Record<string, unknown> };
-    assert.equal((await api('/api/me/progress', playerToken, 'PATCH', { revision: inventoryProgress.revision, changes: { 'genshin/inventory-character-0': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection(), level: 60, target: { level: 100, gear: {}, progression: {} } } } } })).status, 200);
+    assert.equal((await api('/api/me/progress', playerToken, 'PATCH', { revision: inventoryProgress.revision, changes: { 'genshin/inventory-character-0': { completed: false, quantity: 0, target: 0, characterCollection: { ...emptyCharacterCollection('inventory-character-0'), current: {level: 60, experience: 0, skillLevels: []}, target: { level: 100 } } } } })).status, 200);
     await player.reload({ waitUntil: 'networkidle' }); await player.waitForSelector('gg-character-card');
     assert.ok(await player.$eval('gg-character-card', card => card.textContent?.includes('Lv. 60') && card.textContent.includes('Target 100')));
     await player.click('gg-character-card .character-card');

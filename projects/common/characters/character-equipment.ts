@@ -6,9 +6,9 @@ import type {
     WorkspaceCharacterRules as CharacterRules,
     WorkspaceCharacterDefinition as CharacterDefinition
 } from '@lib/types/workspace.type';
-import {characterKey, validCharacterCollection} from '@common/characters/characters';
+import {characterKey} from '@common/characters/characters';
 import {validProgressionTracks, validProgressionGraph} from '@common/characters/character-extension';
-import {characterProgressIssues,characterTrackValue} from '@common/characters/character-progression';
+import {equipmentProgressIssues,characterTrackValue} from '@common/characters/character-progression';
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const only = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).every(key => keys.includes(key));
@@ -16,7 +16,7 @@ const text = (value: unknown, max = 160): value is string => typeof value === 's
 const key = (value: unknown): value is string => typeof value === 'string' && characterKey(value);
 const stat = (value: unknown): value is EquipmentStat => record(value) && only(value, ['name','value']) && text(value['name']) && text(value['value']);
 export function hasEquipmentGoal(character:Pick<Entry,'game'|'characterCollection'>,entries:Entry[]):boolean {
-    const equipped = new Set(Object.values(character.characterCollection?.gear ?? {}).flat());
+    const equipped = new Set(Object.values(character.characterCollection?.current.equipment ?? {}).flat());
     return entries.filter(item => item.game === character.game && item.kind === 'inventory').some(item => (item.equipmentInstances ?? []).some(instance => equipped.has(instance.id) && instance.target &&
         (item.equipmentDefinition?.progressionTracks ?? []).some(track => characterTrackValue(instance.target!,track) > characterTrackValue(instance.current,track))));
 }
@@ -27,9 +27,6 @@ export function validEquipmentDefinition(value: unknown): value is EquipmentDefi
         (value['stats'] === globalThis.undefined || (Array.isArray(value['stats']) && value['stats'].length <= 30 && value['stats'].every(stat))) &&
         (value['setBonuses'] === globalThis.undefined || (Array.isArray(value['setBonuses']) && value['setBonuses'].length <= 20 && value['setBonuses'].every(bonus => record(bonus) && only(bonus,['pieces','description']) && Number.isSafeInteger(bonus['pieces']) && Number(bonus['pieces']) > 0 && Number(bonus['pieces']) <= 30 && text(bonus['description'],5000))));
 }
-const equipmentTracks = (state:EquipmentProgression) => ({
-    ...state, gear:state.gear ?? {}, progression:state.progression ?? {}
-});
 function validEquipmentLevel(value:unknown):boolean {
     if (!record(value)) {return false;}
     const {ascensionRankId,enhancementId,enhancementRank,...tracks}=value;
@@ -37,7 +34,14 @@ function validEquipmentLevel(value:unknown):boolean {
         (enhancementId===globalThis.undefined || key(enhancementId)) &&
         (enhancementRank===globalThis.undefined || (Number.isSafeInteger(enhancementRank) && Number(enhancementRank)>=0)) &&
         only(tracks,['level','currentExp','gear','progression','ascensionRank','skillLevels','trackValues','nodeStates']) &&
-        validCharacterCollection({gear:{},progression:{},...tracks,owned:true});
+        Number.isSafeInteger(tracks['level']) && Number(tracks['level']) >= 1 && Number(tracks['level']) <= 1000 &&
+        ['ascensionRank','currentExp'].every(k => tracks[k] === undefined || (Number.isSafeInteger(tracks[k]) && Number(tracks[k]) >= 0)) &&
+        ['progression','trackValues','skillLevels','nodeStates','gear'].every(k => {
+            const values = tracks[k];
+            return values === undefined || (record(values) && Object.keys(values).length <= 200 &&
+                Object.entries(values).every(([id,n]) => key(id) && (k === 'nodeStates' ? record(n) && only(n,['unlocked']) && typeof n['unlocked'] === 'boolean' :
+                    k === 'gear' ? Array.isArray(n) && n.every(item => text(item)) : Number.isSafeInteger(n) && Number(n) >= 0 && Number(n) <= 1000)));
+        });
 }
 export function validEquipmentInstances(value: unknown): value is EquipmentInstance[] {
     return Array.isArray(value) && value.length <= 1000 && value.every(instance => record(instance) && only(instance,['id','current','target','mainStat','substats']) && key(instance['id']) && record(instance['current']) &&
@@ -50,8 +54,7 @@ export function equipmentFits(slot: CharacterRules['equipmentSlots'][number], it
 }
 export function equipmentInstanceIssues(item:Pick<Entry,'game'|'equipmentDefinition'>,instance:EquipmentInstance):string[] {
     const tracks = item.equipmentDefinition?.progressionTracks ?? [];
-    const rules:CharacterRules = {levelCap:1000,rarities:[],weaponTypes:[],damageTypes:[],roles:[],equipmentSlots:[],progressionTracks:[],progressionProfiles:[{id:'equipment',gameId:item.game,tracks}]};
-    return characterProgressIssues({...equipmentTracks(instance.current),owned:true,...(instance.target ? {target:equipmentTracks(instance.target)} : {})},rules,{weaponType:'',damageType:'',roles:[],skills:[],passiveSkills:[],guides:[],progressionProfileId:'equipment'}).map(issue => issue.message);
+    return equipmentProgressIssues({...instance.current,target:instance.target},tracks).map(issue => issue.message);
 }
 /** Validate the whole proposed account state so assignment and quantity updates remain atomic. */
 export function equipmentAccountIssues(catalog: CatalogEntry[], state: Record<string, PlayerState>, rules?: CharacterRules): string[] {
@@ -69,7 +72,7 @@ export function equipmentAccountIssues(catalog: CatalogEntry[], state: Record<st
     const assigned = new Set<string>();
     for (const character of catalog.filter(entry => entry.kind === 'characters')) {
         const collection = state[`${character.game}/${character.id}`]?.characterCollection;
-        for (const [slotId, ids] of Object.entries(collection?.gear ?? {})) {
+        for (const [slotId, ids] of Object.entries(collection?.current.equipment ?? {})) {
             const slot = rules?.equipmentSlots.find(slot => slot.id === slotId);
             for (const id of ids) {
                 const item = instances.get(id);

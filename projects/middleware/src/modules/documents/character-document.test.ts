@@ -37,20 +37,12 @@ await test('skill costs and artwork survive editing the character title', () => 
 });
 
 await test('private skill levels, enhancements and targets round trip independently of notes', () => {
-    const current={currentExp:350,level:20,ascensionRank:1,gear:{weapon:['copy-1']},progression:{rank:2,bond:1},skillLevels:{strike:3},
-        trackValues:{trust:2},nodeStates:{aura:{unlocked:false}}};
+    const current={experience:350,level:20,ascensionRankId:'rank-1',equipment:{weapon:['copy-1']},enhancementRankId:2,skillLevels:[{skillId:'strike',level:3}]};
     const state={'example/hero':{completed:false,quantity:0,target:0,characterCollection:{
-        owned:true,favorite:false,notes:'https://example.org',completedGoals:{level:false},...current,
-        target:{...current,level:40,gear:{},trackValues:{trust:4},nodeStates:{aura:{unlocked:true}}}
+        characterId:'hero',owned:true,favorite:false,notes:'https://example.org',current,target:{level:40}
     }}};
-    const saved=storeProgress(state,new Map([['example','rank']]));
-    const progress: CharacterProgress | undefined = saved['example/hero'].characterProgress;
-    assert.equal(progress?.current.enhancementRank,2);
-    assert.equal(progress?.current.enhancementId,'rank');
-    assert.deepEqual(progress?.current.gear,current.gear);
-    assert.deepEqual(progress?.current.progression,{bond:1});
-    assert.equal(progress?.target?.nodeStates?.['aura'].unlocked,true);
-    assert.equal(progress?.completedGoals?.['level'],false);
+    const saved=storeProgress(state);
+    assert.deepEqual(saved['example/hero'].characterProgress,state['example/hero'].characterCollection);
     assert.deepEqual(toWorkspaceProgress(saved),state);
 });
 
@@ -83,14 +75,13 @@ await test('workspace round trip retains typed skills, rarity IDs, slot restrict
 });
 
 await test('non-positional rank IDs and partial EXP survive current and target saves',()=>{
-    const ranks=new Map([['example',['base','promoted']]]);
-    const current={level:10,gear:{},progression:{},ascensionRank:0,currentExp:15};
+    const current={level:10,skillLevels:[],ascensionRankId:'base',experience:15};
     const state={'example/hero':{completed:false,quantity:0,target:0,characterCollection:{
-        owned:true,favorite:false,...current,target:{...current,ascensionRank:1,currentExp:40}
+        characterId:'hero',owned:true,favorite:false,current,target:{ascensionRankId:'promoted',experience:40}
     }}};
-    const saved=storeProgress(state,new Map(),ranks);
+    const saved=storeProgress(state);
     assert.equal(saved['example/hero'].characterProgress?.target?.ascensionRankId,'promoted');
-    assert.deepEqual(toWorkspaceProgress(saved,ranks),state);
+    assert.deepEqual(toWorkspaceProgress(saved),state);
 });
 
 await test('partial imports with no rarity remain valid and keep metadata on catalog saves', () => {

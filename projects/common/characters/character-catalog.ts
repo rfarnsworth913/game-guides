@@ -22,8 +22,6 @@ export function characterCatalogRecord(entry: LegacyCatalogEntry, entries: Legac
         abilities: definition?.abilities ?? [...(definition?.skills ?? []).map((skill, index) => ({ id: skill.id ?? `skill-${index}`, name: skill.name, description: skill.description, category: 'active' })),
             ...(definition?.passiveSkills ?? []).map((skill, index) => ({ id: skill.id ?? `passive-${index}`, name: skill.name, description: skill.description, category: 'passive' }))],
         resources: resources.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.id.localeCompare(b.id)),
-        progressionProfileId: definition?.progressionProfileId ?? rules?.defaultProgressionProfileId ?? null,
-        ...(definition?.progressionOverrides ? { progressionOverrides: definition.progressionOverrides } : {}),
         metadata: { schemaVersion: 2 as const, sourceSchemaVersion: definition?.schemaVersion ?? 1, ...(story?.sourceUrl ? { sourceUrls: [story.sourceUrl] } : {}) },
     };
 }

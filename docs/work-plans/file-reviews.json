@@ -97,43 +97,47 @@
       "done": false
     },
     "projects/common/characters/character-catalog.ts": {
-      "hash": "08dd637676ac5a198111b1ecc8dfb339dadd217cb1eee1fe3cc5430470333885",
+      "hash": "01feeded8a61938708f89f01186ae84e8be92af016d8e9ad6a551ebef816859e",
       "done": false
     },
     "projects/common/characters/character-details.ts": {
-      "hash": "d4781cb1c0f6d4276478a99576d896b59577395795eea276af8ac9f7193d73ee",
+      "hash": "fc5718ede3917207cd114100c3d60251e7e77ba5b8167afd94042f9bac153507",
       "done": false
     },
     "projects/common/characters/character-equipment.ts": {
-      "hash": "8b0991131c9a1970feebdeca5e57fdf6342e58b179fba164310c19b66832748f",
+      "hash": "1fe5099c1e012217956abcf1b2092f8334bd50e46ec7e5023c39630b227a06dc",
       "done": false
     },
     "projects/common/characters/character-extension.ts": {
-      "hash": "3a95ac137895c0549059e094af377b8f129fdbb98edd35d14d6429ced77406cc",
+      "hash": "516b4f5fec25ff40a758d101b91df112142a1d20b9b9e8a1ca928e808d7bbdf2",
       "done": false
     },
     "projects/common/characters/character-materials.ts": {
-      "hash": "674439018c2778f2fab1d2d4bf7fcf97ab80877cc283724c0c53c32b5712a4dc",
+      "hash": "229278277965f633ad4f87c4c4bfbaf3b94ecfe0abf488cf9311e50e46745de5",
       "done": false
     },
     "projects/common/characters/character-progression.ts": {
-      "hash": "8a1b5f117cf831afd34dca4f88d93a1056a89100da6127b3ce2861cf0fb82f66",
+      "hash": "a600a78f649ff1435943c97884e20a2bca4bbf71204a5af335bc66190b5988d1",
       "done": false
     },
     "projects/common/characters/character-rules.ts": {
-      "hash": "e8c93ad63bd4e337b375b72fe217ecff4fc188a180b73888e5aeadc732a09119",
+      "hash": "3642f44b3ff025cbc0270e74192c3bdbdfd1338e3fefb57515d3d2958a2d0d43",
       "done": false
     },
     "projects/common/characters/character-story.ts": {
       "hash": "c7362a22d8f925ebd396303502b08790464d76c67464fa6d617ec6b259eef751",
       "done": false
     },
+    "projects/common/characters/character-values.ts": {
+      "hash": "d8b8f89eedced6f0a11d4d593f4f34fe0125865ab2df47bc1d93ce65274533f4",
+      "done": false
+    },
     "projects/common/characters/characters.ts": {
-      "hash": "ba56d16a7548faf654925269197ab5033a647e7c11a13fa1d1fb88bc929c1472",
+      "hash": "cd471fbc2dfda0cb4993709d47f48e7f68f87f9d6e3b27baf8898c5674736054",
       "done": false
     },
     "projects/common/dashboard/dashboard-summary.ts": {
-      "hash": "8cd4cbc269f21d720a805ffa65ae33b8f62450badbd491da6b8ed7b27916610f",
+      "hash": "fab922a430b784fedb60d42f55213f6153583748d1be625d1a786e43fdd541ae",
       "done": false
     },
     "projects/common/dashboard/story-dashboard.ts": {
@@ -149,11 +153,11 @@
       "done": false
     },
     "projects/common/events/event-classification-review.ts": {
-      "hash": "0eca123f9e2609e1ebfbb7a004ee2adabd957d6c02208f27c095dde25baac08b",
+      "hash": "52eacd30e5baa16582ea636320123500c43d9415fefde4a70908119ba90fc002",
       "done": false
     },
     "projects/common/events/event-classification.ts": {
-      "hash": "ef42baef3b628b01b25aaee24006180be7f81488a4e8fdbd368fe48ad4110dcc",
+      "hash": "245ef3eb40cf11bf055667d715208ca167a165be7b661501b7c74cef822f02b2",
       "done": false
     },
     "projects/common/events/event-dates.ts": {
@@ -165,7 +169,7 @@
       "done": false
     },
     "projects/common/events/event-import.ts": {
-      "hash": "d11f216d5a158be871cf52c33bfb6720daf96961ea4466f086c166e8ef1131cf",
+      "hash": "132b2c45a902308532fb078d8331a2abd632ea769774edfc2e256036952c6548",
       "done": false
     },
     "projects/common/events/event-occurrence.ts": {
@@ -196,12 +200,20 @@
       "hash": "afa7f201f0dcfa31ff7049986149757250eb50c1bf8a65ef96778db18d6e1ed9",
       "done": false
     },
+    "projects/common/events/wuwa-classification.ts": {
+      "hash": "5256edfc8ea61f3e6a16e4336f63e40a78e4a73baa9e864ec091416f8f74fa5d",
+      "done": false
+    },
+    "projects/common/events/zzz-classification.ts": {
+      "hash": "984bd7e2564a1ee349e8d20225d99166edce7c72e07167bb559ed3844f786d86",
+      "done": false
+    },
     "projects/common/farming/farming-config.ts": {
       "hash": "4f2f60e1dbbfb2f8ebe76f165cf46334a0eec6ee04495efac3b4dd2a19a802d1",
       "done": false
     },
     "projects/common/farming/farming.ts": {
-      "hash": "8dacdd05ae8600b61241b96c538aa09a27a5ddec8c76a16e3bafeb2e842a75db",
+      "hash": "bd4c2aaddb1c61fe1ea9ce292a8915e59d9bba988b691ce5172c3b2c074b44b6",
       "done": false
     },
     "projects/common/images/game-images.ts": {
@@ -221,7 +233,7 @@
       "done": false
     },
     "projects/common/inventory/inventory-requirements.ts": {
-      "hash": "0f90cefb4423e8d1892a398f1c970ea07ae3bbc3dd31cda1d4c802de57a533bf",
+      "hash": "6cf92c472644f856b7f4fa8ce90ba30eb807e19d67d3d334233eebc48d500182",
       "done": false
     },
     "projects/common/player/player-progress.ts": {
@@ -229,7 +241,7 @@
       "done": false
     },
     "projects/common/player/progress-activity.ts": {
-      "hash": "3efc1e49b20219e23e58bac1a055adc5f7eb976eab968e3c44074836ee948e68",
+      "hash": "a0126cdf129457fa8fdc63cb8658ed57c125a4c203e6a264f68172daa257995b",
       "done": false
     },
     "projects/common/player/teams.ts": {
@@ -329,7 +341,7 @@
       "done": false
     },
     "projects/common/workspace/workspace.ts": {
-      "hash": "9660d031b96e67368c88e8f2feaa524a110e065f9ac4bacbec624ac874d528e8",
+      "hash": "21c74e7deee0586071583420a75fc48e5f0de282ddf1d543fa7195f9a265d229",
       "done": false
     },
     "projects/data-parser/config/arknights-endfield.json": {
@@ -433,11 +445,11 @@
       "done": false
     },
     "projects/data-parser/src/sync/endfield-event-details.spec.ts": {
-      "hash": "60c6e07db19ed303f457bddea6783a5dc38df4bc81c24ed8fdd694d83f8b3508",
+      "hash": "792d504b5cb207d4b1b1266b22d97c0f9ad3e9a6f991b802a1a4e8b2f2a85ab4",
       "done": false
     },
     "projects/data-parser/src/sync/endfield-event-details.ts": {
-      "hash": "1c7700e11284a2b53321742524116b37128bc7a5825650bae0d43fc6cbb464f7",
+      "hash": "78d5a56ab99e00fce3e6271a031bb15a27b104cdd08a60eac65f004f9496bff5",
       "done": false
     },
     "projects/data-parser/src/sync/event-dates.spec.ts": {
@@ -445,19 +457,19 @@
       "done": false
     },
     "projects/data-parser/src/sync/event-source.ts": {
-      "hash": "e8a284bc1f492e5de1c96742b4a840c21a938eaa9f0e808f809cf72510b39510",
+      "hash": "81a4415094fc28cbc020589cd672b082b48bf925cefbb95a51ed5c03de026dc7",
       "done": false
     },
     "projects/data-parser/src/sync/extract.ts": {
-      "hash": "af4f5adf5a68b00e1b7869326a933f6b6b496f1a301d3579bc90900d83dc4b7c",
+      "hash": "575a035dbfb6438d7a574ff550353ddd5eb74cdf39dad37ec6eb4ef73acf250d",
       "done": false
     },
     "projects/data-parser/src/sync/game-profiles.ts": {
-      "hash": "b8129c56a47c30b2c8674563d0f4e3ded6eee44e8f5f214c343166486e7a3079",
+      "hash": "e0ab878c96cdc3a6645e4f5e7cf09953d20be1244328183a239b9b0c908ea757",
       "done": false
     },
     "projects/data-parser/src/sync/game-sync.ts": {
-      "hash": "182bedf2ad72221978782aa3eea13d3b57bdb72176347a3e46f4468e19bdef34",
+      "hash": "68a3b610191cc6b88f7543808a6994212db2cadb27ae2e94d122577db7049b1b",
       "done": false
     },
     "projects/data-parser/src/sync/gear-icons.spec.ts": {
@@ -477,7 +489,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/genshin-event-types.spec.ts": {
-      "hash": "d95e3ab43993e521dcfb05c2e181361cab10a45153c26ffdd64167bae50947ba",
+      "hash": "d15b6380487ff9b8a4a76ca77b297944c85173b243aeb9bc56714bdf4937c486",
       "done": false
     },
     "projects/data-parser/src/sync/genshin-event-types.ts": {
@@ -509,11 +521,19 @@
       "done": false
     },
     "projects/data-parser/src/sync/runner.ts": {
-      "hash": "a20f7fee4a09aadb75980733b531d6969a6e668d7e410fd011e5dfc0878348e2",
+      "hash": "a7370ddc8345efb8e4a06d9c989f39c5fd4b544d5387c366932e803276ccbc42",
+      "done": false
+    },
+    "projects/data-parser/src/sync/silver-palace.spec.ts": {
+      "hash": "be6b3bf112191ff352776d1ffa5b2faf8c1e523ea12477eb854d4ceb920cbf81",
+      "done": false
+    },
+    "projects/data-parser/src/sync/silver-palace.ts": {
+      "hash": "0300aa038ae0d9a9bee4521ce66674ac41844e579ee4232080a2dda66580b8f3",
       "done": false
     },
     "projects/data-parser/src/sync/source-adapters.ts": {
-      "hash": "08dc26e4405f09ab3afd42035d534609fdcb79e8decc6aa66398fc218581e38e",
+      "hash": "86d8e9a5ed82b2f7112e9303c0e600e801e3153fbe91f5c49165b9f7606c1a3c",
       "done": false
     },
     "projects/data-parser/src/sync/source-archive.spec.ts": {
@@ -545,11 +565,19 @@
       "done": false
     },
     "projects/data-parser/src/sync/sync.spec.ts": {
-      "hash": "f5dda0b5f5f6a6a7203ce4526f4569c8ef7b240dce215153420c9b7c98cf4d44",
+      "hash": "6a88e16c63db1356119919e929e5a13f5c873bd85add38bffa43ac456e4d261a",
       "done": false
     },
     "projects/data-parser/src/sync/types.ts": {
       "hash": "1b353ce0af6793c2ea57344c317b9c545c893fe7ff708729c8c6bfa5660b10c9",
+      "done": false
+    },
+    "projects/data-parser/src/sync/wuwa-event-types.spec.ts": {
+      "hash": "385b149dfdf0c94ba2b652b7ab2c8f11af3de79f87952e8641a18b1400315e2e",
+      "done": false
+    },
+    "projects/data-parser/src/sync/wuwa-event-types.ts": {
+      "hash": "7fe31b3d62ba3673538242b986e0e5101919bbf25c878dedbe9a06855a31f846",
       "done": false
     },
     "projects/data-parser/src/sync/youtube-sources.ts": {
@@ -566,6 +594,14 @@
     },
     "projects/data-parser/src/sync/zzz-achievement-source.spec.ts": {
       "hash": "d67bb31658f4fee9821d42d922fe195185ce1b547a08e7d3abb5bb53ca463dc2",
+      "done": false
+    },
+    "projects/data-parser/src/sync/zzz-event-types.spec.ts": {
+      "hash": "b1d70e041a591e3398a05ab405d8bb0668704fb129deb48d64ee9d7c0312692a",
+      "done": false
+    },
+    "projects/data-parser/src/sync/zzz-event-types.ts": {
+      "hash": "50cd14d8ac979ded7c9b620bf2d0828c67c4d71ad5548f16a80a19aa592c98b5",
       "done": false
     },
     "projects/data-parser/src/test/browser-smoke.ts": {
@@ -608,11 +644,19 @@
       "hash": null,
       "done": false
     },
+    "projects/guides-app/public/source-icons/fextralife.svg": {
+      "hash": null,
+      "done": false
+    },
     "projects/guides-app/public/source-icons/game8.webp": {
       "hash": null,
       "done": false
     },
     "projects/guides-app/public/source-icons/hoyolab.webp": {
+      "hash": null,
+      "done": false
+    },
+    "projects/guides-app/public/source-icons/neoseeker.svg": {
       "hash": null,
       "done": false
     },
@@ -713,7 +757,7 @@
       "done": false
     },
     "projects/guides-app/src/app/core/state/services/character-edits.ts": {
-      "hash": "813528c99f4d4b57ca515f9c80c19d4c3ae9bd0f14a1de0dca2ca12b0c76909e",
+      "hash": "8bd06e8f4facc8b733cf82f7c1428299ac794b680a0b0cf98f0eb8b1e36db537",
       "done": false
     },
     "projects/guides-app/src/app/core/state/services/game-library-merge.spec.ts": {
@@ -793,15 +837,15 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html": {
-      "hash": "f09ace48857af1431eb77eaef530d8983b5ee85803eaf4616772cba0c691ccf6",
+      "hash": "2d8cdcdfe52c05d296897e7a99ad2b59e6c87470a100d0da3bf454d92eb2d6de",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts": {
-      "hash": "2b4072731ea8e5eaa6c246467382d688de68ab2b507654125d44d4afcf10ca50",
+      "hash": "089918d7ce924cfd0ff9f5acb2ee948fac86fcd85b7e8acdd4a96bae02140092",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts": {
-      "hash": "d8116195c4704b2e08c053457b193c2bc36be85187debbc8de6905fc5ae705aa",
+      "hash": "d704b5cc6e2d643a3b116dd007cd794354b7aa4121c133a63a2bd79aa62717d6",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss": {
@@ -825,7 +869,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html": {
-      "hash": "b37e11b2a68c0b5742a7ebf3879544e7c04e96cb4187ba5370f7100cb520cd8b",
+      "hash": "55072ddb24b54831a06cc3ba3f9386f2529c9276371bb620dc271088f5e3fa5b",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss": {
@@ -833,11 +877,11 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts": {
-      "hash": "ab32e896e4e504953792a46347aec06d316a2f55cf2d62edc1bd8d6f2e1663b5",
+      "hash": "66721d772b7496a57a098fe3ef6e18e5e8227098a0c21fe1f21828866550976b",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts": {
-      "hash": "544efa58467cd4f84271a70eca16ea4e655075ed87d6beff01f559fe29fb2267",
+      "hash": "6c39b1dbbeb11584f2c30c9f7bff4c8f416c505d0d139d596d110e2a32fbca0d",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html": {
@@ -853,11 +897,11 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts": {
-      "hash": "2ce06825ae1ac0fdd47b0f187441736481160fd2ae970bed094385b91c26edc6",
+      "hash": "efc3845c4315969e6288b50c417d0b9f29d6df5569597a74a8cdb17e75cd7757",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html": {
-      "hash": "16076d1a402ad5ff8f3ed40e0bf942ba175b84994c14696647dc683c01af06df",
+      "hash": "fe3a9dd203b0d641413d593c5ad787e044da136304758121a8a9bad5ab50ef36",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss": {
@@ -865,11 +909,11 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts": {
-      "hash": "e2efa18adf959ff7f93b224be6f9938efb56697f532ceb83479c31cf84a19f67",
+      "hash": "1faa24cc1f0d9cef453faf5b97476e9ee36d83cecdbd36c290ce4c8face01fb4",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts": {
-      "hash": "9bf52c8c270cad78d95ee95b8e06bb246f57c70f0259ec96dc50bd1966b6db0e",
+      "hash": "f73c9e662bbacd17efbd94f15bd2001d68397232178ca0dc101f0bd21e8fbd1c",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss": {
@@ -905,15 +949,15 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts": {
-      "hash": "07862c9838044ca5769fd890e40989a83e2577f1857d182ce4b39a302dbb119b",
+      "hash": "0b09bdc7eb7b1dd4dfbd449523fe2cf413054a37bb0af3f73df7972bcc9c0609",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts": {
-      "hash": "9264f7d2ac02745c125b98c24be5ef374a05d3699dbc123c2578f55f6742f8e0",
+      "hash": "ec3426d8e832af2ea5a85e160c019c3967a79881190174d1b6bff0354bc014b6",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts": {
-      "hash": "e829ebace52f14c6172aa452bd50497086e18abe53e1a11c3b37f85d1c898ba8",
+      "hash": "a72e8f3ea37835d9c88d93af0bb458435dd32d5e40505c2e011644d76ec5db9d",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts": {
@@ -921,7 +965,7 @@
       "done": true
     },
     "projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts": {
-      "hash": "4910bdcf4af34fbc8b6760da2909c1873b858e4aacfcc508bad936c6ddc0b0ad",
+      "hash": "26a34a97032529da2d6829c49c01a62b4bdb29517ee82371f7a207a6495b3b60",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss": {
@@ -1029,11 +1073,11 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts": {
-      "hash": "05bcd073667bf3834fce7f762d032af808760d99ad9746654cfc9612a3a9017b",
+      "hash": "6314a9aef92ed6074fcdb31db0ad7a455a0c78704332ed7d013a7176c89ea6e3",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts": {
-      "hash": "b1ffc36107e5af46fd1693de541ec4020e14781bc9b975f78e1139d59ac8d4d9",
+      "hash": "538fae415bc26c82caef9dcbc66619e2c1effe43ba2c5cfdabf2795092812341",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts": {
@@ -1141,15 +1185,15 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html": {
-      "hash": "bdd3a9ead3ca0c52a160fe81e8c6a73ccc8c3a44db75f3ff7ac6e8c9f0d1606a",
+      "hash": "9f4e1022b41aef8c053f7fc4cef6481444da88fa20fdc9ba3008be869c708cf5",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss": {
-      "hash": "01199a3d829d5d5e796296a05acf481fd1d90c8a535f943fb08b0aa85136616c",
+      "hash": "ee13cff19b99ff23990bd9baf908896834d9bf83242ac2d46b4cd73e98b8ba20",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts": {
-      "hash": "c970296fe6fedf4f819f6c9e5efdfc637218884a72db7a81712464b5e83a9481",
+      "hash": "1e7d806dd608d030d6689603563c9104f508421997ba78296564ea1c274d109f",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts": {
@@ -1177,7 +1221,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts": {
-      "hash": "5b058afa990aa6f3331b5f20fb71b6f27ad6f91c903954d786dc3188b0f0268e",
+      "hash": "d86b97200cd4dc253826eec8c1bf1c9f5dcb83b796ad3f0b00921d8d8bbd1fc0",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss": {
@@ -1189,7 +1233,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss": {
-      "hash": "c4d10c6acef663a057e23eb13a62c2158a2726664673482ca289e2b30b4166ce",
+      "hash": "41281a7bba01caf3ff5199e2e89cec908fcba576026f94e2ecff8a5c312304e1",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss": {
@@ -1485,7 +1529,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html": {
-      "hash": "09c62290f8ff844a6166d114c3e41cf7d6e2ac0cd9309aad6c6d2deedd2220bd",
+      "hash": "29aa6a4a4f7803f75cbcfe9b51eb32ff0f8c87a81516506f678adf69ee005493",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss": {
@@ -1493,7 +1537,7 @@
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts": {
-      "hash": "e4888740e6439555452b592ba7eda73ac0bcbcb2532e47b1427075136e2863ff",
+      "hash": "dd7799301446349669039c2b073af450aa0d78b44570659c8b0cda9860385f0d",
       "done": false
     },
     "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts": {
@@ -1993,7 +2037,7 @@
       "done": false
     },
     "projects/lib/constants/story-link-sources.constants.ts": {
-      "hash": "4f82543530d61fc98bff044b7690c21aeb019f636008cf520612f4fca7c9ba07",
+      "hash": "e2a216e7a7654113915f3218900346c957e7087526a5ac7e72d4dd6370d32842",
       "done": false
     },
     "projects/lib/constants/story-page-sources.constants.ts": {
@@ -2069,7 +2113,7 @@
       "done": true
     },
     "projects/lib/types/character-progress.type.ts": {
-      "hash": "fe38e6e9d3f84ae95162d0933206738e6c2eaa11bd21de7894db3fd17f381349",
+      "hash": "be96c73bc39ba1deca36b617cf93d72d0b46ceab47df30151eb9c5972972bf0c",
       "done": true
     },
     "projects/lib/types/character-rules.type.ts": {
@@ -2101,7 +2145,7 @@
       "done": false
     },
     "projects/lib/types/equipment.type.ts": {
-      "hash": "acaba64c85a966202d0099efdbd51b82ed9e6f41883cb88ee56cb47fcfdb340a",
+      "hash": "a9b17534c95766d5a3aa13de4d2926f0ae3d9f997f9debb355bd23aeb6e13e73",
       "done": true
     },
     "projects/lib/types/event-progress-migration.type.ts": {
@@ -2109,7 +2153,7 @@
       "done": false
     },
     "projects/lib/types/events.type.ts": {
-      "hash": "91348d3bc47969592fdf2cf490cd2e8e41bd681b2dc4a30ae04d167d1835c34a",
+      "hash": "02188e9f78f81df3cac6027ee9e53e874cccea6e3a244c550ae4793dfcc57012",
       "done": true
     },
     "projects/lib/types/farming-config.type.ts": {
@@ -2152,6 +2196,10 @@
       "hash": "eac219635f701cd1a59c209d411beb42058ad4409ad324a2ed1429d9431e78b5",
       "done": false
     },
+    "projects/lib/types/progression-control.type.ts": {
+      "hash": "11216d85a90120e7dda1ab33ef312d556605a2ded4806a0db1aceaf0e542bd0a",
+      "done": false
+    },
     "projects/lib/types/story-checklist.type.ts": {
       "hash": "4114a028d168cc5a7e926b9c96a5d6ad0528d9fe6eac8aa67201b14d8e3851c0",
       "done": false
@@ -2185,7 +2233,7 @@
       "done": true
     },
     "projects/lib/types/workspace.type.ts": {
-      "hash": "89a717345df88d9c08f359062f02e7381c3ba69e830e69cf11f0a9886abbed6e",
+      "hash": "c733562e71514682aa0d6c21d8d8b908e9cdbe98af5c4fc4c6cba691ae8027d7",
       "done": false
     },
     "projects/lib/types/world-quest.type.ts": {
@@ -2197,7 +2245,7 @@
       "done": false
     },
     "projects/middleware/e2e/stack-smoke.ts": {
-      "hash": "c3035ca87dbab85ba6bee0cbaa1493b19d255e327a153dd33424ad733a006b85",
+      "hash": "9bce623fbc307bbb32585d3bd27accc3055afce14517b45f76fdaecf60e023b6",
       "done": false
     },
     "projects/middleware/e2e/tsconfig.json": {
@@ -2225,7 +2273,7 @@
       "done": false
     },
     "projects/middleware/scripts/migrations/entity-ids.ts": {
-      "hash": "1dddfe516481fc6cee5ea6c3bda6d8d5e241ab948c41bd64e4f09dad43163c5a",
+      "hash": "76a922bb2c5dc1595cf9c6d11d6dfac0c55ec4eb301a1f43353dae79f228de0f",
       "done": false
     },
     "projects/middleware/scripts/migrations/event-schedule-audit.ts": {
@@ -2253,7 +2301,7 @@
       "done": false
     },
     "projects/middleware/src/app/app.ts": {
-      "hash": "20578ac5b032f88e0804bfa5c65707aa976dde545fa5e9e7157fc1f38b14585c",
+      "hash": "867bd870bd25b8c6359990be8a4579781a7847004cbb831bec0aa323d9c32f55",
       "done": false
     },
     "projects/middleware/src/app/app.types.ts": {
@@ -2325,15 +2373,15 @@
       "done": false
     },
     "projects/middleware/src/modules/characters/character-details.test.ts": {
-      "hash": "b5d42c099ea0b4f47cda925558dfeb1e50b0916ff8716c14851b418f27891ac8",
+      "hash": "e5bd71c2b646622fbf6cccc4750aa03dae1773d23d7bc5d27db0c83412aa7b28",
       "done": false
     },
     "projects/middleware/src/modules/characters/character-extension.test.ts": {
-      "hash": "17a407c1b5d8eb1553c95d4654a1aca13dd2406716ab07a62d5f61a0fac085d8",
+      "hash": "4b6deaad947f4b90ebcc94b02f96155c8ad1cb9f91b3926392c3268ba434eb89",
       "done": false
     },
     "projects/middleware/src/modules/characters/character-rules.test.ts": {
-      "hash": "79dd18e9641f957f099a9521f9e94076c1db47aeff2c9910f86adbd297337d93",
+      "hash": "6bc4d80bbea6f21f0c327803e1430e1c0344ee98067b106c8c30bee3614d3492",
       "done": false
     },
     "projects/middleware/src/modules/characters/character-story-migration.ts": {
@@ -2345,19 +2393,19 @@
       "done": false
     },
     "projects/middleware/src/modules/characters/characters.routes.test.ts": {
-      "hash": "4299e718441facc451d779ab250f9b710f47b6e0c9e3e2dc9466b555cacc7284",
+      "hash": "88fe1361427d4a8bc327666a0589ce29fa825fcca014729e92d59f6c179ab31f",
       "done": false
     },
     "projects/middleware/src/modules/characters/characters.routes.ts": {
-      "hash": "bfbcad281182d360a56f0a11e7d917286d948e36af59110d3a36f8230a512b89",
+      "hash": "3607d360b4662566b673fae9f71ab0a4d8ba8c9cfd0c7f1701efb448baa9b17c",
       "done": false
     },
     "projects/middleware/src/modules/characters/characters.service.ts": {
-      "hash": "5754c8014c930b854983e824327b48ae30ed13e9e64e8be4abe553f31cc02c01",
+      "hash": "fcd83a7b33da65dacb2574b2bd85ea76b74cb002fa6c1b369df471f4760d5a74",
       "done": false
     },
     "projects/middleware/src/modules/characters/characters.test.ts": {
-      "hash": "47026adf4f264ec2e2f7fb3996d46764b70d0838e134b284487db14f80a3c568",
+      "hash": "a31712557d345773d4fb47fcb60c9c85e558de11546b6e23de62cc29e379d6a2",
       "done": false
     },
     "projects/middleware/src/modules/content-review/achievement-category-review.ts": {
@@ -2385,7 +2433,7 @@
       "done": false
     },
     "projects/middleware/src/modules/dashboard/dashboard.test.ts": {
-      "hash": "4dc13ed1f2670e012d7ad542cd06110e6f926c3835e89845546b1ce7602da9a4",
+      "hash": "503e06ca7b9d41617b87e743eb1da474362941ef0668e78f83880a9112dca5b3",
       "done": false
     },
     "projects/middleware/src/modules/documents/achievements.test.ts": {
@@ -2393,11 +2441,11 @@
       "done": false
     },
     "projects/middleware/src/modules/documents/character-document.test.ts": {
-      "hash": "bdc18225dddc26c03936c9772149d043cccc50842de15d9408c76a868101ea3b",
+      "hash": "7ca8b93f717761ca70087a431d2f8e943538661c6f630813285cc4c5fa744f97",
       "done": false
     },
     "projects/middleware/src/modules/documents/character-document.ts": {
-      "hash": "23ea17289b05a02e85ef4cc074eab8197924430199f5b4f653ba8eced4f74216",
+      "hash": "2678ec29e2a6f54f72d0aba37b5fa21db36e434d178f04bb880445f6f16752e8",
       "done": false
     },
     "projects/middleware/src/modules/documents/entity-id.test.ts": {
@@ -2485,7 +2533,7 @@
       "done": false
     },
     "projects/middleware/src/modules/farming/farming.test.ts": {
-      "hash": "86bc91196dee4fb8b75358aa49b8b5f50f5c3bf1e4b42947f5356e5f26d9b2b7",
+      "hash": "921408296592e0ea92714c38b17a075188dd51a77c5b734cea005d6aea7cd4bd",
       "done": false
     },
     "projects/middleware/src/modules/game-library/game-library.repository.ts": {
@@ -2509,7 +2557,7 @@
       "done": false
     },
     "projects/middleware/src/modules/games/games.repository.ts": {
-      "hash": "c1b87c0f4062e1c19d7e033f7627d019a3660ee50e71fb34ed3ffe6125817744",
+      "hash": "2ba66810d0e25d8cc3c5ac13b751c639772fbbc8162052567f7b21db2188a7fa",
       "done": false
     },
     "projects/middleware/src/modules/games/games.routes.ts": {
@@ -2561,7 +2609,7 @@
       "done": false
     },
     "projects/middleware/src/modules/inventory/inventory-management.test.ts": {
-      "hash": "daaf4dab9b1905565e053cf81e4bd6f10500b82bd65e7b38cdecf923f64766fe",
+      "hash": "01598d26bf9a54d22cfbe919714e579d7826e24f41904c616d6ff8de15241f09",
       "done": false
     },
     "projects/middleware/src/modules/inventory/inventory.routes.ts": {
@@ -2577,7 +2625,7 @@
       "done": false
     },
     "projects/middleware/src/modules/progress/character-progress-document.ts": {
-      "hash": "b596c608b374642714f8fd16bf8e607b31d4067d40fd4d213ddd1a62e9007160",
+      "hash": "b5ae617ae07104dbf6ef2e1f5b61602173b4a2e97804a4a6fe5a6b95f7be7566",
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.controller.ts": {
@@ -2585,7 +2633,7 @@
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.repository.ts": {
-      "hash": "7eed179139929985b84903ff2ec7b326ee149a4cb225b10e3ec8bb709f1e588e",
+      "hash": "998b95d2c1deffbfc0f5e44830550ffd40d29d6934d96e50aa7113885513aeab",
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.routes.ts": {
@@ -2597,7 +2645,7 @@
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.service.ts": {
-      "hash": "c45fd34d8aa9dc8dcb1c8a382d11eb3ae3311c21634494abdeefc3ef75467d92",
+      "hash": "44cec1a28b485e65c29a4b80947a8d2d73051c1a02f9bd6c290f2716a2616d5d",
       "done": false
     },
     "projects/middleware/src/modules/teams/teams.service.ts": {
@@ -2605,7 +2653,7 @@
       "done": false
     },
     "projects/middleware/src/modules/teams/teams.test.ts": {
-      "hash": "a7801798fa060f3ab8cc541f301369493a8a15cda94f11e5c4f3dd7228315bc2",
+      "hash": "54ec12cd2ab47d883b7c342a281bdd698590d091105662e56df7f4d621a67309",
       "done": false
     },
     "projects/middleware/src/tests/helpers/test-support.ts": {
@@ -2699,7 +2747,7 @@
   },
   "lifecycle": {
     "generated-or-cache": {
-      "signature": "05f56bacc045df69a73edb16388e63f8615b9823735746067ed894111c8c1ed7",
+      "signature": "3e5c9e3aa36959097d1bc1d74a83d6a5013ed59a03ccfe87b3b469d22704a326",
       "done": false
     },
     "environment-contract": {
@@ -2707,7 +2755,7 @@
       "done": false
     },
     "vcs-metadata": {
-      "signature": "0a6adea1daaaa40faf8139c7ecff31fc624a58210d3db75597440ca514ed6374",
+      "signature": "c48fad2c565810d28613fcd657aa298cc092ef37fd9e519941909eb8ba24ced8",
       "done": false
     },
     "database-or-backup": {
@@ -2719,7 +2767,7 @@
       "done": false
     },
     "asset-or-sidecar": {
-      "signature": "2ad6b4f649d88149520e87c8eaa2fc67af1fc9b12098efb9391bdbd6a0dbf667",
+      "signature": "ac975b9105d90ec0e8ec6f98539b18737c0fbf216694bd63c60c999d8fca9415",
       "done": false
     }
   },
@@ -2789,6 +2837,66 @@
       "date": "2026-12-19",
       "action": "Added",
       "path": "projects/lib/constants/wiki-domains.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/common/characters/character-values.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/common/events/wuwa-classification.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/common/events/zzz-classification.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/silver-palace.spec.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/silver-palace.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/wuwa-event-types.spec.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/wuwa-event-types.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/zzz-event-types.spec.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/zzz-event-types.ts"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/guides-app/public/source-icons/fextralife.svg"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/guides-app/public/source-icons/neoseeker.svg"
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added",
+      "path": "projects/lib/types/progression-control.type.ts"
     }
   ]
 }

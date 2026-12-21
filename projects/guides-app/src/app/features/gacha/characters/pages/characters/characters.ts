@@ -1,3 +1,4 @@
+import { rankIndex } from '@common/characters/character-values';
 import { EntityType, generateId } from '@common/workspace/entity-id';
 import { CharacterOwnershipStatus, CharacterGoalStatus } from '../../enums/characters.enum';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
@@ -9,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store";
 import { DialogFocusDirective } from "../../../../../shared/directives/dialog-focus/dialog-focus";
 import { ImageSelector } from "../../../../../shared/components/image-selector/image-selector";
-import type { WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterRules as CharacterRules, WorkspaceCharacterSkill as CharacterSkill, WorkspaceCharacterProgression as CharacterProgression } from "@lib/types/workspace.type";
+import type { WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterRules as CharacterRules, WorkspaceCharacterSkill as CharacterSkill } from "@lib/types/workspace.type";
 import { emptyCharacterCollection, emptyCharacterDefinition, characterCollectionFits, characterDefinitionFits, validCharacterCollection, validCharacterDefinition, validCharacterRules, guideUrl } from "@common/characters/characters";
 import { storyImageUrl, emptyPatchOverview } from "@common/quests/story-template";
 import { GameRulesEditor } from '../../components/game-rules-editor/game-rules-editor';
@@ -182,7 +183,7 @@ export class Characters {
     }
     async toggleOwnership(entry: Entry): Promise<void> {
         if (this.busy()) {return;}
-        const collection = structuredClone(entry.characterCollection ?? { ...emptyCharacterCollection(), owned: false });
+        const collection = structuredClone(entry.characterCollection ?? { ...emptyCharacterCollection(entry.id), owned: false });
         collection.owned = !collection.owned;
         this.pending.set(true); this.error = ''; this.message.set(''); this.optimisticOwnership.update(values => ({ ...values, [entry.id]: collection.owned }));
         try {
@@ -193,7 +194,7 @@ export class Characters {
     }
     async toggleFavorite(entry: Entry): Promise<void> {
         if (this.busy()) {return;}
-        const collection = structuredClone(entry.characterCollection ?? { ...emptyCharacterCollection(), owned: false });
+        const collection = structuredClone(entry.characterCollection ?? { ...emptyCharacterCollection(entry.id), owned: false });
         collection.favorite = !collection.favorite; this.pending.set(true); this.error = ''; this.message.set('');
         try {if (!await this.store.saveCharacterCollection(entry.id, collection)) {this.error = this.store.error() || 'Could not save favorite.';} else {this.message.set(`${entry.name} ${collection.favorite ? 'added to' : 'removed from'} favorites.`);}}
         catch (error) {this.error = error instanceof Error ? error.message : 'Could not save favorite.';}
@@ -203,8 +204,8 @@ export class Characters {
         this.selectedKey.set(entry.id);
         this.collection = structuredClone(
             entry.characterCollection ?? {
-                ...emptyCharacterCollection(),
-                level: Math.max(1, Math.trunc(entry.quantity)),
+                ...emptyCharacterCollection(entry.id),
+
             },
         );
         this.savedDraft = JSON.stringify(this.collection);
@@ -222,7 +223,7 @@ export class Characters {
         return entry.characterDefinition ?? { ...emptyCharacterDefinition(), damageType: entry.characterInformation?.damageType ?? '' };
     }
     materialPlan(entry: Entry) {
-        const result = characterCosts(entry.characterDefinition, this.collection ?? emptyCharacterCollection());
+        const result = characterCosts(entry.characterDefinition, this.collection ?? emptyCharacterCollection(entry.id));
         const materials = this.store.entries().filter(item => item.game === this.game() && item.kind === 'inventory' && result.costs.has(item.id)).map(item => ({ item, owned: item.quantity, required: result.costs.get(item.id)!, missing: Math.max(0, result.costs.get(item.id)! - item.quantity), characters: [entry.id], plans: [] }));
         return { materials, issues: result.issues };
     }
@@ -235,10 +236,10 @@ export class Characters {
             !build ||
             !rules ||
             !validCharacterCollection(build) ||
-            !characterCollectionFits(build, rules, entry.characterDefinition, entry.characterCollection)
+            !characterCollectionFits(build, rules, entry.characterDefinition)
         ) {
             this.error =
-                'Check current and target values against the ascension, skill, and equipment limits. Targets cannot be below current progression. Personal links need a title and an HTTP(S) URL.';
+                'Check current and target values against the ascension, skill, and equipment limits. ';
             return;
         }
         const owned = structuredClone(build);
@@ -254,7 +255,7 @@ export class Characters {
         if (!entry) {return;}
         if (
             await this.store.saveCharacterCollection(entry.id, {
-                ...emptyCharacterCollection(),
+                ...emptyCharacterCollection(entry.id),
                 owned: false,
             })
         ) {
@@ -262,40 +263,6 @@ export class Characters {
             this.closeDetails();
             this.message.set('Character removed from your collection.');
         } else {this.error = this.store.error();}
-    }
-    gearText(id: string, target = false): string {
-        return (target ? this.targetProgress() : this.collection)?.gear[id]?.join('\n') ?? '';
-    }
-    setGear(id: string, value: string, target = false): void {
-        if (!this.collection) {return;}
-        const progress = target ? this.ensureTarget() : this.collection;
-        const items = this.lines(value);
-        if (items.length) {progress.gear[id] = items;}
-        else {Reflect.deleteProperty(progress.gear, id);}
-    }
-    orphanGear(): string[] {
-        return [
-            ...new Set([
-                ...Object.keys(this.collection?.gear ?? {}),
-                ...Object.keys(this.collection?.target?.gear ?? {}),
-            ]),
-        ].filter((id) => !this.rules()?.equipmentSlots.some((slot) => slot.id === id));
-    }
-    orphanTracks(): string[] {
-        return [
-            ...new Set([
-                ...Object.keys(this.collection?.progression ?? {}),
-                ...Object.keys(this.collection?.target?.progression ?? {}),
-            ]),
-        ].filter((id) => !this.rules()?.progressionTracks.some((track) => track.id === id));
-    }
-    clearOrphanGear(id: string): void {
-        if (this.collection) {Reflect.deleteProperty(this.collection.gear, id);}
-        if (this.collection?.target) {Reflect.deleteProperty(this.collection.target.gear, id);}
-    }
-    clearOrphanTrack(id: string): void {
-        if (this.collection) {Reflect.deleteProperty(this.collection.progression, id);}
-        if (this.collection?.target) {Reflect.deleteProperty(this.collection.target.progression, id);}
     }
     editDefinition(entry?: Entry): void {
         if (!this.store.canEdit()) {return;}
@@ -452,7 +419,7 @@ export class Characters {
     characterLevelCap(target = false): number {
         return (
             this.rules()?.ascensionRanks?.[
-                (target ? this.targetProgress() : this.collection)?.ascensionRank ?? 0
+                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? undefined)
             ]?.levelCap ??
             this.rules()?.levelCap ??
             1000
@@ -461,64 +428,21 @@ export class Characters {
     skillLevelCap(skill: CharacterSkill, target = false): number {
         const rank =
             this.rules()?.ascensionRanks?.[
-                (target ? this.targetProgress() : this.collection)?.ascensionRank ?? 0
+                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? undefined)
             ];
         return Math.min(skill.maxLevel ?? 1, rank?.skillLevelCap ?? 1000);
     }
-    setSkillLevel(key: string, level: number, target = false): void {
-        if (this.collection)
-            {((target ? this.ensureTarget() : this.collection).skillLevels ??= {})[key] = level;}
-    }
-    targetProgress(): CharacterProgression | null {
-        return this.collection?.target ?? this.collection;
-    }
-    private ensureTarget(): CharacterProgression {
-        const build = this.collection!;
-        return (build.target ??= structuredClone({
-            level: build.level,
-            ascensionRank: build.ascensionRank ?? 0,
-            skillLevels: build.skillLevels ?? {},
-            gear: build.gear,
-            progression: build.progression,
-        }));
+    setSkillLevel(skillId: string, level: number): void {
+        if (!this.collection) {return;}
+        const skills = this.collection.current.skillLevels;
+        const current = skills.find(skill => skill.skillId === skillId);
+        if (current) {current.level = level;} else {skills.push({skillId,level});}
     }
     setTargetLevel(level: number): void {
-        this.ensureTarget().level = level;
-    }
-    setTargetRank(rank: number): void {
-        this.ensureTarget().ascensionRank = rank;
-    }
-    setTargetTrack(id: string, value: number): void {
-        this.ensureTarget().progression[id] = value;
-    }
-    levelMinimum(target = false): number {
-        const progress = target ? this.targetProgress() : this.collection;
-        return Math.max(
-            target ? this.collection?.level ?? 1 : 1,
-            this.rules()?.ascensionRanks?.[(progress?.ascensionRank ?? 0) - 1]?.levelCap ?? 1,
-        );
+        if (this.collection) {(this.collection.target ??= {}).level = level;}
     }
     hasUnsavedChanges(): boolean {
         return JSON.stringify(this.collection) !== this.savedDraft;
-    }
-    orphanSkills(): string[] {
-        const entry = this.selected();
-        if (!entry) {return [];}
-        const data = this.definition(entry);
-        const keys = [
-            ...data.skills.map((skill, index) => skill.id ?? `skill-${index}`),
-            ...data.passiveSkills.map((skill, index) => skill.id ?? `passive-${index}`),
-        ];
-        return [
-            ...new Set([
-                ...Object.keys(this.collection?.skillLevels ?? {}),
-                ...Object.keys(this.collection?.target?.skillLevels ?? {}),
-            ]),
-        ].filter((key) => !keys.includes(key));
-    }
-    clearOrphanSkill(key: string): void {
-        if (this.collection?.skillLevels) {Reflect.deleteProperty(this.collection.skillLevels, key);}
-        if (this.collection?.target?.skillLevels) {Reflect.deleteProperty(this.collection.target.skillLevels, key);}
     }
     csv(value: string): string[] {
         return [

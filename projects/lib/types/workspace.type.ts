@@ -1,6 +1,6 @@
 import type { EquipmentSystem } from '@lib/enums/equipment.enum';
 import type { Character, CharacterArt, Skill } from './character.type';
-import type { CharacterProgress, CharacterProgression, CharacterProgressionProfile, ProgressionTrackDefinition, TrackState } from './character-progress.type';
+import type { CharacterProgress } from './character-progress.type';
 import type { CharacterRules } from './character-rules.type';
 import type { FarmingConfig, UpgradeRecipe } from './farming-config.type';
 import type { InventoryConfig } from './inventory.type';
@@ -30,13 +30,11 @@ export type WorkspaceCharacterDefinition = Pick<Character, 'guides'> &
     resources?: CharacterResource[];
     abilities?: Array<Pick<Skill, 'id' | 'name' | 'description' | 'icon'> & {
         category: string; sourceUrl?: string;
-        progressionTrackId?: string; unlockRequirements?: string[];
+        unlockRequirements?: string[];
     }>;
-    progressionOverrides?: ProgressionTrackDefinition[];
     alternateNames?: Character['altNames'];
     playable?: boolean;
     schemaVersion?: 2;
-    progressionProfileId?: string;
     recipes?: UpgradeRecipe[];
     weaponType: Character['weaponTypeId'];
     damageType: Character['damageTypeId'];
@@ -48,11 +46,9 @@ export type WorkspaceCharacterRules = Pick<CharacterRules,'levelCap'> & Partial<
     inventory?: InventoryConfig;
     configurationVersion?: string | number;
     description?: string;
-    defaultProgressionProfileId?: string;
     rarityLabels?: Record<string, string>;
-    progressionProfiles?: CharacterProgressionProfile[];
     farming?: FarmingConfig;
-    ascensionRanks?: {levelCap:number; skillLevelCap:number}[];
+    ascensionRanks?: {id?:string; levelCap:number; skillLevelCap:number}[];
     rarities: number[];
     weaponTypes: string[];
     damageTypes: string[];
@@ -63,11 +59,7 @@ export type WorkspaceCharacterRules = Pick<CharacterRules,'levelCap'> & Partial<
     }>;
     progressionTracks: {id:string; label:string; max:number}[];
 };
-export type WorkspaceCharacterProgression = TrackState & Required<Pick<CharacterProgression,'gear'|'progression'>>;
-export type WorkspaceCharacterCollection = WorkspaceCharacterProgression
-    & Pick<CharacterProgress,'owned'|'notes'|'completedGoals'>
-    & Partial<Pick<CharacterProgress,'favorite'>>
-    & {target?: WorkspaceCharacterProgression};
+export type WorkspaceCharacterCollection = CharacterProgress;
 
 export type Kind =
     | 'inventory'

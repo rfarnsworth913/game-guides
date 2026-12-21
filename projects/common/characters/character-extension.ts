@@ -1,4 +1,4 @@
-import type { CharacterProgressionProfile, ProgressionTrackDefinition } from '@lib/types/character-progress.type';
+import type { ProgressionTrackDefinition } from '@lib/types/progression-control.type';
 import type { CharacterResource, WorkspaceCharacterDefinition } from '@lib/types/workspace.type';
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -26,9 +26,9 @@ export function validCharacterResources(value: unknown): value is CharacterResou
         optional(item['isOfficial'], value => typeof value === 'boolean') && optional(item['sortOrder'], number)) && unique(value as CharacterResource[]);
 }
 export function validCharacterAbilities(value: unknown): value is NonNullable<WorkspaceCharacterDefinition['abilities']> {
-    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'name', 'category', 'description', 'icon', 'sourceUrl', 'progressionTrackId', 'unlockRequirements']) &&
+    return Array.isArray(value) && value.length <= 100 && value.every(item => record(item) && only(item, ['id', 'name', 'category', 'description', 'icon', 'sourceUrl', 'unlockRequirements']) &&
         key(item['id']) && label(item['name']) && label(item['category']) && optional(item['description'], text) && optional(item['sourceUrl'], url) &&
-        optional(item['icon'], value => url(value) || (text(value, 2000) && /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value))) && optional(item['progressionTrackId'], key) &&
+        optional(item['icon'], value => url(value) || (text(value, 2000) && /^\/?(?:assets|icons|images)\/[\w/.,% -]+$/.test(value))) &&
         optional(item['unlockRequirements'], strings)) && unique(value as NonNullable<WorkspaceCharacterDefinition['abilities']>);
 }
 export const trackMinimum = (track: ProgressionTrackDefinition) => track.type === 'unlock' ? 0 : track.minValue ?? track.levels?.[0] ?? 0;
@@ -67,14 +67,10 @@ export function validProgressionGraph(tracks: ProgressionTrackDefinition[]): boo
     };
     return tracks.every(visit);
 }
-export function validProgressionProfiles(value: unknown): value is CharacterProgressionProfile[] {
-    return Array.isArray(value) && value.length <= 50 && value.every(profile => record(profile) && only(profile, ['id', 'gameId', 'tracks']) && key(profile['id']) &&
-        typeof profile['gameId'] === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(profile['gameId']) && validProgressionTracks(profile['tracks']) && validProgressionGraph(profile['tracks'])) && unique(value as CharacterProgressionProfile[]);
-}
 export function validCharacterExtension(value: Record<string, unknown>): boolean {
     return optional(value['headshot'], value => text(value, 2000) && !!characterHeadshotUrl(value)) &&
         optional(value['banner'], value => text(value, 2000) && !!characterHeadshotUrl(value)) && optional(value['alternateNames'], strings) &&
-        optional(value['schemaVersion'], value => value === 2) && optional(value['progressionProfileId'], key) &&
+        optional(value['schemaVersion'], value => value === 2) &&
         optional(value['playable'], value => typeof value === 'boolean') &&
-        optional(value['resources'], validCharacterResources) && optional(value['abilities'], validCharacterAbilities) && optional(value['progressionOverrides'], validProgressionTracks);
+        optional(value['resources'], validCharacterResources) && optional(value['abilities'], validCharacterAbilities);
 }

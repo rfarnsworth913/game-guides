@@ -55,10 +55,8 @@ const state: PlayerState = {
     quantity: 0,
     target: 0,
     characterCollection: {
-        ...emptyCharacterCollection(),
-        level: 50,
-        gear: { weapon: ['Excalibur'], accessories: ['Ring of Power', 'Amulet of Wisdom'] },
-        progression: { ascension: 3 },
+        ...emptyCharacterCollection('vesna'),
+        current: {level: 50, experience: 0, skillLevels: [], equipment: { weapon: ['Excalibur'], accessories: ['Ring of Power', 'Amulet of Wisdom'] }, enhancementRankId: 3},
     },
 };
 
@@ -93,8 +91,8 @@ await test('development goals and personal data validate independently from shar
         ...emptyCharacterDefinition(),
         skills: [{ id: 'strike', name: 'Strike', description: '', maxLevel: 10 }],
     };
-    const current = { ...emptyCharacterCollection(), level: 50, skillLevels: { strike: 4 } };
-    const target = { level: 90, gear: {}, progression: {}, skillLevels: { strike: 8 } };
+    const current = { ...emptyCharacterCollection('vesna'), current: {level: 50, experience: 0, skillLevels: [{skillId:"strike",level:4}]} };
+    const target = { level: 90, skillLevels: [{skillId:'strike',level:8}] };
     const plan = {
         ...current,
         target,
@@ -103,12 +101,12 @@ await test('development goals and personal data validate independently from shar
     assert.equal(validCharacterCollection(plan), true);
     assert.equal(characterCollectionFits(plan, rules, definition), true);
     assert.equal(
-        characterCollectionFits({ ...plan, target: { ...target, level: 49 } }, rules, definition),
+        characterCollectionFits({ ...plan, target: { ...target, level: 1001 } }, rules, definition),
         false,
     );
     assert.equal(
         characterCollectionFits(
-            { ...plan, target: { ...target, skillLevels: { strike: 3 } } },
+            { ...plan, target: { ...target, skillLevels: [{skillId:'strike',level:11}] } },
             rules,
             definition,
         ),
@@ -131,7 +129,7 @@ await test('development goals and personal data validate independently from shar
     );
     assert.equal(
         characterCollectionFits(
-            { ...plan, target: { ...target, progression: { ascension: 7 } } },
+            { ...plan, target: { ...target, enhancementRankId: 7 } },
             rules,
             definition,
         ),
@@ -176,23 +174,21 @@ await test('ascension caps and individual skill maxima are enforced at boundarie
         false,
     );
     const build = {
-        ...emptyCharacterCollection(),
-        level: 40,
-        ascensionRank: 1,
-        skillLevels: { strike: 4 },
+        ...emptyCharacterCollection('vesna'),
+        current: {level: 40, experience: 0, ascensionRankId: "rank-1", skillLevels: [{skillId:'strike',level:4}]},
     };
     assert.equal(validCharacterCollection(build), true);
     assert.equal(characterCollectionFits(build, gated, definition), true);
-    assert.equal(characterCollectionFits({ ...build, level: 41 }, gated, definition), false);
-    assert.equal(characterCollectionFits({ ...build, ascensionRank: 0 }, gated, definition), false);
-    assert.equal(characterCollectionFits({ ...build, ascensionRank: 3 }, gated, definition), false);
+    assert.equal(characterCollectionFits({ ...build, current: { ...build.current, level: 41 } }, gated, definition), false);
+    assert.equal(characterCollectionFits({ ...build, current: { ...build.current, ascensionRankId: 'rank-0' } }, gated, definition), false);
+    assert.equal(characterCollectionFits({ ...build, current: { ...build.current, ascensionRankId: 'rank-3' } }, gated, definition), false);
     assert.equal(
-        characterCollectionFits({ ...build, skillLevels: { strike: 5 } }, gated, definition),
+        characterCollectionFits({ ...build, current: { ...build.current, skillLevels: [{skillId:'strike',level:5}] } }, gated, definition),
         false,
     );
     assert.equal(
         characterCollectionFits(
-            { ...build, ascensionRank: 2, skillLevels: { strike: 8 } },
+            { ...build, current: { ...build.current, ascensionRankId: 'rank-2', skillLevels: [{skillId:'strike',level:8}] } },
             gated,
             definition,
         ),
@@ -200,22 +196,22 @@ await test('ascension caps and individual skill maxima are enforced at boundarie
     );
     assert.equal(
         characterCollectionFits(
-            { ...build, ascensionRank: 2, skillLevels: { strike: 9 } },
+            { ...build, current: { ...build.current, ascensionRankId: 'rank-2', skillLevels: [{skillId:'strike',level:9}] } },
             gated,
             definition,
         ),
         false,
     );
     assert.equal(
-        characterCollectionFits({ ...build, skillLevels: { passive: 2 } }, gated, definition),
+        characterCollectionFits({ ...build, current: { ...build.current, skillLevels: [{skillId:'passive',level:2}] } }, gated, definition),
         false,
     );
     assert.equal(
-        characterCollectionFits({ ...build, skillLevels: { unknown: 1 } }, gated, definition),
+        characterCollectionFits({ ...build, current: { ...build.current, skillLevels: [{skillId:'unknown',level:1}] } }, gated, definition),
         false,
     );
     assert.equal(validCharacterCollection({ ...build, skillLevels: { strike: 1.5 } }), false);
-    assert.equal(characterCollectionFits(emptyCharacterCollection(), gated, definition), true);
+    assert.equal(characterCollectionFits(emptyCharacterCollection('vesna'), gated, definition), true);
 });
 
 await test('character definitions exclude personal builds and validate nested data and safe guide links', () => {
@@ -415,7 +411,7 @@ await test('character API isolates collections, checks shared rules, and keeps c
         400,
     );
     assert.equal(
-        (await patch({ ...state.characterCollection, progression: { ascension: 7 } }, 'bob'))
+        (await patch({ ...state.characterCollection, enhancementRankId: 7 }, 'bob'))
             .status,
         400,
     );
@@ -434,7 +430,7 @@ await test('character API isolates collections, checks shared rules, and keeps c
         403,
     );
     assert.equal(
-        (await patch({ ...emptyCharacterCollection(), owned: false }, 'alice', 1)).status,
+        (await patch({ ...emptyCharacterCollection('vesna'), owned: false }, 'alice', 1)).status,
         200,
     );
     snapshot.characterRules = {
@@ -454,13 +450,13 @@ await test('character API isolates collections, checks shared rules, and keeps c
         },
     ];
     assert.equal(
-        (await patch({ ...state.characterCollection, ascensionRank: 0 }, 'bob')).status,
+        (await patch({ ...state.characterCollection, ascensionRankId: 'rank-0' }, 'bob')).status,
         400,
     );
     assert.equal(
         (
             await patch(
-                { ...state.characterCollection, ascensionRank: 1, skillLevels: { strike: 5 } },
+                { ...state.characterCollection, ascensionRankId: 'rank-1', skillLevels: [{skillId:'strike',level:5}] },
                 'bob',
             )
         ).status,
@@ -468,19 +464,17 @@ await test('character API isolates collections, checks shared rules, and keeps c
     );
     const enhanced = {
         ...state.characterCollection,
-        ascensionRank: 1,
-        skillLevels: { strike: 4 },
+        current: {...state.characterCollection!.current, ascensionRankId:'rank-1',skillLevels:[{skillId:'strike',level:4}]},
         target: {
             level: 90,
-            ascensionRank: 1,
-            skillLevels: { strike: 4 },
-            gear: {},
-            progression: { ascension: 6 },
+            ascensionRankId: 'rank-1',
+            skillLevels: [{skillId:'strike',level:4}],
+            enhancementRankId: 6,
         },
         notes: 'Private development goal',
     };
     assert.equal(
-        (await patch({ ...enhanced, target: { ...enhanced.target, level: 49 } }, 'bob')).status,
+        (await patch({ ...enhanced, target: { ...enhanced.target, level: 1001 } }, 'bob')).status,
         400,
     );
     assert.equal(

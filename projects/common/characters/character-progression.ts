@@ -1,8 +1,7 @@
-import type { ProgressionTrackDefinition, TrackState } from '@lib/types/character-progress.type';
-import type { WorkspaceCharacterCollection as CharacterCollection, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterProgression as CharacterProgression, WorkspaceCharacterRules as CharacterRules } from '@lib/types/workspace.type';
-import { trackAllows, trackMaximum, trackMinimum, validProgressionGraph } from '@common/characters/character-extension';
+import type { ProgressionTrackDefinition, ControlValues } from '@lib/types/progression-control.type';
+import { trackAllows, trackMinimum } from '@common/characters/character-extension';
 
-export function characterTrackValue(state: TrackState, track: ProgressionTrackDefinition): number {
+export function characterTrackValue(state: ControlValues, track: ProgressionTrackDefinition): number {
     const binding = track.storage ?? (track.type === 'level' ? { field: 'level' as const } : track.type === 'ascension' ? { field: 'ascensionRank' as const } : null);
     if (binding) {
         if (binding.field === 'level') {return state.level;}
@@ -13,56 +12,33 @@ export function characterTrackValue(state: TrackState, track: ProgressionTrackDe
 }
 const bound = (track: ProgressionTrackDefinition) => !!track.storage || track.type === 'level' || track.type === 'ascension';
 
-export function characterProfileTracks(rules: CharacterRules, definition?: CharacterDefinition): ProgressionTrackDefinition[] {
-    const profile = rules.progressionProfiles?.find(profile => profile.id === (definition?.progressionProfileId ?? rules.defaultProgressionProfileId));
-    return (profile?.tracks ?? []).map(track => definition?.progressionOverrides?.find(override => override.id === track.id) ?? track).slice().sort((a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id));
-}
-export function characterExtensionFits(definition: CharacterDefinition, rules: CharacterRules): boolean {
-    const profile = rules.progressionProfiles?.find(profile => profile.id === (definition.progressionProfileId ?? rules.defaultProgressionProfileId));
-    if (definition.progressionProfileId && !profile) {return false;}
-    if (definition.progressionOverrides?.some(track => !profile?.tracks.some(base => base.id === track.id))) {return false;}
-    const tracks = characterProfileTracks(rules, definition);
-    if (!validProgressionGraph(tracks)) {return false;}
-    if (definition.abilities?.some(ability => ability.progressionTrackId && !tracks.some(track => track.id === ability.progressionTrackId))) {return false;}
-    if (tracks.some(track => track.abilityId && !definition.abilities?.some(ability => ability.id === track.abilityId))) {return false;}
-    return true;
-}
-export type CharacterProgressIssue = { trackId: string; state: 'current' | 'target'; message: string };
+
+
+export type EquipmentProgressIssue = { trackId: string; state: 'current' | 'target'; message: string };
 /** Invested numeric values and independent unlock nodes share dependency checking. */
-export function characterProgressIssues(collection: CharacterCollection, rules: CharacterRules, definition?: CharacterDefinition, previous?: CharacterCollection): CharacterProgressIssue[] {
-    const tracks = characterProfileTracks(rules, definition), byId = new Map(tracks.map(track => [track.id, track]));
-    const issues: CharacterProgressIssue[] = [];
-    const amount = (state: CharacterProgression, id: string): number => {
+export function equipmentProgressIssues(collection: ControlValues & {target?: ControlValues}, tracks: ProgressionTrackDefinition[]): EquipmentProgressIssue[] {
+    const byId = new Map(tracks.map(track => [track.id, track]));
+    const issues: EquipmentProgressIssue[] = [];
+    const amount = (state: ControlValues, id: string): number => {
         const track = byId.get(id);
         return track ? characterTrackValue(state, track) : state.trackValues?.[id] ?? Number(state.nodeStates?.[id]?.unlocked ?? false);
     };
-    const changed = (state: CharacterProgression, old: CharacterProgression | undefined, id: string) => !old || amount(state, id) !== amount(old, id) || state.trackValues?.[id] !== old.trackValues?.[id] || state.nodeStates?.[id]?.unlocked !== old.nodeStates?.[id]?.unlocked;
-    const check = (state: CharacterProgression, kind: 'current' | 'target', old?: CharacterProgression) => {
+    const check = (state: ControlValues, kind: 'current' | 'target') => {
         for (const id of new Set([...Object.keys(state.trackValues ?? {}), ...Object.keys(state.nodeStates ?? {}), ...tracks.filter(bound).map(track => track.id)])) {
             const track = byId.get(id), value = amount(state, id);
             const fail = (message: string) => {
-                // Profile edits cannot silently erase history or prevent saving unrelated personal notes.
-                // A changed dependency must still revalidate every dependent track.
-                if (changed(state, old, id) || (kind === 'target' && previous && amount(collection, id) !== amount(previous, id)) || (track?.dependencies ?? []).some(dependency => amount(state, dependency.trackId) !== (old ? amount(old, dependency.trackId) : 0))) {issues.push({ trackId: id, state: kind, message });}
+                issues.push({ trackId: id, state: kind, message });
             };
-            if (!track) {fail('This track is not in the character progression profile.'); continue;}
+            if (!track) {fail('This track is not in the equipment configuration.'); continue;}
             if ((bound(track) && state.trackValues?.[id] !== globalThis.undefined) || (track.type === 'unlock' && state.trackValues?.[id] !== globalThis.undefined) || (track.type !== 'unlock' && state.nodeStates?.[id] !== globalThis.undefined) || !trackAllows(track, value)) {fail('Value or node type is outside the configured progression rules.'); continue;}
             if (value > trackMinimum(track) && (track.dependencies ?? []).some(dependency => amount(state, dependency.trackId) < dependency.requiredValue)) {fail('Progression prerequisites have not been met.');}
             if (kind === 'target' && value < amount(collection, id)) {fail('A target cannot be below current invested progression.');}
         }
     };
-    check(collection, 'current', previous);
+    check(collection, 'current');
     if (collection.target) {
         const target = { ...collection.target, trackValues: { ...collection.trackValues, ...collection.target.trackValues }, nodeStates: { ...collection.nodeStates, ...collection.target.nodeStates } };
-        const old = previous?.target ? { ...previous.target, trackValues: { ...previous.trackValues, ...previous.target.trackValues }, nodeStates: { ...previous.nodeStates, ...previous.target.nodeStates } } : previous;
-        check(target, 'target', old);
+        check(target, 'target');
     }
     return issues;
-}
-export function characterTrackProgress(collection: CharacterCollection, rules: CharacterRules, definition?: CharacterDefinition) {
-    return characterProfileTracks(rules, definition).map(track => {
-        const current = characterTrackValue(collection, track);
-        const target = collection.target ? characterTrackValue({ ...collection, ...collection.target, trackValues: { ...collection.trackValues, ...collection.target.trackValues }, nodeStates: { ...collection.nodeStates, ...collection.target.nodeStates } }, track) : current;
-        return { track, current, target, maximum: trackMaximum(track), remaining: Math.max(0, target - current), reached: current >= target };
-    });
 }

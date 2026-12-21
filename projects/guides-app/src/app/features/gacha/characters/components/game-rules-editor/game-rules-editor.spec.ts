@@ -91,7 +91,7 @@ describe('Character game rules editor', () => {
     it('opens General in the shared Story Guide shell and retains draft edits across tabs', async () => {
         const {fixture, editor, root} = await setup();
         expect(root.querySelector('.story-guide-dialog.patch-modal .section-editor-workspace')).not.toBeNull();
-        expect(root.querySelectorAll('.section-editor-sidebar button').length).toBe(6);
+        expect(root.querySelectorAll('.section-editor-sidebar button').length).toBe(4);
         expect(editor.tab).toBe('General');
         editor.draft().description = 'Shared rules';
         editor.select('Classifications');
@@ -110,23 +110,21 @@ describe('Character game rules editor', () => {
         editor.submit(); editor.close(); expect(save).not.toHaveBeenCalled();
     });
     it('rejects narrowing existing progression before emitting a save', async () => {
-        const {editor} = await setup({...rules, progressionProfiles: [{id: 'standard', gameId: 'genshin', tracks: [{id: 'level', label: 'Level', type: 'level', minValue: 1, maxValue: 100, displayOrder: 0}]}]});
+        const {editor} = await setup({...rules,levelCap:100});
         const save = vi.fn(); editor.save.subscribe(save);
-        editor.draft().progressionProfiles![0].tracks[0].maxValue = 50;
+        editor.draft().levelCap = 50;
         editor.submit(); expect(editor.validation.join(' ')).toContain('migration'); expect(save).not.toHaveBeenCalled();
     });
-    it('saves valid node tracks', async () => {
+    it('saves the enhancement rank', async () => {
         const {editor, fixture, root} = await setup();
         const save = vi.fn(); editor.save.subscribe(save);
-        editor.addProfile(); const profile = editor.draft().progressionProfiles![0];
-        editor.addTrack(profile); profile.tracks[0].label = 'Passive'; editor.setType(profile.tracks[0], 'unlock');
-        expect(profile.tracks[0].maxValue).toBeUndefined();
+        editor.addEnhancement();editor.draft().progressionTracks[0].label='Potential';
         editor.submit(); expect(save).toHaveBeenCalledOnce();
         fixture.componentRef.setInput('error', 'Save failed'); fixture.detectChanges();
         expect(root.querySelector('[role="alert"]')?.textContent).toContain('Save failed');
-        expect(profile.tracks[0].label).toBe('Passive');
+        expect(editor.draft().progressionTracks[0].label).toBe('Potential');
     });
-    it('opens legacy fields without registering unnamed form controls', async () => {
+    it('opens progression fields without registering unnamed form controls', async () => {
         const {editor, fixture, root} = await setup({...rules, equipmentSlots: [{id:'weapon', label:'Weapon', limit:1}]});
         editor.select('Progression'); fixture.detectChanges(); await fixture.whenStable();
         expect(root.textContent).toContain('Equipment slots');

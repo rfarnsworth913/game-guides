@@ -4,8 +4,8 @@ import type {
     WorkspaceCharacterRules as CharacterRules
 } from '@lib/types/workspace.type';
 import type { CharacterCardViewModel } from '@guides-app/features/gacha/characters/types/character-display.type';
-import { characterProfileTracks, characterTrackValue, characterTrackProgress } from '@common/characters/character-progression';
-import { trackMaximum, trackMinimum, characterHeadshotUrl } from '@common/characters/character-extension';
+import { hasCharacterGoal } from '@common/farming/farming';
+import { characterHeadshotUrl } from '@common/characters/character-extension';
 import {hasEquipmentGoal} from '@common/characters/character-equipment';
 
 export function characterCard(entry: Entry, rules?: CharacterRules, inventory: Entry[] = [], owned = entry.characterCollection?.owned ?? false): CharacterCardViewModel {
@@ -14,18 +14,12 @@ export function characterCard(entry: Entry, rules?: CharacterRules, inventory: E
     const damageType = definition?.damageType ?? entry.characterInformation?.damageType ?? '';
     const weaponType = definition?.weaponType ?? '';
     const roles = definition?.roles ?? [];
-    const level = rules ? characterProfileTracks(rules, definition).find(track => track.type === 'level' || track.storage?.field === 'level') : null;
-    const maximumLevel = level ? trackMaximum(level) : rules?.levelCap;
-    const currentLevel = collection ? level ? characterTrackValue(collection, level) : collection.level : globalThis.undefined;
-    const targetLevel = collection?.target ? level ? characterTrackValue({ ...collection, ...collection.target, trackValues: { ...collection.trackValues, ...collection.target.trackValues } }, level) : collection.target.level : globalThis.undefined;
-    const minimum = level ? trackMinimum(level) : 1;
+    const maximumLevel = rules?.levelCap;
+    const currentLevel = collection?.current.level;
     const target = collection?.target;
-    const equipmentGoal = hasEquipmentGoal(entry,inventory);
-    const unfinished = equipmentGoal || !!collection && !!target && (target.level > collection.level || (target.ascensionRank ?? 0) > (collection.ascensionRank ?? 0) ||
-        Object.entries(target.skillLevels ?? {}).some(([key, value]) => value > (collection.skillLevels?.[key] ?? 1)) ||
-        Object.entries(target.progression).some(([key, value]) => value > (collection.progression[key] ?? 0)) ||
-        Object.entries(target.gear).some(([key, value]) => JSON.stringify(value) !== JSON.stringify(collection.gear[key] ?? [])) ||
-        (!!rules && characterTrackProgress(collection, rules, definition).some(track => !track.reached)));
+    const targetLevel = target?.level;
+    const minimum = 1;
+    const unfinished = hasEquipmentGoal(entry,inventory) || hasCharacterGoal(collection,rules);
     let progressionPercent: number | undefined;
     if (owned && currentLevel !== globalThis.undefined && targetLevel !== globalThis.undefined && maximumLevel !== globalThis.undefined && targetLevel >= minimum && targetLevel <= maximumLevel) {
         progressionPercent = targetLevel <= minimum ? currentLevel >= targetLevel ? 100 : 0 : Math.max(0, Math.min(100, (currentLevel - minimum) / (targetLevel - minimum) * 100));

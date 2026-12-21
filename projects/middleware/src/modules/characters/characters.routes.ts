@@ -14,12 +14,8 @@ export async function characterRoutes(request: IncomingMessage, response: Server
     const snapshot = await dependencies.repository.read(game);
     if (snapshot.id !== game || (snapshot.overview && !gameSupports(snapshot.overview, 'characters'))) {throw new ApiError(404, 'Character management is unavailable for this game.');}
     if (kind === 'character-progression') {
-        const profiles = snapshot.characterRules?.progressionProfiles ?? [];
-        if (id) {
-            const profile = profiles.find(profile => profile.id === id);
-            if (!profile) {throw new ApiError(404, 'Unknown progression profile.');}
-            respond(response, 200, { revision: snapshot.revision, profile });
-        } else {respond(response, 200, { revision: snapshot.revision, gameId: game, profiles, rules: snapshot.characterRules ?? null });}
+        if (id) {throw new ApiError(404, 'Unknown progression resource.');}
+        respond(response, 200, { revision: snapshot.revision, gameId: game, rules: snapshot.characterRules ?? null });
         return true;
     }
     if (id) {

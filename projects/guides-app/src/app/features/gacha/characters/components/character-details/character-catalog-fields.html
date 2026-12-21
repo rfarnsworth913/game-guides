@@ -1,6 +1,5 @@
 @if (section() !== 'resources') {
 <fieldset><legend>Progression profile</legend>
-    <label>Progression profile<select ggSelect [ngModel]="definition().progressionProfileId ?? ''" (ngModelChange)="setProfile($event)" [ngModelOptions]="standalone"><option value="">Use game default / existing rules</option>@for (profile of rules()?.progressionProfiles ?? []; track profile.id) { <option [value]="profile.id">{{profile.id}}</option> }</select></label>
     <p>Character-specific overrides and existing identifiers are preserved.</p>
 </fieldset>
 }
