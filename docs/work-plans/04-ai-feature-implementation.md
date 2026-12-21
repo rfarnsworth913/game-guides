@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-21 (America/New_York), checkout dev @ 1e309c11ea7f11447466a6a1d69786782d5949e2. **0/60 complete**; 40 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 074a5c751c84bf8e22e3cefc7c44174db84308a3. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 0/10 | [534 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 0/10 | [535 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
 | 03 - Weapons and equipment tracking: domain/API only | 0/10 | [24 paths](#files-ai-eqp) |
 | 04 - Character management completion | 0/10 | [56 paths](#files-ai-chr) |
@@ -34,7 +34,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (534)</summary>
+<details><summary>Individual files for AI-LEG (535)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
@@ -335,6 +335,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) — Planned edit / compatibility check.

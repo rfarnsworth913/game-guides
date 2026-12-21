@@ -36,7 +36,7 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Character unification](#character-unification) | 1 | 37 | 38 |
 | [Character file reviews](#character-unification-files) | 0 | 194 | 194 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 673 | 686 |
+| [Source and configuration files](#file-reviews) | 13 | 675 | 688 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -106,7 +106,7 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OTH · auth](#feature-b9d5a0639fd2254fe432) | 0/1 · 0% |
 | [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/55 · 4% |
 | [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/9 · 0% |
-| [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/24 · 0% |
+| [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/25 · 0% |
 | [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/11 · 0% |
 | [AR-OTH · errors](#feature-627702d1f1a879c320a8) | 0/5 · 0% |
 | [AR-OTH · farming](#feature-3574b5f465a4ba5d1f4b) | 0/11 · 0% |
@@ -129,13 +129,15 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OPS · docs](#feature-9b556399c04e61ff6b71) | 0/2 · 0% |
 | [AR-OPS · guides-app](#feature-07df42aa357f34bcbb5c) | 0/26 · 0% |
 | [AR-OPS · lib](#feature-e97e92e6d975159b6bf1) | 0/2 · 0% |
-| [AR-OPS · Root](#feature-365412353bb607c3c4bb) | 0/11 · 0% |
+| [AR-OPS · Root](#feature-365412353bb607c3c4bb) | 0/12 · 0% |
 | [AR-OPS · tooling](#feature-d69aa87558fcc2bc52d9) | 0/14 · 0% |
 
 ### File changes
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-21 · Added · projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css
+- 2026-12-21 · Added · CHANGELOG.md
 - 2026-12-21 · Added · projects/lib/types/progression-control.type.ts
 - 2026-12-21 · Added · projects/guides-app/public/source-icons/neoseeker.svg
 - 2026-12-21 · Added · projects/guides-app/public/source-icons/fextralife.svg
@@ -166,9 +168,9 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 4818 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 5043 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 1820 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 2249 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
 - [ ] asset-or-sidecar · 1430 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
@@ -1005,12 +1007,13 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/global/dashboard/components · 0/13 · 0%</summary>
+<summary>projects/guides-app/src/app/features/global/dashboard/components · 0/14 · 0%</summary>
 
 - [ ] [dashboard-artwork.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:161c605a8bdef517805a:0 -->
 - [ ] [dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:00521f7ef973ff8aa625:0 -->
 - [ ] [dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:10daae8d9008f4e3da02:0 -->
 - [ ] [dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6ae372dc5c92e838e8c9:0 -->
+- [ ] [dashboard-section.css](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f2534e10271f614bebcb:0 -->
 - [ ] [dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:318d7f8f6fbb4acacf0f:0 -->
 - [ ] [dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a146d71bdef963345ed0:0 -->
 - [ ] [dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:acb7f4f88f3229ad52d1:0 -->
@@ -1850,13 +1853,14 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>. · 0/11 · 0%</summary>
+<summary>. · 0/12 · 0%</summary>
 
 - [ ] [.dockerignore](../../.dockerignore) · [AR-OPS-002](#task-ar-ops-002) <!-- review:d0d2f225970fe2f30bfb:0 -->
 - [ ] [.editorconfig](../../.editorconfig) · [AR-OPS-002](#task-ar-ops-002) <!-- review:222cc2be7c396d7d3177:0 -->
 - [ ] [.gitignore](../../.gitignore) · [AR-OPS-002](#task-ar-ops-002) <!-- review:dfaa9a79675e5b61b488:0 -->
 - [ ] [.node-version](../../.node-version) · [AR-OPS-002](#task-ar-ops-002) <!-- review:e238271f4c6a9a50f9fd:0 -->
 - [ ] [angular.json](../../angular.json) · [AR-OPS-002](#task-ar-ops-002) <!-- review:94a50855c55deb4559ca:0 -->
+- [ ] [CHANGELOG.md](../../CHANGELOG.md) · [AR-OPS-009](#task-ar-ops-009) <!-- review:1e3826652d9618877a5d:0 -->
 - [ ] [CHANGLOG.md](../../CHANGLOG.md) · [AR-OPS-003](#task-ar-ops-003) <!-- review:c4e2622a3d2be7ca086f:0 -->
 - [ ] [eslint.config.js](../../eslint.config.js) · [AR-OPS-002](#task-ar-ops-002) <!-- review:7be022d2d4bf4e40bb0c:0 -->
 - [ ] [package-lock.json](../../package-lock.json) · [AR-OPS-002](#task-ar-ops-002) <!-- review:9800197f9a9a92c0cdbc:0 -->
@@ -1911,6 +1915,7 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 
 ### Delivered
 
+- Reconciled the PR #15 release snapshot with dev. Fixed lint errors and updated browser coverage for automatic character goal completion. Verified 1,169 tests, both browser suites and the production build.
 - Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.
 - Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.
 - Weekly parser runs now report unexpected redirects, failed sources, repeated empty listings and stale versions in Content Review.

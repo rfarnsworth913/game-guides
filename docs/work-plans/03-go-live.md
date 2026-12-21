@@ -2,7 +2,7 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-12-21 (America/New_York), checkout dev @ 1e309c11ea7f11447466a6a1d69786782d5949e2. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 074a5c751c84bf8e22e3cefc7c44174db84308a3. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -445,7 +445,7 @@ _Add evidence or decisions here._
 - [.github/workflows/ci.yml](../../.github/workflows/ci.yml) — Planned edit / compatibility check.
 - [.github/workflows/dependency-audit.yml](../../.github/workflows/dependency-audit.yml) — Planned edit / compatibility check.
 - [.github/workflows/release.yml](../../.github/workflows/release.yml) — Proposed new file (not created yet).
-- [CHANGELOG.md](../../CHANGELOG.md) — Proposed new file (not created yet).
+- [CHANGELOG.md](../../CHANGELOG.md) — Planned edit.
 - [docs/operations/release-manifest.schema.json](../../docs/operations/release-manifest.schema.json) — Proposed new file (not created yet).
 - [docs/operations/release-policy.md](../../docs/operations/release-policy.md) — Proposed new file (not created yet).
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.

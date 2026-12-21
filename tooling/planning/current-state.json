@@ -1,6 +1,7 @@
 {
   "reviewedAt": "2026-12-21",
   "completed": [
+    "Reconciled the PR #15 release snapshot with dev. Fixed lint errors and updated browser coverage for automatic character goal completion. Verified 1,169 tests, both browser suites and the production build.",
     "Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.",
     "Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.",
     "Weekly parser runs now report unexpected redirects, failed sources, repeated empty listings and stale versions in Content Review.",

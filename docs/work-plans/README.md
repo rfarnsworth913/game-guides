@@ -10,7 +10,7 @@ Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Pr
 - Master tasks: **330**.
 - Completed tasks: **0**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **8998 files**, excluding node_modules.
+- Repository coverage: **9654 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here

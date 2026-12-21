@@ -683,8 +683,8 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventType | enum | exported | 121 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
-| ☐ | EventRecurrence | enum | exported | 127 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
+| ☐ | EventType | enum | exported | 122 | [1](../../projects/lib/enums/event-types.enum.ts#L1) |
+| ☐ | EventRecurrence | enum | exported | 133 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
 | ☐ | EventAvailability | enum | exported | 95 | [21](../../projects/lib/enums/event-types.enum.ts#L21) |
 
 <!-- type-file:projects/lib/enums/games.enum.ts -->
@@ -718,7 +718,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | AchievementCategory | type | exported | 21 | [3](../../projects/lib/types/achievements.type.ts#L3) |
+| ☑ | AchievementCategory | type | exported | 22 | [3](../../projects/lib/types/achievements.type.ts#L3) |
 | ☑ | Achievement | type | exported | 10 | [16](../../projects/lib/types/achievements.type.ts#L16) |
 | ☑ | AchievementReward | type | exported | 5 | [32](../../projects/lib/types/achievements.type.ts#L32) |
 

@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-21 (America/New_York), checkout dev @ 1e309c11ea7f11447466a6a1d69786782d5949e2. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-21 (America/New_York), checkout dev @ 074a5c751c84bf8e22e3cefc7c44174db84308a3. **0/110 complete**; 90 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -29,10 +29,10 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 07 - Games Management | 0/10 | [29 paths](#files-ar-gam) |
 | 08 - Story Guides: contracts and progression | 0/10 | [26 paths](#files-ar-st1) |
 | 09 - Story Guides: templates and editors | 0/10 | [91 paths](#files-ar-st2) |
-| 10 - Remaining runtime and UI | 0/10 | [432 paths](#files-ar-oth) |
-| 11 - Remaining files, tooling and operations | 0/10 | [176 paths](#files-ar-ops) |
+| 10 - Remaining runtime and UI | 0/10 | [433 paths](#files-ar-oth) |
+| 11 - Remaining files, tooling and operations | 0/10 | [177 paths](#files-ar-ops) |
 
-Repository coverage: **8998 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **9654 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -1801,7 +1801,7 @@ _Add evidence or decisions here._
 ### 10 - Remaining runtime and UI
 
 <a id="files-ar-oth"></a>
-<details><summary>Individual files for AR-OTH (432)</summary>
+<details><summary>Individual files for AR-OTH (433)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -2045,6 +2045,7 @@ _Add evidence or decisions here._
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) — Planned edit / compatibility check.
 - [projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) — Planned edit / compatibility check.
@@ -2353,7 +2354,7 @@ _Add evidence or decisions here._
 ### 11 - Remaining files, tooling and operations
 
 <a id="files-ar-ops"></a>
-<details><summary>Individual files for AR-OPS (176)</summary>
+<details><summary>Individual files for AR-OPS (177)</summary>
 
 - [.env.example](../../.env.example) — Review contract only.
 - [.github/dependabot.yml](../../.github/dependabot.yml) — Planned edit / compatibility check.
@@ -2499,6 +2500,7 @@ _Add evidence or decisions here._
 - [.vscode/launch.json](../../.vscode/launch.json) — Review with AR-OPS-002.
 - [.vscode/mcp.json](../../.vscode/mcp.json) — Review with AR-OPS-002.
 - [.vscode/tasks.json](../../.vscode/tasks.json) — Review with AR-OPS-002.
+- [CHANGELOG.md](../../CHANGELOG.md) — Review with AR-OPS-009.
 - [CHANGLOG.md](../../CHANGLOG.md) — Review with AR-OPS-003.
 - [eslint.config.js](../../eslint.config.js) — Review with AR-OPS-002.
 - [package-lock.json](../../package-lock.json) — Review with AR-OPS-002.
