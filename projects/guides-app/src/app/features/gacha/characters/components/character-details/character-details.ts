@@ -142,8 +142,8 @@ export class CharacterDetails implements OnInit {
         if (this.definition().playable === false) {return [];}
         return [...(this.levelTracks().length ? [{id:'level',label:this.levelTracks().some(track => track.type === 'level') ? 'Level & Promotion' : 'Progression'}] : []), ...(this.skillTracks().length ? [{id:'skills',label:'Skills'}] : []), ...(this.slots(true).length ? [{id:'weapon',label:this.slots(true).length === 1 ? this.slots(true)[0]!.label : 'Weapon'}] : []), ...(this.slots(false).length ? [{id:'equipment',label:'Equipment'}] : [])];
     }
-    current() {return controlValues(this.build,this.rules() ?? undefined);}
-    target() {return controlValues(this.build,this.rules() ?? undefined,true);}
+    current() {return controlValues(this.build,this.rules() ?? globalThis.undefined);}
+    target() {return controlValues(this.build,this.rules() ?? globalThis.undefined,true);}
     changeTrack(track:ProgressionTrackDefinition, change:{target:boolean;value:number}):void {
         if (this.busy()) {return;}
         const state = change.target ? (this.build.target ??= {}) : this.build.current;

@@ -132,7 +132,7 @@ export class PatchOverviewTemplate {
     rowContext(row: StoryTableRow): StoryContext { row.context ??= {}; return row.context; }
     readonly patchHelp = signal('');
     groupReference(group: StoryGroup): string {
-        const title = group.trackHeaderCompletion ? group.headerTask : this.isQuestGroup(group) ? group.mainQuest : undefined;
+        const title = group.trackHeaderCompletion ? group.headerTask : this.isQuestGroup(group) ? group.mainQuest : globalThis.undefined;
         return title?.contentUrl || group.contentUrl || '';
     }
     setGroupReference(group: StoryGroup, url: string): void {

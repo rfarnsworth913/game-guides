@@ -11,7 +11,7 @@ export function rankIndex(id?: string, rules?: Rules): number {
 /** Resolve omitted targets for numeric inputs only. Never persist the projection. */
 export function controlValues(build: CharacterProgress, rules?: Rules, target = false): ControlValues {
     const current = build.current;
-    const goal = target ? build.target : undefined;
+    const goal = target ? build.target : globalThis.undefined;
     const enhancement = rules?.progressionTracks[0];
     return {
         level: goal?.level ?? current.level,

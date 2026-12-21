@@ -21,7 +21,7 @@ export function evaluateHealth(report: GameReport, now: Date, previous: Health):
     for (const source of report.sources) {
         const id = 'health-' + createHash('sha256').update(JSON.stringify([report.game, source.id, source.url])).digest('hex').slice(0, 24);
         next.issues = next.issues.filter(row => row.id !== id);
-        delete next.emptySince[id];
+        Reflect.deleteProperty(next.emptySince, id);
         let detail = '';
         if (source.status === 'failed') {
             detail = source.error?.match(/^Unexpected redirect to [a-z0-9.-]+$/i)?.[0] ?? 'Source could not be read or parsed. Check the weekly parser report.';

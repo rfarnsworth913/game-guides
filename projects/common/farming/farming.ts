@@ -34,7 +34,7 @@ export function characterCosts(
     const costs = new Map<string, number>(),
         issues: string[] = [];
     if (!collection?.target) {return { costs, issues: ['No development goal set.'] };}
-    const current = controlValues(collection), target = controlValues(collection, undefined, true);
+    const current = controlValues(collection), target = controlValues(collection, globalThis.undefined, true);
     const recipes = new Map(
         (definition?.recipes ?? []).map((recipe) => [
             `${recipe.kind}:${recipe.key ?? ''}:${recipe.from}`,

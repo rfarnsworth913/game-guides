@@ -89,7 +89,7 @@ export function gameEventReview(game: string, name: string): EventReview | undef
     if (game === 'wuwa' && title === 'glamour couture') {return {subType: 'Costume Trial', clearAfterExpiry: true};}
     if (game === 'gf2') {return gf2Reviews.get(title);}
     if (game === 'genshin') {return genshinReviews.get(genshinEventTitle(title).toLowerCase());}
-    return undefined;
+    return globalThis.undefined;
 }
 
 /** Explicit editor-approved naming rules; unrelated titles and games retain their classification. */

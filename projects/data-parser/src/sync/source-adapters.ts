@@ -80,7 +80,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
             const missing = new Set<string>();
             events = extractEvents(page, source.id, now, "EN", profile.id, url => {
                 missing.add(url);
-                return undefined;
+                return globalThis.undefined;
             });
             const periods = new Map<string, [string, string | null]>();
             for (const url of missing) {

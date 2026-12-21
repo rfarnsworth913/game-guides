@@ -58,7 +58,7 @@ function indexRows(page: SourcePage, index: Index, category?: string): number {
 function match(event: Event, index: Index): Event {
     if (event.source !== 'parser' || !wuwaNeedsSubtype(event.classification.subType)) { return event; }
     const labels = index.get(article(event.url));
-    const subType = wuwaSubtype(event.name) ?? (labels?.size === 1 ? [...labels][0] : undefined);
+    const subType = wuwaSubtype(event.name) ?? (labels?.size === 1 ? [...labels][0] : globalThis.undefined);
     return subType ? { ...event, classification: { ...event.classification, subType } } : event;
 }
 

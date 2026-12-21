@@ -33,7 +33,7 @@ function select(types?: Set<string>): string | undefined {
     const specific = [...types ?? []].filter(type => !/^(In-Game|Indefinite|Permanent)$/i.test(type));
     const primary = specific.filter(type => !/^(Anniversary|Web|Celebration)$/i.test(type));
     if (primary.length === 1) {return primary[0];}
-    return specific.length === 1 ? specific[0] : undefined;
+    return specific.length === 1 ? specific[0] : globalThis.undefined;
 }
 
 /** Read the type on the same row as the banner. Past runs only enrich existing records. */

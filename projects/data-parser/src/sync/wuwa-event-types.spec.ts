@@ -40,7 +40,7 @@ it('uses article URLs, leaves conflicts unresolved and preserves editor classifi
     const read = async (url: string) => ({ ...master, url, tables: [{ heading: 'Events', headers: ['Event'],
         rows: url.endsWith('Login_Events') ? [[cell('Login Gift')], [cell('Edited')], [cell('Both')]] : [[cell('Both')]] }] });
     const result = await enrichWuwaEvents(master, [event('Both')], [login, editor], read);
-    expect(result.events.map(item => item.classification.subType)).toEqual([undefined, 'Login']);
+    expect(result.events.map(item => item.classification.subType)).toEqual([globalThis.undefined, 'Login']);
     expect(result.outcomes.map(item => item.status)).toEqual(['ok', 'ok']);
     const merged = mergeEventDefinitions(result.events, [login], 'wuwa', now);
     expect(merged.find(item => item.id === login.id)?.classification.subType).toBe('Login');
@@ -96,5 +96,5 @@ it('indexes only the dated Pioneer Podcast table', async () => {
             { heading: 'History', headers: ['Name', 'Start', 'End'], rows: [[cell('Episode')]] },
         ],
     }));
-    expect(result.events.map(item => item.classification.subType)).toEqual(['Battle Pass', undefined]);
+    expect(result.events.map(item => item.classification.subType)).toEqual(['Battle Pass', globalThis.undefined]);
 });

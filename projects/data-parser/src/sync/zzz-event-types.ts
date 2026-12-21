@@ -38,7 +38,7 @@ function label(value: string): string {
 
 export function zzzSourceSubtype(value: string): string | undefined {
     const labels = new Set(value.split(/[,;\n]/).map(label).filter(Boolean));
-    return labels.size === 1 ? [...labels][0] : undefined;
+    return labels.size === 1 ? [...labels][0] : globalThis.undefined;
 }
 
 type Index = Map<string, Set<string>>;
@@ -91,7 +91,7 @@ export async function enrichZzzEvents(master: SourcePage, incoming: Event[], sto
         if (event.source !== 'parser') { return event; }
         const key = article(event.url);
         const matches = direct.get(key) ?? history.get(key) ?? specialized.get(key);
-        const subType = zzzSubtype(event.name) ?? (matches?.size === 1 ? [...matches][0] : undefined);
+        const subType = zzzSubtype(event.name) ?? (matches?.size === 1 ? [...matches][0] : globalThis.undefined);
         return subType ? { ...event, classification: { ...event.classification, subType } } : event;
     }
     const events = incoming.map(enrich);

@@ -181,7 +181,7 @@ await test('FGO clears unlinked login events after the final Pacific day', () =>
         'FGO Advent Calendar 2026', 'FGO Thanksgiving Special 2026', 'Christmas 2026 Event'];
     const events = names.map(name => eventFixture(name + ' (US)', {startDate:'2026-12-01',endDate:'2026-12-17'}));
     const merged = mergeEventDefinitions([], events, 'fgo', now);
-    assert.deepEqual(merged.map(e=>e.classification.subType), [...Array(4).fill('Login Event'), 'Narrative Event']);
+    assert.deepEqual(merged.map(e=>e.classification.subType), [...Array<string>(4).fill('Login Event'), 'Narrative Event']);
     assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], new Date('2026-12-18T07:59:59Z')), merged);
     const after = new Date('2026-12-18T08:00:00Z');
     assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [{eventId:merged[0].id}], after), [merged[0],merged[4]]);

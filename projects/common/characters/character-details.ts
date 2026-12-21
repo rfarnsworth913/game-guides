@@ -38,9 +38,9 @@ export function trackGoalPercent(build: CharacterProgress, rules: CharacterRules
     const target = controlValues(build,rules,true);
     const goals = tracks.filter(track => {
         switch (track.type) {
-            case 'level': return goal.level !== undefined;
-            case 'ascension': return goal.ascensionRankId !== undefined;
-            case 'enhancement': return goal.enhancementRankId !== undefined;
+            case 'level': return goal.level !== globalThis.undefined;
+            case 'ascension': return goal.ascensionRankId !== globalThis.undefined;
+            case 'enhancement': return goal.enhancementRankId !== globalThis.undefined;
             case 'skill': return goal.skillLevels?.some(skill => skill.skillId === track.storage?.key);
             default: return false;
         }

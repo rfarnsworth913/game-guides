@@ -370,7 +370,7 @@ await test('individual achievements match by game and article across discovery p
     assert.equal(data.items.length,7);
 });
 
-test('source health updates without refreshing the archived discovery scan', async () => {
+await test('source health updates without refreshing the archived discovery scan', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'health-'));
     try {
         const data = { scannedAt: '', available: false, games: [{ id: 'wuwa', name: 'Wuthering Waves' }], sources: [], items: [] };

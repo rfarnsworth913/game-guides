@@ -63,7 +63,7 @@ function parseAchievementIndex(source: AchievementSource, page: SourcePage): Arr
 function parseAchievementCategory(profile: AchievementSource, source: CategorySource, page: SourcePage): AchievementCategory {
     const tables = page.tables.filter(table => heading(table.heading) === 'achievement list' || table.headers.some(header => /^(?:achievement|name)$/i.test(header.trim())) && !/navigation|other languages/i.test(table.heading));
     // The ZZZ index can lag behind the counts published on individual group pages.
-    const groupCount = profile.gameId === 'zzz' ? page.text.match(/Total\s+Achievements\s+([\d,]+)/i)?.[1] : undefined;
+    const groupCount = profile.gameId === 'zzz' ? page.text.match(/Total\s+Achievements\s+([\d,]+)/i)?.[1] : globalThis.undefined;
     const expected = groupCount ? Number(groupCount.replaceAll(',', '')) : source.count;
     const achievements: Array<Achievement> = [];
     for (const table of tables) {

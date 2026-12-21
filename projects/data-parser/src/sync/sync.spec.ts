@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { GAME_PROFILES } from "./game-profiles";
 import { addCalendarMonths, recurringEvents } from "./recurring-events";
 import { mergeEventDefinitions } from "@common/events/event-import";
-import { EventType } from "@lib/enums/event-types.enum";
+import { EventRecurrence, EventType } from "@lib/enums/event-types.enum";
 import { currentEventOccurrence } from "@common/events/event-occurrence";
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion } from "./extract";
 import { GameSync } from "./game-sync";
@@ -83,9 +83,9 @@ describe("server calendar recurrence", () => {
         const incoming = recurringEvents(profile, at);
         const old = { ...incoming.find(event => event.name === "Boss Fight")!, id: "generic", name: "Weekly Missions" };
         const merged = mergeEventDefinitions([old], incoming, profile.id, at);
-        expect(merged.filter(e => e.schedule.recurrence === "weekly").map(e => e.name))
+        expect(merged.filter(e => e.schedule.recurrence === EventRecurrence.Weekly).map(e => e.name))
             .toEqual(["Boss Fight", "Peak Value Assessment", "Boundary Push", "Phase Clash"]);
-        expect(merged.filter(e => e.schedule.recurrence === "biweekly")).toHaveLength(2);
+        expect(merged.filter(e => e.schedule.recurrence === EventRecurrence.Biweekly)).toHaveLength(2);
         const drills = merged.find(e => e.name === "Expansion Drills")!;
         const peak = merged.find(e => e.name === "Extreme Peak")!;
         expect(drills.schedule.startDate).toBe("2026-12-15");
@@ -99,13 +99,13 @@ describe("server calendar recurrence", () => {
     it("consolidates Endfield dailies once and retains Daily Routine progress IDs", () => {
         const profile = GAME_PROFILES.find(game => game.id === "endfield")!;
         const incoming = recurringEvents(profile, now);
-        const daily = incoming.filter(event => event.schedule.recurrence === "daily");
+        const daily = incoming.filter(event => event.schedule.recurrence === EventRecurrence.Daily);
         expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Missions"]);
         expect(daily[0].classification.subType).toBe("Daily");
         const old = ["Daily Routine", "Stamina Spend", "Stock Redistribution"].map((name, index) =>
             ({ ...daily[0], name, id: "old-" + index }));
         const merged = mergeEventDefinitions(old, incoming, profile.id, now);
-        expect(merged.filter(event => event.schedule.recurrence === "daily")).toEqual([{ ...daily[0], id: "old-0" }]);
+        expect(merged.filter(event => event.schedule.recurrence === EventRecurrence.Daily)).toEqual([{ ...daily[0], id: "old-0" }]);
         expect(mergeEventDefinitions(merged, incoming, profile.id, now)).toEqual(merged);
     });
     it.each([
@@ -115,13 +115,17 @@ describe("server calendar recurrence", () => {
         ["nte", "Daily Quests", "Daily Activities"],
     ])("preserves %s progress when renaming %s", (game, name, current) => {
         const profile = GAME_PROFILES.find(item => item.id === game)!;
-        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === "daily");
+        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === EventRecurrence.Daily);
         expect(incoming[0].name).toBe(current);
-        if (game === "nte") { expect(incoming[0].url).toBe("https://nteguide.com/en/guides/daily-routine/"); }
         const previous = { ...incoming[0], id: "previous", name, url: game === "nte" ? "https://nte.perfectworld.com/en/index.html" : incoming[0].url };
         const merged = mergeEventDefinitions([previous], incoming, game, now);
         expect(merged).toEqual([{ ...incoming[0], id: "previous" }]);
         expect(mergeEventDefinitions(merged, incoming, game, now)).toEqual(merged);
+    });
+    it("uses the NTE daily routine guide", () => {
+        const profile = GAME_PROFILES.find(item => item.id === "nte")!;
+        const daily = recurringEvents(profile, now).find(event => event.schedule.recurrence === EventRecurrence.Daily);
+        expect(daily?.url).toBe("https://nteguide.com/en/guides/daily-routine/");
     });
     it('merges both Endfield Weekly Routine URLs and keeps the dedicated page on subsequent imports', () => {
         const weekly = recurringEvents(GAME_PROFILES[0], now).find(event => event.name === 'Weekly Routine')!;
@@ -387,8 +391,10 @@ describe("weekly synchronization", () => {
         expect(configs.map(item => item.id).sort()).toEqual(GAME_PROFILES.map(profile => profile.name).sort());
         for (const profile of GAME_PROFILES) {
             const config = configs.find(item => item.gameId === profile.id)!;
-            if (profile.recurringOnly) { expect(config.sourceList).toEqual([]); }
-            else { expect(config.sourceList.some(source => source.id === "Version")).toBe(true); }
+            const validSources = profile.recurringOnly
+                ? config.sourceList.length === 0
+                : config.sourceList.some(source => source.id === "Version");
+            expect(validSources).toBe(true);
         }
         expect(GAME_PROFILES).toHaveLength(9);
     });
@@ -454,7 +460,7 @@ describe("weekly synchronization", () => {
         ].join('\n');
         const result = extractNoticeEvents(notice, 'https://nte.perfectworld.com/', now, now);
         expect(result.events.map(e => [e.name, e.classification.subType])).toEqual([
-            ['Open Roads Ahead', 'Mystery Box'], ['Gold Clash', 'Farming'], ['Festival', undefined], ['Circle Gifts Login Event', 'Login'],
+            ['Open Roads Ahead', 'Mystery Box'], ['Gold Clash', 'Farming'], ['Festival', globalThis.undefined], ['Circle Gifts Login Event', 'Login'],
         ]);
         expect(result.events[0].schedule.endDate).toBe('2026-12-23');
     });
@@ -488,7 +494,7 @@ describe('Star Rail source labels', () => {
         ].map(([name, type]) => [cell(name), cell('November 1, 2026 - December 1, 2026'), cell(type)]));
         const result = extractEvents(data, 'Events', now, 'EN', 'hsr');
         expect(result.events.map(event => event.classification.subType)).toEqual([
-            'Login', 'Battle Pass', 'Web', undefined, 'Farming', 'Character Trial', 'Cyclical Extrapolation', 'Divergent Universe',
+            'Login', 'Battle Pass', 'Web', globalThis.undefined, 'Farming', 'Character Trial', 'Cyclical Extrapolation', 'Divergent Universe',
         ]);
         expect(extractEvents(data, 'Events', now, 'EN', 'wuwa').events[0].classification.subType).toBeUndefined();
     });

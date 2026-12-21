@@ -26,15 +26,15 @@ describe('Content section editor workspace', () => {
             fixture.componentRef.setInput('entry', { ...entry, category, storyContent: emptyPatchOverview() });
             fixture.detectChanges();
             const details = root.querySelector('.section-editor-template-details')!;
-            expect(details.querySelectorAll('fieldset > gg-image-selector[embedded]').length, category).toBe(artwork);
-            expect(!!details.querySelector('input[name=releaseDate]'), category).toBe(category === 'patch-overview');
+            expect(details.querySelectorAll('fieldset > gg-image-selector[embedded]').length).toBe(artwork);
+            expect(!!details.querySelector('input[name=releaseDate]')).toBe(category === 'patch-overview');
             expect(details.querySelector('[name=patchTitle]')).toBeNull();
-            expect(!!details.querySelector('#damage-type'), category).toBe(category === 'character-information');
-            expect(!!details.querySelector('gg-story-context-editor input[type=date]'), category).toBe(category === 'events');
-            expect(!!root.querySelector('.editor-template-details-link'), category).toBe(category !== 'lore');
+            expect(!!details.querySelector('#damage-type')).toBe(category === 'character-information');
+            expect(!!details.querySelector('gg-story-context-editor input[type=date]')).toBe(category === 'events');
+            expect(!!root.querySelector('.editor-template-details-link')).toBe(category !== 'lore');
             component.selectTemplateDetails();
             fixture.detectChanges();
-            expect(component.templateDetailsOpen(), category).toBe(category !== 'lore');
+            expect(component.templateDetailsOpen()).toBe(category !== 'lore');
         }
     });
 

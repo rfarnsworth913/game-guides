@@ -35,10 +35,10 @@ function validEquipmentLevel(value:unknown):boolean {
         (enhancementRank===globalThis.undefined || (Number.isSafeInteger(enhancementRank) && Number(enhancementRank)>=0)) &&
         only(tracks,['level','currentExp','gear','progression','ascensionRank','skillLevels','trackValues','nodeStates']) &&
         Number.isSafeInteger(tracks['level']) && Number(tracks['level']) >= 1 && Number(tracks['level']) <= 1000 &&
-        ['ascensionRank','currentExp'].every(k => tracks[k] === undefined || (Number.isSafeInteger(tracks[k]) && Number(tracks[k]) >= 0)) &&
+        ['ascensionRank','currentExp'].every(k => tracks[k] === globalThis.undefined || (Number.isSafeInteger(tracks[k]) && Number(tracks[k]) >= 0)) &&
         ['progression','trackValues','skillLevels','nodeStates','gear'].every(k => {
             const values = tracks[k];
-            return values === undefined || (record(values) && Object.keys(values).length <= 200 &&
+            return values === globalThis.undefined || (record(values) && Object.keys(values).length <= 200 &&
                 Object.entries(values).every(([id,n]) => key(id) && (k === 'nodeStates' ? record(n) && only(n,['unlocked']) && typeof n['unlocked'] === 'boolean' :
                     k === 'gear' ? Array.isArray(n) && n.every(item => text(item)) : Number.isSafeInteger(n) && Number(n) >= 0 && Number(n) <= 1000)));
         });

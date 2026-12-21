@@ -1,3 +1,4 @@
+import type { AchievementCategory } from "@lib/types/achievements.type";
 import { expect, it, vi } from "vitest";
 import { ZZZ_ACHIEVEMENT_SOURCE } from "@lib/constants/achievement-sources.constants";
 import { syncAchievements } from "./achievement-source";
@@ -21,7 +22,7 @@ const version = { title: "3.4", releaseDate: "2026-12-01", url: url + "/Version"
 const now = new Date("2026-12-13");
 it("uses the ZZZ group total when the index lags and checkpoints the released patch", async () => {
     const read = vi.fn(async (target: string) => target === index.url ? index : page);
-    const save = vi.fn();
+    const save = vi.fn<(categories: AchievementCategory[], key: string) => Promise<void>>().mockResolvedValue(globalThis.undefined);
     await syncAchievements("zzz", version, now, { read, save });
     const [categories, key] = save.mock.calls[0];
     expect(categories[0].achievements).toHaveLength(2);

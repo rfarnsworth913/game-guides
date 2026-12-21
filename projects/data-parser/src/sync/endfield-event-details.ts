@@ -55,7 +55,7 @@ export function endfieldDuration(text: string, utcOffset?: number): { startDate:
     const ranges = new RegExp(`${stamp}\\s*(?:–|—|−|-|~|to)\\s*${stamp}\\s*\\(UTC\\s*([+-]\\d{1,2})(?::(\\d{2}))?\\)`, 'gi');
     const permanent = new RegExp(`${stamp}\\s*\\(UTC\\s*([+-]\\d{1,2})\\)\\s*[-\\u2013\\u2014]\\s*Remains available thereafter`, 'i');
     const open = text.match(permanent);
-    if (open && (utcOffset === undefined || Number(open[2]) * 60 === utcOffset)) {
+    if (open && (utcOffset === globalThis.undefined || Number(open[2]) * 60 === utcOffset)) {
         const [year, month, day, hour, minute, second = 0] = open[1].split(/\D+/).map(Number);
         const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
         if (date.getUTCMonth() === month - 1 && date.getUTCDate() === day && hour < 24 && minute < 60 && second < 60) {
@@ -93,11 +93,19 @@ export function detailDuration(page: SourcePage, utcOffset: number) {
 }
 
 export async function missingEventDates(url: string, read: (url: string) => Promise<SourcePage>, offset: number) {
-    if (!wikiArticle(url)) {return undefined;}
+    if (!wikiArticle(url)) {return globalThis.undefined;}
     const page = await read(address(url));
-    if (!wikiArticle(page.url) || !sameArticle(url, page.url)) {return undefined;}
+    if (!wikiArticle(page.url) || !sameArticle(url, page.url)) {return globalThis.undefined;}
     const range = detailDuration(page, offset);
     return range && [range.startDate.slice(0, 10), range.endDate?.slice(0, 10) ?? null] as [string, string | null];
+}
+
+export function completePastEvent(event: Event, now: Date): boolean {
+    const start = eventBoundary(event.schedule.startDate);
+    const end = eventBoundary(event.schedule.endDate, true);
+    return !!start && !!end && start <= end && end < now && event.schedule.recurrence === EventRecurrence.None &&
+        !!event.url && !!event.classification.subType?.trim() && !!event.banner?.trim() &&
+        !!event.version && event.version !== '0';
 }
 
 /** Resolve missing links only from unique dated listings, never navigation links or ambiguous reruns. */
@@ -124,14 +132,6 @@ export function durationCandidates(stored: Event[], listing?: SourcePage, now = 
     });
 }
 
-export function completePastEvent(event: Event, now: Date): boolean {
-    const start = eventBoundary(event.schedule.startDate);
-    const end = eventBoundary(event.schedule.endDate, true);
-    return !!start && !!end && start <= end && end < now && event.schedule.recurrence === EventRecurrence.None &&
-        !!event.url && !!event.classification.subType?.trim() && !!event.banner?.trim() &&
-        !!event.version && event.version !== '0';
-}
-
 /** Enrich dynamic Endfield events only. Failed details remain visible in reports but are not written. */
 export async function enrichEndfieldEvents(events: readonly Event[], read: (url: string) => Promise<SourcePage>, utcOffset: number, versions?: SourcePage, backfill = new Set<string>()): Promise<{
     events: Event[]; outcomes: SourceOutcome[]; failedIds: Set<string>;
@@ -151,7 +151,7 @@ export async function enrichEndfieldEvents(events: readonly Event[], read: (url:
             if (!wikiArticle(page.url) || !sameArticle(url, page.url) || /just a moment|access denied|verify.*human/i.test(page.title)) { throw new Error('Unexpected or blocked event detail page.'); }
             const confirmed = detailDuration(page, utcOffset);
             const schedule = confirmed ?? (event.schedule.estimatedEndDate
-                ? { startDate: String(event.schedule.startDate), endDate: String(event.schedule.endDate) } : undefined);
+                ? { startDate: String(event.schedule.startDate), endDate: String(event.schedule.endDate) } : globalThis.undefined);
             if (!schedule) { throw new Error('No valid infobox duration for the configured server UTC offset.'); }
             const originalStart = new Date(event.schedule.startDate ?? '').getTime();
             const originalEnd = new Date(event.schedule.endDate ?? '').getTime() + 86_400_000;

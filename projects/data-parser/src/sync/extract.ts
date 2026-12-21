@@ -143,9 +143,10 @@ export function starRailSourceSubtype(source: string, label: string): string | u
             case 'light cone event': return 'Light Cone Warp';
             case 'character collaboration': return 'Character Collaboration Warp';
             case 'light cone collaboration': return 'Light Cone Collaboration Warp';
+            default: return globalThis.undefined;
         }
     }
-    if (source !== 'Events') { return undefined; }
+    if (source !== 'Events') { return globalThis.undefined; }
     if (types.includes('nameless honor')) { return 'Battle Pass'; }
     return ['Login', 'Divergent Universe', 'Simulated Universe', 'Currency Wars', 'Cyclical Extrapolation', 'Collaboration', 'Web']
         .find(type => types.includes(type.toLowerCase()));
@@ -230,7 +231,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
             } else if (game === 'endfield' && link && (!start || !end || end < start)) {
                 [start, end] = missingPeriod?.(link.url) ?? dates;
             }
-            if (!start || end === undefined || (end !== null && end < start)) {
+            if (!start || end === globalThis.undefined || (end !== null && end < start)) {
                 result.undated++;
                 (result.skipped ??= []).push({title, period, reason: "Missing or invalid start/end dates"});
                 continue;
@@ -241,7 +242,7 @@ export function extractEvents (page: SourcePage, source: string, now: Date, serv
                 const classification = classify(`${title} ${table.heading} ${row.map(cell => cell.text).join(" ")}`, source);
                 const kind = row[typeIndex]?.text ?? '';
                 const subType = game === 'zzz' ? zzzSourceSubtype(kind) :
-                    game === 'wuwa' ? conveneSubtype(kind) : typeIndex >= 0 ? starRailSourceSubtype(source, kind) : undefined;
+                    game === 'wuwa' ? conveneSubtype(kind) : typeIndex >= 0 ? starRailSourceSubtype(source, kind) : globalThis.undefined;
                 const event = sourceEvent(game, entry.text, entry.url, start, end, subType ? {...classification, subType} : classification);
                 if (tbaEnd) {event.schedule.estimatedEndDate = true;}
                 if (end === null) {event.classification.availability = EventAvailability.Permanent;}

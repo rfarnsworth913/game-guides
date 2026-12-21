@@ -170,7 +170,7 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
             // Monthly shops used to be activities. Theater's authored guide points to its seasons page.
             const url = game === 'genshin' && name === 'imaginarium theater'
                 ? event.url.replace(/\/Imaginarium_Theater\/Seasons\/?$/, '/Imaginarium_Theater') : event.url;
-            const type = event.classification.type === 'shop' ? 'activity' : event.classification.type;
+            const type = event.classification.type === EventType.Shop ? 'activity' : event.classification.type;
             return JSON.stringify(['monthly', name, url, type, event.schedule.resetDayOfMonth]);
         }
         return reviewedEventIdentity(game, event.name) ?? JSON.stringify([name, event.url, event.classification.type,

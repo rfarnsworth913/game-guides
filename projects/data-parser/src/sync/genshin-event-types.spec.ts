@@ -1,5 +1,5 @@
 import { mergeEventDefinitions } from '@common/events/event-import';
-﻿import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 import { sourceEvent } from './event-source';
 import { extractEvents } from './extract';

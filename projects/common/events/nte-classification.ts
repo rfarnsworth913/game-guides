@@ -15,7 +15,7 @@ export function nteSubtype(title: string, details = ''): string | undefined {
     if (/\bprogress milestones\b/i.test(details)) { return 'Milestone'; }
     if (/\bdelivery truck\b/i.test(details)) { return 'Management'; }
     if (/\btake the wheel\b/i.test(details)) { return 'Racing'; }
-    return undefined;
+    return globalThis.undefined;
 }
 
 export function nteClearable(subtype: string): boolean {

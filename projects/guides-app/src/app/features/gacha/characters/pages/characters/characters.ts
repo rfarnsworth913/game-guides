@@ -419,7 +419,7 @@ export class Characters {
     characterLevelCap(target = false): number {
         return (
             this.rules()?.ascensionRanks?.[
-                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? undefined)
+                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? globalThis.undefined)
             ]?.levelCap ??
             this.rules()?.levelCap ??
             1000
@@ -428,7 +428,7 @@ export class Characters {
     skillLevelCap(skill: CharacterSkill, target = false): number {
         const rank =
             this.rules()?.ascensionRanks?.[
-                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? undefined)
+                rankIndex((target ? this.collection?.target : this.collection?.current)?.ascensionRankId,this.rules() ?? globalThis.undefined)
             ];
         return Math.min(skill.maxLevel ?? 1, rank?.skillLevelCap ?? 1000);
     }

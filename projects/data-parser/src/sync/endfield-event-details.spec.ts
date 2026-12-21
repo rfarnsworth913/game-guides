@@ -29,9 +29,9 @@ describe('Endfield event infobox extraction', () => {
         const saved = {...event(), banner:'https://example.com/banner.png', version:'1.1'};
         saved.classification.subType = 'Challenge';
         const now = new Date('2026-12-17T12:00:00Z');
-        expect(durationCandidates([saved], undefined, now)).toEqual([]);
+        expect(durationCandidates([saved], globalThis.undefined, now)).toEqual([]);
         saved.schedule.startDate = null;
-        expect(durationCandidates([saved], undefined, now)).toEqual([saved]);
+        expect(durationCandidates([saved], globalThis.undefined, now)).toEqual([saved]);
     });
     it('reads the Druid infobox layout verified on the live Endfield wiki', () => {
         document.body.innerHTML = `<div class="druid-infobox druid-container-event">

@@ -95,7 +95,7 @@ export function readSilverPalace(id: string, page: SourcePage, now: Date, calend
     }
     if (id === 'Brainstorm') {
         const index = rows.lastIndexOf('Brainstorm: the dates');
-        for (let i = index + 1; index >= 0 && rows[i]; i += 2) {
+        for (let i = index + 1; i > 0 && rows[i]; i += 2) {
             const range = rows[i + 1]?.match(/^(\w+ \d+) to (\w+ \d+)$/);
             if (!range) { events.undated++; break; }
             const start = day(range[1], now);

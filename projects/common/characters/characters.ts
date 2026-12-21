@@ -140,7 +140,7 @@ export function validCharacterRules(value: unknown): value is CharacterRules {
                 value['ascensionRanks'].every(
                     (rank, index, ranks) =>
                         record(rank) &&
-                        only(rank, ['id', 'levelCap', 'skillLevelCap']) && (rank['id'] === undefined || (typeof rank['id'] === 'string' && characterKey(rank['id']))) &&
+                        only(rank, ['id', 'levelCap', 'skillLevelCap']) && (rank['id'] === globalThis.undefined || (typeof rank['id'] === 'string' && characterKey(rank['id']))) &&
                         integer(rank['levelCap'], 1, value['levelCap'] as number) &&
                         integer(rank['skillLevelCap'], 1, 1000) &&
                         (index === 0 ||
@@ -166,15 +166,15 @@ export function validCharacterRules(value: unknown): value is CharacterRules {
 function validProgress(value: unknown, partial: boolean): boolean {
     if (!record(value) || !only(value, ['level','experience','ascensionRankId','enhancementRankId','equipment','skillLevels'])) {return false;}
     const { level, experience, ascensionRankId, enhancementRankId, equipment, skillLevels } = value;
-    return ((partial && level === undefined) || integer(level, 1, 1000)) &&
-        ((partial && experience === undefined) || integer(experience, 0, Number.MAX_SAFE_INTEGER)) &&
-        (ascensionRankId === undefined || (typeof ascensionRankId === 'string' && characterKey(ascensionRankId))) &&
-        (enhancementRankId === undefined || integer(enhancementRankId, 0, 1000)) &&
-        (equipment === undefined || (record(equipment) && Object.keys(equipment).length <= 30 &&
+    return ((partial && level === globalThis.undefined) || integer(level, 1, 1000)) &&
+        ((partial && experience === globalThis.undefined) || integer(experience, 0, Number.MAX_SAFE_INTEGER)) &&
+        (ascensionRankId === globalThis.undefined || (typeof ascensionRankId === 'string' && characterKey(ascensionRankId))) &&
+        (enhancementRankId === globalThis.undefined || integer(enhancementRankId, 0, 1000)) &&
+        (equipment === globalThis.undefined || (record(equipment) && Object.keys(equipment).length <= 30 &&
             Object.entries(equipment).every(([key, items]) => characterKey(key) && Array.isArray(items) &&
                 items.length <= 20 && items.every(label)))) &&
-        ((partial && skillLevels === undefined) || (Array.isArray(skillLevels) && skillLevels.length <= 100 &&
-            skillLevels.every(skill => record(skill) && only(skill,['skillId','level']) &&
+        ((partial && skillLevels === globalThis.undefined) || (Array.isArray(skillLevels) && skillLevels.length <= 100 &&
+            skillLevels.every((skill: unknown): skill is {skillId: string; level: number} => record(skill) && only(skill,['skillId','level']) &&
                 typeof skill['skillId'] === 'string' && characterKey(skill['skillId']) && integer(skill['level'],1,1000)) &&
             new Set(skillLevels.map(skill => skill.skillId)).size === skillLevels.length));
 }
@@ -183,8 +183,8 @@ export function validCharacterCollection(value: unknown): value is CharacterColl
     return record(value) && only(value,['characterId','owned','favorite','current','target','notes']) &&
         typeof value['characterId'] === 'string' && characterKey(value['characterId']) &&
         typeof value['owned'] === 'boolean' && typeof value['favorite'] === 'boolean' &&
-        (value['notes'] === undefined || text(value['notes'])) &&
-        validProgress(value['current'], false) && (value['target'] === undefined || validProgress(value['target'], true));
+        (value['notes'] === globalThis.undefined || text(value['notes'])) &&
+        validProgress(value['current'], false) && (value['target'] === globalThis.undefined || validProgress(value['target'], true));
 }
 
 export function characterCollectionFits(value: CharacterCollection, rules: CharacterRules, definition?: CharacterDefinition): boolean {
@@ -200,7 +200,7 @@ export function characterCollectionFits(value: CharacterCollection, rules: Chara
         const rank = ranks[index];
         const capped = state === value.current || !!state.ascensionRankId;
         return index >= 0 && (!ranks.length || !!rank) &&
-            (state.level === undefined || (state.level <= rules.levelCap && (!capped ||
+            (state.level === globalThis.undefined || (state.level <= rules.levelCap && (!capped ||
                 (state.level >= (ranks[index-1]?.levelCap ?? 1) && state.level <= (rank?.levelCap ?? rules.levelCap))))) &&
             (state.enhancementRankId ?? 0) <= (rules.progressionTracks[0]?.max ?? 0) &&
             (state.skillLevels ?? []).every(({skillId,level}) => level <= (skills.get(skillId) ?? 0) &&
