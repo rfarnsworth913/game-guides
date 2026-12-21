@@ -33,6 +33,7 @@ describe('Checklist Grid sub-template', () => {
         expect(entry.storyRowCompletion).toBeUndefined();
         fixture.componentRef.setInput('entry',{...entry,storyRowCompletion:{'chest-0':true}});fixture.detectChanges();
         expect(root.querySelector('.checklist-count')?.textContent).toContain('1 / 9');
+        expect(root.querySelector('.checklist-meter')?.getAttribute('aria-valuenow')).toBe('11');
         expect(root.querySelectorAll('section')[1]).toBe(second);
         expect(root.querySelector<HTMLInputElement>('input')!.checked).toBe(true);
         fixture.componentRef.setInput('entry',{...entry,id:'another-user'});fixture.detectChanges();

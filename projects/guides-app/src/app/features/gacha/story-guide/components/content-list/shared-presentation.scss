@@ -63,4 +63,26 @@
     svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--muted); }
 }
 
-.guide-content-row.child-quest { margin-inline-start: clamp(12px, 3vw, 32px); border-inline-start: 2px solid var(--story-topic-accent); }
+.guide-content-row.child-quest {
+    position: relative;
+    margin-inline: 52px 16px;
+    background: var(--guide-nested);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    margin-block: 8px;
+    &::before {
+        content: '';
+        position: absolute;
+        inset-inline-end: 100%;
+        top: -20px;
+        width: 24px;
+        height: 45px;
+        border-inline-start: 2px solid var(--guide-border);
+        border-bottom: 2px solid var(--guide-border);
+        pointer-events: none;
+    }
+    @media (max-width: 640px) {
+        margin-inline: 34px 8px;
+        &::before { width: 12px; }
+    }
+}
