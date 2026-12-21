@@ -1,5 +1,6 @@
 {
     "id": "Girls Frontline 2",
+    "gameId": "gf2",
     "sourceList": [
         {
             "id": "Version",
@@ -13,6 +14,5 @@
             "id": "Banners",
             "url": "https://iopwiki.com/wiki/GFL2_Banners"
         }
-    ],
-    "gameId": "gf2"
+    ]
 }
