@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import { EntityType, generateId } from '@common/workspace/entity-id';
 import { ChecklistEditor } from '../../checklist-grid/checklist-editor';
 import { checklistTasks } from '@common/quests/story-checklist';
@@ -207,8 +208,9 @@ export class PatchOverviewTemplate {
         const ids = id ? [id] : this.data().context?.relatedContentIds ?? [];
         return this.relatedEntries().filter(entry => entry.game === this.entry().game && ids.includes(entry.id));
     }
+    private readonly links = computed(() => storyLinks(this.relatedEntries(), this.entry().game));
     eventRelatedUrl(entry: Entry): string {
-        return entry.kind === 'story' ? `/games/${entry.game}/story?section=${encodeURIComponent(entry.storySection ?? '')}#story-content-${encodeURIComponent(entry.id)}`
+        return entry.kind === 'story' ? this.links().url(entry)
             : `/games/${entry.game}/${entry.kind === 'achievement-category' ? 'achievements' : entry.kind}`;
     }
     isQuestGroup(group: StoryGroup): boolean {

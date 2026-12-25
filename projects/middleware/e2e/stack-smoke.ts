@@ -688,18 +688,22 @@ try {
     await guest.$$eval('link[rel=stylesheet]', links => links.forEach(link => { (link as HTMLLinkElement).disabled = false; }));
     await guest.$eval('.outline-toggle', button => (button as HTMLButtonElement).click());
     await guest.waitForFunction(() => document.querySelectorAll('.outline-children.expanded').length === 1);
-    assert.deepEqual(await guest.$$eval('.outline-secondary', links => links.map(link => new URL((link as HTMLAnchorElement).href).hash)), ['#story-content-nav-world', '#story-content-nav-character', '#story-content-nav-side', '#story-content-nav-event']);
+    assert.deepEqual(await guest.$$eval('.outline-secondary', links => links.map(link => new URL((link as HTMLAnchorElement).href).hash)), ['#an-ark-that-used-to-be-a-soul', '#fischl', '#wraiths-nocturne', '#curious-use-of-xiranite']);
     assert.deepEqual(await guest.$$eval('.outline-secondary .outline-type-icon', icons => icons.map(icon => icon.getAttribute('data-story-topic'))), ['world-quests', 'character-information', 'side-stories', 'events']);
     assert.equal(await guest.$('.guide-directories'), null);
+    await guest.goto(origin + '/games/genshin/story?section=e2e-section&filter=a&filter=b#story-content-nav-world');
+    await guest.waitForURL(url => url.hash === '#an-ark-that-used-to-be-a-soul' && !url.searchParams.has('section'));
+    assert.deepEqual(new URL(guest.url()).searchParams.getAll('filter'), ['a', 'b']);
+    await guest.waitForSelector('.outline-children.expanded a[href$="#an-ark-that-used-to-be-a-soul"]');
     await guest.$eval('#story-content-nav-world', target => target.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await guest.$eval('#story-content-nav-world', target => {
         const top = document.querySelector('.story-sticky-header')!.getBoundingClientRect().bottom;
         const bounds = target.getBoundingClientRect();
         window.scrollBy({ top: bounds.top + bounds.height / 2 - (top + (innerHeight - top) / 2), behavior: 'instant' });
     });
-    await guest.waitForSelector('.outline-secondary[href$="#story-content-nav-world"][aria-current=location]');
+    await guest.waitForSelector('.outline-secondary[href$="#an-ark-that-used-to-be-a-soul"][aria-current=location]');
     await guest.waitForFunction(() => {
-        const target = document.querySelector('.outline-secondary[href$="#story-content-nav-world"][aria-current=location]');
+        const target = document.querySelector('.outline-secondary[href$="#an-ark-that-used-to-be-a-soul"][aria-current=location]');
         return target?.classList.contains('active') && getComputedStyle(target).boxShadow === 'none';
     });
     await guest.bringToFront();

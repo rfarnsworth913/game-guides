@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import { eventSubtypeIcon, eventTypeIcon } from '../../utils/event-subtype-icon';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { SelectComponent } from '../../../../../shared/components/select/select';
@@ -328,7 +329,7 @@ export class Events {
     timing(entry: Entry) { return eventTiming(entry, this.now()); }
     url(entry: Entry): string | null {
         const placement = this.store.entries().find(item => item.kind === 'story' && item.game === entry.game && item.eventId === entry.id);
-        if (placement) {return `/games/${entry.game}/story${placement.storySection ? '?section=' + encodeURIComponent(placement.storySection) : ''}#story-content-${encodeURIComponent(placement.id)}`;}
+        if (placement) {return storyLinks(this.store.entries(), entry.game).url(placement);}
         return entry.wikiUrl && guideUrl(entry.wikiUrl) ? entry.wikiUrl : null;
     }
     external(entry: Entry): boolean {return /^https?:/.test(this.url(entry) ?? '');}

@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import {Component, computed, input} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import type {Entry} from '@lib/types/workspace.type';
@@ -17,9 +18,10 @@ export class CharacterResources {
     readonly validUrl = (url?:string) => !!url && guideUrl(url);
     readonly groups = computed(() => {
         const entry = this.entry();
+        const links = storyLinks(this.entries(), entry.game);
         const resources = characterCatalogRecord(entry,this.entries()).resources.map(resource => {
             const linked = this.entries().find(item => item.game === entry.game && item.kind === 'story' && item.id === resource.contentId);
-            return {...resource, internal:linked ? {path:`/games/${entry.game}/story`,section:linked.storySection,id:linked.id} : null};
+            return {...resource, internal:linked ? {path:`/games/${entry.game}/story`,section:linked.storySection,fragment:links.fragment(linked)} : null};
         }).filter(resource => resource.internal || this.validUrl(resource.url));
         const labels:Record<string,string> = {'official-lore':'Official Lore','build-guides':'Build Guides',videos:'Videos',fanworks:'Fanworks','related-content':'Related Content'};
         const keys = [...new Set([...Object.keys(labels),...resources.map(resource => resource.category)])];

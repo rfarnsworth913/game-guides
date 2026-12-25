@@ -157,7 +157,7 @@ describe('Story incomplete filter', () => {
         expect(root.querySelector<HTMLElement>('#outline-children-patch')?.inert).toBe(true);
         expect(root.querySelector<HTMLElement>('#outline-children-main')?.inert).toBe(false);
         expect(root.querySelectorAll('.outline-children.expanded')).toHaveLength(1);
-        expect(root.querySelector('.outline-group a[href$="#story-content-world"]')).not.toBeNull();
+        expect(root.querySelector('.outline-group a[href$="#world"]')).not.toBeNull();
         expect(root.querySelector('#story-content-world')).not.toBeNull();
         const operator = root.querySelector('.outline-group[data-story-topic="character-information"] .outline-secondary');
         expect(operator?.textContent).toContain('character');
@@ -165,7 +165,7 @@ describe('Story incomplete filter', () => {
         expect(root.querySelector('.outline-group[data-story-topic="character-information"] button')).toBeNull();
         expect(root.querySelector('.outline-group button')).toBeNull();
         expect(root.querySelectorAll('.outline-secondary').length).toBe(6);
-        const contentOrder = [...root.querySelectorAll('.story-subsections [id^="story-content-"]')].map(element => '#' + element.id);
+        const contentOrder = [...root.querySelectorAll('.story-subsections [id^="story-content-"]')].map(element => '#' + element.id.replace('story-content-', ''));
         const navigationOrder = [...root.querySelectorAll<HTMLAnchorElement>('.story-outline a')].map(element => new URL(element.href).hash);
         expect(navigationOrder).toEqual(contentOrder);
         expect([...root.querySelectorAll('.outline-secondary')].every(link => link.querySelector('.outline-type-icon'))).toBe(true);
@@ -217,7 +217,7 @@ describe('Story incomplete filter', () => {
         expect(root.querySelector('.outline-chapter-heading a.active')).not.toBeNull();
         fixture.componentInstance.toggleOutline(first.id);
         fixture.detectChanges();
-        expect(root.querySelector('.outline-group a.active')?.getAttribute('href')).toBe('/genshin/story/mondstadt#story-content-second');
+        expect(root.querySelector('.outline-group a.active')?.getAttribute('href')).toBe('/genshin/story/mondstadt#mondstadt-2');
         expect(root.querySelector('.outline-group a.active')?.getAttribute('aria-current')).toBe('location');
         expect(root.querySelector('.outline-chapter-heading.active')).toBeNull();
         fixture.componentInstance.collapseOutline();
@@ -527,8 +527,8 @@ describe('Story tab persistence', () => {
         const root = fixture.nativeElement as HTMLElement;
         const links = [...root.querySelectorAll<HTMLAnchorElement>('.story-outline a')];
         expect(links.map(link => link.getAttribute('href'))).toEqual([
-            '/zzz/story/inazuma?filter=a&filter=b#story-content-chapter',
-            '/zzz/story/inazuma?filter=a&filter=b#story-content-child',
+            '/zzz/story/inazuma?filter=a&filter=b#chapter',
+            '/zzz/story/inazuma?filter=a&filter=b#chapter-2',
         ]);
         const nativeLink = links[0];
         const contextMenu = new MouseEvent('contextmenu', {bubbles: true, cancelable: true, button: 2});
@@ -538,6 +538,36 @@ describe('Story tab persistence', () => {
         fixture.componentInstance.openOutlineChapter(modified, chapter.id, true);
         expect(modified.defaultPrevented).toBe(false);
         expect(fixture.componentInstance.expandedOutline()).toBe('');
+    });
+
+    it('keeps readable subsection links stable when the display order changes', () => {
+        const region = section('region');
+        const first: Entry = {...region, id: 'a', kind: 'story', storySection: region.id, name: "Kaeya's Troubles!"};
+        const second = {...first, id: 'b', order: 1};
+        const {fixture, entries} = setup([region, first, second]);
+        const story = fixture.componentInstance;
+        expect(story.outlineHref('story-content-a')).toBe('/zzz/story/region#kaeyas-troubles');
+        entries.set([region, {...first, order: 2}, second]);
+        expect(story.outlineHref('story-content-b')).toBe('/zzz/story/region#kaeyas-troubles-2');
+    });
+
+    it('resolves a shared title in the requested region and clears it when changing tabs', async () => {
+        const region = section('region');
+        const first: Entry = {...region, id: 'a', kind: 'story', storySection: region.id, name: 'Treasure'};
+        const second = {...first, id: 'b', storySection: 'other'};
+        const {fixture, fragment} = setup([region, section('other', 'zzz', 1), first, second]);
+        const route = TestBed.inject(ActivatedRoute);
+        (route.queryParamMap as BehaviorSubject<ReturnType<typeof convertToParamMap>>).next(convertToParamMap({section: 'other'}));
+        fragment.next('treasure');
+        fixture.detectChanges();
+        const target = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#story-content-b')!;
+        target.scrollIntoView = vi.fn();
+        await fixture.whenStable();
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/', 'zzz', 'story', 'other'],
+            expect.objectContaining({fragment: 'treasure', replaceUrl: true}));
+        fixture.componentInstance.selectSection('region');
+        expect(TestBed.inject(Router).navigate).toHaveBeenLastCalledWith(['/', 'zzz', 'story', 'region'],
+            expect.objectContaining({preserveFragment: false}));
     });
 
     it('restores a natively opened link in a fresh component regardless of saved region', async () => {
@@ -556,6 +586,9 @@ describe('Story tab persistence', () => {
         target.scrollIntoView = vi.fn();
         await opened.whenStable();
         await new Promise<void>(resolve => {requestAnimationFrame(() => resolve());});
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/', 'zzz', 'story', 'second'], {
+            queryParams: {section: null}, queryParamsHandling: 'merge', fragment: 'chapter-2', replaceUrl: true,
+        });
         expect(opened.componentInstance.active()?.id).toBe('second');
         expect(opened.componentInstance.activeOutline()).toBe(target.id);
         expect(opened.componentInstance.expandedOutline()).toBe('chapter');
@@ -578,7 +611,7 @@ describe('Story tab persistence', () => {
         expect(focus).toHaveBeenCalledWith({preventScroll: true});
         expect(fixture.componentInstance.expandedOutline()).toBe('chapter');
         expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/', 'zzz', 'story', 'region'], {
-            relativeTo: TestBed.inject(ActivatedRoute), queryParams: {section: null}, queryParamsHandling: 'merge', fragment: target.id,
+            relativeTo: TestBed.inject(ActivatedRoute), queryParams: {section: null}, queryParamsHandling: 'merge', fragment: 'chapter-2',
         });
         await fixture.whenStable();
         const modified = new MouseEvent('click', {ctrlKey: true, cancelable: true});
@@ -596,7 +629,7 @@ describe('Story tab persistence', () => {
         const target = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#story-content-child')!;
         target.scrollIntoView = vi.fn();
         for (let visit = 0; visit < 2; visit++) {
-            fragment.next(target.id); fixture.detectChanges(); await fixture.whenStable();
+            fragment.next('chapter-2'); fixture.detectChanges(); await fixture.whenStable();
             await new Promise<void>(resolve => {requestAnimationFrame(() => resolve());});
             expect(fixture.componentInstance.activeOutline()).toBe(target.id);
             expect(fixture.componentInstance.expandedOutline()).toBe('chapter');

@@ -320,7 +320,7 @@ describe('World Quest hierarchy', () => {
         const requirements = root.querySelector('#story-row-guide-first .guide-objective-requirements')!;
         expect(requirements.textContent).toContain('Meet any');
         expect(requirements.querySelectorAll('li')).toHaveLength(2);
-        expect(requirements.querySelector('a')?.getAttribute('href')).toContain('/games/genshin/story?section=chapter#story-content-required-entry');
+        expect(requirements.querySelector('a')?.getAttribute('href')).toContain('/games/genshin/story?section=chapter#previous-quest');
     });
     it('omits empty requirements, whitespace notes and empty groups while retaining resolvable quest links', () => {
         const { fixture, root, data } = setup();

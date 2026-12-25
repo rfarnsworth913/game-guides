@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import { ChecklistGrid } from '../checklist-grid/checklist-grid';
 import { checklistTask, rowChecklistTasks } from '@common/quests/story-checklist';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
@@ -231,9 +232,10 @@ export class StoryContentList {
     related(ids?: string[]): Entry[] {
         return this.relatedEntries().filter(entry => entry.game === this.entry().game && ids?.includes(entry.id));
     }
+    private readonly links = computed(() => storyLinks(this.relatedEntries(), this.entry().game));
     relatedUrl(entry: Entry): string {
         const base = `/games/${entry.game}/`;
-        return entry.kind === 'story' ? `${base}story?section=${encodeURIComponent(entry.storySection ?? '')}#story-content-${encodeURIComponent(entry.id)}`
+        return entry.kind === 'story' ? this.links().url(entry)
             : `${base}${entry.kind === 'achievement-category' ? 'achievements' : entry.kind}`;
     }
     @HostListener('document:story-guide-reveal', ['$event'])

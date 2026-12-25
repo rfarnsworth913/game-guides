@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import { storyTemplateFor } from '@common/quests/story-guide';
 import type { DashboardGame, DashboardLink, DashboardPlan } from '@lib/types/dashboard.type';
 import type { GameSnapshot, PlayerState } from '@lib/types/workspace.type';
@@ -29,8 +30,9 @@ export function dashboardGame(snapshot: GameSnapshot, player: Record<string, Pla
     const entries = dashboardEntries(snapshot, player).filter(entry => supports(entry.kind === 'story-category' ? 'story' : entry.kind === 'achievement-category' ? 'achievements' : entry.kind));
     const result: DashboardGame = { game, hasProgress: entries.some(hasProgress) };
     const stories = entries.filter(entry => entry.kind === 'story');
+    const links = storyLinks(stories, game.gameId);
     const storyLink = (entry: typeof entries[number]): DashboardLink => ({ id: entry.id, name: entry.name, section: entry.storySection,
-        fragment: `story-template-${entry.id}`, ...storyProgress([entry]) });
+        fragment: links.fragment(entry), ...storyProgress([entry]) });
     if (supports('story')) {
         const progress = storyDashboard(entries, game.gameId, position);
         const chapter = progress.resume && storyTemplateFor(progress.resume);

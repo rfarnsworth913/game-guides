@@ -1,3 +1,4 @@
+import { storyLinks, storySectionSlug } from '@common/quests/story-links';
 import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { ChainEditState } from '../../components/context-editor/chain-requirements';
 import { checklistTasks } from '@common/quests/story-checklist';
@@ -254,12 +255,26 @@ export class Story {
             .find(button => button.getAttribute('aria-controls') === 'outline-children-' + id);
         toggle?.focus({ preventScroll: true });
     }
+    private readonly links = computed(() => storyLinks(this.subsections(), this.game()));
+    private readonly anchors = computed(() => {
+        const links = this.links();
+        const byFragment = new Map<string, string>();
+        const byAnchor = new Map<string, string>();
+        for (const entry of this.subsections()) {
+            const slug = links.fragment(entry);
+            const anchor = 'story-content-' + entry.id;
+            byFragment.set(slug, anchor);
+            byAnchor.set(anchor, slug);
+            byAnchor.set('story-template-' + entry.id, slug);
+        }
+        return { byFragment, byAnchor };
+    });
     outlineHref(id: string): string {
         const section = this.active();
         const params = this.queryParams();
         const queryParams = Object.fromEntries(params.keys.filter(key => key !== 'section').map(key => [key, params.getAll(key)]));
         const url = this.router.createUrlTree(['/', this.game(), 'story', ...(section ? [this.sectionSlug(section)] : [])], {
-            queryParams, fragment: id,
+            queryParams, fragment: this.anchors().byAnchor.get(id) ?? id,
         });
         return this.location.prepareExternalUrl(this.router.serializeUrl(url));
     }
@@ -298,7 +313,7 @@ export class Story {
         this.resumedTarget = `${this.game()}/${this.active()?.id}/${id}`;
         const section = this.active();
         this.router.navigate(section ? ['/', this.game(), 'story', this.sectionSlug(section)] : [], {
-            relativeTo: this.route, queryParams: { section: null }, queryParamsHandling: 'merge', fragment: id,
+            relativeTo: this.route, queryParams: { section: null }, queryParamsHandling: 'merge', fragment: this.anchors().byAnchor.get(id) ?? id,
         })
             .catch(() => {
                 this.resumedTarget = '';
@@ -338,7 +353,7 @@ export class Story {
         () =>
             this.sections().find((section) => this.routeParams().get('section')
                 ? this.sectionSlug(section) === this.routeParams().get('section')
-                : section.id === this.selected()) ?? this.sections()[0],
+                : section.id === (this.queryParams().get('section') ?? this.selected())) ?? this.sections()[0],
     );
     readonly subsections = computed(() =>
         this.store
@@ -404,17 +419,26 @@ export class Story {
             });
         });
         effect(() => {
-            const fragment = this.fragment();
-            const key = `${this.game()}/${this.active()?.id}/${fragment}`;
-            this.subsections();
-            if (!fragment || !fragment.startsWith('story-')) {this.resumedTarget = '';return;}
-            if (!this.active() || key === this.resumedTarget) {return;}
+            const incoming = this.fragment();
+            if (!incoming) {this.resumedTarget = '';return;}
+            const {byFragment, byAnchor} = this.anchors();
+            const slug = byAnchor.get(incoming) ?? incoming;
+            const anchor = byFragment.get(slug) ?? incoming;
+            const section = this.active();
+            if (!section || !anchor.startsWith('story-')) {this.resumedTarget = '';return;}
+            const key = this.game() + '/' + section.id + '/' + anchor;
+            if (byFragment.has(slug) && (incoming !== slug || this.queryParams().has('section'))) {
+                this.router.navigate(['/', this.game(), 'story', this.sectionSlug(section)], {
+                    queryParams: {section: null}, queryParamsHandling: 'merge', fragment: slug, replaceUrl: true,
+                }).catch(() => this.store.error.set('Could not update the story link.'));
+            }
+            if (key === this.resumedTarget) {return;}
             this.incompleteOnly.set(false);
             afterNextRender(() => {
-                const target = document.getElementById(fragment);
+                const target = document.getElementById(anchor);
                 if (!target || !this.host.nativeElement.contains(target)) {return;}
                 this.resumedTarget = key;
-                this.revealAndScroll(fragment, 'instant');
+                this.revealAndScroll(anchor, 'instant');
             }, { injector: this.injector });
         });
         effect(() => {
@@ -438,10 +462,7 @@ export class Story {
     }
 
     sectionSlug(section: Entry): string {
-        const slug = (name: string) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
-        const base = slug(section.name);
-        return this.sections().filter((item) => slug(item.name) === base).length > 1
-            ? `${base}-${section.id}` : base;
+        return storySectionSlug(section, this.sections());
     }
 
     selectSection(id: string): void {
@@ -450,7 +471,7 @@ export class Story {
         this.router.navigate(['/', this.game(), 'story', this.sectionSlug(section)], {
             queryParams: { section: null },
             queryParamsHandling: 'merge',
-            preserveFragment: true,
+            preserveFragment: this.active()?.id === id,
         }).catch(() => this.store.error.set('Could not navigate to this story section.'));
         this.selected.set(id);
         if (!this.editMode()) {

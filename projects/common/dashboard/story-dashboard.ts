@@ -1,3 +1,4 @@
+import { storyLinks } from '@common/quests/story-links';
 import type { Entry } from "@lib/types/workspace.type";
 import { storyProgress, storyTemplate } from "./story-progress";
 export type StoryPosition = { entryId: string; rowId?: string; visitedAt: number };
@@ -20,7 +21,7 @@ export function storyDashboard(entries: Entry[], game: string, position?: StoryP
     return {
         game, ...progress, resume, section, row, nextRow, visitedAt: visited ? position?.visitedAt ?? 0 : 0,
         lastLocation: visited ? [section?.name, visited.name, position?.rowId && rows.find(row => row.id === position.rowId)?.content].filter(Boolean).join(' / ') : '',
-        fragment: resume ? row ? `story-row-${resume.id}-${row.id}` : `${storyTemplate(resume) ? 'story-template' : 'story-content'}-${resume.id}` : globalThis.undefined,
+        fragment: resume ? row ? `story-row-${resume.id}-${row.id}` : storyLinks(entries, game).fragment(resume) : globalThis.undefined,
         action: visited ? 'Resume guide' : next ? 'Start guide' : progress.total ? 'Review guide' : 'Open guide',
     };
 }
