@@ -6,6 +6,7 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Added
 
+- **Artwork** — Added game banners, character artwork and icons for Endfield, Granblue Fantasy: Relink, Genshin Impact and Wuthering Waves. [45c095d](https://github.com/rfarnsworth913/game-guides/commit/45c095d47837fac5693c4087226b7eb387f4c074)
 - **Events** — Event rows show subtype icons and support alternating two-week schedules. [fde4e68](https://github.com/rfarnsworth913/game-guides/commit/fde4e686dfb6001c42b8964137b23fd7d715d6ae) [3b021ce](https://github.com/rfarnsworth913/game-guides/commit/3b021ce97e5afff2539153f613aef9ead4087233)
 - **Story guide** — Shared quest requirements, indented child quests and checklist grids make quest chains easier to follow. [c89d71d](https://github.com/rfarnsworth913/game-guides/commit/c89d71d0017b4616c23661a47623b174da1d1669) [e4d7d7e](https://github.com/rfarnsworth913/game-guides/commit/e4d7d7edfe8064fb12ad65a30343a5ebfccd457a)
 - **Game editor** — Editors can give features game-specific aliases. [794ff7e](https://github.com/rfarnsworth913/game-guides/commit/794ff7e6f267e901867620d1c43f6372917e7e48)
@@ -14,6 +15,8 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Changed
 
+- **Story guide** — Subsection links now use readable titles. Older bookmarks still work. [af17f95](https://github.com/rfarnsworth913/game-guides/commit/af17f95f844f7ce79a68acf57b8b07fc63b9c8af)
+- **Inventory** — Each game now stores a material catalog separately from equipment and player quantities. Category order follows the editor list. [6f51c18](https://github.com/rfarnsworth913/game-guides/commit/6f51c18fb712633dad760f594bc153d23216c000)
 - **Characters** — Goals follow current progression and optional targets. Use **Set Current to Target** to apply goals for the selected tab. Save the plan to keep the changes. [21d09b9](https://github.com/rfarnsworth913/game-guides/commit/21d09b9d59f23fa6b691c6c4d2e45542248a4b68)
 - **Events** — Balanced scheduling allows a seven-day buffer for limited events. [6bdb507](https://github.com/rfarnsworth913/game-guides/commit/6bdb50741b27f0b6aaa97e5968660144d7a40eed)
 - **Dashboards** — Game dashboards show story progress, tasks ordered by time remaining and highlighted deadlines for today. [2ce9359](https://github.com/rfarnsworth913/game-guides/commit/2ce93593c4bd9eac121048b27ee3e018a702f5af)
@@ -28,10 +31,12 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Removed
 
+- **Content review** — Removed the Honkai: Star Rail soundtrack page from the source list. [d0d4586](https://github.com/rfarnsworth913/game-guides/commit/d0d45863ceb4396615fee005cd1533f77c9daa97)
 - **Characters** — Consolidated character records and retired custom character profiles and manual goal completion flags. [9cb1cdb](https://github.com/rfarnsworth913/game-guides/commit/9cb1cdba82add5ac8cd584f7f0f873eef0466f75) [21d09b9](https://github.com/rfarnsworth913/game-guides/commit/21d09b9d59f23fa6b691c6c4d2e45542248a4b68)
 
 ### Upgrade checks
 
+- **Inventory** — Middleware backs up each affected game before converting its inventory at startup. If a material has multiple categories, choose one primary category before retrying. [6f51c18](https://github.com/rfarnsworth913/game-guides/commit/6f51c18fb712633dad760f594bc153d23216c000)
 - **Before upgrading** — Back up the target database. Check character IDs, rank references, equipment assignments and skill levels against the game's catalog. [06a3abe](https://github.com/rfarnsworth913/game-guides/commit/06a3abe106d843838faadbae62d4250f5040f877) [9cb1cdb](https://github.com/rfarnsworth913/game-guides/commit/9cb1cdba82add5ac8cd584f7f0f873eef0466f75)
 - **Migration** — Verify that saved character progress includes current experience and a skill list. Preserve existing experience and initialize missing experience to zero. [21d09b9](https://github.com/rfarnsworth913/game-guides/commit/21d09b9d59f23fa6b691c6c4d2e45542248a4b68)
 - **Verification** — Reload a saved plan and verify its level, target, favorite and equipment. Check recurring event completion on the same account. [af64e7c](https://github.com/rfarnsworth913/game-guides/commit/af64e7cbcebdec9c48ee6d9b7555fd1ce44c4445) [3b021ce](https://github.com/rfarnsworth913/game-guides/commit/3b021ce97e5afff2539153f613aef9ead4087233)
