@@ -1,3 +1,5 @@
+import {migrateInventory,storeInventory} from '../documents/inventory-document';
+import type {Inventory} from '@lib/types/inventory.type';
 import {toWorkspaceCharacter,toWorkspaceRules,storeCharacter,storeRules,type StoredRules,type StoredCharacter} from '../documents/character-document';
 import { GameVisibility } from '@lib/enums/games.enum';
 import { catalogEventScheduleIssues, eventCollectionIssues } from '@common/events/event-catalog-validation';
@@ -8,7 +10,7 @@ import { ApiError } from '../../core/errors/app-error';
 import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
 import { BSON, Collection, Document } from 'mongodb';
 import type {
-    CatalogEntry,
+    CatalogEntry, InventoryCatalogEntry,
     GameSnapshot,
     WorkspaceCharacterRules as CharacterRules
 } from '@lib/types/workspace.type';
@@ -101,6 +103,24 @@ export class GameRepository {
             const result = await this.collection.updateOne({ _id: document['_id'], gameConfiguration: document['gameConfiguration'] }, { $set: { gameConfiguration } });
             if (result.matchedCount !== 1) {throw new Error('Game changed during genre migration. Restart middleware to retry.');}
         }
+        for await (const document of this.collection.find({$or:[{'content.inventory':{$type:'array'}},{'characterRules.inventory':{$exists:true}},{'characterRules.settings.inventory':{$exists:true}}]})) {
+            const rows = ((document['content'] as Document)?.['inventory'] ?? []) as InventoryCatalogEntry[];
+            if (!Array.isArray(rows)) {continue;}
+            const path = document['characterSchema']===1 ? 'characterRules.settings.inventory':'characterRules.inventory';
+            const settings = document['characterSchema']===1 ? (document['characterRules'] as StoredRules)?.settings : document['characterRules'] as CharacterRules;
+            if (!settings?.inventory && !Array.isArray((document['content'] as Document)?.['inventory'])) {continue;}
+            const converted = migrateInventory(rows,settings?.inventory);
+            const content = {...document['content'] as Document, inventory:converted.inventory};
+            if (converted.equipment.length) {
+                if ('equipment' in content) {throw new Error('Existing equipment requires review before inventory migration.');}
+                Object.assign(content,{equipment:converted.equipment});
+            }
+            this.checkSize({...document,content});
+            await this.backups.updateOne({migration:'material-inventory-v1',originalId:document['_id']},
+                {$setOnInsert:{original:document,migration:'material-inventory-v1'}},{upsert:true});
+            const result = await this.collection.updateOne(document,{$set:{content},$unset:{[path]:''}});
+            if (result.matchedCount!==1) {throw new Error('Inventory changed during migration. Restart middleware to retry.');}
+        }
         await this.collection.createIndex({ gameId: 1 }, { unique: true, partialFilterExpression: { gameId: { $type: 'string' } } });
     }
     private checkSize(document: Document): void {
@@ -184,9 +204,11 @@ export class GameRepository {
         const document = await this.document(id);
         const overview = this.overview(id, document);
         const entries = decodeEntries(document, id);
+        const inventory = (document['content'] as Document | undefined)?.['inventory'] as Inventory | undefined;
         return {
             id,
             name: overview.name,
+            ...(inventory && !Array.isArray(inventory) ? {inventory}:{}),
             overview,
             revision: Number(document['_revision'] ?? 0),
             entries,
@@ -210,7 +232,8 @@ export class GameRepository {
         const overview = this.overview(id, document);
         const rules: unknown = characterRules ?? document['characterRules'];
         if (rules !== globalThis.undefined && !validCharacterRules(rules)) {throw new ApiError(400, 'Invalid character rules.');}
-        const inventoryIssues = inventoryReferenceIssues(rules?.inventory,entries);
+        const current = (document['content'] as Document | undefined)?.['inventory'] as Inventory | undefined;
+        const inventoryIssues = inventoryReferenceIssues(rules?.inventory ?? (Array.isArray(current) ? globalThis.undefined : current),entries);
         if (inventoryIssues.length) {throw new ApiError(400,inventoryIssues.join(' '));}
         if (rules && validCharacterRules(document['characterRules'])) {
             const issues = characterRulesCompatibility(document['characterRules'], rules);
@@ -233,12 +256,22 @@ export class GameRepository {
         const characters=merged.characters.filter(x=>x.kind==='characters');
         const prior=document['storedCharacterRules'] as StoredRules | undefined;
         const previous=prior ? (document['content'] as Document)['characters'] as StoredCharacter[] : [];
-        const storedRules=storeRules(id,rules,characters,prior);
+        const {inventory:catalog,...settings} = rules ?? {};
+        const storedRules=storeRules(id,rules ? settings as CharacterRules : globalThis.undefined,characters,prior);
+        const existing = document['content'] as Document | undefined;
+        const content: Document = {...existing,...merged};
+        if (document['gameId']) {
+            try {
+                content['inventory'] = storeInventory(merged.inventory,catalog ?? (Array.isArray(current) ? globalThis.undefined : current));
+            } catch (error) {throw new ApiError(400,(error as Error).message);}
+            const equipment = merged.inventory.filter(entry=>entry.equipmentDefinition);
+            if (equipment.length || existing?.['equipment']) {content['equipment'] = equipment;}
+        }
         const stored=characters.map(entry=>storeCharacter(entry,previous.find(x=>x.id===entry.id),storedRules));
         const fields = document['gameId'] && (prior || characters.length || rules) ? {
-            content:{...document['content'] as Document,...merged,characters:stored},
+            content:{...content,characters:stored},
             characterRules:storedRules,characterSchema:1,_revision:revision+1
-        } : { ...(document['gameId'] ? { content: { ...document['content'] as Document, ...merged } } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
+        } : { ...(document['gameId'] ? { content } : merged), ...(rules ? { characterRules: rules } : {}), _revision: revision + 1 };
         this.checkSize({ ...document, ...fields });
         const result = await this.collection.updateOne(
             { _id: document['_id'] as import('mongodb').ObjectId, _revision: revision },
@@ -250,6 +283,7 @@ export class GameRepository {
                 'This game changed in another session. Reload game data before saving again.',
             );
         }
+        if (document['gameId']) {return this.read(id);}
         return { id, name: overview.name, overview, revision: revision + 1, entries, ...(rules ? { characterRules: rules } : {}) };
     }
 }

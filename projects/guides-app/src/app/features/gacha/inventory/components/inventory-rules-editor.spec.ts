@@ -7,10 +7,10 @@ describe('Inventory category editor', () => {
         const fixture = TestBed.createComponent(InventoryRulesEditor);
         const rules: CharacterRules = {
             levelCap: 90, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [],
-            inventory: {categories: [
-                {id: 'currency', label: 'Currency', displayOrder: 0, enabled: true},
-                {id: 'skill', label: 'Skills', displayOrder: 1, enabled: true, parentCategoryId: 'currency'},
-            ], rarities: [{rarity: 5, color: '#ffcc00'}], recipes: []},
+            inventory: {materials:[],families:[],categories: [
+                {id: 'currency', label: 'Currency', enabled: true},
+                {id: 'skill', label: 'Skills', enabled: true, parentCategoryId: 'currency'},
+            ], rarities: [{id:'5',name:'',stars: 5, color: '#ffcc00'}], recipes: []},
         };
         fixture.componentRef.setInput('rules', rules);
         fixture.componentRef.setInput('game', 'genshin');
@@ -25,9 +25,9 @@ describe('Inventory category editor', () => {
         editor.dropCategory(event as DragEvent, 0);
         expect(event.defaultPrevented).toBe(true);
         expect(editor.draggedCategory).toBeNull();
-        expect(rules.inventory!.categories.map(category => [category.id, category.displayOrder])).toEqual([['skill', 0], ['currency', 1]]);
+        expect(rules.inventory!.categories.map(category => category.id)).toEqual(['skill', 'currency']);
         expect(rules.inventory!.categories[0].parentCategoryId).toBe('currency');
-        expect(rules.inventory!.rarities).toEqual([{rarity: 5, color: '#ffcc00'}]);
+        expect(rules.inventory!.rarities).toEqual([{id:'5',name:'',stars: 5, color: '#ffcc00'}]);
         editor.categoryKey(new KeyboardEvent('keydown', {key: 'ArrowDown', altKey: true}), 0);
         expect(rules.inventory!.categories.map(category => category.id)).toEqual(['currency', 'skill']);
         editor.moveCategory(0, -1);

@@ -24,13 +24,13 @@ export function inventoryRequirementIssues(entries: Entry[],game: string,rules?:
     return [...new Set(issues)];
 }
 
-export type MaterialUsage = { id: string; name: string; quantity: number; characters: string[] };
+export type MaterialRequirementBreakdown = { id: string; name: string; quantity: number; characters: string[] };
 export type InventoryItemView = {
     item: Entry;
     owned: number;
     required: number;
     missing: number;
-    usages: MaterialUsage[];
+    usages: MaterialRequirementBreakdown[];
 };
 
 /** Only explicit saved requirements are authoritative; character goals without recipes are excluded. */
@@ -43,7 +43,7 @@ export function inventoryItems(entries: Entry[], game: string, rules?: Character
             .filter((entry) => entry.game === game && entry.kind === 'characters')
             .map((entry) => [entry.id, entry.name]),
     );
-    const usageByItem = new Map<string, MaterialUsage[]>();
+    const usageByItem = new Map<string, MaterialRequirementBreakdown[]>();
     for (const plan of plans) {
         const quantities = new Map<string, number>();
         plan.requirements.forEach((requirement) =>

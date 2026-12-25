@@ -1,3 +1,4 @@
+import {emptyInventory} from '@common/inventory/inventory-config';
 import { ImageUploadScope } from '../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../shared/directives/checkbox/checkbox';
@@ -12,8 +13,7 @@ import { characterCosts, hasCharacterGoal } from "@common/farming/farming";
 import { inventoryItems, InventoryItemView, readyPlans, requirementStatus } from "../../models/inventory-model";
 import {GameRulesEditor} from '../../../characters/components/game-rules-editor/game-rules-editor';
 import type {WorkspaceCharacterRules as CharacterRules} from '@lib/types/workspace.type';
-import type {CraftRequest} from '@lib/types/inventory.type';
-import {craftInventory, craftableBatches} from '@common/inventory/inventory-crafting';
+import {type CraftRequest, craftInventory, craftableBatches} from '@common/inventory/inventory-crafting';
 import {inventoryRequirementIssues} from '@common/inventory/inventory-requirements';
 import {parseInventoryCounts} from '../../models/inventory-counts';
 
@@ -35,7 +35,7 @@ export class Inventory {
     private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
     readonly rules = computed(() => this.store.characterRules?.()[this.game()]);
     readonly requirementIssues = computed(() => inventoryRequirementIssues(this.store.entries(),this.game(),this.rules()));
-    readonly config = computed(() => this.rules()?.inventory ?? {categories:[],rarities:[],recipes:[]});
+    readonly config = computed(() => this.store.inventories?.()[this.game()] ?? this.rules()?.inventory ?? emptyInventory());
     readonly gameName = computed(() => this.store.games?.().find(game => game.gameId === this.game())?.name ?? this.game());
     readonly accent = computed(() => this.store.games?.().find(game => game.gameId === this.game())?.color ?? 'var(--color-primary)');
     readonly editMode = signal(false);
@@ -61,7 +61,7 @@ export class Inventory {
     readonly choices = signal<Record<string,string>>({});
     readonly craftRequest = computed<CraftRequest>(() => ({recipeId:this.recipeId(),quantity:this.batches() ?? 0,chained:this.chained(),recipeChoices:this.choices()}));
     readonly reserved = computed(() => new Map(this.items().map(view => [view.item.id,view.required])));
-    readonly craftingOptions = computed(() => this.config().recipes.filter(recipe => recipe.outputItemId === this.craftItem() && recipe.enabled));
+    readonly craftingOptions = computed(() => this.config().recipes.filter(recipe => recipe.output.itemId === this.craftItem() && recipe.enabled !== false));
     readonly recipeCosts = computed(() => {
         const recipe = this.config().recipes.find(recipe => recipe.id === this.recipeId());
         const amounts = new Map<string,number>();
@@ -107,10 +107,10 @@ export class Inventory {
         return {...view,owned,missing:Math.max(0,view.required-owned)};
     }));
     readonly categoryDefinitions = computed(() => {
-        const configured = this.config().categories.filter(category => category.enabled || this.editMode()).slice().sort((a,b) => a.displayOrder-b.displayOrder || a.label.localeCompare(b.label));
+        const configured = this.config().categories.filter(category => category.enabled || this.editMode());
         const known = new Set(this.config().categories.flatMap(category => [category.id,category.label]));
         const legacy = [...new Set(this.items().map(view => view.item.category || 'Uncategorized'))].filter(value => !known.has(value));
-        return [...configured,...legacy.sort().map(id => ({id,label:id,displayOrder:999,enabled:true,icon:'',parentCategoryId:globalThis.undefined}))];
+        return [...configured,...legacy.sort().map(id => ({id,label:id,enabled:true,icon:'',parentCategoryId:globalThis.undefined}))];
     });
     readonly groups = computed(() => {
         const rows = this.visible();
@@ -140,17 +140,18 @@ export class Inventory {
     readonly neededCount = computed(() => this.items().filter((view) => view.required > 0).length);
     readonly incompleteCharacters = computed(() => this.store.entries().filter(entry => entry.game === this.game() && entry.kind === 'characters' && entry.characterCollection?.owned && hasCharacterGoal(entry.characterCollection) && characterCosts(entry.characterDefinition, entry.characterCollection).issues.length).length);
     readonly readyCount = computed(() => readyPlans(this.store.entries(), this.game()));
+    readonly disabledIds = computed(() => new Set(this.config().materials.filter(material=>material.enabled===false).map(material=>material.id)));
     readonly filtered = computed(() =>
         this.items()
             .filter((view) => {
                 const item = view.item;
                 return (
-                    [item.name, item.category, item.region ?? '',item.notes,item.description ?? '',...item.inventoryMetadata?.aliases ?? [],...item.inventoryMetadata?.tags ?? []]
+                    [item.name, this.config().categories.find(c=>c.id===item.category)?.label ?? item.category, item.region ?? '',item.notes,item.description ?? '']
                         .join(' ')
                         .toLowerCase()
                         .includes(this.search().trim().toLowerCase()) &&
                     (this.category() === null || this.matchesCategory(view,this.category()!)) &&
-                    (item.inventoryMetadata?.enabled !== false || this.editMode()) &&
+                    (!this.disabledIds().has(item.id) || this.editMode()) &&
                     (this.editMode() || this.itemCategories(view).some(id => this.config().categories.find(category => category.id === id)?.enabled !== false)) &&
                     (!this.rarity() || item.rarity === Number(this.rarity())) &&
                     (!this.region() || item.region === this.region()) &&
@@ -217,8 +218,6 @@ export class Inventory {
         });
     }
     itemCategories(view: InventoryItemView): string[] {
-        const assigned = view.item.inventoryMetadata?.categoryIds;
-        if (assigned?.length) {return assigned;}
         return [this.config().categories.find(category => category.label === view.item.category || category.id === view.item.category)?.id ?? (view.item.category || 'Uncategorized')];
     }
     dismissSettings(event:Event):void {
@@ -251,7 +250,7 @@ export class Inventory {
         });
     }
     toggleGroup(id:string):void {this.closedGroups.update(values => {const next = new Set(values); if (next.has(id)) {next.delete(id);} else {next.add(id);} return next;});}
-    rarityColor(item:Entry):string {return this.config().rarities.find(value => value.rarity === item.rarity)?.color ?? 'var(--color-bg-secondary)';}
+    rarityColor(item:Entry):string {return this.config().rarities?.find(value => value.stars === item.rarity)?.color ?? 'var(--color-bg-secondary)';}
     draftValue(view:InventoryItemView):string {return this.drafts()[view.item.id] ?? String(view.owned);}
     updateDraft(id:string,value:string):void {this.drafts.update(values => ({...values,[id]:value}));}
     async commitQuantity(view:InventoryItemView):Promise<void> {
@@ -262,8 +261,8 @@ export class Inventory {
         if (await this.persist({[view.item.id]:quantity})) {this.drafts.update(values => {const next = {...values}; Reflect.deleteProperty(next,view.item.id);return next;});}
     }
     async retryQuantities():Promise<void> {await this.persist(this.optimistic());}
-    hasRecipes(id:string):boolean {return this.config().recipes.some(recipe => recipe.enabled && recipe.outputItemId === id);}
-    openCraft(id:string):void {this.error.set('');this.craftItem.set(id);const recipes=this.config().recipes.filter(recipe=>recipe.enabled && recipe.outputItemId===id);this.recipeId.set(recipes.length===1 ? recipes[0].id : '');this.batches.set(1);this.chained.set(false);this.choices.set({});}
+    hasRecipes(id:string):boolean {return this.config().recipes.some(recipe => recipe.enabled !== false && recipe.output.itemId === id);}
+    openCraft(id:string):void {this.error.set('');this.craftItem.set(id);const recipes=this.config().recipes.filter(recipe=>recipe.enabled !== false && recipe.output.itemId===id);this.recipeId.set(recipes.length===1 ? recipes[0].id : '');this.batches.set(1);this.chained.set(false);this.choices.set({});}
     setChoice(item:string,value:string):void {this.choices.update(values => ({...values,[item]:value}));}
     async confirmCraft():Promise<void> {if (this.busy() || this.craftPreview().error) {return;} if (await this.store.craftInventory(this.game(),this.craftRequest())) {this.craftItem.set('');} else {this.error.set(this.store.error());}}
     editRules(section: 'categories' | 'recipes' = 'categories'):void {

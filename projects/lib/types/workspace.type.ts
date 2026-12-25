@@ -3,7 +3,7 @@ import type { Character, CharacterArt, Skill } from './character.type';
 import type { CharacterProgress } from './character-progress.type';
 import type { CharacterRules } from './character-rules.type';
 import type { FarmingConfig, UpgradeRecipe } from './farming-config.type';
-import type { InventoryConfig } from './inventory.type';
+import type { Inventory } from './inventory.type';
 
 import type {EventProgressAliases} from './event-progress-migration.type';
 import type { Achievement, AchievementCategory } from '@lib/types/achievements.type';
@@ -13,7 +13,6 @@ import type { Team } from '@lib/types/team.type';
 
 import type { GameRegistration } from '@lib/types/games.type';
 import type { EquipmentDefinition, EquipmentInstance, EquipmentSlot } from '@lib/types/equipment.type';
-import type {InventoryMetadata} from '@lib/types/inventory.type';
 
 /** Shared links and internal story references for the workspace catalog. */
 export type CharacterResource = {
@@ -43,7 +42,7 @@ export type WorkspaceCharacterDefinition = Pick<Character, 'guides'> &
     passiveSkills: WorkspaceCharacterSkill[];
 };
 export type WorkspaceCharacterRules = Pick<CharacterRules,'levelCap'> & Partial<Pick<CharacterRules,'teamSize'>> & {
-    inventory?: InventoryConfig;
+    inventory?: Inventory;
     configurationVersion?: string | number;
     description?: string;
     rarityLabels?: Record<string, string>;
@@ -75,7 +74,6 @@ export type Kind =
 export type Entry = {
     achievement?: Achievement;
     achievementCategory?: Omit<AchievementCategory, 'achievements'>;
-    inventoryMetadata?: InventoryMetadata;
     equipmentDefinition?: EquipmentDefinition;
     equipmentInstances?: EquipmentInstance[];
     region?: string;
@@ -136,14 +134,14 @@ export type PlayerState = {
 export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState>;
 
 /** Flat persisted compatibility fields. Domain contracts preserve the existing wire format. */
-type DomainField = 'characterDefinition' | 'characterInformation' | 'inventoryMetadata' | 'equipmentDefinition' | 'maxStack' |
+type DomainField = 'characterDefinition' | 'characterInformation' | 'equipmentDefinition' | 'maxStack' |
     'patchOverview' | 'mainStory' | 'sideStories' | 'eventStory' | 'worldQuests' | 'lore' | 'characterId' | 'eventId';
 type CatalogFields = Omit<Entry, keyof PlayerState | 'kind' | DomainField>;
 type DomainFields<Allowed extends DomainField> = Pick<Entry, Allowed> & Partial<Record<Exclude<DomainField, Allowed>, never>>;
 export type CharacterCatalogEntry = CatalogFields & DomainFields<'characterDefinition' | 'characterInformation'> & { kind: 'characters' };
 export type EventCatalogEntry = CatalogFields & DomainFields<'eventStory'> & { kind: 'events' };
 export type StoryCatalogEntry = CatalogFields & DomainFields<'patchOverview' | 'mainStory' | 'sideStories' | 'eventStory' | 'worldQuests' | 'lore' | 'characterInformation' | 'characterId' | 'eventId'> & { kind: 'story' };
-export type InventoryCatalogEntry = CatalogFields & DomainFields<'inventoryMetadata' | 'equipmentDefinition' | 'maxStack'> & { kind: 'inventory' };
+export type InventoryCatalogEntry = CatalogFields & DomainFields<'equipmentDefinition' | 'maxStack'> & { kind: 'inventory' };
 type OtherCatalogEntry = { [K in Exclude<Kind, 'characters' | 'events' | 'story' | 'inventory'>]: CatalogFields & DomainFields<never> & { kind: K } }[Exclude<Kind, 'characters' | 'events' | 'story' | 'inventory'>];
 export type CatalogEntry = CharacterCatalogEntry | EventCatalogEntry | StoryCatalogEntry | InventoryCatalogEntry | OtherCatalogEntry;
-export type GameSnapshot = { eventProgressAliases?:EventProgressAliases; id: string; name: string; revision: number; entries: CatalogEntry[]; characterRules?: WorkspaceCharacterRules; overview?: GameRegistration };
+export type GameSnapshot = { inventory?: Inventory; eventProgressAliases?:EventProgressAliases; id: string; name: string; revision: number; entries: CatalogEntry[]; characterRules?: WorkspaceCharacterRules; overview?: GameRegistration };

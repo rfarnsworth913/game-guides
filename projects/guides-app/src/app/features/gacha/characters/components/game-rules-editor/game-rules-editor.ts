@@ -11,7 +11,7 @@ import { validCharacterRules } from '@common/characters/characters';
 import { characterRulesCompatibility } from '@common/characters/character-rules';
 import { DialogFocusDirective } from '../../../../../shared/directives/dialog-focus/dialog-focus';
 import {InventoryRulesEditor} from '../../../inventory/components/inventory-rules-editor';
-import {inventoryReferenceIssues} from '@common/inventory/inventory-config';
+import {emptyInventory,inventoryReferenceIssues} from '@common/inventory/inventory-config';
 
 @Component({
     selector: 'gg-game-rules-editor',
@@ -54,7 +54,7 @@ export class GameRulesEditor implements OnInit {
 
     private rulesSnapshot(rules: CharacterRules): string {
         // Rendering the inventory editor initializes these empty lists, without a user edit.
-        return JSON.stringify({...rules, inventory: rules.inventory ?? {categories: [], rarities: [], recipes: []}});
+        return JSON.stringify({...rules, inventory: rules.inventory ? {...rules.inventory,rarities:rules.inventory.rarities ?? []} : emptyInventory()});
     }
     snapshot(): void { this.initial ??= this.rulesSnapshot(this.draft()); }
     ngOnInit(): void {

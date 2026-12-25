@@ -1,3 +1,4 @@
+import {validInventory} from '@common/inventory/inventory-config';
 import {validEventProgressAliases} from '@common/events/event-progress-migration';
 import { RequestError, type WorkspaceApi } from './workspace-api';
 import { mergeUpdates } from '../merge-updates';
@@ -44,6 +45,7 @@ export class CatalogClient {
             Number(value.revision) < 0 ||
             !('entries' in value) ||
             !validCatalog(value.entries, value.id)
+            || ('inventory' in value && !validInventory(value.inventory))
             || ('characterRules' in value && !validCharacterRules(value.characterRules))
             || ('eventProgressAliases' in value && !validEventProgressAliases(value.eventProgressAliases))
             || ('overview' in value && (!validGameOverview(value.overview) || value.overview.gameId !== value.id))
@@ -55,6 +57,7 @@ export class CatalogClient {
             name: 'overview' in value ? (value.overview as GameRegistration).name : GAMES.find((g) => g.id === value.id)?.name ?? value.id,
             revision: Number(value.revision),
             entries: value.entries,
+            ...('inventory' in value ? {inventory:value.inventory as NonNullable<GameSnapshot['inventory']>} : {}),
             ...('eventProgressAliases' in value ? {eventProgressAliases:value.eventProgressAliases as NonNullable<GameSnapshot['eventProgressAliases']>} : {}),
             ...('characterRules' in value ? { characterRules: value.characterRules as CharacterRules } : {}),
             overview: 'overview' in value ? value.overview as GameRegistration : defaultGameOverview(value.id),

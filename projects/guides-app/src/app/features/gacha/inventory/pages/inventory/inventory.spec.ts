@@ -157,11 +157,11 @@ describe('Inventory interface', () => {
         const remote = 'https://example.com/experience.png';
         store.characterRules.set({genshin: {
             levelCap: 90, rarities: [5], weaponTypes: [], damageTypes: [], roles: [], equipmentSlots: [], progressionTracks: [],
-            inventory: {categories: [
-                {id: 'currency', label: 'Credits', icon: uploaded, displayOrder: 0, enabled: true},
-                {id: 'exp', label: 'Experience', icon: remote, displayOrder: 1, enabled: true},
-                {id: 'skill', label: 'Skills', icon: '★', displayOrder: 2, enabled: true},
-                {id: 'invalid', label: 'Invalid', icon: 'data:text/html,invalid', displayOrder: 3, enabled: true},
+            inventory: {materials:[],families:[],categories: [
+                {id: 'currency', label: 'Credits', icon: uploaded, enabled: true},
+                {id: 'exp', label: 'Experience', icon: remote, enabled: true},
+                {id: 'skill', label: 'Skills', icon: '★', enabled: true},
+                {id: 'invalid', label: 'Invalid', icon: 'data:text/html,invalid', enabled: true},
             ], rarities: [], recipes: []},
         }});
         fixture.detectChanges();
@@ -272,13 +272,13 @@ describe('Inventory interface', () => {
         expect(component.closedGroups().has('Talent')).toBe(true);
         expect(component.summary()).toEqual({total:2,sufficient:1,partial:0,missing:0});
     });
-    it('uses game-defined category descendants, aliases and tags, while hiding disabled categories', async () => {
+    it('uses game-defined category descendants, material names, while hiding disabled categories', async () => {
         const {fixture,store}=await setup();const component=fixture.componentInstance;
-        store.characterRules.set({genshin:{levelCap:90,rarities:[3,5],weaponTypes:[],damageTypes:[],roles:[],equipmentSlots:[],progressionTracks:[],inventory:{categories:[{id:'parent',label:'Upgrades',displayOrder:0,enabled:true},{id:'child',label:'Talent',displayOrder:1,enabled:true,parentCategoryId:'parent'},{id:'gems',label:'Gemstone',displayOrder:2,enabled:false}],recipes:[],rarities:[]}}});
-        store.entries.update(entries=>entries.map(entry=>entry.id==='book'?{...entry,inventoryMetadata:{aliases:['Liberation'],tags:['growth'],categoryIds:['child'],enabled:true}}:entry));
-        component.category.set('parent');component.search.set('Liberation');fixture.detectChanges();
+        store.characterRules.set({genshin:{levelCap:90,rarities:[3,5],weaponTypes:[],damageTypes:[],roles:[],equipmentSlots:[],progressionTracks:[],inventory:{materials:[],families:[],categories:[{id:'parent',label:'Upgrades',enabled:true},{id:'child',label:'Talent',enabled:true,parentCategoryId:'parent'},{id:'gems',label:'Gemstone',enabled:false}],recipes:[],rarities:[]}}});
+        store.entries.update(entries=>entries.map(entry=>entry.id==='book'?{...entry,category:'child'}:entry));
+        component.category.set('parent');component.search.set('Freedom');fixture.detectChanges();
         expect(component.visible().map(view=>view.item.id)).toEqual(['book']);
-        component.search.set('growth');expect(component.visible().map(view=>view.item.id)).toEqual(['book']);
+        component.search.set('Guide');expect(component.visible().map(view=>view.item.id)).toEqual(['book']);
         component.resetFilters();expect(component.visible().map(view=>view.item.id)).toEqual(['book']);
         component.editMode.set(true);expect(component.visible()).toHaveLength(2);
     });

@@ -153,7 +153,7 @@ export class DataService {
     async inventoryForGearReview(): Promise<unknown> {
         const document = await this.getRootDocument(this.gameId ?? "");
         const content = document["content"] as Record<string, unknown> | undefined;
-        return content?.["inventory"] ?? document["inventory"] ?? [];
+        return content?.["equipment"] ?? content?.["inventory"] ?? document["inventory"] ?? [];
     }
 
     async previousGearReview(sourceId: string): Promise<GearSourceReview | null> {
@@ -221,7 +221,7 @@ export class DataService {
             rootDocument = {
                 _id: new mongoDB.ObjectId(), name: rootDocumentName,
                 version: { title: "", releaseDate: "", url: "" },
-                achievements: [], characters: [], events: [], inventory: [], plans: [], story: [], teams: [],
+                achievements: [], characters: [], events: [], plans: [], story: [], teams: [],
                 _schemaVersion: 2, _revision: 0,
             };
             if (subDocumentName) {

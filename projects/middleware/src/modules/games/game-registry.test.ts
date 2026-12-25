@@ -165,3 +165,20 @@ await test('startup leaves canonical achievements and their revisions untouched'
     assert.deepEqual(writes,[]);assert.deepEqual(backups,[]);
     assert.deepEqual(original.content,before);assert.equal(original._revision,4);
 });
+
+await test('saving inventory through the game repository keeps materials separate from character rules and player quantities', async ()=>{
+    const {repository,documents}=registryRepository();
+    const doc=documents.find(item=>item['_gameId']==='genshin')!;
+    doc['gameId']='genshin';
+    doc['content']={inventory:{materials:[],categories:[],families:[],recipes:[]}};
+    const before=await repository.read('genshin');
+    const saved=await repository.write('genshin',[...before.entries,{
+        kind:'inventory',game:'genshin',id:'manual',name:'Manual',category:'Experience',notes:'',
+        rarity:3,order:0,day:'',members:[],requirements:[],
+    }],before.revision);
+    assert.equal(saved.inventory?.materials[0].id,'manual');
+    assert.equal(saved.inventory?.categories[0].label,'Experience');
+    assert.equal(saved.characterRules,globalThis.undefined);
+    assert.equal(saved.entries.find(entry=>entry.id==='manual')?.category,saved.inventory?.categories[0].id);
+    assert.equal('quantity' in saved.inventory!.materials[0],false);
+});

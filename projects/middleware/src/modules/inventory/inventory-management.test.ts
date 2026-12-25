@@ -6,9 +6,9 @@ import type {
     PlayerState,
     WorkspaceCharacterRules as CharacterRules
 } from '@lib/types/workspace.type';
-import type {InventoryConfig, CraftRequest} from '@lib/types/inventory.type';
-import {validInventoryConfig} from '@common/inventory/inventory-config';
-import {craftInventory,craftableBatches} from '@common/inventory/inventory-crafting';
+import type {Inventory} from '@lib/types/inventory.type';
+import {validInventory} from '@common/inventory/inventory-config';
+import {type CraftRequest, craftInventory,craftableBatches} from '@common/inventory/inventory-crafting';
 import {inventoryItems,requirementStatus} from '@common/inventory/inventory-requirements';
 import {emptyCharacterCollection,emptyCharacterDefinition} from '@common/characters/characters';
 import {toCatalog} from '@common/workspace/workspace';
@@ -18,7 +18,7 @@ import {ApiError} from '../../core/errors/app-error';
 import type {CatalogRepository,AccountProgressRepository} from '../../app/app.types';
 
 const item = (id:string,quantity:number,game='genshin'):Entry => ({id,game,name:id,quantity,kind:'inventory',completed:false,target:0,category:'Materials',rarity:1,order:0,day:'',notes:'',members:[],requirements:[]});
-const config:InventoryConfig = {categories:[{id:'materials',label:'Materials',displayOrder:0,enabled:true}],rarities:[{rarity:1,color:'#64748b'}],recipes:[{id:'upgrade',outputItemId:'high',outputQuantity:2,ingredients:[{itemId:'low',quantity:3}],currencyCosts:[{itemId:'coin',quantity:5}],enabled:true},{id:'lower',outputItemId:'low',outputQuantity:3,ingredients:[{itemId:'raw',quantity:2}],enabled:true}]};
+const config:Inventory = {categories:[{id:'materials',label:'Materials',enabled:true}],materials:[],families:[],rarities:[{id:'1',name:'',stars:1,color:'#64748b'}],recipes:[{id:'upgrade',output:{itemId:'high',quantity:2},ingredients:[{itemId:'low',quantity:3}],currencyCosts:[{itemId:'coin',quantity:5}],enabled:true},{id:'lower',output:{itemId:'low',quantity:3},ingredients:[{itemId:'raw',quantity:2}],enabled:true}]};
 const request:CraftRequest = {recipeId:'upgrade',quantity:2,chained:false,recipeChoices:{}};
 const stock = [item('low',9),item('high',0),item('coin',30),item('raw',20)];
 const rules:CharacterRules = {levelCap:10,rarities:[1],weaponTypes:[],damageTypes:[],roles:[],equipmentSlots:[],progressionTracks:[],inventory:config};
@@ -50,8 +50,8 @@ await test('chained crafting uses all costs and requires an explicit choice for 
     assert.throws(() => craftInventory(emptyLow,'genshin',alternatives,{...request,chained:true}),/Choose/);
     assert.doesNotThrow(() => craftInventory(emptyLow,'genshin',alternatives,{...request,chained:true,recipeChoices:{low:'lower'}}));
     const cyclic=structuredClone(config);cyclic.recipes[1].ingredients=[{itemId:'high',quantity:1}];
-    assert.equal(validInventoryConfig(cyclic),false);
-    const categories=structuredClone(config);categories.categories[0].parentCategoryId='materials';assert.equal(validInventoryConfig(categories),false);
+    assert.equal(validInventory(cyclic),false);
+    const categories=structuredClone(config);categories.categories[0].parentCategoryId='materials';assert.equal(validInventory(categories),false);
 });
 await test('requirements share character progression calculations, aggregate equipment once, and do not count unused materials as sufficient', () => {
     const material=item('low',9);

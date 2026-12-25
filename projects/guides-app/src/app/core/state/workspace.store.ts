@@ -11,8 +11,7 @@ import { CatalogClient } from './services/catalog-client';
 import { AccountProgressClient } from './services/account-progress-client';
 import { GuestProgressStorage } from './services/guest-progress-storage';
 import { AuthStore } from "../auth/auth.store";
-import type {CraftRequest} from '@lib/types/inventory.type';
-import {craftInventory as calculateCraft} from '@common/inventory/inventory-crafting';
+import {type CraftRequest, craftInventory as calculateCraft} from '@common/inventory/inventory-crafting';
 import {inventoryItems} from '@common/inventory/inventory-requirements';
 import type { Team } from "@lib/types/team.type";
 import { TEAM_PROGRESS_ID } from "@lib/constants/team.constants";
@@ -53,6 +52,7 @@ export class WorkspaceStore {
     readonly loading = signal(false);
     readonly saving = signal(false);
     readonly games = signal<GameRegistration[]>(GAMES.map(game => defaultGameOverview(game.id)));
+    readonly inventories = signal<Record<string,NonNullable<GameSnapshot['inventory']>>>({});
     readonly characterRules = signal<Record<string, CharacterRules>>({});
     readonly teams = signal<Record<string, Team[]>>({});
     private snapshots = new Map<string, GameSnapshot>();
@@ -70,7 +70,9 @@ export class WorkspaceStore {
     private readonly writeCatalog = this.catalogClient.writeCatalog.bind(this.catalogClient);
     private showSnapshots(): void {
         this.teams.set(Object.fromEntries(this.games().map(game => [game.gameId, structuredClone(this.player[`${game.gameId}/${TEAM_PROGRESS_ID}`]?.teams ?? [])])));
-        this.characterRules.set(Object.fromEntries([...this.snapshots.values()].filter(game => game.characterRules).map(game => [game.id, game.characterRules!])));
+        this.inventories.set(Object.fromEntries([...this.snapshots.values()].filter(game=>game.inventory).map(game=>[game.id,game.inventory!])));
+        this.characterRules.set(Object.fromEntries([...this.snapshots.values()].filter(game => game.characterRules).map(game => [game.id,
+            game.inventory ? {...game.characterRules!,inventory:game.inventory} : game.characterRules!])));
         this.entries.set(
             [...this.snapshots.values()].flatMap((game) => {
                 const entries = resolveEventReferences(resolveCharacterReferences(game.entries));
@@ -332,10 +334,11 @@ export class WorkspaceStore {
         this.error.set('');
         const rules = this.characterRules()[game];
         try {
-            if (!rules?.inventory) {throw new Error('No crafting recipes configured.');}
+            const inventory = this.inventories()[game] ?? rules?.inventory;
+            if (!inventory) {throw new Error('No crafting recipes configured.');}
             if (!this.auth?.user()) {
                 const reserved = new Map(inventoryItems(this.entries(),game,rules).map(view => [view.item.id,view.required]));
-                return await this.saveInventoryQuantities(game,calculateCraft(this.entries(),game,rules.inventory,request,reserved));
+                return await this.saveInventoryQuantities(game,calculateCraft(this.entries(),game,inventory,request,reserved));
             }
             this.saving.set(true);
             const result = await this.request(`me/inventory/${game}/craft`,{...request,revision:this.progressRevision},'POST') as ProgressSnapshot;

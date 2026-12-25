@@ -1,4 +1,5 @@
-import type { Character } from './character.type';
+import type { Character } from "./character.type";
+import type { Inventory } from "./inventory.type";
 import type { GameFeature, GameVisibility } from "@lib/enums/games.enum";
 
 import type { AchievementCategory } from "./achievements.type";
@@ -21,7 +22,7 @@ export type GameDocument = {
         collectibles?: Array<CollectibleCategory>;
         characters?: Array<Character>;
         events?: Array<Event>;
-        inventory?: Array<unknown>;
+        inventory?: Inventory;
         plans?: Array<unknown>;
         story?: Array<unknown>;
         teams?: Array<unknown>;

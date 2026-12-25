@@ -1,3 +1,5 @@
+import {inventoryEntries} from './inventory-document';
+import {validInventory} from '@common/inventory/inventory-config';
 import { parseAchievementCategories } from '@common/achievements/achievement-catalog';
 import type { Document } from 'mongodb';
 import type { GameDocument, GameRegistration } from '@lib/types/games.type';
@@ -42,6 +44,11 @@ export function configurationFields(document: Document, id: string): GameDocumen
     if (document['content'] !== globalThis.undefined && (!document['content'] || typeof document['content'] !== 'object' || Array.isArray(document['content']))) {throw new Error('Invalid nested game content; original document preserved.');}
     const content = { ...document['content'] as GameDocument['content'] | undefined };
     for (const key of GAME_CONTENT_FIELDS) {
+        if (key==='inventory') {
+            const inventory:unknown = content.inventory ?? document[key];
+            if (validInventory(inventory)) {content.inventory=inventory; continue;}
+            if (inventory===globalThis.undefined) {continue;}
+        }
         if (content[key] !== globalThis.undefined && !Array.isArray(content[key])) {throw new Error(`Invalid content.${key}; original document preserved.`);}
         if (content[key] === globalThis.undefined && Array.isArray(document[key])) {Object.assign(content, {[key]: key === 'achievements' ? parseAchievementCategories(document[key]) : document[key]});}
     }
@@ -51,7 +58,13 @@ export function configurationFields(document: Document, id: string): GameDocumen
 
 /** Existing domain adapters keep their flat view until the domain-model refactor. */
 export function flatGameDocument(document: Document): Document {
-    return { ...document, ...document['content'] as Document | undefined };
+    const flat:Document = { ...document, ...document['content'] as Document | undefined };
+    const catalog:unknown = flat['inventory'];
+    if (catalog && !Array.isArray(catalog)) {
+        if (!validInventory(catalog)) {throw new Error('Invalid stored inventory.');}
+        flat['inventory'] = [...inventoryEntries(catalog,storedGameId(document)),...flat['equipment'] as unknown[] ?? []];
+    }
+    return flat;
 }
 
 export function gameContentPath(document: Document, field: string): string {

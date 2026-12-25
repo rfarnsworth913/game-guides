@@ -1,5 +1,5 @@
 import { validFarmingConfig, validRecipes } from '@common/farming/farming-config';
-import {validInventoryConfig} from '@common/inventory/inventory-config';
+import {validInventory} from '@common/inventory/inventory-config';
 import type { WorkspaceCharacterSkill as CharacterSkill, WorkspaceCharacterDefinition as CharacterDefinition, WorkspaceCharacterRules as CharacterRules, WorkspaceCharacterCollection as CharacterCollection } from '@lib/types/workspace.type';
 import { validCharacterExtension } from '@common/characters/character-extension';
 import { rankIndex } from './character-values';
@@ -84,7 +84,7 @@ export function validCharacterDefinition(value: unknown): value is CharacterDefi
     );
 }
 export function validCharacterRules(value: unknown): value is CharacterRules {
-    if (record(value) && value['inventory'] !== globalThis.undefined && !validInventoryConfig(value['inventory'])) {return false;}
+    if (record(value) && value['inventory'] !== globalThis.undefined && !validInventory(value['inventory'])) {return false;}
     if (
         !record(value) ||
         !only(value, [

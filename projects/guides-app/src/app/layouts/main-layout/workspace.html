@@ -227,10 +227,20 @@
                             </select></label
                         >
                     </div>
-                    <label
-                        >{{ e.kind === 'characters' ? 'Element / role' : 'Category'
-                        }}<input name="category" [(ngModel)]="e.category" maxlength="80"
-                    /></label>
+                    @if (e.kind === 'inventory' && store.inventories()[e.game]?.categories?.length) {
+                        <label>Category
+                            <select ggSelect name="category" [(ngModel)]="e.category">
+                                <option value="">Uncategorized</option>
+                                @for (category of store.inventories()[e.game]?.categories; track category.id) {
+                                    <option [value]="category.id">{{ category.label }}</option>
+                                }
+                            </select>
+                        </label>
+                    } @else {
+                        <label>{{ e.kind === 'characters' ? 'Element / role' : 'Category' }}
+                            <input name="category" [(ngModel)]="e.category" maxlength="80" />
+                        </label>
+                    }
                 }
                 @if (e.kind === 'events') {
                     @if (e.eventDefinition; as definition) {
@@ -295,10 +305,6 @@
                     /></label>
                 }
                 @if (e.kind === 'inventory') {
-                    <label>Aliases (comma-separated)<input name="inventoryAliases" [ngModel]="(e.inventoryMetadata?.aliases ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('aliases',$event)" /></label>
-                    <label>Tags (comma-separated)<input name="inventoryTags" [ngModel]="(e.inventoryMetadata?.tags ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('tags',$event)" /></label>
-                    <label>Category identifiers (comma-separated)<input name="inventoryCategories" [ngModel]="(e.inventoryMetadata?.categoryIds ?? []).join(', ')" (ngModelChange)="inventoryMetadataText('categoryIds',$event)" /></label>
-                    <label><input ggCheckbox name="inventoryEnabled" type="checkbox" [ngModel]="e.inventoryMetadata?.enabled !== false" (ngModelChange)="setInventoryEnabled($event)" />Enabled in inventory</label>
                     <gg-image-selector preset="material-icon" [game]="e.game" label="Item artwork" preferredImageType="icon" [value]="e.icon ?? ''" (valueChange)="e.icon = $event" />
                     <label>Region (optional)<input name="region" [(ngModel)]="e.region" maxlength="160" /></label>
                     <label>Stack limit (optional)<input name="maxStack" type="number" min="1" max="1000000000" step="1" [ngModel]="e.maxStack" (ngModelChange)="setMaxStack($event)" /></label>

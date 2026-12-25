@@ -21,7 +21,7 @@ describe('Character game rules editor', () => {
         // Vitest cannot read jsdom's File bytes to create a preview URL.
         const preview = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:category-preview');
         onTestFinished(() => preview.mockRestore());
-        const {fixture, editor} = await setup({...rules, inventory: {categories:[{id:'currency',label:'Currency',displayOrder:0,enabled:true}],rarities:[],recipes:[]}});
+        const {fixture, editor} = await setup({...rules, inventory: {materials:[],families:[],categories:[{id:'currency',label:'Currency',enabled:true}],rarities:[],recipes:[]}});
         editor.select('Inventory'); fixture.detectChanges();
         const selector = fixture.debugElement.query(By.directive(ImageSelector)).componentInstance as ImageSelector;
         const file = new File(['pending'], 'icon.png', {type:'image/png'});
@@ -34,8 +34,8 @@ describe('Character game rules editor', () => {
     });
     it.each([
         globalThis.undefined,
-        {categories: [], rarities: [], recipes: []},
-        {categories: [{id: 'currency', label: 'Currency', displayOrder: 0, enabled: true}], rarities: [{rarity: 5, color: '#ffcc00'}], recipes: []},
+        {materials:[],families:[],categories: [], rarities: [], recipes: []},
+        {materials:[],families:[],categories: [{id: 'currency', label: 'Currency', enabled: true}], rarities: [{id:'5',name:'',stars:5,color: '#ffcc00'}], recipes: []},
     ])('closes unchanged material categories without a discard prompt (%j)', async inventory => {
         const {fixture, editor, root} = await setup({...rules, inventory}, 'categories');
         await fixture.whenStable();
@@ -47,7 +47,7 @@ describe('Character game rules editor', () => {
         expect(root.querySelector('.discard-prompt')).toBeNull();
     });
     it('opens a dedicated category-definition screen with local drafts and validation', async () => {
-        const original = {...rules, inventory: {categories: [], rarities: [], recipes: []}};
+        const original = {...rules, inventory: {materials:[],families:[],categories: [], rarities: [], recipes: []}};
         const {fixture, editor, root} = await setup(original, 'categories');
         expect(root.querySelector('#rules-title')?.textContent).toBe('Material Categories');
         expect(root.querySelector('.section-editor-sidebar')).toBeNull();
