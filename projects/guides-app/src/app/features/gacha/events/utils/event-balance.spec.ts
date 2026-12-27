@@ -10,6 +10,14 @@ const range = { start: new Date(2026, 10, 17), end: new Date(2026, 10, 20) };
 const event = (id: string, startDate = '2026-11-17', endDate = '2026-11-19'): Entry => ({ id, game: 'genshin', kind: 'events', name: id, notes: '', category: '', rarity: 1, order: 0, day: '', members: [], requirements: [], completed: false, quantity: 0, target: 0, eventDefinition: eventFixture(id, { startDate: startDate || null, endDate: endDate || null, recurrence: 'none' as EventRecurrence }, { id: id, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) });
 
 describe('Balanced event scheduling', () => {
+    it('separates heavy groups when several days have equal free capacity', () => {
+        const jobs = ['a','b','c','d'].map(id => event(id));
+        const weights = new Map(jobs.slice(0,2).map(job => [balanceKey(job), 5]));
+        const plan = balanceEvents(jobs,now,range,{weights});
+        expect(plan.assignments[balanceKey(jobs[0])]).not.toBe(plan.assignments[balanceKey(jobs[1])]);
+        expect(plan.dailyLimit).toBe(2);
+    });
+
     it('sizes automatic capacity to leave a full week for limited events', () => {
         const entries = Array.from({ length: 6 }, (_, index) => event(String(index), '2026-11-17', '2026-11-25'));
         const plan = balanceEvents(entries, now);

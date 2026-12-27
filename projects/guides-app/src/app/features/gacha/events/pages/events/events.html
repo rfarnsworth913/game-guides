@@ -197,11 +197,24 @@
         @if (groups.length) {
             <details class="event-steps">
                 <summary>Tasks &middot; {{ progress(entry).completed }} / {{ progress(entry).total }}</summary>
-                @for (group of groups; track $index) {
-                    <strong>{{ group.category }} @if (group.day) { &middot; {{ group.day }} } @else if (balanceEnabled()) { &middot; Unscheduled }</strong>
-                    @for (row of group.rows; track $index) {
-                        <label><input ggCheckbox type="checkbox" [disabled]="busy() || !row.key" [checked]="row.done" (change)="toggleTask(entry, row.key)" />{{ row.title }}</label>
-                    }
+                @for (group of groups; track group.rows[0].id) {
+                    <section [class.in-view]="group.inView">
+                        <strong>{{ group.category }}
+                            @if (group.day) { &middot; {{ group.day }} }
+                            @else if (balanceEnabled() && group.remaining) { &middot; No assigned day }
+                        </strong>
+                        @if (group.hasRoutes) { <small>Complete the shared objectives and one route.</small> }
+                        @for (row of group.rows; track row.id) {
+                            <label>
+                                <input ggCheckbox type="checkbox" [disabled]="busy() || !row.key || row.blocked || row.locked" [checked]="row.done" (change)="toggleTask(entry, row.key)" />
+                                <span>{{ row.title }}
+                                    @if (row.locked) { <small>Unlocks {{ row.start }}</small> }
+                                    @if (row.route) { <small>{{ row.route }}</small> }
+                                    @for (requirement of row.prerequisites; track $index) { <small>Requires {{ requirement.text }}</small> }
+                                </span>
+                            </label>
+                        }
+                    </section>
                 }
             </details>
         }

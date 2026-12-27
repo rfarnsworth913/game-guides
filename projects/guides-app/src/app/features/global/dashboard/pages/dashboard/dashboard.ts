@@ -16,7 +16,7 @@ import type { DashboardGame, DashboardLink, DashboardProgress as Progress } from
 import type { Entry } from '@lib/types/workspace.type';
 import { eventDate, eventTiming, eventStatus, eventType, eventTypeLabel, occursOn } from '../../../../gacha/events/utils/event-calendar';
 import { eventPlanning } from '../../../../gacha/events/utils/event-planning';
-import { assignedDays } from '../../../../gacha/events/utils/event-tasks';
+import { assignedDays, dashboardObjectives } from '../../../../gacha/events/utils/event-tasks';
 import { balanceDay } from '../../../../gacha/events/utils/event-balance';
 import { readEventSchedule } from '../../../../gacha/events/utils/event-schedule-preferences';
 
@@ -51,6 +51,7 @@ export class DashboardPage {
         const schedule = readEventSchedule('gg-event-schedule-v1:' + account);
         const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).preview() : null;
         return this.events().filter(entry => plan ? assignedDays(entry, plan).includes(balanceDay(new Date(this.now()))) : occursOn(entry, new Date(this.now())))
+            .flatMap(entry => dashboardObjectives(entry,new Date(this.now()),plan))
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
     });
     readonly todayGroups = computed(() => this.games().map(game => ({ game, entries: this.todayTasks().filter(entry => entry.game === game.gameId) }))

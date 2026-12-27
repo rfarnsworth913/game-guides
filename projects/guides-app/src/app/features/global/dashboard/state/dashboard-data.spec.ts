@@ -1,3 +1,4 @@
+import {emptyPatchOverview} from '@common/quests/story-template';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { DashboardData } from './dashboard-data';
@@ -31,6 +32,17 @@ describe('Dashboard personal event writes', () => {
         data.events.set({ entries: [entry], errors: [] });
         return { data, request };
     }
+    it('saves dashboard objectives under the parent event without checking siblings', async () => {
+        const { data } = setup();
+        const rows = ['first','second'].map(id => ({id,contentType:'Story',content:id,notes:'',patch:''}));
+        const parent = {...entry,eventStory:{...emptyPatchOverview(),rows}};
+        data.events.set({entries:[parent],errors:[]});
+        await data.toggle({...parent,objectiveKey:'first'});
+        expect(data.events().entries[0].completed).toBe(false);
+        expect(new GuestProgressStorage().read()['genshin/daily'].storyRowCompletion).toEqual({first:true});
+        await data.toggle({...parent,objectiveKey:'second'});
+        expect(data.events().entries[0].completed).toBe(true);
+    });
     it('updates only device progress for a guest and persists canonical state without catalog fields', async () => {
         const { data, request } = setup();
         await data.toggle(entry);

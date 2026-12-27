@@ -8,10 +8,10 @@
         }
         <div class="task-group-collapse" [class.expanded]="expanded()" [attr.inert]="expanded() ? null : ''" [id]="'today-tasks-' + game().gameId + idSuffix()">
             <div class="task-group-rows">
-                @for (entry of entries(); track entry.game + '/' + entry.id) {
+                @for (entry of entries(); track entry.game + '/' + entry.id + '/' + entry.objectiveKey) {
                     <div class="dashboard-event task-row" [class.is-completed]="entry.completed">
-                        <input ggCheckbox #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled()" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
-                        <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}</a>
+                        <input ggCheckbox #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled() || !!entry.blocked" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
+                        <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}@if (entry.blocked) {<small>{{entry.blocked}}</small>}</a>
                         @if (now(); as time) {
                             @let deadline = timing(entry, time);
                             <span class="task-meta">

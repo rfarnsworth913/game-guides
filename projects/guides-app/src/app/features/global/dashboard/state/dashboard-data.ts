@@ -4,9 +4,10 @@ import { WorkspaceApi } from '../../../../core/state/services/workspace-api';
 import { AccountProgressClient } from '../../../../core/state/services/account-progress-client';
 import { GuestProgressStorage } from '../../../../core/state/services/guest-progress-storage';
 import { StoryPositionStore } from '../../../gacha/story-guide/state/story-position.store';
-import { setEventCompletion } from '@common/events/event-progress';
+import type { DashboardObjective } from '../../../gacha/events/utils/event-tasks';
+import { sharedEventState, setEventCompletion } from '@common/events/event-progress';
 import type { DashboardEvents, DashboardSummary } from '@lib/types/dashboard.type';
-import type { Entry } from '@lib/types/workspace.type';
+import {eventCycle} from '@common/events/event-definition';
 
 /** A disposable projection over existing personal records; writes use the calendar's progress transport. */
 @Injectable({ providedIn: 'root' })
@@ -58,18 +59,24 @@ export class DashboardData {
         } catch (reason) {if (!signal.aborted) {error.set(reason instanceof Error ? reason.message : 'Could not load this widget.');}}
         finally {if (!signal.aborted) {loading.set(false);}}
     }
-    async toggle(entry: Entry): Promise<void> {
-        if (this.saving()) {return;}
+    async toggle(entry: DashboardObjective): Promise<void> {
+        if (this.saving() || entry.blocked) {return;}
         const scope = this.scope;
         this.saving.set(true); this.saveError.set('');
         try {
             const base = this.auth.user() ? await this.account.readProgress() : { revision: 0, state: this.guest.read() };
             if (scope.signal.aborted) {return;}
             const key = `${entry.game}/${entry.id}`;
-            const change = setEventCompletion(entry, !entry.completed, base.state[key] ?? {
-                completed: entry.completed, quantity: entry.quantity, target: entry.target,
+            const state = base.state[key] ?? {
+                completed: entry.objectiveKey ? false : entry.completed, quantity: entry.quantity, target: entry.target,
                 ...(entry.storyRowCompletion ? { storyRowCompletion: entry.storyRowCompletion } : {}),
-            });
+            };
+            const current = sharedEventState(entry,state);
+            const cycle = entry.eventDefinition && eventCycle(entry.eventDefinition);
+            const change = entry.objectiveKey ? sharedEventState(entry,{
+                ...current, completed:false, ...(cycle ? {eventCycle:cycle} : {}),
+                storyRowCompletion:{...current.storyRowCompletion,[entry.objectiveKey]:!entry.completed}
+            }) : setEventCompletion(entry,!entry.completed,state);
             if (this.auth.user()) {await this.account.writeProgress(base.state, base.revision, { [key]: change });}
             else {this.guest.write(this.guest.merge(base.state, { ...base.state, [key]: change }));}
             if (scope.signal.aborted) {return;}

@@ -1,3 +1,4 @@
+import type { DashboardObjective } from '../../../gacha/events/utils/event-tasks';
 import { eventTypeIcon } from '../../../gacha/events/utils/event-subtype-icon';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, input, output, signal } from '@angular/core';
@@ -9,7 +10,7 @@ import { eventDate, eventRange, eventStatus, eventTiming, eventType, eventTypeLa
 @Component({ selector: 'gg-dashboard-task-group', imports: [CheckboxDirective, RouterLink], templateUrl: './dashboard-task-group.html', styleUrl: './dashboard-task-group.scss' })
 export class DashboardTaskGroup {
     readonly game = input.required<GameRegistration>();
-    readonly entries = input.required<Entry[]>();
+    readonly entries = input.required<DashboardObjective[]>();
     readonly now = input<number>();
     readonly showHeader = input(true);
     readonly idSuffix = input('');

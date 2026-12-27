@@ -149,7 +149,11 @@ export class Events {
         (!this.plannedDate(entry) || taskJobs(entry).some(job => !!this.balancePlan().unscheduled[balanceKey(job)]))));
     readonly plannedCount = computed(() => Object.keys(this.balancePlan().assignments).length);
     readonly scheduledCount = computed(() => this.visibleEvents().filter(entry => !!this.plannedDate(entry)).length);
-    readonly remainingCount = computed(() => this.visibleEvents().filter(entry => !entry.completed && !!this.plannedDate(entry)).length);
+    readonly remainingCount = computed(() => this.visibleEvents().reduce((total, entry) => {
+        if (entry.completed) {return total;}
+        const groups = this.tasks(entry);
+        return total + (groups.length ? groups.filter(group => group.inView && group.remaining).length : Number(!!this.plannedDate(entry)));
+    }, 0));
     readonly completedCount = computed(() => this.matching().filter(entry => entry.completed).length);
     readonly backlog = computed(() => this.unscheduled().slice().sort((a, b) => {
         const order = this.backlogSort() === 'game' ? this.gameName(a.game).localeCompare(this.gameName(b.game)) : this.backlogSort() === 'completion' ? Number(a.completed) - Number(b.completed) : 0;
@@ -363,8 +367,14 @@ export class Events {
     }
     tasks(entry: Entry) {
         const jobs = taskJobs(entry);
-        return taskGroups(entry).map((rows, i) => ({ rows, category: rows[0].category,
-            day: this.balanceEnabled() ? this.balancePlan().assignments[balanceKey(jobs[i])] : '' }));
+        const range = this.periodBounds();
+        return taskGroups(entry).map((rows, i) => {
+            const day = this.balanceEnabled() ? this.balancePlan().assignments[balanceKey(jobs[i])] : '';
+            const inView = !!day && (!range || (day >= balanceDay(range.start) && day < balanceDay(range.end)));
+            const objectives = rows.map(row => ({...row, locked: !row.done && !row.loginDate &&
+                (eventDate(row.start)?.getTime() ?? 0) > this.now()}));
+            return { rows:objectives, hasRoutes: rows.some(row => row.route), category: rows[0].category, day, inView, remaining: rows.filter(row => !row.done).length };
+        });
     }
     async toggleTask(entry: Entry, key: string | null): Promise<void> {
         if (!key || this.busy()) {return;}

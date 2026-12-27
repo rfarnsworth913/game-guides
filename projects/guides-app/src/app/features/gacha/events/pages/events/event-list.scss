@@ -87,5 +87,8 @@
 
 .event-steps { grid-column: 1 / -1; padding-inline: 8px; overflow-wrap: anywhere; }
 .event-steps summary { cursor: pointer; color: var(--accent); }
-.event-steps strong { display: block; margin: 12px 0 4px; }
+.event-steps section { margin-block: 10px; padding: 8px 12px; border-inline-start: 2px solid var(--border); }
+.event-steps section.in-view { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.event-steps strong, .event-steps small { display: block; }
+.event-steps small { opacity: .8; margin-block: 4px; }
 .event-steps label { display: flex; gap: 10px; align-items: center; padding-block: 6px; }

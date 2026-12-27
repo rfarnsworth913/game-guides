@@ -8,7 +8,7 @@ export const balanceDay = (date: Date) => `${date.getFullYear()}-${String(date.g
 const bufferDays = 7;
 type Job = { key: string; first: number; last: number; preferred: number; actualLast: number };
 export type BalancedEvents = { assignments: Record<string, string>; unscheduled: Record<string, string>; dailyLimit: number; start: string; end: string; conflicts?: string[] };
-export type BalanceOptions = { maxPerDay?: number; pins?: Record<string, string>; preferWeekdays?: boolean };
+export type BalanceOptions = { weights?: ReadonlyMap<string,number>; maxPerDay?: number; pins?: Record<string, string>; preferWeekdays?: boolean };
 
 /** One job per event or task group. Binary-search EDF feasibility minimizes the peak daily count. */
 export function balanceEvents(entries: readonly Entry[], now: Date, range?: { start: Date; end: Date } | null, options: BalanceOptions = {}, previous?: BalancedEvents | null): BalancedEvents {
@@ -104,6 +104,13 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
     for (const job of jobs) {if (!assigned.has(job.key)) {result.unscheduled[job.key] = 'Daily task limit leaves no available day before the deadline.';}}
     const loads = [...pinnedLoads];
     for (const day of assigned.values()) {loads[day]++;}
+    const effort = days.map(() => 0);
+    const weight = (key:string) => options.weights?.get(key) ?? 1;
+    for (const [key, day] of assigned) {effort[day] += weight(key);}
+    for (const [key, date] of Object.entries(result.assignments)) {
+        const day = days.findIndex(item => balanceDay(item) === date);
+        if (day >= 0) {effort[day] += weight(key);}
+    }
     // Move flexible tasks out of crowded days without increasing the optimal peak.
     let changed = true;
     const flexible = [...jobs].sort((a, b) => (b.last - b.first) - (a.last - a.first) || a.key.localeCompare(b.key));
@@ -113,8 +120,16 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
             if (!assigned.has(job.key)) {continue;}
             const current = assigned.get(job.key)!;
             let target = current;
-            for (let day = job.first; day <= Math.max(job.preferred, current); day++) {if (loads[day] < loads[target]) {target = day;}}
-            if (loads[target] + 1 < loads[current]) {
+            const size = weight(job.key);
+            const limit = size > 1 && job.preferred === job.first && job.last === job.actualLast
+                ? job.last : Math.max(job.preferred, current);
+            for (let day = job.first; day <= limit; day++) {
+                if (loads[day] < loads[target] || (loads[day] === loads[target] && effort[day] < effort[target])) {target = day;}
+            }
+            if (loads[target] + 1 < loads[current] ||
+                (loads[target] + 1 === loads[current] && effort[target] + size < effort[current])) {
+                effort[current] -= size;
+                effort[target] += size;
                 loads[current]--; loads[target]++; assigned.set(job.key, target); changed = true;
             }
         }

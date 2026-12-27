@@ -1,3 +1,5 @@
+import { dashboardObjectives, taskJobs } from '../../utils/event-tasks';
+import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 import { eventPlanning } from '../../utils/event-planning';
 import { balanceKey } from '../../utils/event-balance';
 import { eventFixture } from '@common/testing/event-fixture';
@@ -65,6 +67,77 @@ describe('Event tracking', () => {
         expect(groups.map(group => group.day)).toEqual(['2026-10-29', '2026-10-30']);
         await page.toggleTask(entry, 'one');
         expect(store.entries()[0].storyRowCompletion).toEqual({one: true});
+    });
+
+    it('spreads independent stages over separate days with stable assignments', () => {
+        const {fixture, store} = setup();
+        const rows = Array.from({length: 7}, (_, i) => ({
+            id: 'stage-' + (7 - i), contentType: 'Limited', content: 'Stage ' + i, patch: '', notes: ''
+        }));
+        const entry = {...event, eventStory: {...emptyPatchOverview(), rows}};
+        store.entries.set([entry]);
+        const page = fixture.componentInstance;
+        page.setBalance(true);
+        fixture.detectChanges();
+        const groups = page.tasks(entry);
+        expect(groups.map(group => group.rows.length)).toEqual([3, 3, 1]);
+        const days = groups.map(group => group.day);
+        expect(new Set(days).size).toBe(3);
+        expect(days).toEqual([...days].sort());
+        expect(page.tasks({...entry, storyRowCompletion: {'stage-7': true}}).map(group => group.day))
+            .toEqual(groups.map(group => group.day));
+    });
+
+    it('shows alternative endings as a single scheduled choice', () => {
+        const {fixture, store} = setup();
+        const rows = ['shared', 'left', 'right'].map(id => ({
+            id, groupId: 'paths', contentType: 'Limited', content: id, patch: '', notes: ''
+        }));
+        const entry: Entry = {...event, eventStory: {...emptyPatchOverview(), rows, groups: [{
+            id: 'paths', title: 'Paths', trackHeaderCompletion: true, headerCompletion: 'all-required',
+            headerTask: {...rows[0], id: 'header'}, routesEnabled: true,
+            routes: ['left', 'right'].map(id => ({id, title: id, objectiveIds: [id]}))
+        }]}};
+        store.entries.set([entry]);
+        const page = fixture.componentInstance;
+        page.setBalance(true);
+        fixture.detectChanges();
+        const groups = page.tasks(entry);
+        expect(groups).toHaveLength(1);
+        expect(groups[0].rows.map(row => row.route)).toEqual(['', 'left', 'right']);
+        expect(groups[0].day).toBeTruthy();
+        const chosen = {...entry,storyRowCompletion:{left:true}};
+        expect(page.tasks(chosen)[0].rows[2].blocked).toBe(true);
+        expect(dashboardObjectives(chosen,new Date(2026,9,29),null).map(row => row.objectiveKey)).toEqual(['shared','left']);
+    });
+
+    it('catches up missed logins one per day without extending expiry', () => {
+        const rows = [1,2,3,4].map(loginDay => ({id:'login'+loginDay,loginDay,content:'Day '+loginDay,contentType:'Login',notes:'',patch:''}));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        const today = new Date(2026,9,31,12);
+        const plan = eventPlanning([entry],today,'guest','',{}).resolve();
+        const ids = taskJobs(entry).map(balanceKey);
+        expect(ids.map(id => plan.assignments[id])).toEqual(['2026-10-31','2026-11-01','2026-11-02',globalThis.undefined]);
+        expect(plan.unscheduled[ids[3]]).toBeTruthy();
+        expect(dashboardObjectives(entry,today,plan).map(item => item.objectiveKey)).toEqual(['login1']);
+        const updated = {...entry, storyRowCompletion:{login1:true}};
+        expect(eventPlanning([updated],today,'guest','',{}).resolve().assignments).toEqual(plan.assignments);
+    });
+
+    it('keeps a dependent objective behind its release-gated prerequisite', () => {
+        const rows = [
+            {id:'after',content:'Finale',contentType:'Limited',patch:'',notes:'',context:{prerequisites:[
+                {targetId:'before',text:'Opening',type:StoryRequirementType.Prerequisite}
+            ]}},
+            {id:'before',content:'Opening',contentType:'Story',patch:'',notes:'',context:{startDate:'2026-10-31'}}
+        ];
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        const plan = eventPlanning([entry],new Date(2026,9,29,12),'guest','',{}).resolve();
+        const [after,before] = taskJobs(entry).map(job => plan.assignments[balanceKey(job)]);
+        expect(before >= '2026-10-31' && after >= before).toBe(true);
+        const today = new Date(2026,10,1,12);
+        expect(dashboardObjectives(entry,today,null)[0].blocked).toBeTruthy();
+        expect(dashboardObjectives({...entry,storyRowCompletion:{before:true}},today,null)[0].blocked).toBeFalsy();
     });
 
     it('places numbered login objectives on their individual days', () => {
