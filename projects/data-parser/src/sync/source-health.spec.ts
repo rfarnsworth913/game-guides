@@ -7,6 +7,14 @@ const empty = { emptySince: {}, issues: [] };
 const report: GameReport = { game: 'wuwa', name: 'Wuthering Waves', status: 'ok', dynamic: 0, recurring: 0, errors: [],
     sources: [{ id: 'Events', url: 'https://wutheringwaves.wiki.gg/wiki/Event', status: 'ok', count: 0 }] };
 
+it('flags omitted event dates even when other rows were imported and clears corrected rows', () => {
+    const skipped = [{title:'Northward to Peril',period:'2026-07-10 – 2026-04-16',reason:'Missing or invalid start/end dates'}];
+    const source = {...report.sources[0],count:10};
+    const health = evaluateHealth({...report,sources:[{...source,skipped}]},new Date(),empty);
+    expect(health.issues[0].detail).toContain(skipped[0].period);
+    expect(evaluateHealth({...report,sources:[source]},new Date(),health).issues).toEqual([]);
+});
+
 it('only rewrites exact retired wiki hosts and retains article fragments', () => {
     expect(canonicalWikiUrl('https://acecombat.fandom.com/wiki/Aces?a=1#A')).toBe('https://acecombat.wiki.gg/wiki/Aces?a=1#A');
     expect(canonicalWikiUrl('https://wutheringwaves.fandom.com/wiki/Event')).toBe(report.sources[0].url);

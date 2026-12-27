@@ -26,6 +26,8 @@ export function evaluateHealth(report: GameReport, now: Date, previous: Health):
         if (source.status === 'failed') {
             detail = source.error?.match(/^Unexpected redirect to [a-z0-9.-]+$/i)?.[0] ?? 'Source could not be read or parsed. Check the weekly parser report.';
             if (previous.emptySince[id]) { next.emptySince[id] = previous.emptySince[id]; }
+        } else if (source.skipped?.length) {
+            detail = source.skipped.map(row => row.title + ' (' + row.period + ') — ' + row.reason).join(' · ');
         } else if (source.id === 'Version' && report.version) {
             const released = new Date(report.version.releaseDate ?? '').getTime();
             if (!Number.isFinite(released)) { detail = 'No release date could be verified.'; }
