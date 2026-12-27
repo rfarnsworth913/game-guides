@@ -44,7 +44,8 @@ const address = server.address();
 assert.ok(address && typeof address !== "string");
 const origin = `http://127.0.0.1:${address.port}`;
 const waits: Array<number> = [];
-const browser = new BrowserSource(true, 45_000, {pause: async milliseconds => {waits.push(milliseconds);await Promise.resolve();}});
+const headless = process.env["E2E_HEADED"] !== "1";
+const browser = new BrowserSource(headless, 45_000, {pause: async milliseconds => {waits.push(milliseconds);await Promise.resolve();}});
 try {
     let capturedHtml = '';
     const page = await browser.read(origin, async (_data, html) => {capturedHtml = html;});
@@ -85,13 +86,13 @@ try {
     for (const index of [1, 3]) {assert.ok(waits[index] >= 10_000 && waits[index] <= 30_000);}
     assert.equal(waits[2], 10_000);
     assert.equal(waits[4], 10_000);
-    const recovery = new BrowserSource(true, 45_000, {pause: async () => {await delay(300);}});
+    const recovery = new BrowserSource(headless, 45_000, {pause: async () => {await delay(300);}});
     try {
         assert.equal((await recovery.read(`${origin}/recovering`)).title, "Fixture schedules",
             "An initial 403 must not prevent a successful navigation during the page wait.");
     } finally {await recovery.close();}
     const indexingWaits: Array<number> = [];
-    const indexing = new BrowserSource(true, 45_000, {
+    const indexing = new BrowserSource(headless, 45_000, {
         navigationDelay: { min: 30_000, max: 60_000 },
         pause: milliseconds => { indexingWaits.push(milliseconds); return Promise.resolve(); },
     });

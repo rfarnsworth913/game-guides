@@ -1064,7 +1064,12 @@ try {
     const beforeDashboard = await repository.read('genshin');
     const today = new Date();
     const dashboardDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    await repository.write('genshin', [...beforeDashboard.entries, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({ ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily', eventDefinition: eventFixture(`Dashboard daily ${index + 1}`, { startDate: dashboardDay || null, endDate: dashboardDay || null, recurrence: 'daily' as EventRecurrence }, { id: `dashboard-daily-${index}`, classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }))], beforeDashboard.revision);
+    const objectives = {...emptyPatchOverview(),rows:['Opening','Finale'].map((content,index) => ({
+        id:'objective-'+index, content, contentType:'Story', patch:'1', notes:''
+    }))};
+    const festival: CatalogEntry = {...baseEntry,id:'festival',kind:'events',name:'Festival',category:'activity',
+        eventStory:objectives,eventDefinition:eventFixture('Festival',{startDate:dashboardDay,endDate:dashboardDay},{content:objectives})};
+    await repository.write('genshin', [...beforeDashboard.entries, festival, ...Array.from({ length: 24 }, (_, index): CatalogEntry => ({ ...baseEntry, id: `dashboard-daily-${index}`, kind: 'events', name: `Dashboard daily ${index + 1}`, category: 'daily', eventDefinition: eventFixture(`Dashboard daily ${index + 1}`, { startDate: dashboardDay || null, endDate: dashboardDay || null, recurrence: 'daily' as EventRecurrence }, { id: `dashboard-daily-${index}`, classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }))], beforeDashboard.revision);
     const dashboardRequests: string[] = [];
     const dashboardRequest = (request: { url(): string }) => {dashboardRequests.push(new URL(request.url()).pathname);};
     editor.on('request', dashboardRequest);
@@ -1112,9 +1117,15 @@ try {
     assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height >= 400 && header.scrollHeight <= header.clientHeight + 1), true);
     assert.equal(await editor.$('gg-game-dashboard [aria-label="Patch Overview"]'), null);
     assert.equal(await editor.$$eval('gg-game-dashboard .active-events .event-row', rows => rows.length), 0, 'Routine daily tasks are not duplicated in Active Events.');
-    await editor.click('gg-game-dashboard .events-panel .dashboard-event-completion');
+    const opening = 'gg-game-dashboard .events-panel input[aria-label*="Festival"][aria-label*="Opening"]';
+    const finale = 'gg-game-dashboard .events-panel input[aria-label*="Festival"][aria-label*="Finale"]';
+    await editor.click(opening);
     await editor.waitForFunction(() => document.querySelector('gg-game-dashboard .events-panel details summary')?.textContent?.includes('(1)'));
+    await editor.reload({waitUntil:'networkidle'});
+    await editor.waitForSelector('gg-game-dashboard .events-panel details summary');
+    assert.equal(await editor.isChecked(finale),false,'Completing one objective leaves its sibling unchecked.');
     await editor.click('gg-game-dashboard .events-panel details summary');
+    assert.equal(await editor.isChecked(opening),true,'The completed objective survives reload.');
     await editor.click('gg-game-dashboard .events-panel details .dashboard-event-completion');
     await editor.waitForFunction(() => !document.querySelector('gg-game-dashboard .events-panel details'));
     await editor.evaluate(() => {document.querySelectorAll('gg-game-dashboard .widget-column').forEach(column => {column.scrollTop = 0;});});
@@ -1246,7 +1257,7 @@ try {
     const beforeEquipment = await repository.read('genshin');
     const equipmentRules:CharacterRules = {...beforeEquipment.characterRules!,equipmentSlots:[{id:'weapon',label:'Weapon',system:'weapon',allowedTypes:['sword'],limit:1}]};
     const equipmentCatalog:CatalogEntry[] = [
-        {...baseEntry,id:'e2e-ore',kind:'inventory',name:'Fixture ore'},
+        {...baseEntry,id:'e2e-ore',kind:'inventory',name:'Fixture ore',rarity:1},
         {...baseEntry,id:'e2e-sword',kind:'inventory',name:'Fixture sword',equipmentDefinition:{typeId:'sword',weaponType:'Sword',progressionTracks:[{id:'level',label:'Weapon level',type:'level',minValue:1,maxValue:2,displayOrder:0,upgradeCosts:[{fromValue:1,toValue:2,materials:[{itemId:'e2e-ore',quantity:7}]}]}]}},
     ];
     await repository.write('genshin',[...beforeEquipment.entries,...equipmentCatalog],beforeEquipment.revision,equipmentRules);
