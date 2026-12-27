@@ -98,6 +98,7 @@ const starRailTasks = new Map([
     ['the fluffy movie: overheated', 'Flagship'],
     ['cosmic aesthetics: phantasia showstage', 'Costume Warp'],
     ['myriad symphony', 'Login'],
+    ['planar fissure', 'Bonus Drops Event'],
     ['relic recon', 'Relic Recon'],
     ['stellar companions', 'Character Selector'],
     ['daily training', 'Daily'], ['echo of war', 'Combat'], ['currency wars', 'Currency Wars'],

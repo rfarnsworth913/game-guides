@@ -460,6 +460,11 @@ await test('Star Rail clears expired Combat seasons but keeps weekly resets and 
     assert.deepEqual(clearExpiredReviewedEvents('hsr', [season], [season.id], now), [season]);
 });
 
+await test('Star Rail maps Planar Fissure to Bonus Drops Event', () => {
+    const event = eventFixture('Planar Fissure', {startDate:'2027-01-04', endDate:'2027-01-18'});
+    assert.equal(mergeEventDefinitions([event], [], 'hsr', now)[0].classification.subType, 'Bonus Drops Event');
+});
+
 await test('Star Rail classifies reviewed activities and keeps them through the final server day', () => {
     const rows = ['Cosmic Aesthetics: Phantasia Showstage', 'Myriad Symphony', 'Relic Recon', 'Stellar Companions']
         .map(name => eventFixture(name, {startDate:'2026-11-11', endDate:'2026-12-23'}));

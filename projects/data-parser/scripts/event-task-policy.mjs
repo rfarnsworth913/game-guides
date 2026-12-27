@@ -1,0 +1,133 @@
+const skip = {
+    endfield: ['Umbral Monument', 'Supply Exploration Day', 'Sanity Supply', 'Etchspace Salvage', 'Contingency Contract',
+        'Echoes of War', 'Trial of Swordmancy', "Carly's Fairytale of the Valley", 'Combat Drills: Kay',
+        'Umbral Monument: Contention of Deathly Silences'],
+    fgo: ['Mystery House Crafters', "Da Vinci's Workshop", 'Christmas 2026 Event (US)'],
+    wuwa: ['Next Stop: Rinascita', 'Tower of Adversity', 'Next Stop: Lahai-Roi', 'Windrider Project',
+        'Rumbling Hollows', 'Startorch for You', 'Endstate Matrix: Doomsday Cycle', 'Lahai-Roi Pioneers',
+        'Tales of the Isles', 'Solaris New Voyage Celebration', 'Banners Never Fall'],
+    zzz: ['Shiyu Defense', 'Battle Trial: Tidal Wave', 'ChaPanda × Zenless Zone Zero'],
+    genshin: ['Lantern Rite', 'Artifact Definition', "Across the Frozen Wilds, Honing One's Edge", 'Unreconciled Stars',
+        'Trial of the Usurper', 'Raiment Collection: Valor Unbound', 'Names Forged Beneath Blazing Skies',
+        'Stygian Onslaught', 'A Contest of Wits', 'Miliastra Wonderland', 'Serenitea Pot',
+        'Overflowing Favor', "The Forge Realm's Temper: Game of Wits", 'Genius Invokation TCG'],
+};
+
+export function eligible(game, event, now = new Date()) {
+    const end = event.schedule.endDate;
+    const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+    if (end && (/^\d{4}-\d{2}-\d{2}$/.test(end) ? end < today : new Date(end) <= now)) {return false;}
+    if (['daily','weekly','weekly-linked','biweekly','monthly'].includes(event.schedule.recurrence)) {return false;}
+    if (skip[game]?.includes(event.name) || (game === 'genshin' && event.name.startsWith('To Temper Thyself and Journey Far'))) {return false;}
+    const type = event.classification.subType ?? '';
+    if (/^(bonus drops?|drop boost|overflowing favor)( event)?$/i.test(type)) {return false;}
+    if (game === 'hsr' && (event.name === 'Planar Fissure' ||
+        (type === 'Combat' && event.schedule.recurrence && event.schedule.recurrence !== 'none'))) {return false;}
+    if (game === 'nte' && event.name.startsWith('NTE V1.6 Fan Creation Event')) {return false;}
+    if (game === 'genshin' && ['Strategic Planning: Insightful Inquiry', "The Wind's Refrain, the Flower's Name"].includes(event.name)
+        && String(event.schedule.startDate).slice(0,10) > today) {return false;}
+    if (game === 'silver-palace' && ['Repertoire','Monologue'].includes(type)) {return false;}
+    return !/\b(wish|warp|summoning|summon|gacha|convene|procurement|battle pass|banner|signal search)\b/i.test(type);
+}
+
+export function specificTasks(game, event, page, add, login) {
+    if (game === 'silver-palace' && event.name.startsWith('Brainstorm:')) {
+        const sections = page.sections ?? [];
+        const index = sections.findIndex(s => s.heading === 'Brainstorm');
+        if (index < 0) {return true;}
+        const until = sections[index].text.match(/until\s+(\w+ \d+)/i)?.[1];
+        const end = new Date(event.schedule.endDate);
+        end.setUTCDate(end.getUTCDate()+1);
+        // The gauntlet page shows one rotation and labels it by the next reset.
+        if (until !== end.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})) {return true;}
+        for (const section of sections.slice(index+1)) {
+            if (!/^Hypothesis \d+$/.test(section.heading)) {break;}
+            const bosses = [...section.text.matchAll(/^(.+)\nTeam \d+,/gm)].map(m=>m[1]);
+            add([section.heading,...bosses].join(' — '),'Limited','Brainstorm ' + until);
+        }
+        return true;
+    }
+    if (game === 'zzz' && event.name === 'Annihilation Simulacrum') {
+        for (const section of page.sections ?? []) {
+            const title = section.heading.replace(/\[\]$/,'');
+            if (/^Integrated .+ Challenge$/.test(title)) {add(title,'Limited','Stages');}
+        }
+        return true;
+    }
+    if (game === 'zzz' && event.name === 'Myriad Endgame') {
+        for (const section of page.sections ?? []) {
+            const title = section.heading.replace(/\[\]$/,'');
+            if (!/^(Battle \d+|Ending #\d+)/.test(title)) {continue;}
+            for (const [,stage,role] of section.text.matchAll(/^(\d+-\d+)\n(Required|Optional)$/gm)) {
+                add(title + ' · ' + stage,'Limited',title,undefined,undefined,undefined,
+                    {optional:role==='Optional', ...(title.startsWith('Ending') ? {route:title} : {})});
+            }
+        }
+        return true;
+    }
+    const type = event.classification.subType ?? '';
+    if (/^(Character Trial|Test Run|Agent Trial|Resonator Trial)$/i.test(type)) {
+        for (const table of page.tables ?? []) {
+            const i = table.headers.findIndex(h => /^(character|trial unit|trial character|trial agent|trial resonator)$/i.test(h.trim()));
+            if (i < 0) {continue;}
+            for (const cells of table.rows) {
+                const name = cells[i]?.text.replace(/\u00ad/g,'').trim().split('\n')[0];
+                if (name) {add(name, 'Character Trial', table.heading);}
+            }
+        }
+        if (/^Test Run - /.test(event.name)) {
+            for (const name of event.name.slice(11).split(',')) {add(name,'Character Trial','Trial roster');}
+        }
+        return true;
+    }
+    if (/login|sign.in/i.test(type)) {
+        if (game === 'fgo' && /^(Another Christmas Countdown Calendar|FGO Advent Calendar) 2026/.test(event.name)) {
+            login(25);
+            return true;
+        }
+        const count = page.text?.match(/\b(?:log\s*in|sign\s*in)(?:\s+to the game)?\s+(?:for\s+)?(?:a total of\s+)?(\d{1,2}|seven)\s+(?:consecutive\s+|different\s+)?days?\b/i);
+        if (count) {login(count[1].toLowerCase() === 'seven' ? 7 : Number(count[1]));}
+        for (const table of page.tables ?? []) {
+            const headers = table.headers.map(h=>h.trim());
+            if (/^(login )?day$/i.test(headers[0]) && headers.slice(1).every((h,i)=>Number(h)===i+1)) {login(headers.length-1);}
+            headers.forEach((header,i)=>{
+                if (!/^(login )?day$/i.test(header)) {return;}
+                for (const row of table.rows) {
+                    const day = Number(row[i]?.text.trim().match(/^(?:Day\s*)?(\d{1,2})$/i)?.[1]);
+                    if (day) {add('Login - Day '+day,'Login',table.heading,day);}
+                }
+            });
+        }
+        return true;
+    }
+    if (game !== 'endfield') {return false;}
+    if (event.name === 'I Dream of Honey Waffles') {
+        const mission = page.text.match(/Complete the side mission \[([^\]]+)\]/i);
+        if (mission) {add(mission[1], 'Limited', 'Event Details');}
+    }
+    if (event.name === 'Umbral Monument: Marked by Dark Shadows') {
+        for (const title of ['Tri-Aggelated Targeting','Feral Carnage of Shadow','Sudden Roar of Oblivion','Arc of Shadow Flare']) {
+            add(title,'Permanent','Stage guides');
+        }
+    }
+    if (event.name === "Runners' Steeplechase") {
+        for (const title of ['Pavilion Hop','Wind Step','Bastion Trek','Cloud Stroll']) {add(title,'Limited','Track');}
+        return true;
+    }
+    if (/^Season of (Wariness|Scattering)$/.test(event.name)) {
+        const cycles = page.tables.find(t=>t.headers[0]==='Cycle Name')?.rows ?? [];
+        const blocks = page.text.split('This cycle is available').slice(1);
+        cycles.forEach(([title,period], i)=>{
+            const [startDate,endDate] = period.text.match(/\d{4}\/\d\d\/\d\d/g)?.map(s=>s.replaceAll('/','-')) ?? [];
+            const context = {startDate,endDate};
+            const fights = blocks[i]?.split('Normal Mode').slice(0,-1) ?? [];
+            if (!fights.length) {add(title.text,'Limited',period.text,null,context);}
+            for (const fight of fights) {
+                const name = fight.trim().split('\n').at(-2);
+                if (name) {add(title.text + ' — ' + name,'Limited',period.text,null,context);}
+            }
+        });
+        return true;
+    }
+    return false;
+}

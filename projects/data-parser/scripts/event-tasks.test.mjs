@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { eventTasks } from './event-tasks.mjs';
+import { eligible } from './event-task-policy.mjs';
+
+const event = {id: 'example', name: 'Circle Gifts', classification: {}, url: 'https://example.com/events'};
+test('skips recurring combat only in Star Rail and defers upcoming events until release', () => {
+    const combat = {...event, classification:{subType:'Combat'}, schedule:{recurrence:'custom'}};
+    assert.equal(eligible('hsr',combat),false);
+    assert.equal(eligible('zzz',combat),true);
+    const upcoming = {...event,name:'Strategic Planning: Insightful Inquiry',schedule:{startDate:'2027-01-08'}};
+    assert.equal(eligible('genshin',upcoming,new Date(2027,0,7)),false);
+    assert.equal(eligible('genshin',upcoming,new Date(2027,0,8)),true);
+});
+test('uses wiki unlocks in walkthrough order without inventing missing raid times', () => {
+    const name = 'Space Phantasmoon (US)';
+    const guide = {title:'Space Phantasmoon - Walkthrough',rows:['Ep1-1','Free: Test','Ep2-1'].map(content =>
+        ({day:1, candidate:{content,contentType:'Story',context:{startDate:'wrong'}}}))};
+    const page = {tables:[{heading:'Main Quest Release Dates',rows:[
+        [{text:'Episode 0 & Episode 1'},{text:'2026-12-24 20:00 PST'}],
+        [{text:'Episode 2'},{text:'2026-12-25 20:00 PST'}]
+    ]}]};
+    const rows = eventTasks('fgo',{...event,name},page,false,guide);
+    assert.deepEqual(rows.map(r=>r.candidate.context?.startDate),['2026-12-24T20:00:00-08:00',undefined,'2026-12-25T20:00:00-08:00']);
+    assert.equal(rows[1].needsTimingReview,true);
+});
+test('keeps Brainstorm stages scoped to the matching rotation', () => {
+    const page = {sections:[{heading:'Hypothesis 1'},{heading:'Brainstorm',text:'until Jan 11'},
+        {heading:'Hypothesis 1',text:'Enemy\nTeam 1, level 75'},{heading:'Rewards'}]};
+    const tasks = endDate => eventTasks('silver-palace',{...event,name:'Brainstorm: Phase 1',schedule:{endDate}},page);
+    assert.equal(tasks('2027-01-10').length,1);
+    assert.equal(tasks('2027-01-24').length,0);
+});
+test('keeps Myriad endings separate and optional stages optional', () => {
+    const sections = [1,2].map(n=>({heading:'Ending #'+n+'[]',text:'3-1\nRequired\n3-4\nOptional'}));
+    const rows = eventTasks('zzz',{...event,name:'Myriad Endgame'},{sections});
+    assert.deepEqual(rows.map(r=>r.route),['Ending #1','Ending #1','Ending #2','Ending #2']);
+    assert.equal(rows.filter(r=>r.candidate.optional).length,2);
+});
+test('matches indexed Delver stages with numbered suffixes while keeping new objectives', () => {
+    const delver = {...event, name: 'Delver of the Cryptic: Example',
+        content: {rows: [{id: 'first', content: 'Pressure Sensitive'}]}};
+    const page = {tables: [{heading: 'Stages', headers: ['Stage'], rows:
+        ['Pressure Sensitive (Stage 1)', 'Pressure Sensitive', 'Crane Support (Stage 2)'].map(text => [{text}])}]};
+    const pending = eventTasks('endfield', delver, page).filter(row => !row.existingId);
+    assert.deepEqual(pending.map(row => row.candidate.content), ['Crane Support (Stage 2)']);
+});
+test('drops expired, recurring and summoning events, keeping the final calendar day', () => {
+    const now = new Date(2026,11,26,13);
+    const check = (endDate,recurrence,subType) => eligible('hsr',{...event,schedule:{endDate,recurrence},classification:{subType}},now);
+    assert.equal(check('2026-12-26','none','Login'),true);
+    assert.equal(check('2026-12-25','none','Login'),false);
+    assert.equal(check(null,'weekly-linked','Combat'),false);
+    assert.equal(check(null,'none','Light Cone Warp'),false);
+});
+test('retains the explicit login count and excludes pass objectives', () => {
+    const calendar = {...event,name:'FGO Advent Calendar 2026 (US)',classification:{subType:'Login Event'}};
+    assert.equal(eventTasks('fgo',calendar,{}).length,25);
+    assert.deepEqual(eventTasks('genshin',event,{tables:[{heading:'Battle Pass Missions',headers:['Mission'],rows:[[{text:'Clear quest'}]]}]}),[]);
+});
+test('extracts the trial roster without support characters', () => {
+    const trial = {...event,classification:{subType:'Character Trial'}};
+    const page = {tables:[{heading:'Group',headers:['Trial Unit','Party'],rows:[[{text:'Robin\nRobin'},{text:'Support'}]]}]};
+    assert.deepEqual(eventTasks('zzz',trial,page).map(t=>t.candidate.content),['Robin']);
+});
+test('shared patch notes isolate login counts', () => {
+    const page = {text: '● Circle Gifts\nDetails: Log in for a total of 7 days to earn rewards.\n● Another\nLog in for 9 days'};
+    assert.equal(eventTasks('nte', event, page, true).length, 7);
+    assert.deepEqual(eventTasks('nte', {...event, name: 'Unknown'}, page, true), []);
+});
+test('shared tables match event rows and preserve indexed IDs', () => {
+    const page = {tables: [{headers: ['Event', 'Story Quest'], rows: [
+        [{text: 'Another'}, {text: 'Wrong'}], [{text: 'Circle Gifts'}, {text: 'The Beginning'}]
+    ]}]};
+    const rows = eventTasks('genshin', {...event, content: {rows: [{id: 'first', content: 'The Beginning'}]}}, page, true);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].existingId, 'first');
+    assert.equal(rows[0].candidate.contentType, 'Story');
+});
+test('reward columns, generic schedules and login labels do not generate tasks', () => {
+    const page = {tables: [{headers: ['Event', 'Period', 'Rewards'], rows: [[{text: 'Circle Gifts'}]]}]};
+    assert.deepEqual(eventTasks('hsr', {...event, classification: {subType: 'Login'}}, page), []);
+});
+test('numbered login calendars and prose deduplicate by day', () => {
+    const page = {tables: [{headers: ['Login Day', '1', '2'], rows: []}], text: 'Log in for 2 days'};
+    assert.deepEqual(eventTasks('endfield', event, page).map(t => t.day), [1, 2]);
+});
+test('walkthrough lists separate objectives from navigation and duplicate rows', () => {
+    const page = {sections: [{heading: 'Walkthrough', text: 'Contents\n1. Defeat the boss\n2. Defeat the boss'}]};
+    assert.equal(eventTasks('wuwa', event, page).length, 1);
+});

@@ -20,6 +20,7 @@
     "middleware:test": "node projects/middleware/scripts/test.mjs",
     "middleware:test:coverage": "node projects/middleware/scripts/test.mjs --coverage",
     "ng": "ng",
+    "parser:event-tasks": "node --import tsx projects/data-parser/scripts/review-event-tasks.mjs",
     "parser:browser-test": "tsx projects/data-parser/src/test/browser-smoke.ts",
     "parser:collectibles": "tsx projects/data-parser/src/main.ts --collectibles-only",
     "parser:check": "tsc -p projects/data-parser/tsconfig.json",
