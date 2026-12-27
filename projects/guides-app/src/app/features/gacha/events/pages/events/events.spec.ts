@@ -1,3 +1,4 @@
+import { eventPlanning } from '../../utils/event-planning';
 import { balanceKey } from '../../utils/event-balance';
 import { eventFixture } from '@common/testing/event-fixture';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
@@ -24,6 +25,20 @@ describe('Event tracking', () => {
             removeItem: (key: string) => values.delete(key) });
     });
     afterEach(() => {vi.restoreAllMocks(); vi.unstubAllGlobals();});
+    it('keeps today stable through empty loads and catalog additions until rebalance or rollover', () => {
+        const now = new Date(2026, 9, 29, 12);
+        const plan = (entries: Entry[]) => eventPlanning(entries, now, 'guest', '', {});
+        const first = plan([event]).resolve();
+        plan([]).resolve();
+        const extra = {...event, id: 'aaa'};
+        const refreshed = plan([{...event, completed: true}, extra]).resolve();
+        expect(refreshed.assignments[balanceKey(event)]).toBe(first.assignments[balanceKey(event)]);
+        expect(refreshed.assignments[balanceKey(extra)]).toBe('2026-10-30');
+        expect(plan([extra]).resolve(true).assignments[balanceKey(extra)]).toBe('2026-10-29');
+        now.setDate(30);
+        expect(plan([extra]).resolve().assignments[balanceKey(extra)]).toBe('2026-10-30');
+    });
+
     function setup() {
         const entries = signal<Entry[]>([structuredClone(event), { ...event, id: 'daily', name: 'Daily Commissions', eventDefinition: eventFixture('Daily Commissions', { ...event.eventDefinition?.schedule, startDate: null, endDate: null, recurrence: 'daily' as EventRecurrence }, { id: 'daily', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }, { ...event, id: 'other-game', game: 'hsr' }]);
         const save = vi.fn(async (entry: Entry) => { entries.update(values => values.map(value => value.id === entry.id ? entry : value)); return true; });
@@ -35,6 +50,34 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it('groups story together, schedules limited work separately and saves individual progress', async () => {
+        const {fixture, store} = setup();
+        const row = (id: string, contentType: string) => ({id, contentType, content: id, patch: '', notes: ''});
+        const entry = {...event, eventStory: {...emptyPatchOverview(), rows: [
+            row('one', 'Story'), row('two', 'Main Quest'), row('three', 'Challenge'), {...row('four', 'Extra'), optional: true}
+        ]}};
+        store.entries.set([entry]);
+        const page = fixture.componentInstance;
+        page.setBalance(true);
+        fixture.detectChanges();
+        const groups = page.tasks(entry);
+        expect(groups.map(group => group.rows.length)).toEqual([2, 1]);
+        expect(groups.map(group => group.day)).toEqual(['2026-10-29', '2026-10-30']);
+        await page.toggleTask(entry, 'one');
+        expect(store.entries()[0].storyRowCompletion).toEqual({one: true});
+    });
+
+    it('places numbered login objectives on their individual days', () => {
+        const {fixture, store} = setup();
+        const entry = {...event, eventStory: {...emptyPatchOverview(), rows: [1, 2].map(day => ({
+            id: String(day), contentType: 'Login', content: 'Day ' + day, patch: '', notes: ''
+        }))}};
+        store.entries.set([entry]);
+        fixture.componentInstance.setBalance(true);
+        fixture.detectChanges();
+        expect(fixture.componentInstance.tasks(entry).map(group => group.day)).toEqual(['2026-10-29', '2026-10-30']);
+    });
+
     it('combines filters and scheduling in one expandable bar with status and preserves manual dates on reset', () => {
         const { fixture, root } = setup();
         const component = fixture.componentInstance;

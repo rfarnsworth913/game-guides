@@ -394,6 +394,13 @@ describe('Account progress syncing', () => {
         expect(store.error()).toContain('Try saving again shortly');
         expect(localStorage.setItem).not.toHaveBeenCalled();
     });
+    it('accepts an identical save from another tab without an empty second patch', async () => {
+        const store = await ready();
+        remote = { revision: 3, state: { ...remote.state, 'genshin/material': { ...remote.state['genshin/material'], completed: true } } };
+        expect(await store.save({ ...store.entries()[0], completed: true })).toBe(true);
+        expect(remote.revision).toBe(3);
+        expect(store.error()).toBe('');
+    });
     it('automatically retries stale account revisions while preserving changes from another tab', async () => {
         const store = await ready();
         remote = { revision: 3, state: { ...remote.state, 'genshin/material': { ...remote.state['genshin/material'], quantity: 7 } } };

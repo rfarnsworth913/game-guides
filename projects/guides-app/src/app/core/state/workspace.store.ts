@@ -28,7 +28,7 @@ import {equipmentAccountIssues} from '@common/characters/character-equipment';
 import { mergeUpdates } from "./merge-updates";
 import type { ProgressSnapshot } from "@lib/types/player-progress.type";
 import { validProgressState } from "@common/player/player-progress";
-import { inject, Injectable, computed, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, computed, signal } from '@angular/core';
 
 import { GAMES } from "@lib/constants/workspace.constants";
 import { validEntries, parseBackup, toCatalog, fromCatalog } from "@common/workspace/workspace";
@@ -68,6 +68,44 @@ export class WorkspaceStore {
     private readonly request = this.api.request.bind(this.api);
     private readonly snapshot = this.catalogClient.snapshot.bind(this.catalogClient);
     private readonly writeCatalog = this.catalogClient.writeCatalog.bind(this.catalogClient);
+    constructor() {
+        const sync = (event: StorageEvent) => {
+            const account = this.auth?.user()?.id;
+            if (event.key !== (account ? 'gg-progress-revision:' + account : 'gg-player-v1')) {return;}
+            this.refreshProgress(account).catch(() => { /* Preserve local state on failed background reads. */ });
+        };
+        window.addEventListener('storage', sync);
+        inject(DestroyRef).onDestroy(() => window.removeEventListener('storage', sync));
+    }
+
+    private async refreshProgress(account?: string): Promise<void> {
+        if (!this.initialized() || this.saving() || this.loading()) {return;}
+        if (account) {
+            const latest = await this.readProgress();
+            if (this.auth?.user()?.id !== account || this.saving() || this.loading() ||
+                !this.initialized() || latest.revision <= this.progressRevision) {return;}
+            this.progressRevision = latest.revision;
+            this.player = latest.state;
+        } else {
+            this.player = this.guestStorage.read();
+        }
+        this.showSnapshots();
+    }
+
+    private async saveGuest(player: ProgressSnapshot['state'], entries: Entry[]): Promise<void> {
+        const commit = () => {
+            const merged = this.guestStorage.merge(this.player, player);
+            for (const game of new Set(entries.map(entry => entry.game))) {
+                const issues = equipmentAccountIssues(entries.filter(entry => entry.game === game).map(toCatalog), merged, this.characterRules()[game]);
+                if (issues.length) {throw new Error(issues.join(' '));}
+            }
+            this.guestStorage.write(merged);
+            this.player = merged;
+        };
+        if (navigator.locks) {await navigator.locks.request('gg-player-v1', commit);}
+        else {commit();}
+    }
+
     private showSnapshots(): void {
         this.teams.set(Object.fromEntries(this.games().map(game => [game.gameId, structuredClone(this.player[`${game.gameId}/${TEAM_PROGRESS_ID}`]?.teams ?? [])])));
         this.inventories.set(Object.fromEntries([...this.snapshots.values()].filter(game=>game.inventory).map(game=>[game.id,game.inventory!])));
@@ -251,13 +289,7 @@ export class WorkspaceStore {
                 if (issues.length) {throw new Error(issues.join(' '));}
             }
             if (!this.auth?.user()) {
-                const merged = this.guestStorage.merge(this.player, player);
-                for (const game of new Set(entries.map(entry => entry.game))) {
-                    const issues = equipmentAccountIssues(entries.filter(entry => entry.game === game).map(toCatalog),merged,this.characterRules()[game]);
-                    if (issues.length) {throw new Error(issues.join(' '));}
-                }
-                this.guestStorage.write(merged);
-                this.player = merged;
+                await this.saveGuest(player, entries);
             }
             for (const game of this.games()) {
                 const snapshot = this.snapshots.get(game.gameId)!;
@@ -368,9 +400,7 @@ export class WorkspaceStore {
                 const progress = await this.writeProgress(changes);
                 this.player = progress.state; this.progressRevision = progress.revision;
             } else {
-                const merged = this.guestStorage.merge(this.player, { ...this.player, ...changes });
-                this.guestStorage.write(merged);
-                this.player = merged;
+                await this.saveGuest({...this.player, ...changes}, this.entries());
             }
             this.showSnapshots(); return true;
         } catch (error) { this.error.set(error instanceof Error ? error.message : 'Could not save teams.'); return false; }
@@ -379,8 +409,12 @@ export class WorkspaceStore {
     private readProgress(): Promise<ProgressSnapshot> {
         return this.progressClient.readProgress();
     }
-    private writeProgress(changes: ProgressSnapshot['state']): Promise<ProgressSnapshot> {
-        return this.progressClient.writeProgress(this.player, this.progressRevision, changes);
+    private async writeProgress(changes: ProgressSnapshot['state']): Promise<ProgressSnapshot> {
+        const account = this.auth?.user()?.id;
+        const saved = await this.progressClient.writeProgress(this.player, this.progressRevision, changes);
+        try {if (account) {localStorage.setItem('gg-progress-revision:' + account, String(saved.revision));}}
+        catch { /* Account writes work without local storage. */ }
+        return saved;
     }
     guestImport(): ProgressSnapshot['state'] {
         const guestState = this.guestStorage.read();

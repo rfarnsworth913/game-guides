@@ -2,12 +2,18 @@ import type { BalancedEvents } from './event-balance';
 import { eventDate } from './event-calendar';
 
 /** Restore only a structurally valid plan for the same catalog, server day and scheduling options. */
-export function readEventPlan(key: string, signature: string, start: string, end: string): BalancedEvents | null {
+export function readEventPlan(key: string, signature: string, start: string, end: string, allowCatalogChange = false): BalancedEvents | null {
     try {
         const raw = localStorage.getItem(key);
         const saved: unknown = raw ? JSON.parse(raw) : null;
         if (!saved || typeof saved !== 'object' || !('version' in saved) || saved.version !== 1 ||
-            !('signature' in saved) || saved.signature !== signature || !('plan' in saved) || !saved.plan || typeof saved.plan !== 'object') {return null;}
+            !('signature' in saved) || typeof saved.signature !== 'string' || !('plan' in saved) || !saved.plan || typeof saved.plan !== 'object') {return null;}
+        if (saved.signature !== signature) {
+            if (!allowCatalogChange) {return null;}
+            const previous = JSON.parse(saved.signature) as Record<string, unknown>;
+            const requested = JSON.parse(signature) as Record<string, unknown>;
+            if (JSON.stringify({...previous, entries: []}) !== JSON.stringify({...requested, entries: []})) {return null;}
+        }
         const plan = saved.plan as Record<string, unknown>;
         if (plan['start'] !== start || plan['end'] !== end || !Number.isInteger(plan['dailyLimit']) ||
             Number(plan['dailyLimit']) < 0 || Number(plan['dailyLimit']) > 20000) {return null;}

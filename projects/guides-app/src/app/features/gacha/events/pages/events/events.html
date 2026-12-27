@@ -193,6 +193,18 @@
             </details>
         }
         @if (store.canEdit() && (!entry.id.startsWith('parsed-event-') || entry.eventStory)) { <details #actions class="event-admin-actions" (keydown.escape)="actions.open = false; actionsSummary.focus(); $event.stopPropagation()"><summary #actionsSummary [attr.aria-label]="'Actions for ' + entry.name">&hellip;</summary><div class="event-actions-menu"><button type="button" [attr.aria-label]="'Edit ' + entry.name" [disabled]="busy()" (click)="actions.open = false; edit.emit(entry)">Edit</button><button type="button" class="event-delete-action" [attr.aria-label]="'Delete ' + entry.name" [disabled]="busy()" (click)="actions.open = false; remove.emit(entry)">Delete</button></div></details> }
+        @let groups = tasks(entry);
+        @if (groups.length) {
+            <details class="event-steps">
+                <summary>Tasks &middot; {{ progress(entry).completed }} / {{ progress(entry).total }}</summary>
+                @for (group of groups; track $index) {
+                    <strong>{{ group.category }} @if (group.day) { &middot; {{ group.day }} } @else if (balanceEnabled()) { &middot; Unscheduled }</strong>
+                    @for (row of group.rows; track $index) {
+                        <label><input ggCheckbox type="checkbox" [disabled]="busy() || !row.key" [checked]="row.done" (change)="toggleTask(entry, row.key)" />{{ row.title }}</label>
+                    }
+                }
+            </details>
+        }
     </article>
 </ng-template>
 <ng-template #pinControls let-entry>

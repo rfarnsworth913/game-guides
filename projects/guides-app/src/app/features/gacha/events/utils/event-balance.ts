@@ -10,8 +10,8 @@ type Job = { key: string; first: number; last: number; preferred: number; actual
 export type BalancedEvents = { assignments: Record<string, string>; unscheduled: Record<string, string>; dailyLimit: number; start: string; end: string; conflicts?: string[] };
 export type BalanceOptions = { maxPerDay?: number; pins?: Record<string, string>; preferWeekdays?: boolean };
 
-/** One task per event. Binary-search EDF feasibility minimizes the peak daily count. */
-export function balanceEvents(entries: readonly Entry[], now: Date, range?: { start: Date; end: Date } | null, options: BalanceOptions = {}): BalancedEvents {
+/** One job per event or task group. Binary-search EDF feasibility minimizes the peak daily count. */
+export function balanceEvents(entries: readonly Entry[], now: Date, range?: { start: Date; end: Date } | null, options: BalanceOptions = {}, previous?: BalancedEvents | null): BalancedEvents {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const start = range && range.start > today ? range.start : today;
     const until = range?.end ?? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
@@ -22,17 +22,19 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
     const pinnedLoads = days.map(() => 0);
     for (const entry of entries) {
         const key = balanceKey(entry), release = eventDate(entry.eventDefinition?.schedule.startDate, false), deadline = eventDate(entry.eventDefinition?.schedule.endDate, true);
-        const pin = options.pins?.[key];
+        const manual = options.pins?.[key];
+        const pin = manual || previous?.assignments[key];
         if (pin) {
             const index = days.findIndex(day => balanceDay(day) === pin);
             const date = index >= 0 ? days[index] : null;
             const next = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1) : null;
             if (!date || !next || (release && release >= next) || (deadline && (date >= deadline || (!entry.completed && deadline <= now)))) {
-                result.unscheduled[key] = 'Pinned date conflicts with availability, deadline, or the planning range.'; continue;
+                if (manual) {result.unscheduled[key] = 'Pinned date conflicts with availability, deadline, or the planning range.'; continue;}
+            } else {
+                result.assignments[key] = pin;
+                if (!entry.completed) {pinnedLoads[index]++;}
+                continue;
             }
-            result.assignments[key] = pin;
-            if (!entry.completed) {pinnedLoads[index]++;}
-            continue;
         }
         if (entry.completed) {continue;}
         if (!deadline || (entry.eventDefinition?.schedule.startDate && !release) || (release && deadline <= release)) {result.unscheduled[key] = 'A valid deadline is needed to suggest a day.'; continue;}
@@ -42,8 +44,11 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
             return date < deadline && (!release || release < end) ? [index] : [];
         });
         if (!available.length) {result.unscheduled[key] = 'No available day in the planning range.'; continue;}
+        // Avoid filling today's freed slots on refresh unless there is no later opportunity.
         const target = new Date(deadline.getTime() - 1);
         target.setDate(target.getDate() - bufferDays);
+        if (previous && available.length > 1 && available[0] === 0 &&
+            !(release && release <= target && target < days[1])) {available.shift();}
         const preferred = available.filter(index => days[index] <= target).at(-1) ?? available[0];
         const actualLast = available[available.length - 1];
         const definition = entry.eventDefinition;

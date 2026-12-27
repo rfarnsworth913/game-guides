@@ -13,6 +13,7 @@ import { WorkspaceStore, Entry } from "../../../../../core/state/workspace.store
 import { guideUrl } from "@common/characters/characters";
 import { eventDate, eventRange, eventStatus, eventTiming, eventType, eventTypeLabel, monthDays, occursBetween, occursOn, type EventDateRange } from "../../utils/event-calendar";
 import { canAccessFeature } from '@common/workspace/game-overview';
+import { assignedDays, taskGroups, taskJobs } from '../../utils/event-tasks';
 import { balanceDay, balanceKey, type BalancedEvents } from '../../utils/event-balance';
 import { readEventSchedule } from '../../utils/event-schedule-preferences';
 import { readEventView } from '../../utils/event-view-preferences';
@@ -142,9 +143,10 @@ export class Events {
     readonly days = computed(() => monthDays(this.month()).map(date => ({ date,
         key: this.dayKey(date), currentMonth: date.getMonth() === this.month().getMonth(),
         today: this.dayKey(date) === this.dayKey(new Date(this.now())),
-        events: this.periodBounds() && (date < this.periodBounds()!.start || date >= this.periodBounds()!.end) ? [] : this.filtered().filter(entry => this.balanceEnabled() ? this.balancePlan().assignments[balanceKey(entry)] === this.dayKey(date) : occursOn(entry, date)),
+        events: this.periodBounds() && (date < this.periodBounds()!.start || date >= this.periodBounds()!.end) ? [] : this.filtered().filter(entry => this.balanceEnabled() ? assignedDays(entry, this.balancePlan()).includes(this.dayKey(date)) : occursOn(entry, date)),
     })));
-    readonly unscheduled = computed(() => this.scopedEvents().filter(entry => (this.showCompleted() || !entry.completed) && !this.balancePlan().assignments[balanceKey(entry)]));
+    readonly unscheduled = computed(() => this.scopedEvents().filter(entry => (this.showCompleted() || !entry.completed) &&
+        (!this.plannedDate(entry) || taskJobs(entry).some(job => !!this.balancePlan().unscheduled[balanceKey(job)]))));
     readonly plannedCount = computed(() => Object.keys(this.balancePlan().assignments).length);
     readonly scheduledCount = computed(() => this.visibleEvents().filter(entry => !!this.plannedDate(entry)).length);
     readonly remainingCount = computed(() => this.visibleEvents().filter(entry => !entry.completed && !!this.plannedDate(entry)).length);
@@ -161,6 +163,19 @@ export class Events {
     readonly busy = computed(() => this.inFlight() || this.store.saving() || this.store.loading() || !this.store.initialized());
 
     constructor() {
+        const onStorage = (event: StorageEvent) => {
+            if (event.key === this.scheduleScope()) {
+                const saved = readEventSchedule(this.scheduleScope());
+                this.manualPins.set(saved.pins);
+                this.maxPerDay.set(saved.maxPerDay);
+                this.preferWeekdays.set(saved.preferWeekdays);
+                this.compact.set(saved.compact);
+            } else if (event.key?.startsWith('gg-event-plan-v1:') && this.balanceEnabled()) {
+                this.balancePlan.set(this.planning().preview());
+            }
+        };
+        window.addEventListener('storage', onStorage);
+        inject(DestroyRef).onDestroy(() => window.removeEventListener('storage', onStorage));
         const timer = setInterval(() => this.now.set(Date.now()), 60000);
         inject(DestroyRef).onDestroy(() => clearInterval(timer));
         effect(() => {
@@ -227,11 +242,12 @@ export class Events {
     inDisplayedRange(entry: Entry): boolean {
         const range = this.periodBounds();
         if (!this.balanceEnabled()) {return !range || occursBetween(entry, range.start, range.end);}
-        const assigned = this.plannedDate(entry);
-        return !!assigned && (!range || (assigned >= balanceDay(range.start) && assigned < balanceDay(range.end)));
+        return assignedDays(entry, this.balancePlan()).some(day => !range || (day >= balanceDay(range.start) && day < balanceDay(range.end)));
     }
-    plannedDate(entry: Entry): string {return this.balancePlan().assignments[balanceKey(entry)] ?? '';}
-    balanceReason(entry: Entry): string {return this.balancePlan().unscheduled[balanceKey(entry)] ?? 'Select Rebalance to add this event to the plan.';}
+    plannedDate(entry: Entry): string {const days = assignedDays(entry, this.balancePlan()).sort();
+        const range = this.periodBounds();
+        return days.find(day => !range || (day >= balanceDay(range.start) && day < balanceDay(range.end))) ?? days[0] ?? '';}
+    balanceReason(entry: Entry): string {return taskJobs(entry).map(job => this.balancePlan().unscheduled[balanceKey(job)]).find(Boolean) ?? 'Select Rebalance to add this event to the plan.';}
     plannedDateLabel(entry: Entry): string {return eventDate(this.plannedDate(entry))?.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) ?? '';}
     remaining(events: Entry[]): number {return events.filter(entry => !entry.completed).length;}
     setGroupOpen(id: string, event: Event): void {
@@ -344,6 +360,22 @@ export class Events {
         const format = (value?: string | Date | null) => eventDate(value)?.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
         const start = format(entry.eventDefinition?.schedule.startDate), end = format(entry.eventDefinition?.schedule.endDate);
         return start && end ? `${start} – ${end}` : start ? `From ${start}` : end ? `Until ${end}` : 'Dates unavailable';
+    }
+    tasks(entry: Entry) {
+        const jobs = taskJobs(entry);
+        return taskGroups(entry).map((rows, i) => ({ rows, category: rows[0].category,
+            day: this.balanceEnabled() ? this.balancePlan().assignments[balanceKey(jobs[i])] : '' }));
+    }
+    async toggleTask(entry: Entry, key: string | null): Promise<void> {
+        if (!key || this.busy()) {return;}
+        this.error.set('');
+        this.inFlight.set(true);
+        try {
+            const completion = {...entry.storyRowCompletion, [key]: !entry.storyRowCompletion?.[key]};
+            if (!await this.store.save({...entry, storyRowCompletion: completion})) {
+                this.error.set(this.store.error() || 'Unable to save task.');
+            }
+        } finally {this.inFlight.set(false);}
     }
     async toggle(entry: Entry, event?: Event): Promise<void> {
         event?.stopPropagation();

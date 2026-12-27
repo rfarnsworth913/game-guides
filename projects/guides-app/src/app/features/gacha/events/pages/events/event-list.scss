@@ -84,3 +84,8 @@
     .event-row .event-admin-actions { grid-column: 4; grid-row: 1; }
     .event-row .event-title strong { white-space: normal; }
 }
+
+.event-steps { grid-column: 1 / -1; padding-inline: 8px; overflow-wrap: anywhere; }
+.event-steps summary { cursor: pointer; color: var(--accent); }
+.event-steps strong { display: block; margin: 12px 0 4px; }
+.event-steps label { display: flex; gap: 10px; align-items: center; padding-block: 6px; }

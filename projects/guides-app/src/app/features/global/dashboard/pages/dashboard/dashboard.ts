@@ -16,7 +16,8 @@ import type { DashboardGame, DashboardLink, DashboardProgress as Progress } from
 import type { Entry } from '@lib/types/workspace.type';
 import { eventDate, eventTiming, eventStatus, eventType, eventTypeLabel, occursOn } from '../../../../gacha/events/utils/event-calendar';
 import { eventPlanning } from '../../../../gacha/events/utils/event-planning';
-import { balanceDay, balanceKey } from '../../../../gacha/events/utils/event-balance';
+import { assignedDays } from '../../../../gacha/events/utils/event-tasks';
+import { balanceDay } from '../../../../gacha/events/utils/event-balance';
 import { readEventSchedule } from '../../../../gacha/events/utils/event-schedule-preferences';
 
 @Component({ selector: 'gg-dashboard', imports: [GameDashboard, RouterLink, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardArtwork, DashboardLoading], providers: [DashboardData],
@@ -49,7 +50,7 @@ export class DashboardPage {
         try {const saved: unknown = JSON.parse(localStorage.getItem(`gg-event-view-v1:${account}:${scope || 'global'}`) ?? '{}'); balanced = !!saved && typeof saved === 'object' && 'balanceEnabled' in saved && saved.balanceEnabled === true;} catch { /* Default calendar behavior. */ }
         const schedule = readEventSchedule('gg-event-schedule-v1:' + account);
         const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).preview() : null;
-        return this.events().filter(entry => plan ? plan.assignments[balanceKey(entry)] === balanceDay(new Date(this.now())) : occursOn(entry, new Date(this.now())))
+        return this.events().filter(entry => plan ? assignedDays(entry, plan).includes(balanceDay(new Date(this.now()))) : occursOn(entry, new Date(this.now())))
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
     });
     readonly todayGroups = computed(() => this.games().map(game => ({ game, entries: this.todayTasks().filter(entry => entry.game === game.gameId) }))

@@ -13,12 +13,17 @@ export class AccountProgressClient {
         return data as ProgressSnapshot;
     }
     async writeProgress(base: ProgressSnapshot['state'], revision: number, changes: ProgressSnapshot['state']): Promise<ProgressSnapshot> {
+        const save = () => this.commit(base, revision, changes);
+        return navigator.locks ? navigator.locks.request('gg-account-progress', save) : save();
+    }
+    private async commit(base: ProgressSnapshot['state'], revision: number, changes: ProgressSnapshot['state']): Promise<ProgressSnapshot> {
         const edited = { ...base, ...changes };
         let current = { revision: revision, state: base };
         for (let attempt = 0; attempt < 3; attempt++) {
             const state = current.state;
             const merged = mergeUpdates(base, edited, state);
             const updates = Object.fromEntries(Object.entries(merged).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(state[key])));
+            if (!Object.keys(updates).length) {return current;}
             const response = await this.auth!.request('/api/me/progress', { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ revision: current.revision, changes: updates }) });
             const data = await response.json() as Record<string, unknown>;
