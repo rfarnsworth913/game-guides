@@ -24,13 +24,16 @@ export function eventTasks(game, event, page, shared = false, guide) {
         const key = normalized(content);
         if (key.length < 3 || content.length > 300 || key === name || objective.test(content) ||
             /^(?:file:|rewards?$|total$|notes?$|day \d+$|tba$)/i.test(content)) {return;}
-        const identity = [game, event.id, key, day ?? '', context?.startDate ?? ''].join('|');
+        // Moving an unlock or walkthrough step must not reset completion.
+        const identity = JSON.stringify([game, event.id, options.route ?? '',
+            type === 'Login' && day ? 'login-day-' + day : titleKey(content)]);
         if (rows.has(identity)) {return;}
         const id = 'content-row-' + createHash('sha256').update(identity).digest('hex').slice(0, 24);
         const duplicate = existing.find(row => row.id === id || titleKey(row.content) === titleKey(content));
         rows.set(identity, {evidence, day, existingId: duplicate?.id, route: options.route,
             needsTimingReview: !!day && !context?.startDate && type !== 'Login',
             candidate: {id, content, contentType: type, patch: event.version ?? '', notes: '',
+                ...(type === 'Login' && day ? {loginDay:day} : {}),
                 ...(options.optional ? {optional:true} : {}), ...(context ? {context} : {}), ...(/^https:\/\//i.test(url) ? {contentUrl: url} : {})}});
     };
     if (guide && game === 'fgo' && normalized(guide.title.split(' - Walkthrough')[0]) === name) {

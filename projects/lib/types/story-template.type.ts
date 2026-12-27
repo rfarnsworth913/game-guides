@@ -3,6 +3,8 @@ import type { StoryContext } from '@lib/types/story-context.type';
 import type { StoryGroup } from '@lib/types/story-group.type';
 
 export type StoryTableRow = {
+    /** One-based login ordinal, independent of the translated objective title. */
+    loginDay?: number;
     checklists?: StoryChecklist[];
     context?: StoryContext;
     id: string;

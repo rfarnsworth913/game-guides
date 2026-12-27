@@ -4,6 +4,14 @@ import { eventTasks } from './event-tasks.mjs';
 import { eligible } from './event-task-policy.mjs';
 
 const event = {id: 'example', name: 'Circle Gifts', classification: {}, url: 'https://example.com/events'};
+test('changing unlock dates and walkthrough order preserves the objective ID', () => {
+    const task = (day,startDate) => eventTasks('fgo', event, {}, false, {
+        title:'Circle Gifts - Walkthrough', rows:[{day, candidate:{
+            content:'Episode 1',contentType:'Story',context:{startDate}
+        }}]
+    })[0].candidate;
+    assert.equal(task(1,'2026-12-25').id,task(2,'2026-12-26').id);
+});
 test('skips recurring combat only in Star Rail and defers upcoming events until release', () => {
     const combat = {...event, classification:{subType:'Combat'}, schedule:{recurrence:'custom'}};
     assert.equal(eligible('hsr',combat),false);

@@ -1,3 +1,13 @@
+/** Canonical contentType values for event objectives. */
+export enum EventTaskCategory {
+    Story = "Story",
+    Limited = "Limited",
+    Login = "Login",
+    CharacterTrial = "Character Trial",
+    Permanent = "Permanent",
+    Other = "Other"
+}
+
 export enum EventType {
     Activity = "activity",
     Banner = "banner",

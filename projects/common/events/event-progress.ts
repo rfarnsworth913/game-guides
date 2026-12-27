@@ -39,6 +39,17 @@ export function sharedEventState(entry: Omit<Entry, keyof PlayerState>, current?
         }
     }
     const rows = eventObjectives(entry);
+    // A completed event can acquire parser objectives after its original check-off.
+    // Carry completion forward only for missing imported keys, never an explicit uncheck.
+    if (current?.completed && current.storyRowCompletion) {
+        const history = { ...current.storyRowCompletion };
+        for (const row of rows) {
+            if (!/^content-row-[a-f0-9]{24}$/.test(row.id)) {continue;}
+            const key = storyCompletionKey(entry as Entry, row);
+            if (key !== null && !Object.hasOwn(history, key)) {history[key] = true;}
+        }
+        state.storyRowCompletion = history;
+    }
     if (hasGroupTracking(entry.eventStory)) {
         const progress = storyTemplateProgress({ ...entry, ...state } as Entry, entry.eventStory).progression;
         state.completed = progress.total > 0 && progress.completed === progress.total;

@@ -1,3 +1,4 @@
+import { EventTaskCategory } from '@lib/enums/event-types.enum';
 import { isValidStoryChecklists, hasUniqueChecklistIds, checklistParentRows } from './story-checklist';
 import { trimStoryContext, validStoryContext } from '@common/quests/story-guide';
 import type { StoryGroup } from '@lib/types/story-group.type';
@@ -63,6 +64,7 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                 Object.keys(row).every((key) =>
                     [
                         'checklists',
+                        'loginDay',
                         'context',
                         'id',
                         'subQuest',
@@ -82,6 +84,8 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                     ].includes(key),
                 ) &&
                 isValidStoryChecklists(row.checklists) &&
+                (row.loginDay === globalThis.undefined || (row.contentType === String(EventTaskCategory.Login) &&
+                    Number.isSafeInteger(row.loginDay) && row.loginDay >= 1 && row.loginDay <= 366)) &&
                 (!row.checklists?.length || !row.rowType || row.rowType === 'quest') &&
                 validStoryContext(row.context) &&
                 (row.progressionRole === globalThis.undefined || ['required', 'optional', 'alternative', 'untracked'].includes(row.progressionRole)) &&

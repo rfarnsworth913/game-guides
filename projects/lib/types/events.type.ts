@@ -1,5 +1,19 @@
-import type { EventAvailability, EventRecurrence, EventType } from "@lib/enums";
-import type { PatchOverview } from "./story-template.type";
+import type { EventAvailability, EventRecurrence, EventTaskCategory, EventType } from "@lib/enums";
+import type { PatchOverview, StoryTableRow } from "./story-template.type";
+
+/** Stored in Event.content.rows. A linked Story Guide uses the same eventId and row ID.
+ * Dates and prerequisites live in context. Only player progress stores completion. */
+export type EventTask = StoryTableRow & {
+    contentType: EventTaskCategory;
+    rowType?: "quest";
+};
+
+/** Input to the review preview. Route labels and local dependencies become story references. */
+export type EventTaskDraft = {
+    candidate: EventTask;
+    route?: string;
+    prerequisiteIds?: string[];
+};
 
 
 export type Event = {
