@@ -1,28 +1,26 @@
-// Read-only across all registered parser profiles. Live navigation is opt-in.
+// Only --live --publish writes pending editor reviews. The event catalog is unchanged.
 import { mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { basename, join } from 'node:path';
 import { BrowserSource } from '../src/sync/browser-source.ts';
 import { DataService } from '../src/services/data-service.ts';
-import { GAME_PROFILES } from '../src/sync/game-profiles.ts';
+import { eventTaskScope } from './event-task-scope.mjs';
 import { walkthrough } from './fgo-walkthrough.mjs';
 import { eligible } from './event-task-policy.mjs';
 import { eventTasks, normalized } from './event-tasks.mjs';
+import { buildEventTaskPreview } from '../../common/events/event-tasks.ts';
 
 const args = process.argv.slice(2);
 const live = args.includes('--live');
-const filter = args.find(a => a.startsWith('--game='))?.slice(7);
 const root = 'tmp/event-tasks';
-const output = join(root, filter || 'all');
-const profiles = GAME_PROFILES.filter(p => !filter || p.id === filter);
-if (!profiles.length) {throw new Error('Unknown game');}
+const {profiles, output} = eventTaskScope(args);
 await mkdir(output, {recursive: true});
 const catalog = [];
 for (const profile of profiles) {
     const service = new DataService(profile.id);
     try {
         await service.connect();
-        catalog.push({game: profile.id, events: await service.storedEvents(profile.name)});
+        catalog.push({game: profile.id, events: await service.storedEvents(profile.name), dismissed:new Set(await service.dismissedObjectives())});
     } finally {await service.disconnect();}
 }
 const hosts = new Set(['game8.co','endfield.wiki.gg','grandorder.gamepress.gg','fategrandorder.fandom.com',
@@ -72,7 +70,7 @@ try {
             } else {guide = JSON.parse(await readFile(join(root, 'fgo.json'), 'utf8'));}
         } catch (error) {console.warn('GamePress unavailable', error.message);}
     }
-    for (const {game, events} of catalog) {
+    for (const {game, events, dismissed} of catalog) {
         for (const event of events) {
             if (!eligible(game,event,now)) {continue;}
             const result = {game, id: event.id, name: event.name, source: event.url, tasks: []};
@@ -115,8 +113,9 @@ try {
                 }
                 if (page) {
                     const extracted = eventTasks(game, event, page, shared && !brainstorm, matched ? article : undefined);
-                    result.tasks = extracted.filter(row => !row.existingId);
+                    result.tasks = extracted.filter(row => !row.existingId && !dismissed.has(event.id+'/'+row.candidate.id));
                     if (extracted.length && !result.tasks.length) {continue;}
+                    if (result.tasks.length) {result.preview = buildEventTaskPreview(event,result.tasks);}
                 }
                 result.status = !page ? event.url ? 'Needs scan' : 'Missing URL' :
                     brainstorm && !result.tasks.length ? 'Await matching Brainstorm rotation' :
@@ -178,4 +177,17 @@ for (const {game, events} of catalog) {
 }
 if (details.length) {report.push('', '## Task details', ...details);}
 await writeFile(join(output, 'review.md'), report.join('\n') + '\n');
+console.log('Event task review:', join(output, 'review.md'));
+if (live && args.includes('--publish')) {
+    for (const {game} of catalog) {
+        const rows = results.filter(row => row.game === game);
+        if (rows.some(row => row.error || row.status === 'Needs scan')) {continue;}
+        const service = new DataService(game);
+        try {
+            await service.connect();
+            await service.publishObjectives(rows.filter(row => row.status === 'Review').map(({id,name,source,tasks}) =>
+                ({id,name,source,tasks,capturedAt:now.toISOString()})));
+        } finally {await service.disconnect();}
+    }
+}
 if (results.some(r => r.error)) {process.exitCode = 1;}

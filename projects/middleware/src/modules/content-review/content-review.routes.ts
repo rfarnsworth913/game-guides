@@ -1,4 +1,5 @@
 import type { StoredCharacter } from '../documents/character-document';
+import { jsonBody } from '../../core/http/request-body';
 import { withAchievementCategoryReviews } from './achievement-category-review';
 import { withEventClassificationReviews } from "./event-classification-review";
 import { GEAR_SOURCES } from "@lib/constants/gear-sources.constants";
@@ -11,7 +12,7 @@ import type { ApiDependencies } from "../../app/app.types";
 import { respond } from "../../core/http/response";
 import { ContentReviewRepository, withSourceHealth } from "./content-review.repository";
 import { ApiError } from "../../core/errors/app-error";
-import type { StorySourceReview, CollectibleSourceReview, ContentReviewData, ContentReviewRow, YouTubeStoryReview } from "@lib/types/content-review.type";
+import type { ObjectiveDecision, StorySourceReview, CollectibleSourceReview, ContentReviewData, ContentReviewRow, YouTubeStoryReview } from "@lib/types/content-review.type";
 
 /** A newly configured channel must remain visible before its first successful scan. */
 export function withManagedVideoSources(data: ContentReviewData): ContentReviewData {
@@ -137,6 +138,13 @@ export function withGearReviews(data: ContentReviewData, reviews: Array<GearSour
 }
 
 export async function contentReviewRoutes(request: IncomingMessage, response: ServerResponse, url: URL, dependencies: ApiDependencies): Promise<boolean> {
+    if (url.pathname === '/api/content-review/objectives' && request.method === 'PUT') {
+        await dependencies.security.requireEditor(request);
+        if (!dependencies.repository.decide) {throw new ApiError(503,'Objective review unavailable.');}
+        await dependencies.repository.decide(await jsonBody(request) as ObjectiveDecision);
+        respond(response,200,{saved:true});
+        return true;
+    }
     if (url.pathname !== "/api/content-review" || request.method !== "GET") { return false; }
     // Same-origin GETs may omit Origin. Authenticate the read without applying
     // write-only origin requirements, then enforce editor authorization.
@@ -166,6 +174,7 @@ export async function contentReviewRoutes(request: IncomingMessage, response: Se
             });
         }
     }
+    result.objectives = (await Promise.all(games.map(async game => await dependencies.repository.objectives?.(game.gameId,game.name) ?? []))).flat();
     respond(response, 200, await withSourceHealth(result));
     return true;
 }

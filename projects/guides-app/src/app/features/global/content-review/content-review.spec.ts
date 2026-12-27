@@ -2,9 +2,26 @@ import { signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { AuthStore } from "../../../core/auth/auth.store";
 import { ContentReview } from "./content-review";
+import { EventTaskCategory } from '@lib/enums/event-types.enum';
 import type { ContentReviewData, ContentReviewRow } from "@lib/types/content-review.type";
 
 describe("Content review", () => {
+    it('sends selected objectives to the editor API and clears the approved batch', async () => {
+        const tasks = ['one','two'].map(id => ({candidate:{id,content:id,contentType:EventTaskCategory.Limited,patch:'0',notes:''}}));
+        const batch = {game:'fgo',gameName:'FGO',id:'event',name:'Festival',source:'',capturedAt:'2026-12-27',existing:[],tasks,revision:1};
+        const request = vi.fn().mockResolvedValue({ok:true,json:async()=>({objectives:[batch],games:[],items:[],sources:[]})});
+        TestBed.configureTestingModule({providers:[{provide:AuthStore,useValue:{user:signal({editor:true}),request}}]});
+        const fixture = TestBed.createComponent(ContentReview);
+        await fixture.whenStable();
+        const page = fixture.componentInstance;
+        page.switchTab('objectives');
+        fixture.detectChanges();
+        expect((fixture.nativeElement as HTMLElement).textContent).toContain('Festival');
+        page.selectAll(batch,true);
+        await page.decide(batch,'approve');
+        expect(request).toHaveBeenLastCalledWith('/api/content-review/objectives',expect.objectContaining({method:'PUT'}));
+        expect(page.objectives()).toHaveLength(0);
+    });
     afterEach(() => vi.restoreAllMocks());
     const row = (id: string, gameId: string): ContentReviewRow => ({ id, gameId, gameName: gameId, title: id, url: "https://example.com", sourceUrl: "https://example.com", system: "wiki", category: "Quests", status: "needs-comparison", capturedAt: "2026-12-02", detail: "Evidence" });
     it("does not request editor data for non-editors", async () => {

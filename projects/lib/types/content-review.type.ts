@@ -1,5 +1,18 @@
 import type { Collectible, CollectibleCategory } from "./collectibles.type";
 import type { Version } from "./version.type";
+import type { EventTaskDraft } from './events.type';
+export type ObjectiveBatch = {
+    id: string; name: string; source: string; capturedAt: string;
+    tasks: (EventTaskDraft & {needsTimingReview?: boolean})[];
+};
+export type ObjectiveReview = ObjectiveBatch & {
+    game: string; gameName: string; existing: string[]; revision: number;
+};
+export type ObjectiveDecision = {
+    game: string; id: string; revision: number; capturedAt: string;
+    action: 'approve' | 'ignore' | 'reject';
+    rows: {id: string; title: string}[];
+};
 /** Read-only discovery evidence. Candidates are not confirmed missing catalog records. */
 export type ContentReviewRow = {
     id: string;
@@ -16,6 +29,7 @@ export type ContentReviewRow = {
 };
 
 export type ContentReviewData = {
+    objectives?: ObjectiveReview[];
     scannedAt: string;
     available: boolean;
     games: Array<{ id: string; name: string }>;

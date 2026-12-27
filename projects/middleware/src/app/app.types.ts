@@ -5,7 +5,7 @@ import type { Security } from '../core/auth/auth.types';
 import type { GameLibraryRepository } from '../modules/game-library/game-library.repository';
 import type { CollectibleSourceReview, StorySourceReview, YouTubeStoryReview } from "@lib/types/content-review.type";
 
-export type CatalogRepository = Pick<GameRepository, 'read' | 'write' | 'parsed'> & Partial<Pick<GameRepository, 'list' | 'saveOverview' | 'archive'>>;
+export type CatalogRepository = Pick<GameRepository, 'read' | 'write' | 'parsed'> & Partial<Pick<GameRepository, 'list' | 'saveOverview' | 'archive' | 'objectives' | 'decide'>>;
 export type AccountProgressRepository = Pick<ProgressRepository, 'read' | 'patch'>;
 export type ApiDependencies = {
     gearReviews?: () => Promise<Array<GearSourceReview>>;

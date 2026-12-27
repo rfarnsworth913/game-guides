@@ -67,3 +67,14 @@ td a:last-child { margin-bottom: 0; }
     .review-summary { flex-direction: column; }
     .review-filters { padding: 12px; }
 }
+.objective-card { margin-top: 16px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.objective-card details { margin-block: 16px; }
+.objective-card summary { cursor: pointer; }
+.objective-actions, .objective-card label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.objective-row { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(120px, 28%); gap: 12px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line); }
+.objective-row strong { display: block; color: #efba65; }
+.objective-row input { min-width: 0; }
+@media (max-width: 640px) {
+    .objective-row { grid-template-columns: auto minmax(0, 1fr); }
+    .objective-row span { grid-column: 2; }
+}

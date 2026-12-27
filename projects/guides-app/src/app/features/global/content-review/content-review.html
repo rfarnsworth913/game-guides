@@ -1,6 +1,47 @@
 @if (auth.user()?.editor) {
 <header class="review-heading"><div><div class="eyebrow">EDITOR WORKSPACE</div><h1>Content Review</h1><p>Review discovery data and source coverage across all games.</p></div><button type="button" (click)="load()" [disabled]="loading()">Refresh</button></header>
-<nav class="review-tabs" aria-label="Review data"><button type="button" [attr.aria-pressed]="tab()==='items'" (click)="switchTab('items')">Individual Content <span>{{data()?.items?.length ?? 0}}</span></button><button type="button" [attr.aria-pressed]="tab()==='sources'" (click)="switchTab('sources')">Data Sources <span>{{data()?.sources?.length ?? 0}}</span></button></nav>
+<nav class="review-tabs" aria-label="Review data"><button type="button" [attr.aria-pressed]="tab()==='items'" (click)="switchTab('items')">Individual Content <span>{{data()?.items?.length ?? 0}}</span></button><button type="button" [attr.aria-pressed]="tab()==='sources'" (click)="switchTab('sources')">Data Sources <span>{{data()?.sources?.length ?? 0}}</span></button><button type="button" [attr.aria-pressed]="tab()==='objectives'" (click)="switchTab('objectives')">Event Objectives <span>{{data()?.objectives?.length ?? 0}} events</span></button></nav>
+@if (tab()==='objectives') {
+    <p class="review-help">Approve selected objectives to add them to the event. Ignore skips this scan. Reject excludes them from future scans.</p>
+    <section class="review-filters">
+        <input type="search" aria-label="Search events and objectives" placeholder="Search events and objectives" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+        <select ggSelect aria-label="Filter objectives by game" [ngModel]="game()" (ngModelChange)="game.set($event)">
+            <option value="">All games</option>
+            @for (g of data()?.games ?? []; track g.id) {<option [value]="g.id">{{g.name}}</option>}
+        </select>
+    </section>
+    @if (error()) {<p role="alert" class="review-error">{{error()}}</p>}
+    @if (loading()) {<p role="status">Loading objectives...</p>}
+    @for (batch of objectives(); track batch.game+'/'+batch.id) {
+        <section class="objective-card">
+            <div class="eyebrow">{{batch.gameName}} &middot; {{batch.capturedAt | date:'mediumDate'}}</div>
+            <h2>{{batch.name}}</h2>
+            @if (batch.source) {<a [href]="batch.source" target="_blank" rel="noopener noreferrer">Open source</a>}
+            <details><summary>Existing objectives ({{batch.existing.length}})</summary>
+                @for (title of batch.existing; track $index) {<p>{{title}}</p>}
+            </details>
+            @let count = chosen(batch).length;
+            <label><input type="checkbox" ggCheckbox #allTasks [checked]="count === batch.tasks.length" [indeterminate]="count > 0 && count < batch.tasks.length" (change)="selectAll(batch,allTasks.checked)" />Select all ({{count}} / {{batch.tasks.length}})</label>
+            @for (task of batch.tasks; track task.candidate.id) {
+                @let row = task.candidate;
+                <div class="objective-row">
+                    <input type="checkbox" ggCheckbox #taskBox [attr.aria-label]="'Select '+row.content" [checked]="selected().has(key(batch,row.id))" (change)="select(batch,[row.id],taskBox.checked)" />
+                    <input type="text" [attr.aria-label]="'Objective title '+($index+1)" maxlength="1000" [disabled]="saving()" [(ngModel)]="row.content" />
+                    <span>{{row.contentType}} {{task.route}} {{row.context?.startDate}} {{row.context?.endDate}}
+                        @if (task.needsTimingReview) {<strong>Verify unlock date</strong>}
+                        @if (row.contentType === 'Other') {<strong>Verify category</strong>}
+                    </span>
+                </div>
+            }
+            <div class="objective-actions">
+                <button type="button" [disabled]="!count || saving()" (click)="decide(batch,'approve')">Approve selected</button>
+                <button type="button" [disabled]="!count || saving()" (click)="decide(batch,'ignore')">Ignore this scan</button>
+                <button type="button" [disabled]="!count || saving()" (click)="decide(batch,'reject')">{{rejecting() === batch ? 'Confirm permanent rejection' : 'Reject selected'}}</button>
+                @if (rejecting() === batch) {<button type="button" (click)="rejecting.set(null)">Cancel</button>}
+            </div>
+        </section>
+    } @empty { @if (!loading()) {<p>No pending event objectives match this view.</p>} }
+} @else {
 <p class="review-help">@if(tab()==='items') {Raw discoveries need catalog comparison. Managed source results identify unmatched URLs and items requiring manual checks. Review relevance before adding.} @else {Captured pages and channels awaiting validation. YouTube listings may be partial.}</p>
 <section class="review-filters" aria-label="Search and filter review data">
 <input type="search" aria-label="Search review data" placeholder="Search titles, sources or content..." [ngModel]="search()" (ngModelChange)="search.set($event);limit.set(50)"/>
@@ -19,4 +60,5 @@
 @empty{<tr><td colspan="6" class="review-empty">No {{tab()==='items' ? 'content candidates' : 'sources'}} match these filters.</td></tr>}
 </tbody></table></div>
 @if(visible().length<filtered().length){<button class="review-more" type="button" (click)="limit.set(limit()+50)">Show 50 more</button>}}
+}
 } @else {<p role="alert">Editor access is required to view content review.</p>}

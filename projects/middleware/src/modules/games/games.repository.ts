@@ -1,4 +1,6 @@
 import {migrateInventory,storeInventory} from '../documents/inventory-document';
+import { decideObjectives, pendingObjectives, type Inbox } from '../content-review/objectives';
+import type { ObjectiveDecision } from '@lib/types/content-review.type';
 import type {Inventory} from '@lib/types/inventory.type';
 import {toWorkspaceCharacter,toWorkspaceRules,storeCharacter,storeRules,type StoredRules,type StoredCharacter} from '../documents/character-document';
 import { GameVisibility } from '@lib/enums/games.enum';
@@ -31,6 +33,32 @@ export class GameRepository {
         private readonly collection: Collection<Document>,
         private readonly backups: Collection<Document>,
     ) {}
+    private async objectiveInbox(game: string) {
+        const doc = await this.collection.findOne({_gameId:game},{projection:{_revision:1,_objectiveInbox:1,_dismissedObjectives:1,events:1,'content.events':1}});
+        if (!doc) {throw new ApiError(404,'Game unavailable.');}
+        const inbox: Inbox = {
+            revision: Number(doc['_revision']), events: ((doc['content'] as Document | undefined)?.['events'] ?? doc['events'] ?? []) as Inbox['events'],
+            batches: (doc['_objectiveInbox'] ?? []) as Inbox['batches'], dismissed:(doc['_dismissedObjectives'] ?? []) as string[]
+        };
+        return {doc,inbox};
+    }
+    async objectives(game: string, name: string) {
+        return pendingObjectives(game,name,(await this.objectiveInbox(game)).inbox);
+    }
+    async decide(decision: ObjectiveDecision) {
+        if (typeof decision?.game !== 'string') {throw new ApiError(400,'Select a game.');}
+        const {doc,inbox} = await this.objectiveInbox(decision.game);
+        const next = decideObjectives(inbox,decision);
+        const changes: Document = {_objectiveInbox:next.batches,_dismissedObjectives:next.dismissed};
+        const path = gameContentPath(doc,'events');
+        if (decision.action === 'approve') {
+            await this.backups.insertOne({migration:'event-objectives',originalId:doc._id,createdAt:new Date(),before:inbox});
+            changes[path] = next.events;
+        }
+        const result = await this.collection.updateOne({_id:doc._id,_revision:inbox.revision,_objectiveInbox:inbox.batches,[path]:inbox.events},
+            {$set:changes,$inc:{_revision:1}});
+        if (!result.modifiedCount) {throw new ApiError(409,'Catalog changed. Refresh the review.');}
+    }
     async initialize(): Promise<void> {
         await this.collection.createIndex(
             { name: 1 },
@@ -220,7 +248,7 @@ export class GameRepository {
         const document = await this.document(id);
         return Object.fromEntries(
             Object.entries(document['characterSchema']===1 ? {...document,characters:(document['content'] as Document)['characters'] as StoredCharacter[]} : document).filter(
-                ([key]) => !['storedCharacterRules','_eventProgressAliases', '_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
+                ([key]) => !['_objectiveInbox','_dismissedObjectives','storedCharacterRules','_eventProgressAliases', '_id', '_schemaVersion', '_revision', '_gameOverview', '_gameId', 'content', 'gameConfiguration', 'gameId'].includes(key),
             ),
         );
     }

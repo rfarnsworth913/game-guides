@@ -327,6 +327,18 @@ export class DataService {
     }
 
     /** Store one current occurrence per recurrence. Never clear unrelated or editor-authored events. */
+    async dismissedObjectives(): Promise<string[]> {
+        const doc = await this.db.collection(process.env['DB_COLLECTION'] ?? '').findOne(
+            {_gameId:this.gameId}, {projection:{_dismissedObjectives:1}});
+        return (doc?.['_dismissedObjectives'] ?? []) as string[];
+    }
+
+    async publishObjectives(batches: import('@lib/types/content-review.type').ObjectiveBatch[]): Promise<void> {
+        const result = await this.db.collection(process.env['DB_COLLECTION'] ?? '').updateOne(
+            {_gameId:this.gameId}, {$set:{_objectiveInbox:batches}});
+        if (!result.matchedCount) {throw new Error('Missing objective catalog for ' + this.gameId);}
+    }
+
     async storedEvents(name: string): Promise<Event[]> {
         const document = await this.getRootDocument(name, 'events');
         return (document['events'] ?? []) as Event[];
