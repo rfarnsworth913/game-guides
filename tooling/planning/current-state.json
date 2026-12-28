@@ -1,6 +1,9 @@
 {
-  "reviewedAt": "2026-12-21",
+  "reviewedAt": "2026-12-27",
   "completed": [
+    "Imported 296 objectives for 34 events across seven games. Preserved existing player progress and checked repeat imports for duplicates.",
+    "Weekly event discovery sends new proposals to Content Review. Editors can approve edited titles, ignore a scan or reject future matches.",
+    "The planner groups story objectives, schedules missed logins and checks prerequisites. Both dashboards save individual objective progress.",
     "Reconciled the PR #15 release snapshot with dev. Fixed lint errors and updated browser coverage for automatic character goal completion. Verified 1,169 tests, both browser suites and the production build.",
     "Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.",
     "Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.",
@@ -23,6 +26,8 @@
     "Checklist Grid sub-template delivered for story rows and tracked headers/routes. It supports independent private progress, optional parent totals, responsive columns, bulk entry creation, duplication, ordering, references and missable indicators. Existing content needs no migration."
   ],
   "verification": [
+    "2026-12-27: Scanned all nine games and shared channels in a visible browser. FGO and Girls? Frontline 2 version retries succeeded with system certificates. The corrected Silver Palace scan returned four Brainstorm phases. Verified 50 pending objectives across four events through the middleware projection. No proposals were approved.",
+    "2026-12-27: Passed 236 middleware, 646 UI, 304 parser, 21 tooling and 14 extraction tests. Both browser smoke suites passed in visible browsers. The production build passed with an initial bundle warning.",
     "2026-12-19 - The NTE update passed 254 parser tests, 229 middleware tests and both TypeScript checks. The event report lists 251 records, 34 missing subtypes and six possible duplicate groups.",
     "2026-12-12 - Restored the pre-migration database on an isolated server. Checked all 134 characters across eight games, 319 story rows, two private builds and 5,955 account entries. Repeating the migration produced zero pending writes. Verified Hydro and Nature corrections.",
     "2026-12-10: Completed the events.type.ts file review. Event, EventClassification and EventSchedule are checked in the type tracker. Recorded review completion only; event content/classification audits and broader refactoring gates remain open.",
@@ -36,6 +41,8 @@
     "2026-12-06: read-only schedule/link audit covered 268 stored events without reported issues. Database backups and migration reports were preserved."
   ],
   "remaining": [
+    "Confirm the Endfield Northward to Peril date range, resolve the ambiguous Genshin achievement The Final Fonta Sea and check the GamePress walkthrough redirect for numbered steps.",
+    "Reduce the initial UI bundle below the 650 kB warning threshold.",
     "Review the 134 flagged character records. Fill unknown text and IDs (empty strings) and numeric limits (-1). Six games lack configured progression rules. Verify Genshin ascension caps and Endfield Potential. Keep workspace editing and calculation projections until the UI supports the new contracts directly.",
     "Stabilize the remaining unknown[] fields in GameDocument.content: inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.",
     "Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.",

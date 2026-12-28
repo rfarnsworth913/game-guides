@@ -6,6 +6,11 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Added
 
+- **Events** — Track individual objectives, including numbered login days, with progress saved per player. [91de5d3](https://github.com/rfarnsworth913/game-guides/commit/91de5d390be6735c81fff9136dc29bb32d39dacb)
+- **Content Review** — Review weekly event proposals, edit titles and approve or dismiss selected objectives. [627fb92](https://github.com/rfarnsworth913/game-guides/commit/627fb926da7a093dc23fcd9c5690eea88528c60b)
+- **Dashboard** — Check off individual objectives and plan around prerequisites, missed logins and daily workload. [e42b5ff](https://github.com/rfarnsworth913/game-guides/commit/e42b5ff5acf59d7226751166d7619dc584e39762)
+- **Tests** — Verify dashboard objective progress after reload and support visible parser browser checks. [6bfb988](https://github.com/rfarnsworth913/game-guides/commit/6bfb9886a66ba4432bcab54cfd151c8d5e64c142)
+- **Data parsers** — Flag skipped dates for editors and use system certificates for weekly source lookups. [048e4af](https://github.com/rfarnsworth913/game-guides/commit/048e4af6dbf3bf4365857c3f6bb511f5ea9e1dbd)
 - **Artwork** — Added game banners, character artwork and icons for Endfield, Granblue Fantasy: Relink, Genshin Impact and Wuthering Waves. [45c095d](https://github.com/rfarnsworth913/game-guides/commit/45c095d47837fac5693c4087226b7eb387f4c074)
 - **Events** — Event rows show subtype icons and support alternating two-week schedules. [fde4e68](https://github.com/rfarnsworth913/game-guides/commit/fde4e686dfb6001c42b8964137b23fd7d715d6ae) [3b021ce](https://github.com/rfarnsworth913/game-guides/commit/3b021ce97e5afff2539153f613aef9ead4087233)
 - **Story guide** — Shared quest requirements, indented child quests and checklist grids make quest chains easier to follow. [c89d71d](https://github.com/rfarnsworth913/game-guides/commit/c89d71d0017b4616c23661a47623b174da1d1669) [e4d7d7e](https://github.com/rfarnsworth913/game-guides/commit/e4d7d7edfe8064fb12ad65a30343a5ebfccd457a)
@@ -27,6 +32,8 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Fixed
 
+- **Silver Palace** — Stop reading Brainstorm phases at the calendar footnote. [062532b](https://github.com/rfarnsworth913/game-guides/commit/062532b4355f84b445a809513c1f37a43e0ad13c)
+- **Data parsers** — Continue objective discovery for saved games when another source fails. [43b4177](https://github.com/rfarnsworth913/game-guides/commit/43b4177cc8976779c8c82e01483e8b1ea97074b2)
 - **Tests** — The category image test can now verify pending uploads across tabs with jsdom 31.3.0. [8691de3](https://github.com/rfarnsworth913/game-guides/commit/8691de304f5d16396a46e4bce6d6ba642735619a)
 
 ### Removed

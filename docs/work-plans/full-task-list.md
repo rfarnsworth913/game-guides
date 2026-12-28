@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-21. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-27. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,12 +31,12 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 0 | 330 | 330 |
-| [Type files](#type-reviews) | 13 | 92 | 105 |
-| [Declarations](#type-reviews) | 44 | 203 | 247 |
+| [Type files](#type-reviews) | 13 | 98 | 111 |
+| [Declarations](#type-reviews) | 44 | 219 | 263 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
 | [Character file reviews](#character-unification-files) | 0 | 194 | 194 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 675 | 688 |
+| [Source and configuration files](#file-reviews) | 13 | 703 | 716 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -90,24 +90,24 @@ Check files independently after reviewing their implementation and consumers. Ty
 | Phase and feature | Reviewed |
 | --- | ---: |
 | [AR-T01 · lib](#feature-35741b648bf5bddca8fc) | 2/2 · 100% |
-| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/37 · 24% |
+| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/39 · 23% |
 | [AR-T03 · lib](#feature-1d56b4a15bcaf0b53ea0) | 0/21 · 0% |
-| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/73 · 0% |
-| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/40 · 0% |
+| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/88 · 0% |
+| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/44 · 0% |
 | [AR-GAM · game-library](#feature-2cc0c0ce86353e2b50ed) | 0/10 · 0% |
 | [AR-GAM · games](#feature-8533ceeeb5582c323305) | 0/6 · 0% |
 | [AR-GAM · guides-app](#feature-60e32750ac834afa402e) | 0/8 · 0% |
 | [AR-GAM · workspace](#feature-8c1f6354ba0473f2e616) | 0/5 · 0% |
 | [AR-ST1 · documents](#feature-e786b4ccdd41e2158b6f) | 0/9 · 0% |
-| [AR-ST1 · quests](#feature-1d5e1afae36bb8213021) | 0/14 · 0% |
+| [AR-ST1 · quests](#feature-1d5e1afae36bb8213021) | 0/15 · 0% |
 | [AR-ST2 · story-guide](#feature-437b560ea35e5c86ac84) | 0/89 · 0% |
 | [AR-OTH · accounts](#feature-9a05a3e4f536585efc8c) | 0/4 · 0% |
 | [AR-OTH · achievements](#feature-2ad7eaa4a993cfe11643) | 0/7 · 0% |
 | [AR-OTH · auth](#feature-b9d5a0639fd2254fe432) | 0/1 · 0% |
 | [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/55 · 4% |
-| [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/9 · 0% |
+| [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/11 · 0% |
 | [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/25 · 0% |
-| [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/11 · 0% |
+| [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/13 · 0% |
 | [AR-OTH · errors](#feature-627702d1f1a879c320a8) | 0/5 · 0% |
 | [AR-OTH · farming](#feature-3574b5f465a4ba5d1f4b) | 0/11 · 0% |
 | [AR-OTH · guides-app](#feature-8197e4297556c8f2a30b) | 0/79 · 0% |
@@ -124,18 +124,50 @@ Check files independently after reviewing their implementation and consumers. Ty
 | [AR-OTH · testing](#feature-b1463aa6227bc90fad35) | 0/3 · 0% |
 | [AR-OTH · tsconfig.common.json](#feature-7fd07da80f457f310688) | 0/1 · 0% |
 | [AR-OTH · tsconfig.lint.json](#feature-e871003dd807a875a9ac) | 0/1 · 0% |
-| [AR-OPS · .github](#feature-d36d0cf261ed50617587) | 0/6 · 0% |
+| [AR-OPS · .github](#feature-d36d0cf261ed50617587) | 0/7 · 0% |
 | [AR-OPS · .vscode](#feature-5896b46a8d7c95f640f3) | 0/4 · 0% |
-| [AR-OPS · docs](#feature-9b556399c04e61ff6b71) | 0/2 · 0% |
+| [AR-OPS · docs](#feature-9b556399c04e61ff6b71) | 0/3 · 0% |
 | [AR-OPS · guides-app](#feature-07df42aa357f34bcbb5c) | 0/26 · 0% |
 | [AR-OPS · lib](#feature-e97e92e6d975159b6bf1) | 0/2 · 0% |
-| [AR-OPS · Root](#feature-365412353bb607c3c4bb) | 0/12 · 0% |
-| [AR-OPS · tooling](#feature-d69aa87558fcc2bc52d9) | 0/14 · 0% |
+| [AR-OPS · Root](#feature-365412353bb607c3c4bb) | 0/11 · 0% |
+| [AR-OPS · tooling](#feature-d69aa87558fcc2bc52d9) | 0/15 · 0% |
 
 ### File changes
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-27 · Removed · projects/data-parser/.weekly-sync.lock (open)
+- 2026-12-27 · Removed · CHANGLOG.md (open)
+- 2026-12-27 · Added · tooling/planning/changelog.test.mjs
+- 2026-12-27 · Added · projects/middleware/src/modules/events/event-tasks.test.ts
+- 2026-12-27 · Added · projects/middleware/src/modules/documents/inventory-document.ts
+- 2026-12-27 · Added · projects/middleware/src/modules/documents/inventory-document.test.ts
+- 2026-12-27 · Added · projects/middleware/src/modules/content-review/objectives.ts
+- 2026-12-27 · Added · projects/middleware/src/modules/content-review/objectives.test.ts
+- 2026-12-27 · Added · projects/lib/types/inventory-progress.type.ts
+- 2026-12-27 · Added · projects/lib/enums/materials.enum.ts
+- 2026-12-27 · Added · projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts
+- 2026-12-27 · Added · projects/data-parser/src/weekly.ts
+- 2026-12-27 · Added · projects/data-parser/src/sync/weekly-review.ts
+- 2026-12-27 · Added · projects/data-parser/src/sync/weekly-review.spec.ts
+- 2026-12-27 · Added · projects/data-parser/src/sync/event-task-import.spec.ts
+- 2026-12-27 · Added · projects/data-parser/src/sync/endfield-items.ts
+- 2026-12-27 · Added · projects/data-parser/src/sync/endfield-items.spec.ts
+- 2026-12-27 · Added · projects/data-parser/scripts/review-event-tasks.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/import-event-tasks.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/fgo-walkthrough.test.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/fgo-walkthrough.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/event-tasks.test.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/event-tasks.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/event-task-scope.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/event-task-policy.mjs
+- 2026-12-27 · Added · projects/data-parser/scripts/endfield-items.mjs
+- 2026-12-27 · Added · projects/data-parser/.weekly-sync.lock
+- 2026-12-27 · Added · projects/common/quests/story-links.ts
+- 2026-12-27 · Added · projects/common/events/event-tasks.ts
+- 2026-12-27 · Added · projects/common/events/event-task-import.ts
+- 2026-12-27 · Added · docs/operations/release-policy.md
+- 2026-12-27 · Added · .github/pull_request_template.md
 - 2026-12-21 · Added · projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css
 - 2026-12-21 · Added · CHANGELOG.md
 - 2026-12-21 · Added · projects/lib/types/progression-control.type.ts
@@ -168,12 +200,12 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 5043 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 5565 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 2249 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 2679 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
-- [ ] asset-or-sidecar · 1430 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
+- [ ] asset-or-sidecar · 1486 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
 
 <a id="feature-35741b648bf5bddca8fc"></a>
 ### AR-T01 · lib
@@ -194,19 +226,20 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/lib/enums · 1/6 · 17%</summary>
+<summary>projects/lib/enums · 1/7 · 14%</summary>
 
 - [ ] [achievements.enum.ts](../../projects/lib/enums/achievements.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:b4876cc00c0aec3a4218:0 -->
 - [ ] [equipment.enum.ts](../../projects/lib/enums/equipment.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:aa5481a7d54292f24cd6:0 -->
 - [ ] [event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:fa971b5ed58eced33849:0 -->
 - [x] [games.enum.ts](../../projects/lib/enums/games.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:ba48ee657b08941f0703:1 -->
 - [ ] [index.ts](../../projects/lib/enums/index.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:7313058ea53879375e4a:0 -->
+- [ ] [materials.enum.ts](../../projects/lib/enums/materials.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:c8c9ef77ff668150b978:0 -->
 - [ ] [story-tracking.enum.ts](../../projects/lib/enums/story-tracking.enum.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:a0cd72e056aed074fb6e:0 -->
 
 </details>
 
 <details>
-<summary>projects/lib/types · 8/31 · 26%</summary>
+<summary>projects/lib/types · 8/32 · 25%</summary>
 
 - [x] [achievements.type.ts](../../projects/lib/types/achievements.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:bfe9e2f6ac641f022ce3:1 -->
 - [x] [character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:9c969532c1cbb3c53403:1 -->
@@ -226,6 +259,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [game-library.type.ts](../../projects/lib/types/game-library.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:489a19e943ec41fdecec:0 -->
 - [ ] [gear-source.type.ts](../../projects/lib/types/gear-source.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:0e12355f3e00be4054ed:0 -->
 - [ ] [index.ts](../../projects/lib/types/index.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:4011027a68032317e45c:0 -->
+- [ ] [inventory-progress.type.ts](../../projects/lib/types/inventory-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:3c8d9970661b9ca35778:0 -->
 - [ ] [inventory.type.ts](../../projects/lib/types/inventory.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:c4bd23718372140fb010:0 -->
 - [x] [item.type.ts](../../projects/lib/types/item.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:fd0a9acfc0fdf6a93ba6:1 -->
 - [ ] [player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:53a78934ec2faf91085d:0 -->
@@ -307,6 +341,21 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
+<summary>projects/data-parser/scripts · 0/9 · 0%</summary>
+
+- [ ] [endfield-items.mjs](../../projects/data-parser/scripts/endfield-items.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:9350c4d7d9757145ee43:0 -->
+- [ ] [event-task-policy.mjs](../../projects/data-parser/scripts/event-task-policy.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:9a224b02f6fad4f9dbf1:0 -->
+- [ ] [event-task-scope.mjs](../../projects/data-parser/scripts/event-task-scope.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:0cfc501721d72a39d9e5:0 -->
+- [ ] [event-tasks.mjs](../../projects/data-parser/scripts/event-tasks.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:2b19e66f44a67d717874:0 -->
+- [ ] [event-tasks.test.mjs](../../projects/data-parser/scripts/event-tasks.test.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:1537b80d16de28809187:0 -->
+- [ ] [fgo-walkthrough.mjs](../../projects/data-parser/scripts/fgo-walkthrough.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:1ea58a1acfa9bfd4b5d7:0 -->
+- [ ] [fgo-walkthrough.test.mjs](../../projects/data-parser/scripts/fgo-walkthrough.test.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:0cc4bee554cb8594ee3d:0 -->
+- [ ] [import-event-tasks.mjs](../../projects/data-parser/scripts/import-event-tasks.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:ec9df2ba3a29b8257b63:0 -->
+- [ ] [review-event-tasks.mjs](../../projects/data-parser/scripts/review-event-tasks.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:3a7df3f502984f5a49b7:0 -->
+
+</details>
+
+<details>
 <summary>projects/data-parser/sources · 0/1 · 0%</summary>
 
 - [ ] [collectibles.json](../../projects/data-parser/sources/collectibles.json) · [AR-PAR-010](#task-ar-par-010) <!-- review:566fd1a0982609cd3b2b:0 -->
@@ -314,9 +363,10 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/src · 0/1 · 0%</summary>
+<summary>projects/data-parser/src · 0/2 · 0%</summary>
 
 - [ ] [main.ts](../../projects/data-parser/src/main.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:ebdcd19214761ec003c7:0 -->
+- [ ] [weekly.ts](../../projects/data-parser/src/weekly.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:cf52a003aebcece961e2:0 -->
 
 </details>
 
@@ -335,7 +385,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/src/sync · 0/45 · 0%</summary>
+<summary>projects/data-parser/src/sync · 0/50 · 0%</summary>
 
 - [ ] [achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:d4dc59ffa08c30b73c09:0 -->
 - [ ] [achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ecbfd95eb1a03cd214a:0 -->
@@ -344,8 +394,11 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [collectible-review.ts](../../projects/data-parser/src/sync/collectible-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:4feb27c2628110eb3cb0:0 -->
 - [ ] [endfield-event-details.spec.ts](../../projects/data-parser/src/sync/endfield-event-details.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b8bd9d11fd843f8c718c:0 -->
 - [ ] [endfield-event-details.ts](../../projects/data-parser/src/sync/endfield-event-details.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:d225ed4fc564ade4a204:0 -->
+- [ ] [endfield-items.spec.ts](../../projects/data-parser/src/sync/endfield-items.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:7601d518d1d39e9190e2:0 -->
+- [ ] [endfield-items.ts](../../projects/data-parser/src/sync/endfield-items.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:c19ce797775a5df73dc7:0 -->
 - [ ] [event-dates.spec.ts](../../projects/data-parser/src/sync/event-dates.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:6cebf285ed38ca379b70:0 -->
 - [ ] [event-source.ts](../../projects/data-parser/src/sync/event-source.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:30118f66da560a99ee2f:0 -->
+- [ ] [event-task-import.spec.ts](../../projects/data-parser/src/sync/event-task-import.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:c08606ee7565c7adde44:0 -->
 - [ ] [extract.ts](../../projects/data-parser/src/sync/extract.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b5fb2cd2db46ef5a7cf4:0 -->
 - [ ] [game-profiles.ts](../../projects/data-parser/src/sync/game-profiles.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:6ca778ffb24e0f647095:0 -->
 - [ ] [game-sync.ts](../../projects/data-parser/src/sync/game-sync.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:97424102c95f7af810d9:0 -->
@@ -374,6 +427,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:b6faee32a72c1b5ca510:0 -->
 - [ ] [sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:4ae02108ec4f027b1667:0 -->
 - [ ] [types.ts](../../projects/data-parser/src/sync/types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:143444a4a3a927a48de4:0 -->
+- [ ] [weekly-review.spec.ts](../../projects/data-parser/src/sync/weekly-review.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:08c2885c1c86fc436708:0 -->
+- [ ] [weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:0b4f17c11df187c1615d:0 -->
 - [ ] [wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:af23335372aca11a6633:0 -->
 - [ ] [wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:766dbfb68a11a351fff5:0 -->
 - [ ] [youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:2b1e52a16f0d02e7c963:0 -->
@@ -406,7 +461,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/events · 0/15 · 0%</summary>
+<summary>projects/common/events · 0/17 · 0%</summary>
 
 - [ ] [event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8c4c30dc641c7b4e33cb:0 -->
 - [ ] [event-classification-review.ts](../../projects/common/events/event-classification-review.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:e5843c340cd746e12c0e:0 -->
@@ -419,6 +474,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [event-progress.ts](../../projects/common/events/event-progress.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9dd08139a6c5b90f64dd:0 -->
 - [ ] [event-schedule-validation.ts](../../projects/common/events/event-schedule-validation.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:bba7778b42aaebed3af1:0 -->
 - [ ] [event-story.ts](../../projects/common/events/event-story.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:93792a05b406367fce4d:0 -->
+- [ ] [event-task-import.ts](../../projects/common/events/event-task-import.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:7684fd77e1c8ecc7e9de:0 -->
+- [ ] [event-tasks.ts](../../projects/common/events/event-tasks.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9ce20d835a12aa797118:0 -->
 - [ ] [linked-events.ts](../../projects/common/events/linked-events.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9e82fd8541b9390b22d6:0 -->
 - [ ] [nte-classification.ts](../../projects/common/events/nte-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:10eb17a00d1d29e1d374:0 -->
 - [ ] [wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:b53ab0067c2fed163dd9:0 -->
@@ -449,7 +506,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils · 0/11 · 0%</summary>
+<summary>projects/guides-app/src/app/features/gacha/events/utils · 0/12 · 0%</summary>
 
 - [ ] [event-balance.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:c690bb6d2ca9f083e176:0 -->
 - [ ] [event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:c1adc24b2b096a251275:0 -->
@@ -461,16 +518,18 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:3b115cdc9a66125c3dd6:0 -->
 - [ ] [event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:649c2464f15aaaa1bc87:0 -->
 - [ ] [event-subtype-icon.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:5621d02ea910323ce16b:0 -->
+- [ ] [event-tasks.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:5e43a99c6c9c28d40033:0 -->
 - [ ] [event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8551eb9c5492beea70c5:0 -->
 
 </details>
 
 <details>
-<summary>projects/middleware/src/modules/events · 0/4 · 0%</summary>
+<summary>projects/middleware/src/modules/events · 0/5 · 0%</summary>
 
 - [ ] [event-import.test.ts](../../projects/middleware/src/modules/events/event-import.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:2f6141d8d3958e722fa1:0 -->
 - [ ] [event-schedule-validation.test.ts](../../projects/middleware/src/modules/events/event-schedule-validation.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:242c26c80256e2ae44d0:0 -->
 - [ ] [event-story.test.ts](../../projects/middleware/src/modules/events/event-story.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:db74895dfaaa9f0277d9:0 -->
+- [ ] [event-tasks.test.ts](../../projects/middleware/src/modules/events/event-tasks.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:2a0987306ad511a034cc:0 -->
 - [ ] [linked-events.test.ts](../../projects/middleware/src/modules/events/linked-events.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:b648a48275e7f7a6ec05:0 -->
 
 </details>
@@ -592,7 +651,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/quests · 0/14 · 0%</summary>
+<summary>projects/common/quests · 0/15 · 0%</summary>
 
 - [ ] [game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:b9d4f14ad4535e741983:0 -->
 - [ ] [main-quest.ts](../../projects/common/quests/main-quest.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:3d4846c546616c03d2fe:0 -->
@@ -601,6 +660,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:bd72a1d7501cd1de6be5:0 -->
 - [ ] [story-guide.ts](../../projects/common/quests/story-guide.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:f7afef0734ea97877ecc:0 -->
 - [ ] [story-link-source.ts](../../projects/common/quests/story-link-source.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:a6ed813c0b87acdef145:0 -->
+- [ ] [story-links.ts](../../projects/common/quests/story-links.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:0856688fdee062959c60:0 -->
 - [ ] [story-preservation.ts](../../projects/common/quests/story-preservation.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:ec09497ec9c337b617fb:0 -->
 - [ ] [story-template.ts](../../projects/common/quests/story-template.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:ae624e3a0fd5a7b3f6e2:0 -->
 - [ ] [template-conversion.ts](../../projects/common/quests/template-conversion.ts) · [AR-ST1-010](#task-ar-st1-010) <!-- review:5aed279a40cd8e90d375:0 -->
@@ -982,13 +1042,15 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/middleware/src/modules/content-review · 0/5 · 0%</summary>
+<summary>projects/middleware/src/modules/content-review · 0/7 · 0%</summary>
 
 - [ ] [achievement-category-review.ts](../../projects/middleware/src/modules/content-review/achievement-category-review.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:151e0f7262c8823bbcd7:0 -->
 - [ ] [content-review.repository.ts](../../projects/middleware/src/modules/content-review/content-review.repository.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3d942636c55e36d10db3:0 -->
 - [ ] [content-review.routes.ts](../../projects/middleware/src/modules/content-review/content-review.routes.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:616ed8c4ada41d0dd8b4:0 -->
 - [ ] [content-review.test.ts](../../projects/middleware/src/modules/content-review/content-review.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7776c5a6dc97f89cd0ef:0 -->
 - [ ] [event-classification-review.ts](../../projects/middleware/src/modules/content-review/event-classification-review.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:03948ef00653db6141e9:0 -->
+- [ ] [objectives.test.ts](../../projects/middleware/src/modules/content-review/objectives.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ede33acd49de9881029a:0 -->
+- [ ] [objectives.ts](../../projects/middleware/src/modules/content-review/objectives.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4a46fad46bd6799cb86f:0 -->
 
 </details>
 
@@ -1058,7 +1120,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/middleware/src/modules/documents · 0/9 · 0%</summary>
+<summary>projects/middleware/src/modules/documents · 0/11 · 0%</summary>
 
 - [ ] [achievements.test.ts](../../projects/middleware/src/modules/documents/achievements.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:860d0e76026ccee537de:0 -->
 - [ ] [character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5bcc6916912eefc956a4:0 -->
@@ -1068,6 +1130,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [game-configuration-document.ts](../../projects/middleware/src/modules/documents/game-configuration-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:68e9ff291f1b8150d86d:0 -->
 - [ ] [game-document.test.ts](../../projects/middleware/src/modules/documents/game-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0b51cd31a8376694bfdf:0 -->
 - [ ] [game-document.ts](../../projects/middleware/src/modules/documents/game-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f7b7c8267db612da16c8:0 -->
+- [ ] [inventory-document.test.ts](../../projects/middleware/src/modules/documents/inventory-document.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b9bc5731f00ab2fbe601:0 -->
+- [ ] [inventory-document.ts](../../projects/middleware/src/modules/documents/inventory-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1a693993f3d16f77b51e:0 -->
 - [ ] [stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:53412063fa3d4b1baef4:0 -->
 
 </details>
@@ -1710,9 +1774,10 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>.github · 0/1 · 0%</summary>
+<summary>.github · 0/2 · 0%</summary>
 
 - [ ] [dependabot.yml](../../.github/dependabot.yml) · [AR-OPS-001](#task-ar-ops-001) <!-- review:ac3871086216eae952bf:0 -->
+- [ ] [pull_request_template.md](../../.github/pull_request_template.md) · [AR-OPS-001](#task-ar-ops-001) <!-- review:05b1f16f56be8df483c8:0 -->
 
 </details>
 
@@ -1758,6 +1823,13 @@ Check each group after verifying retention, ownership and handling. A membership
 
 - [ ] [dependency-upgrade-2026-12-10.md](../../docs/dependency-upgrade-2026-12-10.md) · [AR-OPS-003](#task-ar-ops-003) <!-- review:141f15000851a36717c4:0 -->
 - [ ] [README.md](../../docs/README.md) · [AR-OPS-003](#task-ar-ops-003) <!-- review:9831afd2da449f91afc9:0 -->
+
+</details>
+
+<details>
+<summary>docs/operations · 0/1 · 0%</summary>
+
+- [ ] [release-policy.md](../../docs/operations/release-policy.md) · [AR-OPS-003](#task-ar-ops-003) <!-- review:590279816cc4b8594b5c:0 -->
 
 </details>
 
@@ -1853,7 +1925,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>. · 0/12 · 0%</summary>
+<summary>. · 0/11 · 0%</summary>
 
 - [ ] [.dockerignore](../../.dockerignore) · [AR-OPS-002](#task-ar-ops-002) <!-- review:d0d2f225970fe2f30bfb:0 -->
 - [ ] [.editorconfig](../../.editorconfig) · [AR-OPS-002](#task-ar-ops-002) <!-- review:222cc2be7c396d7d3177:0 -->
@@ -1861,7 +1933,6 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [.node-version](../../.node-version) · [AR-OPS-002](#task-ar-ops-002) <!-- review:e238271f4c6a9a50f9fd:0 -->
 - [ ] [angular.json](../../angular.json) · [AR-OPS-002](#task-ar-ops-002) <!-- review:94a50855c55deb4559ca:0 -->
 - [ ] [CHANGELOG.md](../../CHANGELOG.md) · [AR-OPS-009](#task-ar-ops-009) <!-- review:1e3826652d9618877a5d:0 -->
-- [ ] [CHANGLOG.md](../../CHANGLOG.md) · [AR-OPS-003](#task-ar-ops-003) <!-- review:c4e2622a3d2be7ca086f:0 -->
 - [ ] [eslint.config.js](../../eslint.config.js) · [AR-OPS-002](#task-ar-ops-002) <!-- review:7be022d2d4bf4e40bb0c:0 -->
 - [ ] [package-lock.json](../../package-lock.json) · [AR-OPS-002](#task-ar-ops-002) <!-- review:9800197f9a9a92c0cdbc:0 -->
 - [ ] [package.json](../../package.json) · [AR-OPS-002](#task-ar-ops-002) <!-- review:7a830b33d09caeafba6e:0 -->
@@ -1884,9 +1955,10 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>tooling/planning · 0/11 · 0%</summary>
+<summary>tooling/planning · 0/12 · 0%</summary>
 
 - [ ] [catalog.mjs](../../tooling/planning/catalog.mjs) · [AR-OPS-001](#task-ar-ops-001) <!-- review:7eba71df23e714ae0a96:0 -->
+- [ ] [changelog.test.mjs](../../tooling/planning/changelog.test.mjs) · [AR-OPS-001](#task-ar-ops-001) <!-- review:c64fb89707bdb8715d7c:0 -->
 - [ ] [character-files.mjs](../../tooling/planning/character-files.mjs) · [AR-OPS-001](#task-ar-ops-001) <!-- review:3a24a9fd9815cffc8498:0 -->
 - [ ] [current-state.json](../../tooling/planning/current-state.json) · [AR-OPS-001](#task-ar-ops-001) <!-- review:7ed3e7126a257290b2c6:0 -->
 - [ ] [data-types.mjs](../../tooling/planning/data-types.mjs) · [AR-OPS-001](#task-ar-ops-001) <!-- review:03588e66ac027ea07125:0 -->
@@ -1911,10 +1983,13 @@ Check each group after verifying retention, ownership and handling. A membership
 
 [Contents](#contents)
 
-Recorded implementation and verification · Source review 2026-12-21. These notes can predate recent changes.
+Recorded implementation and verification · Source review 2026-12-27. These notes can predate recent changes.
 
 ### Delivered
 
+- Imported 296 objectives for 34 events across seven games. Preserved existing player progress and checked repeat imports for duplicates.
+- Weekly event discovery sends new proposals to Content Review. Editors can approve edited titles, ignore a scan or reject future matches.
+- The planner groups story objectives, schedules missed logins and checks prerequisites. Both dashboards save individual objective progress.
 - Reconciled the PR #15 release snapshot with dev. Fixed lint errors and updated browser coverage for automatic character goal completion. Verified 1,169 tests, both browser suites and the production build.
 - Unified character editing, planning and persistence on CharacterProgress. Goals derive from partial targets. Removed custom character profiles and retained equipment upgrade tracking.
 - Migrated Wuthering Waves and Ace Combat wiki links to wiki.gg. Added a shared wiki domain registry and a supplemental Wuthering Waves event listing.
@@ -1938,6 +2013,8 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 
 ### Verification evidence
 
+- 2026-12-27: Scanned all nine games and shared channels in a visible browser. FGO and Girls? Frontline 2 version retries succeeded with system certificates. The corrected Silver Palace scan returned four Brainstorm phases. Verified 50 pending objectives across four events through the middleware projection. No proposals were approved.
+- 2026-12-27: Passed 236 middleware, 646 UI, 304 parser, 21 tooling and 14 extraction tests. Both browser smoke suites passed in visible browsers. The production build passed with an initial bundle warning.
 - 2026-12-19 - The NTE update passed 254 parser tests, 229 middleware tests and both TypeScript checks. The event report lists 251 records, 34 missing subtypes and six possible duplicate groups.
 - 2026-12-12 - Restored the pre-migration database on an isolated server. Checked all 134 characters across eight games, 319 story rows, two private builds and 5,955 account entries. Repeating the migration produced zero pending writes. Verified Hydro and Nature corrections.
 - 2026-12-10: Completed the events.type.ts file review. Event, EventClassification and EventSchedule are checked in the type tracker. Recorded review completion only; event content/classification audits and broader refactoring gates remain open.
@@ -1952,6 +2029,8 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 
 ### Follow-up work
 
+- Confirm the Endfield Northward to Peril date range, resolve the ambiguous Genshin achievement The Final Fonta Sea and check the GamePress walkthrough redirect for numbered steps.
+- Reduce the initial UI bundle below the 650 kB warning threshold.
 - Review the 134 flagged character records. Fill unknown text and IDs (empty strings) and numeric limits (-1). Six games lack configured progression rules. Verify Genshin ascension caps and Endfield Potential. Keep workspace editing and calculation projections until the UI supports the new contracts directly.
 - Stabilize the remaining unknown[] fields in GameDocument.content: inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.
 - Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.
@@ -1979,7 +2058,7 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/lib/types/character.type.ts](data-types-tracker.md#types-projects-lib-types-character-type-ts) | Reviewed | 7 / 7 | — |
 | [projects/lib/types/collectibles.type.ts](data-types-tracker.md#types-projects-lib-types-collectibles-type-ts) | Reviewed | 2 / 2 | — |
 | [projects/lib/types/equipment.type.ts](data-types-tracker.md#types-projects-lib-types-equipment-type-ts) | Reviewed | 7 / 8 | EquipmentProgression |
-| [projects/lib/types/events.type.ts](data-types-tracker.md#types-projects-lib-types-events-type-ts) | Reviewed | 3 / 3 | — |
+| [projects/lib/types/events.type.ts](data-types-tracker.md#types-projects-lib-types-events-type-ts) | Reviewed | 3 / 5 | EventTask, EventTaskDraft |
 | [projects/lib/types/games.type.ts](data-types-tracker.md#types-projects-lib-types-games-type-ts) | Reviewed | 4 / 4 | — |
 | [projects/lib/types/item.type.ts](data-types-tracker.md#types-projects-lib-types-item-type-ts) | Reviewed | 4 / 4 | — |
 | [projects/lib/types/version.type.ts](data-types-tracker.md#types-projects-lib-types-version-type-ts) | Reviewed | 1 / 1 | — |
@@ -1987,12 +2066,14 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/common/dashboard/story-dashboard.ts](data-types-tracker.md#types-projects-common-dashboard-story-dashboard-ts) | Open | 0 / 1 | StoryPosition |
 | [projects/common/events/event-classification.ts](data-types-tracker.md#types-projects-common-events-event-classification-ts) | Open | 0 / 1 | EventReview |
 | [projects/common/images/image-categories.ts](data-types-tracker.md#types-projects-common-images-image-categories-ts) | Open | 0 / 1 | ImageUse |
-| [projects/common/inventory/inventory-requirements.ts](data-types-tracker.md#types-projects-common-inventory-inventory-requirements-ts) | Open | 0 / 2 | MaterialUsage, InventoryItemView |
+| [projects/common/inventory/inventory-crafting.ts](data-types-tracker.md#types-projects-common-inventory-inventory-crafting-ts) | Open | 0 / 1 | CraftRequest |
+| [projects/common/inventory/inventory-requirements.ts](data-types-tracker.md#types-projects-common-inventory-inventory-requirements-ts) | Open | 0 / 2 | MaterialRequirementBreakdown, InventoryItemView |
 | [projects/common/workspace/entity-id.ts](data-types-tracker.md#types-projects-common-workspace-entity-id-ts) | Open | 0 / 1 | EntityType |
 | [projects/common/workspace/game-overview.ts](data-types-tracker.md#types-projects-common-workspace-game-overview-ts) | Open | 0 / 1 | GameOverviewField |
 | [projects/data-parser/src/sync/achievement-source.ts](data-types-tracker.md#types-projects-data-parser-src-sync-achievement-source-ts) | Open | 0 / 3 | AchievementSource, CategorySource, Dependencies |
 | [projects/data-parser/src/sync/browser-source.ts](data-types-tracker.md#types-projects-data-parser-src-sync-browser-source-ts) | Open | 0 / 2 | SourceCapture, BrowserOptions |
 | [projects/data-parser/src/sync/collectible-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-collectible-review-ts) | Open | 0 / 2 | CollectibleSource, Dependencies |
+| [projects/data-parser/src/sync/endfield-items.ts](data-types-tracker.md#types-projects-data-parser-src-sync-endfield-items-ts) | Open | 0 / 2 | Directory, Item |
 | [projects/data-parser/src/sync/extract.ts](data-types-tracker.md#types-projects-data-parser-src-sync-extract-ts) | Open | 0 / 1 | EventExtraction |
 | [projects/data-parser/src/sync/game-sync.ts](data-types-tracker.md#types-projects-data-parser-src-sync-game-sync-ts) | Open | 0 / 1 | Dependencies |
 | [projects/data-parser/src/sync/gear-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-gear-review-ts) | Open | 0 / 1 | Dependencies |
@@ -2015,6 +2096,7 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-calendar-ts) | Open | 0 / 1 | EventDateRange |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-list-ts) | Open | 0 / 1 | EventGroupId |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-schedule-preferences-ts) | Open | 0 / 1 | EventSchedulePreferences |
+| [projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-tasks-ts) | Open | 0 / 1 | DashboardObjective |
 | [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-view-preferences-ts) | Open | 0 / 1 | EventViewPreferences |
 | [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-farming-state-farming-preferences-ts) | Open | 0 / 1 | FarmingPreferences |
 | [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-story-guide-components-context-editor-chain-requirements-ts) | Open | 0 / 1 | Requirement |
@@ -2033,9 +2115,10 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/lib/constants/story-video-sources.constants.ts](data-types-tracker.md#types-projects-lib-constants-story-video-sources-constants-ts) | Open | 0 / 1 | YouTubeStorySource |
 | [projects/lib/enums/achievements.enum.ts](data-types-tracker.md#types-projects-lib-enums-achievements-enum-ts) | Open | 0 / 1 | AchievementType |
 | [projects/lib/enums/equipment.enum.ts](data-types-tracker.md#types-projects-lib-enums-equipment-enum-ts) | Open | 0 / 1 | EquipmentSystem |
-| [projects/lib/enums/event-types.enum.ts](data-types-tracker.md#types-projects-lib-enums-event-types-enum-ts) | Open | 0 / 3 | EventType, EventRecurrence, EventAvailability |
+| [projects/lib/enums/event-types.enum.ts](data-types-tracker.md#types-projects-lib-enums-event-types-enum-ts) | Open | 0 / 4 | EventTaskCategory, EventType, EventRecurrence, EventAvailability |
+| [projects/lib/enums/materials.enum.ts](data-types-tracker.md#types-projects-lib-enums-materials-enum-ts) | Open | 0 / 2 | MaterialUsage, MaterialSourceType |
 | [projects/lib/enums/story-tracking.enum.ts](data-types-tracker.md#types-projects-lib-enums-story-tracking-enum-ts) | Open | 0 / 3 | StoryTrackingMode, StoryAvailability, StoryRequirementType |
-| [projects/lib/types/content-review.type.ts](data-types-tracker.md#types-projects-lib-types-content-review-type-ts) | Open | 0 / 5 | ContentReviewRow, ContentReviewData, CollectibleSourceReview, YouTubeStoryReview, StorySourceReview |
+| [projects/lib/types/content-review.type.ts](data-types-tracker.md#types-projects-lib-types-content-review-type-ts) | Open | 0 / 8 | ObjectiveBatch, ObjectiveReview, ObjectiveDecision, ContentReviewRow, ContentReviewData, CollectibleSourceReview, YouTubeStoryReview, StorySourceReview |
 | [projects/lib/types/dashboard.type.ts](data-types-tracker.md#types-projects-lib-types-dashboard-type-ts) | Open | 0 / 6 | DashboardProgress, DashboardLink, DashboardPlan, DashboardGame, DashboardSummary, DashboardEvents |
 | [projects/lib/types/data-collections.type.ts](data-types-tracker.md#types-projects-lib-types-data-collections-type-ts) | Open | 0 / 1 | RootDocument |
 | [projects/lib/types/data-file.type.ts](data-types-tracker.md#types-projects-lib-types-data-file-type-ts) | Open | 0 / 2 | DataFile, DataSource |
@@ -2046,7 +2129,8 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/lib/types/game-library.type.ts](data-types-tracker.md#types-projects-lib-types-game-library-type-ts) | Open | 0 / 6 | GameLibraryView, GameLibrarySort, GameLibraryPreferences, UserGamePreference, UserGameCollection, UserGameLibrary |
 | [projects/lib/types/gear-source.type.ts](data-types-tracker.md#types-projects-lib-types-gear-source-type-ts) | Open | 0 / 2 | GearSourceItem, GearSourceReview |
 | [projects/lib/types/index.ts](data-types-tracker.md#types-projects-lib-types-index-ts) | Open | 0 / 0 | — |
-| [projects/lib/types/inventory.type.ts](data-types-tracker.md#types-projects-lib-types-inventory-type-ts) | Open | 0 / 5 | InventoryCategory, InventoryRecipe, InventoryConfig, InventoryMetadata, CraftRequest |
+| [projects/lib/types/inventory-progress.type.ts](data-types-tracker.md#types-projects-lib-types-inventory-progress-type-ts) | Open | 0 / 1 | InventoryProgress |
+| [projects/lib/types/inventory.type.ts](data-types-tracker.md#types-projects-lib-types-inventory-type-ts) | Open | 0 / 7 | Inventory, InventoryCategory, Material, MaterialExperience, MaterialFamily, MaterialSource, MaterialRecipe |
 | [projects/lib/types/player-progress.type.ts](data-types-tracker.md#types-projects-lib-types-player-progress-type-ts) | Open | 0 / 2 | GameProgressDates, ProgressSnapshot |
 | [projects/lib/types/progression-control.type.ts](data-types-tracker.md#types-projects-lib-types-progression-control-type-ts) | Open | 0 / 2 | ControlValues, ProgressionTrackDefinition |
 | [projects/lib/types/story-checklist.type.ts](data-types-tracker.md#types-projects-lib-types-story-checklist-type-ts) | Open | 0 / 2 | StoryChecklist, StoryChecklistEntry |
@@ -2066,6 +2150,7 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 | [projects/middleware/src/modules/content-review/achievement-category-review.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-achievement-category-review-ts) | Open | 0 / 1 | AchievementSnapshot |
 | [projects/middleware/src/modules/content-review/content-review.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-content-review-repository-ts) | Open | 0 / 3 | Registry, Scan, Capture |
 | [projects/middleware/src/modules/content-review/event-classification-review.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-event-classification-review-ts) | Open | 0 / 1 | EventCatalog |
+| [projects/middleware/src/modules/content-review/objectives.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-objectives-ts) | Open | 0 / 1 | Inbox |
 | [projects/middleware/src/modules/documents/character-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-documents-character-document-ts) | Open | 0 / 3 | StoredRules, StoredSkill, StoredCharacter |
 | [projects/middleware/src/modules/documents/game-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-documents-game-document-ts) | Open | 0 / 2 | Document, GameArrays |
 | [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-documents-main-quests-main-quest-document-ts) | Open | 0 / 1 | Document |
@@ -2169,6 +2254,8 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 <details>
 <summary>projects/lib/types/events.type.ts</summary>
 
+- [ ] EventTask <!-- review:343fb354df0f4fcc8d37:0 -->
+- [ ] EventTaskDraft <!-- review:57928e7f793b1553a5a0:0 -->
 - [x] Event <!-- review:dd15cb72ae67a6ff0412:1 -->
 - [x] EventClassification <!-- review:89e27a2d265b2c1a0968:1 -->
 - [x] EventSchedule <!-- review:771aa090c3b71f9550dd:1 -->
@@ -2231,9 +2318,16 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 </details>
 
 <details>
+<summary>projects/common/inventory/inventory-crafting.ts</summary>
+
+- [ ] CraftRequest <!-- review:4acb1937d36c8975474a:0 -->
+
+</details>
+
+<details>
 <summary>projects/common/inventory/inventory-requirements.ts</summary>
 
-- [ ] MaterialUsage <!-- review:1315ea839d1fc920d8f3:0 -->
+- [ ] MaterialRequirementBreakdown <!-- review:5ed816654bd818fe2569:0 -->
 - [ ] InventoryItemView <!-- review:1690a1dde6cd7b1b0e9c:0 -->
 
 </details>
@@ -2274,6 +2368,14 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 
 - [ ] CollectibleSource <!-- review:efa09db339453185411f:0 -->
 - [ ] Dependencies <!-- review:fd28f8ce99388f49e087:0 -->
+
+</details>
+
+<details>
+<summary>projects/data-parser/src/sync/endfield-items.ts</summary>
+
+- [ ] Directory <!-- review:94a186acfc20f70af06e:0 -->
+- [ ] Item <!-- review:d548fbf5a71fa7c48d08:0 -->
 
 </details>
 
@@ -2448,6 +2550,13 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 </details>
 
 <details>
+<summary>projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts</summary>
+
+- [ ] DashboardObjective <!-- review:e86b331474b1287db12b:0 -->
+
+</details>
+
+<details>
 <summary>projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts</summary>
 
 - [ ] EventViewPreferences <!-- review:9e22e572b298e58511de:0 -->
@@ -2585,9 +2694,18 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 <details>
 <summary>projects/lib/enums/event-types.enum.ts</summary>
 
+- [ ] EventTaskCategory <!-- review:251164bad30b348adb71:0 -->
 - [ ] EventType <!-- review:31b4d21cd06e1b5a3fb1:0 -->
 - [ ] EventRecurrence <!-- review:adc1520cb0f90b6fd93c:0 -->
 - [ ] EventAvailability <!-- review:ea9e648259c72d979bb1:0 -->
+
+</details>
+
+<details>
+<summary>projects/lib/enums/materials.enum.ts</summary>
+
+- [ ] MaterialUsage <!-- review:52e96215a1f0c43d791a:0 -->
+- [ ] MaterialSourceType <!-- review:48f2762634f91c49d023:0 -->
 
 </details>
 
@@ -2603,6 +2721,9 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 <details>
 <summary>projects/lib/types/content-review.type.ts</summary>
 
+- [ ] ObjectiveBatch <!-- review:ea2977caa998d3c50c5d:0 -->
+- [ ] ObjectiveReview <!-- review:9e3f25be3d5151246a16:0 -->
+- [ ] ObjectiveDecision <!-- review:7c563276c04d57963506:0 -->
 - [ ] ContentReviewRow <!-- review:e5a39e934ea409328e78:0 -->
 - [ ] ContentReviewData <!-- review:f0fe190cfbb2c710a893:0 -->
 - [ ] CollectibleSourceReview <!-- review:6c686d66e4aa11c35611:0 -->
@@ -2696,13 +2817,22 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 </details>
 
 <details>
+<summary>projects/lib/types/inventory-progress.type.ts</summary>
+
+- [ ] InventoryProgress <!-- review:18db1f8da7db76208fd1:0 -->
+
+</details>
+
+<details>
 <summary>projects/lib/types/inventory.type.ts</summary>
 
+- [ ] Inventory <!-- review:c9d7d27553bc52aeb81b:0 -->
 - [ ] InventoryCategory <!-- review:3e23177a7e9dd4cdd121:0 -->
-- [ ] InventoryRecipe <!-- review:455cf294be4c34812b37:0 -->
-- [ ] InventoryConfig <!-- review:d1e81914385c285dbe7c:0 -->
-- [ ] InventoryMetadata <!-- review:923779fea3a1829bb165:0 -->
-- [ ] CraftRequest <!-- review:dbd27febc6d55ca252ec:0 -->
+- [ ] Material <!-- review:4c994fb49675d7f2feee:0 -->
+- [ ] MaterialExperience <!-- review:eacfe6c4b7722e9c3728:0 -->
+- [ ] MaterialFamily <!-- review:b91dc05a0a0197725a3f:0 -->
+- [ ] MaterialSource <!-- review:1c71fa361ef03f08b227:0 -->
+- [ ] MaterialRecipe <!-- review:38eb485b12781600771e:0 -->
 
 </details>
 
@@ -2876,6 +3006,13 @@ Recorded implementation and verification · Source review 2026-12-21. These note
 <summary>projects/middleware/src/modules/content-review/event-classification-review.ts</summary>
 
 - [ ] EventCatalog <!-- review:9eb3b561b5431b53c1d5:0 -->
+
+</details>
+
+<details>
+<summary>projects/middleware/src/modules/content-review/objectives.ts</summary>
+
+- [ ] Inbox <!-- review:89d227ac9d275ed6b902:0 -->
 
 </details>
 
