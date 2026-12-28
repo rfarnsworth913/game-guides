@@ -72,7 +72,7 @@ export function parseOptions (args: Array<string>): Options {
     return options;
 }
 
-export async function runCli (args = process.argv.slice(2)): Promise<number> {
+export async function runCli (args = process.argv.slice(2), onEventsSaved?: (game: string) => void): Promise<number> {
     const options = parseOptions(args);
     const executablePath = options.replaySources ? globalThis.undefined : process.env["PARSER_BROWSER_EXECUTABLE"] ?? (options.browser === "chrome" ? await puppeteer.executablePath() : globalThis.undefined);
     const configFolder = fileURLToPath(new URL("../../config/", import.meta.url));
@@ -146,7 +146,7 @@ export async function runCli (args = process.argv.slice(2)): Promise<number> {
                 const sources = archiveDirectory ? new SourceArchive(archiveDirectory, profile.id, !!options.replaySources, live) : live;
                 const report: GameReport = profile.id === "global" || options.achievementsOnly || options.videosOnly || options.collectiblesOnly || options.storySourcesOnly || options.gearOnly
                     ? { game: profile.id, name: profile.name, status: "ok", recurring: 0, dynamic: 0, sources: [], errors: [] }
-                    : await new GameSync(profile, config!, {read: sources.read, json: sources.json, service}).run(options.now, options.months);
+                    : await new GameSync(profile, config!, {read: sources.read, json: sources.json, service, onEventsSaved}).run(options.now, options.months);
 
                 if (options.achievementsOnly || options.gearOnly || options.collectiblesOnly || options.storySourcesOnly && STORY_PAGE_SOURCES.some(source => source.gameId === profile.id && source.updatePolicy === "released-patch")) {
                     const versionSource = config!.sourceList.find(source => source.id === "Version")!;

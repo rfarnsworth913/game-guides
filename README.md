@@ -136,7 +136,7 @@ Endfield event imports now visit each listed event's wiki article and read its D
 - The infobox supplies banner artwork and the duration matching Endfield's configured server UTC offset. Published local times are converted to UTC without guessing dates.
 - Recurring daily/weekly tasks retain their configured reset rules. Other games do not use this detail-page step.
 - Run only event imports and objective discovery with `npm run parser:weekly -- --game=endfield --events-only`. Weekly runs default to a visible browser. Add `--skip-event-tasks` to skip discovery.
-- After a successful live event sync, the weekly command scans eligible event pages with randomized 30–60 second navigation delays. Dry runs, historical runs and unrelated source modes skip this step.
+- After a live event sync, the weekly command scans eligible event pages with randomized 30–60 second navigation delays. If a source fails, discovery continues for games with a successful event listing and saved events. The weekly command still reports failure. Interruptions, dry runs, historical runs and unrelated source modes skip this step.
 - Open **Content Review → Event Objectives** after a weekly scan. Select objectives within an event, edit titles and approve the selection. Ignore hides a proposal for this scan. Reject suppresses its ID on future scans. Approving writes a backup and appends the selected rows to the event.
 - To refresh only the objective queue, run `npm run parser:event-tasks -- --live --publish`. Snapshot replay leaves the editor queue unchanged. A failed game scan retains its previous queue.
 - The Markdown report is available in `tmp/event-tasks/all/review.md`. Filtered runs use the sorted game IDs as the folder name, for example `tmp/event-tasks/fgo,zzz/`.

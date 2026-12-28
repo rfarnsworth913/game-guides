@@ -19,6 +19,7 @@ type Dependencies = {
     read: (url: string) => Promise<SourcePage>;
     json: (url: string) => Promise<unknown>;
     service?: ImportService;
+    onEventsSaved?: (game: string) => void;
 };
 export async function jsonSource (url: string): Promise<unknown> {
     let last: unknown;
@@ -112,7 +113,12 @@ export class GameSync {
             try {
                 if (version) { await this.dependencies.service.updateVersion(this.profile.name, version); }
                 const verifiedEvents = events.filter(event => !failedDetailIds.has(event.id));
-                if (verifiedEvents.length) { await this.dependencies.service.addRecords(this.profile.name, "events", verifiedEvents); }
+                if (verifiedEvents.length) {
+                    await this.dependencies.service.addRecords(this.profile.name, "events", verifiedEvents);
+                    if (report.sources.some(source => source.id === 'Events' && source.status === 'ok')) {
+                        this.dependencies.onEventsSaved?.(this.profile.id);
+                    }
+                }
             } catch (error) {
                 report.status = "failed"; report.errors.push(error instanceof Error ? error.message : String(error));
             }
