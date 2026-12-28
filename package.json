@@ -92,7 +92,7 @@
     "@types/express": "5.0.6",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
-    "angular-eslint": "22.8.0",
+    "angular-eslint": "22.9.0",
     "dotenv": "18.0.10",
     "eslint": "10.16.0",
     "eslint-plugin-jsdoc": "65.8.7",
