@@ -39,3 +39,11 @@ it('keeps distinct Brainstorm phases across New Year', () => {
     expect(events.map(event => event.schedule.startDate)).toEqual(['2026-12-14', '2027-01-11']);
     expect(events[0].id).not.toBe(events[1].id);
 });
+
+it('stops at the Brainstorm calendar note while reporting missing phase dates', () => {
+    const listing = 'Brainstorm: the dates\nTidal Effect\nFebruary 8 to February 18\n';
+    const result = readSilverPalace('Brainstorm',page(listing+'Days of the official calendar, in UTC+8.\n\nKeep going'),now);
+    expect(result.events?.undated).toBe(0);
+    expect(result.events?.events).toHaveLength(1);
+    expect(readSilverPalace('Brainstorm',page(listing+'Phase 5\nTBA'),now).events?.undated).toBe(1);
+});
