@@ -12,6 +12,7 @@
     "middleware:entity-ids": "tsx projects/middleware/scripts/migrations/entity-ids.ts",
     "middleware:check": "tsc -p projects/middleware/tsconfig.json",
     "middleware:event-schedule-audit": "tsx projects/middleware/scripts/migrations/event-schedule-audit.ts",
+    "middleware:reference-audit": "tsx projects/middleware/scripts/audits/content-reference-migration.ts",
     "middleware:image-categories": "tsx projects/middleware/scripts/migrations/image-category-migration.ts",
     "middleware:lint": "eslint projects/middleware/src projects/middleware/scripts",
     "middleware:main-quests": "tsx projects/middleware/scripts/migrations/main-quest-migration.ts",
