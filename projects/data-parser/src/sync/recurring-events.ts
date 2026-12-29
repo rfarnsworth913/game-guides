@@ -22,7 +22,8 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
     const events: Array<Event> = [];
     for (const rule of profile.recurring) {
         const clock = rule.resetClock ?? profile.resetClock;
-        const serverClock = new Date(now.getTime() + (clock.utcOffset - clock.hour * 60 - clock.minute) * 60_000 - clock.second * 1000);
+        const shift = (clock.utcOffset - clock.hour * 60 - clock.minute) * 60_000 - clock.second * 1000;
+        const serverClock = new Date(now.getTime() + shift);
         const today = new Date(Date.UTC(serverClock.getUTCFullYear(), serverClock.getUTCMonth(), serverClock.getUTCDate()));
         const horizon = addCalendarMonths(today, months);
         let start = new Date(today);
@@ -44,8 +45,10 @@ export function recurringEvents (profile: GameProfile, now: Date, months = 2): A
                 id: eventDefinitionId(profile.id, rule.title, rule.url),
                 name: rule.title, version: "0", source: "parser",
                 url: rule.url,
-                classification: classifyGameEvent(profile.id, rule.title, { type: rule.type, availability: EventAvailability.Permanent }),
-                schedule: { startDate: dateOnly(start), endDate: dateOnly(new Date(next.getTime() - DAY)),
+                classification: classifyGameEvent(profile.id, rule.title, { type: rule.type, ...(rule.subType && { subType: rule.subType }), availability: EventAvailability.Permanent }),
+                schedule: {
+                    startDate: profile.id === "silver-palace" ? new Date(start.getTime() - shift).toISOString() : dateOnly(start),
+                    endDate: profile.id === "silver-palace" ? new Date(next.getTime() - shift - 1000).toISOString() : dateOnly(new Date(next.getTime() - DAY)),
                     recurrence: rule.linked ? EventRecurrence.WeeklyLinked : rule.cadence as EventRecurrence,
                     resetClock: { ...clock },
                     ...(rule.cadence === "weekly" ? { resetDayOfWeek: 1 } : {}),

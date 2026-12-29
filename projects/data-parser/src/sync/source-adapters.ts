@@ -3,6 +3,7 @@ import type { DataSource, Version } from '@lib/types';
 import { completePastEvent, missingEventDates } from './endfield-event-details';
 import { mapGenshinWishes } from './genshin-event-types';
 import { mapStoredConvenes } from './wuwa-event-types';
+import { missingWuwaEvents } from './wuwa-supplement';
 import type { Event } from '@lib/types/events.type';
 import type { GameProfile, SourcePage } from './types';
 import { datesIn, extractEvents, extractFgoEvents, extractGf2Banners, extractNoticeEvents, extractVersion, type EventExtraction } from './extract';
@@ -102,6 +103,7 @@ export async function readSource(profile: GameProfile, source: DataSource, now: 
                 events.events.push(...mapStoredConvenes(page, stored, events.events));
             }
             if (profile.id === 'wuwa' && source.id === 'Events' && source.url.endsWith('/wiki/Event')) {
+                events.events.push(...missingWuwaEvents([...stored, ...events.events], now));
                 return { version, events, eventPage: page };
             }
             if (['genshin', 'zzz'].includes(profile.id) && source.id === 'Events') {return {version, events, eventPage: page};}

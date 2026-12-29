@@ -9,10 +9,12 @@ import { excludedYouTubeFormat, includesYouTubeShorts } from "@common/quests/you
 import { youtubeVideoId } from "@common/quests/youtube-video";
 import { YOUTUBE_STORY_SOURCES } from "./youtube-sources";
 import { extractInfobox } from './infobox';
+import { RateLimited, type RetryQueue } from './retry-queue';
 
 export type SourceCapture = (page: SourcePage, html: string) => Promise<void>;
 
 type BrowserOptions = {
+    retryQueue?: RetryQueue;
     navigationDelay?: { min: number; max: number };
     paginationDelay?: { min: number; max: number };
     diagnosticsDirectory?: string;
@@ -42,6 +44,11 @@ export class BrowserSource {
             if (capture) {await capture(saved, this.capturedHtml.get(url)!);}
             return saved;
         }
+        const navigate = () => this.navigate(url, capture, listing);
+        return this.options.retryQueue ? this.options.retryQueue.request(url, navigate) : navigate();
+    }
+
+    private async navigate(url: string, capture?: SourceCapture, listing?: YouTubeListingScan): Promise<SourcePage> {
         if (this.navigated) {
             const range = this.options.navigationDelay ?? { min: 10_000, max: 30_000 };
             await this.pause(randomInt(range.min, range.max + 1));
@@ -62,6 +69,9 @@ export class BrowserSource {
             await this.pause(10_000);
             checkDestination(url, page.url());
             if (!response?.ok()) {
+                if (response?.status() === 429 && this.options.retryQueue) {
+                    throw new RateLimited(url, response.headers()['retry-after']);
+                }
                 const title = await page.title();
                 const body = (await page.locator("body").innerText({timeout: this.timeout}).catch(() => "")).replace(/\s+/g, " ").slice(0, 400);
                 let diagnostic = "";

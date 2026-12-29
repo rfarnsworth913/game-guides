@@ -38,8 +38,9 @@ describe('Wuthering Waves schedules', () => {
                 links: [{text: 'Login Events', title: 'Login Events', url: wiki + 'Login_Events'}] };
         };
         const report = await new GameSync(profile, {...config, sourceList: sources}, {read, json: vi.fn()}).run(scan);
-        expect(report.dynamic).toBe(2);
-        expect(report.events?.find(event => event.name === 'Pioneer Podcast')?.classification.subType).toBe('Battle Pass');
+        expect(report.dynamic).toBe(1);
+        expect(report.events?.some(event => event.name === 'Pioneer Podcast')).toBe(false);
+        expect(report.events?.some(event => event.name === 'Whither the Wind')).toBe(true);
         expect(report.errors).toEqual([]);
     });
     it('reads versioned event durations and reports unannounced rows without importing them', () => {
@@ -96,16 +97,36 @@ describe("server calendar recurrence", () => {
         expect(currentEventOccurrence(peak, reset).schedule.startDate).toBe("2026-12-22");
         expect(mergeEventDefinitions(merged, incoming, profile.id, at)).toEqual(merged);
     });
+    it.each(["endfield", "genshin", "hsr", "zzz"])("keeps %s web login independent across the UTC+8 reset", game => {
+        const profile = GAME_PROFILES.find(item => item.id === game)!;
+        const at = (time: string) => {
+            const date = new Date("2026-12-27T" + time + "Z");
+            return mergeEventDefinitions([], recurringEvents(profile, date), game, date)
+                .filter(event => event.schedule.recurrence === EventRecurrence.Daily);
+        };
+        const before = at("15:59:59");
+        expect(before).toHaveLength(2);
+        const login = before.find(event => event.name === "Web Login")!;
+        expect(login.classification.subType).toBe("Web Login");
+        expect(new URL(login.url).hostname).toBe(game === "endfield" ? "game.skport.com" : "act.hoyolab.com");
+        expect(login.schedule.startDate).toBe("2026-12-27");
+        expect(at("16:00:00").find(event => event.id === login.id)?.schedule.startDate).toBe("2026-12-28");
+    });
+    it("uses the Genshin daily check-in campaign", () => {
+        const profile = GAME_PROFILES.find(item => item.id === "genshin")!;
+        const login = recurringEvents(profile, new Date("2026-12-27T15:59:59Z")).find(event => event.name === "Web Login")!;
+        expect(new URL(login.url).searchParams.get("act_id")).toBe("e202102251931481");
+    });
     it("consolidates Endfield dailies once and retains Daily Routine progress IDs", () => {
         const profile = GAME_PROFILES.find(game => game.id === "endfield")!;
         const incoming = recurringEvents(profile, now);
         const daily = incoming.filter(event => event.schedule.recurrence === EventRecurrence.Daily);
-        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Missions"]);
+        expect([...new Set(daily.map(event => event.name))]).toEqual(["Daily Missions", "Web Login"]);
         expect(daily[0].classification.subType).toBe("Daily");
         const old = ["Daily Routine", "Stamina Spend", "Stock Redistribution"].map((name, index) =>
             ({ ...daily[0], name, id: "old-" + index }));
         const merged = mergeEventDefinitions(old, incoming, profile.id, now);
-        expect(merged.filter(event => event.schedule.recurrence === EventRecurrence.Daily)).toEqual([{ ...daily[0], id: "old-0" }]);
+        expect(merged.filter(event => event.schedule.recurrence === EventRecurrence.Daily)).toEqual([{ ...daily[0], id: "old-0" }, daily.find(event => event.name === "Web Login")]);
         expect(mergeEventDefinitions(merged, incoming, profile.id, now)).toEqual(merged);
     });
     it.each([
@@ -115,7 +136,7 @@ describe("server calendar recurrence", () => {
         ["nte", "Daily Quests", "Daily Activities"],
     ])("preserves %s progress when renaming %s", (game, name, current) => {
         const profile = GAME_PROFILES.find(item => item.id === game)!;
-        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === EventRecurrence.Daily);
+        const incoming = recurringEvents(profile, now).filter(event => event.schedule.recurrence === EventRecurrence.Daily && event.name === current);
         expect(incoming[0].name).toBe(current);
         const previous = { ...incoming[0], id: "previous", name, url: game === "nte" ? "https://nte.perfectworld.com/en/index.html" : incoming[0].url };
         const merged = mergeEventDefinitions([previous], incoming, game, now);
@@ -376,12 +397,15 @@ describe("weekly synchronization", () => {
         const before = recurringEvents(profile, new Date("2026-12-16T19:59:59Z"));
         const after = recurringEvents(profile, new Date("2026-12-16T20:00:00Z"));
         expect(after.map(event => event.id)).toEqual(before.map(event => event.id));
-        expect(after.find(event => event.name === "Hilbert's Hotel")?.schedule).toMatchObject({ recurrence: "weekly", startDate: "2026-12-14" });
-        expect(before[0].schedule.startDate).toBe("2026-12-16");
+        expect(after.find(event => event.name === "Hilbert's Hotel")?.schedule).toMatchObject({
+            recurrence: "weekly", startDate: "2026-12-13T20:00:00.000Z", endDate: "2026-12-20T19:59:59.000Z"
+        });
+        expect(before[0].schedule.startDate).toBe("2026-12-15T20:00:00.000Z");
+        expect(currentEventOccurrence(before[0], new Date("2026-12-16T20:00:00Z"))).toEqual(after[0]);
         expect(after[0]).toMatchObject({
             name: "Daily Activities", url: "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/",
             classification: { type: EventType.Activity, subType: "Daily" },
-            schedule: { recurrence: "daily", startDate: "2026-12-17", endDate: "2026-12-17" }
+            schedule: { recurrence: "daily", startDate: "2026-12-16T20:00:00.000Z", endDate: "2026-12-17T19:59:59.000Z" }
         });
     });
     it("requires version sources except for recurring-only games", async () => {

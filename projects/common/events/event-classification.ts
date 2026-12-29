@@ -1,8 +1,8 @@
-import type { EventClassification } from '@lib/types/events.type';
+import type { Event, EventClassification } from '@lib/types/events.type';
 import { nteSubtype } from './nte-classification';
 import { wuwaNeedsSubtype, wuwaSubtype } from './wuwa-classification';
 import { zzzNeedsSubtype, zzzSubtype } from './zzz-classification';
-import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
+import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 
 /** Only these reviewed titles represent one enduring definition across source listings. */
 export function reviewedEventIdentity(game: string, name: string): string | undefined {
@@ -18,6 +18,8 @@ export function reviewedEventIdentity(game: string, name: string): string | unde
 
 /** Editor-requested exclusions; other games and similarly named activities remain untouched. */
 export function excludedReviewedEvent(game: string, name: string): boolean {
+    // The cycle advances through existing daily and weekly missions.
+    if (game === 'genshin') {return /^To Temper Thyself and Journey Far\b/i.test(name.trim());}
     if (game === 'zzz') { return /^(?:Angels Support Operation|Watch Your Step)$/i.test(name.trim()); }
     if (game === 'endfield' && /^(?:The Stars Are With Me|Delver of the Cryptic|Purry Big Feline! RAWR!)$/i.test(name.trim())) { return true; }
     return game === 'endfield' && /^Workers?\s+Guards?:\s*Roll Call$/i.test(name.split(/\s*File:/i)[0].replace(/['’]/g, '').trim());
@@ -119,7 +121,7 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
         const subType = zzzSubtype(name);
         if (subType) { return { ...classification, subType }; }
     }
-    if (game === 'wuwa' && wuwaNeedsSubtype(classification.subType)) {
+    if (game === 'wuwa' && wuwaNeedsSubtype(classification.subType, name)) {
         const subType = wuwaSubtype(name);
         if (subType) { return { ...classification, subType }; }
     }
@@ -210,5 +212,15 @@ export function classifyGameEvent(game: string, name: string, classification: Ev
         return { ...classification, subType: 'AIC Production' };
     }
     return classification;
+}
+
+export function isImportedBattlePass(game: string, event: Event): boolean {
+    if (event.source === 'editor') {return false;}
+    // Circle Bounty Weekly Quests is a configured weekly mission, independent of the pass listing.
+    if (game === 'nte' && event.name === 'Circle Bounty Weekly Quests' && event.schedule.recurrence === EventRecurrence.Weekly) {return false;}
+    const classification = classifyGameEvent(game, event.name, event.classification);
+    return [event.classification, classification].some(item => item.type === EventType.BattlePass ||
+        /^battle[ -]?pass(?: event)?$/i.test(item.subType?.trim() ?? '')) ||
+        (game === 'genshin' && /^Bequeathed Bounty(?: 20\d\d-\d\d-\d\d)?$/i.test(event.name.trim()));
 }
 

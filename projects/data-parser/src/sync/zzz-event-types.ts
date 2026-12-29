@@ -2,6 +2,8 @@
 import { EventRecurrence } from '@lib/enums/event-types.enum';
 import type { Event } from '@lib/types/events.type';
 import type { SourceOutcome, SourcePage } from './types';
+import { extractEvents } from './extract';
+import { label, zzzSourceSubtype } from './zzz-source-subtype';
 
 const wiki = 'https://zenless-zone-zero.fandom.com/wiki/';
 const topics = new Map([
@@ -28,25 +30,12 @@ function article(url: string): string {
     } catch { return ''; }
 }
 
-function label(value: string): string {
-    const text = value.replace(/\[\]$/, '').trim().replace(/ Events?$/i, '');
-    if (zzzNeedsSubtype(text)) { return ''; }
-    if (/^Check-In$/i.test(text)) { return 'Login'; }
-    if (/^Audition Stage$/i.test(text)) { return 'Character Trial'; }
-    return text;
-}
-
-export function zzzSourceSubtype(value: string): string | undefined {
-    const labels = new Set(value.split(/[,;\n]/).map(label).filter(Boolean));
-    return labels.size === 1 ? [...labels][0] : globalThis.undefined;
-}
-
 type Index = Map<string, Set<string>>;
 
 function indexPage(page: SourcePage, index: Index, topic?: string): number {
     let count = 0;
     for (const table of page.tables) {
-        const column = table.headers.findIndex(header => /^(Event|Name)$/i.test(header));
+        const column = table.headers.findIndex(header => /^(Event(?: Name)?|Name)$/i.test(header.trim()));
         if (column < 0) { continue; }
         const type = table.headers.findIndex(header => /^Type(?:\(s\)|s)?$/i.test(header));
         // Version tables list unrelated events together. Only index the named groups.
@@ -68,21 +57,53 @@ function indexPage(page: SourcePage, index: Index, topic?: string): number {
     return count;
 }
 
-export async function enrichZzzEvents(master: SourcePage, incoming: Event[], stored: readonly Event[], read: (url: string) => Promise<SourcePage>) {
+function extractTopic(page: SourcePage, now: Date) {
+    // ZZZ type pages use Image / Name / Start / End / Version.
+    const tables = page.tables.flatMap(table => {
+        const column = table.headers.findIndex(header => /^(Event(?: Name)?|Name)$/i.test(header.trim()));
+        if (column < 0) { return []; }
+        const headers = table.headers.map((header, index) => index === column ? 'Event' :
+            /^start$/i.test(header.trim()) ? 'Start Date' : header);
+        const linked = table.rows.map(row => row[column]?.links.some(link => article(link.url)));
+        return [{ ...table, headers, rows: table.rows.filter((_, i) => linked[i]),
+            periods: table.periods?.filter((_, i) => linked[i]) }];
+    });
+    return extractEvents({ ...page, tables }, 'Events', now, 'EN', 'zzz');
+}
+
+export async function enrichZzzEvents(master: SourcePage, incoming: Event[], stored: readonly Event[], read: (url: string) => Promise<SourcePage>,
+    now = new Date(), queued?: (url: string) => boolean) {
     const direct: Index = new Map(), history: Index = new Map(), specialized: Index = new Map();
     const outcomes: SourceOutcome[] = [];
     indexPage(master, direct);
-    const links = master.sections?.find(section => section.heading.startsWith('List of Event Types'))?.links ?? master.links;
-    const slugs = new Set(['Event/History', ...links.map(link => article(link.url)).filter(key => topics.has(key))]);
-    for (const slug of slugs) {
+    const section = master.sections?.find(item => /^List of Event Types/i.test(item.heading));
+    const slugs = new Set(['Event/History']);
+    for (const link of section?.links ?? master.links) {
+        const key = article(link.url);
+        if (topics.has(key) || (section && /^[^/:#?]+$/i.test(key) && !/^Event(?:_Types)?$/i.test(key))) {
+            slugs.add(key);
+        }
+    }
+    const combined = [...incoming];
+    const known = new Set(incoming.map(event => article(event.url)));
+    const ordered = [...slugs];
+    if (queued) { ordered.sort((a, b) => Number(queued(wiki + b)) - Number(queued(wiki + a))); }
+    for (const slug of ordered) {
         const url = wiki + slug;
-        const topic = topics.get(slug);
+        const topic = slug === 'Event/History' ? globalThis.undefined : topics.get(slug) ?? slug.replaceAll('_', ' ').replace(/ Events?$/i, '');
         const id = 'Event types: ' + (topic ?? 'History');
         try {
             const page = await read(url);
-            const count = indexPage(page, topic ? specialized : history, topic);
-            if (!count) { throw new Error('No linked event rows recognized.'); }
-            outcomes.push({ id, url, count, status: 'ok' });
+            const count = indexPage(page, topic ? specialized : history, topic ? label(topic) || globalThis.undefined : globalThis.undefined);
+            const parsed = topic ? extractTopic(page, now) : globalThis.undefined;
+            if (!count && !parsed?.recognizedTables) { throw new Error('No linked event rows recognized.'); }
+            for (const event of parsed?.events ?? []) {
+                const key = article(event.url);
+                if (!key || key === slug || known.has(key)) { continue; }
+                known.add(key);
+                combined.push(event);
+            }
+            outcomes.push({ id, url, count, status: 'ok', skipped: parsed?.skipped });
         } catch (error) {
             outcomes.push({ id, url, count: 0, status: 'failed', error: String(error) });
         }
@@ -94,11 +115,10 @@ export async function enrichZzzEvents(master: SourcePage, incoming: Event[], sto
         const subType = zzzSubtype(event.name) ?? (matches?.size === 1 ? [...matches][0] : globalThis.undefined);
         return subType ? { ...event, classification: { ...event.classification, subType } } : event;
     }
-    const events = incoming.map(enrich);
+    const events = combined.map(enrich);
     // Only enrich known historical occurrences. Never import the entire archive.
-    const current = new Set(incoming.map(event => article(event.url)));
     for (const event of stored) {
-        if (event.schedule.recurrence !== EventRecurrence.None || current.has(article(event.url)) ||
+        if (event.schedule.recurrence !== EventRecurrence.None || known.has(article(event.url)) ||
             !zzzNeedsSubtype(event.classification.subType)) { continue; }
         const updated = enrich(event);
         if (updated !== event) { events.push(updated); }

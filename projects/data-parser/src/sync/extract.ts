@@ -2,7 +2,7 @@ import { EventAvailability, EventType } from "@lib/enums/event-types.enum";
 import type { EventClassification } from "@lib/types/events.type";
 import { sourceEvent } from "./event-source";
 import { conveneSubtype } from './wuwa-event-types';
-import { zzzSourceSubtype } from './zzz-event-types';
+import { zzzSourceSubtype } from './zzz-source-subtype';
 import { nteSubtype } from '@common/events/nte-classification';
 import { excludedReviewedEvent } from '@common/events/event-classification';
 import type { Event, Version } from "@lib/types";

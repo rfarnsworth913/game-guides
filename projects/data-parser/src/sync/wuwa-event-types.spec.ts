@@ -4,6 +4,7 @@ import { EventAvailability, EventType } from '@lib/enums/event-types.enum';
 import { sourceEvent } from './event-source';
 import { extractEvents } from './extract';
 import { enrichWuwaEvents, mapStoredConvenes } from './wuwa-event-types';
+import { missingWuwaEvents } from './wuwa-supplement';
 import type { SourcePage } from './types';
 
 const wiki = 'https://wutheringwaves.wiki.gg/wiki/';
@@ -13,6 +14,16 @@ const master: SourcePage = { title: 'Events', url: wiki + 'Event', text: '', tab
 const event = (name: string, type = EventType.Activity) => sourceEvent('wuwa', name, link(name).url, '2026-12-01', '2026-12-21',
     { type, availability: EventAvailability.Limited });
 const now = new Date('2026-12-20T12:00:00Z');
+
+it('fills missing 4.0 activities once and respects reward windows', () => {
+    const date = new Date('2026-12-28T12:00Z');
+    const items = missingWuwaEvents([],date);
+    expect(items).toHaveLength(6);
+    expect(missingWuwaEvents(items,date)).toEqual([]);
+    expect(missingWuwaEvents([],now)).toEqual([]);
+    expect(missingWuwaEvents([],new Date('2027-02-03'))).toHaveLength(4);
+    expect(items.find(item => item.name === 'Ascendant Aces')?.content?.rows.map(row => row.content)).toEqual(['Anna','Aemeath','Mornye']);
+});
 
 it('reads multiple convenes on a row and backfills stored rotations without adding historical runs', () => {
     const page = { ...master, tables: [{ heading: 'Current', headers: ['Type', 'Convenes'],
@@ -52,13 +63,26 @@ it('reports failed category reads without losing reviewed mappings', async () =>
     expect(result.events[0].classification.subType).toBe('Battle Pass');
 });
 
+it('refines New Federation Encounters from Web to Web Login', () => {
+    const stored = event('New Federation Encounters');
+    stored.classification.subType = 'Web';
+    const merged = mergeEventDefinitions([stored], [], 'wuwa', now);
+    expect(merged[0].classification.subType).toBe('Web Login');
+    expect(clearExpiredReviewedEvents('wuwa', merged, [], new Date('2026-12-25'))).toEqual([]);
+});
+
 it.each([
+    ['Absolute Pulsation: Skull Thrasher', 'Weapon Convene'],
+    ['Absolute Pulsation: Spectral Trigger', 'Weapon Convene'],
     ['All Out! Towards the Peaks of Prestige', 'Echo Combat'],
+    ["Behold, New Federation's Tomorrow!", 'Login'],
     ['Capturing Starlight', 'Camera'],
     ['Cube, Cubic n Cubie', 'Puzzle'],
     ['Dreaming Deep', 'Film Festival'],
+    ['Dreaming Upon the Moon', 'Resonator Convene'],
     ['Peaks of Prestige: Rekindled Duel', 'Echo Combat'],
     ['Phantasma Dreamland', 'Puzzle'],
+    ['Rekindled Embers of Rage', 'Resonator Convene'],
     ['Somnium Labyrinth', 'Combat'],
     ['Tidal Defense Simulator', 'Combat'],
     ['Your Summer Will Never Wither', 'Story'],

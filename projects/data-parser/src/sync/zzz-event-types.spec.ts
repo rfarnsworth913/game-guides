@@ -22,6 +22,30 @@ const event = (name: string) => sourceEvent('zzz', name, link(name).url, '2026-1
     { type: EventType.Activity, availability: EventAvailability.Limited });
 const table = (heading: string, ...names: string[]) => ({ heading, headers: ['Name'], rows: names.map(name => [cell(name)]) });
 
+it('imports active and upcoming ZZZ type listings once while preserving the main schedule', async () => {
+    const sections = [{ heading: 'List of Event Types[]', text: '', links: [
+        link('Flagship Event'), link('Flagship Event'), link('Puzzle Events'), link('Event Types'), link('Category:New Event'),
+    ] }];
+    const row = (name: string, start: string, end: string) => [cell(''), cell(name), cell(start), cell(end), cell('3.1')];
+    const requests: string[] = [];
+    const result = await enrichZzzEvents({ ...master, sections }, [event('Other')], [], async url => {
+        requests.push(url);
+        if (url.endsWith('History')) { return { ...master, tables: [table('Puzzle Events', 'Archive')] }; }
+        return { ...master, url, tables: [{ heading: 'List', headers: ['Image', 'Name', 'Start', 'End', 'Version'], rows: [
+            row('Other', 'December 1, 2026', 'December 30, 2026'),
+            row('Old', 'December 1, 2026', 'December 19, 2026'),
+            row('New', 'December 20, 2026', 'December 28, 2026'),
+            ...(url.endsWith('Flagship_Event') ? [row('Future', 'January 1, 2027', 'January 8, 2027')] : []),
+        ] }] };
+    }, now, url => url.endsWith('Puzzle_Events'));
+    expect(requests).toEqual(['Puzzle_Events', 'Event/History', 'Flagship_Event'].map(slug => wiki + slug));
+    expect(result.events).toMatchObject([
+        {name: 'Other', schedule: {endDate: '2026-12-21'}},
+        {name: 'New', version: '3.1'},
+        {name: 'Future', classification: {subType: 'Flagship'}},
+    ]);
+});
+
 it('uses specific types before history and history before specialized categories', async () => {
     const parsed = extractEvents(master, 'Events', now, 'EN', 'zzz');
     expect(parsed.undated).toBe(0);

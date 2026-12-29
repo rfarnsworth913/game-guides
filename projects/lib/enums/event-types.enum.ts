@@ -2,6 +2,8 @@
 export enum EventTaskCategory {
     Story = "Story",
     Limited = "Limited",
+    Stage = "Stage",
+    LimitedMission = "Limited Mission",
     Login = "Login",
     CharacterTrial = "Character Trial",
     Permanent = "Permanent",

@@ -9,6 +9,37 @@ import { classifyGameEvent, excludedReviewedEvent } from '@common/events/event-c
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('battle passes are excluded by main type, subtype or reviewed title across games', () => {
+    const pass = eventFixture('Season Pass');
+    pass.classification.type = EventType.BattlePass;
+    const subtype = eventFixture('Nameless Honor');
+    subtype.classification.subType = 'Battle Pass';
+    for (const game of ['genshin','hsr','wuwa','zzz','endfield','gf2','nte','silver-palace','fgo']) {
+        assert.deepEqual(mergeEventDefinitions([], [pass,subtype],game,now),[]);
+    }
+    assert.deepEqual(mergeEventDefinitions([], [eventFixture('Bequeathed Bounty'),eventFixture('Chronicle of Polyphony')],'genshin',now),[]);
+});
+
+await test('Genshin retains the named Stygian season in either import order and separates dated pages', () => {
+    const base = eventFixture('Stygian Onslaught', {recurrence:EventRecurrence.Custom,
+        startDate:'2026-12-23',endDate:'2027-01-16'}, {source:'parser',
+        url:'https://genshin-impact.fandom.com/wiki/Stygian_Onslaught/2026-12-23'});
+    const named = {...base,id:'frostblade',name:'Stygian Onslaught: Frostblade Clash'};
+    for (const [first,second] of [[base,named],[named,base]]) {
+        const merged = mergeEventDefinitions([first], [second], 'genshin', now);
+        assert.deepEqual(merged.map(event=>[event.id,event.name]), [[first.id,named.name]]);
+    }
+    const next = {...base,id:'next',url:base.url.replace('2026-12-23','2027-02-03'),
+        schedule:{...base.schedule,startDate:'2027-02-03',endDate:'2027-02-27'}};
+    assert.equal(mergeEventDefinitions([named], [next], 'genshin', now).length, 2);
+});
+await test('Genshin ignores To Temper Thyself and Journey Far across cycles but keeps missions', () => {
+    const title = 'To Temper Thyself and Journey Far';
+    const names = [title, title + ' Cycle 6', title + ': Cycle 7', 'Daily Commissions', 'Trounce Domain'];
+    const incoming = names.map(name => eventFixture(name,{startDate:'2026-12-01',endDate:'2027-01-01'}));
+    assert.deepEqual(mergeEventDefinitions([],incoming,'genshin',now).map(event => event.name).sort(),names.slice(3));
+    assert.equal(excludedReviewedEvent('hsr',title),false);
+});
 await test('NTE expires only approved, unlinked parser events after the server day', () => {
     const labels = ['Login','Character Banner','Arc Banner','Battle Pass','Costume','Fan Creation','Farming','Mystery Box',
         'Combat','Fishing','Milestone','Management','Racing'];
@@ -175,6 +206,21 @@ await test('FGO clears expired interludes and support campaigns but keeps narrat
     assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [{eventId:merged[2].id}], now), merged.slice(2));
     assert.deepEqual(clearExpiredReviewedEvents('fgo', merged, [], new Date('2026-12-04T07:59:59Z')), merged);
     assert.deepEqual(clearExpiredReviewedEvents('endfield', merged, [], now), merged);
+});
+await test('Space Phantasmoon keeps its ID when the wiki corrects the US deadline', () => {
+    const event = eventFixture('Space Phantasmoon (US)', {startDate:'2026-12-24', endDate:'2027-01-02'},
+        {url:'https://fategrandorder.fandom.com/wiki/Space_Phantasmoon_(US)'});
+    const corrected = {...event, id:'corrected', schedule:{...event.schedule, endDate:'2027-01-03'}};
+    const merged = mergeEventDefinitions([event], [corrected], 'fgo', now);
+    assert.deepEqual(merged.map(item => [item.id, item.schedule.endDate]), [[event.id, '2027-01-03']]);
+});
+await test('Apocalyptic Shadow uses the Americas reset minute instead of local midnight', () => {
+    const season = eventFixture('Apocalyptic Shadow', {recurrence:EventRecurrence.Custom,
+        startDate:'2026-12-28',endDate:'2027-02-08'}, {source:'parser'});
+    const [result] = mergeEventDefinitions([], [season], 'hsr', new Date('2026-12-28T09:00:00Z'));
+    assert.equal(result.schedule.startDate, '2026-12-28T09:00:00.000Z');
+    assert.equal(result.schedule.endDate, '2027-02-08T08:59:00.000Z');
+    assert.equal(mergeEventDefinitions([result], [season], 'hsr', now).length, 1);
 });
 await test('FGO clears unlinked login events after the final Pacific day', () => {
     const names = ['Another Christmas Countdown Calendar 2026', 'Christmas 2026 Pre-Release Campaign',

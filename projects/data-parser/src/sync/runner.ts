@@ -24,6 +24,8 @@ import { GameSync, jsonSource } from "./game-sync";
 import type { DataFile } from "@lib/types";
 import type { GameReport } from "./types";
 import { writeRunReport } from "./run-report";
+import { cooldown, RetryQueue } from './retry-queue';
+import { setTimeout as pause } from 'node:timers/promises';
 import { reviewEndfieldVideos } from "./youtube-story-review";
 
 export type Options = { eventsOnly?: boolean; achievementsOnly?: boolean; skipGearIcons?: boolean; gearOnly?: boolean; storySourcesOnly?: boolean; initialHistory?: boolean; collectiblesOnly?: boolean; videoSource?: string; videoMode?: "incremental" | "full"; videosOnly?: boolean; captureSources?: string; replaySources?: string; games: Array<string>; dryRun: boolean; months: number; now: Date; report: string; headless: boolean; browser: "chrome" | "chromium" };
@@ -101,7 +103,12 @@ export async function runCli (args = process.argv.slice(2), onEventsSaved?: (gam
     });
     await lock.writeFile(JSON.stringify({ pid: process.pid, started: new Date().toISOString() }));
     const headless = options.headless && !profiles.some(profile => ["silver-palace", "wuwa", "zzz"].includes(profile.id));
+    const queuePath = resolve('tmp/parser-sync/retry-queue.json');
+    const queue = new RetryQueue(queuePath);
+    const retries: Array<{urls: string[]; report: GameReport; run: (target: GameReport) => Promise<void>}> = [];
+    const shutdown = new AbortController();
     const browser = new BrowserSource(headless, 45_000, {
+        retryQueue: queue,
         navigationDelay: { min: 30_000, max: 60_000 },
         paginationDelay: { min: 10_000, max: 15_000 },
         executablePath, diagnosticsDirectory: join(dirname(options.report), "browser-errors"),
@@ -125,13 +132,18 @@ export async function runCli (args = process.argv.slice(2), onEventsSaved?: (gam
             browser: process.env["PARSER_BROWSER_EXECUTABLE"] ? "custom executable" : options.browser,
             success: complete && success,
             interrupted,
+            retryQueue: queue.pending(),
             errors,
             games: reports
         });
     };
-    const stop = () => { interrupted = true; browser.close().catch((error) => { console.error("Browser shutdown failed:", String(error)); }); };
+    const stop = () => { interrupted = true; shutdown.abort(); browser.close().catch((error) => { console.error("Browser shutdown failed:", String(error)); }); };
     process.once("SIGINT", stop); process.once("SIGTERM", stop);
     try {
+        if (!options.replaySources) {
+            await mkdir(dirname(queuePath), {recursive: true});
+            await queue.load();
+        }
         await checkpoint();
         for (const profile of profiles) {
             if (interrupted) { break; }
@@ -141,12 +153,38 @@ export async function runCli (args = process.argv.slice(2), onEventsSaved?: (gam
             let service: DataService | undefined;
             try {
                 if (!options.dryRun) { service = new DataService(profile.id); await service.connect(); }
-                const live = {read: browser.read.bind(browser), json: jsonSource};
+                const live = {read: browser.read.bind(browser), json: (url: string) => queue.request(url, () => jsonSource(url))};
                 const archiveDirectory = options.captureSources ?? options.replaySources;
                 const sources = archiveDirectory ? new SourceArchive(archiveDirectory, profile.id, !!options.replaySources, live) : live;
+                const eventUrls = new Set<string>();
+                const syncEvents = (database?: DataService) => new GameSync(profile, config!, {
+                    read: url => { eventUrls.add(url); return sources.read(url); },
+                    json: url => { eventUrls.add(url); return sources.json(url); },
+                    service: database, onEventsSaved, queued: url => queue.next(url) !== globalThis.undefined,
+                }).run(options.now, options.months);
                 const report: GameReport = profile.id === "global" || options.achievementsOnly || options.videosOnly || options.collectiblesOnly || options.storySourcesOnly || options.gearOnly
                     ? { game: profile.id, name: profile.name, status: "ok", recurring: 0, dynamic: 0, sources: [], errors: [] }
-                    : await new GameSync(profile, config!, {read: sources.read, json: sources.json, service, onEventsSaved}).run(options.now, options.months);
+                    : await syncEvents(service);
+                const urls = [...eventUrls].filter(url => queue.next(url) !== globalThis.undefined);
+                if (urls.length) {
+                    const sourceCount = report.sources.length;
+                    const errorCount = report.errors.length;
+                    retries.push({urls, report, run: async (target) => {
+                        const database = options.dryRun ? globalThis.undefined : new DataService(profile.id);
+                        try {
+                            await database?.connect();
+                            const updated = await syncEvents(database);
+                            updated.sources.push(...target.sources.slice(sourceCount));
+                            updated.errors.push(...target.errors.slice(errorCount));
+                            if (updated.errors.length || updated.sources.some(item => item.status === 'failed')) {
+                                updated.status = 'failed';
+                            }
+                            Object.assign(target, updated);
+                            if (database && !shutdown.signal.aborted) { await saveHealth(target, options.now); }
+                            console.log('Event retry', profile.name, target.status, target.dynamic, 'dynamic events');
+                        } finally { await database?.disconnect(); }
+                    }});
+                }
 
                 if (options.achievementsOnly || options.gearOnly || options.collectiblesOnly || options.storySourcesOnly && STORY_PAGE_SOURCES.some(source => source.gameId === profile.id && source.updatePolicy === "released-patch")) {
                     const versionSource = config!.sourceList.find(source => source.id === "Version")!;
@@ -266,6 +304,21 @@ export async function runCli (args = process.argv.slice(2), onEventsSaved?: (gam
                 await service?.disconnect().catch((error) => { errors.push(`${profile.name}: disconnect failed: ${String(error)}`); });
                 await checkpoint();
             }
+        }
+        // One bounded retry pass. Longer server cooldowns carry over to the next matching run.
+        const deadline = Date.now() + cooldown;
+        for (const retry of retries) {
+            if (interrupted) { break; }
+            const due = Math.min(...retry.urls.map(url => queue.next(url) ?? 0));
+            if (due > deadline && due > Date.now()) { continue; }
+            if (due > Date.now()) {
+                console.log('Waiting for event retry until', new Date(due).toISOString());
+                await pause(Math.max(0, due - Date.now()), globalThis.undefined, {signal: shutdown.signal})
+                    .catch(error => { if (!shutdown.signal.aborted) { throw error; } });
+            }
+            if (interrupted) { break; }
+            await retry.run(retry.report).catch(error => { errors.push('Event retry failed: ' + String(error)); });
+            await checkpoint();
         }
     } finally {
         try { await browser.close(); } finally {

@@ -5,7 +5,7 @@ import { eventDateText, validEventDefinition } from './event-definition';
 import { currentEventOccurrence } from './event-occurrence';
 import { configureWeeklyEventLinks } from './linked-events';
 import { eventCollectionIssues } from './event-catalog-validation';
-import { classifyGameEvent, gameEventReview, genshinEventTitle, reviewedEventIdentity, excludedReviewedEvent } from './event-classification';
+import { classifyGameEvent, gameEventReview, genshinEventTitle, reviewedEventIdentity, excludedReviewedEvent, isImportedBattlePass } from './event-classification';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
 import { nteClearable } from './nte-classification';
 import { wuwaClearable, wuwaNeedsSubtype } from './wuwa-classification';
@@ -95,7 +95,19 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         .every(name => incoming.some(event => event.name === name && event.source === 'parser'));
     const genericMission = (event: Event) => splitMissions && event.source === 'parser' &&
         event.name === 'Weekly Missions' && event.schedule.recurrence === EventRecurrence.Weekly;
-    const result = structuredClone(existing.filter(event => !genericMission(event)));
+    // The HSR stages listing gives reset days, not inclusive calendar deadlines.
+    const shadowSchedule = (event: Event): Event => {
+        if (game !== 'hsr' || event.source !== 'parser' || event.name !== 'Apocalyptic Shadow' ||
+            event.schedule.recurrence !== EventRecurrence.Custom) {return event;}
+        const start = eventDateText(event.schedule.startDate), end = eventDateText(event.schedule.endDate);
+        if (![start,end].every(day => /^\d{4}-\d{2}-\d{2}$/.test(day)) ||
+            Date.parse(end) - Date.parse(start) !== 42 * 86400000) {return event;}
+        const clock = event.schedule.resetClock ?? EVENT_SCHEDULES['hsr'];
+        const reset = (day: string) => Date.parse(day) + ((clock.hour * 60 + clock.minute - clock.utcOffset) * 60 + clock.second) * 1000;
+        return {...event, schedule:{...event.schedule, resetClock:clock,
+            startDate:new Date(reset(start)).toISOString(), endDate:new Date(reset(end) - 60000).toISOString()}};
+    };
+    const result = structuredClone(existing.filter(event => !genericMission(event)).map(shadowSchedule));
     if (game === 'genshin') {
         for (const event of result) {
             if (event.source === 'parser') {event.name = genshinEventTitle(event.name);}
@@ -153,6 +165,10 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         }
         if (game === 'fgo' && event.schedule.recurrence === EventRecurrence.None) {
             const start = identityDate(event.schedule.startDate);
+            // A corrected US deadline does not start another campaign.
+            if (name === 'space phantasmoon (us)' && start && event.url) {
+                return JSON.stringify([name, event.url, event.classification.type, start]);
+            }
             const end = identityDate(event.schedule.endDate);
             if (/^mystery house crafters(?: \(us\))?$/.test(name) && start && end) {
                 return JSON.stringify(['mystery house crafters', event.classification.type, start, end]);
@@ -191,17 +207,23 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
                 && Math.abs(Date.parse(before) - Date.parse(after)) <= 48 * 60 * 60 * 1000;
         });
     // Match the reviewed editor placeholders and aliases without folding a later rerun into this one.
+    const sameStygianSeason = (a: Event, b: Event) => game === 'genshin' && a.source === 'parser' && b.source === 'parser' &&
+        a.schedule.recurrence === EventRecurrence.Custom && b.schedule.recurrence === EventRecurrence.Custom &&
+        a.url === b.url && /^https:\/\/genshin-impact\.fandom\.com\/wiki\/Stygian_Onslaught\/\d{4}-\d{2}-\d{2}$/.test(a.url) &&
+        [a,b].every(event => /^Stygian Onslaught(?:: .+)?$/i.test(event.name));
     const sameRun = (left: Event, right: Event): boolean => {
+        if (sameStygianSeason(left, right)) {return true;}
         if (game !== 'endfield') {return false;}
         const title = (item: Event) => item.name.trim().toLowerCase().replace(/^roaming wilderpaw sign-in$/, 'roaming wilderpaw');
         if (!['rise! mega arena!', 'roaming wilderpaw'].includes(title(left)) || title(left) !== title(right)) {return false;}
         const a = eventBoundary(left.schedule.startDate), b = eventBoundary(right.schedule.startDate);
         return !a || !b || Math.abs(a.getTime() - b.getTime()) <= 48 * 60 * 60 * 1000;
     };
-    for (const source of incoming) {
+    for (const item of incoming) {
+        const source = shadowSchedule(item);
         const candidate = weeklyRoutine(source) ? { ...source, url: weeklyUrl } :
             game === 'genshin' && source.source === 'parser' ? {...source, name: genshinEventTitle(source.name)} : source;
-        if (genericMission(candidate) || retired(candidate) || excludedReviewedEvent(game, candidate.name)) { continue; }
+        if (genericMission(candidate) || retired(candidate) || excludedReviewedEvent(game, candidate.name) || isImportedBattlePass(game, candidate)) { continue; }
         const index = result.findIndex(event => event.id === candidate.id || identity(event) === identity(candidate) || refinesRegionalDates(event, candidate) || sameRun(event, candidate) ||
             ((event.schedule.estimatedEndDate || candidate.schedule.estimatedEndDate) &&
                 event.name === candidate.name && event.url === candidate.url &&
@@ -238,8 +260,9 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
         const future = /^\d{4}-\d{2}-\d{2}$/.test(start) ? start > day : Date.parse(start) > now.getTime();
         if (candidate.schedule.recurrence !== EventRecurrence.None && future && eventDateText(previous.schedule.startDate) < start) { continue; }
         result[index] = { ...structuredClone(candidate), id: previous.id,
+            ...(sameStygianSeason(previous, candidate) && !candidate.name.includes(':') ? {name:previous.name} : {}),
             ...(((game === 'zzz' && (!zzzNeedsSubtype(previous.classification.subType) || !candidate.classification.subType)) ||
-                (game === 'wuwa' && (!wuwaNeedsSubtype(previous.classification.subType) || !candidate.classification.subType)) ||
+                (game === 'wuwa' && (!wuwaNeedsSubtype(previous.classification.subType, previous.name) || !candidate.classification.subType)) ||
                 (game === 'genshin' && !candidate.classification.subType) || game === 'hsr' || game === 'nte') && previous.classification.subType
                 ? {classification: {...candidate.classification, subType: previous.classification.subType}} : {}),
             version: candidate.version === '0' ? previous.version : candidate.version,

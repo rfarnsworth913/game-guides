@@ -10,6 +10,7 @@ export type Recurrence = {
     resetClock?: Event["schedule"]["resetClock"];
     day?: number;
     type: Event["classification"]["type"];
+    subType?: string;
     linked?: boolean;
 };
 export type GameProfile = {

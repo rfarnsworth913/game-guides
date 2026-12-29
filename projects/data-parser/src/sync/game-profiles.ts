@@ -4,6 +4,11 @@ import { EventType } from "@lib/enums/event-types.enum";
 import type { GameProfile, Recurrence } from "./types";
 
 const daily = (title: string, url: string): Recurrence => ({ title, url, cadence: "daily", type: EventType.Activity });
+// Web check-ins reset at midnight UTC+8, independently of the game server.
+const webLogin = (url: string): Recurrence => ({
+    ...daily("Web Login", url), subType: "Web Login",
+    resetClock: { utcOffset: 480, hour: 0, minute: 0, second: 0 }
+});
 const weekly = (title: string, url: string): Recurrence => ({ title, url, cadence: "weekly", type: EventType.Activity });
 const monthly = (title: string, url: string, day = 1, type = EventType.Shop): Recurrence => ({ title, url, day, cadence: "monthly", type });
 
@@ -16,6 +21,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["endfield"],
         recurring: [
             daily("Daily Missions", `https://${wikiDomains.endfield.host}/wiki/Operational_Manual#Daily`),
+            webLogin("https://game.skport.com/endfield/sign-in"),
             weekly("Weekly Routine", `https://${wikiDomains.endfield.host}/wiki/Weekly_Routine`),
         ]
     },
@@ -35,6 +41,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["genshin"],
         recurring: [
             daily("Daily Commissions", `https://${wikiDomains.genshin.host}/wiki/Commission`),
+            webLogin("https://act.hoyolab.com/ys/event/signin-sea-v3/index.html?act_id=e202102251931481&hyl_auth_required=true&hyl_presentation_style=fullscreen&lang=en-us"),
             weekly("Trounce Domain", `https://${wikiDomains.genshin.host}/wiki/Trounce_Domain`),
             monthly("Paimon's Bargains", `https://${wikiDomains.genshin.host}/wiki/Paimon%27s_Bargains`),
             monthly("Spiral Abyss", `https://${wikiDomains.genshin.host}/wiki/Spiral_Abyss`, 16, EventType.EndGame),
@@ -66,6 +73,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["hsr"],
         recurring: [
             daily("Daily Training", `https://${wikiDomains.hsr.host}/wiki/Interastral_Peace_Guide/Daily_Training`),
+            webLogin("https://act.hoyolab.com/bbs/event/signin/hkrpg/e202303301540311.html?act_id=e202303301540311"),
             weekly("Echo of War", `https://${wikiDomains.hsr.host}/wiki/Echo_of_War`),
             { ...weekly("Currency Wars", `https://${wikiDomains.hsr.host}/wiki/Currency_Wars`), linked: true },
             { ...weekly("Simulated Universe", `https://${wikiDomains.hsr.host}/wiki/Simulated_Universe`), linked: true },
@@ -99,6 +107,7 @@ export const GAME_PROFILES: Array<GameProfile> = [
         resetClock: EVENT_SCHEDULES["zzz"],
         recurring: [
             daily("Errands", `https://${wikiDomains.zzz.host}/wiki/Compendium#Errands`),
+            webLogin("https://act.hoyolab.com/bbs/event/signin/zzz/e202406031448091.html?act_id=e202406031448091"),
             weekly("Notorious Hunt", `https://${wikiDomains.zzz.host}/wiki/Notorious_Hunt`),
             weekly("Hollow Zero", `https://${wikiDomains.zzz.host}/wiki/Hollow_Zero`),
             monthly("Signal Shop", `https://${wikiDomains.zzz.host}/wiki/Signal_Shop`),
