@@ -261,6 +261,7 @@ gg-workspace {
         font-size: 16px;
     }
     .shell {
+        --workspace-nav-width: clamp(220px, 19vw, 280px);
         display: flex;
         min-height: 100vh;
     }
@@ -269,15 +270,15 @@ gg-workspace {
         padding: 12px;
     }
     .workspace-nav {
-        overflow-y: auto;
-        width: 238px;
+        width: var(--workspace-nav-width);
+        box-sizing: border-box;
         position: fixed;
         inset: 0 auto 0 0;
         display: flex;
         flex-direction: column;
         background: var(--surface);
         border-right: 1px solid var(--line);
-        padding: 30px 19px;
+        padding: 16px 0 0;
         z-index: 20;
     }
 
@@ -334,8 +335,9 @@ gg-workspace {
         margin-right: 5px;
     }
     .main-shell {
-        margin-left: 238px;
-        width: calc(100% - 238px);
+        margin-left: var(--workspace-nav-width);
+        width: calc(100% - var(--workspace-nav-width));
+        min-width: 0;
     }
     .shell-header {
         height: 77px;
@@ -960,14 +962,7 @@ gg-workspace {
         }
     }
     @media (max-width: 900px) {
-        .workspace-nav {
-            width: 205px;
-            padding: 25px 12px;
-        }
-        .main-shell {
-            margin-left: 205px;
-            width: calc(100% - 205px);
-        }
+        .shell { --workspace-nav-width: 205px; }
         .dashboard-grid {
             grid-template-columns: 1fr;
         }
@@ -1000,7 +995,7 @@ gg-workspace {
     @media (max-width: 650px) {
         .workspace-nav {
             display: none;
-            width: 238px;
+            width: min(290px, 92vw);
             top: 65px;
         }
         .workspace-nav.open {

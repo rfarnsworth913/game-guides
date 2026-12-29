@@ -1507,6 +1507,33 @@ try {
     assert.equal((await api('/api/games', playerToken, 'POST', defaultGameOverview(customId))).status, 403);
     await guest.goto(origin+'/library',{waitUntil:'networkidle'});
     await guest.waitForSelector('gg-game-library');
+    const originalViewport = guest.viewportSize()!;
+    for (const width of [1440, 768, 360]) {
+        await guest.setViewportSize({ width, height: 800 });
+        if (width === 360) {await guest.click('[aria-label="Toggle navigation"]');}
+        await guest.waitForSelector('.workspace-nav .game-name');
+        const sizing = await guest.evaluate(() => {
+            const sidebar = document.querySelector<HTMLElement>('.workspace-nav')!;
+            const nav = sidebar.querySelector('nav')!;
+            const game = nav.querySelector<HTMLElement>('.game-name')!;
+            const original = game.textContent;
+            game.textContent = "Girls' Frontline 2: Exilium";
+            const result = {
+                clipped: game.scrollWidth > game.clientWidth || game.scrollHeight > game.clientHeight,
+                overflow: nav.scrollWidth > nav.clientWidth || sidebar.scrollHeight > sidebar.clientHeight,
+                right: sidebar.getBoundingClientRect().right,
+                content: document.querySelector('.main-shell')!.getBoundingClientRect().left,
+            };
+            game.textContent = original;
+            return result;
+        });
+        assert.equal(sizing.clipped, false, 'Full game title must fit at ' + width);
+        assert.equal(sizing.overflow, false, 'Only the navigation list should scroll at ' + width);
+        assert.equal(sizing.content, width === 360 ? 0 : sizing.right);
+        if (width === 360) {await guest.click('[aria-label="Toggle navigation"]');}
+    }
+    await guest.setViewportSize(originalViewport);
+    console.log('PASS sidebar sizing and full game titles on desktop, tablet and mobile.');
     assert.equal(await guest.$('gg-game-library .library-actions .primary'),null);
     await editor.goto(origin+'/library/manage',{waitUntil:'networkidle'});
     await editor.waitForSelector('gg-game-library');
