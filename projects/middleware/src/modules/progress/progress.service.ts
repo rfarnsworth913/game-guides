@@ -1,4 +1,6 @@
 import { linkedEventCompletionChanges } from '@common/events/linked-events';
+import { routeSharedProgress } from '@common/quests/shared-progress';
+import { fromCatalog } from '@common/workspace/workspace';
 import {currentEventState, eventCycle} from '@common/events/event-definition';
 import { validateInventoryProgress } from '../inventory/inventory.service';
 import { validateCharacterProgress } from '../characters/characters.service';
@@ -67,6 +69,9 @@ export class ProgressService {
             changes[key] = state;
         }
         try {
+            for (const catalog of catalogs.values()) {
+                routeSharedProgress([...catalog.values()].map(entry => fromCatalog(entry, previous.state[`${entry.game}/${entry.id}`])), previous.state, changes);
+            }
             Object.assign(changes, linkedEventCompletionChanges([...catalogs.values()].flatMap(catalog => [...catalog.values()]), changes, previous.state));
         } catch (error) { throw new ApiError(400, error instanceof Error ? error.message : 'Invalid linked event progress.'); }
         for (const [game, catalog] of catalogs) {

@@ -72,6 +72,22 @@
                             </div>
                             <button type="button" (click)="link('')">Unlink</button>
                         </div>
+                        <div class="relationship">
+                            <label>Link behavior
+                                <select ggSelect [ngModelOptions]="{ standalone: true }" [ngModel]="value.relationship || ''" (ngModelChange)="relationship($event)">
+                                    <option value="">Use requirement type</option>
+                                    <option value="reference">Reference only</option>
+                                    <option value="prerequisite">Require completion</option>
+                                    <option value="sharedCompletion">Use linked completion</option>
+                                    @if (inventory()) { <option value="quantity">Require inventory quantity</option> }
+                                </select>
+                            </label>
+                            @if (value.relationship === 'quantity') {
+                                <label>Required quantity<input type="number" min="1" step="1" [ngModelOptions]="{ standalone: true }"
+                                    [ngModel]="value.amount" (ngModelChange)="change({ amount: $event })" /></label>
+                            }
+                        </div>
+                        @if (destination().status !== 'resolved') { <small role="alert">Choose another target or unlink this requirement.</small> }
                     }
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import { storyLinks } from '@common/quests/story-links';
+import { contentTargetId } from '@common/quests/content-reference';
 import type { Entry } from '@lib/types/workspace.type';
 import { isStoryDivider, storyTemplateFor } from '@common/quests/story-guide';
 import {STORY_REQUIREMENT_TARGET_MAX_LENGTH} from '@lib/constants/story-requirements.constants';
@@ -23,7 +24,7 @@ export function storyRequirementLinks(entries: Entry[], game: string): Requireme
         for (const {row,group,parent} of rows) {
             const name = row.content.trim() || (parent ? group?.title.trim() : '');
             if (row.rowType === 'heading' || row.rowType === 'note' || !name) {continue;}
-            const id = `quest:${encodeURIComponent(entry.id)}:${encodeURIComponent(row.id)}`.replaceAll('.', '%2E');
+            const id = contentTargetId({ game, kind: entry.kind, id: entry.id, child: { kind: parent ? 'mainQuest' : 'row', id: row.id } });
             // Stay within the existing persisted requirement identifier limit.
             if (id.length > STORY_REQUIREMENT_TARGET_MAX_LENGTH) {continue;}
             const questType = parent && entry.category === 'main-story' ? 'Main story quest' : parent && entry.category === 'side-stories' ? 'Story quest' : '';

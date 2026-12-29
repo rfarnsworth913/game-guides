@@ -1,3 +1,4 @@
+import { projectSharedProgress, routeSharedProgress } from '@common/quests/shared-progress';
 import { currentEventState } from '@common/events/event-definition';
 import { linkedEventCompletionChanges, linkedEventDisplayStates } from '@common/events/linked-events';
 import {eventStateFromHistory} from '@common/events/event-progress-migration';
@@ -117,7 +118,7 @@ export class WorkspaceStore {
                 const events = linkedEventDisplayStates(entries, new Map(entries.filter(entry => entry.kind === 'events').map(event => [event.id, sharedEventState(event,
                     eventStateFromHistory(event.eventDefinition,event.game,this.player,this.player[this.playerKey(event)],game.eventProgressAliases),
                     entries.filter(entry => entry.eventId === event.id).flatMap(entry => this.player[`${entry.game}/${entry.id}`] ? [this.player[`${entry.game}/${entry.id}`]] : []))])));
-                return entries.map(entry => fromCatalog(entry, events.get(entry.eventId ?? (entry.kind === 'events' ? entry.id : '')) ?? this.player[this.playerKey(entry)]));
+                return projectSharedProgress(entries.map(entry => fromCatalog(entry, events.get(entry.eventId ?? (entry.kind === 'events' ? entry.id : '')) ?? this.player[this.playerKey(entry)])));
             }),
         );
     }
@@ -284,8 +285,20 @@ export class WorkspaceStore {
                     ...(entry.equipmentInstances ? {equipmentInstances:entry.equipmentInstances} : {}),
                 };
             }
-            const progressChanges = Object.fromEntries(Object.entries(player).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(this.player[key])));
-            Object.assign(player, linkedEventCompletionChanges(entries, progressChanges, this.player));
+            // Compare shared controls with the displayed snapshot before filtering raw state.
+            // An undo can equal an older, retained value on the placement itself.
+            const progressChanges = Object.fromEntries(Object.entries(player).filter(([key, value]) => value !== this.player[key]));
+            const pendingKeys = Object.keys(progressChanges);
+            routeSharedProgress(entries, this.player, progressChanges, this.entries());
+            for (const key of pendingKeys) {
+                if (!progressChanges[key]) {
+                    if (this.player[key]) {player[key] = this.player[key];}
+                    else {Reflect.deleteProperty(player, key);}
+                }
+            }
+            Object.assign(player, progressChanges);
+            const updates = Object.fromEntries(Object.entries(progressChanges).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(this.player[key])));
+            Object.assign(player, linkedEventCompletionChanges(entries, updates, this.player));
             for (const game of new Set(entries.map(entry => entry.game))) {
                 const issues = equipmentAccountIssues(entries.filter(entry => entry.game === game).map(toCatalog),player,this.characterRules()[game]);
                 if (issues.length) {throw new Error(issues.join(' '));}

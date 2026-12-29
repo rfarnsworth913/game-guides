@@ -1,15 +1,15 @@
 ﻿import { Component, computed, ElementRef, inject, Injectable, input, model, OnDestroy, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { validStoryContext } from '@common/quests/story-guide';
+import { validChainRequirements } from '@common/quests/story-guide';
+import { contentResolver } from '@common/quests/content-reference';
 import { StoryRequirementType as Type } from '@lib/enums/story-tracking.enum';
-import type { StoryContext } from '@lib/types/story-context.type';
+import type { ChainRequirement as Requirement } from '@lib/types/story-group.type';
 import type { Entry } from '@lib/types/workspace.type';
 import { SelectDirective } from '../../../../../../shared/directives/select/select';
 import { storyRequirementLinks } from '../../utils/story-requirement-links';
 import { RequirementPicker } from './requirement-picker';
 
-type Requirement = NonNullable<StoryContext['requirements']>[number];
 const types: Record<Type, { label: string; path: string }> = {
     [Type.Prerequisite]: { label: 'Prerequisite', path: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3' },
     [Type.Unlock]: { label: 'Unlock', path: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0 M12 14v3' },
@@ -46,9 +46,14 @@ export class ChainRequirements implements OnDestroy {
     readonly types = types;
     readonly links = computed(() => new Map(storyRequirementLinks(this.entries(), this.game()).map(link => [link.id, link])));
     readonly rows = computed(() => this.items() ?? []);
+    private readonly resolve = computed(() => contentResolver(this.entries(), this.game()));
+    readonly destination = computed(() => this.resolve()(this.draft()?.targetId ?? ''));
+    readonly inventory = computed(() => this.destination().target?.kind === 'inventory');
     readonly valid = computed(() => {
         const value = this.draft();
-        return !!value?.text.trim() && validStoryContext({ requirements: [value] });
+        return !!value?.text.trim() && validChainRequirements([value]) &&
+            (!value.relationship || this.destination().status === 'resolved') &&
+            (value.relationship !== 'quantity' || this.inventory());
     });
     index = -1;
     deleting = -1;
@@ -69,16 +74,31 @@ export class ChainRequirements implements OnDestroy {
     change(fields: Partial<Requirement>): void {
         this.draft.update(value => value && { ...value, ...fields });
     }
+    relationship(relationship: Requirement['relationship']): void {
+        const value = this.draft();
+        if (!value) {return;}
+        const next = { ...value };
+        delete next.amount;
+        if (relationship) {next.relationship = relationship;}
+        else {delete next.relationship;}
+        if (relationship === 'quantity') {next.amount = value.amount ?? 1;}
+        this.draft.set(next);
+    }
     link(id: string): void {
         const value = this.draft();
         if (!value) {return;}
         const next = { ...value };
+        if (id !== value.targetId) {
+            delete next.relationship;
+            delete next.amount;
+        }
         if (id) {
             const title = this.links().get(id)?.name;
             if (title && (!value.text.trim() || (value.targetId && value.text === this.links().get(value.targetId)?.name))) {
                 next.text = title;
             }
             next.targetId = id;
+            if (id !== value.targetId) {next.relationship = value.type === Type.Prerequisite ? 'prerequisite' : 'reference';}
         } else {delete next.targetId;}
         this.draft.set(next);
         this.searching.set(false);

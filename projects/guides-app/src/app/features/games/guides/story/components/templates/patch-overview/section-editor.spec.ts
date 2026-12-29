@@ -154,7 +154,7 @@ describe('Content section editor workspace', () => {
         expect(panel.querySelector('input[type=search]')).toBeNull();
         expect(panel.querySelector('.linked')?.textContent).toContain('Patch 1.0');
         click('.chain-settings .confirm');
-        expect(group.chainRequirements?.[0]).toMatchObject({ text: 'Read the guide', targetId: 'quest:draft:first' });
+        expect(group.chainRequirements?.[0]).toMatchObject({ text: 'Read the guide', targetId: 'quest:draft:first', relationship: 'prerequisite' });
     });
     it('reorders with the keyboard and confirms removal without losing references', () => {
         const { click, fixture, button, group, panel } = chain();

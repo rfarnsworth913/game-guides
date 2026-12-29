@@ -3,6 +3,7 @@ import { ChecklistGrid } from '../checklist-grid/checklist-grid';
 import { checklistTask, rowChecklistTasks } from '@common/quests/story-checklist';
 import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyRequirementLinks } from '../../utils/story-requirement-links';
+import { chainReference, chainRelationships, contentRelationships } from '@common/quests/content-relationships';
 import { Component, computed, HostListener, input, output, signal } from '@angular/core';
 import { Entry } from "../../../../../../core/state/workspace.store";
 import { MarkdownPipe } from "../../../../../../shared/pipes/markdown/markdown";
@@ -18,7 +19,7 @@ import type { WorldQuestSection } from "@lib/types/world-quest.type";
 import { WORLD_QUEST_SUBTYPES, WORLD_QUEST_GROUP_TYPES } from "@lib/constants/world-quest.constants";
 import { PatchBadge } from "../../../../shared/components/patch-badge/patch-badge";
 import { groupHeaderDone, groupHeaderTask, manualGroupHeader, manualRouteHeader, routeHeaderTask, routeObjectives, storyGroupProgress, storyRouteDone, storyRowRole, untrackedStoryRow } from '@common/quests/story-group-progress';
-import type { StoryRoute } from '@lib/types/story-group.type';
+import type { ChainRequirement, StoryRoute } from '@lib/types/story-group.type';
 import { StoryGroupIcon } from '../group-icon/story-group-icon';
 import { StorySourceIcon } from '../source-icon/story-source-icon';
 import { storyLinkSource } from '@common/quests/story-link-source';
@@ -152,8 +153,25 @@ export class StoryContentList {
     contextNotes(context?: StoryContext) {
         return context?.requirements?.filter(item => !['prerequisite', 'unlock', 'time-gate'].includes(item.type)) ?? [];
     }
-    private readonly requirementLinks = computed(() => storyRequirementLinks(this.relatedEntries(), this.entry().game));
-    requirementTarget(id?: string) {return this.requirementLinks().find(link => link.id === id);}
+    private readonly requirementLinks = computed(() => {
+        const entries = this.relatedEntries();
+        const game = this.entry().game;
+        let relationships: ReturnType<typeof contentRelationships>;
+        try {relationships = chainRelationships(entries, game);}
+        catch {relationships = contentRelationships(entries, game);}
+        const links = new Map(storyRequirementLinks(entries, game).map(link => [link.id, link]));
+        return (id: string, gate?: ChainRequirement) => {
+            const result = relationships.resolve(id);
+            if (result.status !== 'resolved') {return;}
+            const link = links.get(result.key);
+            if (!link) {return;}
+            const reference = gate && chainReference(gate, result.target);
+            const completed = reference?.relationship === 'quantity' ? relationships.satisfied(reference)
+                : reference && reference.relationship !== 'reference' && relationships.prerequisiteMet(result.target);
+            return { ...link, completed };
+        };
+    });
+    requirementTarget(id?: string, gate?: ChainRequirement) {return id ? this.requirementLinks()(id, gate) : globalThis.undefined;}
     worldAnchor(row: StoryTableRow, groupId: string): string {
         const first = this.worldGroups().find(group => group.rows.some(item => item.id === row.id));
         return first?.id === groupId ? this.anchor(row) : `${this.anchor(row)}-membership-${groupId}`;

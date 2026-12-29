@@ -1,5 +1,6 @@
 import {storeRules} from '../src/modules/documents/character-document';
 import { eventFixture } from '@common/testing/event-fixture';
+import { eventCycle } from '@common/events/event-definition';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
@@ -276,6 +277,85 @@ try {
     await checked(guest, true);
     assert.equal(await db.collection('games_player_progress').countDocuments(), 0);
     console.log('PASS guest completion persists locally without shared catalog or account writes.');
+
+    // Exercise the same catalog and progress endpoints used by the workspace.
+    {
+        const before = await repository.read('genshin');
+        const header = { id: 'shared-header', content: 'Shared objective', contentType: '', patch: '', notes: '' };
+        const alias: CatalogEntry = { ...baseEntry, id: 'shared-placement', kind: 'story', name: 'Shared placement',
+            order: 1, category: 'main-story', storySection: 'e2e-section',
+            mainStory: { ...emptyPatchOverview(), groups: [{ id: 'shared-group', title: header.content,
+                trackHeaderCompletion: true, headerTask: header, mainQuest: { ...header, id: 'shared-main' },
+                chainRequirements: [{ type: StoryRequirementType.Prerequisite, text: 'E2E Objective',
+                    relationship: 'sharedCompletion', targetId: 'quest:e2e-quest:e2e-row' }] }],
+                rows: [{ ...header, id: 'separate-row', groupId: 'shared-group', content: 'Separate objective' }] } };
+        const day = new Date().toISOString().slice(0, 10);
+        const daily: CatalogEntry = { ...baseEntry, id: 'shared-daily', kind: 'events', category: 'daily', name: 'Shared daily',
+            eventDefinition: eventFixture('Shared daily', { startDate: day, endDate: day, recurrence: EventRecurrence.Daily }) };
+        const dailyAlias = structuredClone(alias);
+        dailyAlias.id = 'daily-placement';
+        dailyAlias.name = 'Daily placement';
+        dailyAlias.order = 2;
+        const dailyGroup = dailyAlias.mainStory!.groups![0];
+        dailyGroup.headerTask!.id = 'daily-header';
+        dailyGroup.chainRequirements![0].targetId = daily.id;
+        const setup = await update(editorToken, before.revision, [...before.entries, alias, daily, dailyAlias]);
+        assert.equal(setup.status, 200, await setup.text());
+        const { page, context } = await newPage('shared-player');
+        const token = jwt('shared-player');
+        const read = async () => (await api('/api/me/progress', token)).json();
+        const aliasBox = '[data-story-row="shared-header"] input[type=checkbox]';
+        const savedProgress = () => page.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
+        const local = await guest.evaluate(() => localStorage.getItem('gg-player-v1'));
+        assert.ok(local);
+        await page.evaluate(value => localStorage.setItem('gg-player-v1', value), local);
+        await openStory(page);
+        await checked(page, false);
+        const second = await context.newPage();
+        second.setDefaultTimeout(15000);
+        await openStory(second);
+        await page.click('[popovertarget=profile-menu]');
+        await page.locator('gg-account-menu button').filter({ hasText: 'Data & backups' }).click();
+        await page.locator('gg-account-menu button').filter({ hasText: 'Import browser progress' }).click();
+        const imported = savedProgress();
+        await clickButton(page, 'Import progress', 'gg-account-menu');
+        assert.equal((await imported).status(), 200);
+        await checked(second, true);
+        await page.waitForSelector(aliasBox + ':checked');
+        const initial = await read();
+        assert.equal(initial.state['genshin/shared-placement'], undefined);
+        const undone = savedProgress();
+        await page.click(aliasBox);
+        assert.equal((await undone).status(), 200);
+        await checked(second, false);
+        await second.reload({ waitUntil: 'networkidle' });
+        await checked(second, false);
+        assert.equal(await second.isChecked(aliasBox), false);
+        const current = await read();
+        assert.equal(current.state['genshin/e2e-quest'].storyRowCompletion['e2e-row'], false);
+        assert.equal(current.state['genshin/shared-placement'], undefined);
+        const stale = { completed: true, target: 90, quantity: 0, eventCycle: 'cycle-2000-01-01' };
+        const definition = (await repository.read('genshin')).entries.find(item => item.id === daily.id)!.eventDefinition!;
+        const activeCycle = eventCycle(definition);
+        assert.ok(activeCycle);
+        const patch = (revision: number, cycle: string) => api('/api/me/progress', token, 'PATCH', { revision,
+            changes: { 'genshin/shared-daily': { ...stale, eventCycle: cycle } } });
+        assert.equal((await patch(initial.revision, activeCycle)).status, 409);
+        assert.equal((await patch(current.revision, stale.eventCycle)).status, 409);
+        assert.deepEqual(await read(), current);
+        const dailySaved = savedProgress();
+        await page.click('[data-story-row="daily-header"] input[type=checkbox]');
+        assert.equal((await dailySaved).status(), 200);
+        await second.waitForSelector('[data-story-row="daily-header"] input:checked');
+        const afterDaily = await read();
+        assert.equal(afterDaily.state['genshin/shared-daily'].eventCycle, activeCycle);
+        assert.equal(afterDaily.state['genshin/shared-daily'].completed, true);
+        assert.equal(afterDaily.state['genshin/daily-placement'], undefined);
+        await context.close();
+        const restore = await update(editorToken, (await repository.read('genshin')).revision, before.entries);
+        assert.equal(restore.status, 200, await restore.text());
+        console.log('PASS guest import, shared header undo, two-tab sync, reload and stale revision/cycle protection.');
+    }
 
     const { page: editor, context: editorContext } = await newPage('e2e-editor');
     await openStory(editor);

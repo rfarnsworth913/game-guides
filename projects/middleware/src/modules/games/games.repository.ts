@@ -17,6 +17,11 @@ import type {
     WorkspaceCharacterRules as CharacterRules
 } from '@lib/types/workspace.type';
 import { GAMES } from "@lib/constants/workspace.constants";
+import { chainRelationships } from '@common/quests/content-relationships';
+import { projectSharedProgress } from '@common/quests/shared-progress';
+import { resolveCharacterReferences } from '@common/characters/character-story';
+import { resolveEventReferences } from '@common/events/event-story';
+import { fromCatalog } from '@common/workspace/workspace';
 import { decodeEntries, mergeEntries, migrateDocument } from "../documents/game-document";
 import { normalizeStory } from "../documents/stories/story-document";
 import { characterDefinitionFits, validCharacterRules } from "@common/characters/characters";
@@ -257,6 +262,14 @@ export class GameRepository {
         const scheduleIssues = catalogEventScheduleIssues(entries);
         if (scheduleIssues.length) { throw new ApiError(400, scheduleIssues.join(' ')); }
         entries = normalizeStory(entries);
+        try {
+            const projected = resolveEventReferences(resolveCharacterReferences(entries));
+            const view = projected.map(entry => fromCatalog(entry));
+            chainRelationships(view, id);
+            projectSharedProgress(view);
+        } catch (error) {
+            throw new ApiError(400, error instanceof Error ? error.message : 'Invalid content relationship.');
+        }
         const document = await this.document(id);
         const overview = this.overview(id, document);
         const rules: unknown = characterRules ?? document['characterRules'];
