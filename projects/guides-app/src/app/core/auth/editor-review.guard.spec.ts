@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 import { signal } from "@angular/core";
 import { Router, convertToParamMap, type ActivatedRouteSnapshot, type RouterStateSnapshot } from "@angular/router";
 import { AuthStore } from "./auth.store";
+import { RequestError } from "../state/services/workspace-api";
 import { editorReviewGuard } from "./editor-review.guard";
 
 describe("Editor review navigation", () => {
@@ -17,7 +18,7 @@ describe("Editor review navigation", () => {
         expect(await TestBed.runInInjectionContext(() => editorReviewGuard(route, state))).toBe(fallback);
         user.set({ editor: true });
         expect(await TestBed.runInInjectionContext(() => editorReviewGuard(route, state))).toBe(true);
-        initialize.mockRejectedValueOnce(new Error("Expired session"));
+        initialize.mockRejectedValueOnce(new RequestError(401, "Expired session"));
         expect(await TestBed.runInInjectionContext(() => editorReviewGuard(route, state))).toBe(fallback);
     });
 });

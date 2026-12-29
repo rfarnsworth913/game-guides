@@ -4,6 +4,7 @@
         <h1 id="error-title">Something went wrong</h1>
         <p>We couldn’t open this page. Please try again later.</p>
         <nav aria-label="Recovery options">
+            @if (canRetry) {<button type="button" (click)="retry()">Retry this page</button>}
             <a routerLink="/dashboard">Go to dashboard</a>
             <a routerLink="/games">Browse games</a>
         </nav>

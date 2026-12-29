@@ -5,6 +5,27 @@ import { WorkspaceStore } from '../state/workspace.store';
 import { RequestError } from '../state/services/workspace-api';
 
 describe('Game workspace access', () => {
+    it.each([true, false])('preserves the requested tab during a restart (recovered: %s)', async recovered => {
+        const initialize = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(recovered);
+        const authorizeGameWorkspace = vi.fn();
+        TestBed.configureTestingModule({ providers: [
+            { provide: WorkspaceStore, useValue: { initialized: () => false, initialize, authorizeGameWorkspace } },
+            { provide: Router, useValue: { parseUrl: (url: string) => url } },
+        ] });
+        const route = { paramMap: convertToParamMap({ game: 'genshin', page: 'story' }) } as ActivatedRouteSnapshot;
+        const state = { url: '/games/genshin/story?chapter=2#quest' } as RouterStateSnapshot;
+        vi.useFakeTimers();
+        try {
+            const result = TestBed.runInInjectionContext(() => gameWorkspaceGuard(route, state));
+            await vi.waitFor(() => expect(initialize).toHaveBeenCalled());
+            await vi.advanceTimersByTimeAsync(3000);
+            const redirect: unknown = expect.objectContaining({
+                redirectTo: '/error', navigationBehaviorOptions: { browserUrl: state.url },
+            });
+            expect(await result).toEqual(recovered ? true : redirect);
+            expect(authorizeGameWorkspace.mock.calls).toEqual(recovered ? [['genshin', 'story']] : []);
+        } finally {vi.useRealTimers();}
+    });
     it.each([401, 403, 404])('redirects denied direct game links (%s) before mounting a workspace', async status => {
         const authorize = vi.fn().mockRejectedValue(new RequestError(status, 'Unavailable'));
         TestBed.configureTestingModule({ providers: [

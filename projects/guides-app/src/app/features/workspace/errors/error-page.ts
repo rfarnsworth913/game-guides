@@ -7,4 +7,7 @@ import { RouterLink } from "@angular/router";
     templateUrl: "./error-page.html",
     styleUrl: "./error-pages.scss",
 })
-export class ErrorPage {}
+export class ErrorPage {
+    readonly canRetry = window.location.pathname !== '/error';
+    retry(): void {window.location.reload();}
+}
