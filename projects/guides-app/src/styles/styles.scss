@@ -18,7 +18,10 @@
 
 
 /* Smooth transition when switching themes */
-html { transition: background-color 0.3s ease, color 0.3s ease; }
+html {
+    scrollbar-gutter: stable;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
 
 
 /* Bootstrap overrides using theme variables */

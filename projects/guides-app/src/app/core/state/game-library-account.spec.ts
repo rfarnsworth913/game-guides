@@ -36,6 +36,16 @@ describe('Personal game library synchronization',()=>{
     TestBed.configureTestingModule({providers:[{provide:AuthStore,useValue:{user,request}}]});const library=TestBed.inject(GameNavigationPreferences);TestBed.tick();await vi.waitFor(()=>expect(library.loading()).toBe(false));
     return {library,user,accounts,request,fail:()=>{fail=true;},conflict:(applied=true)=>{conflict=true;alreadyApplied=applied;}};
  }
+ it('syncs game visits from another tab without showing the loading row',async()=>{
+    const {library,accounts}=await setup();
+    const latest=emptyGameLibrary();
+    latest.revision=1;
+    latest.games.push({gameId:'hsr',isFavorite:false,isPinned:false,lastAccessedAt:new Date().toISOString()});
+    accounts.set('alice',latest);
+    window.dispatchEvent(new StorageEvent('storage',{key:'gg-game-library-v2:alice'}));
+    expect(library.loading()).toBe(false);
+    await vi.waitFor(()=>expect(library.recentGameIds()).toEqual(['hsr']));
+ });
  it('serializes changes without losing favorites or pins and isolates sign-in changes',async()=>{
     const {library,user,accounts}=await setup();library.toggleFavorite('genshin');library.togglePin('hsr');await vi.waitFor(()=>expect(library.saving()).toBe(false));
     expect(accounts.get('alice')?.games.find(game=>game.gameId==='genshin')?.isFavorite).toBe(true);expect(accounts.get('alice')?.pinnedOrder).toEqual(['hsr']);

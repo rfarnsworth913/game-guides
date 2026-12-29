@@ -28,7 +28,7 @@ export class GameNavigationPreferences {
     constructor() {
         this.loadGuest();
         effect(()=>{const user=this.auth?.user()?.id??'guest';if(user!==this.owner) {this.switchOwner(user);}});
-        const storage=(event:StorageEvent)=>{if(event.key===this.key() && !this.saving()) {this.reload().catch(()=>this.error.set('Could not reload your library.'));}};
+        const storage=(event:StorageEvent)=>{if(event.key===this.key() && !this.saving()) {this.reload(true).catch(()=>this.error.set('Could not reload your library.'));}};
         this.window?.addEventListener('storage',storage);inject(DestroyRef).onDestroy(()=>{this.scope.abort();this.window?.removeEventListener('storage',storage);});
     }
     private key():string {return `gg-game-library-v2:${encodeURIComponent(this.owner)}`;}
@@ -53,14 +53,15 @@ export class GameNavigationPreferences {
         this.library.set(emptyGameLibrary());this.confirmed=emptyGameLibrary();
         if(owner==='guest') {this.loadGuest();} else {this.reload().catch(()=>this.error.set('Could not load your library.'));}
     }
-    async reload():Promise<void> {
+    async reload(background=false):Promise<void> {
         const generation=this.generation;
         if(this.owner==='guest') {this.loadGuest();return;}
-        this.loading.set(true);
+        // Visits in another tab should leave the current grid and its controls in place.
+        if(!background) {this.loading.set(true);}
         try {const value=await this.api.request('me/game-library',globalThis.undefined,'GET',this.scope.signal);if(!validGameLibrary(value)) {throw new Error('Invalid personal library response.');}
             if(generation===this.generation && !this.pending && value.revision>=this.confirmed.revision) {this.library.set(value);this.confirmed=structuredClone(value);this.error.set('');}
         } catch(error) {if(generation===this.generation) {this.error.set(error instanceof Error?error.message:'Could not load your library.');}}
-        finally {if(generation===this.generation) {this.loading.set(false);}}
+        finally {if(!background && generation===this.generation) {this.loading.set(false);}}
     }
     update(change:(draft:UserGameLibrary)=>void):Promise<boolean> {
         if(this.loading() || this.error()) {return Promise.resolve(false);}
