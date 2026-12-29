@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-28",
   "git": {
-    "sha": "8aae9a5f649601c3ebc20436125cb60581cc2bc4",
+    "sha": "700aa30ef5119e323b311a241e1d839c896a5b3c",
     "branch": "dev",
     "refs": [
       {
@@ -49,9 +49,9 @@
       },
       {
         "name": "dev",
-        "sha": "8aae9a5",
+        "sha": "700aa30",
         "upstream": "origin/dev",
-        "tracking": "[ahead 21]"
+        "tracking": "[ahead 22]"
       },
       {
         "name": "main",
@@ -266,9 +266,8 @@
     ]
   },
   "taskCount": 330,
-  "completed": 0,
+  "completed": 1,
   "active": [
-    "AR-T01-001",
     "AR-T01-002",
     "AR-T01-003",
     "AR-T01-004",
@@ -517,14 +516,15 @@
     "DP-EVD-007",
     "DP-EVD-008",
     "DP-EVD-009",
-    "DP-EVD-010"
+    "DP-EVD-010",
+    "AI-TEAM-001"
   ],
-  "files": 11009,
+  "files": 11030,
   "kinds": {
     "generated-or-cache": 5305,
     "maintained": 745,
     "environment-contract": 2,
-    "vcs-metadata": 3215,
+    "vcs-metadata": 3236,
     "database-or-backup": 210,
     "unclassified-review": 1,
     "planning-output": 33,
@@ -4203,8 +4203,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 12244,
-      "mtime": 1798519425889.4385
+      "bytes": 12211,
+      "mtime": 1798519532784.6672
     },
     {
       "path": "tooling/planning/data-types.mjs",

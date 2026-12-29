@@ -51,7 +51,7 @@
     "Confirm the Endfield Northward to Peril date range, resolve the ambiguous Genshin achievement The Final Fonta Sea and check the GamePress walkthrough redirect for numbered steps.",
     "Reduce the initial UI bundle below the 650 kB warning threshold.",
     "Review the 134 flagged character records. Fill unknown text and IDs (empty strings) and numeric limits (-1). Six games lack configured progression rules. Verify Genshin ascension caps and Endfield Potential. Keep workspace editing and calculation projections until the UI supports the new contracts directly.",
-    "Stabilize the remaining unknown[] fields in GameDocument.content: inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.",
+    "Define the remaining unknown[] fields in GameDocument.content for plans, story and teams. Inventory already uses the Inventory type.",
     "Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.",
     "Older achievement backups require separate conversion before import. Keep recovery backups; do not reintroduce automatic legacy achievement conversion into runtime readers.",
     "Review unmapped event subtypes in Genshin Impact (1), Wuthering Waves (22) and Zenless Zone Zero (11). Check one possible duplicate group in Wuthering Waves and five in Zenless Zone Zero against the source dates.",

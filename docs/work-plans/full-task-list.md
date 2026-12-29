@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-28. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-28. **330 tasks; 1 completed; 329 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -26,11 +26,11 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 
 | Work | Done | Open | Total |
 | --- | ---: | ---: | ---: |
-| [Application Refactoring](01-application-refactoring.md) | 0 | 110 | 110 |
+| [Application Refactoring](01-application-refactoring.md) | 1 | 109 | 110 |
 | [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 0 | 80 | 80 |
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
-| **Main checklist** | 0 | 330 | 330 |
+| **Main checklist** | 1 | 329 | 330 |
 | [Type files](#type-reviews) | 13 | 104 | 117 |
 | [Declarations](#type-reviews) | 44 | 230 | 274 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
@@ -41,13 +41,13 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 
 ## Ready to start
 
-- [AR-T01-001](#ar-t01) Record the existing GameDocument and GameRegistration baseline
+- [AR-T01-002](#ar-t01) Document the game configuration ownership boundary
 
 ## Phase progress
 
 | Phase | Done | Open | Total | First open task |
 | --- | ---: | ---: | ---: | --- |
-| [AR-T01](#ar-t01) 01 - Data Types: Game Overview first | 0 | 10 | 10 | AR-T01-001 |
+| [AR-T01](#ar-t01) 01 - Data Types: Game Overview first | 1 | 9 | 10 | AR-T01-002 |
 | [AR-T02](#ar-t02) 02 - Data Types: shared content and account contracts | 0 | 10 | 10 | AR-T02-001 |
 | [AR-T03](#ar-t03) 03 - Data Types: location, constants and runtime boundaries | 0 | 10 | 10 | AR-T03-001 |
 | [AR-LNT](#ar-lnt) 04 - Shared personal ESLint configuration | 0 | 10 | 10 | AR-LNT-001 |
@@ -470,7 +470,7 @@ Check each group after verifying retention, ownership and handling. A membership
 
 - [ ] generated-or-cache · 5305 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 3215 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 3236 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 33 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
 - [ ] asset-or-sidecar · 1498 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
@@ -2385,7 +2385,7 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 - Confirm the Endfield Northward to Peril date range, resolve the ambiguous Genshin achievement The Final Fonta Sea and check the GamePress walkthrough redirect for numbered steps.
 - Reduce the initial UI bundle below the 650 kB warning threshold.
 - Review the 134 flagged character records. Fill unknown text and IDs (empty strings) and numeric limits (-1). Six games lack configured progression rules. Verify Genshin ascension caps and Endfield Potential. Keep workspace editing and calculation projections until the UI supports the new contracts directly.
-- Stabilize the remaining unknown[] fields in GameDocument.content: inventory, plans, story and teams. Decide ownership and canonical names before moving declarations.
+- Define the remaining unknown[] fields in GameDocument.content for plans, story and teams. Inventory already uses the Inventory type.
 - Use data-types-tracker.md to review every declaration file, including feature-local interfaces, API DTOs and test helpers. Inventory generation alone does not complete AR-T02-001.
 - Older achievement backups require separate conversion before import. Keep recovery backups; do not reintroduce automatic legacy achievement conversion into runtime readers.
 - Review unmapped event subtypes in Genshin Impact (1), Wuthering Waves (22) and Zenless Zone Zero (11). Check one possible duplicate group in Wuthering Waves and five in Zenless Zone Zero against the source dates.
@@ -3874,15 +3874,28 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 [Contents](#contents) ? [Phase index](#phase-progress) ? [File reviews](#file-reviews)
 
 <a id="task-ar-t01-001"></a>
-- [ ] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
+- [x] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
   - Sequence: 1. Priority: p1.
   - After: Start here.
   - Master and individual files: [01 - Data Types: Game Overview first](01-application-refactoring.md#files-ar-t01).
   - Read the current GameDocument and GameRegistration declarations.
   - Record the existing fields without resetting their completed baseline.
+  - Completion recorded: 2026-12-28. See the master for evidence.
 <!-- notes:AR-T01-001 -->
 Reviewed 2026-12-08: games.type.ts imports GameFeature and GameVisibility from games.enum.ts. Consumers, editor bindings, access checks and validators use the enum values. Farming remains supported. JSON/database values remain unchanged, so no data migration is required. Both files and their declarations are marked reviewed in data-types-tracker.md. Validation: 983 tests passed; middleware/parser type checks and UI production build passed; modified files have no lint errors. Repository lint has an unrelated no-bitwise error in projects/data-parser/src/sync/browser-source.ts:124. Remaining unknown content arrays and broader contract refactoring remain open; this review does not complete the Game Overview phase.
   Version review 2026-12-09: projects/lib/types/version.type.ts now documents the Version object and its title, optional versionNumber, optional releaseDate, and parsed patch-notes URL. The declaration and file are marked reviewed in data-types-tracker.md. Field types and optionality are unchanged; no runtime or database migration is required. This documentation review does not complete the broader Game Overview refactor.
+
+**2026-12-28 baseline at 700aa30** — Reviewed `projects/lib/types/games.type.ts`, `projects/lib/types/version.type.ts` and `projects/lib/enums/games.enum.ts`. A question mark marks an optional field.
+
+- `GameDocument` requires `gameId: string`, `version: Version`, `gameConfiguration: GameConfiguration` and `content`.
+  - `Version` requires `title` and `url` strings. The optional fields are `version?: string` and `releaseDate?: string | Date | null`. The earlier note called the version field `versionNumber`.
+  - All content fields are optional. Typed arrays are `achievements?: AchievementCategory[]`, `collectibles?: CollectibleCategory[]`, `characters?: Character[]` and `events?: Event[]`.
+  - `inventory?: Inventory` holds an object. Only `plans`, `story` and `teams` still use `unknown[]`.
+- `GameRegistration` adds `gameId: string` to the top-level fields of `GameConfiguration`. It excludes the document's version and content.
+  - Required strings are `name`, `short`, `subtitle`, `description`, `icon`, `banner` and `color`. Optional timestamp strings are `createdAt` and `updatedAt`.
+  - Other required fields are `genres: string[]`, `revision: number`, `visibility: GameVisibility` and `features: Partial<Record<GameFeature, GameFeatureConfig>>`.
+  - Each configured feature requires `feature: GameFeature` and `visibility: GameVisibility`. Optional fields are `alias?: string` and `maps?: Array<{ title: string, url: string }>`.
+  - Feature keys are achievements, characters, events, farming, inventory, plans, story and teams. Visibility values are editors and public.
 <!-- /notes:AR-T01-001 -->
 
 <a id="task-ar-t01-002"></a>
@@ -7667,256 +7680,256 @@ _Add evidence or decisions here._
 
 The batch contains up to 250 unfinished tasks in dependency order. Follow a task for its dependencies, files and notes.
 
-1. [AR-T01-001](#task-ar-t01-001) Record the existing GameDocument and GameRegistration baseline
-2. [AR-T01-002](#task-ar-t01-002) Document the game configuration ownership boundary
-3. [AR-T01-003](#task-ar-t01-003) Replace unknown game content arrays with domain contracts
-4. [AR-T01-004](#task-ar-t01-004) Separate omitted features from empty enabled features
-5. [AR-T01-005](#task-ar-t01-005) Normalize game and feature visibility semantics
-6. [AR-T01-006](#task-ar-t01-006) Specify revision and schema version meanings
-7. [AR-T01-007](#task-ar-t01-007) Keep game version values as strings
-8. [AR-T01-008](#task-ar-t01-008) Design a reversible game-document migration
-9. [AR-T01-009](#task-ar-t01-009) Align game document runtime validation and serialization
-10. [AR-T01-010](#task-ar-t01-010) GATE review every Game Overview contract consumer
-11. [AR-T02-001](#task-ar-t02-001) Inventory every shared type and declaration export
-12. [AR-T02-002](#task-ar-t02-002) Split shared definitions from personal instances
-13. [AR-T02-003](#task-ar-t02-003) Name canonical material and inventory contracts
-14. [AR-T02-004](#task-ar-t02-004) Name weapon and equipment definition and instance contracts
-15. [AR-T02-005](#task-ar-t02-005) Normalize character definition and collection contracts
-16. [AR-T02-006](#task-ar-t02-006) Normalize event definition and occurrence contracts
-17. [AR-T02-007](#task-ar-t02-007) Normalize quest group route and completion contracts
-18. [AR-T02-008](#task-ar-t02-008) Normalize team plan farming and dashboard contracts
-19. [AR-T02-009](#task-ar-t02-009) Validate account revision and conflict response contracts
-20. [AR-T02-010](#task-ar-t02-010) GATE publish the shared content contract map
-21. [AR-T03-001](#task-ar-t03-001) Agree domain folder and naming conventions
-22. [AR-T03-002](#task-ar-t03-002) Move declarations into owned lib domains incrementally
-23. [AR-T03-003](#task-ar-t03-003) Separate compatibility Entry from canonical models
-24. [AR-T03-004](#task-ar-t03-004) Consolidate duplicate constants and enum terminology
-25. [AR-T03-005](#task-ar-t03-005) Review type barrels and import cycles
-26. [AR-T03-006](#task-ar-t03-006) Make boundary validation authoritative
-27. [AR-T03-007](#task-ar-t03-007) Replace unsafe any and misleading unknown casts
-28. [AR-T03-008](#task-ar-t03-008) Keep per-game rules data-driven
-29. [AR-T03-009](#task-ar-t03-009) Update aliases build configs and type-check scopes
-30. [AR-T03-010](#task-ar-t03-010) GATE close the declaration and constants pass
-31. [AR-LNT-001](#task-ar-lnt-001) Record the shared ESLint package as the primary rule source
-32. [AR-LNT-002](#task-ar-lnt-002) Make shared-config installation reproducible
-33. [AR-LNT-003](#task-ar-lnt-003) Update shared package dependencies and compatibility
-34. [AR-LNT-004](#task-ar-lnt-004) Scope Angular rules to the Angular app
-35. [AR-LNT-005](#task-ar-lnt-005) Preserve typed linting for every TypeScript project
-36. [AR-LNT-006](#task-ar-lnt-006) Provide the correct Vitest and Node test adapters
-37. [AR-LNT-007](#task-ar-lnt-007) Keep local boundary and environment rules explicit
-38. [AR-LNT-008](#task-ar-lnt-008) Replace copied application rules with narrow overrides
-39. [AR-LNT-009](#task-ar-lnt-009) Resolve rule failures without hiding correctness problems
-40. [AR-LNT-010](#task-ar-lnt-010) GATE accept the shared ESLint integration
-41. [GL-BAS-001](#task-gl-bas-001) Record the accepted current project baseline
-42. [GL-BAS-002](#task-gl-bas-002) Back up code configuration data and uploaded media
-43. [GL-BAS-003](#task-gl-bas-003) Record the accepted branch and deployment state
-44. [GL-BAS-004](#task-gl-bas-004) Document main as the production target
-45. [GL-BAS-005](#task-gl-bas-005) Define dev and AI branch integration policy
-46. [GL-BAS-006](#task-gl-bas-006) Define code and data release boundaries
-47. [GL-BAS-007](#task-gl-bas-007) Set launch scope and readiness criteria
-48. [GL-BAS-008](#task-gl-bas-008) Set maintenance budget and recovery targets
-49. [GL-BAS-009](#task-gl-bas-009) Create release and decision records
-50. [GL-BAS-010](#task-gl-bas-010) GATE approve a recoverable baseline
-51. [GL-ID-001](#task-gl-id-001) Define an explicit change-origin declaration
-52. [GL-ID-002](#task-gl-id-002) Keep authorship distinct from assistance metadata
-53. [GL-ID-003](#task-gl-id-003) Use dedicated automation service identities
-54. [GL-ID-004](#task-gl-id-004) Label AI work and human maintenance consistently
-55. [GL-ID-005](#task-gl-id-005) Make origin metadata survive merges and releases
-56. [GL-ID-006](#task-gl-id-006) Enforce review based on risk rather than origin alone
-57. [GL-ID-007](#task-gl-id-007) Evaluate CodeRabbit as advisory review with clear ownership
-58. [GL-ID-008](#task-gl-id-008) Restrict privileged workflow execution paths
-59. [GL-ID-009](#task-gl-id-009) Test provenance policy and exceptions end to end
-60. [GL-ID-010](#task-gl-id-010) GATE trace a change from author to deployed artifact
-61. [GL-CI-001](#task-gl-ci-001) Record existing CI and promotion workflow capabilities
-62. [GL-CI-002](#task-gl-ci-002) Reproduce the declared Node npm and lockfile toolchain
-63. [GL-CI-003](#task-gl-ci-003) Make all required gates execute for the exact candidate SHA
-64. [GL-CI-004](#task-gl-ci-004) Include parser fixtures and browser integration in release gating
-65. [GL-CI-005](#task-gl-ci-005) Review runner OS action pinning caches and secrets
-66. [GL-CI-006](#task-gl-ci-006) Verify branch rulesets on the actual repository
-67. [GL-CI-007](#task-gl-ci-007) Implement safe dev-to-main automatic promotion
-68. [GL-CI-008](#task-gl-ci-008) Verify automation trigger and token behavior
-69. [GL-CI-009](#task-gl-ci-009) Build scan and publish immutable release artifacts
-70. [GL-CI-010](#task-gl-ci-010) GATE rehearse success failure hotfix and rollback promotion
-71. [AI-LEG-001](#task-ai-leg-001) Record existing feature implementations before extending them
-72. [AI-LEG-002](#task-ai-leg-002) Create reviewed AI-sized implementation briefs
-73. [AI-LEG-003](#task-ai-leg-003) Create safe branch and checkpoint practices
-74. [AI-LEG-004](#task-ai-leg-004) Map every legacy module to consumers and replacements
-75. [AI-LEG-005](#task-ai-leg-005) Move misplaced runtime and declaration code incrementally
-76. [AI-LEG-006](#task-ai-leg-006) Replace monolithic feature entry points with owned modules
-77. [AI-LEG-007](#task-ai-leg-007) Remove unused files and dependencies with evidence
-78. [AI-LEG-008](#task-ai-leg-008) Mark remaining compatibility code with exit criteria
-79. [AI-LEG-009](#task-ai-leg-009) Require behavioral tests and reviewable diffs
-80. [AI-LEG-010](#task-ai-leg-010) GATE accept the cleanup foundation
-81. [AR-PAR-001](#task-ar-par-001) Record active sync versus legacy parser entry points
-82. [AR-PAR-002](#task-ar-par-002) Centralize parser configuration and capability schemas
-83. [AR-PAR-003](#task-ar-par-003) Separate browser acquisition from extraction
-84. [AR-PAR-004](#task-ar-par-004) Separate normalization reconciliation and persistence
-85. [AR-PAR-005](#task-ar-par-005) Unify version and release-date extraction
-86. [AR-PAR-006](#task-ar-par-006) Make recurring generation deterministic
-87. [AR-PAR-007](#task-ar-par-007) Protect catalog and personal data during imports
-88. [AR-PAR-008](#task-ar-par-008) Make partial source coverage visible
-89. [AR-PAR-009](#task-ar-par-009) Retire legacy parser code only after parity evidence
-90. [AR-PAR-010](#task-ar-par-010) GATE review every parser file and script
-91. [GL-REL-001](#task-gl-rel-001) Define application and data release version policies
-92. [GL-REL-002](#task-gl-rel-002) Establish the canonical changelog and preserve history
-93. [GL-REL-003](#task-gl-rel-003) Collect reviewed change notes with each pull request
-94. [GL-REL-004](#task-gl-rel-004) Maintain Unreleased entries during development
-95. [GL-REL-005](#task-gl-rel-005) Create immutable version tags and release manifests
-96. [GL-REL-006](#task-gl-rel-006) Draft review and publish release notes
-97. [GL-REL-007](#task-gl-rel-007) Track deployment promotion separately from releases
-98. [GL-REL-008](#task-gl-rel-008) Document hotfix rollback and withdrawn-release handling
-99. [GL-REL-009](#task-gl-rel-009) Expose release identity and changelog to reviewers
-100. [GL-REL-010](#task-gl-rel-010) GATE rehearse the complete release lifecycle
-101. [DP-CON-001](#task-dp-con-001) Record the active eight-game parser baseline
-102. [DP-CON-002](#task-dp-con-002) Create a game by capability coverage matrix
-103. [DP-CON-003](#task-dp-con-003) Define canonical ingest records and provenance
-104. [DP-CON-004](#task-dp-con-004) Define stable external-to-canonical ID mapping
-105. [DP-CON-005](#task-dp-con-005) Define per-field import ownership and editor locks
-106. [DP-CON-006](#task-dp-con-006) Define run manifests and reviewable change sets
-107. [DP-CON-007](#task-dp-con-007) Version source schemas and extraction fixtures
-108. [DP-CON-008](#task-dp-con-008) Add selective capability CLI and validation
-109. [DP-CON-009](#task-dp-con-009) Extend runtime validation and storage adapters
-110. [DP-CON-010](#task-dp-con-010) GATE prove additive import isolation
-111. [AR-EVT-001](#task-ar-evt-001) Map event definitions occurrences and story references
-112. [AR-EVT-002](#task-ar-evt-002) Centralize date precision and server-day semantics
-113. [AR-EVT-003](#task-ar-evt-003) Unify event classification and source normalization
-114. [AR-EVT-004](#task-ar-evt-004) Make balanced scheduling a shared pure service
-115. [AR-EVT-005](#task-ar-evt-005) Stabilize completion updates and conflict recovery
-116. [AR-EVT-006](#task-ar-evt-006) Normalize filter and calendar preference persistence
-117. [AR-EVT-007](#task-ar-evt-007) Separate event view models from account write models
-118. [AR-EVT-008](#task-ar-evt-008) Harden event reconciliation migrations
-119. [AR-EVT-009](#task-ar-evt-009) Consolidate event tests and browser scenarios
-120. [AR-EVT-010](#task-ar-evt-010) GATE review every events-management file
-121. [GL-NAS-001](#task-gl-nas-001) Inspect the existing NAS MongoDB deployment
-122. [GL-NAS-002](#task-gl-nas-002) Package a production app and API runtime
-123. [GL-NAS-003](#task-gl-nas-003) Move uploads outside the source checkout
-124. [GL-NAS-004](#task-gl-nas-004) Define a reproducible private container stack
-125. [GL-NAS-005](#task-gl-nas-005) Protect NAS and MongoDB network access
-126. [GL-NAS-006](#task-gl-nas-006) Verify existing NAS data and prepare app connectivity
-127. [GL-NAS-007](#task-gl-nas-007) Implement simple pull-based deployment and rollback
-128. [GL-NAS-008](#task-gl-nas-008) Rehearse updates without a staging environment
-129. [GL-NAS-009](#task-gl-nas-009) Document NAS patching backups and resource limits
-130. [GL-NAS-010](#task-gl-nas-010) GATE operate one stable private NAS deployment
-131. [AR-GAM-001](#task-ar-gam-001) Consolidate game registry and configuration adapters
-132. [AR-GAM-002](#task-ar-gam-002) Audit editor-only publication configuration
-133. [AR-GAM-003](#task-ar-gam-003) Separate personal library state from shared game state
-134. [AR-GAM-004](#task-ar-gam-004) Unify feature-aware navigation and route guards
-135. [AR-GAM-005](#task-ar-gam-005) Remove duplicate game metadata projections
-136. [AR-GAM-006](#task-ar-gam-006) Refactor game editor validation and upload save boundaries
-137. [AR-GAM-007](#task-ar-gam-007) Serialize personal library saves across tabs
-138. [AR-GAM-008](#task-ar-gam-008) Audit game lifecycle reference preservation
-139. [AR-GAM-009](#task-ar-gam-009) Align game collection list search and sorting models
-140. [AR-GAM-010](#task-ar-gam-010) GATE review every game-management consumer
-141. [AR-ST1-001](#task-ar-st1-001) Map canonical content and story placement identities
-142. [AR-ST1-002](#task-ar-st1-002) Consolidate template-to-domain adapters
-143. [AR-ST1-003](#task-ar-st1-003) Centralize completion totals and eligibility
-144. [AR-ST1-004](#task-ar-st1-004) Make requirements lookup use canonical references
-145. [AR-ST1-005](#task-ar-st1-005) Specify branching route rules and reversibility
-146. [AR-ST1-006](#task-ar-st1-006) Isolate template conversion and preserved-content logic
-147. [AR-ST1-007](#task-ar-st1-007) Unify character and event reference editing
-148. [AR-ST1-008](#task-ar-st1-008) Remove obsolete sub-quest and split-note behavior safely
-149. [AR-ST1-009](#task-ar-st1-009) Validate catalog reference graphs on the server
-150. [AR-ST1-010](#task-ar-st1-010) GATE close story contract and progression migration
-151. [AR-ST2-001](#task-ar-st2-001) Split the oversized story editor by responsibility
-152. [AR-ST2-002](#task-ar-st2-002) Share content row and header presentation consistently
-153. [AR-ST2-003](#task-ar-st2-003) Keep shared selector configuration centralized
-154. [AR-ST2-004](#task-ar-st2-004) Make navigation reflect page order and hash links
-155. [AR-ST2-005](#task-ar-st2-005) Stabilize scroll position and active-section detection
-156. [AR-ST2-006](#task-ar-st2-006) Preserve DOM identity during completion saves
-157. [AR-ST2-007](#task-ar-st2-007) Consolidate story search and completion filters
-158. [AR-ST2-008](#task-ar-st2-008) Audit light dark and responsive template styling
-159. [AR-ST2-009](#task-ar-st2-009) Replace brittle browser selectors with behavior contracts
-160. [AR-ST2-010](#task-ar-st2-010) GATE review every story UI and associated style file
-161. [DP-MAT-001](#task-dp-mat-001) Select and record authoritative material sources
-162. [DP-MAT-002](#task-dp-mat-002) Extract material identities and metadata
-163. [DP-MAT-003](#task-dp-mat-003) Extract material artwork and attribution references
-164. [DP-MAT-004](#task-dp-mat-004) Extract currency and experience material semantics
-165. [DP-MAT-005](#task-dp-mat-005) Extract acquisition source mappings
-166. [DP-MAT-006](#task-dp-mat-006) Extract crafting and conversion recipes
-167. [DP-MAT-007](#task-dp-mat-007) Extract availability and reset metadata
-168. [DP-MAT-008](#task-dp-mat-008) Stage material additions and updates for review
-169. [DP-MAT-009](#task-dp-mat-009) Test material parsing across supported layouts
-170. [DP-MAT-010](#task-dp-mat-010) GATE import materials without changing inventory counts
-171. [AI-INV-001](#task-ai-inv-001) Verify current inventory workflows against acceptance criteria
-172. [AI-INV-002](#task-ai-inv-002) Connect canonical parsed material definitions
-173. [AI-INV-003](#task-ai-inv-003) Enforce personal quantity and shared catalog separation
-174. [AI-INV-004](#task-ai-inv-004) Harden optimistic quantity writes and retry recovery
-175. [AI-INV-005](#task-ai-inv-005) Harden import preview and reset semantics
-176. [AI-INV-006](#task-ai-inv-006) Harden recipes and atomic crafting calculations
-177. [AI-INV-007](#task-ai-inv-007) Make requirements provenance and double-counting explicit
-178. [AI-INV-008](#task-ai-inv-008) Complete category rarity and item editor integration
-179. [AI-INV-009](#task-ai-inv-009) Test large inventories accessibility and offline recovery
-180. [AI-INV-010](#task-ai-inv-010) GATE sign off inventory end to end
-181. [GL-CRON-001](#task-gl-cron-001) Validate the parser container on the actual NAS
-182. [GL-CRON-002](#task-gl-cron-002) Validate headed browser requirements honestly
-183. [GL-CRON-003](#task-gl-cron-003) Create one Monday scheduler for a two-month horizon
-184. [GL-CRON-004](#task-gl-cron-004) Prevent overlapping crawler and deployment runs
-185. [GL-CRON-005](#task-gl-cron-005) Store secrets reports and browser state safely
-186. [GL-CRON-006](#task-gl-cron-006) Handle partial source failures and protection pages
-187. [GL-CRON-007](#task-gl-cron-007) Add run health alerts and freshness checks
-188. [GL-CRON-008](#task-gl-cron-008) Test replay retry and idempotence on NAS
-189. [GL-CRON-009](#task-gl-cron-009) Document scheduler maintenance and source review
-190. [GL-CRON-010](#task-gl-cron-010) GATE observe scheduled runs and recovery evidence
-191. [DP-WPN-001](#task-dp-wpn-001) Map per-game weapon systems and terminology
-192. [DP-WPN-002](#task-dp-wpn-002) Extract weapon identity rarity and allowed types
-193. [DP-WPN-003](#task-dp-wpn-003) Extract level promotion and enhancement limits
-194. [DP-WPN-004](#task-dp-wpn-004) Extract base and scaling stats by level
-195. [DP-WPN-005](#task-dp-wpn-005) Extract passive effects and enhancement descriptions
-196. [DP-WPN-006](#task-dp-wpn-006) Extract upgrade material and currency costs
-197. [DP-WPN-007](#task-dp-wpn-007) Resolve weapon restrictions and character compatibility
-198. [DP-WPN-008](#task-dp-wpn-008) Review weapon diff and editor-override behavior
-199. [DP-WPN-009](#task-dp-wpn-009) Test weapon fixture and identity edge cases
-200. [DP-WPN-010](#task-dp-wpn-010) GATE import weapon definitions without personal side effects
-201. [DP-EQP-001](#task-dp-eqp-001) Map equipment families and slot models per game
-202. [DP-EQP-002](#task-dp-eqp-002) Extract equipment and set identities
-203. [DP-EQP-003](#task-dp-eqp-003) Extract set bonuses and effect text
-204. [DP-EQP-004](#task-dp-eqp-004) Extract permitted main and substat pools
-205. [DP-EQP-005](#task-dp-eqp-005) Extract equipment progression rules
-206. [DP-EQP-006](#task-dp-eqp-006) Extract upgrade and salvage rules where verified
-207. [DP-EQP-007](#task-dp-eqp-007) Extract equipment acquisition sources
-208. [DP-EQP-008](#task-dp-eqp-008) Stage conflicting set and stat changes
-209. [DP-EQP-009](#task-dp-eqp-009) Test equipment source variants and missing tables
-210. [DP-EQP-010](#task-dp-eqp-010) GATE import shared equipment only
-211. [AI-EQP-001](#task-ai-eqp-001) Define the no-new-UI equipment delivery boundary
-212. [AI-EQP-002](#task-ai-eqp-002) Unify weapon and equipment shared definition lookups
-213. [AI-EQP-003](#task-ai-eqp-003) Validate multiple owned copies and stable instance IDs
-214. [AI-EQP-004](#task-ai-eqp-004) Enforce valid character slot assignments atomically
-215. [AI-EQP-005](#task-ai-eqp-005) Track current and target progression independently
-216. [AI-EQP-006](#task-ai-eqp-006) Compute upgrade costs from verified canonical recipes
-217. [AI-EQP-007](#task-ai-eqp-007) Add idempotent upgrade application and concurrency checks
-218. [AI-EQP-008](#task-ai-eqp-008) Migrate legacy equipment names without data loss
-219. [AI-EQP-009](#task-ai-eqp-009) Test account isolation transfer unequip and deletion constraints
-220. [AI-EQP-010](#task-ai-eqp-010) GATE publish the tracking service contract
-221. [DP-CHR-001](#task-dp-chr-001) Map shared character IDs to existing story references
-222. [DP-CHR-002](#task-dp-chr-002) Extract character name rarity and classification
-223. [DP-CHR-003](#task-dp-chr-003) Extract character release version and date precision
-224. [DP-CHR-004](#task-dp-chr-004) Extract icon splash art and banner references
-225. [DP-CHR-005](#task-dp-chr-005) Extract skills and passive descriptions
-226. [DP-CHR-006](#task-dp-chr-006) Extract progression profiles and game-rule links
-227. [DP-CHR-007](#task-dp-chr-007) Extract character upgrade costs and unlock requirements
-228. [DP-CHR-008](#task-dp-chr-008) Preserve resources and manually curated guide links
-229. [DP-CHR-009](#task-dp-chr-009) Test character variants aliases and incomplete pages
-230. [DP-CHR-010](#task-dp-chr-010) GATE unify parsed characters across consumers
-231. [AI-CHR-001](#task-ai-chr-001) Verify the existing shared catalog and collection baseline
-232. [AI-CHR-002](#task-ai-chr-002) Connect parsed shared characters without duplicate story records
-233. [AI-CHR-003](#task-ai-chr-003) Complete per-game attribute and progression validation
-234. [AI-CHR-004](#task-ai-chr-004) Harden collection add remove favorite and target semantics
-235. [AI-CHR-005](#task-ai-chr-005) Integrate domain equipment tracking into existing build state
-236. [AI-CHR-006](#task-ai-chr-006) Keep shared editing and personal build saves separate
-237. [AI-CHR-007](#task-ai-chr-007) Unify material cost and missing-data feedback
-238. [AI-CHR-008](#task-ai-chr-008) Harden details dialog accessibility drafts and performance
-239. [AI-CHR-009](#task-ai-chr-009) Test existing saves rule changes and cross-account behavior
-240. [AI-CHR-010](#task-ai-chr-010) GATE accept character workflows on supported games
-241. [DP-EVD-001](#task-dp-evd-001) Inventory event details required by current consumers
-242. [DP-EVD-002](#task-dp-evd-002) Extract event summaries artwork and source references
-243. [DP-EVD-003](#task-dp-evd-003) Extract objectives stages and progression units
-244. [DP-EVD-004](#task-dp-evd-004) Extract access requirements and related quests
-245. [DP-EVD-005](#task-dp-evd-005) Extract rewards and participation metadata where supported
-246. [DP-EVD-006](#task-dp-evd-006) Separate announced unknown and withdrawn dates
-247. [DP-EVD-007](#task-dp-evd-007) Audit summoning banners and permanent modes per game
-248. [DP-EVD-008](#task-dp-evd-008) Fix documented dynamic-source layout gaps with fixtures
-249. [DP-EVD-009](#task-dp-evd-009) Test deduplication of file links titles and repeated cycles
-250. [DP-EVD-010](#task-dp-evd-010) GATE validate two-month recurrence and dynamic coverage
+1. [AR-T01-002](#task-ar-t01-002) Document the game configuration ownership boundary
+2. [AR-T01-003](#task-ar-t01-003) Replace unknown game content arrays with domain contracts
+3. [AR-T01-004](#task-ar-t01-004) Separate omitted features from empty enabled features
+4. [AR-T01-005](#task-ar-t01-005) Normalize game and feature visibility semantics
+5. [AR-T01-006](#task-ar-t01-006) Specify revision and schema version meanings
+6. [AR-T01-007](#task-ar-t01-007) Keep game version values as strings
+7. [AR-T01-008](#task-ar-t01-008) Design a reversible game-document migration
+8. [AR-T01-009](#task-ar-t01-009) Align game document runtime validation and serialization
+9. [AR-T01-010](#task-ar-t01-010) GATE review every Game Overview contract consumer
+10. [AR-T02-001](#task-ar-t02-001) Inventory every shared type and declaration export
+11. [AR-T02-002](#task-ar-t02-002) Split shared definitions from personal instances
+12. [AR-T02-003](#task-ar-t02-003) Name canonical material and inventory contracts
+13. [AR-T02-004](#task-ar-t02-004) Name weapon and equipment definition and instance contracts
+14. [AR-T02-005](#task-ar-t02-005) Normalize character definition and collection contracts
+15. [AR-T02-006](#task-ar-t02-006) Normalize event definition and occurrence contracts
+16. [AR-T02-007](#task-ar-t02-007) Normalize quest group route and completion contracts
+17. [AR-T02-008](#task-ar-t02-008) Normalize team plan farming and dashboard contracts
+18. [AR-T02-009](#task-ar-t02-009) Validate account revision and conflict response contracts
+19. [AR-T02-010](#task-ar-t02-010) GATE publish the shared content contract map
+20. [AR-T03-001](#task-ar-t03-001) Agree domain folder and naming conventions
+21. [AR-T03-002](#task-ar-t03-002) Move declarations into owned lib domains incrementally
+22. [AR-T03-003](#task-ar-t03-003) Separate compatibility Entry from canonical models
+23. [AR-T03-004](#task-ar-t03-004) Consolidate duplicate constants and enum terminology
+24. [AR-T03-005](#task-ar-t03-005) Review type barrels and import cycles
+25. [AR-T03-006](#task-ar-t03-006) Make boundary validation authoritative
+26. [AR-T03-007](#task-ar-t03-007) Replace unsafe any and misleading unknown casts
+27. [AR-T03-008](#task-ar-t03-008) Keep per-game rules data-driven
+28. [AR-T03-009](#task-ar-t03-009) Update aliases build configs and type-check scopes
+29. [AR-T03-010](#task-ar-t03-010) GATE close the declaration and constants pass
+30. [AR-LNT-001](#task-ar-lnt-001) Record the shared ESLint package as the primary rule source
+31. [AR-LNT-002](#task-ar-lnt-002) Make shared-config installation reproducible
+32. [AR-LNT-003](#task-ar-lnt-003) Update shared package dependencies and compatibility
+33. [AR-LNT-004](#task-ar-lnt-004) Scope Angular rules to the Angular app
+34. [AR-LNT-005](#task-ar-lnt-005) Preserve typed linting for every TypeScript project
+35. [AR-LNT-006](#task-ar-lnt-006) Provide the correct Vitest and Node test adapters
+36. [AR-LNT-007](#task-ar-lnt-007) Keep local boundary and environment rules explicit
+37. [AR-LNT-008](#task-ar-lnt-008) Replace copied application rules with narrow overrides
+38. [AR-LNT-009](#task-ar-lnt-009) Resolve rule failures without hiding correctness problems
+39. [AR-LNT-010](#task-ar-lnt-010) GATE accept the shared ESLint integration
+40. [GL-BAS-001](#task-gl-bas-001) Record the accepted current project baseline
+41. [GL-BAS-002](#task-gl-bas-002) Back up code configuration data and uploaded media
+42. [GL-BAS-003](#task-gl-bas-003) Record the accepted branch and deployment state
+43. [GL-BAS-004](#task-gl-bas-004) Document main as the production target
+44. [GL-BAS-005](#task-gl-bas-005) Define dev and AI branch integration policy
+45. [GL-BAS-006](#task-gl-bas-006) Define code and data release boundaries
+46. [GL-BAS-007](#task-gl-bas-007) Set launch scope and readiness criteria
+47. [GL-BAS-008](#task-gl-bas-008) Set maintenance budget and recovery targets
+48. [GL-BAS-009](#task-gl-bas-009) Create release and decision records
+49. [GL-BAS-010](#task-gl-bas-010) GATE approve a recoverable baseline
+50. [GL-ID-001](#task-gl-id-001) Define an explicit change-origin declaration
+51. [GL-ID-002](#task-gl-id-002) Keep authorship distinct from assistance metadata
+52. [GL-ID-003](#task-gl-id-003) Use dedicated automation service identities
+53. [GL-ID-004](#task-gl-id-004) Label AI work and human maintenance consistently
+54. [GL-ID-005](#task-gl-id-005) Make origin metadata survive merges and releases
+55. [GL-ID-006](#task-gl-id-006) Enforce review based on risk rather than origin alone
+56. [GL-ID-007](#task-gl-id-007) Evaluate CodeRabbit as advisory review with clear ownership
+57. [GL-ID-008](#task-gl-id-008) Restrict privileged workflow execution paths
+58. [GL-ID-009](#task-gl-id-009) Test provenance policy and exceptions end to end
+59. [GL-ID-010](#task-gl-id-010) GATE trace a change from author to deployed artifact
+60. [GL-CI-001](#task-gl-ci-001) Record existing CI and promotion workflow capabilities
+61. [GL-CI-002](#task-gl-ci-002) Reproduce the declared Node npm and lockfile toolchain
+62. [GL-CI-003](#task-gl-ci-003) Make all required gates execute for the exact candidate SHA
+63. [GL-CI-004](#task-gl-ci-004) Include parser fixtures and browser integration in release gating
+64. [GL-CI-005](#task-gl-ci-005) Review runner OS action pinning caches and secrets
+65. [GL-CI-006](#task-gl-ci-006) Verify branch rulesets on the actual repository
+66. [GL-CI-007](#task-gl-ci-007) Implement safe dev-to-main automatic promotion
+67. [GL-CI-008](#task-gl-ci-008) Verify automation trigger and token behavior
+68. [GL-CI-009](#task-gl-ci-009) Build scan and publish immutable release artifacts
+69. [GL-CI-010](#task-gl-ci-010) GATE rehearse success failure hotfix and rollback promotion
+70. [AI-LEG-001](#task-ai-leg-001) Record existing feature implementations before extending them
+71. [AI-LEG-002](#task-ai-leg-002) Create reviewed AI-sized implementation briefs
+72. [AI-LEG-003](#task-ai-leg-003) Create safe branch and checkpoint practices
+73. [AI-LEG-004](#task-ai-leg-004) Map every legacy module to consumers and replacements
+74. [AI-LEG-005](#task-ai-leg-005) Move misplaced runtime and declaration code incrementally
+75. [AI-LEG-006](#task-ai-leg-006) Replace monolithic feature entry points with owned modules
+76. [AI-LEG-007](#task-ai-leg-007) Remove unused files and dependencies with evidence
+77. [AI-LEG-008](#task-ai-leg-008) Mark remaining compatibility code with exit criteria
+78. [AI-LEG-009](#task-ai-leg-009) Require behavioral tests and reviewable diffs
+79. [AI-LEG-010](#task-ai-leg-010) GATE accept the cleanup foundation
+80. [AR-PAR-001](#task-ar-par-001) Record active sync versus legacy parser entry points
+81. [AR-PAR-002](#task-ar-par-002) Centralize parser configuration and capability schemas
+82. [AR-PAR-003](#task-ar-par-003) Separate browser acquisition from extraction
+83. [AR-PAR-004](#task-ar-par-004) Separate normalization reconciliation and persistence
+84. [AR-PAR-005](#task-ar-par-005) Unify version and release-date extraction
+85. [AR-PAR-006](#task-ar-par-006) Make recurring generation deterministic
+86. [AR-PAR-007](#task-ar-par-007) Protect catalog and personal data during imports
+87. [AR-PAR-008](#task-ar-par-008) Make partial source coverage visible
+88. [AR-PAR-009](#task-ar-par-009) Retire legacy parser code only after parity evidence
+89. [AR-PAR-010](#task-ar-par-010) GATE review every parser file and script
+90. [GL-REL-001](#task-gl-rel-001) Define application and data release version policies
+91. [GL-REL-002](#task-gl-rel-002) Establish the canonical changelog and preserve history
+92. [GL-REL-003](#task-gl-rel-003) Collect reviewed change notes with each pull request
+93. [GL-REL-004](#task-gl-rel-004) Maintain Unreleased entries during development
+94. [GL-REL-005](#task-gl-rel-005) Create immutable version tags and release manifests
+95. [GL-REL-006](#task-gl-rel-006) Draft review and publish release notes
+96. [GL-REL-007](#task-gl-rel-007) Track deployment promotion separately from releases
+97. [GL-REL-008](#task-gl-rel-008) Document hotfix rollback and withdrawn-release handling
+98. [GL-REL-009](#task-gl-rel-009) Expose release identity and changelog to reviewers
+99. [GL-REL-010](#task-gl-rel-010) GATE rehearse the complete release lifecycle
+100. [DP-CON-001](#task-dp-con-001) Record the active eight-game parser baseline
+101. [DP-CON-002](#task-dp-con-002) Create a game by capability coverage matrix
+102. [DP-CON-003](#task-dp-con-003) Define canonical ingest records and provenance
+103. [DP-CON-004](#task-dp-con-004) Define stable external-to-canonical ID mapping
+104. [DP-CON-005](#task-dp-con-005) Define per-field import ownership and editor locks
+105. [DP-CON-006](#task-dp-con-006) Define run manifests and reviewable change sets
+106. [DP-CON-007](#task-dp-con-007) Version source schemas and extraction fixtures
+107. [DP-CON-008](#task-dp-con-008) Add selective capability CLI and validation
+108. [DP-CON-009](#task-dp-con-009) Extend runtime validation and storage adapters
+109. [DP-CON-010](#task-dp-con-010) GATE prove additive import isolation
+110. [AR-EVT-001](#task-ar-evt-001) Map event definitions occurrences and story references
+111. [AR-EVT-002](#task-ar-evt-002) Centralize date precision and server-day semantics
+112. [AR-EVT-003](#task-ar-evt-003) Unify event classification and source normalization
+113. [AR-EVT-004](#task-ar-evt-004) Make balanced scheduling a shared pure service
+114. [AR-EVT-005](#task-ar-evt-005) Stabilize completion updates and conflict recovery
+115. [AR-EVT-006](#task-ar-evt-006) Normalize filter and calendar preference persistence
+116. [AR-EVT-007](#task-ar-evt-007) Separate event view models from account write models
+117. [AR-EVT-008](#task-ar-evt-008) Harden event reconciliation migrations
+118. [AR-EVT-009](#task-ar-evt-009) Consolidate event tests and browser scenarios
+119. [AR-EVT-010](#task-ar-evt-010) GATE review every events-management file
+120. [GL-NAS-001](#task-gl-nas-001) Inspect the existing NAS MongoDB deployment
+121. [GL-NAS-002](#task-gl-nas-002) Package a production app and API runtime
+122. [GL-NAS-003](#task-gl-nas-003) Move uploads outside the source checkout
+123. [GL-NAS-004](#task-gl-nas-004) Define a reproducible private container stack
+124. [GL-NAS-005](#task-gl-nas-005) Protect NAS and MongoDB network access
+125. [GL-NAS-006](#task-gl-nas-006) Verify existing NAS data and prepare app connectivity
+126. [GL-NAS-007](#task-gl-nas-007) Implement simple pull-based deployment and rollback
+127. [GL-NAS-008](#task-gl-nas-008) Rehearse updates without a staging environment
+128. [GL-NAS-009](#task-gl-nas-009) Document NAS patching backups and resource limits
+129. [GL-NAS-010](#task-gl-nas-010) GATE operate one stable private NAS deployment
+130. [AR-GAM-001](#task-ar-gam-001) Consolidate game registry and configuration adapters
+131. [AR-GAM-002](#task-ar-gam-002) Audit editor-only publication configuration
+132. [AR-GAM-003](#task-ar-gam-003) Separate personal library state from shared game state
+133. [AR-GAM-004](#task-ar-gam-004) Unify feature-aware navigation and route guards
+134. [AR-GAM-005](#task-ar-gam-005) Remove duplicate game metadata projections
+135. [AR-GAM-006](#task-ar-gam-006) Refactor game editor validation and upload save boundaries
+136. [AR-GAM-007](#task-ar-gam-007) Serialize personal library saves across tabs
+137. [AR-GAM-008](#task-ar-gam-008) Audit game lifecycle reference preservation
+138. [AR-GAM-009](#task-ar-gam-009) Align game collection list search and sorting models
+139. [AR-GAM-010](#task-ar-gam-010) GATE review every game-management consumer
+140. [AR-ST1-001](#task-ar-st1-001) Map canonical content and story placement identities
+141. [AR-ST1-002](#task-ar-st1-002) Consolidate template-to-domain adapters
+142. [AR-ST1-003](#task-ar-st1-003) Centralize completion totals and eligibility
+143. [AR-ST1-004](#task-ar-st1-004) Make requirements lookup use canonical references
+144. [AR-ST1-005](#task-ar-st1-005) Specify branching route rules and reversibility
+145. [AR-ST1-006](#task-ar-st1-006) Isolate template conversion and preserved-content logic
+146. [AR-ST1-007](#task-ar-st1-007) Unify character and event reference editing
+147. [AR-ST1-008](#task-ar-st1-008) Remove obsolete sub-quest and split-note behavior safely
+148. [AR-ST1-009](#task-ar-st1-009) Validate catalog reference graphs on the server
+149. [AR-ST1-010](#task-ar-st1-010) GATE close story contract and progression migration
+150. [AR-ST2-001](#task-ar-st2-001) Split the oversized story editor by responsibility
+151. [AR-ST2-002](#task-ar-st2-002) Share content row and header presentation consistently
+152. [AR-ST2-003](#task-ar-st2-003) Keep shared selector configuration centralized
+153. [AR-ST2-004](#task-ar-st2-004) Make navigation reflect page order and hash links
+154. [AR-ST2-005](#task-ar-st2-005) Stabilize scroll position and active-section detection
+155. [AR-ST2-006](#task-ar-st2-006) Preserve DOM identity during completion saves
+156. [AR-ST2-007](#task-ar-st2-007) Consolidate story search and completion filters
+157. [AR-ST2-008](#task-ar-st2-008) Audit light dark and responsive template styling
+158. [AR-ST2-009](#task-ar-st2-009) Replace brittle browser selectors with behavior contracts
+159. [AR-ST2-010](#task-ar-st2-010) GATE review every story UI and associated style file
+160. [DP-MAT-001](#task-dp-mat-001) Select and record authoritative material sources
+161. [DP-MAT-002](#task-dp-mat-002) Extract material identities and metadata
+162. [DP-MAT-003](#task-dp-mat-003) Extract material artwork and attribution references
+163. [DP-MAT-004](#task-dp-mat-004) Extract currency and experience material semantics
+164. [DP-MAT-005](#task-dp-mat-005) Extract acquisition source mappings
+165. [DP-MAT-006](#task-dp-mat-006) Extract crafting and conversion recipes
+166. [DP-MAT-007](#task-dp-mat-007) Extract availability and reset metadata
+167. [DP-MAT-008](#task-dp-mat-008) Stage material additions and updates for review
+168. [DP-MAT-009](#task-dp-mat-009) Test material parsing across supported layouts
+169. [DP-MAT-010](#task-dp-mat-010) GATE import materials without changing inventory counts
+170. [AI-INV-001](#task-ai-inv-001) Verify current inventory workflows against acceptance criteria
+171. [AI-INV-002](#task-ai-inv-002) Connect canonical parsed material definitions
+172. [AI-INV-003](#task-ai-inv-003) Enforce personal quantity and shared catalog separation
+173. [AI-INV-004](#task-ai-inv-004) Harden optimistic quantity writes and retry recovery
+174. [AI-INV-005](#task-ai-inv-005) Harden import preview and reset semantics
+175. [AI-INV-006](#task-ai-inv-006) Harden recipes and atomic crafting calculations
+176. [AI-INV-007](#task-ai-inv-007) Make requirements provenance and double-counting explicit
+177. [AI-INV-008](#task-ai-inv-008) Complete category rarity and item editor integration
+178. [AI-INV-009](#task-ai-inv-009) Test large inventories accessibility and offline recovery
+179. [AI-INV-010](#task-ai-inv-010) GATE sign off inventory end to end
+180. [GL-CRON-001](#task-gl-cron-001) Validate the parser container on the actual NAS
+181. [GL-CRON-002](#task-gl-cron-002) Validate headed browser requirements honestly
+182. [GL-CRON-003](#task-gl-cron-003) Create one Monday scheduler for a two-month horizon
+183. [GL-CRON-004](#task-gl-cron-004) Prevent overlapping crawler and deployment runs
+184. [GL-CRON-005](#task-gl-cron-005) Store secrets reports and browser state safely
+185. [GL-CRON-006](#task-gl-cron-006) Handle partial source failures and protection pages
+186. [GL-CRON-007](#task-gl-cron-007) Add run health alerts and freshness checks
+187. [GL-CRON-008](#task-gl-cron-008) Test replay retry and idempotence on NAS
+188. [GL-CRON-009](#task-gl-cron-009) Document scheduler maintenance and source review
+189. [GL-CRON-010](#task-gl-cron-010) GATE observe scheduled runs and recovery evidence
+190. [DP-WPN-001](#task-dp-wpn-001) Map per-game weapon systems and terminology
+191. [DP-WPN-002](#task-dp-wpn-002) Extract weapon identity rarity and allowed types
+192. [DP-WPN-003](#task-dp-wpn-003) Extract level promotion and enhancement limits
+193. [DP-WPN-004](#task-dp-wpn-004) Extract base and scaling stats by level
+194. [DP-WPN-005](#task-dp-wpn-005) Extract passive effects and enhancement descriptions
+195. [DP-WPN-006](#task-dp-wpn-006) Extract upgrade material and currency costs
+196. [DP-WPN-007](#task-dp-wpn-007) Resolve weapon restrictions and character compatibility
+197. [DP-WPN-008](#task-dp-wpn-008) Review weapon diff and editor-override behavior
+198. [DP-WPN-009](#task-dp-wpn-009) Test weapon fixture and identity edge cases
+199. [DP-WPN-010](#task-dp-wpn-010) GATE import weapon definitions without personal side effects
+200. [DP-EQP-001](#task-dp-eqp-001) Map equipment families and slot models per game
+201. [DP-EQP-002](#task-dp-eqp-002) Extract equipment and set identities
+202. [DP-EQP-003](#task-dp-eqp-003) Extract set bonuses and effect text
+203. [DP-EQP-004](#task-dp-eqp-004) Extract permitted main and substat pools
+204. [DP-EQP-005](#task-dp-eqp-005) Extract equipment progression rules
+205. [DP-EQP-006](#task-dp-eqp-006) Extract upgrade and salvage rules where verified
+206. [DP-EQP-007](#task-dp-eqp-007) Extract equipment acquisition sources
+207. [DP-EQP-008](#task-dp-eqp-008) Stage conflicting set and stat changes
+208. [DP-EQP-009](#task-dp-eqp-009) Test equipment source variants and missing tables
+209. [DP-EQP-010](#task-dp-eqp-010) GATE import shared equipment only
+210. [AI-EQP-001](#task-ai-eqp-001) Define the no-new-UI equipment delivery boundary
+211. [AI-EQP-002](#task-ai-eqp-002) Unify weapon and equipment shared definition lookups
+212. [AI-EQP-003](#task-ai-eqp-003) Validate multiple owned copies and stable instance IDs
+213. [AI-EQP-004](#task-ai-eqp-004) Enforce valid character slot assignments atomically
+214. [AI-EQP-005](#task-ai-eqp-005) Track current and target progression independently
+215. [AI-EQP-006](#task-ai-eqp-006) Compute upgrade costs from verified canonical recipes
+216. [AI-EQP-007](#task-ai-eqp-007) Add idempotent upgrade application and concurrency checks
+217. [AI-EQP-008](#task-ai-eqp-008) Migrate legacy equipment names without data loss
+218. [AI-EQP-009](#task-ai-eqp-009) Test account isolation transfer unequip and deletion constraints
+219. [AI-EQP-010](#task-ai-eqp-010) GATE publish the tracking service contract
+220. [DP-CHR-001](#task-dp-chr-001) Map shared character IDs to existing story references
+221. [DP-CHR-002](#task-dp-chr-002) Extract character name rarity and classification
+222. [DP-CHR-003](#task-dp-chr-003) Extract character release version and date precision
+223. [DP-CHR-004](#task-dp-chr-004) Extract icon splash art and banner references
+224. [DP-CHR-005](#task-dp-chr-005) Extract skills and passive descriptions
+225. [DP-CHR-006](#task-dp-chr-006) Extract progression profiles and game-rule links
+226. [DP-CHR-007](#task-dp-chr-007) Extract character upgrade costs and unlock requirements
+227. [DP-CHR-008](#task-dp-chr-008) Preserve resources and manually curated guide links
+228. [DP-CHR-009](#task-dp-chr-009) Test character variants aliases and incomplete pages
+229. [DP-CHR-010](#task-dp-chr-010) GATE unify parsed characters across consumers
+230. [AI-CHR-001](#task-ai-chr-001) Verify the existing shared catalog and collection baseline
+231. [AI-CHR-002](#task-ai-chr-002) Connect parsed shared characters without duplicate story records
+232. [AI-CHR-003](#task-ai-chr-003) Complete per-game attribute and progression validation
+233. [AI-CHR-004](#task-ai-chr-004) Harden collection add remove favorite and target semantics
+234. [AI-CHR-005](#task-ai-chr-005) Integrate domain equipment tracking into existing build state
+235. [AI-CHR-006](#task-ai-chr-006) Keep shared editing and personal build saves separate
+236. [AI-CHR-007](#task-ai-chr-007) Unify material cost and missing-data feedback
+237. [AI-CHR-008](#task-ai-chr-008) Harden details dialog accessibility drafts and performance
+238. [AI-CHR-009](#task-ai-chr-009) Test existing saves rule changes and cross-account behavior
+239. [AI-CHR-010](#task-ai-chr-010) GATE accept character workflows on supported games
+240. [DP-EVD-001](#task-dp-evd-001) Inventory event details required by current consumers
+241. [DP-EVD-002](#task-dp-evd-002) Extract event summaries artwork and source references
+242. [DP-EVD-003](#task-dp-evd-003) Extract objectives stages and progression units
+243. [DP-EVD-004](#task-dp-evd-004) Extract access requirements and related quests
+244. [DP-EVD-005](#task-dp-evd-005) Extract rewards and participation metadata where supported
+245. [DP-EVD-006](#task-dp-evd-006) Separate announced unknown and withdrawn dates
+246. [DP-EVD-007](#task-dp-evd-007) Audit summoning banners and permanent modes per game
+247. [DP-EVD-008](#task-dp-evd-008) Fix documented dynamic-source layout gaps with fixtures
+248. [DP-EVD-009](#task-dp-evd-009) Test deduplication of file links titles and repeated cycles
+249. [DP-EVD-010](#task-dp-evd-010) GATE validate two-month recurrence and dynamic coverage
+250. [AI-TEAM-001](#task-ai-team-001) Verify existing team state editor and persistence
 
 ## Retired task history
 

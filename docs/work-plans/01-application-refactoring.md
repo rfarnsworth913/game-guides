@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ 8aae9a5f649601c3ebc20436125cb60581cc2bc4. **0/110 complete**; 90 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ 700aa30ef5119e323b311a241e1d839c896a5b3c. **1/110 complete**; 89 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Data Types: Game Overview first | 0/10 | [51 paths](#files-ar-t01) |
+| 01 - Data Types: Game Overview first | 1/10 | [51 paths](#files-ar-t01) |
 | 02 - Data Types: shared content and account contracts | 0/10 | [97 paths](#files-ar-t02) |
 | 03 - Data Types: location, constants and runtime boundaries | 0/10 | [105 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
@@ -32,7 +32,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 10 - Remaining runtime and UI | 0/10 | [452 paths](#files-ar-oth) |
 | 11 - Remaining files, tooling and operations | 0/10 | [190 paths](#files-ar-ops) |
 
-Repository coverage: **11009 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **11030 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -109,23 +109,36 @@ The primary rule source is ../eslint-config-personal. AR-LNT plans its package u
 
 </details>
 
-- [ ] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
+- [x] **[AR-T01-001] Record the existing GameDocument and GameRegistration baseline**
   - After: Start here.
   - Priority: p1.
-  - Active queue: 1.
+  - Active queue: not in current batch.
   - Tasks:
     - Read the current GameDocument and GameRegistration declarations.
     - Record the existing fields without resetting their completed baseline.
   - Individual files: [AR-T01 file list](#files-ar-t01).
+  - Completion recorded: 2026-12-28. Existing source baseline only; no live deployment or full feature acceptance is implied.
   <!-- notes:AR-T01-001 -->
 Reviewed 2026-12-08: games.type.ts imports GameFeature and GameVisibility from games.enum.ts. Consumers, editor bindings, access checks and validators use the enum values. Farming remains supported. JSON/database values remain unchanged, so no data migration is required. Both files and their declarations are marked reviewed in data-types-tracker.md. Validation: 983 tests passed; middleware/parser type checks and UI production build passed; modified files have no lint errors. Repository lint has an unrelated no-bitwise error in projects/data-parser/src/sync/browser-source.ts:124. Remaining unknown content arrays and broader contract refactoring remain open; this review does not complete the Game Overview phase.
   Version review 2026-12-09: projects/lib/types/version.type.ts now documents the Version object and its title, optional versionNumber, optional releaseDate, and parsed patch-notes URL. The declaration and file are marked reviewed in data-types-tracker.md. Field types and optionality are unchanged; no runtime or database migration is required. This documentation review does not complete the broader Game Overview refactor.
+
+**2026-12-28 baseline at 700aa30** — Reviewed `projects/lib/types/games.type.ts`, `projects/lib/types/version.type.ts` and `projects/lib/enums/games.enum.ts`. A question mark marks an optional field.
+
+- `GameDocument` requires `gameId: string`, `version: Version`, `gameConfiguration: GameConfiguration` and `content`.
+  - `Version` requires `title` and `url` strings. The optional fields are `version?: string` and `releaseDate?: string | Date | null`. The earlier note called the version field `versionNumber`.
+  - All content fields are optional. Typed arrays are `achievements?: AchievementCategory[]`, `collectibles?: CollectibleCategory[]`, `characters?: Character[]` and `events?: Event[]`.
+  - `inventory?: Inventory` holds an object. Only `plans`, `story` and `teams` still use `unknown[]`.
+- `GameRegistration` adds `gameId: string` to the top-level fields of `GameConfiguration`. It excludes the document's version and content.
+  - Required strings are `name`, `short`, `subtitle`, `description`, `icon`, `banner` and `color`. Optional timestamp strings are `createdAt` and `updatedAt`.
+  - Other required fields are `genres: string[]`, `revision: number`, `visibility: GameVisibility` and `features: Partial<Record<GameFeature, GameFeatureConfig>>`.
+  - Each configured feature requires `feature: GameFeature` and `visibility: GameVisibility`. Optional fields are `alias?: string` and `maps?: Array<{ title: string, url: string }>`.
+  - Feature keys are achievements, characters, events, farming, inventory, plans, story and teams. Visibility values are editors and public.
   <!-- /notes:AR-T01-001 -->
 
 - [ ] **[AR-T01-002] Document the game configuration ownership boundary**
   - After: AR-T01-001.
   - Priority: p1.
-  - Active queue: 2.
+  - Active queue: 1.
   - Tasks:
     - Map the stored game document to its API responses.
     - Identify the owner of game identity, configuration and derived display values.
@@ -138,7 +151,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-003] Replace unknown game content arrays with domain contracts**
   - After: AR-T01-002.
   - Priority: p1.
-  - Active queue: 3.
+  - Active queue: 2.
   - Tasks:
     - Match each content array to an existing domain type.
     - Replace unknown[] in GameDocument.content.
@@ -152,7 +165,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-004] Separate omitted features from empty enabled features**
   - After: AR-T01-003.
   - Priority: p1.
-  - Active queue: 4.
+  - Active queue: 3.
   - Tasks:
     - Define missing feature keys as disabled.
     - Preserve empty arrays for enabled features.
@@ -165,7 +178,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-005] Normalize game and feature visibility semantics**
   - After: AR-T01-004.
   - Priority: p1.
-  - Active queue: 5.
+  - Active queue: 4.
   - Tasks:
     - Define game visibility and feature visibility separately.
     - Check feature-map keys against embedded feature values.
@@ -178,7 +191,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-006] Specify revision and schema version meanings**
   - After: AR-T01-005.
   - Priority: p1.
-  - Active queue: 6.
+  - Active queue: 5.
   - Tasks:
     - Name configuration, content and schema revisions.
     - Identify which revision protects each write.
@@ -191,7 +204,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-007] Keep game version values as strings**
   - After: AR-T01-006.
   - Priority: p1.
-  - Active queue: 7.
+  - Active queue: 6.
   - Tasks:
     - Keep version identifiers as strings.
     - Test 1.0, 1.10 and named versions.
@@ -204,7 +217,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-008] Design a reversible game-document migration**
   - After: AR-T01-007.
   - Priority: p1.
-  - Active queue: 8.
+  - Active queue: 7.
   - Tasks:
     - Specify old-to-new field mappings.
     - Create dry-run and rollback fixtures.
@@ -218,7 +231,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-009] Align game document runtime validation and serialization**
   - After: AR-T01-008.
   - Priority: p1.
-  - Active queue: 9.
+  - Active queue: 8.
   - Tasks:
     - Align runtime validation with the agreed types.
     - Reject invalid feature keys and visibility values.
@@ -231,7 +244,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T01-010] GATE review every Game Overview contract consumer**
   - After: AR-T01-009.
   - Priority: p1.
-  - Active queue: 10.
+  - Active queue: 9.
   - Tasks:
     - Review every listed Game Overview consumer.
     - Run relevant migration and compatibility tests.
@@ -350,7 +363,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-001] Inventory every shared type and declaration export**
   - After: AR-T01-010.
   - Priority: p1.
-  - Active queue: 11.
+  - Active queue: 10.
   - Tasks:
     - List exported declarations in every type file.
     - Record consumers and supporting validators.
@@ -374,7 +387,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-002] Split shared definitions from personal instances**
   - After: AR-T01-010, AR-T02-001.
   - Priority: p1.
-  - Active queue: 12.
+  - Active queue: 11.
   - Tasks:
     - Separate shared definitions from account instances.
     - Document the owner of every stored field.
@@ -387,7 +400,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-003] Name canonical material and inventory contracts**
   - After: AR-T01-010, AR-T02-002.
   - Priority: p1.
-  - Active queue: 13.
+  - Active queue: 12.
   - Tasks:
     - Define material identities, quantities and categories.
     - Separate catalog definitions from owned counts.
@@ -400,7 +413,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-004] Name weapon and equipment definition and instance contracts**
   - After: AR-T01-010, AR-T02-003.
   - Priority: p1.
-  - Active queue: 14.
+  - Active queue: 13.
   - Tasks:
     - Reuse existing equipment definitions and owned-copy IDs.
     - Separate weapon definitions from equipped instances.
@@ -413,7 +426,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-005] Normalize character definition and collection contracts**
   - After: AR-T01-010, AR-T02-004.
   - Priority: p1.
-  - Active queue: 15.
+  - Active queue: 14.
   - Tasks:
     - Separate shared character definitions from personal builds.
     - Review artwork, skills, ranks and experience costs against the shared character rules.
@@ -428,7 +441,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-006] Normalize event definition and occurrence contracts**
   - After: AR-T01-010, AR-T02-005.
   - Priority: p1.
-  - Active queue: 16.
+  - Active queue: 15.
   - Tasks:
     - Review canonical events.type.ts, enum authority and current consumers.
     - Separate broad type, subtype, recurrence, availability and retention.
@@ -447,7 +460,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-007] Normalize quest group route and completion contracts**
   - After: AR-T01-010, AR-T02-006.
   - Priority: p1.
-  - Active queue: 17.
+  - Active queue: 16.
   - Tasks:
     - Define row, header and route identities.
     - Define requirements and progression roles.
@@ -460,7 +473,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-008] Normalize team plan farming and dashboard contracts**
   - After: AR-T01-010, AR-T02-007.
   - Priority: p1.
-  - Active queue: 18.
+  - Active queue: 17.
   - Tasks:
     - Separate team definitions, plans and farming projections.
     - Identify editable account goals.
@@ -473,7 +486,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-009] Validate account revision and conflict response contracts**
   - After: AR-T01-010, AR-T02-008.
   - Priority: p1.
-  - Active queue: 19.
+  - Active queue: 18.
   - Tasks:
     - Define revision fields on write requests.
     - Define recoverable conflict responses.
@@ -486,7 +499,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T02-010] GATE publish the shared content contract map**
   - After: AR-T01-010, AR-T02-009.
   - Priority: p1.
-  - Active queue: 20.
+  - Active queue: 19.
   - Tasks:
     - Review every shared declaration and listed consumer.
     - Link each boundary type to its runtime validator.
@@ -613,7 +626,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-001] Agree domain folder and naming conventions**
   - After: AR-T02-010.
   - Priority: p1.
-  - Active queue: 21.
+  - Active queue: 20.
   - Tasks:
     - Choose domain folders for declarations and constants.
     - Choose locations for pure helpers and adapters.
@@ -626,7 +639,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-002] Move declarations into owned lib domains incrementally**
   - After: AR-T02-010, AR-T03-001.
   - Priority: p1.
-  - Active queue: 22.
+  - Active queue: 21.
   - Tasks:
     - Move one domain at a time.
     - Update imports and public exports.
@@ -639,7 +652,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-003] Separate compatibility Entry from canonical models**
   - After: AR-T02-010, AR-T03-002.
   - Priority: p1.
-  - Active queue: 23.
+  - Active queue: 22.
   - Tasks:
     - List remaining Entry consumers.
     - Move each consumer through an explicit adapter.
@@ -652,7 +665,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-004] Consolidate duplicate constants and enum terminology**
   - After: AR-T02-010, AR-T03-003.
   - Priority: p1.
-  - Active queue: 24.
+  - Active queue: 23.
   - Tasks:
     - Find repeated feature, event, icon and date definitions.
     - Choose one authority for each concern.
@@ -665,7 +678,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-005] Review type barrels and import cycles**
   - After: AR-T02-010, AR-T03-004.
   - Priority: p1.
-  - Active queue: 25.
+  - Active queue: 24.
   - Tasks:
     - Review barrel exports.
     - Check import cycles.
@@ -678,7 +691,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-006] Make boundary validation authoritative**
   - After: AR-T02-010, AR-T03-005.
   - Priority: p1.
-  - Active queue: 26.
+  - Active queue: 25.
   - Tasks:
     - Identify external JSON, storage and database boundaries.
     - Validate unknown input at each boundary.
@@ -691,7 +704,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-007] Replace unsafe any and misleading unknown casts**
   - After: AR-T02-010, AR-T03-006.
   - Priority: p1.
-  - Active queue: 27.
+  - Active queue: 26.
   - Tasks:
     - Find unsafe any values and unknown-to-domain assertions.
     - Add narrow predicates for external payloads.
@@ -704,7 +717,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-008] Keep per-game rules data-driven**
   - After: AR-T02-010, AR-T03-007.
   - Priority: p1.
-  - Active queue: 28.
+  - Active queue: 27.
   - Tasks:
     - Move per-game limits and progression rules into shared configuration.
     - Remove duplicated UI assumptions.
@@ -717,7 +730,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-009] Update aliases build configs and type-check scopes**
   - After: AR-T02-010, AR-T03-008.
   - Priority: p1.
-  - Active queue: 29.
+  - Active queue: 28.
   - Tasks:
     - Verify @lib and @common resolution in each project.
     - Update lint and test TSConfigs after moves.
@@ -730,7 +743,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-T03-010] GATE close the declaration and constants pass**
   - After: AR-T02-010, AR-T03-009.
   - Priority: p1.
-  - Active queue: 30.
+  - Active queue: 29.
   - Tasks:
     - Review the declaration and constant file lists.
     - Run lint, type checks, tests and builds.
@@ -774,7 +787,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-001] Record the shared ESLint package as the primary rule source**
   - After: AR-T03-010.
   - Priority: p2.
-  - Active queue: 31.
+  - Active queue: 30.
   - Tasks:
     - Use ../eslint-config-personal as the development source.
     - Record its existing exports and installed-version differences.
@@ -787,7 +800,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-002] Make shared-config installation reproducible**
   - After: AR-T03-010, AR-LNT-001.
   - Priority: p2.
-  - Active queue: 32.
+  - Active queue: 31.
   - Tasks:
     - Choose a published version or immutable Git commit.
     - Update package.json and package-lock.json.
@@ -800,7 +813,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-003] Update shared package dependencies and compatibility**
   - After: AR-T03-010, AR-LNT-002.
   - Priority: p2.
-  - Active queue: 33.
+  - Active queue: 32.
   - Tasks:
     - Align supported ESLint, TypeScript, angular-eslint and JSDoc versions.
     - Declare directly imported packages.
@@ -813,7 +826,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-004] Scope Angular rules to the Angular app**
   - After: AR-T03-010, AR-LNT-003.
   - Priority: p2.
-  - Active queue: 34.
+  - Active queue: 33.
   - Tasks:
     - Apply Angular presets only to guides-app TypeScript and templates.
     - Keep inline-template extraction.
@@ -826,7 +839,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-005] Preserve typed linting for every TypeScript project**
   - After: AR-T03-010, AR-LNT-004.
   - Priority: p2.
-  - Active queue: 35.
+  - Active queue: 34.
   - Tasks:
     - Set tsconfigRootDir in the consumer.
     - Test shared lib, common, middleware, parser and UI TSConfigs.
@@ -840,7 +853,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-006] Provide the correct Vitest and Node test adapters**
   - After: AR-T03-010, AR-LNT-005.
   - Priority: p2.
-  - Active queue: 36.
+  - Active queue: 35.
   - Tasks:
     - Add a Vitest export to the shared package.
     - Scope Vitest globals and rules to Vitest files.
@@ -854,7 +867,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-007] Keep local boundary and environment rules explicit**
   - After: AR-T03-010, AR-LNT-006.
   - Priority: p2.
-  - Active queue: 37.
+  - Active queue: 36.
   - Tasks:
     - Retain project-boundaries.mjs after shared presets.
     - Define Node and browser globals by file scope.
@@ -867,7 +880,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-008] Replace copied application rules with narrow overrides**
   - After: AR-T03-010, AR-LNT-007.
   - Priority: p2.
-  - Active queue: 38.
+  - Active queue: 37.
   - Tasks:
     - Import the shared root and Angular exports.
     - Remove duplicate local rule blocks.
@@ -880,7 +893,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-009] Resolve rule failures without hiding correctness problems**
   - After: AR-T03-010, AR-LNT-008.
   - Priority: p2.
-  - Active queue: 39.
+  - Active queue: 38.
   - Tasks:
     - Fix parser and project-association failures first.
     - Apply the agreed shared style rules in isolated changes.
@@ -894,7 +907,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-LNT-010] GATE accept the shared ESLint integration**
   - After: AR-T03-010, AR-LNT-009.
   - Priority: p1.
-  - Active queue: 40.
+  - Active queue: 39.
   - Tasks:
     - Print effective configs for representative files.
     - Run lint, type checks, tests and builds.
@@ -1031,7 +1044,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-001] Record active sync versus legacy parser entry points**
   - After: AR-T03-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 81.
+  - Active queue: 80.
   - Tasks:
     - main.ts delegates to sync/runner.ts.
     - Unused legacy/parsers has been removed.
@@ -1044,7 +1057,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-002] Centralize parser configuration and capability schemas**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-001.
   - Priority: p2.
-  - Active queue: 82.
+  - Active queue: 81.
   - Tasks:
     - Every configuration file maps to a registered game, source list and declared supported capabilities.
     - unknown games fail explicitly.
@@ -1056,7 +1069,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-003] Separate browser acquisition from extraction**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-002.
   - Priority: p2.
-  - Active queue: 83.
+  - Active queue: 82.
   - Tasks:
     - Saved source documents can be parsed without network access and extraction functions return structured outcomes.
   - Individual files: [AR-PAR file list](#files-ar-par).
@@ -1067,7 +1080,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-004] Separate normalization reconciliation and persistence**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-003.
   - Priority: p2.
-  - Active queue: 84.
+  - Active queue: 83.
   - Tasks:
     - Adapters emit canonical candidates.
     - reconciliation produces a reviewable change set before import applies it.
@@ -1079,7 +1092,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-005] Unify version and release-date extraction**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-004.
   - Priority: p2.
-  - Active queue: 85.
+  - Active queue: 84.
   - Tasks:
     - Configured adapters preserve source meaning, region and precision.
     - absence is reported instead of substituting another version kind silently.
@@ -1091,7 +1104,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-006] Make recurring generation deterministic**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-005.
   - Priority: p2.
-  - Active queue: 86.
+  - Active queue: 85.
   - Tasks:
     - A supplied clock/server calendar generates two months reproducibly, with boundary tests and no duplicate occurrences.
     - Verify one Endfield Daily Activities and Weekly Routine per reset.
@@ -1105,7 +1118,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-007] Protect catalog and personal data during imports**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-006.
   - Priority: p1.
-  - Active queue: 87.
+  - Active queue: 86.
   - Tasks:
     - Parser writes cannot modify personal progress, manually owned fields or unrelated shared features.
     - recurring retention is explicitly bounded.
@@ -1117,7 +1130,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-008] Make partial source coverage visible**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-007.
   - Priority: p2.
-  - Active queue: 88.
+  - Active queue: 87.
   - Tasks:
     - Empty, blocked, malformed, unpublished and genuinely no-current-events outcomes have different report states and exit policies.
   - Individual files: [AR-PAR file list](#files-ar-par).
@@ -1128,7 +1141,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-009] Retire legacy parser code only after parity evidence**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-008.
   - Priority: p2.
-  - Active queue: 89.
+  - Active queue: 88.
   - Tasks:
     - Each legacy file has a mapped replacement, fixture parity or explicit retirement reason.
     - remove unused dependencies only after reference checks.
@@ -1140,7 +1153,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-PAR-010] GATE review every parser file and script**
   - After: AR-T03-010, AR-LNT-010, AR-PAR-009.
   - Priority: p1.
-  - Active queue: 90.
+  - Active queue: 89.
   - Tasks:
     - All assigned parser/config/Docker/test files are reviewed.
     - fixtures, type checks, parser browser checks and dry-run preservation tests pass.
@@ -1219,7 +1232,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-001] Map event definitions occurrences and story references**
   - After: AR-PAR-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 111.
+  - Active queue: 110.
   - Tasks:
     - A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1230,7 +1243,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-002] Centralize date precision and server-day semantics**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-001.
   - Priority: p2.
-  - Active queue: 112.
+  - Active queue: 111.
   - Tasks:
     - Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates.
     - Document current 23:59 date-only display behavior.
@@ -1245,7 +1258,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-003] Unify event classification and source normalization**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-002.
   - Priority: p2.
-  - Active queue: 113.
+  - Active queue: 112.
   - Tasks:
     - Choose one canonical enum authority for stable classifications.
     - Map per-game and per-source labels without guessing unknown subtypes.
@@ -1259,7 +1272,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-004] Make balanced scheduling a shared pure service**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-003.
   - Priority: p2.
-  - Active queue: 114.
+  - Active queue: 113.
   - Tasks:
     - Dashboard and calendar use the same persisted assignments, explicit rebalance operation, manual pins and weekday preference semantics.
     - Check seven-day lead times against short windows, daily limits and manual assignments.
@@ -1271,7 +1284,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-005] Stabilize completion updates and conflict recovery**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-004.
   - Priority: p2.
-  - Active queue: 115.
+  - Active queue: 114.
   - Tasks:
     - Checking one item preserves other rows, schedule assignments and component identity.
     - concurrent account writes recover without retry loops.
@@ -1283,7 +1296,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-006] Normalize filter and calendar preference persistence**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-005.
   - Priority: p2.
-  - Active queue: 116.
+  - Active queue: 115.
   - Tasks:
     - Game scope, categories, date range, status, balance settings and schema-versioned localStorage restore consistently.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1294,7 +1307,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-007] Separate event view models from account write models**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-006.
   - Priority: p2.
-  - Active queue: 117.
+  - Active queue: 116.
   - Tasks:
     - Calendar/list/dashboard projections do not accidentally persist computed progress, presentation flags or sorting state.
     - Verify game artwork fallbacks, subtype icons, countdown alignment and display toggles in both themes.
@@ -1306,7 +1319,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-008] Harden event reconciliation migrations**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-007.
   - Priority: p1.
-  - Active queue: 118.
+  - Active queue: 117.
   - Tasks:
     - Completed event migration commands are retired.
     - Preserve backups, canonical IDs and read-only guest-progress aliases.
@@ -1320,7 +1333,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-009] Consolidate event tests and browser scenarios**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-008.
   - Priority: p2.
-  - Active queue: 119.
+  - Active queue: 118.
   - Tasks:
     - Shared fixtures cover active/upcoming/expired, partial objectives, recurring resets, timezone edges and stable navigation.
   - Individual files: [AR-EVT file list](#files-ar-evt).
@@ -1331,7 +1344,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-EVT-010] GATE review every events-management file**
   - After: AR-PAR-010, AR-LNT-010, AR-EVT-009.
   - Priority: p1.
-  - Active queue: 120.
+  - Active queue: 119.
   - Tasks:
     - All assigned shared/backend/frontend event files have owners and evidence.
     - current regression suites and calendar browser checks pass.
@@ -1380,7 +1393,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-001] Consolidate game registry and configuration adapters**
   - After: AR-EVT-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 131.
+  - Active queue: 130.
   - Tasks:
     - Game creation/update/read paths use the canonical contracts while retaining stable gameId and old document compatibility.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1391,7 +1404,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-002] Audit editor-only publication configuration**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-001.
   - Priority: p2.
-  - Active queue: 132.
+  - Active queue: 131.
   - Tasks:
     - Editors control game/feature visibility.
     - shared data remains public as intended and route visibility is not mistaken for data confidentiality.
@@ -1403,7 +1416,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-003] Separate personal library state from shared game state**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-002.
   - Priority: p2.
-  - Active queue: 133.
+  - Active queue: 132.
   - Tasks:
     - Pins, favorites, collections, recently visited and last progression position update only their owning account records.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1414,7 +1427,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-004] Unify feature-aware navigation and route guards**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-003.
   - Priority: p2.
-  - Active queue: 134.
+  - Active queue: 133.
   - Tasks:
     - Enabled visible features consistently determine sidebar links, library shortcuts, dashboard sections and unsupported-route behavior.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1425,7 +1438,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-005] Remove duplicate game metadata projections**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-004.
   - Priority: p2.
-  - Active queue: 135.
+  - Active queue: 134.
   - Tasks:
     - Names, genres, icon, banner and highlight colors resolve from one registry through explicit read models.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1436,7 +1449,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-006] Refactor game editor validation and upload save boundaries**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-005.
   - Priority: p2.
-  - Active queue: 136.
+  - Active queue: 135.
   - Tasks:
     - Create/edit, deferred media, fixed-height tabs and retry/cancel behavior remain consistent and tested.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1447,7 +1460,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-007] Serialize personal library saves across tabs**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-006.
   - Priority: p2.
-  - Active queue: 137.
+  - Active queue: 136.
   - Tasks:
     - Visits and preferences merge by intent and revision.
     - repeated 409 writes and stale full-snapshot overwrites are prevented.
@@ -1459,7 +1472,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-008] Audit game lifecycle reference preservation**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-007.
   - Priority: p2.
-  - Active queue: 138.
+  - Active queue: 137.
   - Tasks:
     - Removing or disabling a game/feature has documented reversible behavior for catalogs, images, favorites and personal progress.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1470,7 +1483,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-009] Align game collection list search and sorting models**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-008.
   - Priority: p2.
-  - Active queue: 139.
+  - Active queue: 138.
   - Tasks:
     - Shared selectors, alpha ordering, accessible keyboard switching and bounded recent lists use one tested navigation contract.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1481,7 +1494,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-GAM-010] GATE review every game-management consumer**
   - After: AR-EVT-010, AR-LNT-010, AR-GAM-009.
   - Priority: p1.
-  - Active queue: 140.
+  - Active queue: 139.
   - Tasks:
     - Assigned game registry, navigation, manager, library and persistence files have passing account-isolation and feature-visibility evidence.
   - Individual files: [AR-GAM file list](#files-ar-gam).
@@ -1532,7 +1545,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-001] Map canonical content and story placement identities**
   - After: AR-GAM-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 141.
+  - Active queue: 140.
   - Tasks:
     - Shared characters/events, quest records and chronological placements have separate stable IDs and explicit links.
     - Validate parentRowId within one group.
@@ -1545,7 +1558,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-002] Consolidate template-to-domain adapters**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-001.
   - Priority: p2.
-  - Active queue: 142.
+  - Active queue: 141.
   - Tasks:
     - Main, character, world, patch, lore, event, endgame and divider templates project shared contracts without duplicating editable records.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1556,7 +1569,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-003] Centralize completion totals and eligibility**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-002.
   - Priority: p2.
-  - Active queue: 143.
+  - Active queue: 142.
   - Tasks:
     - Manual headers, automatic headers, routes, alternatives, optional and untracked rows calculate consistently without double counting.
     - Count child quests once.
@@ -1569,7 +1582,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-004] Make requirements lookup use canonical references**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-003.
   - Priority: p2.
-  - Active queue: 144.
+  - Active queue: 143.
   - Tasks:
     - Main quest/group headers and individual quests are searchable by title.
     - unresolved IDs preserve readable fallback text.
@@ -1583,7 +1596,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-005] Specify branching route rules and reversibility**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-004.
   - Priority: p2.
-  - Active queue: 145.
+  - Active queue: 144.
   - Tasks:
     - Header/route metadata, any/all rules, optional objectives and disabling tracking preserve saved history and traditional defaults.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1594,7 +1607,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-006] Isolate template conversion and preserved-content logic**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-005.
   - Priority: p2.
-  - Active queue: 146.
+  - Active queue: 145.
   - Tasks:
     - Switching and undoing templates preserve incompatible fields deliberately.
     - explicit removals stay removed after repeated save/reload.
@@ -1606,7 +1619,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-007] Unify character and event reference editing**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-006.
   - Priority: p2.
-  - Active queue: 147.
+  - Active queue: 146.
   - Tasks:
     - Editing a referenced shared record updates the canonical definition while placement order and account completion remain independent.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1617,7 +1630,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-008] Remove obsolete sub-quest and split-note behavior safely**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-007.
   - Priority: p2.
-  - Active queue: 148.
+  - Active queue: 147.
   - Tasks:
     - Legacy fields are inventoried and adapted.
     - removal follows fixtures and backups rather than dropping historical data.
@@ -1629,7 +1642,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-009] Validate catalog reference graphs on the server**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-008.
   - Priority: p2.
-  - Active queue: 149.
+  - Active queue: 148.
   - Tasks:
     - Cross-game links, missing targets and invalid requirement cycles are reported without inventing access conditions.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1640,7 +1653,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST1-010] GATE close story contract and progression migration**
   - After: AR-GAM-010, AR-LNT-010, AR-ST1-009.
   - Priority: p1.
-  - Active queue: 150.
+  - Active queue: 149.
   - Tasks:
     - Every assigned shared story/validator/migration file is reviewed and old/new fixture totals, IDs and completion histories agree.
   - Individual files: [AR-ST1 file list](#files-ar-st1).
@@ -1750,7 +1763,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-001] Split the oversized story editor by responsibility**
   - After: AR-ST1-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 151.
+  - Active queue: 150.
   - Tasks:
     - Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary.
     - Test isolated requirement drafts, linked descriptions, keyboard ordering and cancellation.
@@ -1763,7 +1776,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-002] Share content row and header presentation consistently**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-001.
   - Priority: p2.
-  - Active queue: 152.
+  - Active queue: 151.
   - Tasks:
     - Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules.
     - Check the shared quest editor, child quest controls and Checklist Grid menu.
@@ -1776,7 +1789,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-003] Keep shared selector configuration centralized**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-002.
   - Priority: p2.
-  - Active queue: 153.
+  - Active queue: 152.
   - Tasks:
     - Image and dropdown presets replace local variants.
     - pending uploads survive panel switches and failed saves.
@@ -1789,7 +1802,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-004] Make navigation reflect page order and hash links**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-003.
   - Priority: p2.
-  - Active queue: 154.
+  - Active queue: 153.
   - Tasks:
     - Top-level patch/main quests and ordered secondary content support right-click/new-window links and no empty expand controls.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1800,7 +1813,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-005] Stabilize scroll position and active-section detection**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-004.
   - Priority: p2.
-  - Active queue: 155.
+  - Active queue: 154.
   - Tasks:
     - Viewport-based highlighting and drag/drop centering coexist with collapsed navigation and the compact header.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1811,7 +1824,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-006] Preserve DOM identity during completion saves**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-005.
   - Priority: p2.
-  - Active queue: 156.
+  - Active queue: 155.
   - Tasks:
     - Stable keys and targeted state updates prevent unrelated header/row flicker across templates and routes.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1822,7 +1835,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-007] Consolidate story search and completion filters**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-006.
   - Priority: p2.
-  - Active queue: 157.
+  - Active queue: 156.
   - Tasks:
     - Current-game search, incomplete-only rules, suggestions and keyboard handling preserve the same eligibility model.
   - Individual files: [AR-ST2 file list](#files-ar-st2).
@@ -1833,7 +1846,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-008] Audit light dark and responsive template styling**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-007.
   - Priority: p2.
-  - Active queue: 158.
+  - Active queue: 157.
   - Tasks:
     - Header contrast, image credits, text shadows, full-width distinctions and reduced-motion behavior match shared tokens.
     - Review Group Settings switches, expandable requirement rows and nested editors at mobile widths.
@@ -1845,7 +1858,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-009] Replace brittle browser selectors with behavior contracts**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-008.
   - Priority: p2.
-  - Active queue: 159.
+  - Active queue: 158.
   - Tasks:
     - E2E scenarios use accessible names or stable test hooks.
     - visual assertions target meaningful layout behavior.
@@ -1857,7 +1870,7 @@ _Add evidence or decisions here._
 - [ ] **[AR-ST2-010] GATE review every story UI and associated style file**
   - After: AR-ST1-010, AR-LNT-010, AR-ST2-009.
   - Priority: p1.
-  - Active queue: 160.
+  - Active queue: 159.
   - Tasks:
     - All assigned template/component/spec/style files pass legacy-save, keyboard, mobile, cancellation and completion regression scenarios.
   - Individual files: [AR-ST2 file list](#files-ar-st2).

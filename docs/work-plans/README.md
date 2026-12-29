@@ -8,9 +8,9 @@ Planning baseline reset 2026-12-08. All tasks were reopened for fresh review. Pr
 
 
 - Master tasks: **330**.
-- Completed tasks: **0**.
+- Completed tasks: **1**.
 - Active Todoist batch: **250 unfinished tasks**.
-- Repository coverage: **11009 files**, excluding node_modules.
+- Repository coverage: **11030 files**, excluding node_modules.
 - Consolidated reference sources: **36**.
 
 ## Start here
@@ -25,10 +25,10 @@ The current project and branches are the accepted baseline. No branch reconcilia
 
 | Master | Tasks | Active batch |
 | --- | ---: | ---: |
-| [Application Refactoring](01-application-refactoring.md) | 110 | 90 |
+| [Application Refactoring](01-application-refactoring.md) | 110 | 89 |
 | [Data Parsers Refactoring / Expansion](02-data-parser-expansion.md) | 80 | 60 |
 | [Go-Live and Maintenance](03-go-live.md) | 80 | 60 |
-| [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 40 |
+| [AI Implementation of Features](04-ai-feature-implementation.md) | 60 | 41 |
 
 ## Individual files
 
