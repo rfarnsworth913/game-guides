@@ -1,6 +1,12 @@
 import type { StoryContext } from '@lib/types/story-context.type';
+import type { ContentReference } from './content-reference.type';
 import type { StoryTableRow } from '@lib/types/story-template.type';
 import type { WorldQuestGroupType } from '@lib/types/world-quest.type';
+
+export type ChainRequirement = NonNullable<StoryContext['requirements']>[number] & {
+    relationship?: ContentReference['relationship'];
+    amount?: number;
+};
 
 /** An alternative path through existing objectives; never a second completion record. */
 export type StoryRoute = {
@@ -21,7 +27,7 @@ export type StoryGroup = {
     icon?: string;
     description?: string;
     /** Shared access conditions displayed once above the group's objectives. */
-    chainRequirements?: StoryContext['requirements'];
+    chainRequirements?: ChainRequirement[];
 
     /** Optional external destination for the group's title. */
     contentUrl?: string;

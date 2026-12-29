@@ -78,3 +78,18 @@ export function trimStoryContext(context?: StoryContext): void {
         }
     }
 }
+
+export function validChainRequirements(items: unknown): boolean {
+    if (items === globalThis.undefined) {return true;}
+    if (!Array.isArray(items) || items.length > 100) {return false;}
+    const base = [];
+    for (const item of items) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {return false;}
+        const { relationship, amount, ...fields } = item as Record<string, unknown>;
+        if (relationship !== globalThis.undefined && (typeof relationship !== 'string' || !fields['targetId'] ||
+            !['reference', 'prerequisite', 'sharedCompletion', 'quantity'].includes(relationship))) {return false;}
+        if (relationship === 'quantity' ? typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount < 1 : amount !== globalThis.undefined) {return false;}
+        base.push(fields);
+    }
+    return validStoryContext({ requirements: base });
+}

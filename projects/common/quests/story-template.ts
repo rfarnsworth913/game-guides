@@ -1,6 +1,6 @@
 import { EventTaskCategory } from '@lib/enums/event-types.enum';
 import { isValidStoryChecklists, hasUniqueChecklistIds, checklistParentRows } from './story-checklist';
-import { trimStoryContext, validStoryContext } from '@common/quests/story-guide';
+import { trimStoryContext, validChainRequirements, validStoryContext } from '@common/quests/story-guide';
 import type { StoryGroup } from '@lib/types/story-group.type';
 import type { StoryTableRow, PatchOverview } from '@lib/types/story-template.type';
 
@@ -282,7 +282,7 @@ export function validPatchOverview(value: unknown): value is PatchOverview | und
                         (group.headerCompletion === globalThis.undefined || ['manual', 'any-required', 'all-required'].includes(group.headerCompletion)) &&
                         (!group.trackHeaderCompletion || !!group.headerTask) &&
                         (group.headerTask === globalThis.undefined || (validStoryTableRow(group.headerTask) && (!group.headerTask.rowType || group.headerTask.rowType === 'quest') && !group.headerTask.progressionRole && (!group.headerTask.groupId || group.headerTask.groupId === group.id))) &&
-                        validStoryContext({ requirements: group.chainRequirements }) &&
+                        validChainRequirements(group.chainRequirements) &&
                         [group.icon, group.description].every(value => value === globalThis.undefined || (typeof value === 'string' && value.length <= 4000)) &&
                         (group.contentUrl === globalThis.undefined || (typeof group.contentUrl === 'string' && (!group.contentUrl || !!httpUrl(group.contentUrl)))) &&
                         (group.groupType === globalThis.undefined || ['quest', 'content'].includes(group.groupType)) &&

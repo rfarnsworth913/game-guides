@@ -11,6 +11,8 @@ import { storyProgress } from '@common/dashboard/story-progress';
 import { eventProgress, setEventCompletion, sharedEventState } from '@common/events/event-progress';
 import { validateStoryProgress } from './story-progress.service';
 import { convertStoryTemplate } from '@common/quests/template-conversion';
+import { chainRelationships } from '@common/quests/content-relationships';
+import { decodeStory, encodeStory } from './story-document';
 
 const row = (id: string) => ({ id, groupId: 'mission', content: id, contentType: '', patch: '', notes: '' });
 function fixture() {
@@ -18,6 +20,23 @@ function fixture() {
     const entry: Entry = { id: 'entry', kind: 'story', game: 'genshin', category: 'main-story', name: 'Story', storyContent: data, notes: '', rarity: 1, members: [], requirements: [], completed: false, quantity: 0, target: 0, order: 0, day: '', storyRowCompletion: {} };
     return { entry, data, group: data.groups![0] };
 }
+
+await test('chain relationships round trip and validate against the game catalog', () => {
+    const { entry, data, group } = fixture();
+    const item: Entry = { ...entry, id: 'material', kind: 'inventory', quantity: 3, storyContent: globalThis.undefined };
+    group.chainRequirements = [{ type: StoryRequirementType.Prerequisite, text: 'Material', targetId: item.id, relationship: 'quantity', amount: 4 }];
+    assert.ok(validPatchOverview(data));
+    const category = toCatalog({ ...entry, kind: 'story-category', id: 'section', storyContent: globalThis.undefined });
+    const stored = encodeStory([category, toCatalog({ ...entry, storySection: category.id })]);
+    const saved = fromCatalog(decodeStory(stored, entry.game).find(record => record.id === entry.id)!);
+    assert.deepEqual(saved.storyContent?.groups?.[0].chainRequirements, group.chainRequirements);
+    assert.equal(chainRelationships([saved, item], entry.game).available(saved), false);
+    assert.throws(() => chainRelationships([saved], entry.game), /valid linked target/);
+    group.chainRequirements[0].amount = 0;
+    assert.equal(validPatchOverview(data), false);
+    group.chainRequirements = [{ type: StoryRequirementType.Prerequisite, text: 'Self', targetId: entry.id, relationship: 'prerequisite' }];
+    assert.throws(() => chainRelationships([entry], entry.game), /Circular/);
+});
 
 await test('manual group completion is independent of children, counts once, and stays private', () => {
     const { entry, data, group } = fixture();
