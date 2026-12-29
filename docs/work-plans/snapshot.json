@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-28",
   "git": {
-    "sha": "700aa30ef5119e323b311a241e1d839c896a5b3c",
+    "sha": "dcfe4d7182c692912a6cfb4f46f9e83a2a3ccabf",
     "branch": "dev",
     "refs": [
       {
@@ -49,9 +49,9 @@
       },
       {
         "name": "dev",
-        "sha": "700aa30",
+        "sha": "dcfe4d7",
         "upstream": "origin/dev",
-        "tracking": "[ahead 22]"
+        "tracking": "[ahead 23]"
       },
       {
         "name": "main",
@@ -266,9 +266,8 @@
     ]
   },
   "taskCount": 330,
-  "completed": 1,
+  "completed": 2,
   "active": [
-    "AR-T01-002",
     "AR-T01-003",
     "AR-T01-004",
     "AR-T01-005",
@@ -517,14 +516,15 @@
     "DP-EVD-008",
     "DP-EVD-009",
     "DP-EVD-010",
-    "AI-TEAM-001"
+    "AI-TEAM-001",
+    "AI-TEAM-002"
   ],
-  "files": 11030,
+  "files": 11050,
   "kinds": {
     "generated-or-cache": 5305,
     "maintained": 745,
     "environment-contract": 2,
-    "vcs-metadata": 3236,
+    "vcs-metadata": 3256,
     "database-or-backup": 210,
     "unclassified-review": 1,
     "planning-output": 33,

@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-12-28: 11030 file paths; 1 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-12-28: 11050 file paths; 1 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -15,7 +15,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | maintained | 745 |
 | planning-output | 33 |
 | unclassified-review | 1 |
-| vcs-metadata | 3236 |
+| vcs-metadata | 3256 |
 
 | Root | Files |
 | --- | ---: |
@@ -24,7 +24,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 3236 |
+| .git | 3256 |
 | .github | 7 |
 | .gitignore | 1 |
 | .node-version | 1 |

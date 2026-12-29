@@ -2,7 +2,7 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ 700aa30ef5119e323b311a241e1d839c896a5b3c. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ dcfe4d7182c692912a6cfb4f46f9e83a2a3ccabf. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -54,7 +54,7 @@ Public hosting is a later separate decision, not public NAS exposure. There is o
 - [ ] **[GL-BAS-001] Record the accepted current project baseline**
   - After: AR-LNT-010.
   - Priority: p2.
-  - Active queue: 40.
+  - Active queue: 39.
   - Tasks:
     - Use the current checkout, working tree and cached branch refs.
     - Do not require synchronization with an older snapshot.
@@ -67,7 +67,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-002] Back up code configuration data and uploaded media**
   - After: AR-LNT-010, GL-BAS-001.
   - Priority: p2.
-  - Active queue: 41.
+  - Active queue: 40.
   - Tasks:
     - Private checksummed recovery copies include DB, asset bytes/metadata, configuration contract and current release.
     - restoration is rehearsed before cleanup.
@@ -79,7 +79,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-003] Record the accepted branch and deployment state**
   - After: AR-LNT-010, GL-BAS-002.
   - Priority: p1.
-  - Active queue: 42.
+  - Active queue: 41.
   - Tasks:
     - Use the current branch layout as the baseline.
     - Record the existing NAS MongoDB deployment.
@@ -94,7 +94,7 @@ MongoDB is deployed on the NAS. The application, data parsers and deployment aut
 - [ ] **[GL-BAS-004] Document main as the production target**
   - After: AR-LNT-010, GL-BAS-003.
   - Priority: p2.
-  - Active queue: 43.
+  - Active queue: 42.
   - Tasks:
     - Keep the current branches.
     - Point future production releases at main.
@@ -108,7 +108,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-005] Define dev and AI branch integration policy**
   - After: AR-LNT-010, GL-BAS-004.
   - Priority: p2.
-  - Active queue: 44.
+  - Active queue: 43.
   - Tasks:
     - Human feature branches and AI/agent branches merge through reviewed PRs into dev, then one protected dev-to-main promotion path.
   - Individual files: [GL-BAS file list](#files-gl-bas).
@@ -119,7 +119,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-006] Define code and data release boundaries**
   - After: AR-LNT-010, GL-BAS-005.
   - Priority: p2.
-  - Active queue: 45.
+  - Active queue: 44.
   - Tasks:
     - Separate app image, schema migrations, parser releases, shared catalog publication and personal DB recovery with independent rollback conditions.
   - Individual files: [GL-BAS file list](#files-gl-bas).
@@ -130,7 +130,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-007] Set launch scope and readiness criteria**
   - After: AR-LNT-010, GL-BAS-006.
   - Priority: p2.
-  - Active queue: 46.
+  - Active queue: 45.
   - Tasks:
     - Ready games/features, supported devices, reviewer group, data quality thresholds and release-blocking defects are agreed explicitly.
   - Individual files: [GL-BAS file list](#files-gl-bas).
@@ -141,7 +141,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-008] Set maintenance budget and recovery targets**
   - After: AR-LNT-010, GL-BAS-007.
   - Priority: p2.
-  - Active queue: 47.
+  - Active queue: 46.
   - Tasks:
     - Owners choose acceptable spend, RPO/RTO, backup retention, maintenance windows and support capacity before selecting paid providers.
   - Individual files: [GL-BAS file list](#files-gl-bas).
@@ -152,7 +152,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-009] Create release and decision records**
   - After: AR-LNT-010, GL-BAS-008.
   - Priority: p2.
-  - Active queue: 48.
+  - Active queue: 47.
   - Tasks:
     - Current SHA, environment, image digests, DB/schema versions, chosen providers and operational owners have one maintained location.
   - Individual files: [GL-BAS file list](#files-gl-bas).
@@ -163,7 +163,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-BAS-010] GATE approve a recoverable baseline**
   - After: AR-LNT-010, GL-BAS-009.
   - Priority: p1.
-  - Active queue: 49.
+  - Active queue: 48.
   - Tasks:
     - All baseline evidence is recorded and restore results meet agreed targets.
     - no branches or live data are deleted as a planning action.
@@ -192,7 +192,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-001] Define an explicit change-origin declaration**
   - After: GL-BAS-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 50.
+  - Active queue: 49.
   - Tasks:
     - PR templates require human, AI-assisted or agent-generated origin, tools/model where relevant, human reviewer and validation evidence.
   - Individual files: [GL-ID file list](#files-gl-id).
@@ -203,7 +203,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-002] Keep authorship distinct from assistance metadata**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-001.
   - Priority: p2.
-  - Active queue: 51.
+  - Active queue: 50.
   - Tasks:
     - Real authors and co-authors remain accurate.
     - AI assistance is declared in PR/trailer metadata without impersonating users or relying on branch names.
@@ -215,7 +215,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-003] Use dedicated automation service identities**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-002.
   - Priority: p2.
-  - Active queue: 52.
+  - Active queue: 51.
   - Tasks:
     - Bots/GitHub Apps have narrowly scoped credentials and auditable ownership separate from human signing and deployment credentials.
   - Individual files: [GL-ID file list](#files-gl-id).
@@ -226,7 +226,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-004] Label AI work and human maintenance consistently**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-003.
   - Priority: p2.
-  - Active queue: 53.
+  - Active queue: 52.
   - Tasks:
     - Labels and optional trailers can be machine-validated.
     - mixed-origin PRs remain representable and human overrides require a reason.
@@ -238,7 +238,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-005] Make origin metadata survive merges and releases**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-004.
   - Priority: p2.
-  - Active queue: 54.
+  - Active queue: 53.
   - Tasks:
     - Squash/merge policies retain PR origin and reviewer links in release records.
     - branch deletion does not erase provenance.
@@ -250,7 +250,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-006] Enforce review based on risk rather than origin alone**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-005.
   - Priority: p2.
-  - Active queue: 55.
+  - Active queue: 54.
   - Tasks:
     - AI and human changes pass the same checks.
     - schema/auth/deployment changes require an accountable human review regardless of author.
@@ -262,7 +262,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-007] Evaluate CodeRabbit as advisory review with clear ownership**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-006.
   - Priority: p2.
-  - Active queue: 56.
+  - Active queue: 55.
   - Tasks:
     - Confirm integration/privacy/settings and false-positive handling.
     - automated review does not substitute for required human decisions.
@@ -274,7 +274,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-008] Restrict privileged workflow execution paths**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-007.
   - Priority: p2.
-  - Active queue: 57.
+  - Active queue: 56.
   - Tasks:
     - Review pull_request_target, forks, checkout, token permissions and untrusted script execution before enabling unattended automation.
   - Individual files: [GL-ID file list](#files-gl-id).
@@ -285,7 +285,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-009] Test provenance policy and exceptions end to end**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-008.
   - Priority: p2.
-  - Active queue: 58.
+  - Active queue: 57.
   - Tasks:
     - Human, AI-assisted, bot and mixed-author sample PRs record attribution and pass/fail the intended checks without forged identities.
   - Individual files: [GL-ID file list](#files-gl-id).
@@ -296,7 +296,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-ID-010] GATE trace a change from author to deployed artifact**
   - After: GL-BAS-010, AR-LNT-010, GL-ID-009.
   - Priority: p1.
-  - Active queue: 59.
+  - Active queue: 58.
   - Tasks:
     - A selected release maps its commit, PR, AI declaration, human approval, CI run and artifact digest in an auditable record.
   - Individual files: [GL-ID file list](#files-gl-id).
@@ -323,7 +323,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-001] Record existing CI and promotion workflow capabilities**
   - After: GL-ID-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 60.
+  - Active queue: 59.
   - Tasks:
     - Source inspection confirms lint/test/build, workflow validation, dependency review, separate browser integration and opt-in auto-merge.
     - remote enforcement remains unverified.
@@ -335,7 +335,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-002] Reproduce the declared Node npm and lockfile toolchain**
   - After: GL-ID-010, AR-LNT-010, GL-CI-001.
   - Priority: p2.
-  - Active queue: 61.
+  - Active queue: 60.
   - Tasks:
     - Clean checkout and npm ci work on the supported runner/image.
     - dependency changes are deliberate and browser image/package versions match.
@@ -347,7 +347,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-003] Make all required gates execute for the exact candidate SHA**
   - After: GL-ID-010, AR-LNT-010, GL-CI-002.
   - Priority: p1.
-  - Active queue: 62.
+  - Active queue: 61.
   - Tasks:
     - Unit/type/lint/build/security/browser checks cover PR, merge-group and merged-main paths.
     - skipped/cancelled/stale runs cannot count as success.
@@ -359,7 +359,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-004] Include parser fixtures and browser integration in release gating**
   - After: GL-ID-010, AR-LNT-010, GL-CI-003.
   - Priority: p2.
-  - Active queue: 63.
+  - Active queue: 62.
   - Tasks:
     - Real auth validation, disposable MongoDB, isolated progress/backups/uploads and cleanup checks remain required and produce artifacts on failure.
   - Individual files: [GL-CI file list](#files-gl-ci).
@@ -370,7 +370,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-005] Review runner OS action pinning caches and secrets**
   - After: GL-ID-010, AR-LNT-010, GL-CI-004.
   - Priority: p2.
-  - Active queue: 64.
+  - Active queue: 63.
   - Tasks:
     - Supported OS images, pinned action revisions, least privilege, lockfile caches and dependency/security scans have maintained update policies.
   - Individual files: [GL-CI file list](#files-gl-ci).
@@ -381,7 +381,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-006] Verify branch rulesets on the actual repository**
   - After: GL-ID-010, AR-LNT-010, GL-CI-005.
   - Priority: p2.
-  - Active queue: 65.
+  - Active queue: 64.
   - Tasks:
     - Required reviews/check contexts, force-push restrictions and bypass roles are tested against a deliberately failing PR.
   - Individual files: [GL-CI file list](#files-gl-ci).
@@ -392,7 +392,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-007] Implement safe dev-to-main automatic promotion**
   - After: GL-ID-010, AR-LNT-010, GL-CI-006.
   - Priority: p2.
-  - Active queue: 66.
+  - Active queue: 65.
   - Tasks:
     - A protected promotion PR uses match-head SHA and required checks/reviews.
     - no direct push or blanket admin bypass replaces approval gates.
@@ -404,7 +404,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-008] Verify automation trigger and token behavior**
   - After: GL-ID-010, AR-LNT-010, GL-CI-007.
   - Priority: p2.
-  - Active queue: 67.
+  - Active queue: 66.
   - Tasks:
     - Chosen App/token identity actually triggers subsequent checks and deployments.
     - same-repo restrictions and no privileged PR checkout are tested.
@@ -416,7 +416,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-009] Build scan and publish immutable release artifacts**
   - After: GL-ID-010, AR-LNT-010, GL-CI-008.
   - Priority: p2.
-  - Active queue: 68.
+  - Active queue: 67.
   - Tasks:
     - App/parser images, SBOM, checksums and provenance are keyed to verified SHA/digest.
     - failed scans or tests block publication.
@@ -428,7 +428,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CI-010] GATE rehearse success failure hotfix and rollback promotion**
   - After: GL-ID-010, AR-LNT-010, GL-CI-009.
   - Priority: p1.
-  - Active queue: 69.
+  - Active queue: 68.
   - Tasks:
     - Failed dev stays unmerged, passing reviewed dev promotes, a main hotfix returns to dev and the previous tested artifact remains deployable.
   - Individual files: [GL-CI file list](#files-gl-ci).
@@ -459,7 +459,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-001] Define application and data release version policies**
   - After: GL-CI-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 90.
+  - Active queue: 89.
   - Tasks:
     - Choose version rules for web/API/parser artifacts, schema migrations and shared catalog publication.
     - Keep application versions separate from game patch versions.
@@ -472,7 +472,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-002] Establish the canonical changelog and preserve history**
   - After: GL-CI-010, AR-LNT-010, GL-REL-001.
   - Priority: p2.
-  - Active queue: 91.
+  - Active queue: 90.
   - Tasks:
     - Adopt CHANGELOG.md as the canonical file.
     - Migrate CHANGLOG.md without dropping dated entries.
@@ -485,7 +485,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-003] Collect reviewed change notes with each pull request**
   - After: GL-CI-010, AR-LNT-010, GL-REL-002.
   - Priority: p2.
-  - Active queue: 92.
+  - Active queue: 91.
   - Tasks:
     - Select one notes workflow such as changesets, release-please or reviewed PR fragments.
     - Require meaningful user-facing changes, migration impact and issue links without exposing secrets or private data.
@@ -497,7 +497,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-004] Maintain Unreleased entries during development**
   - After: GL-CI-010, AR-LNT-010, GL-REL-003.
   - Priority: p2.
-  - Active queue: 93.
+  - Active queue: 92.
   - Tasks:
     - Add notes before merge, review them for accuracy and deduplicate related changes.
     - Keep internal maintenance separate from user-facing changes.
@@ -510,7 +510,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-005] Create immutable version tags and release manifests**
   - After: GL-CI-010, AR-LNT-010, GL-REL-004.
   - Priority: p2.
-  - Active queue: 94.
+  - Active queue: 93.
   - Tasks:
     - A release links its version and tag to the exact tested SHA, image digests, checksums, schema compatibility, source/data release IDs and CI evidence.
     - Never reuse a published version or mutable artifact identity.
@@ -522,7 +522,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-006] Draft review and publish release notes**
   - After: GL-CI-010, AR-LNT-010, GL-REL-005.
   - Priority: p2.
-  - Active queue: 95.
+  - Active queue: 94.
   - Tasks:
     - Generate a draft from approved notes and changelog entries, obtain human approval, then publish the release.
     - Move Unreleased entries into a dated version section and record migration and rollback requirements.
@@ -534,7 +534,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-007] Track deployment promotion separately from releases**
   - After: GL-CI-010, AR-LNT-010, GL-REL-006.
   - Priority: p2.
-  - Active queue: 96.
+  - Active queue: 95.
   - Tasks:
     - Promote the same verified artifact through approved destinations without rebuilding.
     - Record environment, version, digest, migration result and health verification.
@@ -547,7 +547,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-008] Document hotfix rollback and withdrawn-release handling**
   - After: GL-CI-010, AR-LNT-010, GL-REL-007.
   - Priority: p1.
-  - Active queue: 97.
+  - Active queue: 96.
   - Tasks:
     - Define emergency review, hotfix versioning, merge-back to dev and rollback to a compatible artifact/data state.
     - Record withdrawn releases and corrective notes.
@@ -560,7 +560,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-009] Expose release identity and changelog to reviewers**
   - After: GL-CI-010, AR-LNT-010, GL-REL-008.
   - Priority: p2.
-  - Active queue: 98.
+  - Active queue: 97.
   - Tasks:
     - The app identifies its version/build and links maintained changes.
     - Feedback includes a redacted release identifier.
@@ -573,7 +573,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-REL-010] GATE rehearse the complete release lifecycle**
   - After: GL-CI-010, AR-LNT-010, GL-REL-009.
   - Priority: p1.
-  - Active queue: 99.
+  - Active queue: 98.
   - Tasks:
     - A sample PR supplies notes, passes required checks, produces a reviewed changelog/tag/manifest, deploys one immutable artifact and demonstrates rollback and a subsequent hotfix without rewriting history.
   - Individual files: [GL-REL file list](#files-gl-rel).
@@ -603,7 +603,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-001] Inspect the existing NAS MongoDB deployment**
   - After: GL-REL-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 120.
+  - Active queue: 119.
   - Tasks:
     - Record the running MongoDB container and version.
     - Record DSM, Container Manager, published ports and persistent volumes.
@@ -617,7 +617,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-002] Package a production app and API runtime**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-001.
   - Priority: p2.
-  - Active queue: 121.
+  - Active queue: 120.
   - Tasks:
     - A same-origin Angular/API image has configurable listen host/port, static serving, health/readiness checks and graceful shutdown.
     - developer npm start is not the production command.
@@ -629,7 +629,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-003] Move uploads outside the source checkout**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-002.
   - Priority: p2.
-  - Active queue: 122.
+  - Active queue: 121.
   - Tasks:
     - Durable media storage preserves existing public URLs and metadata with permissions, backup/restore and upgrade-safe mounts.
   - Individual files: [GL-NAS file list](#files-gl-nas).
@@ -640,7 +640,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-004] Define a reproducible private container stack**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-003.
   - Priority: p2.
-  - Active queue: 123.
+  - Active queue: 122.
   - Tasks:
     - Versioned Compose/Container Manager project separates app, DB, parser, secrets, health checks and durable volumes.
     - bridge networking and explicit bindings are documented.
@@ -652,7 +652,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-005] Protect NAS and MongoDB network access**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-004.
   - Priority: p1.
-  - Active queue: 124.
+  - Active queue: 123.
   - Tasks:
     - Keep NAS LAN/VPN-only, DB off public internet, use scoped DB accounts, private HTTPS where configured and tested local Auth0 origins/callback/logout URLs.
   - Individual files: [GL-NAS file list](#files-gl-nas).
@@ -663,7 +663,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-006] Verify existing NAS data and prepare app connectivity**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-005.
   - Priority: p1.
-  - Active queue: 125.
+  - Active queue: 124.
   - Tasks:
     - Back up the existing NAS database and media.
     - Verify record counts, indexes and scoped credentials.
@@ -678,7 +678,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-007] Implement simple pull-based deployment and rollback**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-006.
   - Priority: p1.
-  - Active queue: 126.
+  - Active queue: 125.
   - Tasks:
     - NAS pulls only an approved release digest/manifest with health checks, backup-before-migration and a one-command previous-release rollback.
   - Individual files: [GL-NAS file list](#files-gl-nas).
@@ -689,7 +689,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-008] Rehearse updates without a staging environment**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-007.
   - Priority: p2.
-  - Active queue: 127.
+  - Active queue: 126.
   - Tasks:
     - Disposable CI and temporary restore containers verify migrations.
     - production maintenance windows and restore steps replace an assumed second permanent environment.
@@ -701,7 +701,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-009] Document NAS patching backups and resource limits**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-008.
   - Priority: p1.
-  - Active queue: 128.
+  - Active queue: 127.
   - Tasks:
     - OS/container updates, logs, disk alerts, UPS/restart behavior and off-NAS recovery copies have owners and a tested schedule.
   - Individual files: [GL-NAS file list](#files-gl-nas).
@@ -712,7 +712,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-NAS-010] GATE operate one stable private NAS deployment**
   - After: GL-REL-010, AR-LNT-010, GL-NAS-009.
   - Priority: p1.
-  - Active queue: 129.
+  - Active queue: 128.
   - Tasks:
     - Local/VPN clients can authenticate, edit, upload and restore data.
     - no router forwarding or public NAS endpoint is required.
@@ -737,7 +737,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-001] Validate the parser container on the actual NAS**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010.
   - Priority: p2.
-  - Active queue: 180.
+  - Active queue: 179.
   - Tasks:
     - Match supported browser/runtime versions, non-root browser sandbox settings, resource limits and required fonts/libraries with a real source smoke test.
   - Individual files: [GL-CRON file list](#files-gl-cron).
@@ -748,7 +748,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-002] Validate headed browser requirements honestly**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-001.
   - Priority: p2.
-  - Active queue: 181.
+  - Active queue: 180.
   - Tasks:
     - If headed mode is required, test Xvfb/display setup and unattended behavior.
     - desktop browser success or Cloudflare access is not assumed to transfer to NAS.
@@ -760,7 +760,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-003] Create one Monday scheduler for a two-month horizon**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-002.
   - Priority: p2.
-  - Active queue: 182.
+  - Active queue: 181.
   - Tasks:
     - DSM Task Scheduler or cron runs an explicit timezone, command, environment and working directory.
     - exactly one schedule owns the import.
@@ -772,7 +772,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-004] Prevent overlapping crawler and deployment runs**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-003.
   - Priority: p2.
-  - Active queue: 183.
+  - Active queue: 182.
   - Tasks:
     - A durable lock, bounded runtime, retry/backoff and missed-run behavior prevent duplicate imports and abandoned lock files.
   - Individual files: [GL-CRON file list](#files-gl-cron).
@@ -783,7 +783,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-005] Store secrets reports and browser state safely**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-004.
   - Priority: p2.
-  - Active queue: 184.
+  - Active queue: 183.
   - Tasks:
     - Scoped catalog-only credentials, protected source sessions, bounded snapshots and sanitized logs live outside the image and repository.
   - Individual files: [GL-CRON file list](#files-gl-cron).
@@ -794,7 +794,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-006] Handle partial source failures and protection pages**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-005.
   - Priority: p1.
-  - Active queue: 185.
+  - Active queue: 184.
   - Tasks:
     - Distinct statuses, permitted alternate sources and manual follow-up preserve existing data.
     - do not try to bypass source protection.
@@ -806,7 +806,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-007] Add run health alerts and freshness checks**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-006.
   - Priority: p2.
-  - Active queue: 186.
+  - Active queue: 185.
   - Tasks:
     - Failed/missed/partial runs, unexpectedly empty sources and stale capabilities alert an owner with run IDs and actionable diagnostics.
   - Individual files: [GL-CRON file list](#files-gl-cron).
@@ -817,7 +817,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-008] Test replay retry and idempotence on NAS**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-007.
   - Priority: p2.
-  - Active queue: 187.
+  - Active queue: 186.
   - Tasks:
     - Repeated fixtures, interrupted writes and reruns preserve identities and personal data.
     - valid partial imports follow the agreed policy.
@@ -829,7 +829,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-009] Document scheduler maintenance and source review**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-008.
   - Priority: p2.
-  - Active queue: 188.
+  - Active queue: 187.
   - Tasks:
     - Updating browser versions, expiring sessions, adding sources and disabling a broken capability have a reproducible runbook.
   - Individual files: [GL-CRON file list](#files-gl-cron).
@@ -840,7 +840,7 @@ _Add evidence or decisions here._
 - [ ] **[GL-CRON-010] GATE observe scheduled runs and recovery evidence**
   - After: GL-NAS-010, DP-CON-010, AR-LNT-010, GL-CRON-009.
   - Priority: p1.
-  - Active queue: 189.
+  - Active queue: 188.
   - Tasks:
     - Multiple scheduled/manual rehearsals meet coverage and freshness targets, with verified locks, alert delivery and report retention.
   - Individual files: [GL-CRON file list](#files-gl-cron).
