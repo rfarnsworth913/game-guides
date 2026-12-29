@@ -1,3 +1,5 @@
+import { isBonusDrop } from '../../common/events/bonus-drops.ts';
+
 const skip = {
     endfield: ['Umbral Monument', 'Supply Exploration Day', 'Sanity Supply', 'Etchspace Salvage', 'Contingency Contract',
         'Echoes of War', 'Trial of Swordmancy', "Carly's Fairytale of the Valley", 'Combat Drills: Kay',
@@ -10,7 +12,7 @@ const skip = {
     genshin: ['Lantern Rite', 'Artifact Definition', "Across the Frozen Wilds, Honing One's Edge", 'Unreconciled Stars',
         'Trial of the Usurper', 'Raiment Collection: Valor Unbound', 'Names Forged Beneath Blazing Skies',
         'Stygian Onslaught', 'A Contest of Wits', 'Miliastra Wonderland', 'Serenitea Pot',
-        'Overflowing Favor', "The Forge Realm's Temper: Game of Wits", 'Genius Invokation TCG'],
+        "The Forge Realm's Temper: Game of Wits", 'Genius Invokation TCG'],
 };
 
 export function eligible(game, event, now = new Date()) {
@@ -20,9 +22,8 @@ export function eligible(game, event, now = new Date()) {
     if (['daily','weekly','weekly-linked','biweekly','monthly'].includes(event.schedule.recurrence)) {return false;}
     if (skip[game]?.includes(event.name) || (game === 'genshin' && event.name.startsWith('To Temper Thyself and Journey Far'))) {return false;}
     const type = event.classification.subType ?? '';
-    if (/^(bonus drops?|drop boost|overflowing favor)( event)?$/i.test(type)) {return false;}
-    if (game === 'hsr' && (event.name === 'Planar Fissure' ||
-        (type === 'Combat' && event.schedule.recurrence && event.schedule.recurrence !== 'none'))) {return false;}
+    if (isBonusDrop(game, event.name, type)) {return false;}
+    if (game === 'hsr' && type === 'Combat' && event.schedule.recurrence && event.schedule.recurrence !== 'none') {return false;}
     if (game === 'nte' && event.name.startsWith('NTE V1.6 Fan Creation Event')) {return false;}
     if (game === 'genshin' && ['Strategic Planning: Insightful Inquiry', "The Wind's Refrain, the Flower's Name"].includes(event.name)
         && String(event.schedule.startDate).slice(0,10) > today) {return false;}
@@ -114,11 +115,16 @@ export function specificTasks(game, event, page, add, login) {
         for (const title of ['Pavilion Hop','Wind Step','Bastion Trek','Cloud Stroll']) {add(title,'Limited','Track');}
         return true;
     }
-    if (/^Season of (Wariness|Scattering)$/.test(event.name)) {
+    if (/^Season of (Wariness|Scattering)$/.test(event.name) ||
+        (event.classification?.subType === 'Echoes of War' && page.tables?.some(t=>t.headers[0]==='Cycle Name'))) {
         const cycles = page.tables.find(t=>t.headers[0]==='Cycle Name')?.rows ?? [];
         const blocks = page.text.split('This cycle is available').slice(1);
         cycles.forEach(([title,period], i)=>{
-            const [startDate,endDate] = period.text.match(/\d{4}\/\d\d\/\d\d/g)?.map(s=>s.replaceAll('/','-')) ?? [];
+            // Americas server time is UTC-5. Include the final listed minute.
+            const times = [...period.text.matchAll(/(\d{4}\/\d\d\/\d\d)\s+(\d\d:\d\d)/g)];
+            const [startDate,endDate] = times.length === 2
+                ? times.map(([,date,time], index) => new Date(Date.parse(date.replaceAll('/','-') + 'T' + time + ':00-05:00') + index * 60000).toISOString())
+                : period.text.match(/\d{4}\/\d\d\/\d\d/g)?.map(s=>s.replaceAll('/','-')) ?? [];
             const context = {startDate,endDate};
             const fights = blocks[i]?.split('Normal Mode').slice(0,-1) ?? [];
             if (!fights.length) {add(title.text,'Limited',period.text,null,context);}

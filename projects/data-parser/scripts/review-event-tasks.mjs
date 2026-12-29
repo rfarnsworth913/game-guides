@@ -86,6 +86,12 @@ try {
                     result.source = 'https://wutheringwaves.wiki.gg/wiki/Whispers_Between_Stars/Story';
                 }
                 let article = guide;
+                if (live && game === 'fgo' && event.name === 'Space Phantasmoon (US)' &&
+                    !/^Space Phantasmoon - Walkthrough/i.test(guide?.title ?? '')) {
+                    await browser.read('https://grandorder.gamepress.gg/p/space-phantasmoon-walkthrough', async (page, html) => {
+                        article = walkthrough(html, page.url);
+                    });
+                }
                 if (live && game === 'fgo' && /^https:\/\/grandorder\.gamepress\.gg\/p\/.+walkthrough/.test(event.url)) {
                     await browser.read(event.url, async (page, html) => {
                         article = walkthrough(html, page.url);

@@ -4,6 +4,21 @@ import { eventTasks } from './event-tasks.mjs';
 import { eligible } from './event-task-policy.mjs';
 
 const event = {id: 'example', name: 'Circle Gifts', classification: {}, url: 'https://example.com/events'};
+test('daily bonuses bypass task crawling without excluding unrelated farming activities', () => {
+    const activity = {...event,schedule:{recurrence:'none'},classification:{subType:'Farming'}};
+    for (const [game,name] of [['genshin','Ley Line Overflow'],['hsr','Realm of the Strange'],['wuwa','Chord Cleansing'],['zzz','Data Bounty: Combat Simulation']]) {
+        assert.equal(eligible(game,{...activity,name}),false);
+    }
+    assert.equal(eligible('nte',activity),true);
+    assert.equal(eligible('gf2',{...activity,classification:{subType:'Double Drops Event'}}),false);
+});
+
+test('Echoes of War uses the Americas reset at the end of the last playable minute', () => {
+    const rows = eventTasks('endfield', {...event, name:'Season of Wariness'}, {
+        text:'', tables:[{headers:['Cycle Name'], rows:[[{text:'Cycle II'}, {text:'2026/12/22 04:00 - 2026/12/29 03:59 (Server Time)'}]]}]
+    });
+    assert.deepEqual(rows[0].candidate.context, {startDate:'2026-12-22T09:00:00.000Z', endDate:'2026-12-29T09:00:00.000Z'});
+});
 test('changing unlock dates and walkthrough order preserves the objective ID', () => {
     const task = (day,startDate) => eventTasks('fgo', event, {}, false, {
         title:'Circle Gifts - Walkthrough', rows:[{day, candidate:{
@@ -22,8 +37,8 @@ test('skips recurring combat only in Star Rail and defers upcoming events until 
 });
 test('uses wiki unlocks in walkthrough order without inventing missing raid times', () => {
     const name = 'Space Phantasmoon (US)';
-    const guide = {title:'Space Phantasmoon - Walkthrough',rows:['Ep1-1','Free: Test','Ep2-1'].map(content =>
-        ({day:1, candidate:{content,contentType:'Story',context:{startDate:'wrong'}}}))};
+    const guide = {title:'Space Phantasmoon - Walkthrough',rows:['Ep1-1','Free: Test','Ep2-1'].map((content,i) =>
+        ({day:1, step:i+1, candidate:{content,contentType:'Story',context:{startDate:'wrong'}}})).reverse()};
     const page = {tables:[{heading:'Main Quest Release Dates',rows:[
         [{text:'Episode 0 & Episode 1'},{text:'2026-12-24 20:00 PST'}],
         [{text:'Episode 2'},{text:'2026-12-25 20:00 PST'}]
@@ -31,7 +46,18 @@ test('uses wiki unlocks in walkthrough order without inventing missing raid time
     const rows = eventTasks('fgo',{...event,name},page,false,guide);
     assert.deepEqual(rows.map(r=>r.candidate.context?.startDate),['2026-12-24T20:00:00-08:00',undefined,'2026-12-25T20:00:00-08:00']);
     assert.equal(rows[1].needsTimingReview,true);
+    assert.deepEqual(rows.map(r=>[r.candidate.walkthroughDay,r.candidate.walkthroughStep]),[[1,1],[1,2],[1,3]]);
 });
+test('orders stage clears before overall missions and keeps existing task identities', () => {
+    const stages = {heading:'Stages', headers:['Stage'], rows:['Grand Opening! Projectors!', 'Melee! True Tourney!'].map(text => [{text}])};
+    const missions = {heading:'Missions and Rewards', headers:['Mission'], rows:[[{text:'Complete any 4 stages'}]]};
+    const single = eventTasks('endfield',event,{tables:[stages]});
+    assert.equal(single[0].candidate.contentType,'Limited');
+    const rows = eventTasks('endfield',event,{tables:[missions,stages]});
+    assert.deepEqual(rows.map(row=>row.candidate.contentType),['Stage','Stage','Limited Mission']);
+    assert.deepEqual(rows.slice(0,2).map(row=>row.candidate.id),single.map(row=>row.candidate.id));
+});
+
 test('keeps Brainstorm stages scoped to the matching rotation', () => {
     const page = {sections:[{heading:'Hypothesis 1'},{heading:'Brainstorm',text:'until Jan 11'},
         {heading:'Hypothesis 1',text:'Enemy\nTeam 1, level 75'},{heading:'Rewards'}]};

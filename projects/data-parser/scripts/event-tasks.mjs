@@ -13,6 +13,8 @@ export function eventTasks(game, event, page, shared = false, guide) {
     const matches = text => !!name && (normalized(text).includes(name) ||
         (anchor && normalized(text) === normalized(decodeURIComponent(anchor))));
     const rows = new Map();
+    const stages = [];
+    const missions = [];
     const stageList = game === 'endfield' && event.name.startsWith('Delver of the Cryptic');
     const titleKey = title => normalized(stageList ? clean(title).replace(/\s*\(Stage \d+\)$/i, '') : title);
     const existing = event.content?.rows ?? [];
@@ -34,7 +36,9 @@ export function eventTasks(game, event, page, shared = false, guide) {
             needsTimingReview: !!day && !context?.startDate && type !== 'Login',
             candidate: {id, content, contentType: type, patch: event.version ?? '', notes: '',
                 ...(type === 'Login' && day ? {loginDay:day} : {}),
+                ...(options.step && day ? {walkthroughDay:day, walkthroughStep:options.step} : {}),
                 ...(options.optional ? {optional:true} : {}), ...(context ? {context} : {}), ...(/^https:\/\//i.test(url) ? {contentUrl: url} : {})}});
+        if (type === 'Limited') {options.section?.push(rows.get(identity));}
     };
     if (guide && game === 'fgo' && normalized(guide.title.split(' - Walkthrough')[0]) === name) {
         const releases = new Map();
@@ -45,12 +49,12 @@ export function eventTasks(game, event, page, shared = false, guide) {
             for (const [,episode] of quest.text.matchAll(/Episode (\d+)/g)) {releases.set(episode,start);}
             if (quest.text==='Raid Battle') {releases.set('raid',start);}
         }
-        for (const row of guide.rows) {
+        for (const row of [...guide.rows].sort((a,b)=>a.step-b.step)) {
             const title = row.candidate.content;
             const episode = title.match(/^Ep(\d+)/)?.[1];
             const release = releases.get(episode ?? (title.startsWith('King Santa Raid') ? 'raid' : ''));
             const context = release ? {startDate:release} : event.name === 'Space Phantasmoon (US)' ? undefined : row.candidate.context;
-            add(title, row.candidate.contentType, release ? page.url : row.heading, row.day, context, guide.source);
+            add(title, row.candidate.contentType, release ? page.url : row.heading, row.day, context, guide.source, {step:row.step});
         }
         return [...rows.values()];
     }
@@ -87,6 +91,9 @@ export function eventTasks(game, event, page, shared = false, guide) {
         const target = column >= 0 ? column : /quest|mission|stage|task|objective|challenge/i.test(heading)
             ? headers.findIndex(h => /^(name|title|requirements?|description)$/i.test(h)) : -1;
         const dayIndex = headers.findIndex(h => /^(?:login |unlock )?day$/i.test(h));
+        const sectionName = clean(table.heading);
+        const section = /^(?:event )?stages?(?: list)?$/i.test(sectionName) ? stages :
+            /^(?:(?:limited(?:-time)?|event) )?missions?(?: (?:and|&) rewards)?$/i.test(sectionName) ? missions : undefined;
         for (const row of table.rows) {
             if (!scoped && (index < 0 || normalized(row[index]?.text) !== name)) {continue;}
             const day = Number(clean(row[dayIndex]?.text).match(/^(?:Day\s*)?(\d{1,2})$/i)?.[1]) || undefined;
@@ -99,7 +106,7 @@ export function eventTasks(game, event, page, shared = false, guide) {
             const cell = row[target];
             if (!cell) {continue;}
             const label = heading + ' ' + headers[target];
-            add(cell.text, category(label), label, day, undefined, cell.links?.[0]?.url);
+            add(cell.text, category(label), label, day, undefined, cell.links?.[0]?.url, {section});
         }
     }
     const sections = (page.sections ?? []).filter(section => !shared || matches(section.heading));
@@ -123,6 +130,17 @@ export function eventTasks(game, event, page, shared = false, guide) {
         }
     }
     const result = [...rows.values()];
+    // Only split paired tables. A standalone stage list keeps its normal scheduling policy.
+    if (stages.length && missions.length) {
+        for (const row of stages) {row.candidate.contentType = 'Stage';}
+        for (const row of missions) {row.candidate.contentType = 'Limited Mission';}
+        const paired = [...stages,...missions];
+        const grouped = new Set(paired);
+        let index = 0;
+        for (const [i,row] of result.entries()) {
+            if (grouped.has(row)) {result[i] = paired[index++];}
+        }
+    }
     if (game === 'endfield' && event.name === 'The Rooted Realm') {
         const last = result.findIndex(row=>/discover route 13/i.test(row.candidate.content));
         if (last >= 0) {return result.slice(0,last+1);}

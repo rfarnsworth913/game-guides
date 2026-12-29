@@ -65,6 +65,8 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                     [
                         'checklists',
                         'loginDay',
+                        'walkthroughDay',
+                        'walkthroughStep',
                         'context',
                         'id',
                         'subQuest',
@@ -84,6 +86,9 @@ export function validStoryTableRow(value: unknown): value is StoryTableRow {
                     ].includes(key),
                 ) &&
                 isValidStoryChecklists(row.checklists) &&
+                ((row.walkthroughDay === globalThis.undefined && row.walkthroughStep === globalThis.undefined) ||
+                    (Number.isSafeInteger(row.walkthroughDay) && (row.walkthroughDay ?? 0) > 0 &&
+                    Number.isSafeInteger(row.walkthroughStep) && (row.walkthroughStep ?? 0) > 0)) &&
                 (row.loginDay === globalThis.undefined || (row.contentType === String(EventTaskCategory.Login) &&
                     Number.isSafeInteger(row.loginDay) && row.loginDay >= 1 && row.loginDay <= 366)) &&
                 (!row.checklists?.length || !row.rowType || row.rowType === 'quest') &&

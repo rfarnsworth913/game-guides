@@ -5,6 +5,9 @@ import type { StoryGroup } from '@lib/types/story-group.type';
 export type StoryTableRow = {
     /** One-based login ordinal, independent of the translated objective title. */
     loginDay?: number;
+    /** Source order and chapter, independent of scheduled and unlock dates. */
+    walkthroughDay?: number;
+    walkthroughStep?: number;
     checklists?: StoryChecklist[];
     context?: StoryContext;
     id: string;
