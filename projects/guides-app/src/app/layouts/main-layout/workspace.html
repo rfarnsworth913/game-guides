@@ -132,7 +132,25 @@
                 </div>
             </div>
             }
-            @if (page() === 'content-review') {
+            @if (context() && page() === 'events') {
+                <nav class="feature-views" aria-label="Activity views">
+                    @for (view of activityViews; track view.id) {
+                        <a [routerLink]="sectionLink('events')" queryParamsHandling="merge"
+                           [queryParams]="{activity: view.id === 'all' ? null : view.id}"
+                           [attr.aria-current]="activity() === view.id ? 'page' : null">{{view.title}}</a>
+                    }
+                </nav>
+            }
+            @if (['plans','farming'].includes(page()) && planningLinks().length > 1) {
+                <nav class="feature-views" aria-label="Progression views">
+                    @for (link of planningLinks(); track link.id) {
+                        <a [routerLink]="sectionLink(link.id)" [attr.aria-current]="page() === link.id ? 'page' : null">{{link.title}}</a>
+                    }
+                </nav>
+            }
+            @if (page() === 'search') {
+                @defer (on immediate) { <gg-workspace-search /> } @placeholder { <p role="status">Loading search?</p> }
+            } @else if (page() === 'content-review') {
                 @if(store.canEdit()) { @defer (on immediate) { <gg-content-review /> } @placeholder { <p role="status">Loading review...</p> } }
             } @else if (page() === 'dashboard') {
                 @defer (on immediate) { <gg-dashboard [class.game-overview]="!!context()" [context]="context()" (manageGame)="gameManagement = {action: 'edit', id: $event}" /> } @placeholder { <p role="status">Loading dashboard...</p> }
@@ -147,7 +165,7 @@
             } @else if (page() === 'teams') {
                 @if (context(); as game) { @defer (on immediate) { <gg-teams [game]="game.gameId" /> } @placeholder { <p role="status">Loading...</p> } }
             } @else if (page() === 'events') {
-                @defer (on immediate) { <gg-events [game]="context()?.gameId ?? ''" (edit)="open('events', $event)" (remove)="pendingDelete = $event" /> } @placeholder { <p role="status">Loading events...</p> }
+                @defer (on immediate) { <gg-events [activity]="activity()" [game]="context()?.gameId ?? ''" (edit)="open('events', $event)" (remove)="pendingDelete = $event" /> } @placeholder { <p role="status">Loading events...</p> }
             } @else if (page() === 'achievements') {
                 @if (context(); as game) {
                     @defer (on immediate) { <gg-achievements [game]="game.gameId" /> } @placeholder { <p role="status">Loading...</p> }

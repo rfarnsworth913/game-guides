@@ -1,0 +1,14 @@
+<label>Search games, guides and collections
+    <input #term type="search" [value]="query()" placeholder="Enter a game, quest, character or item"
+        (input)="query.set(term.value); limit.set(40)" />
+</label>
+@if (store.loading()) { <p role="status">Loading workspace…</p> }
+@else if (query().trim()) {
+    <p role="status">{{ results().length }} results</p>
+    @for (result of results().slice(0,limit()); track $index) {
+        <a [routerLink]="result.path">
+            <strong>{{ result.title }}</strong><small>{{ result.context }}</small>
+        </a>
+    }
+    @if (results().length > limit()) { <button type="button" (click)="more()">Show more</button> }
+}

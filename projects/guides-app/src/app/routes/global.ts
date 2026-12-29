@@ -2,6 +2,7 @@ import { UrlMatcher } from "@angular/router";
 
 const globalPages = new Set([
     "dashboard",
+    "search",
     "content-review",
     "games",
     "events",

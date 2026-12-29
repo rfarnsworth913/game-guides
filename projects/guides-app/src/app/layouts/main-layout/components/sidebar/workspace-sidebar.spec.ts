@@ -13,7 +13,7 @@ describe('Scalable game navigation',()=>{
  afterEach(()=>vi.unstubAllGlobals());
  async function setup(active:string|null=null,url='/library') {
     const games=['genshin','hsr','endfield'].map(defaultGameOverview);
-    TestBed.configureTestingModule({providers:[provideRouter([{path:'**',component:Target}]),{provide:AuthStore,useValue:null},{provide:WorkspaceStore,useValue:{games:signal(games),canEdit:signal(false),initialized:signal(true),loading:signal(false)}}]});
+    TestBed.configureTestingModule({providers:[provideRouter([{path:'**',component:Target}]),{provide:AuthStore,useValue:null},{provide:WorkspaceStore,useValue:{games:signal(games),entries:signal([]),canEdit:signal(false),initialized:signal(true),loading:signal(false)}}]});
     const router=TestBed.inject(Router);await router.navigateByUrl(active?`/games/${active}/story`:url);
     const fixture=TestBed.createComponent(WorkspaceSidebar);fixture.componentRef.setInput('catalog',games);fixture.componentRef.setInput('activeGameId',active);fixture.detectChanges();await fixture.whenStable();
     return {fixture,component:fixture.componentInstance,root:fixture.nativeElement as HTMLElement,router,prefs:TestBed.inject(GameNavigationPreferences)};
@@ -51,16 +51,29 @@ describe('Scalable game navigation',()=>{
     const {fixture,component,root}=await setup('genshin');
     const game={...defaultGameOverview('genshin'),features:{story:{feature:GameFeature.Story as const,visibility:GameVisibility.Editors as const},characters:{feature:GameFeature.Characters as const,visibility:GameVisibility.Public as const}}};
     fixture.componentRef.setInput('catalog',[game]);fixture.detectChanges();
-    expect(root.querySelector('a[href="/games/genshin/story"]')).toBeNull();expect(root.querySelector('a[href="/games/genshin/characters"]')).not.toBeNull();expect(component.workspaceLinks()).toHaveLength(1);
-    expect(root.querySelectorAll('.game-nav-divider')).toHaveLength(1);
+    expect(root.querySelector('a[href="/games/genshin/story"]')).toBeNull();expect(root.querySelector('a[href="/games/genshin/characters"]')).not.toBeNull();expect(component.workspaceGroups()).toHaveLength(1);
+    expect(root.querySelectorAll('.feature-heading')).toHaveLength(1);
  });
- it('groups game links in reading, collection and other sections without empty dividers',async()=>{
+ it('links maps once and reserves management for editors',async()=>{
+    const {fixture,component,root}=await setup('genshin');
+    const row={id:'map',content:'Interactive Map',contentUrl:'https://example.org/map',contentType:'Link',patch:'',notes:''};
+    component.navigation.store.entries.set([{id:'story',game:'genshin',kind:'story',storyContent:{rows:[row,row]}} as import('@lib/types/workspace.type').Entry]);
+    fixture.detectChanges();
+    expect(root.querySelectorAll('a[href="https://example.org/map"]')).toHaveLength(1);
+    fixture.componentRef.setInput('canManage',true);
+    fixture.detectChanges();
+    expect(root.querySelector('.configuration-action')).not.toBeNull();
+    expect(root.querySelector('a[href="/content-review"]')).not.toBeNull();
+ });
+ it('shows only populated game groups in registry order',async()=>{
     const {fixture,root}=await setup('genshin');
     const destinations=()=>Array.from(root.querySelectorAll('.game-navigation a')).map(link=>link.getAttribute('href')?.split('/').pop());
-    expect(destinations()).toEqual(['dashboard','events','story','characters','teams','inventory','plans','achievements','farming']);
-    expect(root.querySelectorAll('.game-nav-divider')).toHaveLength(2);
+    expect(destinations()).toEqual(['dashboard','events','story','characters','inventory','teams','plans','farming','achievements']);
+    expect(Array.from(root.querySelectorAll('.feature-heading'), heading=>heading.textContent)).toEqual(['Activities','Guides','Collection','Progression','Completion']);
+    expect(root.querySelector('.configuration-action')).toBeNull();
+    expect(root.querySelector('a[href="/content-review"]')).toBeNull();
     fixture.componentRef.setInput('catalog',[{...defaultGameOverview('genshin'),features:{}}]);fixture.detectChanges();
-    expect(destinations()).toEqual(['dashboard']);expect(root.querySelector('.game-nav-divider')).toBeNull();
+    expect(destinations()).toEqual(['dashboard']);expect(root.querySelector('.feature-heading')).toBeNull();
  });
  it('switches to the current feature when supported, falls back to the previous accessible feature, and retains the route on cancellation',async()=>{
     const {component,router,prefs}=await setup('genshin');

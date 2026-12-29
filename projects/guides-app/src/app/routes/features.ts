@@ -1,17 +1,9 @@
 import { UrlMatcher } from "@angular/router";
 
 
-const featurePages = new Set([
-    "dashboard",
-    "achievements",
-    "characters",
-    "events",
-    "farming",
-    "inventory",
-    "plans",
-    "story",
-    "teams"
-]);
+import { GameFeature } from '@lib/enums/games.enum';
+
+const featurePages = new Set<string>(['dashboard', ...Object.values(GameFeature)]);
 
 
 export const featureWorkspaceMatcher: UrlMatcher = (segments) => {

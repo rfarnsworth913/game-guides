@@ -5,8 +5,8 @@ import { RouterTestingHarness } from "@angular/router/testing";
 
 import { featureWorkspaceMatcher } from "./routes";
 import { routes } from "./app.routes";
-import { ErrorPage } from "./features/global/errors/error-page";
-import { NotFoundPage } from "./features/global/errors/not-found-page";
+import { ErrorPage } from "./features/workspace/errors/error-page";
+import { NotFoundPage } from "./features/workspace/errors/not-found-page";
 import { WorkspaceStore } from './core/state/workspace.store';
 
 

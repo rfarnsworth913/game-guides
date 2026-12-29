@@ -36,6 +36,6 @@ kbd { margin-left: auto; padding: 4px 5px; border-radius: 5px; background: var(-
 .active-game-selector strong { flex: 1; font-size: 12px; }
 .active-game-selector > svg { width: 16px; height: 16px; flex-basis: 16px; }
 .configuration-action { width: 100%; text-align: left; font-size: 12px; }
-.game-nav-divider { margin: 16px 0; border: 0; border-top: 1px solid var(--line); opacity: 1; }
+.feature-heading { margin: 16px 12px 4px; letter-spacing: 1.5px; font-weight: 650; }
 @media (hover: none) { .pin-handle { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }

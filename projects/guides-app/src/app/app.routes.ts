@@ -30,11 +30,11 @@ export const routes: Routes = [
 
     {
         path: "error",
-        loadComponent: async () => import("./features/global/errors/error-page").then(m => m.ErrorPage)
+        loadComponent: async () => import("./features/workspace/errors/error-page").then(m => m.ErrorPage)
     },
 
     {
         path: "**",
-        loadComponent: async () => import("./features/global/errors/not-found-page").then(m => m.NotFoundPage)
+        loadComponent: async () => import("./features/workspace/errors/not-found-page").then(m => m.NotFoundPage)
     },
 ];

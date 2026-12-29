@@ -14,3 +14,22 @@
     .dashboard-page > gg-dashboard:not(.game-overview) {flex:1;min-height:0}
     .dashboard-page > footer {flex-shrink:0;margin:0;padding-top:8px}
 }
+
+.feature-views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+
+    a {
+        padding: 10px 14px;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        border-bottom: 2px solid transparent;
+        overflow-wrap: anywhere;
+
+        &:hover, &:focus-visible { background: var(--line); color: var(--color-text-primary); }
+        &[aria-current] { color: var(--color-primary); border-color: currentColor; }
+    }
+}

@@ -1,45 +1,46 @@
+import { WorkspaceSearch } from '../../features/workspace/search/workspace-search';
 import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { eventCollectionIssues } from '@common/events/event-catalog-validation';
 import { eventScheduleIssues } from '@common/events/event-schedule-validation';
 import { EVENT_SCHEDULES } from '@lib/constants/event-schedules.constants';
 import {eventFromCatalog, validEventDefinition} from '@common/events/event-definition';
-import { ContentReview } from "../../features/global/content-review/content-review";
+import { ContentReview } from "../../features/administration/content-review/content-review";
 import { ImageUploadScope } from '../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../shared/directives/select/select';
 import { CheckboxDirective } from '../../shared/directives/checkbox/checkbox';
-import { DashboardPage } from '../../features/global/dashboard/pages/dashboard/dashboard';
-import { SettingsPage } from '../../features/global/settings/pages/settings/settings';
-import { ProgressionPage } from '../../features/gacha/progression/pages/progression/progression';
-import { AccountMenu, accountInitials } from "../../features/global/accounts/components/account-menu/account-menu";
+import { DashboardPage } from '../../features/workspace/dashboard/pages/dashboard/dashboard';
+import { SettingsPage } from '../../features/workspace/settings/pages/settings/settings';
+import { ProgressionPage } from '../../features/games/progression/planner/pages/progression/progression';
+import { AccountMenu, accountInitials } from "../../features/workspace/accounts/components/account-menu/account-menu";
 import { AuthStore } from "../../core/auth/auth.store";
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ThemeService } from "../../core/theme/theme.service";
 import { GameTheme } from "../../models/types/index";
 import { Entry, GAMES, Kind, validEntries, WorkspaceStore } from "../../core/state/workspace.store";
-import { Achievements } from "../../features/gacha/achievements/pages/achievements/achievements";
-import { Story } from "../../features/gacha/story-guide/pages/story-guide/story";
-import { Characters } from "../../features/gacha/characters/pages/characters/characters";
-import { Events } from "../../features/gacha/events/pages/events/events";
-import { Teams } from "../../features/gacha/teams/pages/teams/teams";
-import { Inventory } from "../../features/gacha/inventory/pages/inventory/inventory";
-import { Farming } from "../../features/gacha/farming/pages/farming/farming";
+import { Achievements } from "../../features/games/completion/achievements/pages/achievements/achievements";
+import { Story } from "../../features/games/guides/story/pages/story-guide/story";
+import { Characters } from "../../features/games/collection/characters/pages/characters/characters";
+import { Events } from "../../features/games/activities/events/pages/events/events";
+import { Teams } from "../../features/games/progression/teams/pages/teams/teams";
+import { Inventory } from "../../features/games/collection/inventory/pages/inventory/inventory";
+import { Farming } from "../../features/games/progression/farming/pages/farming/farming";
 import { ImageSelector } from "../../shared/components/image-selector/image-selector";
 import { EventType, EventRecurrence, EventAvailability } from "@lib/enums/event-types.enum";
 import { guideUrl } from "@common/characters/characters";
-import { eventDate } from "../../features/gacha/events/utils/event-calendar";
+import { eventDate } from "../../features/games/activities/events/utils/event-calendar";
 import { BackToTop } from "../../shared/components/back-to-top/back-to-top";
 import { DialogFocusDirective } from "../../shared/directives/dialog-focus/dialog-focus";
 import { WorkspaceSidebar } from './components/sidebar/workspace-sidebar';
-import { GameManager, type GameManagementRequest } from './components/game-manager/game-manager';
-import { canAccessGame, canAccessFeature, featureAlias } from '@common/workspace/game-overview';
-import { GameLibraryPage } from '../../features/global/game-library/pages/game-library';
+import { GameManager, type GameManagementRequest } from '../../features/administration/game-configuration/game-manager';
+import { canAccessGame, canAccessFeature, featureAlias, GAME_FEATURES } from '@common/workspace/game-overview';
+import { GameLibraryPage } from '../../features/workspace/game-library/pages/game-library';
 
 @Component({providers: [ImageUploadScope],
     selector: 'gg-workspace',
-    imports: [ContentReview, SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
+    imports: [WorkspaceSearch, RouterLink, ContentReview, SelectDirective, CheckboxDirective, DashboardPage, GameLibraryPage, SettingsPage, ProgressionPage, AccountMenu, FormsModule, DialogFocusDirective, Achievements, Story, Characters, Events, Teams, Inventory, Farming, ImageSelector, BackToTop, WorkspaceSidebar, GameManager],
     templateUrl: "./workspace.html",
     styleUrl: "./workspace.scss",
 })
@@ -59,20 +60,25 @@ export class Workspace {
     readonly games = computed(() => this.store.games().slice().sort((a, b) => a.name.localeCompare(b.name)));
     gameManagement: GameManagementRequest | null = null;
     readonly nav = [
+        { id:'search', label:'Search', icon:'search' },
         { id: 'dashboard', label: 'Dashboard', icon: '\u25c8' },
         { id: 'games', label: 'Game Library', icon: '\u25a6' },
-        { id: 'characters', label: 'Characters', icon: '\u2659', divider: false },
-        { id: 'teams', label: 'Teams', icon: '\u2667', divider: false },
-        { id: 'inventory', label: 'Inventory', icon: '\u25a3', divider: false },
-        { id: 'plans', label: 'Planner', icon: '\u2713', divider: false },
-        { id: 'events', label: 'Events', icon: 'calendar', divider: true },
-        { id: 'farming', label: 'Farming', icon: '\u25c7', divider: false },
-        { id: 'story', label: 'Story Guide', icon: '\u2637', divider: true },
-        { id: 'achievements', label: 'Achievements', icon: '\u2606', divider: false },
+        ...GAME_FEATURES.map(feature => ({id:feature.id, label:feature.title, icon:feature.icon})),
     ];
+    readonly activityViews = [
+        {id:'all', title:'All activities'},
+        {id:'recurring', title:'Recurring activities'},
+        {id:'end-game', title:'End-game'},
+    ];
+    readonly activity = computed(() => this.context() ?
+        this.activityViews.find(view => view.id === this.settingsParams()?.get('activity'))?.id ?? 'all' : 'all');
+    readonly planningLinks = computed(() => GAME_FEATURES.filter(feature =>
+        ['plans','farming'].includes(feature.id) && canAccessFeature(this.context(),feature.id,this.store.canEdit()))
+        .map(feature => ({id:feature.id, title:featureAlias(this.context(), feature.id) ?? feature.title})));
+
     readonly page = computed(() => this.params()?.get('page') ?? 'dashboard');
     readonly title = computed(() =>
-        this.page() === 'library' ? 'Game Library' : this.page() === 'events' && !this.context() ? 'Events Calendar' : this.page() === 'dashboard' && this.context()
+        this.page() === 'content-review' ? 'Content Review' : this.page() === 'library' ? 'Game Library' : this.page() === 'events' && !this.context() ? 'Events Calendar' : this.page() === 'dashboard' && this.context()
             ? 'Overview'
             : featureAlias(this.context(), this.page()) ?? this.nav.find((n) => n.id === this.page())?.label ?? 'Settings',
     );
