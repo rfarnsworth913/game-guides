@@ -2,7 +2,7 @@
 
 Refactor the existing application from its game document contracts outward. Preserve identities, stored content and personal progress; change structure through tested adapters and reversible migrations, not a replacement application.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ dcfe4d7182c692912a6cfb4f46f9e83a2a3ccabf. **2/110 complete**; 88 tasks in the current combined active batch.
+Generated 2026-12-29 (America/New_York), checkout dev @ caae5fb96de0793e300f9beb5899170bb8f04317. **2/110 complete**; 88 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -21,7 +21,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
 | 01 - Data Types: Game Overview first | 2/10 | [51 paths](#files-ar-t01) |
-| 02 - Data Types: shared content and account contracts | 0/10 | [97 paths](#files-ar-t02) |
+| 02 - Data Types: shared content and account contracts | 0/10 | [98 paths](#files-ar-t02) |
 | 03 - Data Types: location, constants and runtime boundaries | 0/10 | [105 paths](#files-ar-t03) |
 | 04 - Shared personal ESLint configuration | 0/10 | [22 paths](#files-ar-lnt) |
 | 05 - Data Parsers: refactor the existing pipeline | 0/10 | [116 paths](#files-ar-par) |
@@ -32,7 +32,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 10 - Remaining runtime and UI | 0/10 | [452 paths](#files-ar-oth) |
 | 11 - Remaining files, tooling and operations | 0/10 | [190 paths](#files-ar-ops) |
 
-Repository coverage: **11050 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
+Repository coverage: **10982 files** outside every node_modules directory. [File-by-file owner inventory](file-coverage.csv) includes ignored generated files, assets, data/backups and Git metadata as separate lifecycle categories. This is an ownership census, not a claim that every file has already been code-reviewed. No sensitive file contents are read by the generator.
 
 Rebuild order:
 
@@ -276,7 +276,7 @@ _Add evidence or decisions here._
 ### 02 - Data Types: shared content and account contracts
 
 <a id="files-ar-t02"></a>
-<details><summary>Individual files for AR-T02 (97)</summary>
+<details><summary>Individual files for AR-T02 (98)</summary>
 
 - [docs/work-plans/data-types-tracker.md](../../docs/work-plans/data-types-tracker.md) — Review generated tracker.
 - [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) — Review exported declaration; update affected contracts.
@@ -375,6 +375,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/images/image-category-migration.ts](../../projects/middleware/src/modules/images/image-category-migration.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/modules/progress/character-progress-document.ts](../../projects/middleware/src/modules/progress/character-progress-document.ts) — Review exported declaration; update affected contracts.
 - [projects/middleware/src/modules/progress/progress.repository.ts](../../projects/middleware/src/modules/progress/progress.repository.ts) — Review exported declaration; update affected contracts.
+- [projects/middleware/src/tests/helpers/cookie-auth.ts](../../projects/middleware/src/tests/helpers/cookie-auth.ts) — Review exported declaration; update affected contracts.
 
 </details>
 
@@ -2280,7 +2281,6 @@ _Add evidence or decisions here._
 - [projects/middleware/src/config/cors.ts](../../projects/middleware/src/config/cors.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/config/environment.ts](../../projects/middleware/src/config/environment.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/core/auth/auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) — Review with AR-OTH-010.
-- [projects/middleware/src/core/auth/auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/core/auth/providers/auth0.provider.test.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.test.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/core/auth/providers/auth0.provider.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.ts) — Review with AR-OTH-010.
@@ -2347,6 +2347,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/progress/shared-progress.test.ts](../../projects/middleware/src/modules/progress/shared-progress.test.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/modules/teams/teams.service.ts](../../projects/middleware/src/modules/teams/teams.service.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/modules/teams/teams.test.ts](../../projects/middleware/src/modules/teams/teams.test.ts) — Review with AR-OTH-010.
+- [projects/middleware/src/tests/helpers/cookie-auth.ts](../../projects/middleware/src/tests/helpers/cookie-auth.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/tests/helpers/test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/tests/integration/auth.integration.test.ts](../../projects/middleware/src/tests/integration/auth.integration.test.ts) — Review with AR-OTH-010.
 - [projects/middleware/src/tests/integration/games.integration.test.ts](../../projects/middleware/src/tests/integration/games.integration.test.ts) — Review with AR-OTH-010.
@@ -2509,7 +2510,6 @@ _Add evidence or decisions here._
 - [projects/middleware/src/config/cors.ts](../../projects/middleware/src/config/cors.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/config/environment.ts](../../projects/middleware/src/config/environment.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/auth/auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) — Planned edit / compatibility check.
-- [projects/middleware/src/core/auth/auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/auth/auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/auth/providers/auth0.provider.test.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/core/auth/providers/auth0.provider.ts](../../projects/middleware/src/core/auth/providers/auth0.provider.ts) — Planned edit / compatibility check.
@@ -2601,6 +2601,7 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/progress/shared-progress.test.ts](../../projects/middleware/src/modules/progress/shared-progress.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/teams/teams.service.ts](../../projects/middleware/src/modules/teams/teams.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/teams/teams.test.ts](../../projects/middleware/src/modules/teams/teams.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/tests/helpers/cookie-auth.ts](../../projects/middleware/src/tests/helpers/cookie-auth.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/tests/helpers/test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/tests/integration/auth.integration.test.ts](../../projects/middleware/src/tests/integration/auth.integration.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/tests/integration/games.integration.test.ts](../../projects/middleware/src/tests/integration/games.integration.test.ts) — Planned edit / compatibility check.
@@ -2789,10 +2790,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-28; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-28; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-28; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-28; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-29; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-29; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-29; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-29; recheck before implementation).
 
 <!-- reference-material:start -->
 

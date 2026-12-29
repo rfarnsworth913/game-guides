@@ -65,7 +65,7 @@
       "done": false
     },
     "CHANGELOG.md": {
-      "hash": "687dea4da6f627104ab04f3bb9445d95630b12ac127c2def1b207b5d95d4811f",
+      "hash": "e5fbb9a20793d67ed9d34824a765d5a4314a44295e5664cbe32d662953dbdd78",
       "done": false
     },
     "docs/dependency-upgrade-2026-12-10.md": {
@@ -105,7 +105,7 @@
       "done": false
     },
     "projects/common/characters/character-catalog.ts": {
-      "hash": "d80ee47b02bd5b30f0332299a2b58c66c47d3499b83571d36dda066cb745e996",
+      "hash": "d1171b62deea93df32c7ad005417baf0af9be8de32245aaa15edc3878aa6030b",
       "done": false
     },
     "projects/common/characters/character-details.ts": {
@@ -133,7 +133,7 @@
       "done": false
     },
     "projects/common/characters/character-story.ts": {
-      "hash": "818c1fbb59664d487d1be7a0840b1ad1b836e8fc00c10ed381feeca9d55fbf76",
+      "hash": "7c1425fef26da6e4cb21ac8c9479183069d8c8499eded628a085b7c82a70019b",
       "done": false
     },
     "projects/common/characters/character-values.ts": {
@@ -249,7 +249,7 @@
       "done": false
     },
     "projects/common/inventory/inventory-config.ts": {
-      "hash": "8d01b827beb30a95de0ffed95c48852b4e55d841fca95ed2ef991ac43df7ba5b",
+      "hash": "6762e716da05423086e84364a19816febb659cd3e044457603b40422bb7a66a2",
       "done": false
     },
     "projects/common/inventory/inventory-crafting.ts": {
@@ -1909,7 +1909,7 @@
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss": {
-      "hash": "f823574adf40ee73fc4f37c32c45046a1b0869fa7f005e2970a961a339c0a1c8",
+      "hash": "6cd28d90fe7e26d7d0d94d28384767294405508c528163b7a0d2fa239287b3f9",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts": {
@@ -2109,7 +2109,7 @@
       "done": false
     },
     "projects/guides-app/src/styles/_workspace.scss": {
-      "hash": "b7dfd8ad68e89783e5ddbef5e93488007271fd2a92aa3691ae75d6b166161159",
+      "hash": "67d0bc9cffc6944341c8c17fb059b2d7b73e8c048892fd0240ee37509bf244ab",
       "done": false
     },
     "projects/guides-app/src/styles/components/_checkbox.scss": {
@@ -2425,7 +2425,7 @@
       "done": true
     },
     "projects/lib/types/workspace.type.ts": {
-      "hash": "b7e04b74c8fb1c09e85f320b86768f92e22634e9328124e6dbe2210c12e2d57a",
+      "hash": "bd09277bd66c725bf5decc6decdac52ba815d0f562fe52ac40634640f58246a5",
       "done": false
     },
     "projects/lib/types/world-quest.type.ts": {
@@ -2437,7 +2437,7 @@
       "done": false
     },
     "projects/middleware/e2e/stack-smoke.ts": {
-      "hash": "5e360ed3f729d747298e735b32138f65daa8b8078483b501da76719a6fbcc28d",
+      "hash": "f6475e6bdb928b69f5121284c7b4838a14fdfd401f3e5a93e70c24d11f98b281",
       "done": false
     },
     "projects/middleware/e2e/tsconfig.json": {
@@ -2524,12 +2524,8 @@
       "hash": "0d9198c0cbef6a47060a025213786a803380da55d5e31ea13d14ecbab0140df1",
       "done": false
     },
-    "projects/middleware/src/core/auth/auth.service.ts": {
-      "hash": "fff8edf70f802302f542f918298f4da75e9b0cdcd95bf9ed3f11dfdfe71e0ce9",
-      "done": false
-    },
     "projects/middleware/src/core/auth/auth.types.ts": {
-      "hash": "a054d4a95e2357771f2fe7191dffc9525fbae2ce13f241259d52852da108dd05",
+      "hash": "70f55a969d9c49d69781241d64bf475dc6ef9899a07cbbecea09f72db10e8e8c",
       "done": false
     },
     "projects/middleware/src/core/auth/providers/auth0.provider.test.ts": {
@@ -2892,12 +2888,16 @@
       "hash": "49047dd727894aba2f8d5bcda91eee909055633483d2e9260c7605a8d2578b4c",
       "done": false
     },
+    "projects/middleware/src/tests/helpers/cookie-auth.ts": {
+      "hash": "2eceb600c31e604e0200f0363167f155e5669c4d1caa927c4f5307e04c7a5be2",
+      "done": false
+    },
     "projects/middleware/src/tests/helpers/test-support.ts": {
       "hash": "4c16cff3c5b18cb4b99d7f7480d30ed017ab4d724c2963dad1a35769f930d4ee",
       "done": false
     },
     "projects/middleware/src/tests/integration/auth.integration.test.ts": {
-      "hash": "9f35d59ae8335222f052ce4ab3e38d937c6f020bbbfbb6398b0ba6d26592e1d4",
+      "hash": "a1fbc6981b3f2bbe5b10fb08177bb23ffb887c033c79041a2f310e75d4ed96cd",
       "done": false
     },
     "projects/middleware/src/tests/integration/games.integration.test.ts": {
@@ -2987,7 +2987,7 @@
   },
   "lifecycle": {
     "generated-or-cache": {
-      "signature": "c4296808603ea1d9710e425017c7c91fa4308ac1d190379a794c37475ef742e7",
+      "signature": "0ef552ed05f6e9717e693e39f64a1430bd8893725028ab5a1640012d4f35d8b2",
       "done": false
     },
     "environment-contract": {
@@ -2995,7 +2995,7 @@
       "done": false
     },
     "vcs-metadata": {
-      "signature": "14796e7b7da394041161d6d0bdc9f9030633b29d56132068d529b4a49415cb57",
+      "signature": "7ca7b2e2f94d7d854a5fd73254f433821566f56333ea99737930edd0bbc17b8b",
       "done": false
     },
     "database-or-backup": {
@@ -4851,6 +4851,17 @@
       "date": "2026-12-28",
       "action": "Added",
       "path": "projects/middleware/src/modules/progress/shared-progress.test.ts"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "Added",
+      "path": "projects/middleware/src/tests/helpers/cookie-auth.ts"
+    },
+    {
+      "date": "2026-12-29",
+      "action": "Removed",
+      "path": "projects/middleware/src/core/auth/auth.service.ts",
+      "reviewed": false
     }
   ]
 }

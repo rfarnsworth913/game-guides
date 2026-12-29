@@ -1,6 +1,6 @@
 # Repository file coverage
 
-Generated 2026-12-28: 11050 file paths; 1 explicitly assigned fallback-review files; zero unassigned paths.
+Generated 2026-12-29: 10982 file paths; 1 explicitly assigned fallback-review files; zero unassigned paths.
 
 The scanner includes hidden and ignored directories and excludes every directory named node_modules. Git object paths, .env, database files and backup paths are counted without reading their contents. Symlinks are recorded but not followed outside the project. Access failures abort generation instead of claiming full coverage.
 
@@ -11,20 +11,20 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | asset-or-sidecar | 1498 |
 | database-or-backup | 210 |
 | environment-contract | 2 |
-| generated-or-cache | 5305 |
+| generated-or-cache | 5182 |
 | maintained | 745 |
 | planning-output | 33 |
 | unclassified-review | 1 |
-| vcs-metadata | 3256 |
+| vcs-metadata | 3311 |
 
 | Root | Files |
 | --- | ---: |
-| .angular | 1145 |
+| .angular | 1232 |
 | .dockerignore | 1 |
 | .editorconfig | 1 |
 | .env | 1 |
 | .env.example | 1 |
-| .git | 3256 |
+| .git | 3311 |
 | .github | 7 |
 | .gitignore | 1 |
 | .node-version | 1 |
@@ -45,7 +45,7 @@ Generated build/cache data, backups, media and VCS internals receive lifecycle-r
 | projects/guides-app | 1849 |
 | projects/lib | 66 |
 | projects/middleware | 121 |
-| tmp | 3066 |
+| tmp | 2856 |
 | tooling | 15 |
 | tsconfig.json | 1 |
 

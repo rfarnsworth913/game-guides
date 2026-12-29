@@ -1,6 +1,8 @@
 {
-  "reviewedAt": "2026-12-28",
+  "reviewedAt": "2026-12-29",
   "completed": [
+    "Adjusted sidebar spacing and wrapping for long game names. Updated browser coverage (92f8e0b).",
+    "Removed the legacy catalog alias from character and inventory helpers. Moved the cookie authentication provider and its session types into middleware test helpers (caae5fb).",
     "Phase 4 — Resolve game-scoped links and validate prerequisites, shared owners and inventory quantities (e0560cb).",
     "Phase 4 — Edit quest-chain relationships and route shared completion to the owner for guests and signed-in players (3c8c153).",
     "Phase 4 — Added the [read-only content reference audit](content-reference-audit.md) (8aae9a5). Keep historical progress and use the existing default for implicit prerequisites. No production rewrite is needed.",
@@ -29,6 +31,7 @@
     "Checklist Grid sub-template delivered for story rows and tracked headers/routes. It supports independent private progress, optional parent totals, responsive columns, bulk entry creation, duplication, ordering, references and missable indicators. Existing content needs no migration."
   ],
   "verification": [
+    "December 29 cleanup — npm test passed 21 tooling, 256 middleware, 671 UI and 326 parser tests.",
     "Phase 4 — All 1,274 tests passed across tooling, middleware, UI and parsers. Full lint passed with zero errors and 57,210 warnings.",
     "Phase 4 — Headed browser tests passed for guest import, two-tab synchronization, shared completion, undo, reload and recurring events.",
     "Phase 4 — npm run middleware:reference-audit resolved all 41 targets across 18 games. One simulated conversion preserved completion totals. A second pass made no changes.",

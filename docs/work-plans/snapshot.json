@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "git": {
-    "sha": "dcfe4d7182c692912a6cfb4f46f9e83a2a3ccabf",
+    "sha": "caae5fb96de0793e300f9beb5899170bb8f04317",
     "branch": "dev",
     "refs": [
       {
@@ -49,9 +49,9 @@
       },
       {
         "name": "dev",
-        "sha": "dcfe4d7",
+        "sha": "caae5fb",
         "upstream": "origin/dev",
-        "tracking": "[ahead 23]"
+        "tracking": "[ahead 26]"
       },
       {
         "name": "main",
@@ -519,12 +519,12 @@
     "AI-TEAM-001",
     "AI-TEAM-002"
   ],
-  "files": 11050,
+  "files": 10982,
   "kinds": {
-    "generated-or-cache": 5305,
+    "generated-or-cache": 5182,
     "maintained": 745,
     "environment-contract": 2,
-    "vcs-metadata": 3256,
+    "vcs-metadata": 3311,
     "database-or-backup": 210,
     "unclassified-review": 1,
     "planning-output": 33,
@@ -658,8 +658,8 @@
     },
     {
       "path": "projects/common/characters/character-catalog.ts",
-      "bytes": 2637,
-      "mtime": 1797883923758.8003
+      "bytes": 2806,
+      "mtime": 1798520748712.5576
     },
     {
       "path": "projects/common/characters/character-details.ts",
@@ -693,8 +693,8 @@
     },
     {
       "path": "projects/common/characters/character-story.ts",
-      "bytes": 6599,
-      "mtime": 1797883923763.1338
+      "bytes": 6823,
+      "mtime": 1798520748711.9731
     },
     {
       "path": "projects/common/characters/character-values.ts",
@@ -838,8 +838,8 @@
     },
     {
       "path": "projects/common/inventory/inventory-config.ts",
-      "bytes": 8158,
-      "mtime": 1798156116526.1562
+      "bytes": 8200,
+      "mtime": 1798520748713.1184
     },
     {
       "path": "projects/common/inventory/inventory-crafting.ts",
@@ -2913,8 +2913,8 @@
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss",
-      "bytes": 4555,
-      "mtime": 1798515594955.3506
+      "bytes": 4709,
+      "mtime": 1798520020882.904
     },
     {
       "path": "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts",
@@ -3163,8 +3163,8 @@
     },
     {
       "path": "projects/guides-app/src/styles/_workspace.scss",
-      "bytes": 29296,
-      "mtime": 1797883924440.8425
+      "bytes": 29303,
+      "mtime": 1798520020354.1216
     },
     {
       "path": "projects/guides-app/src/styles/components/_checkbox.scss",
@@ -3558,8 +3558,8 @@
     },
     {
       "path": "projects/lib/types/workspace.type.ts",
-      "bytes": 7240,
-      "mtime": 1798473558993.1318
+      "bytes": 7067,
+      "mtime": 1798520748711.9731
     },
     {
       "path": "projects/lib/types/world-quest.type.ts",
@@ -3573,8 +3573,8 @@
     },
     {
       "path": "projects/middleware/e2e/stack-smoke.ts",
-      "bytes": 162855,
-      "mtime": 1798518626188.59
+      "bytes": 164542,
+      "mtime": 1798520052359.4436
     },
     {
       "path": "projects/middleware/e2e/tsconfig.json",
@@ -3682,14 +3682,9 @@
       "mtime": 1795760945669.133
     },
     {
-      "path": "projects/middleware/src/core/auth/auth.service.ts",
-      "bytes": 10456,
-      "mtime": 1795761119448.4456
-    },
-    {
       "path": "projects/middleware/src/core/auth/auth.types.ts",
-      "bytes": 1024,
-      "mtime": 1795760945669.133
+      "bytes": 540,
+      "mtime": 1798520748713.6243
     },
     {
       "path": "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
@@ -4142,14 +4137,19 @@
       "mtime": 1797883924485.046
     },
     {
+      "path": "projects/middleware/src/tests/helpers/cookie-auth.ts",
+      "bytes": 10798,
+      "mtime": 1798520748714.129
+    },
+    {
       "path": "projects/middleware/src/tests/helpers/test-support.ts",
       "bytes": 463,
       "mtime": 1795760945681.1052
     },
     {
       "path": "projects/middleware/src/tests/integration/auth.integration.test.ts",
-      "bytes": 21085,
-      "mtime": 1796591426173.8706
+      "bytes": 21050,
+      "mtime": 1798520841746.7197
     },
     {
       "path": "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -4203,8 +4203,8 @@
     },
     {
       "path": "tooling/planning/current-state.json",
-      "bytes": 12211,
-      "mtime": 1798519532784.6672
+      "bytes": 12598,
+      "mtime": 1798520876478.1704
     },
     {
       "path": "tooling/planning/data-types.mjs",

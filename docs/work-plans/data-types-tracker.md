@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
+Generated 2026-12-29 (America/New_York). **119 files; 274 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -14,6 +14,7 @@ Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
 | File | Declarations |
 | --- | ---: |
 | [projects/common/characters/character-progression.ts](#types-projects-common-characters-character-progression-ts) | 1 |
+| [projects/common/characters/character-story.ts](#types-projects-common-characters-character-story-ts) | 1 |
 | [projects/common/dashboard/story-dashboard.ts](#types-projects-common-dashboard-story-dashboard-ts) | 1 |
 | [projects/common/events/event-classification.ts](#types-projects-common-events-event-classification-ts) | 1 |
 | [projects/common/images/image-categories.ts](#types-projects-common-images-image-categories-ts) | 1 |
@@ -110,13 +111,13 @@ Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
 | [projects/lib/types/story-template.type.ts](#types-projects-lib-types-story-template-type-ts) | 2 |
 | [projects/lib/types/team.type.ts](#types-projects-lib-types-team-type-ts) | 1 |
 | [projects/lib/types/version.type.ts](#types-projects-lib-types-version-type-ts) | 1 |
-| [projects/lib/types/workspace.type.ts](#types-projects-lib-types-workspace-type-ts) | 19 |
+| [projects/lib/types/workspace.type.ts](#types-projects-lib-types-workspace-type-ts) | 18 |
 | [projects/lib/types/world-quest.type.ts](#types-projects-lib-types-world-quest-type-ts) | 3 |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](#types-projects-middleware-scripts-migrations-character-story-migration-ts) | 3 |
 | [projects/middleware/scripts/migrations/entity-ids.ts](#types-projects-middleware-scripts-migrations-entity-ids-ts) | 3 |
 | [projects/middleware/scripts/migrations/main-quest-migration.ts](#types-projects-middleware-scripts-migrations-main-quest-migration-ts) | 3 |
 | [projects/middleware/src/app/app.types.ts](#types-projects-middleware-src-app-app-types-ts) | 3 |
-| [projects/middleware/src/core/auth/auth.types.ts](#types-projects-middleware-src-core-auth-auth-types-ts) | 6 |
+| [projects/middleware/src/core/auth/auth.types.ts](#types-projects-middleware-src-core-auth-auth-types-ts) | 3 |
 | [projects/middleware/src/modules/content-review/achievement-category-review.ts](#types-projects-middleware-src-modules-content-review-achievement-category-review-ts) | 1 |
 | [projects/middleware/src/modules/content-review/content-review.repository.ts](#types-projects-middleware-src-modules-content-review-content-review-repository-ts) | 3 |
 | [projects/middleware/src/modules/content-review/event-classification-review.ts](#types-projects-middleware-src-modules-content-review-event-classification-review-ts) | 1 |
@@ -130,6 +131,7 @@ Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
 | [projects/middleware/src/modules/images/images.repository.ts](#types-projects-middleware-src-modules-images-images-repository-ts) | 1 |
 | [projects/middleware/src/modules/progress/character-progress-document.ts](#types-projects-middleware-src-modules-progress-character-progress-document-ts) | 2 |
 | [projects/middleware/src/modules/progress/progress.repository.ts](#types-projects-middleware-src-modules-progress-progress-repository-ts) | 1 |
+| [projects/middleware/src/tests/helpers/cookie-auth.ts](#types-projects-middleware-src-tests-helpers-cookie-auth-ts) | 3 |
 
 <!-- type-file:projects/common/characters/character-progression.ts -->
 <a id="types-projects-common-characters-character-progression-ts"></a>
@@ -140,6 +142,16 @@ Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | EquipmentProgressIssue | type | exported | 2 | [17](../../projects/common/characters/character-progression.ts#L17) |
+
+<!-- type-file:projects/common/characters/character-story.ts -->
+<a id="types-projects-common-characters-character-story-ts"></a>
+## [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | CharacterStorySource | type | local / ambient | 3 | [7](../../projects/common/characters/character-story.ts#L7) |
 
 <!-- type-file:projects/common/dashboard/story-dashboard.ts -->
 <a id="types-projects-common-dashboard-story-dashboard-ts"></a>
@@ -1267,19 +1279,18 @@ Re-exports:
 | ☐ | WorkspaceCharacterRules | type | exported | 79 | [44](../../projects/lib/types/workspace.type.ts#L44) |
 | ☐ | WorkspaceCharacterCollection | type | exported | 17 | [61](../../projects/lib/types/workspace.type.ts#L61) |
 | ☐ | Kind | type | exported | 7 | [63](../../projects/lib/types/workspace.type.ts#L63) |
-| ☐ | Entry | type | exported | 450 | [74](../../projects/lib/types/workspace.type.ts#L74) |
-| ☐ | PlayerState | type | exported | 85 | [123](../../projects/lib/types/workspace.type.ts#L123) |
-| ☐ | LegacyCatalogEntry | type | exported | 6 | [136](../../projects/lib/types/workspace.type.ts#L136) |
-| ☐ | DomainField | type | local / ambient | 3 | [139](../../projects/lib/types/workspace.type.ts#L139) |
-| ☐ | CatalogFields | type | local / ambient | 5 | [141](../../projects/lib/types/workspace.type.ts#L141) |
-| ☐ | DomainFields | type | local / ambient | 5 | [142](../../projects/lib/types/workspace.type.ts#L142) |
-| ☐ | CharacterCatalogEntry | type | exported | 8 | [143](../../projects/lib/types/workspace.type.ts#L143) |
-| ☐ | EventCatalogEntry | type | exported | 3 | [144](../../projects/lib/types/workspace.type.ts#L144) |
-| ☐ | StoryCatalogEntry | type | exported | 1 | [145](../../projects/lib/types/workspace.type.ts#L145) |
-| ☐ | InventoryCatalogEntry | type | exported | 4 | [146](../../projects/lib/types/workspace.type.ts#L146) |
-| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [147](../../projects/lib/types/workspace.type.ts#L147) |
-| ☐ | CatalogEntry | type | exported | 87 | [148](../../projects/lib/types/workspace.type.ts#L148) |
-| ☐ | GameSnapshot | type | exported | 23 | [149](../../projects/lib/types/workspace.type.ts#L149) |
+| ☐ | Entry | type | exported | 449 | [74](../../projects/lib/types/workspace.type.ts#L74) |
+| ☐ | PlayerState | type | exported | 84 | [123](../../projects/lib/types/workspace.type.ts#L123) |
+| ☐ | DomainField | type | local / ambient | 3 | [136](../../projects/lib/types/workspace.type.ts#L136) |
+| ☐ | CatalogFields | type | local / ambient | 5 | [138](../../projects/lib/types/workspace.type.ts#L138) |
+| ☐ | DomainFields | type | local / ambient | 5 | [139](../../projects/lib/types/workspace.type.ts#L139) |
+| ☐ | CharacterCatalogEntry | type | exported | 8 | [140](../../projects/lib/types/workspace.type.ts#L140) |
+| ☐ | EventCatalogEntry | type | exported | 3 | [141](../../projects/lib/types/workspace.type.ts#L141) |
+| ☐ | StoryCatalogEntry | type | exported | 1 | [142](../../projects/lib/types/workspace.type.ts#L142) |
+| ☐ | InventoryCatalogEntry | type | exported | 4 | [143](../../projects/lib/types/workspace.type.ts#L143) |
+| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [144](../../projects/lib/types/workspace.type.ts#L144) |
+| ☐ | CatalogEntry | type | exported | 92 | [145](../../projects/lib/types/workspace.type.ts#L145) |
+| ☐ | GameSnapshot | type | exported | 23 | [146](../../projects/lib/types/workspace.type.ts#L146) |
 
 <!-- type-file:projects/lib/types/world-quest.type.ts -->
 <a id="types-projects-lib-types-world-quest-type-ts"></a>
@@ -1349,12 +1360,9 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | AuthConfig | type | exported | 1 | [3](../../projects/middleware/src/core/auth/auth.types.ts#L3) |
-| ☐ | Identity | type | exported | 9 | [10](../../projects/middleware/src/core/auth/auth.types.ts#L10) |
-| ☐ | SessionDocument | type | exported | 2 | [11](../../projects/middleware/src/core/auth/auth.types.ts#L11) |
-| ☐ | LoginDocument | type | exported | 2 | [20](../../projects/middleware/src/core/auth/auth.types.ts#L20) |
-| ☐ | Security | type | exported | 8 | [28](../../projects/middleware/src/core/auth/auth.types.ts#L28) |
-| ☐ | Auth0Config | type | exported | 2 | [33](../../projects/middleware/src/core/auth/auth.types.ts#L33) |
+| ☐ | Identity | type | exported | 9 | [3](../../projects/middleware/src/core/auth/auth.types.ts#L3) |
+| ☐ | Security | type | exported | 8 | [4](../../projects/middleware/src/core/auth/auth.types.ts#L4) |
+| ☐ | Auth0Config | type | exported | 2 | [9](../../projects/middleware/src/core/auth/auth.types.ts#L9) |
 
 <!-- type-file:projects/middleware/src/modules/content-review/achievement-category-review.ts -->
 <a id="types-projects-middleware-src-modules-content-review-achievement-category-review-ts"></a>
@@ -1494,3 +1502,15 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | ProgressDocument | type | exported | 5 | [7](../../projects/middleware/src/modules/progress/progress.repository.ts#L7) |
+
+<!-- type-file:projects/middleware/src/tests/helpers/cookie-auth.ts -->
+<a id="types-projects-middleware-src-tests-helpers-cookie-auth-ts"></a>
+## [projects/middleware/src/tests/helpers/cookie-auth.ts](../../projects/middleware/src/tests/helpers/cookie-auth.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | AuthConfig | type | local / ambient | 1 | [7](../../projects/middleware/src/tests/helpers/cookie-auth.ts#L7) |
+| ☐ | SessionDocument | type | exported | 2 | [14](../../projects/middleware/src/tests/helpers/cookie-auth.ts#L14) |
+| ☐ | LoginDocument | type | exported | 2 | [23](../../projects/middleware/src/tests/helpers/cookie-auth.ts#L23) |

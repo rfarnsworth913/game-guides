@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-28. **330 tasks; 2 completed; 328 unfinished.**
+Generated 2026-12-29. **330 tasks; 2 completed; 328 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,7 +31,7 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 2 | 328 | 330 |
-| [Type files](#type-reviews) | 13 | 104 | 117 |
+| [Type files](#type-reviews) | 13 | 106 | 119 |
 | [Declarations](#type-reviews) | 44 | 230 | 274 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
 | [Character file reviews](#character-unification-files) | 0 | 218 | 218 |
@@ -142,6 +142,8 @@ Check files independently after reviewing their implementation and consumers. Ty
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-29 · Removed · projects/middleware/src/core/auth/auth.service.ts (open)
+- 2026-12-29 · Added · projects/middleware/src/tests/helpers/cookie-auth.ts
 - 2026-12-28 · Added · projects/middleware/src/modules/progress/shared-progress.test.ts
 - 2026-12-28 · Added · projects/middleware/src/modules/documents/stories/content-relationships.test.ts
 - 2026-12-28 · Added · projects/middleware/src/modules/documents/stories/content-reference.test.ts
@@ -468,9 +470,9 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 5305 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 5182 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 3256 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 3311 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 33 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
 - [ ] asset-or-sidecar · 1498 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
@@ -1859,10 +1861,9 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/middleware/src/core/auth · 0/3 · 0%</summary>
+<summary>projects/middleware/src/core/auth · 0/2 · 0%</summary>
 
 - [ ] [auth.middleware.ts](../../projects/middleware/src/core/auth/auth.middleware.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0134036de0691299f680:0 -->
-- [ ] [auth.service.ts](../../projects/middleware/src/core/auth/auth.service.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8eeee4bde92abc817efa:0 -->
 - [ ] [auth.types.ts](../../projects/middleware/src/core/auth/auth.types.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:fd2bf3d753c8319e3744:0 -->
 
 </details>
@@ -1900,8 +1901,9 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/middleware/src/tests/helpers · 0/1 · 0%</summary>
+<summary>projects/middleware/src/tests/helpers · 0/2 · 0%</summary>
 
+- [ ] [cookie-auth.ts](../../projects/middleware/src/tests/helpers/cookie-auth.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:153fcc2dfcde0208a3f1:0 -->
 - [ ] [test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f2f4fe1b6ffbe47baf96:0 -->
 
 </details>
@@ -2329,10 +2331,12 @@ Check each group after verifying retention, ownership and handling. A membership
 
 [Contents](#contents)
 
-Recorded implementation and verification · Source review 2026-12-28. These notes can predate recent changes.
+Recorded implementation and verification · Source review 2026-12-29. These notes can predate recent changes.
 
 ### Delivered
 
+- Adjusted sidebar spacing and wrapping for long game names. Updated browser coverage (92f8e0b).
+- Removed the legacy catalog alias from character and inventory helpers. Moved the cookie authentication provider and its session types into middleware test helpers (caae5fb).
 - Phase 4 — Resolve game-scoped links and validate prerequisites, shared owners and inventory quantities (e0560cb).
 - Phase 4 — Edit quest-chain relationships and route shared completion to the owner for guests and signed-in players (3c8c153).
 - Phase 4 — Added the [read-only content reference audit](content-reference-audit.md) (8aae9a5). Keep historical progress and use the existing default for implicit prerequisites. No production rewrite is needed.
@@ -2362,6 +2366,7 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 
 ### Verification evidence
 
+- December 29 cleanup — npm test passed 21 tooling, 256 middleware, 671 UI and 326 parser tests.
 - Phase 4 — All 1,274 tests passed across tooling, middleware, UI and parsers. Full lint passed with zero errors and 57,210 warnings.
 - Phase 4 — Headed browser tests passed for guest import, two-tab synchronization, shared completion, undo, reload and recurring events.
 - Phase 4 — npm run middleware:reference-audit resolved all 41 targets across 18 games. One simulated conversion preserved completion totals. A second pass made no changes.
@@ -2416,6 +2421,7 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 | [projects/lib/types/item.type.ts](data-types-tracker.md#types-projects-lib-types-item-type-ts) | Reviewed | 4 / 4 | — |
 | [projects/lib/types/version.type.ts](data-types-tracker.md#types-projects-lib-types-version-type-ts) | Reviewed | 1 / 1 | — |
 | [projects/common/characters/character-progression.ts](data-types-tracker.md#types-projects-common-characters-character-progression-ts) | Open | 0 / 1 | EquipmentProgressIssue |
+| [projects/common/characters/character-story.ts](data-types-tracker.md#types-projects-common-characters-character-story-ts) | Open | 0 / 1 | CharacterStorySource |
 | [projects/common/dashboard/story-dashboard.ts](data-types-tracker.md#types-projects-common-dashboard-story-dashboard-ts) | Open | 0 / 1 | StoryPosition |
 | [projects/common/events/event-classification.ts](data-types-tracker.md#types-projects-common-events-event-classification-ts) | Open | 0 / 1 | EventReview |
 | [projects/common/images/image-categories.ts](data-types-tracker.md#types-projects-common-images-image-categories-ts) | Open | 0 / 1 | ImageUse |
@@ -2499,13 +2505,13 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 | [projects/lib/types/story-link-source.type.ts](data-types-tracker.md#types-projects-lib-types-story-link-source-type-ts) | Open | 0 / 1 | StoryLinkSource |
 | [projects/lib/types/story-template.type.ts](data-types-tracker.md#types-projects-lib-types-story-template-type-ts) | Open | 0 / 2 | StoryTableRow, PatchOverview |
 | [projects/lib/types/team.type.ts](data-types-tracker.md#types-projects-lib-types-team-type-ts) | Open | 0 / 1 | Team |
-| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 19 | CharacterResource, WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterCollection, Kind, Entry, PlayerState, LegacyCatalogEntry, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
+| [projects/lib/types/workspace.type.ts](data-types-tracker.md#types-projects-lib-types-workspace-type-ts) | Open | 0 / 18 | CharacterResource, WorkspaceCharacterSkill, WorkspaceCharacterDefinition, WorkspaceCharacterRules, WorkspaceCharacterCollection, Kind, Entry, PlayerState, DomainField, CatalogFields, DomainFields, CharacterCatalogEntry, EventCatalogEntry, StoryCatalogEntry, InventoryCatalogEntry, OtherCatalogEntry, CatalogEntry, GameSnapshot |
 | [projects/lib/types/world-quest.type.ts](data-types-tracker.md#types-projects-lib-types-world-quest-type-ts) | Open | 0 / 3 | WorldQuestGroupType, WorldQuestSection, WorldQuestGroup |
 | [projects/middleware/scripts/migrations/character-story-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-character-story-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
 | [projects/middleware/scripts/migrations/entity-ids.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-entity-ids-ts) | Open | 0 / 3 | CatalogData, Game, Change |
 | [projects/middleware/scripts/migrations/main-quest-migration.ts](data-types-tracker.md#types-projects-middleware-scripts-migrations-main-quest-migration-ts) | Open | 0 / 3 | Document, BackupCollection, BackupManifest |
 | [projects/middleware/src/app/app.types.ts](data-types-tracker.md#types-projects-middleware-src-app-app-types-ts) | Open | 0 / 3 | CatalogRepository, AccountProgressRepository, ApiDependencies |
-| [projects/middleware/src/core/auth/auth.types.ts](data-types-tracker.md#types-projects-middleware-src-core-auth-auth-types-ts) | Open | 0 / 6 | AuthConfig, Identity, SessionDocument, LoginDocument, Security, Auth0Config |
+| [projects/middleware/src/core/auth/auth.types.ts](data-types-tracker.md#types-projects-middleware-src-core-auth-auth-types-ts) | Open | 0 / 3 | Identity, Security, Auth0Config |
 | [projects/middleware/src/modules/content-review/achievement-category-review.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-achievement-category-review-ts) | Open | 0 / 1 | AchievementSnapshot |
 | [projects/middleware/src/modules/content-review/content-review.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-content-review-repository-ts) | Open | 0 / 3 | Registry, Scan, Capture |
 | [projects/middleware/src/modules/content-review/event-classification-review.ts](data-types-tracker.md#types-projects-middleware-src-modules-content-review-event-classification-review-ts) | Open | 0 / 1 | EventCatalog |
@@ -2519,6 +2525,7 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 | [projects/middleware/src/modules/images/images.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-images-images-repository-ts) | Open | 0 / 1 | FileInfo |
 | [projects/middleware/src/modules/progress/character-progress-document.ts](data-types-tracker.md#types-projects-middleware-src-modules-progress-character-progress-document-ts) | Open | 0 / 2 | State, StoredState |
 | [projects/middleware/src/modules/progress/progress.repository.ts](data-types-tracker.md#types-projects-middleware-src-modules-progress-progress-repository-ts) | Open | 0 / 1 | ProgressDocument |
+| [projects/middleware/src/tests/helpers/cookie-auth.ts](data-types-tracker.md#types-projects-middleware-src-tests-helpers-cookie-auth-ts) | Open | 0 / 3 | AuthConfig, SessionDocument, LoginDocument |
 
 ### Declaration checks
 
@@ -2653,6 +2660,13 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 <summary>projects/common/characters/character-progression.ts</summary>
 
 - [ ] EquipmentProgressIssue <!-- review:930696fa5a5642529d6e:0 -->
+
+</details>
+
+<details>
+<summary>projects/common/characters/character-story.ts</summary>
+
+- [ ] CharacterStorySource <!-- review:5e8ea6477538c3cfb7e7:0 -->
 
 </details>
 
@@ -3321,7 +3335,6 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 - [ ] Kind <!-- review:7f24912526bb6488908e:0 -->
 - [ ] Entry <!-- review:4733a03b183ace75bdb7:0 -->
 - [ ] PlayerState <!-- review:cf41181c621daadf4eda:0 -->
-- [ ] LegacyCatalogEntry <!-- review:82db8a28ac3f57fc6762:0 -->
 - [ ] DomainField <!-- review:715092d247ddcfa7a74b:0 -->
 - [ ] CatalogFields <!-- review:6d1ce2cd61e548b54c6e:0 -->
 - [ ] DomainFields <!-- review:c00914cfe4a4cbd22d83:0 -->
@@ -3383,10 +3396,7 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 <details>
 <summary>projects/middleware/src/core/auth/auth.types.ts</summary>
 
-- [ ] AuthConfig <!-- review:93d2f1a0a155af1cfecf:0 -->
 - [ ] Identity <!-- review:6c766c132b63df72d234:0 -->
-- [ ] SessionDocument <!-- review:0749561918dd26a2ef93:0 -->
-- [ ] LoginDocument <!-- review:9779b0aaa2384e51df46:0 -->
 - [ ] Security <!-- review:e9455837458dcf1191fb:0 -->
 - [ ] Auth0Config <!-- review:78389d32ead56ce30379:0 -->
 
@@ -3489,6 +3499,15 @@ Recorded implementation and verification · Source review 2026-12-28. These note
 <summary>projects/middleware/src/modules/progress/progress.repository.ts</summary>
 
 - [ ] ProgressDocument <!-- review:5169df23ace8aa325a01:0 -->
+
+</details>
+
+<details>
+<summary>projects/middleware/src/tests/helpers/cookie-auth.ts</summary>
+
+- [ ] AuthConfig <!-- review:4edda46745ef03aba14e:0 -->
+- [ ] SessionDocument <!-- review:f2644c92f7475661d340:0 -->
+- [ ] LoginDocument <!-- review:d80837bcdf3d97d69491:0 -->
 
 </details>
 

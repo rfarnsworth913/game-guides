@@ -24,6 +24,8 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Changed
 
+- **Sidebar** — Long game names wrap and navigation uses more compact spacing. [92f8e0b](https://github.com/rfarnsworth913/game-guides/commit/92f8e0b28fc8cb518d629129784adcd491c76232)
+- **Maintenance** — Character and inventory helpers use narrower catalog types. Cookie authentication now lives in test helpers. [caae5fb](https://github.com/rfarnsworth913/game-guides/commit/caae5fb96de0793e300f9beb5899170bb8f04317)
 - **Story guide** — Subsection links now use readable titles. Older bookmarks still work. [af17f95](https://github.com/rfarnsworth913/game-guides/commit/af17f95f844f7ce79a68acf57b8b07fc63b9c8af)
 - **Inventory** — Each game now stores a material catalog separately from equipment and player quantities. Category order follows the editor list. [6f51c18](https://github.com/rfarnsworth913/game-guides/commit/6f51c18fb712633dad760f594bc153d23216c000)
 - **Characters** — Goals follow current progression and optional targets. Use **Set Current to Target** to apply goals for the selected tab. Save the plan to keep the changes. [21d09b9](https://github.com/rfarnsworth913/game-guides/commit/21d09b9d59f23fa6b691c6c4d2e45542248a4b68)

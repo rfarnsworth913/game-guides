@@ -743,6 +743,11 @@
         "path": "projects/middleware/src/modules/progress/progress.repository.ts",
         "role": "Review exported declaration; update affected contracts",
         "exists": true
+      },
+      {
+        "path": "projects/middleware/src/tests/helpers/cookie-auth.ts",
+        "role": "Review exported declaration; update affected contracts",
+        "exists": true
       }
     ],
     "AR-T03": [
@@ -4926,11 +4931,6 @@
         "exists": true
       },
       {
-        "path": "projects/middleware/src/core/auth/auth.service.ts",
-        "role": "Review with AR-OTH-010",
-        "exists": true
-      },
-      {
         "path": "projects/middleware/src/core/auth/auth.types.ts",
         "role": "Review with AR-OTH-010",
         "exists": true
@@ -5261,6 +5261,11 @@
         "exists": true
       },
       {
+        "path": "projects/middleware/src/tests/helpers/cookie-auth.ts",
+        "role": "Review with AR-OTH-010",
+        "exists": true
+      },
+      {
         "path": "projects/middleware/src/tests/helpers/test-support.ts",
         "role": "Review with AR-OTH-010",
         "exists": true
@@ -5469,11 +5474,6 @@
       },
       {
         "path": "projects/middleware/src/core/auth/auth.middleware.ts",
-        "role": "Planned edit / compatibility check",
-        "exists": true
-      },
-      {
-        "path": "projects/middleware/src/core/auth/auth.service.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -5929,6 +5929,11 @@
       },
       {
         "path": "projects/middleware/src/modules/teams/teams.test.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -9745,11 +9750,6 @@
         "exists": true
       },
       {
-        "path": "projects/middleware/src/core/auth/auth.service.ts",
-        "role": "Planned edit / compatibility check",
-        "exists": true
-      },
-      {
         "path": "projects/middleware/src/core/auth/auth.types.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -12157,11 +12157,6 @@
         "exists": true
       },
       {
-        "path": "projects/middleware/src/core/auth/auth.service.ts",
-        "role": "Planned edit / compatibility check",
-        "exists": true
-      },
-      {
         "path": "projects/middleware/src/core/auth/auth.types.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
@@ -12613,6 +12608,11 @@
       },
       {
         "path": "projects/middleware/src/modules/teams/teams.test.ts",
+        "role": "Planned edit / compatibility check",
+        "exists": true
+      },
+      {
+        "path": "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "role": "Planned edit / compatibility check",
         "exists": true
       },
@@ -13933,7 +13933,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-002": {
@@ -14035,7 +14036,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-003": {
@@ -14137,7 +14139,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-004": {
@@ -14239,7 +14242,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-005": {
@@ -14341,7 +14345,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-006": {
@@ -14443,7 +14448,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-007": {
@@ -14545,7 +14551,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-008": {
@@ -14647,7 +14654,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-009": {
@@ -14749,7 +14757,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T02-010": {
@@ -14851,7 +14860,8 @@
         "projects/middleware/src/modules/game-library/game-library.repository.ts",
         "projects/middleware/src/modules/images/image-category-migration.ts",
         "projects/middleware/src/modules/progress/character-progress-document.ts",
-        "projects/middleware/src/modules/progress/progress.repository.ts"
+        "projects/middleware/src/modules/progress/progress.repository.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts"
       ]
     },
     "AR-T03-001": {
@@ -17119,7 +17129,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -17211,6 +17220,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -17692,7 +17702,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -17784,6 +17793,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -18265,7 +18275,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -18357,6 +18366,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -18838,7 +18848,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -18930,6 +18939,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -19411,7 +19421,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -19503,6 +19512,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -19984,7 +19994,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -20076,6 +20085,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -20557,7 +20567,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -20649,6 +20658,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -21130,7 +21140,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -21222,6 +21231,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -21703,7 +21713,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -21795,6 +21804,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -22276,7 +22286,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -22368,6 +22377,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -34506,7 +34516,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -34573,6 +34582,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -34963,7 +34973,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -35030,6 +35039,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -35420,7 +35430,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -35487,6 +35496,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -35877,7 +35887,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -35944,6 +35953,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -36334,7 +36344,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -36401,6 +36410,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -36791,7 +36801,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -36858,6 +36867,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -37248,7 +37258,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -37315,6 +37324,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -37705,7 +37715,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -37772,6 +37781,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -38162,7 +38172,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -38229,6 +38238,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -38619,7 +38629,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -38686,6 +38695,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -38903,7 +38913,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -38995,6 +39004,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -39098,7 +39108,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -39190,6 +39199,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -39293,7 +39303,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -39385,6 +39394,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -39488,7 +39498,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -39580,6 +39589,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -39683,7 +39693,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -39775,6 +39784,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -39878,7 +39888,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -39970,6 +39979,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -40073,7 +40083,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40165,6 +40174,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -40268,7 +40278,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40360,6 +40369,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -40463,7 +40473,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40555,6 +40564,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -40658,7 +40668,6 @@
         "projects/middleware/src/config/cors.ts",
         "projects/middleware/src/config/environment.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40750,6 +40759,7 @@
         "projects/middleware/src/modules/progress/shared-progress.test.ts",
         "projects/middleware/src/modules/teams/teams.service.ts",
         "projects/middleware/src/modules/teams/teams.test.ts",
+        "projects/middleware/src/tests/helpers/cookie-auth.ts",
         "projects/middleware/src/tests/helpers/test-support.ts",
         "projects/middleware/src/tests/integration/auth.integration.test.ts",
         "projects/middleware/src/tests/integration/games.integration.test.ts",
@@ -40854,7 +40864,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40906,7 +40915,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -40958,7 +40966,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41010,7 +41017,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41062,7 +41068,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41114,7 +41119,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41166,7 +41170,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41218,7 +41221,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41270,7 +41272,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
@@ -41322,7 +41323,6 @@
         "projects/guides-app/src/app/core/theme/theme.service.spec.ts",
         "projects/guides-app/src/app/core/theme/theme.service.ts",
         "projects/middleware/src/core/auth/auth.middleware.ts",
-        "projects/middleware/src/core/auth/auth.service.ts",
         "projects/middleware/src/core/auth/auth.types.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.test.ts",
         "projects/middleware/src/core/auth/providers/auth0.provider.ts",
