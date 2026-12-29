@@ -32,6 +32,7 @@ export class GameRepository {
     constructor(
         private readonly collection: Collection<Document>,
         private readonly backups: Collection<Document>,
+        readonly codes?: import('../progress/redemption').RedemptionRepository,
     ) {}
     private async objectiveInbox(game: string) {
         const doc = await this.collection.findOne({_gameId:game},{projection:{_revision:1,_objectiveInbox:1,_dismissedObjectives:1,events:1,'content.events':1}});

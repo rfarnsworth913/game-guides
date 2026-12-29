@@ -80,6 +80,7 @@ export type Entry = {
     maxStack?: number;
     eventDefinition?: Event;
     eventCycle?: string;
+    lastLogin?: {day: string; key: string};
     characterDefinition?: WorkspaceCharacterDefinition;
     characterCollection?: WorkspaceCharacterCollection;
     patchOverview?: PatchOverview;
@@ -121,6 +122,7 @@ export type Entry = {
 /** Player-owned state is stored separately; these fields never enter the shared catalog. */
 export type PlayerState = {
     eventCycle?: string;
+    lastLogin?: {day: string; key: string};
     completed: boolean;
     quantity: number;
     target: number;

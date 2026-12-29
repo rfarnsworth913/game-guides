@@ -1,3 +1,4 @@
+import { bonusDays } from '@common/events/bonus-days';
 import { checklistTasks } from '@common/quests/story-checklist';
 import type { CatalogEntry, PlayerState } from '@lib/types/workspace.type';
 import { ApiError } from '../../../core/errors/app-error';
@@ -9,6 +10,8 @@ export function validateStoryProgress(entry: CatalogEntry, state: PlayerState, h
         .flatMap((template) => template ? [...template.rows.filter(row => !untrackedStoryRow(row, template)), ...(template.groups ?? []).filter(manualGroupHeader).flatMap(group => groupHeaderTask(group) ?? []), ...manualRouteTasks(template), ...checklistTasks(template)] : []).filter((row) => !row.rowType || row.rowType === 'quest');
     const definition = fromCatalog(entry);
     const rowIds = new Set(rows.flatMap(row => [row.id, storyCompletionKey(definition, row)].filter((id): id is string => id !== null)));
+    const bonus = entry.kind === 'events' && bonusDays(definition,Date.now());
+    if (bonus && bonus.key) {rowIds.add(bonus.key);}
     // Template edits can retire rows or promote them to headings. Preserve existing
     // private history, but do not allow new or changed unknown completion keys.
     if (Object.entries(state.storyRowCompletion ?? {}).some(([id, value]) => !rowIds.has(id) &&

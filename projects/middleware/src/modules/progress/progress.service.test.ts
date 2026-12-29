@@ -4,6 +4,21 @@ import { ProgressService } from './progress.service';
 import type { CatalogRepository, AccountProgressRepository } from '../../app/app.types';
 import type { CatalogEntry, PlayerState } from '@lib/types/workspace.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
+import { eventFixture } from '@common/testing/event-fixture';
+import { validateStoryProgress } from '../documents/stories/story-progress.service';
+
+await test('only the active bonus day can change, while existing history survives', t => {
+    t.mock.method(Date,'now',() => Date.parse('2027-01-20T08:59:59Z'));
+    const event: CatalogEntry = {game:'genshin',id:'bonus',name:'Overflowing Favor',kind:'events',notes:'',order:0,
+        category:'',rarity:1,members:[],requirements:[],day:'',
+        eventDefinition:eventFixture('Overflowing Favor',{startDate:'2027-01-18',endDate:'2027-01-25'})};
+    const history = {'bonus-2027-01-18':true};
+    const validate = (day:string,value:boolean) => validateStoryProgress(event,{completed:false,quantity:0,target:0,
+        storyRowCompletion:{...history,['bonus-2027-01-'+day]:value}},history);
+    validate('19',true);
+    assert.throws(() => validate('18',false),{status:400});
+    assert.throws(() => validate('20',true),{status:400});
+});
 
 await test('progress rejects invalid payloads and stale revisions before catalog lookup or persistence', async () => {
     let reads = 0;

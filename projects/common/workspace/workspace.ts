@@ -124,6 +124,7 @@ export function fromCatalog(entry: CatalogEntry, player?: PlayerState): Entry {
     return {
         ...entry,
         ...(player?.eventCycle ? {eventCycle:player.eventCycle} : {}),
+        ...(player?.lastLogin ? {lastLogin:player.lastLogin} : {}),
         completed:
             isStoryDivider(entry) ? false : groupProgress ? groupProgress.total > 0 && groupProgress.completed === groupProgress.total : sharedEvent && !quests?.length ? player?.completed ?? false : (entry.kind === 'story' || sharedEvent) && template
                 ? quests!.length > 0 &&

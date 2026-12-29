@@ -1,3 +1,4 @@
+import { RedemptionRepository } from '../modules/progress/redemption';
 import type { GearSourceReview } from "@lib/types/gear-source.type";
 import { createDatabaseClient } from '../core/database/connection';
 import { Auth0Security } from '../core/auth/providers/auth0.provider';
@@ -16,6 +17,7 @@ try {
     const repository = new GameRepository(
         db.collection(config.collection),
         db.collection(`${config.collection}_schema_v1_backup`),
+        new RedemptionRepository(db.collection(`${config.collection}_codes`), db.collection(`${config.collection}_redemptions`)),
     );
     await repository.initialize();
     const auth = new Auth0Security(config.auth0);
