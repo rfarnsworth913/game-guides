@@ -52,6 +52,7 @@ export type GameConfiguration = {
 };
 
 export type GameFeatureConfig = {
+    maps?: Array<{ title: string; url: string }>; // Ordered external resources for the story guide
     feature: GameFeature;                  // The feature this configuration applies to
     visibility: GameVisibility;            // Indicates if the feature is publicly accessible
     alias?: string;                        // Optional alias for the feature

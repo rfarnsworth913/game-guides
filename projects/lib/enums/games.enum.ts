@@ -13,3 +13,11 @@ export enum GameVisibility {
     Editors = "editors",
     Public = "public"
 }
+
+export enum GameFeatureGroup {
+    Activities = "Activities",
+    Guides = "Guides",
+    Collection = "Collection",
+    Progression = "Progression",
+    Completion = "Completion"
+}

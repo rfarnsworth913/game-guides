@@ -182,3 +182,17 @@ await test('saving inventory through the game repository keeps materials separat
     assert.equal(saved.entries.find(entry=>entry.id==='manual')?.category,saved.inventory?.categories[0].id);
     assert.equal('quantity' in saved.inventory!.materials[0],false);
 });
+
+await test('validates story guide map links and persists their display order', async () => {
+    const game = defaultGameOverview('custom-map-game');
+    const maps = [{title:'World',url:'https://maps.example/world'}, {title:'Region',url:'https://maps.example/region'}];
+    game.features.story!.maps = maps;
+    assert.equal(validGameOverview(game),true);
+    const {repository} = registryRepository();
+    const saved = await repository.saveOverview(game,true);
+    assert.deepEqual(saved.features.story?.maps,maps);
+    for (const url of ['data:text/plain,invalid','https://user:password@maps.example','http://maps.example', maps[0].url]) {
+        game.features.story!.maps = [maps[0],{title:'Duplicate or invalid',url}];
+        assert.equal(validGameOverview(game),false);
+    }
+});
