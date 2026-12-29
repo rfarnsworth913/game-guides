@@ -1,18 +1,21 @@
 import { EntityType, generateId } from '@common/workspace/entity-id';
-import type { CatalogEntry, LegacyCatalogEntry } from '@lib/types/workspace.type';
+import type { CatalogEntry } from '@lib/types/workspace.type';
 import type { PatchOverview } from '@lib/types/story-template.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
 import { applyPreservedFieldRemovals } from '@common/quests/story-preservation';
 
+type CharacterStorySource = Pick<CatalogEntry, 'name' | 'notes' | 'characterInformation' | 'characterDefinition'>;
+
 export const characterNameKey = (name: string) => name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
 
 /** A fresh view, never a mutable alias of the shared catalog or another placement. */
-export function characterStoryProfile(character: LegacyCatalogEntry): PatchOverview {
+export function characterStoryProfile(character: CharacterStorySource): PatchOverview {
     return { ...structuredClone(character.characterInformation ?? emptyPatchOverview()),
         characterName: character.name, summary: character.notes,
         damageType: character.characterDefinition?.damageType ?? character.characterInformation?.damageType ?? '' };
 }
-export function resolveCharacterReferences<T extends LegacyCatalogEntry>(entries: T[]): T[] {
+export function resolveCharacterReferences<T extends CharacterStorySource & Pick<CatalogEntry,
+    'id' | 'game' | 'kind' | 'characterId' | 'category' | 'storyContent' | 'removedPreservedFields'>>(entries: T[]): T[] {
     return entries.map(entry => {
         if (entry.kind !== 'story' || !entry.characterId) {return entry;}
         const character = entries.find(item => item.id === entry.characterId && item.game === entry.game && item.kind === 'characters');
@@ -21,7 +24,7 @@ export function resolveCharacterReferences<T extends LegacyCatalogEntry>(entries
     });
 }
 /** Store profile presentation and lore once; the catalog name/description/damage type remain authoritative. */
-export function editCharacterStory<T extends LegacyCatalogEntry>(character: T, draft: PatchOverview): T {
+export function editCharacterStory<T extends CharacterStorySource>(character: T, draft: PatchOverview): T {
     const profile = structuredClone(draft);
     const name = profile.characterName?.trim() || character.name;
     const notes = profile.summary ?? character.notes;

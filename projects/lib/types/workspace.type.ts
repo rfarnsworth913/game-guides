@@ -132,9 +132,6 @@ export type PlayerState = {
     teams?: Team[];
 };
 
-/** @deprecated Flat legacy wire shape, accepted only by compatibility adapters and editor projections. */
-export type LegacyCatalogEntry = Omit<Entry, keyof PlayerState>;
-
 /** Flat persisted compatibility fields. Domain contracts preserve the existing wire format. */
 type DomainField = 'characterDefinition' | 'characterInformation' | 'equipmentDefinition' | 'maxStack' |
     'patchOverview' | 'mainStory' | 'sideStories' | 'eventStory' | 'worldQuests' | 'lore' | 'characterId' | 'eventId';

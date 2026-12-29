@@ -1,6 +1,6 @@
 import {MaterialSourceType, MaterialUsage} from '@lib/enums/materials.enum';
 import type {Inventory} from '@lib/types/inventory.type';
-import type {LegacyCatalogEntry} from '@lib/types/workspace.type';
+import type {CatalogEntry} from '@lib/types/workspace.type';
 export function emptyInventory():Inventory {
     return {categories:[],materials:[],families:[],rarities:[],recipes:[]};
 }
@@ -54,7 +54,7 @@ export function validInventory(value: unknown): value is Inventory {
         acyclic(new Map(config.categories.map(category => [category.id, category.parentCategoryId ? [category.parentCategoryId] : []]))) &&
         acyclic(new Map(config.recipes.map(recipe => [recipe.output.itemId, config.recipes.filter(other => other.output.itemId === recipe.output.itemId).flatMap(other => [...other.ingredients,...other.currencyCosts ?? []].map(cost => cost.itemId))])));
 }
-export function inventoryReferenceIssues(config: Inventory | undefined, entries: LegacyCatalogEntry[]): string[] {
+export function inventoryReferenceIssues(config: Inventory | undefined, entries: readonly Pick<CatalogEntry, 'id' | 'kind' | 'equipmentDefinition'>[]): string[] {
     if (!config) {return [];}
     const ids = new Map(entries.map(entry => [entry.id,entry]));
     const issues: string[] = [];

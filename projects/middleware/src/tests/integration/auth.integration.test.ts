@@ -5,8 +5,7 @@ import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { AddressInfo } from 'node:net';
 import { Collection, Document } from 'mongodb';
-import { AuthService, safeReturnTo } from '../../core/auth/auth.service';
-import type { LoginDocument, SessionDocument } from '../../core/auth/auth.types';
+import { CookieAuthFixture, safeReturnTo, type LoginDocument, type SessionDocument } from '../helpers/cookie-auth';
 import { ProgressDocument, ProgressRepository } from "../../modules/progress/progress.repository";
 import { createApi } from "../../app/server";
 import { validProgressState } from "@common/player/player-progress";
@@ -65,7 +64,7 @@ const request = (cookie: string, csrf?: string, source = origin) =>
 function setup() {
     const sessions = memory<SessionDocument>();
     const logins = memory<LoginDocument>();
-    const auth = new AuthService(
+    const auth = new CookieAuthFixture(
         {
             origin,
             issuer: 'https://issuer.example',

@@ -1,9 +1,34 @@
-import type { AuthConfig, Identity, Security, SessionDocument, LoginDocument } from './auth.types';
+import type { Identity, Security } from '../../core/auth/auth.types';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { Collection } from 'mongodb';
 import * as oidc from 'openid-client';
-import { ApiError } from '../errors/app-error';
+import { ApiError } from '../../core/errors/app-error';
+type AuthConfig = {
+    origin: string;
+    issuer: string;
+    clientId: string;
+    clientSecret: string;
+    editors: string[];
+};
+export type SessionDocument = {
+    _id: string;
+    user: string;
+    subject: string;
+    name: string;
+    csrf: string;
+    expiresAt: Date;
+    idleAt: Date;
+};
+export type LoginDocument = {
+    _id: string;
+    verifier: string;
+    state: string;
+    nonce: string;
+    returnTo: string;
+    expiresAt: Date;
+};
+
 const token = () => randomBytes(32).toString('base64url');
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
 const hour = 3600000;
@@ -21,8 +46,7 @@ export function safeReturnTo(value: string | null): string {
         ? parsed.pathname + parsed.search + parsed.hash
         : '/dashboard';
 }
-/** @deprecated Legacy cookie/OIDC provider retained for regression tests. Production uses Auth0 bearer validation. */
-export class AuthService implements Security {
+export class CookieAuthFixture implements Security {
     private readonly secure: boolean;
     private readonly sessionCookie: string;
     private readonly loginCookie: string;
