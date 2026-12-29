@@ -857,9 +857,9 @@ try {
     assert.equal(await player.$eval('#story-template-nav-event', element => element.scrollWidth > element.clientWidth + 1), false);
     await player.setViewportSize({ width: 1440, height: 1000 });
     console.log('PASS end-game activity conversion preserves shared event identity, completion and attribution with responsive supporting artwork.');
-    await player.goto(origin + '/events', { waitUntil: 'networkidle' });
+    await player.goto(origin + '/events', { waitUntil: 'domcontentloaded' });
     // This fixture has no dates, so it is available in the backlog rather than the grid.
-    await player.$eval('.events-backlog-button', button => (button as HTMLButtonElement).click());
+    await player.locator('.events-backlog-button').click();
     const sharedCheckbox = '.event-backlog input[aria-label="Mark Curious Use of Xiranite incomplete"]';
     await player.waitForSelector(sharedCheckbox);
     assert.equal(await player.$eval(sharedCheckbox, input => (input as HTMLInputElement).checked), true);
@@ -933,7 +933,7 @@ try {
         { id: 'optional', content: 'Optional objective', contentType: '', patch: '', notes: '', optional: true },
     ] }, eventDefinition: eventFixture('Unscheduled objective event', { recurrence: 'none' as EventRecurrence }, { id: 'balance-backlog', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
     assert.equal((await update(editorToken, beforeBalance.revision, [...beforeBalance.entries, ...balanceFixtures, backlogFixture])).status, 200);
-    await editor.goto(origin + '/events', { waitUntil: 'networkidle' });
+    await editor.goto(origin + '/events', { waitUntil: 'domcontentloaded' });
     await editor.waitForSelector('gg-events .event-calendar');
     assert.equal(new URL(editor.url()).pathname, '/events');
     assert.equal(await editor.$eval('h1', element => element.textContent?.trim()), 'Events Calendar');
@@ -983,14 +983,15 @@ try {
     await editor.click(bulkCheckbox);
     await editor.waitForSelector('.event-confirm-dialog');
     const bulkProgress = editor.waitForResponse(response => response.url().endsWith('/api/me/progress') && response.request().method() === 'PATCH');
-    await clickButton(editor, 'Complete objectives', '.event-confirm-dialog');
+    await clickButton(editor, 'Complete All Tasks', '.event-confirm-dialog');
     assert.equal((await bulkProgress).status(), 200);
     const bulkState = await (await api('/api/me/progress', editorToken)).json() as { state: Record<string, { completed: boolean; storyRowCompletion: Record<string, boolean> }> };
     assert.equal(bulkState.state['genshin/balance-backlog'].completed, true);
     assert.deepEqual(bulkState.state['genshin/balance-backlog'].storyRowCompletion, { 'required-one': true, 'required-two': true });
     const afterBulk = await placements();
     assert.equal(afterBulk.find(item => item.title === 'Unscheduled objective event')?.day, pinDate);
-    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.reload({ waitUntil: 'domcontentloaded' });
+    await editor.waitForSelector('.calendar-event input[aria-label="Mark Unscheduled objective event incomplete"]');
     await clickButton(editor, 'Rebalance', 'gg-events');
     assert.equal((await placements()).find(item => item.title === 'Unscheduled objective event')?.day, pinDate);
     await editor.setViewportSize({ width: 390, height: 844 });
@@ -1008,6 +1009,23 @@ try {
         return inputs.length > 0 && inputs.every(input => input.checked);
     });
     await editor.screenshot({ path: join(artifacts, 'event-groups-completed-desktop.png'), fullPage: true });
+    const objectiveRow = editor.locator('.event-list-group .event-row').filter({hasText:'Unscheduled objective event'}).first();
+    await objectiveRow.locator('.task-toggle').click();
+    await objectiveRow.locator('.task-summary').waitFor();
+    for (const width of [1280, 768, 390]) {
+        await editor.setViewportSize({width, height:900});
+        await objectiveRow.evaluate(async row => {
+            await Promise.all(row.getAnimations({subtree:true}).filter(animation => animation instanceof CSSTransition).map(animation => animation.finished));
+        });
+        assert.ok(await objectiveRow.evaluate(row => row.scrollWidth <= row.clientWidth + 1), 'Event objectives fit at ' + width);
+        await objectiveRow.screenshot({path:join(artifacts, 'event-objectives-' + width + '.png')});
+    }
+    await editor.setViewportSize(desktop);
+    await objectiveRow.locator('.task-summary').press('Enter');
+    await objectiveRow.locator('.task-summary[aria-expanded="false"]').waitFor();
+    await objectiveRow.locator('.task-summary').press('Space');
+    await objectiveRow.locator('.task-summary[aria-expanded="true"]').waitFor();
+    await objectiveRow.locator('.task-toggle').click();
     await clickButton(editor, 'Show all events', 'gg-events');
     await clickButton(editor, 'Calendar', 'gg-events');
 
@@ -1036,7 +1054,7 @@ try {
     const weekdaySetting = editor.locator('.events-scheduling-settings label').filter({ hasText: 'Prefer weekdays' }).locator('input');
     await weekdaySetting.check();
     await editor.waitForFunction(() => Object.keys(localStorage).some(key => key.startsWith('gg-event-schedule-v1:') && JSON.parse(localStorage.getItem(key) ?? '{}').preferWeekdays === true));
-    await editor.reload({ waitUntil: 'networkidle' });
+    await editor.reload({ waitUntil: 'domcontentloaded' });
     await editor.waitForSelector('gg-events .event-calendar');
     assert.equal(await weekdaySetting.isChecked(), true, 'Weekday preference must survive a calendar refresh.');
     assert.equal((await update(editorToken, afterBalance.revision, beforeBalance.entries)).status, 200);
@@ -1056,7 +1074,7 @@ try {
         ['/games/genshin/events', 'gg-events'],
         ['/games/genshin/achievements', 'gg-achievements'],
     ]) {
-        await editor.goto(origin + route, { waitUntil: 'networkidle' });
+        await editor.goto(origin + route, { waitUntil: route.endsWith('/events') ? 'domcontentloaded' : 'networkidle' });
         await editor.waitForSelector(selector!);
     }
     console.log('PASS global and game feature pages load through their existing routes.');

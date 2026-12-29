@@ -1,3 +1,4 @@
+import { LucideCheck, LucideChevronDown, LucideDynamicIcon } from '@lucide/angular';
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, Injector, input, OnDestroy, output, signal, TemplateRef, untracked, viewChild, ViewContainerRef } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
@@ -12,7 +13,7 @@ let nextSelectId = 0;
 /** Shared selection UI. Action menus should remain menus. */
 @Component({
     selector: "gg-select",
-    imports: [NgTemplateOutlet, ScrollingModule, CheckboxDirective],
+    imports: [LucideCheck, LucideChevronDown, LucideDynamicIcon, NgTemplateOutlet, ScrollingModule, CheckboxDirective],
     templateUrl: "./select.html",
     styleUrl: "./select.scss",
     changeDetection: ChangeDetectionStrategy.OnPush,

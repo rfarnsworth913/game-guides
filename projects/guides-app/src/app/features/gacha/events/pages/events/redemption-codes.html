@@ -1,0 +1,6 @@
+<details #panel (toggle)="expanded.set(panel.open)">
+    <ng-content select="summary" />
+    @if (remaining().length) {<label><input ggCheckbox type="checkbox" [checked]="showRedeemed()" (change)="showRedeemed.set(!showRedeemed())" /> Show redeemed</label>}
+    <ng-content />
+</details>
+@if (message()) {<p role="status">{{ message() }}</p>}

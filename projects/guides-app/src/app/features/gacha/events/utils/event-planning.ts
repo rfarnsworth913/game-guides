@@ -1,3 +1,5 @@
+import { EventRecurrence } from '@lib/enums/event-types.enum';
+import { bonusDays } from '@common/events/bonus-days';
 import { taskJobs, taskGroups } from './event-tasks';
 import type { Entry } from '@lib/types/workspace.type';
 import { balanceDay, balanceEvents, balanceKey, type BalanceOptions } from './event-balance';
@@ -8,8 +10,32 @@ import { readEventPlan, writeEventPlan } from './event-plan-preferences';
 export function eventPlanning(entries: Entry[], now: Date, account: string, scope: string, options: BalanceOptions) {
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 30);
-    const batches = entries.map(taskJobs);
-    const groups = entries.map(taskGroups);
+    const pins = {...options.pins};
+    const bonuses = entries.map(entry => bonusDays(entry,now.getTime()));
+    const batches = entries.map((entry,index) => {
+        const bonus = bonuses[index];
+        const definition = entry.eventDefinition;
+        if (entry.game === 'silver-palace' && definition?.schedule.recurrence === EventRecurrence.Daily &&
+            (eventDate(definition.schedule.startDate)?.getTime() ?? Infinity) <= now.getTime() &&
+            (eventDate(definition.schedule.endDate, true)?.getTime() ?? 0) > now.getTime()) {
+            pins[balanceKey(entry)] ??= balanceDay(now);
+        }
+        if (!bonus || !definition) {return taskJobs(entry);}
+        // Each reset is a fixed slot. Missed days never enter the backlog.
+        const jobs: Entry[] = [];
+        for (let i = Math.max(bonus.first,bonus.current); i <= bonus.last; i++) {
+            const release = new Date(Math.max(start.getTime(),bonus.start,i*86400000+bonus.offset));
+            if (release >= end || now.getTime() >= bonus.end) {break;}
+            const date = balanceDay(release);
+            if (jobs.at(-1)?.eventDefinition?.schedule.startDate === date) {continue;}
+            const job = {...entry,id:entry.id+'#'+bonus.keyFor(i),completed:!!entry.storyRowCompletion?.[bonus.keyFor(i)],
+                eventDefinition:{...definition,schedule:{...definition.schedule,startDate:date,endDate:date}}};
+            pins[balanceKey(job)] = date;
+            jobs.push(job);
+        }
+        return jobs;
+    });
+    const groups = entries.map((entry,i) => bonuses[i] ? [] : taskGroups(entry));
     const weights = new Map<string,number>();
     const dependencies = new Map<string,string[]>();
     const logins = new Map<string,Entry>();
@@ -36,6 +62,7 @@ export function eventPlanning(entries: Entry[], now: Date, account: string, scop
     const relevant = batches.flat().filter(job => active(logins.get(balanceKey(job)) ?? job));
     const signature = JSON.stringify({ version: 3, datePolicy: 'local-calendar-end-2359-v1', account, scope, today: balanceDay(now), pins: options.pins ?? {}, capacity: options.maxPerDay ?? 0,
         ...(options.preferWeekdays ? { preferWeekdays: true } : {}),
+        ...(options.latePins?.length ? {latePins: options.latePins} : {}),
         entries: relevant.map(entry => ({ key: balanceKey(entry), dependencies:dependencies.get(balanceKey(entry)), start: entry.eventDefinition?.schedule.startDate, end: entry.eventDefinition?.schedule.endDate, schedule: entry.eventDefinition?.schedule })).sort((a, b) => a.key.localeCompare(b.key)) });
     const key = `gg-event-plan-v1:${account}:${scope || 'global'}`;
     const resolve = (force: boolean, persist: boolean) => {
@@ -47,8 +74,10 @@ export function eventPlanning(entries: Entry[], now: Date, account: string, scop
             const parent = logins.get(balanceKey(job));
             if (!parent || !job.eventDefinition || job.completed) {return job;}
             const schedule = job.eventDefinition.schedule;
-            const first = nextClaim.get(parent) ?? start;
-            const date = new Date(Math.max(first.getTime(),eventDate(schedule.startDate)?.getTime() ?? 0));
+            const claimed = parent.lastLogin?.day === balanceDay(start) && parent.storyRowCompletion?.[parent.lastLogin.key];
+            const first = nextClaim.get(parent) ?? (claimed ? new Date(start.getFullYear(),start.getMonth(),start.getDate()+1) : start);
+            const pinned = eventDate(options.pins?.[balanceKey(job)]);
+            const date = new Date(Math.max(first.getTime(),eventDate(schedule.startDate)?.getTime() ?? 0, pinned?.getTime() ?? 0));
             nextClaim.set(parent,new Date(date.getFullYear(),date.getMonth(),date.getDate()+1));
             const expiry = parent.eventDefinition?.schedule.endDate;
             const day = balanceDay(date);
@@ -56,7 +85,7 @@ export function eventPlanning(entries: Entry[], now: Date, account: string, scop
             const endDate = expiry && boundary && boundary < eventDate(day,true)! ? expiry : day;
             return {...job,eventDefinition:{...job.eventDefinition,schedule:{...schedule,startDate:day,endDate}}};
         });
-        const plan = balanceEvents(scheduled, now, { start, end }, {...options,weights}, previous);
+        const plan = balanceEvents(scheduled, now, { start, end }, {...options,pins,weights}, previous);
         // Exchange only equivalent slots, retaining capacity, pins and previous assignments.
         for (const jobs of batches) {
             if (jobs.length < 2) {continue;}

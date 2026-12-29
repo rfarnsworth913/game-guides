@@ -15,6 +15,7 @@ import type { GameRegistration } from '@lib/types/games.type';
 import type { DashboardGame, DashboardLink, DashboardProgress as Progress } from '@lib/types/dashboard.type';
 import type { Entry } from '@lib/types/workspace.type';
 import { eventDate, eventTiming, eventStatus, eventType, eventTypeLabel, occursOn } from '../../../../gacha/events/utils/event-calendar';
+import { bonusDays, withBonusProgress } from '@common/events/bonus-days';
 import { eventPlanning } from '../../../../gacha/events/utils/event-planning';
 import { assignedDays, dashboardObjectives } from '../../../../gacha/events/utils/event-tasks';
 import { balanceDay } from '../../../../gacha/events/utils/event-balance';
@@ -37,7 +38,8 @@ export class DashboardPage {
     readonly summaries = computed(() => this.data.summary().games.filter(summary => this.games().some(game => game.gameId === summary.game.gameId) &&
         (!this.context() || summary.game.gameId === this.context()!.gameId)));
     readonly gameSummary = computed<DashboardGame | undefined>(() => this.summaries()[0]);
-    readonly events = computed(() => this.data.events().entries.filter(entry => this.supportsGame(entry.game, 'events') && (!this.context() || entry.game === this.context()!.gameId)));
+    readonly events = computed(() => this.data.events().entries.filter(entry => this.supportsGame(entry.game, 'events') && (!this.context() || entry.game === this.context()!.gameId))
+        .map(entry => withBonusProgress(entry,this.now())));
     readonly activeEvents = computed(() => this.events().filter(entry => eventStatus(entry, this.now()) === 'Active').sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)));
     readonly endingSoon = computed(() => this.events().filter(entry => !entry.completed && this.end(entry) > this.now() &&
         this.end(entry) <= this.now() + Math.max(0, this.deadlineDays()) * 86400000 && eventStatus(entry, this.now()) !== 'Upcoming')
@@ -50,7 +52,7 @@ export class DashboardPage {
         try {const saved: unknown = JSON.parse(localStorage.getItem(`gg-event-view-v1:${account}:${scope || 'global'}`) ?? '{}'); balanced = !!saved && typeof saved === 'object' && 'balanceEnabled' in saved && saved.balanceEnabled === true;} catch { /* Default calendar behavior. */ }
         const schedule = readEventSchedule('gg-event-schedule-v1:' + account);
         const plan = balanced ? eventPlanning(this.events(), new Date(this.now()), account, scope, schedule).preview() : null;
-        return this.events().filter(entry => plan ? assignedDays(entry, plan).includes(balanceDay(new Date(this.now()))) : occursOn(entry, new Date(this.now())))
+        return this.events().filter(entry => bonusDays(entry,this.now()) || (plan ? assignedDays(entry, plan).includes(balanceDay(new Date(this.now()))) : occursOn(entry, new Date(this.now()))))
             .flatMap(entry => dashboardObjectives(entry,new Date(this.now()),plan))
             .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
     });

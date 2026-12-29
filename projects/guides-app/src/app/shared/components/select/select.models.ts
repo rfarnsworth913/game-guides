@@ -1,6 +1,7 @@
+import type { LucideIcon } from '@lucide/angular';
 import type { TemplateRef } from "@angular/core";
 
-export type SelectIcon = { image?: string; path?: string; symbol?: string; color?: string };
+export type SelectIcon = { lucide?: LucideIcon; image?: string; path?: string; symbol?: string; color?: string };
 export type SelectOption<valueType = string> = {
     value: valueType;
     label: string;

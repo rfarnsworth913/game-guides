@@ -15,7 +15,9 @@
 .event-pin-controls button { min-height: 36px; padding: 6px 9px; font-size: 12px; }
 .event-day-dialog { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(740px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; padding: 20px; border-radius: 12px; z-index: 2001; }
 .event-confirm-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 12px; background: rgba(0, 0, 0, .6); z-index: 2100; }
-.event-confirm-dialog { width: min(480px, 100%); padding: 22px; box-sizing: border-box; border-radius: 12px; }
+.event-confirm-dialog { width: min(580px, 100%); max-height: 90dvh; overflow: auto; overflow-wrap: anywhere; padding: 22px; box-sizing: border-box; border-radius: 12px; }
 .event-confirm-dialog h2 { margin: 0 0 12px; font-size: 20px; }
 .event-confirm-dialog p { font-size: 13px; line-height: 1.6; color: var(--muted); }
 .event-confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.event-confirm-dialog [role=alert] { color: var(--color-warning, #fbbf24); }

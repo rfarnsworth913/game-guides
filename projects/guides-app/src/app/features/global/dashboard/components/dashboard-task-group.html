@@ -3,7 +3,7 @@
             <h3><button type="button" class="task-game-toggle" [attr.aria-expanded]="expanded()" [attr.aria-controls]="'today-tasks-' + game().gameId + idSuffix()" (click)="collapsed.set(!collapsed())">
                 @if (game().icon) {<img [src]="game().icon" alt="" loading="lazy" (error)="hideImage($event)" />}
                 <span class="game-name">{{ game().name }}</span><span class="group-count">{{ completed() }} / {{ entries().length }}</span>
-                <svg [class.collapsed]="!expanded()" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                <svg lucideChevronDown [class.collapsed]="!expanded()" size="16" aria-hidden="true"></svg>
             </button></h3>
         }
         <div class="task-group-collapse" [class.expanded]="expanded()" [attr.inert]="expanded() ? null : ''" [id]="'today-tasks-' + game().gameId + idSuffix()">
@@ -15,7 +15,7 @@
                         @if (now(); as time) {
                             @let deadline = timing(entry, time);
                             <span class="task-meta">
-                                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="typeIcon(entry)" /></svg> {{ typeLabel(entry) }}</span>
+                                <span><svg [lucideIcon]="typeIcon(entry)" size="16" aria-hidden="true"></svg> {{ typeLabel(entry) }}</span>
                                 <span [class.due-today]="deadline.dueToday">{{ deadline.label }}</span>
                             </span>
                         } @else {<span class="type-badge">{{ typeLabel(entry) }}</span>}

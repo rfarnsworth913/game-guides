@@ -1,3 +1,4 @@
+import { bonusDays } from '@common/events/bonus-days';
 import { eventCategory } from '@common/events/event-definition';
 import { EventAvailability } from '@lib/enums/event-types.enum';
 import { Entry } from "../../../../core/state/workspace.store";
@@ -48,7 +49,9 @@ export function monthDays(month: Date): Date[] {
 }
 
 export function eventType(entry: Entry): string { return entry.eventDefinition ? eventCategory(entry.eventDefinition) : 'other'; }
-export function eventStatus(entry: Pick<Entry, 'eventDefinition'>, now: number): 'Active' | 'Upcoming' | 'Ended' | 'Undated' {
+export function eventStatus(entry: Pick<Entry, 'eventDefinition'> & Partial<Entry>, now: number): 'Active' | 'Upcoming' | 'Ended' | 'Undated' {
+    const bonus = entry.game && entry.name && bonusDays({...entry,game:entry.game,name:entry.name},now);
+    if (bonus) {return now < bonus.start ? 'Upcoming' : now >= bonus.end ? 'Ended' : 'Active';}
     const start = eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime();
     const end = eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime();
     if ((entry.eventDefinition?.schedule.startDate && start === globalThis.undefined) || (entry.eventDefinition?.schedule.endDate && end === globalThis.undefined) ||
@@ -63,8 +66,9 @@ export function eventTypeLabel(type: string): string {
 }
 
 export function eventTiming(entry: Entry, now: number): { label: string; urgent: boolean } {
-    const start = eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime();
-    const end = eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime();
+    const bonus = bonusDays(entry,now);
+    const start = bonus?.start ?? eventDate(entry.eventDefinition?.schedule.startDate, false)?.getTime();
+    const end = bonus ? bonus.reset : eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime();
     if (start && end && end <= start) {return { label: 'Dates unavailable', urgent: false };}
     if (end && now >= end) {return { label: 'Ended', urgent: false };}
     const upcoming = typeof start === 'number' && now < start;
@@ -73,5 +77,5 @@ export function eventTiming(entry: Entry, now: number): { label: string; urgent:
     const minutes = Math.max(1, Math.ceil((deadline - now) / 60000));
     const days = Math.floor(minutes / 1440), hours = Math.floor(minutes % 1440 / 60);
     const duration = days ? `${days}d ${hours}h` : hours ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
-    return { label: `${upcoming ? 'Starts in' : 'Ends in'} ${duration}`, urgent: !upcoming && deadline - now <= 86400000 };
+    return { label: `${upcoming ? 'Starts in' : bonus && bonus.reset < bonus.end ? 'Resets in' : 'Ends in'} ${duration}`, urgent: !upcoming && deadline - now <= 86400000 };
 }

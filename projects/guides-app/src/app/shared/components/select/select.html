@@ -10,7 +10,7 @@
         }
     </span>
     @if (config().loading) { <span class="select-spinner" aria-label="Loading"></span> }
-    <svg class="select-chevron" [class.open]="opened()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    <svg lucideChevronDown class="select-chevron" [class.open]="opened()" size="16" aria-hidden="true"></svg>
 </button>
 @if (config().multiple && config().display === 'chips' && selectedOptions().length && config().clearable) {
     <div class="select-removals" aria-label="Remove selected items">@for (option of visibleSelected(); track $index) { <button type="button" [disabled]="disabled()" [attr.aria-label]="'Remove ' + option.label" (click)="remove(option, $event)">{{ option.label }} ×</button> }@if (selectedOptions().length > visibleSelected().length) { <span>+{{ selectedOptions().length - visibleSelected().length }} more</span> }</div>
@@ -47,9 +47,9 @@
         @if (config().multiple) { <input ggCheckbox type="checkbox" tabindex="-1" aria-hidden="true" [checked]="selected(option)" [disabled]="limited(option)" /> }
         @if (optionTemplate(); as custom) { <ng-container *ngTemplateOutlet="custom; context: {$implicit: option, selected: selected(option)}" /> }
         @else { <ng-container *ngTemplateOutlet="icon; context: {$implicit: option.icon}" /><span class="select-option-copy"><span>{{ option.label }}</span>@if (option.description) { <small>{{ option.description }}</small> }</span> }
-        @if (!config().multiple && selected(option)) { <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg> }
+        @if (!config().multiple && selected(option)) { <svg lucideCheck size="16" aria-hidden="true"></svg> }
     </div>
 </ng-template>
 <ng-template #icon let-icon>
-    @if (icon) { <span class="select-icon" [style.color]="icon.color">@if (safeImage(icon); as image) { <img [src]="image" alt="" /> }@else if (icon.path) { <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path [attr.d]="icon.path" /></svg> }@else { <span aria-hidden="true">{{ icon.symbol }}</span> }</span> }
+    @if (icon) { <span class="select-icon" [style.color]="icon.color">@if (safeImage(icon); as image) { <img [src]="image" alt="" /> }@else if (icon.lucide) { <svg [lucideIcon]="icon.lucide" size="16" aria-hidden="true"></svg> }@else if (icon.path) { <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path [attr.d]="icon.path" /></svg> }@else { <span aria-hidden="true">{{ icon.symbol }}</span> }</span> }
 </ng-template>

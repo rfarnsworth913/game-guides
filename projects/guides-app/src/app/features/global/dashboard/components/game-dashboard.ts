@@ -1,4 +1,5 @@
-import { eventTypeIcon } from '../../../gacha/events/utils/event-subtype-icon';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { eventSubtypeIcon } from '../../../gacha/events/utils/event-subtype-icon';
 import { GameFeature } from '@lib/enums/games.enum';
 import { CheckboxDirective } from '../../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
@@ -8,6 +9,7 @@ import { canAccessFeature } from '@common/workspace/game-overview';
 import type { GameRegistration } from '@lib/types/games.type';
 import type { DashboardLink, DashboardProgress as Progress } from '@lib/types/dashboard.type';
 import type { Entry } from '@lib/types/workspace.type';
+import { bonusDays } from '@common/events/bonus-days';
 import { eventDate, eventStatus, eventTiming, eventType, eventTypeLabel } from '../../../gacha/events/utils/event-calendar';
 import { DashboardData } from '../state/dashboard-data';
 import { DashboardArtwork } from './dashboard-artwork';
@@ -17,7 +19,7 @@ import { DashboardTaskGroup } from './dashboard-task-group';
 import { DashboardLoading } from './dashboard-loading';
 
 /** Game-only presentation over the same scoped projections and completion transport as the home dashboard. */
-@Component({ selector: 'gg-game-dashboard', imports: [CheckboxDirective, RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
+@Component({ selector: 'gg-game-dashboard', imports: [LucideDynamicIcon, CheckboxDirective, RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
     templateUrl: './game-dashboard.html', styleUrl: './game-dashboard.scss' })
 export class GameDashboard {
     readonly game = input.required<GameRegistration>();
@@ -34,7 +36,8 @@ export class GameDashboard {
     readonly eventLoading = computed(() => this.store.loading() || this.data.eventsLoading());
     readonly scopedTasks = computed(() => this.tasks()
         .filter(item => item.game === this.game().gameId)
-        .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)));
+        .sort((a, b) => this.taskDeadline(a) - this.taskDeadline(b) || a.name.localeCompare(b.name)));
+    private taskDeadline(entry: Entry): number {return bonusDays(entry,this.now())?.reset ?? this.end(entry);}
     readonly incompleteTasks = computed(() => this.scopedTasks().filter(item => !item.completed));
     readonly completedTasks = computed(() => this.scopedTasks().filter(item => item.completed));
     readonly location = computed(() => {
@@ -95,7 +98,7 @@ export class GameDashboard {
     query(item?: DashboardLink): Record<string, string> | null {return item?.section ? { section: item.section } : null;}
     end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
     timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
-    typeIcon(entry: Entry): string {return eventTypeIcon(eventType(entry));}
+    typeIcon(entry: Entry) {return eventSubtypeIcon(entry.eventDefinition?.classification.subType ?? '',eventType(entry));}
     typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(progress: Progress): string {return `${Math.round(progress.completed / progress.total * 100)}%`;}
     hideImage(event: Event): void {if (event.target instanceof HTMLImageElement) {event.target.hidden = true;}}

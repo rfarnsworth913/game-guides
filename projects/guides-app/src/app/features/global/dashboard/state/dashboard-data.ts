@@ -75,6 +75,7 @@ export class DashboardData {
             const cycle = entry.eventDefinition && eventCycle(entry.eventDefinition);
             const change = entry.objectiveKey ? sharedEventState(entry,{
                 ...current, completed:false, ...(cycle ? {eventCycle:cycle} : {}),
+                ...(entry.loginDayKey ? {lastLogin:{day:entry.loginDayKey,key:entry.objectiveKey}} : {}),
                 storyRowCompletion:{...current.storyRowCompletion,[entry.objectiveKey]:!entry.completed}
             }) : setEventCompletion(entry,!entry.completed,state);
             if (this.auth.user()) {await this.account.writeProgress(base.state, base.revision, { [key]: change });}

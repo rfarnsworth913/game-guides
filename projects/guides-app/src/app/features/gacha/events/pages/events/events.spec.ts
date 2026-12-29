@@ -1,7 +1,7 @@
-import { dashboardObjectives, taskJobs } from '../../utils/event-tasks';
+import { assignedDays, dashboardObjectives, taskJobs } from '../../utils/event-tasks';
 import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 import { eventPlanning } from '../../utils/event-planning';
-import { balanceKey } from '../../utils/event-balance';
+import { balanceDay, balanceKey } from '../../utils/event-balance';
 import { eventFixture } from '@common/testing/event-fixture';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { By } from '@angular/platform-browser';
@@ -52,6 +52,173 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it('places game-specific codes after web login and before recurring tasks without scheduling codes', () => {
+        const {fixture, store, root} = setup();
+        const page = fixture.componentInstance;
+        const task = (name: string, recurrence: EventRecurrence): Entry => ({
+            ...event, id: name, name, eventDefinition: eventFixture(name, {startDate:null, endDate:null, recurrence}, {id:name})
+        });
+        store.entries.set([event, task('Weekly', EventRecurrence.Weekly), task('Monthly', EventRecurrence.Monthly),
+            task('Daily', EventRecurrence.Daily), task('Web Login', EventRecurrence.Daily)]);
+        page.redemptions.rows.set(['genshin','hsr'].map(game => ({
+            id:game, game, code:game + '123', region:'Global', status:'active', sourceUrl:'https://example.com', rewards:'', redeemed:false
+        })));
+        fixture.detectChanges();
+        const list = root.querySelector('[data-group="genshin"] .event-list')!;
+        expect([...list.querySelectorAll('.event-row:not(.code-item)')].map(row =>
+            ['Web Login','Redemption Codes','Daily','Weekly','Monthly','Snowball Fight'].find(name => row.textContent.includes(name))
+        )).toEqual(['Web Login','Redemption Codes','Daily','Weekly','Monthly','Snowball Fight']);
+        expect(list.textContent).not.toContain('hsr123');
+        expect(list.querySelector('.code-item .event-title strong')?.textContent).toBe('genshin123');
+        const summary = list.querySelector<HTMLElement>('.code-summary')!;
+        summary.click();
+        expect(summary.closest('details')?.open).toBe(true);
+        list.querySelector<HTMLInputElement>('.code-item .event-completion input')!.click();
+        fixture.detectChanges();
+        expect(list.querySelector('gg-redemption-codes')).toBeNull();
+        expect(page.listStats().total).toBe(5);
+        store.entries.set([]);
+        fixture.detectChanges();
+        expect(root.querySelector('[data-group="genshin"]')).toBeNull();
+        page.showSummary('completed');
+        fixture.detectChanges();
+        expect(root.querySelector('.code-item.is-completed')?.textContent).toContain('genshin123');
+        root.querySelector<HTMLInputElement>('.code-item .event-completion input')!.click();
+        page.summaryFilter.set('all');
+        fixture.detectChanges();
+        expect(root.querySelector('.code-summary')?.textContent).toContain('1 available');
+    });
+    it('includes the active Silver Palace daily in today’s plan after the server reset', () => {
+        const now = new Date('2026-12-28T21:00:00Z');
+        const daily = {...event,game:'silver-palace',eventDefinition:eventFixture('Daily Activities',{
+            recurrence:EventRecurrence.Daily,startDate:'2026-12-28T20:00:00.000Z',endDate:'2026-12-29T19:59:59.000Z'
+        })};
+        expect(eventStatus(daily,now.getTime())).toBe('Active');
+        const plan = eventPlanning([daily],now,'guest','silver-palace',{}).resolve(true);
+        expect(plan.assignments[balanceKey(daily)]).toBe(balanceDay(now));
+    });
+
+    it('shows the earliest active unfinished deadline and keeps the event expiry available', () => {
+        const {fixture} = setup();
+        const page = fixture.componentInstance;
+        page.now.set(new Date(2026,9,29,12).getTime());
+        const rows = ['2026-10-28','2026-10-29','2026-10-30'].map((endDate,i)=>({
+            id:'task'+i,content:'Stage '+i,contentType:'Stage',patch:'',notes:'',context:{endDate}
+        }));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        expect(page.deadlineLabel(entry)).toBe('Tasks end in 11h 59m');
+        expect(page.deadlineTime({...entry,storyRowCompletion:{task1:true}})).toBe(new Date(2026,9,30,23,59).getTime());
+        expect(page.deadlineTime({...entry,storyRowCompletion:{task1:true,task2:true}})).toBe(new Date(2026,10,2,23,59).getTime());
+    });
+
+    it('shows and checks only the active Echoes of War cycle across server resets', async () => {
+        const {fixture, store} = setup();
+        fixture.componentRef.setInput('game', 'endfield');
+        const page = fixture.componentInstance;
+        const dates = ['2026-12-15','2026-12-22','2026-12-29','2027-01-06'].map(date => date + 'T09:00:00Z');
+        const entry = {...event, game:'endfield', name:'Season of Wariness',
+            eventDefinition:eventFixture('Season of Wariness', {startDate:dates[0], endDate:dates[3], recurrence:EventRecurrence.None},
+                {classification:{type:EventType.Activity, availability:EventAvailability.Limited, subType:'Echoes of War'}}),
+            eventStory:{...emptyPatchOverview(), rows:['I','II','III'].map((id,i) => ({
+                id, content:'Cycle ' + id, contentType:'Limited', patch:'', notes:'', context:{startDate:dates[i],endDate:dates[i+1]}
+            }))}};
+        store.entries.set([entry]);
+        page.now.set(Date.parse(dates[2]) - 1);
+        fixture.detectChanges();
+        expect(page.tasks(entry).flatMap(group => group.rows.map(row => row.title))).toEqual(['Cycle II']);
+        expect(page.deadlineLabel(entry)).toBe('Cycle ends in 1m');
+        expect(page.deadlineTime(entry)).toBe(Date.parse(dates[2]));
+        const jobs = taskJobs(entry);
+        page.balanceEnabled.set(true);
+        page.balancePlan.set({...page.balancePlan(), assignments:{
+            [balanceKey(jobs[1])]:'2026-12-28', [balanceKey(jobs[2])]:'2026-12-30'
+        }});
+        expect(page.plannedDate(entry)).toBe('2026-12-28');
+        const named = {...entry,eventStory:{...entry.eventStory,rows:entry.eventStory.rows.map(row=>({
+            ...row,content:row.content+' — Defense File: Shield'
+        }))}};
+        expect(page.tasks(named)[0].category).toBe('Cycle II');
+        expect(page.tasks(named)[0].rows[0].title).toBe('Defense File: Shield');
+        page.balancePlan.set({...page.balancePlan(), assignments:{[balanceKey(jobs[1])]:'2026-12-30'}});
+        expect(page.plannedDate(entry)).toBe('');
+        expect(page.tasks(entry)[0].day).toBe('');
+        expect(page.tasks(entry)[0].late).toBe(true);
+        expect(page.inDisplayedRange(entry)).toBe(true);
+        page.balanceEnabled.set(false);
+        expect(page.progress(entry).total).toBe(1);
+        await page.toggle(page.viewCandidates()[0]);
+        await page.confirmCompletion();
+        expect(page.progress(store.entries()[0]).completed).toBe(1);
+        expect(Object.keys(store.entries()[0].storyRowCompletion ?? {})).toHaveLength(1);
+        page.now.set(Date.parse(dates[2]));
+        expect(page.tasks(entry).flatMap(group => group.rows.map(row => row.title))).toEqual(['Cycle III']);
+        expect(page.progress(store.entries()[0]).completed).toBe(0);
+        page.now.set(Date.parse(dates[3]));
+        expect(page.tasks(entry)).toEqual([]);
+    });
+    it('moves a single unfinished task past a full day without completing it', async () => {
+        const {fixture, store, root} = setup();
+        const page = fixture.componentInstance;
+        const item = {...event, eventStory: {...emptyPatchOverview(), rows:[
+            {id:'task', content:'Win', contentType:'Limited', patch:'', notes:''}
+        ]}};
+        const other = {...event, id:'other'};
+        store.entries.set([item,other]);
+        page.maxPerDay.set(1);
+        page.manualPins.set({[balanceKey(other)]:'2026-10-30',[balanceKey(item)]:'2026-10-29'});
+        page.setBalance(true);
+        fixture.detectChanges();
+        await page.toggle(item);
+        fixture.detectChanges();
+        expect(root.querySelector('.event-confirm-actions')?.textContent).toContain('Complete All Tasks');
+        const button = [...root.querySelectorAll<HTMLButtonElement>('.event-confirm-actions button')].find(b => b.textContent === 'Move to Next Available Day')!;
+        button.click();
+        fixture.detectChanges();
+        expect(page.balancePlan().assignments[balanceKey(item)]).toBe('2026-10-31');
+        expect(page.completionConfirmation()).toBeNull();
+        expect(store.save).not.toHaveBeenCalled();
+    });
+    it.each(['event','task'])('requires confirmation before moving beyond the %s deadline', async deadline => {
+        const {fixture, store, root} = setup();
+        const page = fixture.componentInstance;
+        const item = structuredClone(event);
+        if (deadline === 'event') {item.eventDefinition!.schedule.endDate = '2026-10-29';}
+        item.eventStory = {...emptyPatchOverview(), rows:[
+            {id:'task', content:'Win', contentType:'Limited', patch:'', notes:'',
+                ...(deadline === 'task' ? {context:{endDate:'2026-10-29'}} : {})}
+        ]};
+        store.entries.set([item]);
+        fixture.detectChanges();
+        await page.toggle(item);
+        page.moveNext();
+        fixture.detectChanges();
+        expect(root.querySelector('.event-confirm-dialog [role=alert]')?.textContent).toContain('2026-10-30');
+        expect(page.manualPins()).toEqual({});
+        root.querySelector<HTMLButtonElement>('.event-confirm-actions button')!.click();
+        expect(page.manualPins()).toEqual({});
+        await page.toggle(item);
+        page.moveNext();
+        page.moveNext();
+        fixture.detectChanges();
+        expect(page.balancePlan().assignments[balanceKey(item)]).toBe('2026-10-30');
+        expect(store.save).not.toHaveBeenCalled();
+    });
+    it('moves a later unfinished group without resetting the finished story group', async () => {
+        const {fixture, store} = setup();
+        const page = fixture.componentInstance;
+        const row = (id:string) => ({id, content:id, contentType:id, patch:'', notes:''});
+        const item = {...event, storyRowCompletion:{Story:true}, eventStory:{...emptyPatchOverview(), rows:[row('Story'),row('Limited')]}};
+        store.entries.set([item]);
+        fixture.detectChanges();
+        await page.toggle(item);
+        page.moveNext();
+        fixture.detectChanges();
+        const key = balanceKey(taskJobs(item)[1]);
+        expect(page.manualPins()[key]).toBe('2026-10-30');
+        expect(page.plannedDate(item)).toBe('2026-10-30');
+        expect(store.save).not.toHaveBeenCalled();
+        expect(store.entries()[0].storyRowCompletion).toEqual({Story:true});
+    });
     it('groups story together, schedules limited work separately and saves individual progress', async () => {
         const {fixture, store} = setup();
         const row = (id: string, contentType: string) => ({id, contentType, content: id, patch: '', notes: ''});
@@ -111,6 +278,127 @@ describe('Event tracking', () => {
         expect(dashboardObjectives(chosen,new Date(2026,9,29),null).map(row => row.objectiveKey)).toEqual(['shared','left']);
     });
 
+    it('tracks a bonus once per server day without a dialog or missed-day catch-up', async () => {
+        const {fixture,store,root} = setup();
+        const page = fixture.componentInstance;
+        const item = {...event,name:'Overflowing Favor'};
+        store.entries.set([item]);
+        const at = (time:string) => {page.now.set(Date.parse(time)); fixture.detectChanges();};
+        at('2026-10-29T08:59:59Z');
+        expect(page.progress(item).canComplete).toBe(false);
+        at('2026-10-29T09:00:00Z');
+        expect(root.querySelector('.event-steps')).toBeNull();
+        await page.toggle(item);
+        expect(page.completionConfirmation()).toBeNull();
+        const saved = store.entries()[0];
+        expect(page.progress(saved)).toMatchObject({completed:1,total:5});
+        const today = dashboardObjectives(saved,new Date(page.now()),null);
+        expect(today).toMatchObject([{objectiveKey:'bonus-2026-10-29',completed:true}]);
+        at('2026-10-30T08:59:59Z');
+        expect(page.entries()[0].completed).toBe(true);
+        at('2026-10-30T09:00:00Z');
+        expect(page.entries()[0].completed).toBe(false);
+        at('2026-10-31T11:00:00Z');
+        const plan = eventPlanning([saved],new Date(page.now()),'guest','',{preferWeekdays:true}).resolve();
+        expect(assignedDays(saved,plan)).toEqual(['2026-10-31','2026-11-01','2026-11-02']);
+        await page.toggle(page.entries()[0]);
+        expect(page.progress(store.entries()[0]).completed).toBe(2);
+        await page.toggle(page.entries()[0]);
+        expect(page.progress(store.entries()[0]).completed).toBe(1);
+        at('2026-11-03T09:00:00Z');
+        expect(dashboardObjectives(saved,new Date(page.now()),null)).toEqual([]);
+    });
+
+    it('uses walkthrough days across time gates and sorts by source step', () => {
+        const {fixture} = setup();
+        const rows = [29,28,27].map(step=>({id:'step'+step,content:'Task '+step,
+            walkthroughStep:step,walkthroughDay:step===29?5:4,contentType:step===27?'Story':'Limited',patch:'',notes:'',
+            context:step===29?globalThis.undefined:{startDate:'2026-12-28T'+(step===27?14:20)+':00:00-08:00'}}));
+        const groups = fixture.componentInstance.tasks({...event,eventStory:{...emptyPatchOverview(),rows}});
+        expect(groups.map(group=>group.rows.map(row=>row.step))).toEqual([[27,28],[29]]);
+    });
+
+    it('shows mixed tasks in release order and preserves walkthrough order within a release', () => {
+        const {fixture} = setup();
+        const rows = [20,14,0,14].map((hour,i)=>({id:'step'+i,content:'Step '+i,
+            contentType:i===3?'Limited':'Story',patch:'',notes:'',
+            contentUrl:'https://grandorder.gamepress.gg/p/space-phantasmoon-walkthrough',
+            context:hour ? {startDate:'2026-12-28T'+hour+':00:00-08:00'} : globalThis.undefined}));
+        const groups = fixture.componentInstance.tasks({...event,eventStory:{...emptyPatchOverview(),rows}});
+        expect(groups.map(group=>group.rows.map(row=>row.id))).toEqual([['step1','step2','step3'],['step0']]);
+        expect(fixture.componentInstance.walkthroughUrl({...event,eventStory:{...emptyPatchOverview(),rows}}))
+            .toBe('https://grandorder.gamepress.gg/p/space-phantasmoon-walkthrough');
+        expect(groups[0].rows.map(row=>row.step)).toEqual([2,3,4]);
+        expect(taskJobs({...event,eventStory:{...emptyPatchOverview(),rows}})).toHaveLength(2);
+        expect(dashboardObjectives({...event,eventStory:{...emptyPatchOverview(),rows}},new Date('2026-12-28T21:00Z'),null)).toEqual([]);
+    });
+
+    it('groups minigames and numbered series without losing distinct checkboxes', () => {
+        const {fixture} = setup();
+        const page = fixture.componentInstance;
+        page.setBalance(false);
+        const rows = ['[Darkjack]: Send 1 emote.', '[Band Uprising]: Send 1 emote.', '[Darkjack]: Play a [Bomb].',
+            'Supplies I: Produce', 'Supplies II: Collect', 'Win 1 game.'].map((content,i)=>({
+            id:'task'+i,content,contentType:'Limited',patch:'',notes:''}));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows},storyRowCompletion:{task0:true}};
+        const [section] = page.taskSections(entry);
+        expect(section.categories.map(c=>[c.label,c.completed,c.rows.map(r=>r.title)])).toEqual([
+            ['Darkjack',1,['Send 1 emote.','Play a [Bomb].']],['Band Uprising',0,['Send 1 emote.']],
+            ['Supplies',0,['I: Produce','II: Collect']],['Other tasks',0,['Win 1 game.']]
+        ]);
+        expect(section.rows[0].title).toBe(rows[0].content);
+    });
+
+    it('keeps subgroup toggles independent and totals stable when hiding completed objectives', () => {
+        const {fixture,store,root} = setup();
+        const rows = Array.from({length:20},(_,i)=>({id:'task'+i,content:'['+(i<10?'First':'Second')+']: Win '+i,
+            contentType:'Limited',patch:'',notes:''}));
+        store.entries.set([{...event,eventStory:{...emptyPatchOverview(),rows},storyRowCompletion:{task0:true}}]);
+        fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.task-toggle')!.click();
+        fixture.detectChanges();
+        const toggles = root.querySelectorAll<HTMLButtonElement>('.task-category');
+        expect(toggles).toHaveLength(2);
+        expect(root.querySelectorAll('.task-grid.columns-two')).toHaveLength(2);
+        toggles[1].click();
+        fixture.componentInstance.toggleHideDone();
+        fixture.detectChanges();
+        expect(root.querySelectorAll('.task-item')).toHaveLength(19);
+        expect(toggles[0].textContent).toContain('1 / 10');
+        expect(toggles[1].getAttribute('aria-expanded')).toBe('false');
+        const header = root.querySelector<HTMLButtonElement>('.task-summary')!;
+        header.click(); fixture.detectChanges();
+        expect(header.getAttribute('aria-expanded')).toBe('false');
+        header.click(); fixture.detectChanges();
+        expect(toggles[1].getAttribute('aria-expanded')).toBe('false');
+        expect(store.save).not.toHaveBeenCalled();
+        fixture.componentInstance.toggleHideDone();
+        toggles[1].click();
+        root.querySelector<HTMLButtonElement>('.task-toggle')!.click();
+    });
+
+    it('combines same-day display batches without changing planner jobs', () => {
+        const {fixture} = setup();
+        const rows = Array.from({length:15}, (_,i)=>({id:'task'+i, content:'Task '+i, contentType:'Limited', patch:'', notes:''}));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        const page = fixture.componentInstance;
+        page.setBalance(false);
+        expect(page.taskSections(entry).map(section=>section.rows.map(row=>row.id))).toEqual([rows.map(row=>row.id)]);
+        expect(taskJobs(entry)).toHaveLength(5);
+    });
+
+    it('keeps nine stages and two limited missions in two distinct scheduling groups', () => {
+        const {fixture} = setup();
+        const rows = Array.from({length:11},(_,i) => ({id:'task'+i,content:'Task '+i,
+            contentType:i<9?'Stage':'Limited Mission',patch:'',notes:''}));
+        const item = {...event,eventStory:{...emptyPatchOverview(),rows},storyRowCompletion:{task0:true}};
+        const groups = fixture.componentInstance.tasks(item);
+        expect(groups.map(group=>[group.category,group.rows.length,group.remaining])).toEqual([
+            ['Stages',9,8],['Limited Missions',2,2]
+        ]);
+        expect(taskJobs(item)).toHaveLength(2);
+    });
+
     it('catches up missed logins one per day without extending expiry', () => {
         const rows = [1,2,3,4].map(loginDay => ({id:'login'+loginDay,loginDay,content:'Day '+loginDay,contentType:'Login',notes:'',patch:''}));
         const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
@@ -122,6 +410,19 @@ describe('Event tracking', () => {
         expect(dashboardObjectives(entry,today,plan).map(item => item.objectiveKey)).toEqual(['login1']);
         const updated = {...entry, storyRowCompletion:{login1:true}};
         expect(eventPlanning([updated],today,'guest','',{}).resolve().assignments).toEqual(plan.assignments);
+    });
+
+    it('advances a claimed login to Saturday and Sunday even with weekday preference', () => {
+        const rows = [1,2,3].map(loginDay => ({id:'login'+loginDay,loginDay,content:'Day '+loginDay,contentType:'Login',notes:'',patch:''}));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        const friday = new Date(2026,9,30,12);
+        const options = {preferWeekdays:true};
+        const plan = eventPlanning([entry],friday,'guest','',options).resolve();
+        const first = {...entry,lastLogin:{day:'2026-10-30',key:'login1'},storyRowCompletion:{login1:true}};
+        expect(assignedDays(first,plan)).toEqual(['2026-10-31','2026-11-01']);
+        expect(assignedDays(first,eventPlanning([first],friday,'guest','',options).resolve(true))).toEqual(['2026-10-31','2026-11-01']);
+        const second = {...entry,lastLogin:{day:'2026-10-31',key:'login2'},storyRowCompletion:{login1:true,login2:true}};
+        expect(assignedDays(second,eventPlanning([second],new Date(2026,9,31,12),'guest','',options).resolve())).toEqual(['2026-11-01']);
     });
 
     it('keeps a dependent objective behind its release-gated prerequisite', () => {
@@ -140,7 +441,7 @@ describe('Event tracking', () => {
         expect(dashboardObjectives({...entry,storyRowCompletion:{before:true}},today,null)[0].blocked).toBeFalsy();
     });
 
-    it('places numbered login objectives on their individual days', () => {
+    it('shows only one login per day, including after checking off a late claim', async () => {
         const {fixture, store} = setup();
         const entry = {...event, eventStory: {...emptyPatchOverview(), rows: [1, 2].map(day => ({
             id: String(day), contentType: 'Login', content: 'Day ' + day, patch: '', notes: ''
@@ -148,7 +449,31 @@ describe('Event tracking', () => {
         store.entries.set([entry]);
         fixture.componentInstance.setBalance(true);
         fixture.detectChanges();
-        expect(fixture.componentInstance.tasks(entry).map(group => group.day)).toEqual(['2026-10-29', '2026-10-30']);
+        const page = fixture.componentInstance;
+        expect(page.tasks(entry).map(group => group.day)).toEqual(['2026-10-29']);
+        page.selectedDay.set('2026-10-30');
+        expect(page.tasks(entry)[0].rows[0]).toMatchObject({key:'2',locked:true});
+        page.selectedDay.set('');
+        page.setBalance(false);
+        const late = new Date(2026,9,31,12);
+        page.now.set(late.getTime());
+        fixture.detectChanges();
+        const row = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.event-row')!;
+        expect(row.textContent).toContain('2 logins left');
+        expect(row.querySelector('.event-steps')).toBeNull();
+        await page.toggle(entry);
+        expect(page.completionConfirmation()).toBeNull();
+        const saved = store.entries()[0];
+        expect(saved.storyRowCompletion).toEqual({'1':true});
+        expect(page.tasks(saved).flatMap(group => group.rows.map(row => row.key))).toEqual(['1']);
+        expect(dashboardObjectives(saved,late,null).map(item => item.objectiveKey)).toEqual(['1']);
+        fixture.detectChanges();
+        expect(row.textContent).toContain('1 login left');
+        expect(row.querySelector('input')!.checked).toBe(true);
+        await page.toggle(saved);
+        expect(store.entries()[0].storyRowCompletion?.['1']).toBe(false);
+        page.now.set(new Date(2026,10,1,12).getTime());
+        expect(page.tasks(saved)[0].rows[0].key).toBe('2');
     });
 
     it('combines filters and scheduling in one expandable bar with status and preserves manual dates on reset', () => {
@@ -344,6 +669,22 @@ describe('Event tracking', () => {
         component.summaryFilter.set('all'); await component.toggle(store.entries()[0]); fixture.detectChanges();
         expect(component.remainingCount()).toBe(1); expect(component.balancePlan().assignments).toEqual(plan);
     });
+    it('expands and collapses tasks from the progress control without changing completion', () => {
+        const {fixture, store, root} = setup();
+        const rows = [{id:'one', content:'Objective', contentType:'Limited', patch:'', notes:''}];
+        store.entries.set([{...event, eventStory:{...emptyPatchOverview(),rows}}]);
+        fixture.detectChanges();
+        const button = root.querySelector<HTMLButtonElement>('.event-objectives .task-toggle')!;
+        const tasks = root.querySelector('.event-steps')!;
+        expect(tasks.hasAttribute('inert')).toBe(true);
+        button.click(); fixture.detectChanges();
+        expect(button.getAttribute('aria-expanded')).toBe('true');
+        expect(tasks.hasAttribute('inert')).toBe(false);
+        button.click(); fixture.detectChanges();
+        expect(button.getAttribute('aria-expanded')).toBe('false');
+        expect(store.save).not.toHaveBeenCalled();
+    });
+
     it('protects partial progress on cancellation and failure and allows recording ended events', async () => {
         const { fixture, store, root } = setup();
         fixture.componentInstance.showExpired.set(true);
@@ -374,17 +715,19 @@ describe('Event tracking', () => {
         actions.querySelector<HTMLButtonElement>('button')!.click(); expect(edit).toHaveBeenCalledWith(expect.objectContaining({ id: event.id }));
         expect(actions.open).toBe(false);
     });
-    it('uses game artwork in groups and rows and falls back to initials on error', () => {
+    it('uses game artwork in group headers and activity icons in rows and falls back to initials on error', () => {
         const { fixture, store, root } = setup();
         const icon = '/api/games/genshin/images/test.webp';
         store.games.update(games => games.map(game => ({ ...game, icon })));
         fixture.detectChanges();
         expect(root.querySelector('.event-group-icon img')?.getAttribute('src')).toBe(icon);
-        const image = root.querySelector('.event-row .event-game-badge img');
+        expect(root.querySelector('.event-row .event-game-badge')).toBeNull();
+        expect(root.querySelector('.event-row .event-symbol')).toBeTruthy();
+        const image = root.querySelector('.event-group-icon img');
         expect(image?.getAttribute('src')).toBe(icon);
         image!.dispatchEvent(new Event('error'));
         fixture.detectChanges();
-        expect(root.querySelector('.event-row .event-game-badge')?.textContent.trim()).toBe('GI');
+        expect(root.querySelector('.event-group-icon')?.textContent.trim()).toBe('GI');
     });
 
     it('shows a subtype in list and calendar views and skips blank values', () => {
@@ -395,15 +738,18 @@ describe('Event tracking', () => {
         store.entries.set(entries);
         fixture.detectChanges();
         expect(root.querySelectorAll('.event-row .event-subtype')).toHaveLength(1);
-        const badge = root.querySelector('.event-timing .event-subtype')!;
-        expect(root.querySelector('.event-meta .event-kind svg')).toBeTruthy();
+        const badge = root.querySelector('.event-title .event-meta .event-kind + .event-subtype')!;
+        expect(root.querySelector('.event-timing .event-subtype')).toBeNull();
+        const icon = badge.closest('.event-row')?.querySelector('.event-symbol path')?.getAttribute('d');
         fixture.componentInstance.showRowIcons.set(false);
         fixture.detectChanges();
+        expect(root.querySelector('.event-symbol')).toBeNull();
         expect(root.querySelector('.event-row .event-game-badge')).toBeNull();
-        expect(badge.textContent.trim()).toBe('Fun & Games');
-        const icon = badge.querySelector('svg path')?.getAttribute('d');
+        expect(badge.textContent.trim()).toContain('Fun & Games');
         expect(icon).toBeTruthy();
-        expect(icon).not.toBe(fixture.componentInstance.subtypeIcon('Challenge'));
+        expect(fixture.componentInstance.subtypeIcon('Fun & Games')).not.toBe(fixture.componentInstance.subtypeIcon('Challenge'));
+        expect(fixture.componentInstance.subtypeIcon('Unknown', 'weekly')).toBe(fixture.componentInstance.typeIcon('weekly'));
+        expect(fixture.componentInstance.subtypeIcon('Character Wish')).toBe(fixture.componentInstance.subtypeIcon('Resonator Convene'));
         fixture.componentInstance.month.set(new Date(2026, 9, 1));
         fixture.componentInstance.view.set('calendar');
         fixture.detectChanges();
@@ -440,7 +786,7 @@ describe('Event tracking', () => {
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(5);
         component.view.set('list'); fixture.detectChanges();
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        expect(root.querySelector('.event-game-badge')?.textContent).toBe('HSR');
+        expect(root.querySelector('.event-group-icon')?.textContent.trim()).toBe('HSR');
         await component.toggle(store.entries().find(entry => entry.game === 'hsr')!);
         expect(store.entries().find(entry => entry.game === 'genshin')?.completed).toBe(false);
         expect(store.entries().find(entry => entry.game === 'hsr')?.completed).toBe(true);

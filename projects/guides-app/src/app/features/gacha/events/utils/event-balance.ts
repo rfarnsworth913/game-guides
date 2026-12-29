@@ -8,7 +8,7 @@ export const balanceDay = (date: Date) => `${date.getFullYear()}-${String(date.g
 const bufferDays = 7;
 type Job = { key: string; first: number; last: number; preferred: number; actualLast: number };
 export type BalancedEvents = { assignments: Record<string, string>; unscheduled: Record<string, string>; dailyLimit: number; start: string; end: string; conflicts?: string[] };
-export type BalanceOptions = { weights?: ReadonlyMap<string,number>; maxPerDay?: number; pins?: Record<string, string>; preferWeekdays?: boolean };
+export type BalanceOptions = { weights?: ReadonlyMap<string,number>; maxPerDay?: number; pins?: Record<string, string>; latePins?: string[]; preferWeekdays?: boolean };
 
 /** One job per event or task group. Binary-search EDF feasibility minimizes the peak daily count. */
 export function balanceEvents(entries: readonly Entry[], now: Date, range?: { start: Date; end: Date } | null, options: BalanceOptions = {}, previous?: BalancedEvents | null): BalancedEvents {
@@ -28,7 +28,8 @@ export function balanceEvents(entries: readonly Entry[], now: Date, range?: { st
             const index = days.findIndex(day => balanceDay(day) === pin);
             const date = index >= 0 ? days[index] : null;
             const next = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1) : null;
-            if (!date || !next || (release && release >= next) || (deadline && (date >= deadline || (!entry.completed && deadline <= now)))) {
+            const confirmedLate = manual && options.latePins?.includes(key);
+            if (!date || !next || (release && release >= next) || (deadline && !confirmedLate && (date >= deadline || (!entry.completed && deadline <= now)))) {
                 if (manual) {result.unscheduled[key] = 'Pinned date conflicts with availability, deadline, or the planning range.'; continue;}
             } else {
                 result.assignments[key] = pin;

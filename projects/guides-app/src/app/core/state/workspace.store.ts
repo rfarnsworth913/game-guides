@@ -200,7 +200,8 @@ export class WorkspaceStore {
                 for (const entry of legacy) {
                     this.player[this.playerKey(entry)] ??= {
                         completed: entry.completed,
-                    ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}),
+                        ...(entry.lastLogin ? {lastLogin:entry.lastLogin} : {}),
+                        ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}),
                         quantity: entry.quantity,
                         target: entry.target,
                         ...(entry.storyRowCompletion
@@ -272,6 +273,7 @@ export class WorkspaceStore {
             for (const entry of entries) {
                 player[this.playerKey(entry)] = {
                     completed: entry.completed,
+                    ...(entry.lastLogin ? {lastLogin:entry.lastLogin} : {}),
                     ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}),
                     quantity: entry.quantity,
                     target: entry.target,
@@ -430,7 +432,9 @@ export class WorkspaceStore {
             // Include historical cycle keys and old row IDs; importing must not erase earlier tracking.
             const completion = Object.fromEntries([...new Set([...Object.keys(guest.storyRowCompletion ?? {}), ...Object.keys(account?.storyRowCompletion ?? {})])]
                 .filter(key => guest.storyRowCompletion?.[key] || account?.storyRowCompletion?.[key]).map(key => [key, true]));
+            const lastLogin = (guest.lastLogin?.day ?? '') > (account?.lastLogin?.day ?? '') ? guest.lastLogin : account?.lastLogin;
             result[key] = { completed: guest.completed || account?.completed || false,
+                ...(lastLogin ? {lastLogin} : {}),
                 ...(guest.eventCycle ? { eventCycle: guest.eventCycle } : {}),
                 quantity: Math.max(guest.quantity, account?.quantity ?? 0), target: Math.max(guest.target, account?.target ?? 0), storyRowCompletion: completion };
             // Explicit account builds take precedence; never combine two different equipment sets.
@@ -468,6 +472,7 @@ export class WorkspaceStore {
         if (sharedEvent) {
             const previous = this.entries().find(item => item.id === entry.id);
             let state: PlayerState = { completed: entry.completed,
+                    ...(entry.lastLogin ? {lastLogin:entry.lastLogin} : {}),
                     ...(entry.eventCycle ? {eventCycle:entry.eventCycle} : {}), quantity: entry.quantity, target: entry.target, ...(entry.storyRowCompletion ? { storyRowCompletion: entry.storyRowCompletion } : {}) };
             if (entry.kind === 'events' && previous && entry.completed !== previous.completed) {
                 try {state = setEventCompletion(sharedEvent, entry.completed, state);} catch (error) {this.error.set(error instanceof Error ? error.message : 'Invalid event progress.'); return false;}

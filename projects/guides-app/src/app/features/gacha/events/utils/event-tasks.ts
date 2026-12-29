@@ -1,3 +1,4 @@
+import { bonusDays } from '@common/events/bonus-days';
 import { eventObjectives } from '@common/events/event-progress';
 import { EventTaskCategory } from '@lib/enums/event-types.enum';
 import { storyCompletionKey, storyRowDone } from '@common/quests/story-guide';
@@ -8,6 +9,7 @@ import { eventDate } from './event-calendar';
 
 const labels = new Map<string, string>([
     [EventTaskCategory.Story, 'Story'], [EventTaskCategory.Limited, 'Limited tasks'],
+    [EventTaskCategory.Stage, 'Stages'], [EventTaskCategory.LimitedMission, 'Limited Missions'],
     [EventTaskCategory.Login, 'Daily login'], [EventTaskCategory.CharacterTrial, 'Character trials'],
     [EventTaskCategory.Permanent, 'Permanent'], [EventTaskCategory.Other, 'Other'],
 ]);
@@ -20,9 +22,29 @@ function category(type: string) {
 }
 
 
+/** Keep the full season in the planner and editor. Only the active cycle is actionable. */
+export function currentCycle(entry: Entry, now: number): Entry {
+    const story = entry.eventStory;
+    if (entry.game !== 'endfield' || entry.eventDefinition?.classification.subType !== 'Echoes of War' ||
+        !story?.rows.some(row => row.context?.startDate || row.context?.endDate)) {return entry;}
+    const active = (start?: string | Date | null, end?: string | Date | null) =>
+        (eventDate(start)?.getTime() ?? -Infinity) <= now && now < (eventDate(end, true)?.getTime() ?? Infinity);
+    const schedule = entry.eventDefinition.schedule;
+    const rows = active(schedule.startDate, schedule.endDate)
+        ? story.rows.filter(row => active(row.context?.startDate, row.context?.endDate)) : [];
+    return {...entry, eventStory: {...story, rows}};
+}
+
 export function taskGroups(entry: Entry) {
     const tracked = hasGroupTracking(entry.eventStory);
-    const rows = eventObjectives(entry).map(row => {
+    const objectives = eventObjectives(entry);
+    const numbered = !tracked && objectives.length > 0 && objectives.every(row => row.walkthroughStep && row.walkthroughDay);
+    const walkthrough = numbered || (!tracked && objectives.every(row =>
+        row.contentUrl?.startsWith('https://grandorder.gamepress.gg/p/') && row.contentUrl.includes('walkthrough')));
+    if (numbered) {objectives.sort((a,b)=>(a.walkthroughStep ?? 0)-(b.walkthroughStep ?? 0));}
+    let gate: string | undefined;
+    const rows = objectives.map((row,index) => {
+        if (numbered && row.context?.startDate) {gate = row.context.startDate;}
         // Only expand explicitly numbered login steps. A claim window alone does not specify a count.
         const login = /\b(login|log[ -]?in|sign[ -]?in)\b/i.test(row.contentType + ' ' + row.content);
         const day = row.loginDay ?? (login && Number(row.content.match(/\bday\s+(\d+)\b/i)?.[1]));
@@ -33,9 +55,13 @@ export function taskGroups(entry: Entry) {
         const route = group?.routesEnabled && group.routes?.find(item => item.objectiveIds?.includes(row.id));
         return {
             id: row.id, loginDate: date, route: route ? route.title : '', prerequisites: row.context?.prerequisites ?? [],
+            step: walkthrough ? row.walkthroughStep ?? index + 1 : 0,
+            walkthroughDay: numbered ? row.walkthroughDay : globalThis.undefined,
+            raid: walkthrough && /^(King Santa|Neco 108) - Final Battle$/.test(row.content) ? row.content.split(' - ')[0] : '',
             title: row.content, key: storyCompletionKey(entry, row), done: storyRowDone(entry, row),
-            category: tracked ? 'Objectives' : day ? 'Daily login' : category(row.contentType),
-            start: date || row.context?.startDate, end: date || row.context?.endDate,
+            notes:row.notes, reference: /^https?:\/\//i.test(row.contentUrl ?? '') && !walkthrough ? row.contentUrl : globalThis.undefined,
+            category: numbered ? 'Walkthrough · Day ' + row.walkthroughDay : tracked ? 'Objectives' : day ? 'Daily login' : category(row.contentType),
+            start: date || row.context?.startDate || gate, end: date || row.context?.endDate,
         };
     });
     const pending = new Set(rows.filter(row => !row.done).map(row => row.id));
@@ -43,6 +69,18 @@ export function taskGroups(entry: Entry) {
     const ready = rows.map(row => ({...row, blocked: !row.done && (!!chosen && !!row.route && chosen !== row.route || row.prerequisites.some(req => !!req.targetId && pending.has(req.targetId)))}));
     // Alternative paths share one assignment and the existing story completion rules.
     if (tracked) {return ready.length ? [ready] : [];}
+    // Keep untimed walkthrough steps with the preceding release across task types.
+    if (walkthrough && !ready.some(row => row.loginDate)) {
+        const releases: (typeof ready)[] = [];
+        for (const row of ready) {
+            const current = releases.at(-1);
+            if (!current || current[0].end !== row.end || (numbered ? current[0].walkthroughDay !== row.walkthroughDay :
+                row.start && current[0].start !== row.start)) {
+                releases.push([row]);
+            } else {current.push(row);}
+        }
+        return releases;
+    }
     const groups = new Map<string, typeof ready>();
     for (const row of ready) {
         const id = [row.category, row.start, row.end].join('|');
@@ -76,9 +114,26 @@ export function taskJobs(entry: Entry): Entry[] {
     });
 }
 
-export type DashboardObjective = Entry & { objectiveKey?: string; blocked?: string };
+export type DashboardObjective = Entry & { objectiveKey?: string; blocked?: string; loginDayKey?: string };
+
+/** A late claim consumes today's slot even if the original release was days ago. */
+export function loginForDay(entry: Entry, groups: ReturnType<typeof taskGroups>, jobs: Entry[], day: string, plan: BalancedEvents | null) {
+    const claims = groups.flatMap((group, i) => group.filter(row => row.loginDate).map(row => ({
+        row, assigned: plan?.assignments[balanceKey(jobs[i])]
+    })));
+    if (!claims.length) {return null;}
+    if (entry.lastLogin?.day === day) {
+        const saved = claims.find(item => item.row.key === entry.lastLogin?.key);
+        if (saved) {return saved.row;}
+    }
+    if (plan) {return claims.find(item => item.assigned === day)?.row ?? null;}
+    return claims.find(({row}) => row.loginDate <= day && !row.done)?.row ??
+        claims.find(({row}) => row.loginDate === day)?.row ?? null;
+}
 
 export function dashboardObjectives(entry: Entry, now: Date, plan: BalancedEvents | null): DashboardObjective[] {
+    const bonus = bonusDays(entry,now.getTime());
+    if (bonus) {return bonus.key ? [{...entry, completed:bonus.done, objectiveKey:bonus.key}] : [];}
     const groups = taskGroups(entry);
     if (!groups.length) {return [entry];}
     const jobs = taskJobs(entry);
@@ -86,16 +141,18 @@ export function dashboardObjectives(entry: Entry, now: Date, plan: BalancedEvent
     const rows = groups.flat();
 
     const route = rows.find(row => row.route && row.done)?.route;
-    const nextLogin = rows.find(row => row.loginDate && !row.done);
+    const nextLogin = loginForDay(entry, groups, jobs, today, plan);
     const result: DashboardObjective[] = [];
     for (const [i, group] of groups.entries()) {
-        if (plan && plan.assignments[balanceKey(jobs[i])] !== today) {continue;}
+        if (plan && plan.assignments[balanceKey(jobs[i])] !== today && !(nextLogin && group.includes(nextLogin))) {continue;}
+        if (group[0].step && (eventDate(group[0].start)?.getTime() ?? 0) > now.getTime()) {continue;}
         for (const row of group) {
             if (row.route && row.route !== route) {continue;}
-            if (!plan && row.loginDate && (row.loginDate > today || (row.done ? row.loginDate !== today : row !== nextLogin))) {continue;}
+            if (row.loginDate && row !== nextLogin) {continue;}
             if (!row.loginDate && ((eventDate(row.start)?.getTime() ?? 0) > now.getTime() ||
                 (eventDate(row.end,true)?.getTime() ?? Infinity) <= now.getTime())) {continue;}
             result.push({...entry, name:entry.name + ' \u00b7 ' + row.title, completed:row.done,
+                ...(row.loginDate ? {loginDayKey:today} : {}),
                 objectiveKey:row.key ?? row.id, blocked:!row.key ? 'Missing cycle' : row.blocked ? 'Complete prerequisite first' : ''});
         }
     }
@@ -106,5 +163,10 @@ export function dashboardObjectives(entry: Entry, now: Date, plan: BalancedEvent
 }
 
 export function assignedDays(entry: Entry, plan: BalancedEvents): string[] {
-    return taskJobs(entry).map(job => plan.assignments[balanceKey(job)]).filter(Boolean);
+    if (bonusDays(entry,Date.parse(plan.start))) {
+        const prefix = balanceKey(entry)+'#bonus-';
+        return [...new Set(Object.entries(plan.assignments).filter(([id]) => id.startsWith(prefix)).map(([,date]) => date))].sort();
+    }
+    return taskJobs(entry).filter(job => entry.completed || !job.completed)
+        .map(job => plan.assignments[balanceKey(job)]).filter(Boolean);
 }
