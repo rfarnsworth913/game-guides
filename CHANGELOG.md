@@ -6,6 +6,10 @@ See the [entry template and release checklist](docs/operations/release-policy.md
 
 ### Added
 
+- **Story guide** — Editors can link quest requirements to references, prerequisites, shared completion or inventory quantities. [e0560cb](https://github.com/rfarnsworth913/game-guides/commit/e0560cba9d1f308d382f5b0449f48d259bfe45c8)
+- **Progress** — Shared quest headers update the linked objective across guest and signed-in workspaces. [3c8c153](https://github.com/rfarnsworth913/game-guides/commit/3c8c15325e569e05bb411e879af0a42a3cb93ce3)
+- **Maintenance** — Preview content reference changes and compare player progress without writing to the database. [8aae9a5](https://github.com/rfarnsworth913/game-guides/commit/8aae9a5f649601c3ebc20436125cb60581cc2bc4)
+
 - **Events** — Track individual objectives, including numbered login days, with progress saved per player. [91de5d3](https://github.com/rfarnsworth913/game-guides/commit/91de5d390be6735c81fff9136dc29bb32d39dacb)
 - **Content Review** — Review weekly event proposals, edit titles and approve or dismiss selected objectives. [627fb92](https://github.com/rfarnsworth913/game-guides/commit/627fb926da7a093dc23fcd9c5690eea88528c60b)
 - **Dashboard** — Check off individual objectives and plan around prerequisites, missed logins and daily workload. [e42b5ff](https://github.com/rfarnsworth913/game-guides/commit/e42b5ff5acf59d7226751166d7619dc584e39762)

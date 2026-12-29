@@ -2,7 +2,7 @@
 
 Establish trustworthy delivery, private NAS operation and crawler automation, then selectively publish shared data and deploy externally. The NAS remains LAN/VPN-only. There is no permanent staging environment; use disposable CI and restore targets.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ 40c23ef81e6fa1210da017096d956ac92639ad72. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ 8aae9a5f649601c3ebc20436125cb60581cc2bc4. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -26,7 +26,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 | 04 - Release management and changelog lifecycle | 0/10 | [12 paths](#files-gl-rel) |
 | 05 - Private NAS deployment and controlled data | 0/10 | [11 paths](#files-gl-nas) |
 | 06 - NAS crawler scheduling and operational reports | 0/10 | [5 paths](#files-gl-cron) |
-| 07 - Shared catalog publication from NAS to remote DB | 0/10 | [80 paths](#files-gl-sync) |
+| 07 - Shared catalog publication from NAS to remote DB | 0/10 | [82 paths](#files-gl-sync) |
 | 08 - External hosting, friend review and ongoing go-live | 0/10 | [47 paths](#files-gl-pub) |
 
 Public hosting is a later separate decision, not public NAS exposure. There is one active deployment per target and no assumed permanent staging environment. Routine catalog publication must use a shared-data allowlist; a whole local DB restore is not a safe ongoing synchronization mechanism for a remote DB with personal accounts.
@@ -851,7 +851,7 @@ _Add evidence or decisions here._
 ### 07 - Shared catalog publication from NAS to remote DB
 
 <a id="files-gl-sync"></a>
-<details><summary>Individual files for GL-SYNC (80)</summary>
+<details><summary>Individual files for GL-SYNC (82)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
@@ -924,6 +924,8 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-reference.test.ts](../../projects/middleware/src/modules/documents/stories/content-reference.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-relationships.test.ts](../../projects/middleware/src/modules/documents/stories/content-relationships.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-checklist.test.ts](../../projects/middleware/src/modules/documents/stories/story-checklist.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.

@@ -2,7 +2,7 @@
 
 Close verified feature gaps after contract and ingestion work. Inventory, characters, equipment copies, teams and farming already have implementations; retain working behavior and extend missing capabilities. New weapon/equipment work in this plan is domain/API/test work, with no new UI.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ 40c23ef81e6fa1210da017096d956ac92639ad72. **0/60 complete**; 40 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ 8aae9a5f649601c3ebc20436125cb60581cc2bc4. **0/60 complete**; 40 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,7 +20,7 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - AI implementation discipline and legacy cleanup | 0/10 | [561 paths](#files-ai-leg) |
+| 01 - AI implementation discipline and legacy cleanup | 0/10 | [568 paths](#files-ai-leg) |
 | 02 - Inventory management completion and hardening | 0/10 | [23 paths](#files-ai-inv) |
 | 03 - Weapons and equipment tracking: domain/API only | 0/10 | [24 paths](#files-ai-eqp) |
 | 04 - Character management completion | 0/10 | [56 paths](#files-ai-chr) |
@@ -34,7 +34,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 ### 01 - AI implementation discipline and legacy cleanup
 
 <a id="files-ai-leg"></a>
-<details><summary>Individual files for AI-LEG (561)</summary>
+<details><summary>Individual files for AI-LEG (568)</summary>
 
 - [docs/work-plans/01-application-refactoring.md](../../docs/work-plans/01-application-refactoring.md) — Regenerate reference chapter.
 - [projects/common/achievements/achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) — Planned edit / compatibility check.
@@ -82,8 +82,11 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/common/player/player-progress.ts](../../projects/common/player/player-progress.ts) — Planned edit / compatibility check.
 - [projects/common/player/progress-activity.ts](../../projects/common/player/progress-activity.ts) — Planned edit / compatibility check.
 - [projects/common/player/teams.ts](../../projects/common/player/teams.ts) — Planned edit / compatibility check.
+- [projects/common/quests/content-reference.ts](../../projects/common/quests/content-reference.ts) — Planned edit / compatibility check.
+- [projects/common/quests/content-relationships.ts](../../projects/common/quests/content-relationships.ts) — Planned edit / compatibility check.
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
+- [projects/common/quests/shared-progress.ts](../../projects/common/quests/shared-progress.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-checklist.ts](../../projects/common/quests/story-checklist.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-content-types.ts](../../projects/common/quests/story-content-types.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) — Planned edit / compatibility check.
@@ -467,6 +470,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/content-reference.type.ts](../../projects/lib/types/content-reference.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/content-review.type.ts](../../projects/lib/types/content-review.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Planned edit / compatibility check.
@@ -546,6 +550,8 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-reference.test.ts](../../projects/middleware/src/modules/documents/stories/content-reference.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-relationships.test.ts](../../projects/middleware/src/modules/documents/stories/content-relationships.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-checklist.test.ts](../../projects/middleware/src/modules/documents/stories/story-checklist.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
@@ -591,6 +597,7 @@ AR tasks own structural refactoring, DP tasks own ingestion, AI tasks own missin
 - [projects/middleware/src/modules/progress/progress.service.ts](../../projects/middleware/src/modules/progress/progress.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/progress/redemption.test.ts](../../projects/middleware/src/modules/progress/redemption.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/progress/redemption.ts](../../projects/middleware/src/modules/progress/redemption.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/progress/shared-progress.test.ts](../../projects/middleware/src/modules/progress/shared-progress.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/teams/teams.service.ts](../../projects/middleware/src/modules/teams/teams.service.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/teams/teams.test.ts](../../projects/middleware/src/modules/teams/teams.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/tests/helpers/test-support.ts](../../projects/middleware/src/tests/helpers/test-support.ts) — Planned edit / compatibility check.

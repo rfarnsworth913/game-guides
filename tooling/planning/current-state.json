@@ -1,6 +1,9 @@
 {
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-28",
   "completed": [
+    "Phase 4 — Resolve game-scoped links and validate prerequisites, shared owners and inventory quantities (e0560cb).",
+    "Phase 4 — Edit quest-chain relationships and route shared completion to the owner for guests and signed-in players (3c8c153).",
+    "Phase 4 — Added the [read-only content reference audit](content-reference-audit.md) (8aae9a5). Keep historical progress and use the existing default for implicit prerequisites. No production rewrite is needed.",
     "Imported 296 objectives for 34 events across seven games. Preserved existing player progress and checked repeat imports for duplicates.",
     "Weekly event discovery sends new proposals to Content Review. Editors can approve edited titles, ignore a scan or reject future matches.",
     "The planner groups story objectives, schedules missed logins and checks prerequisites. Both dashboards save individual objective progress.",
@@ -26,6 +29,9 @@
     "Checklist Grid sub-template delivered for story rows and tracked headers/routes. It supports independent private progress, optional parent totals, responsive columns, bulk entry creation, duplication, ordering, references and missable indicators. Existing content needs no migration."
   ],
   "verification": [
+    "Phase 4 — All 1,274 tests passed across tooling, middleware, UI and parsers. Full lint passed with zero errors and 57,210 warnings.",
+    "Phase 4 — Headed browser tests passed for guest import, two-tab synchronization, shared completion, undo, reload and recurring events.",
+    "Phase 4 — npm run middleware:reference-audit resolved all 41 targets across 18 games. One simulated conversion preserved completion totals. A second pass made no changes.",
     "2026-12-27: Scanned all nine games and shared channels in a visible browser. FGO and Girls? Frontline 2 version retries succeeded with system certificates. The corrected Silver Palace scan returned four Brainstorm phases. Verified 50 pending objectives across four events through the middleware projection. No proposals were approved.",
     "2026-12-27: Passed 236 middleware, 646 UI, 304 parser, 21 tooling and 14 extraction tests. Both browser smoke suites passed in visible browsers. The production build passed with an initial bundle warning.",
     "2026-12-19 - The NTE update passed 254 parser tests, 229 middleware tests and both TypeScript checks. The event report lists 251 records, 34 missing subtypes and six possible duplicate groups.",
@@ -41,6 +47,7 @@
     "2026-12-06: read-only schedule/link audit covered 268 stored events without reported issues. Database backups and migration reports were preserved."
   ],
   "remaining": [
+    "Retain 1,144 unmatched progress keys and 44 historical row exceptions. Require archive evidence before remapping any of them.",
     "Confirm the Endfield Northward to Peril date range, resolve the ambiguous Genshin achievement The Final Fonta Sea and check the GamePress walkthrough redirect for numbered steps.",
     "Reduce the initial UI bundle below the 650 kB warning threshold.",
     "Review the 134 flagged character records. Fill unknown text and IDs (empty strings) and numeric limits (-1). Six games lack configured progression rules. Verify Genshin ascension caps and Endfield Potential. Keep workspace editing and calculation projections until the UI supports the new contracts directly.",

@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
+Generated 2026-12-28 (America/New_York). **117 files; 274 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -19,6 +19,8 @@ Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 | [projects/common/images/image-categories.ts](#types-projects-common-images-image-categories-ts) | 1 |
 | [projects/common/inventory/inventory-crafting.ts](#types-projects-common-inventory-inventory-crafting-ts) | 1 |
 | [projects/common/inventory/inventory-requirements.ts](#types-projects-common-inventory-inventory-requirements-ts) | 2 |
+| [projects/common/quests/content-relationships.ts](#types-projects-common-quests-content-relationships-ts) | 1 |
+| [projects/common/quests/shared-progress.ts](#types-projects-common-quests-shared-progress-ts) | 2 |
 | [projects/common/workspace/entity-id.ts](#types-projects-common-workspace-entity-id-ts) | 1 |
 | [projects/common/workspace/game-overview.ts](#types-projects-common-workspace-game-overview-ts) | 1 |
 | [projects/data-parser/src/sync/achievement-source.ts](#types-projects-data-parser-src-sync-achievement-source-ts) | 3 |
@@ -55,7 +57,6 @@ Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 | [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts](#types-projects-guides-app-src-app-features-games-collection-characters-components-character-details-character-details-ts) | 1 |
 | [projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts](#types-projects-guides-app-src-app-features-games-collection-characters-enums-characters-enum-ts) | 2 |
 | [projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts](#types-projects-guides-app-src-app-features-games-collection-characters-types-character-display-type-ts) | 2 |
-| [projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts](#types-projects-guides-app-src-app-features-games-guides-story-components-context-editor-chain-requirements-ts) | 1 |
 | [projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts](#types-projects-guides-app-src-app-features-games-guides-story-state-story-position-store-ts) | 1 |
 | [projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts](#types-projects-guides-app-src-app-features-games-guides-story-utils-story-requirement-links-ts) | 1 |
 | [projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts](#types-projects-guides-app-src-app-features-games-guides-story-utils-story-search-ts) | 1 |
@@ -80,6 +81,7 @@ Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 | [projects/lib/types/character-rules.type.ts](#types-projects-lib-types-character-rules-type-ts) | 5 |
 | [projects/lib/types/character.type.ts](#types-projects-lib-types-character-type-ts) | 7 |
 | [projects/lib/types/collectibles.type.ts](#types-projects-lib-types-collectibles-type-ts) | 2 |
+| [projects/lib/types/content-reference.type.ts](#types-projects-lib-types-content-reference-type-ts) | 2 |
 | [projects/lib/types/content-review.type.ts](#types-projects-lib-types-content-review-type-ts) | 8 |
 | [projects/lib/types/dashboard.type.ts](#types-projects-lib-types-dashboard-type-ts) | 6 |
 | [projects/lib/types/data-collections.type.ts](#types-projects-lib-types-data-collections-type-ts) | 1 |
@@ -103,7 +105,7 @@ Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 | [projects/lib/types/story-checklist.type.ts](#types-projects-lib-types-story-checklist-type-ts) | 2 |
 | [projects/lib/types/story-content.type.ts](#types-projects-lib-types-story-content-type-ts) | 1 |
 | [projects/lib/types/story-context.type.ts](#types-projects-lib-types-story-context-type-ts) | 1 |
-| [projects/lib/types/story-group.type.ts](#types-projects-lib-types-story-group-type-ts) | 2 |
+| [projects/lib/types/story-group.type.ts](#types-projects-lib-types-story-group-type-ts) | 3 |
 | [projects/lib/types/story-link-source.type.ts](#types-projects-lib-types-story-link-source-type-ts) | 1 |
 | [projects/lib/types/story-template.type.ts](#types-projects-lib-types-story-template-type-ts) | 2 |
 | [projects/lib/types/team.type.ts](#types-projects-lib-types-team-type-ts) | 1 |
@@ -189,6 +191,27 @@ Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | MaterialRequirementBreakdown | type | exported | 2 | [27](../../projects/common/inventory/inventory-requirements.ts#L27) |
 | ☐ | InventoryItemView | type | exported | 10 | [28](../../projects/common/inventory/inventory-requirements.ts#L28) |
+
+<!-- type-file:projects/common/quests/content-relationships.ts -->
+<a id="types-projects-common-quests-content-relationships-ts"></a>
+## [projects/common/quests/content-relationships.ts](../../projects/common/quests/content-relationships.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | ContentEdge | type | exported | 3 | [10](../../projects/common/quests/content-relationships.ts#L10) |
+
+<!-- type-file:projects/common/quests/shared-progress.ts -->
+<a id="types-projects-common-quests-shared-progress-ts"></a>
+## [projects/common/quests/shared-progress.ts](../../projects/common/quests/shared-progress.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | States | type | local / ambient | 2 | [9](../../projects/common/quests/shared-progress.ts#L9) |
+| ☐ | Slot | type | local / ambient | 1 | [10](../../projects/common/quests/shared-progress.ts#L10) |
 
 <!-- type-file:projects/common/workspace/entity-id.ts -->
 <a id="types-projects-common-workspace-entity-id-ts"></a>
@@ -579,16 +602,6 @@ Re-exports:
 | ☑ | CharacterCardViewModel | type | exported | 2 | [6](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts#L6) |
 | ☑ | CharacterLevelViewModel | type | exported | 1 | [27](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts#L27) |
 
-<!-- type-file:projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts -->
-<a id="types-projects-guides-app-src-app-features-games-guides-story-components-context-editor-chain-requirements-ts"></a>
-## [projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | Requirement | type | local / ambient | 3 | [12](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts#L12) |
-
 <!-- type-file:projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts -->
 <a id="types-projects-guides-app-src-app-features-games-guides-story-state-story-position-store-ts"></a>
 ## [projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts](../../projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts)
@@ -607,7 +620,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | RequirementLink | type | exported | 3 | [6](../../projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts#L6) |
+| ☐ | RequirementLink | type | exported | 3 | [7](../../projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts#L7) |
 
 <!-- type-file:projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts -->
 <a id="types-projects-guides-app-src-app-features-games-guides-story-utils-story-search-ts"></a>
@@ -757,7 +770,7 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | EventTaskCategory | enum | exported | 17 | [2](../../projects/lib/enums/event-types.enum.ts#L2) |
 | ☐ | EventType | enum | exported | 130 | [13](../../projects/lib/enums/event-types.enum.ts#L13) |
-| ☐ | EventRecurrence | enum | exported | 157 | [23](../../projects/lib/enums/event-types.enum.ts#L23) |
+| ☐ | EventRecurrence | enum | exported | 158 | [23](../../projects/lib/enums/event-types.enum.ts#L23) |
 | ☐ | EventAvailability | enum | exported | 99 | [33](../../projects/lib/enums/event-types.enum.ts#L33) |
 
 <!-- type-file:projects/lib/enums/games.enum.ts -->
@@ -793,7 +806,7 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | StoryTrackingMode | enum | exported | 18 | [1](../../projects/lib/enums/story-tracking.enum.ts#L1) |
 | ☐ | StoryAvailability | enum | exported | 16 | [9](../../projects/lib/enums/story-tracking.enum.ts#L9) |
-| ☐ | StoryRequirementType | enum | exported | 58 | [16](../../projects/lib/enums/story-tracking.enum.ts#L16) |
+| ☐ | StoryRequirementType | enum | exported | 64 | [16](../../projects/lib/enums/story-tracking.enum.ts#L16) |
 
 <!-- type-file:projects/lib/types/achievements.type.ts -->
 <a id="types-projects-lib-types-achievements-type-ts"></a>
@@ -859,6 +872,17 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☑ | CollectibleCategory | type | exported | 6 | [1](../../projects/lib/types/collectibles.type.ts#L1) |
 | ☑ | Collectible | type | exported | 2 | [12](../../projects/lib/types/collectibles.type.ts#L12) |
+
+<!-- type-file:projects/lib/types/content-reference.type.ts -->
+<a id="types-projects-lib-types-content-reference-type-ts"></a>
+## [projects/lib/types/content-reference.type.ts](../../projects/lib/types/content-reference.type.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | ContentTarget | type | exported | 18 | [3](../../projects/lib/types/content-reference.type.ts#L3) |
+| ☐ | ContentReference | type | exported | 6 | [10](../../projects/lib/types/content-reference.type.ts#L10) |
 
 <!-- type-file:projects/lib/types/content-review.type.ts -->
 <a id="types-projects-lib-types-content-review-type-ts"></a>
@@ -1174,7 +1198,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | StoryContext | type | exported | 22 | [4](../../projects/lib/types/story-context.type.ts#L4) |
+| ☐ | StoryContext | type | exported | 21 | [4](../../projects/lib/types/story-context.type.ts#L4) |
 
 <!-- type-file:projects/lib/types/story-group.type.ts -->
 <a id="types-projects-lib-types-story-group-type-ts"></a>
@@ -1184,8 +1208,9 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | StoryRoute | type | exported | 12 | [6](../../projects/lib/types/story-group.type.ts#L6) |
-| ☐ | StoryGroup | type | exported | 26 | [18](../../projects/lib/types/story-group.type.ts#L18) |
+| ☐ | ChainRequirement | type | exported | 8 | [6](../../projects/lib/types/story-group.type.ts#L6) |
+| ☐ | StoryRoute | type | exported | 12 | [12](../../projects/lib/types/story-group.type.ts#L12) |
+| ☐ | StoryGroup | type | exported | 26 | [24](../../projects/lib/types/story-group.type.ts#L24) |
 
 <!-- type-file:projects/lib/types/story-link-source.type.ts -->
 <a id="types-projects-lib-types-story-link-source-type-ts"></a>
@@ -1241,9 +1266,9 @@ Re-exports:
 | ☐ | WorkspaceCharacterDefinition | type | exported | 16 | [27](../../projects/lib/types/workspace.type.ts#L27) |
 | ☐ | WorkspaceCharacterRules | type | exported | 79 | [44](../../projects/lib/types/workspace.type.ts#L44) |
 | ☐ | WorkspaceCharacterCollection | type | exported | 17 | [61](../../projects/lib/types/workspace.type.ts#L61) |
-| ☐ | Kind | type | exported | 6 | [63](../../projects/lib/types/workspace.type.ts#L63) |
-| ☐ | Entry | type | exported | 430 | [74](../../projects/lib/types/workspace.type.ts#L74) |
-| ☐ | PlayerState | type | exported | 79 | [123](../../projects/lib/types/workspace.type.ts#L123) |
+| ☐ | Kind | type | exported | 7 | [63](../../projects/lib/types/workspace.type.ts#L63) |
+| ☐ | Entry | type | exported | 450 | [74](../../projects/lib/types/workspace.type.ts#L74) |
+| ☐ | PlayerState | type | exported | 85 | [123](../../projects/lib/types/workspace.type.ts#L123) |
 | ☐ | LegacyCatalogEntry | type | exported | 6 | [136](../../projects/lib/types/workspace.type.ts#L136) |
 | ☐ | DomainField | type | local / ambient | 3 | [139](../../projects/lib/types/workspace.type.ts#L139) |
 | ☐ | CatalogFields | type | local / ambient | 5 | [141](../../projects/lib/types/workspace.type.ts#L141) |
@@ -1253,7 +1278,7 @@ Re-exports:
 | ☐ | StoryCatalogEntry | type | exported | 1 | [145](../../projects/lib/types/workspace.type.ts#L145) |
 | ☐ | InventoryCatalogEntry | type | exported | 4 | [146](../../projects/lib/types/workspace.type.ts#L146) |
 | ☐ | OtherCatalogEntry | type | local / ambient | 1 | [147](../../projects/lib/types/workspace.type.ts#L147) |
-| ☐ | CatalogEntry | type | exported | 80 | [148](../../projects/lib/types/workspace.type.ts#L148) |
+| ☐ | CatalogEntry | type | exported | 87 | [148](../../projects/lib/types/workspace.type.ts#L148) |
 | ☐ | GameSnapshot | type | exported | 23 | [149](../../projects/lib/types/workspace.type.ts#L149) |
 
 <!-- type-file:projects/lib/types/world-quest.type.ts -->
@@ -1383,7 +1408,7 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | StoredRules | type | exported | 9 | [9](../../projects/middleware/src/modules/documents/character-document.ts#L9) |
 | ☐ | StoredSkill | type | local / ambient | 5 | [16](../../projects/middleware/src/modules/documents/character-document.ts#L16) |
-| ☐ | StoredCharacter | type | exported | 9 | [17](../../projects/middleware/src/modules/documents/character-document.ts#L17) |
+| ☐ | StoredCharacter | type | exported | 10 | [17](../../projects/middleware/src/modules/documents/character-document.ts#L17) |
 
 <!-- type-file:projects/middleware/src/modules/documents/game-document.ts -->
 <a id="types-projects-middleware-src-modules-documents-game-document-ts"></a>
@@ -1458,7 +1483,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | State | type | local / ambient | 3 | [4](../../projects/middleware/src/modules/progress/character-progress-document.ts#L4) |
-| ☐ | StoredState | type | exported | 3 | [5](../../projects/middleware/src/modules/progress/character-progress-document.ts#L5) |
+| ☐ | StoredState | type | exported | 4 | [5](../../projects/middleware/src/modules/progress/character-progress-document.ts#L5) |
 
 <!-- type-file:projects/middleware/src/modules/progress/progress.repository.ts -->
 <a id="types-projects-middleware-src-modules-progress-progress-repository-ts"></a>

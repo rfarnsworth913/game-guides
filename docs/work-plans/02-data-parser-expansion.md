@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-28 (America/New_York), checkout dev @ 40c23ef81e6fa1210da017096d956ac92639ad72. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ 8aae9a5f649601c3ebc20436125cb60581cc2bc4. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,13 +20,13 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Ingestion contracts and source capabilities | 0/10 | [108 paths](#files-dp-con) |
+| 01 - Ingestion contracts and source capabilities | 0/10 | [109 paths](#files-dp-con) |
 | 02 - Materials data parsing | 0/10 | [62 paths](#files-dp-mat) |
 | 03 - Weapons data parsing | 0/10 | [67 paths](#files-dp-wpn) |
 | 04 - Equipment data parsing | 0/10 | [58 paths](#files-dp-eqp) |
 | 05 - Character data parsing | 0/10 | [69 paths](#files-dp-chr) |
 | 06 - Detailed events and recurring activities | 0/10 | [22 paths](#files-dp-evd) |
-| 07 - Content deltas and safe publication | 0/10 | [116 paths](#files-dp-del) |
+| 07 - Content deltas and safe publication | 0/10 | [121 paths](#files-dp-del) |
 | 08 - Per-game rollout and proposed next capabilities | 0/10 | [12 paths](#files-dp-ext) |
 
 Supported source scope starts with every parser configuration: Endfield, FGO, Genshin, GF2, Star Rail, NTE, Wuthering Waves and ZZZ. Final Fantasy XIV is excluded by the existing parser scope; new game configurations must be added to the capability matrix. Unsupported systems are explicit, not fabricated universal weapon/equipment rules.
@@ -36,7 +36,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 ### 01 - Ingestion contracts and source capabilities
 
 <a id="files-dp-con"></a>
-<details><summary>Individual files for DP-CON (108)</summary>
+<details><summary>Individual files for DP-CON (109)</summary>
 
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
@@ -116,6 +116,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/collectibles.type.ts](../../projects/lib/types/collectibles.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/content-reference.type.ts](../../projects/lib/types/content-reference.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/content-review.type.ts](../../projects/lib/types/content-review.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/data-collections.type.ts](../../projects/lib/types/data-collections.type.ts) — Planned edit / compatibility check.
@@ -1156,10 +1157,13 @@ _Add evidence or decisions here._
 ### 07 - Content deltas and safe publication
 
 <a id="files-dp-del"></a>
-<details><summary>Individual files for DP-DEL (116)</summary>
+<details><summary>Individual files for DP-DEL (121)</summary>
 
+- [projects/common/quests/content-reference.ts](../../projects/common/quests/content-reference.ts) — Planned edit / compatibility check.
+- [projects/common/quests/content-relationships.ts](../../projects/common/quests/content-relationships.ts) — Planned edit / compatibility check.
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
+- [projects/common/quests/shared-progress.ts](../../projects/common/quests/shared-progress.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-checklist.ts](../../projects/common/quests/story-checklist.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-content-types.ts](../../projects/common/quests/story-content-types.ts) — Planned edit / compatibility check.
 - [projects/common/quests/story-group-progress.ts](../../projects/common/quests/story-group-progress.ts) — Planned edit / compatibility check.
@@ -1265,6 +1269,8 @@ _Add evidence or decisions here._
 - [projects/middleware/src/modules/documents/main-quests/main-quest-document.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest-document.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stored-document.types.ts](../../projects/middleware/src/modules/documents/stored-document.types.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-reference.test.ts](../../projects/middleware/src/modules/documents/stories/content-reference.test.ts) — Planned edit / compatibility check.
+- [projects/middleware/src/modules/documents/stories/content-relationships.test.ts](../../projects/middleware/src/modules/documents/stories/content-relationships.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-checklist.test.ts](../../projects/middleware/src/modules/documents/stories/story-checklist.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.test.ts](../../projects/middleware/src/modules/documents/stories/story-document.test.ts) — Planned edit / compatibility check.
 - [projects/middleware/src/modules/documents/stories/story-document.ts](../../projects/middleware/src/modules/documents/stories/story-document.ts) — Planned edit / compatibility check.
