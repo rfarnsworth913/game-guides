@@ -14,13 +14,13 @@ export const defaultGearImagesPath = fileURLToPath(new URL("../../../guides-app/
 
 const nextRequest = new Map<string, number>();
 const blockedUntil = new Map<string, number>();
-async function imageResponse(url: URL): Promise<Response> {
+async function imageResponse(url: URL, interval: number): Promise<Response> {
     for (let attempt = 0; ; attempt++) {
         const blocked = blockedUntil.get(url.hostname) ?? 0;
         if (blocked > Date.now()) { throw new Error(`Gear icon source rate limited until ${new Date(blocked).toISOString()}.`); }
         if (url.hostname === "endfield.wiki.gg") {
             const reserved = Math.max(Date.now(), nextRequest.get(url.hostname) ?? 0);
-            nextRequest.set(url.hostname, reserved + 1500);
+            nextRequest.set(url.hostname, reserved + interval);
             await delay(Math.max(0, reserved - Date.now()));
             if ((blockedUntil.get(url.hostname) ?? 0) > Date.now()) { throw new Error("Gear icon source rate limited; retry later."); }
         }
@@ -46,9 +46,8 @@ async function imageResponse(url: URL): Promise<Response> {
     }
 }
 
-/** Controlled source hosts only; redirects cannot fetch internal hosts or write arbitrary paths. */
-export async function downloadGearIcon(source: GearSource, url: string, item: GearSourceItem, root = process.env["PARSER_IMAGES_PATH"] ?? defaultGearImagesPath): Promise<string> {
-    if (!/^[a-z0-9-]+$/.test(source.gameFolder) || (!isValidId(EntityType.Equipment, item.id) && !/^[a-f0-9]{24}$/.test(item.id))) { throw new Error("Invalid gear image path."); }
+async function downloadIcon(source: {gameFolder:string}, url: string, item: {id:string;name:string}, root: string): Promise<string> {
+    if (!/^[a-z0-9-]+$/.test(source.gameFolder)) { throw new Error("Invalid gear image path."); }
     const name = `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 70) || "gear"}-${item.id}.webp`;
     const folder = resolve(root, source.gameFolder, "icons");
     const target = join(folder, name);
@@ -60,7 +59,7 @@ export async function downloadGearIcon(source: GearSource, url: string, item: Ge
     let response: Response | undefined;
     for (let redirect = 0; redirect < 4; redirect++) {
         if (current.protocol !== "https:" || current.port || current.username || current.password || !hosts.has(current.hostname)) { throw new Error("Untrusted gear image URL."); }
-        response = await imageResponse(current);
+        response = await imageResponse(current, isValidId(EntityType.Material,item.id) ? 6000 : 1500);
         if (response.status >= 300 && response.status < 400) {
             const location = response.headers.get("location");
             await response.body?.cancel();
@@ -84,4 +83,15 @@ export async function downloadGearIcon(source: GearSource, url: string, item: Ge
     await writeFile(temporary, image);
     await rename(temporary, target);
     return `${source.gameFolder}/icons/${name}`;
+}
+
+/** Controlled source hosts only; redirects cannot fetch internal hosts or write arbitrary paths. */
+export async function downloadGearIcon(source: GearSource, url: string, item: GearSourceItem, root = process.env["PARSER_IMAGES_PATH"] ?? defaultGearImagesPath): Promise<string> {
+    if (!isValidId(EntityType.Equipment, item.id) && !/^[a-f0-9]{24}$/.test(item.id)) { throw new Error("Invalid gear image path."); }
+    return downloadIcon(source, url, item, root);
+}
+
+export function downloadMaterialIcon(url: string, item: {id:string; name:string}, root: string): Promise<string> {
+    if (!isValidId(EntityType.Material, item.id)) { throw new Error("Invalid material image path."); }
+    return downloadIcon({gameFolder:"arknights-endfield"}, url, item, root);
 }
