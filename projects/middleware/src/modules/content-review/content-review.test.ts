@@ -102,10 +102,14 @@ await test("source-specific ignored sections remove references while retaining o
             const path = join(directory, "endfield", `page-endfield.wiki.gg-${createHash("sha256").update(pageUrl).digest("hex").slice(0, 24)}.json`);
             await writeFile(path, JSON.stringify({ data: { tables: [table(" References ", pageUrl === url ? "Ignored" : "RetainedReference"),
                 { ...table('An individual area[]', 'Anchor'), sectionPath: ['Space Anchors[]', 'Dawn[]', 'An individual area[]'] },
+                table("Albums[]", "IgnoredAlbum"),
+                table("Navigation[]", "IgnoredAlbum"),
+                { ...table("Releases", "IgnoredRelease"), sectionPath: [" Albums [edit] "] },
+                table("Mini Albums[]", "MiniAlbum"),
                 table("Zones", "RetainedZone")] } }));
         }
         const result = await new ContentReviewRepository(directory, registry).read();
-        assert.deepEqual(result.items.map(item => item.title), ["RetainedZone", "RetainedReference", "Anchor"]);
+        assert.deepEqual(result.items.map(item => item.title), ["MiniAlbum", "RetainedZone", "RetainedReference", "Anchor"]);
         assert.equal(result.sources.length, 2);
     } finally {
         assert.ok(resolve(directory).startsWith(resolve(tmpdir(), "gg-review-")));

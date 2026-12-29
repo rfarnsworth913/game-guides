@@ -53,14 +53,20 @@ export class ContentReviewRepository {
                 let capture: Capture;
                 try { capture = JSON.parse(await readFile(file, "utf8")) as Capture; }
                 catch { row.status = "failed"; row.detail = "Capture file is unavailable or unreadable."; continue; }
+                const ignoredSections = new Set((source.ignoredSections ?? []).map(sectionName));
+                const sections = (table: Capture["data"]["tables"][number]) => [table.heading, ...table.sectionPath ?? []].map(sectionName);
+                // Navigation tables can repeat the same album links on a soundtrack page.
+                const albumUrls = new Set(capture.data.tables.filter(table => sections(table).includes("albums"))
+                    .flatMap(table => table.rows.flatMap(row => row.flatMap(cell => cell.links.map(link => link.url)))));
                 for (const table of capture.data.tables) {
-                    if (source.ignoredSections?.some(heading => [table.heading, ...table.sectionPath ?? []].some(parent => sectionName(parent) === sectionName(heading)))) { continue; }
+                    const headings = sections(table);
+                    if (headings.includes("albums") || headings.some(heading => ignoredSections.has(heading))) { continue; }
                     for (const cells of table.rows) {
                         const link = cells.flatMap(cell => cell.links).find(item =>
                             item.text.trim() && !(gf2Events && (/^\[\d+\]$/.test(item.text.trim()) ||
                                 item.url === 'https://iopwiki.com/wiki/Sakura_(GFL2)')) &&
                             /^https?:\/\//.test(item.url) && !/(?:\/wiki\/)(?:File|Category|Template|Special):/i.test(item.url));
-                        if (!link) { continue; }
+                        if (!link || (headings.includes("navigation") && albumUrls.has(link.url))) { continue; }
                         const id = hash(`${game.gameId}/${link.url}`);
                         if (seen.has(id)) { continue; } seen.add(id);
                         data.items.push({ ...row, id, title: link.text.trim(), url: link.url, category: table.heading.trim() || "Unclassified", status: "needs-comparison", detail: cells.map(cell => cell.text).join(" / ").slice(0, 500) });
