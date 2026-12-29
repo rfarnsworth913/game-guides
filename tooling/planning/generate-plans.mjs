@@ -100,10 +100,10 @@ export function classify(path) {
     if (/projects\/lib\/types\/(games|version)\.type\.ts$/.test(path)) return own('AR-T01-010');
     if (path.startsWith('projects/lib/types/') || path.startsWith('projects/lib/enums/')) return own('AR-T02-010');
     if (path.startsWith('projects/lib/constants/')) return own('AR-T03-010');
-    if (/projects\/common\/events\/|\/modules\/events\/|\/features\/gacha\/events\//.test(path)) return own('AR-EVT-010');
+    if (/projects\/common\/events\/|\/modules\/events\/|\/features\/games\/activities\/events\//.test(path)) return own('AR-EVT-010');
     if (/projects\/common\/quests\/|\/modules\/documents\/stories\//.test(path)) return own('AR-ST1-010');
-    if (path.includes('/features/gacha/story-guide/')) return own('AR-ST2-010');
-    if (/projects\/common\/workspace\/|\/modules\/(games|game-library)\/|\/features\/global\/game-library\/|\/game-manager\/|\/game-navigation[^/]*\.ts$/.test(path)) return own('AR-GAM-010');
+    if (path.includes('/features/games/guides/story/')) return own('AR-ST2-010');
+    if (/projects\/common\/workspace\/|\/modules\/(games|game-library)\/|\/features\/workspace\/game-library\/|\/game-configuration\/|\/game-navigation[^/]*\.ts$/.test(path)) return own('AR-GAM-010');
     if (path.startsWith('tooling/')) return own('AR-OPS-001');
     if (path.startsWith('docs/') || /^(README|THEME|CHANGLOG)\.md$/.test(path)) return own('AR-OPS-003');
     if (path.startsWith('.github/')) return own('AR-OPS-001');

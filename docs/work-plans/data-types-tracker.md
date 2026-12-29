@@ -1,6 +1,6 @@
 # Data types tracker
 
-Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
+Generated 2026-12-28 (America/New_York). **115 files; 269 declarations.**
 
 - Covers type aliases, interfaces and enums in maintained TypeScript files throughout the repository, including tests and local declarations.
 - Includes shared type barrels even when they only re-export declarations. Imports and runtime classes are not counted as data-type declarations.
@@ -26,10 +26,11 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 | [projects/data-parser/src/sync/collectible-review.ts](#types-projects-data-parser-src-sync-collectible-review-ts) | 2 |
 | [projects/data-parser/src/sync/endfield-items.ts](#types-projects-data-parser-src-sync-endfield-items-ts) | 2 |
 | [projects/data-parser/src/sync/extract.ts](#types-projects-data-parser-src-sync-extract-ts) | 1 |
-| [projects/data-parser/src/sync/game-sync.ts](#types-projects-data-parser-src-sync-game-sync-ts) | 1 |
+| [projects/data-parser/src/sync/game-sync.ts](#types-projects-data-parser-src-sync-game-sync-ts) | 2 |
 | [projects/data-parser/src/sync/gear-review.ts](#types-projects-data-parser-src-sync-gear-review-ts) | 1 |
 | [projects/data-parser/src/sync/genshin-event-types.ts](#types-projects-data-parser-src-sync-genshin-event-types-ts) | 1 |
 | [projects/data-parser/src/sync/index-sources.ts](#types-projects-data-parser-src-sync-index-sources-ts) | 4 |
+| [projects/data-parser/src/sync/retry-queue.ts](#types-projects-data-parser-src-sync-retry-queue-ts) | 1 |
 | [projects/data-parser/src/sync/runner.ts](#types-projects-data-parser-src-sync-runner-ts) | 1 |
 | [projects/data-parser/src/sync/source-adapters.ts](#types-projects-data-parser-src-sync-source-adapters-ts) | 1 |
 | [projects/data-parser/src/sync/source-archive.ts](#types-projects-data-parser-src-sync-source-archive-ts) | 2 |
@@ -42,21 +43,23 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 | [projects/data-parser/src/test/mocks/chalk.ts](#types-projects-data-parser-src-test-mocks-chalk-ts) | 1 |
 | [projects/guides-app/src/app/core/auth/auth.store.ts](#types-projects-guides-app-src-app-core-auth-auth-store-ts) | 1 |
 | [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](#types-projects-guides-app-src-app-core-state-services-guest-progress-storage-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](#types-projects-guides-app-src-app-features-gacha-characters-components-character-details-character-details-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](#types-projects-guides-app-src-app-features-gacha-characters-enums-characters-enum-ts) | 2 |
-| [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](#types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts) | 2 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-balance-ts) | 3 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-calendar-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-list-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-schedule-preferences-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-tasks-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](#types-projects-guides-app-src-app-features-gacha-events-utils-event-view-preferences-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](#types-projects-guides-app-src-app-features-gacha-farming-state-farming-preferences-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts](#types-projects-guides-app-src-app-features-gacha-story-guide-components-context-editor-chain-requirements-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](#types-projects-guides-app-src-app-features-gacha-story-guide-state-story-position-store-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](#types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-requirement-links-ts) | 1 |
-| [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](#types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-search-ts) | 1 |
-| [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](#types-projects-guides-app-src-app-layouts-main-layout-components-game-manager-game-manager-ts) | 2 |
+| [projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts](#types-projects-guides-app-src-app-features-administration-game-configuration-game-manager-ts) | 2 |
+| [projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts](#types-projects-guides-app-src-app-features-games-activities-events-pages-events-redemption-codes-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-balance-ts) | 3 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-calendar-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-list-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-move-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-schedule-preferences-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-tasks-ts) | 1 |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts](#types-projects-guides-app-src-app-features-games-activities-events-utils-event-view-preferences-ts) | 1 |
+| [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts](#types-projects-guides-app-src-app-features-games-collection-characters-components-character-details-character-details-ts) | 1 |
+| [projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts](#types-projects-guides-app-src-app-features-games-collection-characters-enums-characters-enum-ts) | 2 |
+| [projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts](#types-projects-guides-app-src-app-features-games-collection-characters-types-character-display-type-ts) | 2 |
+| [projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts](#types-projects-guides-app-src-app-features-games-guides-story-components-context-editor-chain-requirements-ts) | 1 |
+| [projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts](#types-projects-guides-app-src-app-features-games-guides-story-state-story-position-store-ts) | 1 |
+| [projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts](#types-projects-guides-app-src-app-features-games-guides-story-utils-story-requirement-links-ts) | 1 |
+| [projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts](#types-projects-guides-app-src-app-features-games-guides-story-utils-story-search-ts) | 1 |
+| [projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts](#types-projects-guides-app-src-app-features-games-progression-farming-state-farming-preferences-ts) | 1 |
 | [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](#types-projects-guides-app-src-app-layouts-main-layout-components-sidebar-workspace-sidebar-ts) | 1 |
 | [projects/guides-app/src/app/models/types/theme.type.ts](#types-projects-guides-app-src-app-models-types-theme-type-ts) | 2 |
 | [projects/guides-app/src/app/shared/components/image-selector/image-library.ts](#types-projects-guides-app-src-app-shared-components-image-selector-image-library-ts) | 1 |
@@ -69,7 +72,7 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 | [projects/lib/enums/achievements.enum.ts](#types-projects-lib-enums-achievements-enum-ts) | 1 |
 | [projects/lib/enums/equipment.enum.ts](#types-projects-lib-enums-equipment-enum-ts) | 1 |
 | [projects/lib/enums/event-types.enum.ts](#types-projects-lib-enums-event-types-enum-ts) | 4 |
-| [projects/lib/enums/games.enum.ts](#types-projects-lib-enums-games-enum-ts) | 2 |
+| [projects/lib/enums/games.enum.ts](#types-projects-lib-enums-games-enum-ts) | 3 |
 | [projects/lib/enums/materials.enum.ts](#types-projects-lib-enums-materials-enum-ts) | 2 |
 | [projects/lib/enums/story-tracking.enum.ts](#types-projects-lib-enums-story-tracking-enum-ts) | 3 |
 | [projects/lib/types/achievements.type.ts](#types-projects-lib-types-achievements-type-ts) | 3 |
@@ -96,6 +99,7 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 | [projects/lib/types/item.type.ts](#types-projects-lib-types-item-type-ts) | 4 |
 | [projects/lib/types/player-progress.type.ts](#types-projects-lib-types-player-progress-type-ts) | 2 |
 | [projects/lib/types/progression-control.type.ts](#types-projects-lib-types-progression-control-type-ts) | 2 |
+| [projects/lib/types/redemption-code.type.ts](#types-projects-lib-types-redemption-code-type-ts) | 1 |
 | [projects/lib/types/story-checklist.type.ts](#types-projects-lib-types-story-checklist-type-ts) | 2 |
 | [projects/lib/types/story-content.type.ts](#types-projects-lib-types-story-content-type-ts) | 1 |
 | [projects/lib/types/story-context.type.ts](#types-projects-lib-types-story-context-type-ts) | 1 |
@@ -153,7 +157,7 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventReview | type | local / ambient | 3 | [26](../../projects/common/events/event-classification.ts#L26) |
+| ☐ | EventReview | type | local / ambient | 3 | [28](../../projects/common/events/event-classification.ts#L28) |
 
 <!-- type-file:projects/common/images/image-categories.ts -->
 <a id="types-projects-common-images-image-categories-ts"></a>
@@ -194,7 +198,7 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EntityType | enum | exported | 94 | [3](../../projects/common/workspace/entity-id.ts#L3) |
+| ☐ | EntityType | enum | exported | 95 | [3](../../projects/common/workspace/entity-id.ts#L3) |
 
 <!-- type-file:projects/common/workspace/game-overview.ts -->
 <a id="types-projects-common-workspace-game-overview-ts"></a>
@@ -204,7 +208,7 @@ Generated 2026-12-27 (America/New_York). **111 files; 263 declarations.**
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | GameOverviewField | type | exported | 9 | [16](../../projects/common/workspace/game-overview.ts#L16) |
+| ☐ | GameOverviewField | type | exported | 9 | [20](../../projects/common/workspace/game-overview.ts#L20) |
 
 <!-- type-file:projects/data-parser/src/sync/achievement-source.ts -->
 <a id="types-projects-data-parser-src-sync-achievement-source-ts"></a>
@@ -230,8 +234,8 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SourceCapture | type | exported | 3 | [13](../../projects/data-parser/src/sync/browser-source.ts#L13) |
-| ☐ | BrowserOptions | type | local / ambient | 1 | [15](../../projects/data-parser/src/sync/browser-source.ts#L15) |
+| ☐ | SourceCapture | type | exported | 4 | [14](../../projects/data-parser/src/sync/browser-source.ts#L14) |
+| ☐ | BrowserOptions | type | local / ambient | 1 | [16](../../projects/data-parser/src/sync/browser-source.ts#L16) |
 
 <!-- type-file:projects/data-parser/src/sync/collectible-review.ts -->
 <a id="types-projects-data-parser-src-sync-collectible-review-ts"></a>
@@ -273,7 +277,8 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Dependencies | type | local / ambient | 1 | [18](../../projects/data-parser/src/sync/game-sync.ts#L18) |
+| ☐ | CategoryReader | type | local / ambient | 1 | [14](../../projects/data-parser/src/sync/game-sync.ts#L14) |
+| ☐ | Dependencies | type | local / ambient | 1 | [22](../../projects/data-parser/src/sync/game-sync.ts#L22) |
 
 <!-- type-file:projects/data-parser/src/sync/gear-review.ts -->
 <a id="types-projects-data-parser-src-sync-gear-review-ts"></a>
@@ -308,6 +313,16 @@ Re-exports:
 | ☐ | Result | type | local / ambient | 2 | [10](../../projects/data-parser/src/sync/index-sources.ts#L10) |
 | ☐ | Report | type | local / ambient | 2 | [11](../../projects/data-parser/src/sync/index-sources.ts#L11) |
 
+<!-- type-file:projects/data-parser/src/sync/retry-queue.ts -->
+<a id="types-projects-data-parser-src-sync-retry-queue-ts"></a>
+## [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | Pending | type | local / ambient | 3 | [5](../../projects/data-parser/src/sync/retry-queue.ts#L5) |
+
 <!-- type-file:projects/data-parser/src/sync/runner.ts -->
 <a id="types-projects-data-parser-src-sync-runner-ts"></a>
 ## [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts)
@@ -316,7 +331,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Options | type | exported | 3 | [29](../../projects/data-parser/src/sync/runner.ts#L29) |
+| ☐ | Options | type | exported | 3 | [31](../../projects/data-parser/src/sync/runner.ts#L31) |
 
 <!-- type-file:projects/data-parser/src/sync/source-adapters.ts -->
 <a id="types-projects-data-parser-src-sync-source-adapters-ts"></a>
@@ -326,7 +341,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SourceDependencies | type | exported | 1 | [10](../../projects/data-parser/src/sync/source-adapters.ts#L10) |
+| ☐ | SourceDependencies | type | exported | 1 | [11](../../projects/data-parser/src/sync/source-adapters.ts#L11) |
 
 <!-- type-file:projects/data-parser/src/sync/source-archive.ts -->
 <a id="types-projects-data-parser-src-sync-source-archive-ts"></a>
@@ -367,17 +382,17 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Recurrence | type | exported | 5 | [5](../../projects/data-parser/src/sync/types.ts#L5) |
-| ☐ | GameProfile | type | exported | 4 | [15](../../projects/data-parser/src/sync/types.ts#L15) |
-| ☐ | Link | type | exported | 9 | [22](../../projects/data-parser/src/sync/types.ts#L22) |
-| ☐ | SourceImage | type | exported | 2 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
-| ☐ | Cell | type | exported | 8 | [24](../../projects/data-parser/src/sync/types.ts#L24) |
-| ☐ | YouTubeListingScan | type | exported | 2 | [25](../../projects/data-parser/src/sync/types.ts#L25) |
-| ☐ | SourcePage | type | exported | 91 | [26](../../projects/data-parser/src/sync/types.ts#L26) |
-| ☐ | SkippedRow | type | exported | 3 | [34](../../projects/data-parser/src/sync/types.ts#L34) |
-| ☐ | SourceOutcome | type | exported | 6 | [35](../../projects/data-parser/src/sync/types.ts#L35) |
-| ☐ | GameReport | type | exported | 7 | [36](../../projects/data-parser/src/sync/types.ts#L36) |
-| ☐ | ImportService | type | exported | 2 | [37](../../projects/data-parser/src/sync/types.ts#L37) |
+| ☐ | Recurrence | type | exported | 6 | [5](../../projects/data-parser/src/sync/types.ts#L5) |
+| ☐ | GameProfile | type | exported | 4 | [16](../../projects/data-parser/src/sync/types.ts#L16) |
+| ☐ | Link | type | exported | 9 | [23](../../projects/data-parser/src/sync/types.ts#L23) |
+| ☐ | SourceImage | type | exported | 2 | [24](../../projects/data-parser/src/sync/types.ts#L24) |
+| ☐ | Cell | type | exported | 8 | [25](../../projects/data-parser/src/sync/types.ts#L25) |
+| ☐ | YouTubeListingScan | type | exported | 3 | [26](../../projects/data-parser/src/sync/types.ts#L26) |
+| ☐ | SourcePage | type | exported | 95 | [27](../../projects/data-parser/src/sync/types.ts#L27) |
+| ☐ | SkippedRow | type | exported | 3 | [35](../../projects/data-parser/src/sync/types.ts#L35) |
+| ☐ | SourceOutcome | type | exported | 6 | [36](../../projects/data-parser/src/sync/types.ts#L36) |
+| ☐ | GameReport | type | exported | 9 | [37](../../projects/data-parser/src/sync/types.ts#L37) |
+| ☐ | ImportService | type | exported | 2 | [38](../../projects/data-parser/src/sync/types.ts#L38) |
 
 <!-- type-file:projects/data-parser/src/sync/wuwa-event-types.ts -->
 <a id="types-projects-data-parser-src-sync-wuwa-event-types-ts"></a>
@@ -407,7 +422,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Index | type | local / ambient | 4 | [44](../../projects/data-parser/src/sync/zzz-event-types.ts#L44) |
+| ☐ | Index | type | local / ambient | 4 | [33](../../projects/data-parser/src/sync/zzz-event-types.ts#L33) |
 
 <!-- type-file:projects/data-parser/src/test/mocks/chalk.ts -->
 <a id="types-projects-data-parser-src-test-mocks-chalk-ts"></a>
@@ -439,160 +454,180 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | State | type | local / ambient | 6 | [8](../../projects/guides-app/src/app/core/state/services/guest-progress-storage.ts#L8) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-characters-components-character-details-character-details-ts"></a>
-## [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts)
+<!-- type-file:projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts -->
+<a id="types-projects-guides-app-src-app-features-administration-game-configuration-game-manager-ts"></a>
+## [projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EquipmentCopy | type | local / ambient | 4 | [29](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts#L29) |
+| ☐ | GameManagementRequest | type | exported | 5 | [13](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts#L13) |
+| ☐ | EditorTab | type | local / ambient | 3 | [14](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts#L14) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-characters-enums-characters-enum-ts"></a>
-## [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-pages-events-redemption-codes-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | Row | type | local / ambient | 4 | [6](../../projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts#L6) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-balance-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | Job | type | local / ambient | 10 | [9](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts#L9) |
+| ☐ | BalancedEvents | type | exported | 11 | [10](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts#L10) |
+| ☐ | BalanceOptions | type | exported | 2 | [11](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts#L11) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-calendar-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventDateRange | type | exported | 5 | [10](../../projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts#L10) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-list-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventGroupId | type | exported | 1 | [4](../../projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts#L4) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-move-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventMove | type | exported | 2 | [6](../../projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts#L6) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-schedule-preferences-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventSchedulePreferences | type | exported | 2 | [1](../../projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts#L1) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-tasks-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | DashboardObjective | type | exported | 4 | [127](../../projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts#L127) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts -->
+<a id="types-projects-guides-app-src-app-features-games-activities-events-utils-event-view-preferences-ts"></a>
+## [projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EventViewPreferences | type | exported | 2 | [3](../../projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts#L3) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts -->
+<a id="types-projects-guides-app-src-app-features-games-collection-characters-components-character-details-character-details-ts"></a>
+## [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | EquipmentCopy | type | local / ambient | 4 | [29](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts#L29) |
+
+<!-- type-file:projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts -->
+<a id="types-projects-guides-app-src-app-features-games-collection-characters-enums-characters-enum-ts"></a>
+## [projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts)
 
 - [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | CharacterOwnershipStatus | enum | exported | 10 | [1](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts#L1) |
-| ☑ | CharacterGoalStatus | enum | exported | 6 | [7](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts#L7) |
+| ☑ | CharacterOwnershipStatus | enum | exported | 10 | [1](../../projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts#L1) |
+| ☑ | CharacterGoalStatus | enum | exported | 6 | [7](../../projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts#L7) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts"></a>
-## [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts -->
+<a id="types-projects-guides-app-src-app-features-games-collection-characters-types-character-display-type-ts"></a>
+## [projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts)
 
 - [x] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | CharacterCardViewModel | type | exported | 2 | [6](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts#L6) |
-| ☑ | CharacterLevelViewModel | type | exported | 1 | [27](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts#L27) |
+| ☑ | CharacterCardViewModel | type | exported | 2 | [6](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts#L6) |
+| ☑ | CharacterLevelViewModel | type | exported | 1 | [27](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts#L27) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-balance-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | Job | type | local / ambient | 5 | [9](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts#L9) |
-| ☐ | BalancedEvents | type | exported | 9 | [10](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts#L10) |
-| ☐ | BalanceOptions | type | exported | 2 | [11](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts#L11) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-calendar-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts -->
+<a id="types-projects-guides-app-src-app-features-games-guides-story-components-context-editor-chain-requirements-ts"></a>
+## [projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventDateRange | type | exported | 5 | [9](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts#L9) |
+| ☐ | Requirement | type | local / ambient | 3 | [12](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts#L12) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-list.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-list-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventGroupId | type | exported | 1 | [4](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts#L4) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-schedule-preferences-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts -->
+<a id="types-projects-guides-app-src-app-features-games-guides-story-state-story-position-store-ts"></a>
+## [projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts](../../projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventSchedulePreferences | type | exported | 2 | [1](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts#L1) |
+| ☐ | StoryPosition | type | exported | 4 | [4](../../projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts#L4) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-tasks-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | DashboardObjective | type | exported | 4 | [79](../../projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts#L79) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-events-utils-event-view-preferences-ts"></a>
-## [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts -->
+<a id="types-projects-guides-app-src-app-features-games-guides-story-utils-story-requirement-links-ts"></a>
+## [projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventViewPreferences | type | exported | 2 | [3](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts#L3) |
+| ☐ | RequirementLink | type | exported | 3 | [6](../../projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts#L6) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-farming-state-farming-preferences-ts"></a>
-## [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | FarmingPreferences | type | exported | 4 | [1](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts#L1) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-story-guide-components-context-editor-chain-requirements-ts"></a>
-## [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts -->
+<a id="types-projects-guides-app-src-app-features-games-guides-story-utils-story-search-ts"></a>
+## [projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | Requirement | type | local / ambient | 3 | [12](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts#L12) |
+| ☐ | StorySearchResult | type | exported | 5 | [5](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts#L5) |
 
-<!-- type-file:projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-story-guide-state-story-position-store-ts"></a>
-## [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | StoryPosition | type | exported | 4 | [4](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts#L4) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-requirement-links-ts"></a>
-## [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts)
+<!-- type-file:projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts -->
+<a id="types-projects-guides-app-src-app-features-games-progression-farming-state-farming-preferences-ts"></a>
+## [projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts)
 
 - [ ] Reviewed this file.
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | RequirementLink | type | exported | 3 | [6](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts#L6) |
-
-<!-- type-file:projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts -->
-<a id="types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-search-ts"></a>
-## [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | StorySearchResult | type | exported | 5 | [5](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts#L5) |
-
-<!-- type-file:projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts -->
-<a id="types-projects-guides-app-src-app-layouts-main-layout-components-game-manager-game-manager-ts"></a>
-## [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts)
-
-- [ ] Reviewed this file.
-
-| Review | Type | Kind | Scope | Usages | Source line |
-| --- | --- | --- | --- | ---: | ---: |
-| ☐ | GameManagementRequest | type | exported | 5 | [13](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L13) |
-| ☐ | EditorTab | type | local / ambient | 3 | [14](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts#L14) |
+| ☐ | FarmingPreferences | type | exported | 4 | [1](../../projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts#L1) |
 
 <!-- type-file:projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts -->
 <a id="types-projects-guides-app-src-app-layouts-main-layout-components-sidebar-workspace-sidebar-ts"></a>
@@ -602,7 +637,7 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SidebarLink | type | exported | 1 | [8](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts#L8) |
+| ☐ | SidebarLink | type | exported | 1 | [9](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts#L9) |
 
 <!-- type-file:projects/guides-app/src/app/models/types/theme.type.ts -->
 <a id="types-projects-guides-app-src-app-models-types-theme-type-ts"></a>
@@ -656,11 +691,11 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | SelectIcon | type | exported | 2 | [3](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L3) |
-| ☐ | SelectOption | type | exported | 9 | [4](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L4) |
-| ☐ | SelectConfig | type | exported | 4 | [13](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L13) |
-| ☐ | SelectOptionContext | type | exported | 1 | [28](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L28) |
-| ☐ | SelectOptionTemplate | type | exported | 1 | [29](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L29) |
+| ☐ | SelectIcon | type | exported | 2 | [4](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L4) |
+| ☐ | SelectOption | type | exported | 9 | [5](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L5) |
+| ☐ | SelectConfig | type | exported | 4 | [14](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L14) |
+| ☐ | SelectOptionContext | type | exported | 1 | [29](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L29) |
+| ☐ | SelectOptionTemplate | type | exported | 1 | [30](../../projects/guides-app/src/app/shared/components/select/select.models.ts#L30) |
 
 <!-- type-file:projects/lib/constants/gear-sources.constants.ts -->
 <a id="types-projects-lib-constants-gear-sources-constants-ts"></a>
@@ -720,10 +755,10 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☐ | EventTaskCategory | enum | exported | 14 | [2](../../projects/lib/enums/event-types.enum.ts#L2) |
-| ☐ | EventType | enum | exported | 122 | [11](../../projects/lib/enums/event-types.enum.ts#L11) |
-| ☐ | EventRecurrence | enum | exported | 133 | [21](../../projects/lib/enums/event-types.enum.ts#L21) |
-| ☐ | EventAvailability | enum | exported | 95 | [31](../../projects/lib/enums/event-types.enum.ts#L31) |
+| ☐ | EventTaskCategory | enum | exported | 17 | [2](../../projects/lib/enums/event-types.enum.ts#L2) |
+| ☐ | EventType | enum | exported | 130 | [13](../../projects/lib/enums/event-types.enum.ts#L13) |
+| ☐ | EventRecurrence | enum | exported | 157 | [23](../../projects/lib/enums/event-types.enum.ts#L23) |
+| ☐ | EventAvailability | enum | exported | 99 | [33](../../projects/lib/enums/event-types.enum.ts#L33) |
 
 <!-- type-file:projects/lib/enums/games.enum.ts -->
 <a id="types-projects-lib-enums-games-enum-ts"></a>
@@ -733,8 +768,9 @@ Re-exports:
 
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
-| ☑ | GameFeature | enum | exported | 41 | [1](../../projects/lib/enums/games.enum.ts#L1) |
-| ☑ | GameVisibility | enum | exported | 49 | [12](../../projects/lib/enums/games.enum.ts#L12) |
+| ☑ | GameFeature | enum | exported | 43 | [1](../../projects/lib/enums/games.enum.ts#L1) |
+| ☑ | GameVisibility | enum | exported | 51 | [12](../../projects/lib/enums/games.enum.ts#L12) |
+| ☐ | GameFeatureGroup | enum | exported | 10 | [17](../../projects/lib/enums/games.enum.ts#L17) |
 
 <!-- type-file:projects/lib/enums/materials.enum.ts -->
 <a id="types-projects-lib-enums-materials-enum-ts"></a>
@@ -914,7 +950,7 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | EventTask | type | exported | 2 | [6](../../projects/lib/types/events.type.ts#L6) |
 | ☐ | EventTaskDraft | type | exported | 3 | [12](../../projects/lib/types/events.type.ts#L12) |
-| ☑ | Event | type | exported | 93 | [19](../../projects/lib/types/events.type.ts#L19) |
+| ☑ | Event | type | exported | 103 | [19](../../projects/lib/types/events.type.ts#L19) |
 | ☑ | EventClassification | type | exported | 5 | [36](../../projects/lib/types/events.type.ts#L36) |
 | ☑ | EventSchedule | type | exported | 2 | [43](../../projects/lib/types/events.type.ts#L43) |
 
@@ -983,7 +1019,7 @@ Re-exports:
 | ☑ | GameDocument | type | exported | 6 | [14](../../projects/lib/types/games.type.ts#L14) |
 | ☑ | GameConfiguration | type | exported | 2 | [35](../../projects/lib/types/games.type.ts#L35) |
 | ☑ | GameFeatureConfig | type | exported | 1 | [54](../../projects/lib/types/games.type.ts#L54) |
-| ☑ | GameRegistration | type | exported | 51 | [63](../../projects/lib/types/games.type.ts#L63) |
+| ☑ | GameRegistration | type | exported | 51 | [64](../../projects/lib/types/games.type.ts#L64) |
 
 <!-- type-file:projects/lib/types/gear-source.type.ts -->
 <a id="types-projects-lib-types-gear-source-type-ts"></a>
@@ -1099,6 +1135,16 @@ Re-exports:
 | ☐ | ControlValues | type | exported | 13 | [2](../../projects/lib/types/progression-control.type.ts#L2) |
 | ☐ | ProgressionTrackDefinition | type | exported | 31 | [12](../../projects/lib/types/progression-control.type.ts#L12) |
 
+<!-- type-file:projects/lib/types/redemption-code.type.ts -->
+<a id="types-projects-lib-types-redemption-code-type-ts"></a>
+## [projects/lib/types/redemption-code.type.ts](../../projects/lib/types/redemption-code.type.ts)
+
+- [ ] Reviewed this file.
+
+| Review | Type | Kind | Scope | Usages | Source line |
+| --- | --- | --- | --- | ---: | ---: |
+| ☐ | RedemptionCode | type | exported | 4 | [1](../../projects/lib/types/redemption-code.type.ts#L1) |
+
 <!-- type-file:projects/lib/types/story-checklist.type.ts -->
 <a id="types-projects-lib-types-story-checklist-type-ts"></a>
 ## [projects/lib/types/story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts)
@@ -1160,7 +1206,7 @@ Re-exports:
 | Review | Type | Kind | Scope | Usages | Source line |
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | StoryTableRow | type | exported | 98 | [5](../../projects/lib/types/story-template.type.ts#L5) |
-| ☐ | PatchOverview | type | exported | 67 | [28](../../projects/lib/types/story-template.type.ts#L28) |
+| ☐ | PatchOverview | type | exported | 67 | [31](../../projects/lib/types/story-template.type.ts#L31) |
 
 <!-- type-file:projects/lib/types/team.type.ts -->
 <a id="types-projects-lib-types-team-type-ts"></a>
@@ -1196,19 +1242,19 @@ Re-exports:
 | ☐ | WorkspaceCharacterRules | type | exported | 79 | [44](../../projects/lib/types/workspace.type.ts#L44) |
 | ☐ | WorkspaceCharacterCollection | type | exported | 17 | [61](../../projects/lib/types/workspace.type.ts#L61) |
 | ☐ | Kind | type | exported | 6 | [63](../../projects/lib/types/workspace.type.ts#L63) |
-| ☐ | Entry | type | exported | 402 | [74](../../projects/lib/types/workspace.type.ts#L74) |
-| ☐ | PlayerState | type | exported | 79 | [122](../../projects/lib/types/workspace.type.ts#L122) |
-| ☐ | LegacyCatalogEntry | type | exported | 6 | [134](../../projects/lib/types/workspace.type.ts#L134) |
-| ☐ | DomainField | type | local / ambient | 3 | [137](../../projects/lib/types/workspace.type.ts#L137) |
-| ☐ | CatalogFields | type | local / ambient | 5 | [139](../../projects/lib/types/workspace.type.ts#L139) |
-| ☐ | DomainFields | type | local / ambient | 5 | [140](../../projects/lib/types/workspace.type.ts#L140) |
-| ☐ | CharacterCatalogEntry | type | exported | 8 | [141](../../projects/lib/types/workspace.type.ts#L141) |
-| ☐ | EventCatalogEntry | type | exported | 3 | [142](../../projects/lib/types/workspace.type.ts#L142) |
-| ☐ | StoryCatalogEntry | type | exported | 1 | [143](../../projects/lib/types/workspace.type.ts#L143) |
-| ☐ | InventoryCatalogEntry | type | exported | 4 | [144](../../projects/lib/types/workspace.type.ts#L144) |
-| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [145](../../projects/lib/types/workspace.type.ts#L145) |
-| ☐ | CatalogEntry | type | exported | 79 | [146](../../projects/lib/types/workspace.type.ts#L146) |
-| ☐ | GameSnapshot | type | exported | 23 | [147](../../projects/lib/types/workspace.type.ts#L147) |
+| ☐ | Entry | type | exported | 430 | [74](../../projects/lib/types/workspace.type.ts#L74) |
+| ☐ | PlayerState | type | exported | 79 | [123](../../projects/lib/types/workspace.type.ts#L123) |
+| ☐ | LegacyCatalogEntry | type | exported | 6 | [136](../../projects/lib/types/workspace.type.ts#L136) |
+| ☐ | DomainField | type | local / ambient | 3 | [139](../../projects/lib/types/workspace.type.ts#L139) |
+| ☐ | CatalogFields | type | local / ambient | 5 | [141](../../projects/lib/types/workspace.type.ts#L141) |
+| ☐ | DomainFields | type | local / ambient | 5 | [142](../../projects/lib/types/workspace.type.ts#L142) |
+| ☐ | CharacterCatalogEntry | type | exported | 8 | [143](../../projects/lib/types/workspace.type.ts#L143) |
+| ☐ | EventCatalogEntry | type | exported | 3 | [144](../../projects/lib/types/workspace.type.ts#L144) |
+| ☐ | StoryCatalogEntry | type | exported | 1 | [145](../../projects/lib/types/workspace.type.ts#L145) |
+| ☐ | InventoryCatalogEntry | type | exported | 4 | [146](../../projects/lib/types/workspace.type.ts#L146) |
+| ☐ | OtherCatalogEntry | type | local / ambient | 1 | [147](../../projects/lib/types/workspace.type.ts#L147) |
+| ☐ | CatalogEntry | type | exported | 80 | [148](../../projects/lib/types/workspace.type.ts#L148) |
+| ☐ | GameSnapshot | type | exported | 23 | [149](../../projects/lib/types/workspace.type.ts#L149) |
 
 <!-- type-file:projects/lib/types/world-quest.type.ts -->
 <a id="types-projects-lib-types-world-quest-type-ts"></a>
@@ -1268,7 +1314,7 @@ Re-exports:
 | --- | --- | --- | --- | ---: | ---: |
 | ☐ | CatalogRepository | type | exported | 17 | [8](../../projects/middleware/src/app/app.types.ts#L8) |
 | ☐ | AccountProgressRepository | type | exported | 11 | [9](../../projects/middleware/src/app/app.types.ts#L9) |
-| ☐ | ApiDependencies | type | exported | 13 | [10](../../projects/middleware/src/app/app.types.ts#L10) |
+| ☐ | ApiDependencies | type | exported | 14 | [10](../../projects/middleware/src/app/app.types.ts#L10) |
 
 <!-- type-file:projects/middleware/src/core/auth/auth.types.ts -->
 <a id="types-projects-middleware-src-core-auth-auth-types-ts"></a>

@@ -35,7 +35,7 @@ export const phases = [
         task('RB-ST0-005', 'Establish the Story build and test loop', ['Keep the existing strict TypeScript, Angular template, lint and unit-test gates running.', 'Add a focused Story contract/domain test command and deterministic fixtures.', 'Record reproducible install/build commands and required environment names without copying secrets.'], 'A fresh checkout can install and run the Story slice and its checks from documented commands.'),
     ], 'Story contracts and a runnable read-only slice exist before rebuilding the rest of the application.'),
     phase('STR', 'Story: reader, navigation and all content templates', ['ST0'], [
-        'projects/guides-app/src/app/features/gacha/story-guide/', 'projects/guides-app/src/styles/_story',
+        'projects/guides-app/src/app/features/games/guides/story/', 'projects/guides-app/src/styles/_story',
     ], [
         task('RB-STR-001', 'Build one content-group renderer', ['Use one row layout for status, optional media, title/tags, requirements, source and patch.', 'Share group/route headers, progress summaries and empty-state rules.', 'Keep header-only completion groups compact and align totals with expandable groups.'], 'A single visual contract covers all templates in both themes and at mobile widths.'),
         task('RB-STR-002', 'Rebuild Patch and primary mission templates', ['Separate template-specific banner metadata from shared content groups.', 'Retain title links, release information, patch badges and image attribution.', 'Keep internal group completion and remove redundant template summaries.'], 'Patch and main-mission fixtures render correctly with preserved tracking IDs and links.'),
@@ -60,7 +60,7 @@ export const phases = [
         'projects/common/images/', 'projects/lib/types/game-image', 'projects/lib/constants/image',
         'projects/guides-app/src/styles/', 'projects/guides-app/src/app/app.', 'projects/guides-app/src/app/layouts/',
     ], [
-        task('RB-FND-001', 'Set domain ownership and import boundaries', ['Retain projects/lib for declarations and projects/common for framework-free domain behavior.', 'Split HTTP DTOs, MongoDB records, shared catalog contracts and user state into clearly named contracts.', 'Move replacement feature folders out of the gacha naming hierarchy without reviving a /gacha route.'], 'Boundary checks reject browser/server cross-imports and framework dependencies in common domain code.'),
+        task('RB-FND-001', 'Set domain ownership and import boundaries', ['Retain projects/lib for declarations and projects/common for framework-free domain behavior.', 'Split HTTP DTOs, MongoDB records, shared catalog contracts and user state into clearly named contracts.', 'Keep workspace, game and administration features separate and preserve existing public routes.'], 'Boundary checks reject browser/server cross-imports and framework dependencies in common domain code.'),
         task('RB-FND-002', 'Replace workspace orchestration with feature stores and API clients', ['Keep a small application shell and game context.', 'Give Story, events, inventory and other domains separate loading/error/save state.', 'Serialize account-library writes, merge conflicts deliberately and avoid refetches on every focus or checkbox click.'], 'Domain changes do not redraw the whole application or create revision-conflict loops.'),
         task('RB-FND-003', 'Rebuild account and permission boundaries', ['Retain real Auth0 bearer validation, editor allowlists and strict issuer/audience checks.', 'Handle invalid refresh tokens, expired sessions, logout and guest behavior without production bypasses.', 'Apply game/feature visibility consistently in routes, APIs, navigation and dashboards.'], 'Guest, signed-in and editor security tests pass with account isolation and understandable session recovery.'),
         task('RB-FND-004', 'Consolidate shared visual controls', ['Use the standard select, checkbox, dialogs, tooltips, feedback and loading states.', 'Use theme tokens and the configured game highlight in both themes.', 'Provide focus traps, accessible names, reduced motion and visible keyboard focus.'], 'Story and subsequent features use the same control implementations without feature-specific forks.'),
@@ -78,7 +78,7 @@ export const phases = [
     ], 'Reviewed changes produce traceable releases with changelogs and tested rollback.'),
     phase('GAM', 'Games, library navigation and game configuration', ['RLS'], [
         'projects/common/workspace/', 'projects/lib/types/games.', 'projects/lib/types/game-library', 'projects/lib/types/version.',
-        'projects/lib/constants/workspace', 'projects/guides-app/src/app/features/global/game-library/', 'projects/middleware/src/modules/games/',
+        'projects/lib/constants/workspace', 'projects/guides-app/src/app/features/workspace/game-library/', 'projects/middleware/src/modules/games/',
     ], [
         task('RB-GAM-001', 'Rebuild the GameDocument boundary', ['Keep gameId, version, gameConfiguration and typed content collections.', 'Represent unsupported features by missing configuration keys; distinguish supported-empty content from unsupported content.', 'Use genres[] and editor/public visibility without duplicate legacy fields.'], 'Game creation and round-trip tests use a single documented document shape.'),
         task('RB-GAM-002', 'Rebuild editor game management', ['Support overview, feature and advanced tabs at a stable dialog size.', 'Validate names, immutable identities, highlight colors, artwork and enabled-feature visibility.', 'Define safe game removal separately from deleting catalogs or user data.'], 'Create/edit/disable operations preserve content and remain editor-only.'),
@@ -87,7 +87,7 @@ export const phases = [
     ], 'Games can be managed and navigated without static component assumptions about the game list.'),
     phase('EVT', 'Events, scheduling and calendars', ['GAM'], [
         'projects/common/events/', 'projects/lib/types/events.', 'projects/lib/types/event-', 'projects/lib/enums/event-',
-        'projects/lib/constants/event-', 'projects/guides-app/src/app/features/gacha/events/', 'projects/middleware/src/modules/events/',
+        'projects/lib/constants/event-', 'projects/guides-app/src/app/features/games/activities/events/', 'projects/middleware/src/modules/events/',
     ], [
         task('RB-EVT-001', 'Rebuild canonical events and classification', ['Separate main type, per-game subtype mapping, retention policy and authored event content.', 'Share event definitions between Story and calendars.', 'Keep URL/identity normalization and deliberate deduplication without merging distinct cycles or rewards.'], 'Current event fixtures validate without legacy metadata/progress containers.'),
         task('RB-EVT-002', 'Rebuild recurring occurrences and linked completion', ['Keep a stable repeating definition with the most recent occurrence and explicit reset clock/timezone.', 'Test daily, weekly, monthly, DST, day/month boundaries and manual schedules.', 'Keep HSR Currency Wars / Simulated Universe shared weekly completion scoped to the current cycle.'], 'Repeating activities appear on the intended workday without duplicating stale occurrences.'),
@@ -108,7 +108,7 @@ export const phases = [
     ], 'The parser is an independent, replayable, safe synchronization application rather than a UI/database script collection.'),
     phase('ACH', 'Achievements and collectibles', ['PAR'], [
         'projects/common/achievements/', 'projects/lib/types/achievements.', 'projects/lib/enums/achievements.',
-        'projects/lib/constants/achievement-', 'projects/lib/types/collectibles.', 'projects/guides-app/src/app/features/gacha/achievements/',
+        'projects/lib/constants/achievement-', 'projects/lib/types/collectibles.', 'projects/guides-app/src/app/features/games/completion/achievements/',
     ], [
         task('RB-ACH-001', 'Rebuild shared category/item catalogs', ['Retain validated achievement categories, requirements, rewards, hidden flags and introduction versions.', 'Define collectible categories per game, including audio records, findings and intel.', 'Do not store unlocked/completed state on shared definitions.'], 'Shared contracts reject personal completion fields and preserve category/item identities.'),
         task('RB-ACH-002', 'Rebuild achievement reading and editors', ['Support search, category collapse, accessible ordering and hidden-item behavior.', 'Retain the grouped editor, requirement controls, per-reward image selector and Primogem defaults.', 'Save shared edits without reverting a concurrent personal completion update.'], 'Editor, account and guest tests cover ordering, hidden content and per-user completion.'),
@@ -117,7 +117,7 @@ export const phases = [
     ], 'Achievements and collectibles share reusable catalog/progress infrastructure without sharing personal data globally.'),
     phase('INV', 'Inventory, materials, weapons and equipment services', ['ACH'], [
         'projects/common/inventory/', 'projects/lib/types/inventory.', 'projects/lib/types/equipment.',
-        'projects/guides-app/src/app/features/gacha/inventory/', 'projects/middleware/src/modules/inventory/',
+        'projects/guides-app/src/app/features/games/collection/inventory/', 'projects/middleware/src/modules/inventory/',
     ], [
         task('RB-INV-001', 'Rebuild shared inventory definitions', ['Separate material categories, item definitions, rarity artwork, acquisition sources and set bonuses.', 'Represent weapons and equipment slots through game configuration.', 'Keep shared catalog entries separate from account quantities and owned equipment instances.'], 'One definition can be used by inventory, characters, teams and farming without copied item records.'),
         task('RB-INV-002', 'Rebuild inventory management UI', ['Retain compact counters, search, category icons, editor mode and settings menus.', 'Use the dedicated category-definition editor with ordering and correct unchanged-draft behavior.', 'Validate imports, quantities and reset confirmation without clearing shared materials.'], 'Inventory edits are account-scoped; shared item/category authoring remains editor-only.'),
@@ -126,7 +126,7 @@ export const phases = [
     ], 'The inventory/equipment model is ready for character builds and farming calculations.'),
     phase('CHR', 'Characters, game rules and personal progression', ['INV'], [
         'projects/common/characters/', 'projects/lib/types/character', 'projects/lib/constants/character',
-        'projects/guides-app/src/app/features/gacha/characters/', 'projects/middleware/src/modules/characters/',
+        'projects/guides-app/src/app/features/games/collection/characters/', 'projects/middleware/src/modules/characters/',
     ], [
         task('RB-CHR-001', 'Rebuild canonical shared character definitions', ['Use one character identity across collection, planner and Story references.', 'Model rarity, roles, damage/weapon attributes, skills, passives, guides and source links.', 'Keep icon, splash art and optional banner as distinct image purposes.'], 'Editing a shared character updates every reference without copying collection progress.'),
         task('RB-CHR-002', 'Rebuild configurable game rules', ['Define attribute options/icons, progression profiles, bounds, dependencies and upgrade costs.', 'Keep game configuration versions as strings such as 1.6.', 'Validate rule changes against existing characters, owned builds and equipment.'], 'Editors can configure each game without invalidating existing personal data silently.'),
@@ -134,7 +134,7 @@ export const phases = [
         task('RB-CHR-004', 'Rebuild progression cost calculation and source imports', ['Calculate upgrade transitions from game rules rather than UI-specific formulas.', 'Import shared character information with source evidence and reviewed conflict rules.', 'Test level caps, promotions, skill dependencies and incomplete source data.'], 'Planner totals reconcile with character goals and do not consume inventory without an explicit action.'),
     ], 'Characters have one shared definition and independently persisted per-user builds.'),
     phase('TEAM', 'Teams and gameplay constraints', ['CHR'], [
-        'projects/lib/types/team.', 'projects/lib/constants/team.', 'projects/guides-app/src/app/features/gacha/teams/',
+        'projects/lib/types/team.', 'projects/lib/constants/team.', 'projects/guides-app/src/app/features/games/progression/teams/',
         'projects/middleware/src/modules/teams/',
     ], [
         task('RB-TEAM-001', 'Rebuild team definitions and validation', ['Configure team size, duplicate rules and supported member constraints by game.', 'Reference owned characters/builds and equipment instances by identity.', 'Keep teams and their private notes account-scoped.'], 'Invalid or unowned members cannot be persisted through UI or API.'),
@@ -143,7 +143,7 @@ export const phases = [
     ], 'Teams depend on canonical character and equipment services, not duplicated UI state.'),
     phase('FARM', 'Plans, farming and remaining progression features', ['TEAM'], [
         'projects/common/farming/', 'projects/lib/types/farming', 'projects/lib/constants/farming',
-        'projects/guides-app/src/app/features/gacha/farming/', 'projects/guides-app/src/app/features/gacha/progression/',
+        'projects/guides-app/src/app/features/games/progression/farming/', 'projects/guides-app/src/app/features/games/progression/planner/',
     ], [
         task('RB-FARM-001', 'Rebuild plan and goal contracts', ['Model character upgrades, material goals and other supported plans explicitly.', 'Separate current/target values, progress and shared acquisition definitions.', 'Reject impossible transitions and keep goals account-scoped.'], 'Plans reference existing characters/items and carry validated targets.'),
         task('RB-FARM-002', 'Rebuild farming calculations', ['Aggregate material requirements across plans and subtract personal inventory consistently.', 'Apply game-specific availability, resource and acquisition rules.', 'Expose missing configuration as incomplete calculations rather than guessed totals.'], 'Combined plans do not double-count owned materials or shared equipment.'),
@@ -151,14 +151,14 @@ export const phases = [
         task('RB-FARM-004', 'Migrate existing plans and verify edge cases', ['Preserve plan IDs, archived/finished plan states where they actually exist and item references.', 'Test missing materials, disabled features and partial game configurations.', 'Document unsupported calculations and the next expansion steps.'], 'Existing personal plans survive and unsupported systems are clearly identified.'),
     ], 'Plans and farming use shared costs, inventory and character state end-to-end.'),
     phase('DASH', 'Global and game dashboards', ['FARM'], [
-        'projects/common/dashboard/', 'projects/lib/types/dashboard.', 'projects/guides-app/src/app/features/global/dashboard/',
+        'projects/common/dashboard/', 'projects/lib/types/dashboard.', 'projects/guides-app/src/app/features/workspace/dashboard/', 'projects/guides-app/src/app/features/games/overview/',
     ], [
         task('RB-DASH-001', 'Build shared dashboard selectors', ['Compute statistics from domain stores instead of reparsing entire workspace snapshots.', 'Rank Continue Playing by personal progression timestamps, not visits or alphabetical defaults.', 'Use the same balanced Today assignments as the events feature.'], 'Dashboard totals and resume links match their source features.'),
         task('RB-DASH-002', 'Rebuild global and per-game layouts', ['Render only enabled/visible features with responsive cards and compact lower panels.', 'Retain stable banner areas, loading/fallback states, collapsible task groups and aligned actions.', 'Fit typical desktop viewports without hiding content; allow accessible overflow on small/zoomed screens.'], 'Completing a task does not redraw unrelated cards, reload images or shift the page.'),
         task('RB-DASH-003', 'Validate dashboard progress and state restoration', ['Test story resume stability, disabled games/features and account switching.', 'Test initial loading, partial API failure and returning to an already loaded browser tab.', 'Measure selector work and initial bundle/loading budgets.'], 'Both dashboards remain consistent and responsive under realistic catalog sizes.'),
     ], 'Dashboards are views over canonical feature state rather than a second implementation of business rules.'),
     phase('REV', 'Editor content review, discovery and deltas', ['DASH'], [
-        'projects/lib/types/content-review.', 'projects/lib/constants/story-page', 'projects/guides-app/src/app/features/global/content-review/',
+        'projects/lib/types/content-review.', 'projects/lib/constants/story-page', 'projects/guides-app/src/app/features/administration/content-review/',
         'projects/middleware/src/modules/content-review/', 'docs/work-plans/reference-data/',
     ], [
         task('RB-REV-001', 'Rebuild source/candidate/evidence contracts', ['Separate unvalidated raw discovery from normalized entities and catalog comparison results.', 'Retain source cadence, match criteria, excluded sections and game relevance.', 'Distinguish missing, changed, incomplete, ignored and reviewed items with evidence.'], 'A candidate is never advertised as missing catalog data until a comparison actually ran.'),
@@ -167,8 +167,8 @@ export const phases = [
         task('RB-REV-004', 'Build controlled local-to-remote publication', ['Export only reviewed shared catalog data and required artwork.', 'Exclude all private account records, secrets, raw browser profiles and operational backups.', 'Validate destination revisions, dry-run diffs, identity mapping and rollback before publishing.'], 'A publication rehearsal proves selective shared-data transfer without personal-data leakage.'),
     ], 'Content ingestion is reviewable and controlled across every supported catalog domain.'),
     phase('ACC', 'Accounts, settings, backups and cross-cutting behavior', ['REV'], [
-        'projects/guides-app/src/app/features/global/accounts/', 'projects/guides-app/src/app/features/global/settings/',
-        'projects/guides-app/src/app/features/global/errors/', 'projects/guides-app/src/app/features/gacha/shared/',
+        'projects/guides-app/src/app/features/workspace/accounts/', 'projects/guides-app/src/app/features/workspace/settings/',
+        'projects/guides-app/src/app/features/workspace/errors/', 'projects/guides-app/src/app/features/games/shared/',
     ], [
         task('RB-ACC-001', 'Rebuild account settings and preference persistence', ['Retain account menus, appearance, local import and editor access indications.', 'Version local-storage settings and validate malformed/superseded values.', 'Keep database connectivity separate from synchronization/save status.'], 'Refresh, multiple tabs and account changes preserve valid preferences without noisy status flashes.'),
         task('RB-ACC-002', 'Rebuild backup/export/import and recovery', ['Define catalog backups separately from personal progress exports.', 'Validate restore formats, versions, references and duplicate IDs before writing.', 'Rehearse failure recovery without changing valid data or resurrecting runtime legacy handlers.'], 'A restored copy reproduces shared content and isolated personal progress with a documented rollback path.'),

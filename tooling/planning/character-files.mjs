@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = new URL('../../docs/work-plans/character-unification-files.md', import.meta.url);
 const prior = existsSync(output) ? readFileSync(output, 'utf8') : '';
 const checked = new Set([...prior.matchAll(/^- \[x\] \[([^\]]+)\]/gmi)].map(match => match[1]));
-const files = execFileSync('git', ['ls-files', '-z', '--', 'projects'], {
+const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', 'projects'], {
     cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
 }).split('\0').filter(path => /\.(ts|html|scss|mjs|js)$/.test(path) && existsSync(root + path));
 const groups = new Map();
@@ -23,7 +23,7 @@ const paths = new Set([...groups.values()].flat());
 const retired = [...checked].filter(path => !paths.has(path));
 const lines = ['# Character unification file checklist', '',
     '[Return to the plan](character-unification.md)', '',
-    'Review ' + paths.size + ' tracked source and test files. A checked path means its impact has been reviewed. Some matches may be unrelated, including character-count text. Follow indirect imports and inspect stored data separately.',
+    'Review ' + paths.size + ' source and test files in the working tree. A checked path means its impact has been reviewed. Some matches may be unrelated, including character-count text. Follow indirect imports and inspect stored data separately.',
     '', 'Regenerate with `node tooling/planning/character-files.mjs`. Add decisions and exceptions to the plan execution log.', ''];
 for (const group of [...groups.keys()].sort()) {
     lines.push('## ' + group, '');

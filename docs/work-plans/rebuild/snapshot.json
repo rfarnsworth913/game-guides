@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-28",
   "branch": "dev",
-  "sha": "aa2ffe7fe2fccc604805cd044ee67cc30f4e0fd4",
-  "files": 7903,
+  "sha": "40c23ef81e6fa1210da017096d956ac92639ad72",
+  "files": 10341,
   "counts": {
-    "asset": 1354,
-    "configuration-or-reference": 54,
-    "git-metadata": 975,
+    "asset": 1503,
+    "configuration-or-reference": 55,
+    "git-metadata": 2917,
     "local-secret": 1,
-    "maintained": 639,
-    "recovery-or-database": 197,
-    "runtime-output": 4683
+    "maintained": 711,
+    "recovery-or-database": 210,
+    "runtime-output": 4944
   },
   "taskCount": 84,
   "phases": [
@@ -23,7 +23,7 @@
         "RB-ST0-004",
         "RB-ST0-005"
       ],
-      "files": 34
+      "files": 35
     },
     {
       "id": "STR",
@@ -45,7 +45,7 @@
         "RB-STE-004",
         "RB-STE-005"
       ],
-      "files": 29
+      "files": 34
     },
     {
       "id": "FND",
@@ -56,7 +56,7 @@
         "RB-FND-004",
         "RB-FND-005"
       ],
-      "files": 147
+      "files": 156
     },
     {
       "id": "RLS",
@@ -70,7 +70,7 @@
         "RB-RLS-007",
         "RB-RLS-008"
       ],
-      "files": 1
+      "files": 3
     },
     {
       "id": "GAM",
@@ -80,7 +80,7 @@
         "RB-GAM-003",
         "RB-GAM-004"
       ],
-      "files": 20
+      "files": 22
     },
     {
       "id": "EVT",
@@ -91,7 +91,7 @@
         "RB-EVT-004",
         "RB-EVT-005"
       ],
-      "files": 41
+      "files": 56
     },
     {
       "id": "PAR",
@@ -103,7 +103,7 @@
         "RB-PAR-005",
         "RB-PAR-006"
       ],
-      "files": 65
+      "files": 99
     },
     {
       "id": "ACH",
@@ -161,7 +161,7 @@
         "RB-DASH-002",
         "RB-DASH-003"
       ],
-      "files": 23
+      "files": 24
     },
     {
       "id": "REV",
@@ -171,7 +171,7 @@
         "RB-REV-003",
         "RB-REV-004"
       ],
-      "files": 16
+      "files": 18
     },
     {
       "id": "ACC",
@@ -194,7 +194,7 @@
         "RB-OPS-007",
         "RB-OPS-008"
       ],
-      "files": 7274
+      "files": 9641
     },
     {
       "id": "CUT",

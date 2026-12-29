@@ -112,9 +112,9 @@ Created:
 - [Checklist contracts](../projects/lib/types/story-checklist.type.ts).
 - [Validation, row projections and bulk parsing](../projects/common/quests/story-checklist.ts).
 - [Development-only Earth Shrine fixture](../projects/common/testing/story-checklist-fixture.ts).
-- [Reader component](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts), [template](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html) and [styles](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss).
-- [Editor component](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts), [template](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html) and [styles](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss).
-- [Component tests](../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts).
+- [Reader component](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.ts), [template](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.html) and [styles](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.scss).
+- [Editor component](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts), [template](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.html) and [styles](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.scss).
+- [Component tests](../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts).
 - [Persistence and progress tests](../projects/middleware/src/modules/documents/stories/story-checklist.test.ts).
 
 Updated:
@@ -123,9 +123,9 @@ Updated:
 - [Icon presets](../projects/lib/constants/story-group-icons.constants.ts).
 - [Shared template validation and trimming](../projects/common/quests/story-template.ts).
 - [Group progress](../projects/common/quests/story-group-progress.ts), [dashboard progress](../projects/common/dashboard/story-progress.ts), [event progress](../projects/common/events/event-progress.ts) and [workspace projections](../projects/common/workspace/workspace.ts).
-- [Shared reader controller](../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) and [template](../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html).
-- [Story editor controller](../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts) and [template](../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html).
-- [Page filtering](../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts) and [page regression tests](../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts).
+- [Shared reader controller](../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts) and [template](../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html).
+- [Story editor controller](../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts) and [template](../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html).
+- [Page filtering](../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts) and [page regression tests](../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts).
 - [Backend progress validation](../projects/middleware/src/modules/documents/stories/story-progress.service.ts).
 - Root README and this documentation index.
 

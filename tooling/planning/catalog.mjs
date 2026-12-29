@@ -77,7 +77,7 @@ GATE review every parser file and script | All assigned parser/config/Docker/tes
 `);
 
 section('application','AR-EVT','05 - Events Management',60,
-    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/gacha/events'],['AR-PAR-010'],`
+    ['projects/common/events','projects/lib/types/events.type.ts','projects/lib/types/data-collections.type.ts','projects/lib/types/story-template.type.ts','projects/lib/types/story-group.type.ts','projects/lib/types/player-progress.type.ts','projects/lib/constants/event-schedules.constants.ts','projects/lib/enums/event-types.enum.ts','projects/middleware/src/modules/events','projects/guides-app/src/app/features/games/activities/events'],['AR-PAR-010'],`
 Map event definitions occurrences and story references | A single identity map explains dashboard, calendar and story placements without creating duplicate completion records.
 Centralize date precision and server-day semantics | Distinguish availability timestamps, labeled calendar dates, server reset clocks and personal assigned dates. Document current 23:59 date-only display behavior. Test DST, server offsets and inclusive boundaries. Renaming EventSchedule must preserve serialized metadata. Test biweekly anchors, reset boundaries and schedule audits against parser output.
 Unify event classification and source normalization | Choose one canonical enum authority for stable classifications. Map per-game and per-source labels without guessing unknown subtypes. Keep recurrence and deletion policy independent. Preserve ZZZ aliases and distinct event occurrences.
@@ -91,7 +91,7 @@ GATE review every events-management file | All assigned shared/backend/frontend 
 `);
 
 section('application','AR-GAM','06 - Games Management',70,
-    ['projects/common/workspace','projects/middleware/src/modules/games','projects/middleware/src/modules/game-library','projects/guides-app/src/app/features/global/game-library','projects/guides-app/src/app/layouts/main-layout/components/game-manager','projects/guides-app/src/app/core/state/game-navigation.ts'],['AR-EVT-010'],`
+    ['projects/common/workspace','projects/middleware/src/modules/games','projects/middleware/src/modules/game-library','projects/guides-app/src/app/features/workspace/game-library','projects/guides-app/src/app/features/administration/game-configuration','projects/guides-app/src/app/core/state/game-navigation.ts'],['AR-EVT-010'],`
 Consolidate game registry and configuration adapters | Game creation/update/read paths use the canonical contracts while retaining stable gameId and old document compatibility.
 Audit editor-only publication configuration | Editors control game/feature visibility; shared data remains public as intended and route visibility is not mistaken for data confidentiality.
 Separate personal library state from shared game state | Pins, favorites, collections, recently visited and last progression position update only their owning account records.
@@ -119,7 +119,7 @@ GATE close story contract and progression migration | Every assigned shared stor
 `);
 
 section('application','AR-ST2','08 - Story Guides: editor, templates and navigation',76,
-    ['projects/guides-app/src/app/features/gacha/story-guide','projects/common/dashboard/story-progress.ts','docs/story-navigation.md'],['AR-ST1-010'],`
+    ['projects/guides-app/src/app/features/games/guides/story','projects/common/dashboard/story-progress.ts','docs/story-navigation.md'],['AR-ST1-010'],`
 Split the oversized story editor by responsibility | Overview, Template Details, groups, rows, requirements and route editing have owned components with a single parent draft/save boundary. Test isolated requirement drafts, linked descriptions, keyboard ordering and cancellation. Block parent saves during unfinished edits.
 Share content row and header presentation consistently | Every template uses the same source identifiers, checkbox, patch badge, subtype, requirements and notes alignment rules. Check the shared quest editor, child quest controls and Checklist Grid menu. Verify parent moves keep children together and deletion retains independent rows.
 Keep shared selector configuration centralized | Image and dropdown presets replace local variants; pending uploads survive panel switches and failed saves. Verify embedded banner legends, group icon previews, sidebar defaults and reference URL actions.
@@ -245,7 +245,7 @@ GATE validate two-month recurrence and dynamic coverage | A fixed-clock expectat
 `);
 
 section('parsers','DP-DEL','07 - Content deltas and safe publication',130,
-    ['projects/data-parser/src/sync','projects/data-parser/sources','projects/data-parser/src/services/data-service.ts','projects/lib/types/content-review.type.ts','projects/lib/types/collectibles.type.ts','projects/lib/constants/story-video-sources.constants.ts','projects/lib/constants/story-video-exclusions.constants.ts','projects/lib/constants/story-page-sources.constants.ts','projects/common/quests','projects/middleware/src/modules/content-review','projects/guides-app/src/app/features/global/content-review','projects/middleware/src/modules/documents','projects/middleware/scripts/migrations'],['DP-EVD-010'],`
+    ['projects/data-parser/src/sync','projects/data-parser/sources','projects/data-parser/src/services/data-service.ts','projects/lib/types/content-review.type.ts','projects/lib/types/collectibles.type.ts','projects/lib/constants/story-video-sources.constants.ts','projects/lib/constants/story-video-exclusions.constants.ts','projects/lib/constants/story-page-sources.constants.ts','projects/common/quests','projects/middleware/src/modules/content-review','projects/guides-app/src/app/features/administration/content-review','projects/middleware/src/modules/documents','projects/middleware/scripts/migrations'],['DP-EVD-010'],`
 Define content snapshot and delta identity | Inventory the existing discovery registry, managed source registries and review collections. Separate captures, comparisons and approved deltas. Record source scope, extraction version and identity rules without personal data. Historical scan counts are dated evidence. Verify excluded Administrative District links stay out of the review queue after rescans.
 Generate field-level additions updates and unchanged sets | Build true field-level deltas beyond the existing missing-URL comparisons. Preserve wiki zone fragments and distinct Findings fragments where configured. Compare Game8 mission and chapter URLs without profile/navigation links. Do not infer cross-wiki equivalence from titles.
 Represent missing source records as retirement candidates | Never clear catalog content because a source is absent, blocked or partially paginated. Keep YouTube Videos-only exclusions and ignored-video decisions. Scan patch-gated collectibles only after confirmed releases. Retain unmapped and unlinked evidence for review.
@@ -399,7 +399,7 @@ GATE accept the cleanup foundation | Human review and clean-checkout checks prov
 `,[1]);
 
 section('features','AI-INV','02 - Inventory management completion and hardening',82,
-    ['projects/common/inventory','projects/middleware/src/modules/inventory','projects/guides-app/src/app/features/gacha/inventory','projects/lib/types/inventory.type.ts'],['AI-LEG-010','AR-GAM-010','DP-MAT-010'],`
+    ['projects/common/inventory','projects/middleware/src/modules/inventory','projects/guides-app/src/app/features/games/collection/inventory','projects/lib/types/inventory.type.ts'],['AI-LEG-010','AR-GAM-010','DP-MAT-010'],`
 Verify current inventory workflows against acceptance criteria | Existing search/categories/quantities/import/reset/crafting/editor workflows are retained; evidence identifies concrete gaps before implementing changes.
 Connect canonical parsed material definitions | Imported materials resolve current item IDs/categories/icons and preserve manual overrides, deactivated records and historical quantities.
 Enforce personal quantity and shared catalog separation | Shared changes cannot alter account counts; updates reject foreign-game IDs, invalid stacks and non-integer amounts.
@@ -427,7 +427,7 @@ GATE publish the tracking service contract | API examples, migration evidence an
 `);
 
 section('features','AI-CHR','04 - Character management completion',112,
-    ['projects/common/characters','projects/middleware/src/modules/characters','projects/guides-app/src/app/features/gacha/characters','projects/lib/types/character.type.ts'],['AI-EQP-010','DP-CHR-010'],`
+    ['projects/common/characters','projects/middleware/src/modules/characters','projects/guides-app/src/app/features/games/collection/characters','projects/lib/types/character.type.ts'],['AI-EQP-010','DP-CHR-010'],`
 Verify the existing shared catalog and collection baseline | Catalog ownership, details, shared editor, rules, images and personal progression have an acceptance matrix with observed gaps.
 Connect parsed shared characters without duplicate story records | Existing characterId references resolve one definition across story, catalog and planner while retaining curated resources.
 Complete per-game attribute and progression validation | Configured rarities, types, roles, caps, skills and exception profiles determine valid values in client and server.
@@ -441,7 +441,7 @@ GATE accept character workflows on supported games | Synthetic browser/API accep
 `);
 
 section('features','AI-TEAM','05 - Team management completion',125,
-    ['projects/common/player/teams.ts','projects/middleware/src/modules/teams','projects/guides-app/src/app/features/gacha/teams','projects/lib/types/team.type.ts'],['AI-CHR-010'],`
+    ['projects/common/player/teams.ts','projects/middleware/src/modules/teams','projects/guides-app/src/app/features/games/progression/teams','projects/lib/types/team.type.ts'],['AI-CHR-010'],`
 Verify existing team state editor and persistence | Current team features are documented and gaps distinguish missing rules from missing UI or API support.
 Define game-specific team composition rules | Slot counts, required/support roles and duplicate allowances reference configured game rules, not a universal hard-coded team size.
 Use canonical character references and owned status | Team members resolve shared definitions and the current user's collection; optional borrowed/support characters are explicit when supported.
@@ -455,7 +455,7 @@ GATE accept configurable team workflows | Supported games, borrowed-character li
 `);
 
 section('features','AI-GAP','06 - Farming planner, gaps and release readiness',140,
-    ['projects/common/farming','projects/guides-app/src/app/features/gacha/farming','projects/guides-app/src/app/features/gacha/progression','docs/farming-planner.md','docs/teams.md'],['AI-TEAM-010','DP-DEL-010'],`
+    ['projects/common/farming','projects/guides-app/src/app/features/games/progression/farming','projects/guides-app/src/app/features/games/progression/planner','docs/farming-planner.md','docs/teams.md'],['AI-TEAM-010','DP-DEL-010'],`
 Verify existing farming sources plans and recipes | Current calculators, schedule/server selection, manual plans and character goals are compared with docs; stale statements about equipment support are corrected.
 Connect parsed acquisition and cost definitions | Source/material mappings and transition recipes use canonical IDs and respect manual overrides and unknown values.
 Unify plan contribution and inventory subtraction rules | Shared calculators count each intended character/equipment/team/manual goal once with traceable quantities and explicit aggregation modes.

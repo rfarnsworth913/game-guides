@@ -6,7 +6,7 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const token = key => digest(key).slice(0, 20);
 const back = '[Back to contents](#contents)';
 const section = file => file.owner.replace(/-\d+$/, '');
-const feature = path => path.match(/\/(?:features\/(?:global|gacha)|modules|common)\/([^/]+)/)?.[1]
+const feature = path => path.match(/\/(?:features\/(?:workspace|games|administration)|modules|common)\/([^/]+)/)?.[1]
     ?? (path.startsWith('projects/') ? path.split('/')[1] : path.split('/').length > 1 ? path.split('/')[0] : 'Root');
 const group = file => section(file) + ' · ' + feature(file.path);
 const sourceLink = path => '../../' + path.split('/').map(encodeURIComponent).join('/').replaceAll('(', '%28').replaceAll(')', '%29');

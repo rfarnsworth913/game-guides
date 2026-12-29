@@ -106,7 +106,7 @@ export function generate({ base = root, check = false, date = dateToday(), defin
         '| Layer | Target responsibility |', '| --- | --- |',
         '| projects/lib/types/<domain>, enums, constants | Canonical declarations, DTOs and configuration contracts; no framework or application imports |',
         '| projects/common/<domain> | Pure validation, selectors, calculations, source-independent normalization and domain behavior |',
-        '| projects/guides-app/src/app/features/<domain> | Readers, editors, routes and feature stores; remove gacha folder naming as each feature moves |',
+        '| projects/guides-app/src/app/features/<domain> | Group readers, editors and feature stores under workspace, games and administration |',
         '| guides-app/core and shared | Authentication/API clients, shell, standard controls, themes and image selection |',
         '| middleware/modules/<domain> | HTTP validation, permissions, services and repositories; storage mapping stays outside UI contracts |',
         '| data-parser | Fetch/capture, extraction, normalization, comparison and import as distinct steps |', '',

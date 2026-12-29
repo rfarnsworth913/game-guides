@@ -1,8 +1,8 @@
 # Application rebuild — Story first
 
-Working baseline: 2026-12-15 (America/New_York). Checkout: `dev` at `aa2ffe7fe2fc`.
+Working baseline: 2026-12-28 (America/New_York). Checkout: `dev` at `40c23ef81e6f`.
 
-Tasks: **84**; completed: **0**. Filename census: **7903** existing files outside every node_modules directory.
+Tasks: **84**; completed: **0**. Filename census: **10341** existing files outside every node_modules directory.
 
 This is a new implementation plan, not a request to delete the current application. Existing refactoring masters and their completed work remain intact. Rebuild completion must be demonstrated; previous refactoring checkmarks are not automatic rebuild sign-off.
 
@@ -22,7 +22,7 @@ This is a new implementation plan, not a request to delete the current applicati
 | --- | --- |
 | projects/lib/types/<domain>, enums, constants | Canonical declarations, DTOs and configuration contracts; no framework or application imports |
 | projects/common/<domain> | Pure validation, selectors, calculations, source-independent normalization and domain behavior |
-| projects/guides-app/src/app/features/<domain> | Readers, editors, routes and feature stores; remove gacha folder naming as each feature moves |
+| projects/guides-app/src/app/features/<domain> | Group readers, editors and feature stores under workspace, games and administration |
 | guides-app/core and shared | Authentication/API clients, shell, standard controls, themes and image selection |
 | middleware/modules/<domain> | HTTP validation, permissions, services and repositories; storage mapping stays outside UI contracts |
 | data-parser | Fetch/capture, extraction, normalization, comparison and import as distinct steps |
@@ -41,13 +41,13 @@ Each phase names proposed replacement entry points below. Consolidate or adjust 
 
 | File class | Count |
 | --- | ---: |
-| asset | 1354 |
-| configuration-or-reference | 54 |
-| git-metadata | 975 |
+| asset | 1503 |
+| configuration-or-reference | 55 |
+| git-metadata | 2917 |
 | local-secret | 1 |
-| maintained | 639 |
-| recovery-or-database | 197 |
-| runtime-output | 4683 |
+| maintained | 711 |
+| recovery-or-database | 210 |
+| runtime-output | 4944 |
 
 ## Delivery order
 
@@ -345,7 +345,7 @@ Proposed replacement entry points (new or relocated):
 - [ ] **[RB-FND-001] Set domain ownership and import boundaries**
   - Retain projects/lib for declarations and projects/common for framework-free domain behavior.
   - Split HTTP DTOs, MongoDB records, shared catalog contracts and user state into clearly named contracts.
-  - Move replacement feature folders out of the gacha naming hierarchy without reviving a /gacha route.
+  - Keep workspace, game and administration features separate and preserve existing public routes.
   - Done when: Boundary checks reject browser/server cross-imports and framework dependencies in common domain code.
   - File scope: [FND individual file list](rebuild/source-files.md#files-fnd); record exact edits and new paths in evidence.
 

@@ -18,7 +18,7 @@ test('rebuild order starts with Story, covers every major domain and has stable 
 test('file owners distinguish application domains from data that must be protected', () => {
     for (const [path, phase, lifecycle] of [
         ['projects/common/quests/story-group-progress.ts', 'ST0', 'maintained'],
-        ['projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html', 'STR', 'maintained'],
+        ['projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html', 'STR', 'maintained'],
         ['projects/middleware/src/modules/progress/progress.service.ts', 'STE', 'maintained'],
         ['projects/data-parser/config/genshin-impact.json', 'PAR', 'configuration-or-reference'],
         ['projects/guides-app/src/assets/genshin-impact/primogem.webp', 'OPS', 'asset'],

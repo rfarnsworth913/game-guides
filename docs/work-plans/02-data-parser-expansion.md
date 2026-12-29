@@ -2,7 +2,7 @@
 
 Extend the active synchronization pipeline to shared materials, weapons, equipment, characters, detailed events and content deltas. Reuse existing registries and import safeguards. A successful scrape of configured pages is not proof of complete game coverage.
 
-Generated 2026-12-27 (America/New_York), checkout dev @ 43b4177cc8976779c8c82e01483e8b1ea97074b2. **0/80 complete**; 60 tasks in the current combined active batch.
+Generated 2026-12-28 (America/New_York), checkout dev @ 40c23ef81e6fa1210da017096d956ac92639ad72. **0/80 complete**; 60 tasks in the current combined active batch.
 
 Edit checkboxes and the marked evidence/decision blocks. Regenerate using the [working-plan instructions](README.md); IDs and completed work survive regeneration. A checked baseline task only records its stated acceptance, not completion of its whole feature. Unchecked review tasks may concern code that already works.
 
@@ -20,13 +20,13 @@ See the [data types tracker](data-types-tracker.md) for declarations in each sou
 
 | Phase | Complete | Individual files |
 | --- | ---: | --- |
-| 01 - Ingestion contracts and source capabilities | 0/10 | [101 paths](#files-dp-con) |
-| 02 - Materials data parsing | 0/10 | [56 paths](#files-dp-mat) |
-| 03 - Weapons data parsing | 0/10 | [61 paths](#files-dp-wpn) |
-| 04 - Equipment data parsing | 0/10 | [52 paths](#files-dp-eqp) |
-| 05 - Character data parsing | 0/10 | [63 paths](#files-dp-chr) |
-| 06 - Detailed events and recurring activities | 0/10 | [20 paths](#files-dp-evd) |
-| 07 - Content deltas and safe publication | 0/10 | [110 paths](#files-dp-del) |
+| 01 - Ingestion contracts and source capabilities | 0/10 | [108 paths](#files-dp-con) |
+| 02 - Materials data parsing | 0/10 | [62 paths](#files-dp-mat) |
+| 03 - Weapons data parsing | 0/10 | [67 paths](#files-dp-wpn) |
+| 04 - Equipment data parsing | 0/10 | [58 paths](#files-dp-eqp) |
+| 05 - Character data parsing | 0/10 | [69 paths](#files-dp-chr) |
+| 06 - Detailed events and recurring activities | 0/10 | [22 paths](#files-dp-evd) |
+| 07 - Content deltas and safe publication | 0/10 | [116 paths](#files-dp-del) |
 | 08 - Per-game rollout and proposed next capabilities | 0/10 | [12 paths](#files-dp-ext) |
 
 Supported source scope starts with every parser configuration: Endfield, FGO, Genshin, GF2, Star Rail, NTE, Wuthering Waves and ZZZ. Final Fantasy XIV is excluded by the existing parser scope; new game configurations must be added to the capability matrix. Unsupported systems are explicit, not fabricated universal weapon/equipment rules.
@@ -36,7 +36,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 ### 01 - Ingestion contracts and source capabilities
 
 <a id="files-dp-con"></a>
-<details><summary>Individual files for DP-CON (101)</summary>
+<details><summary>Individual files for DP-CON (108)</summary>
 
 - [projects/data-parser/config/arknights-endfield.json](../../projects/data-parser/config/arknights-endfield.json) — Planned edit / compatibility check.
 - [projects/data-parser/config/fate-grand-order.json](../../projects/data-parser/config/fate-grand-order.json) — Planned edit / compatibility check.
@@ -80,6 +80,10 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -99,12 +103,14 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
 - [projects/lib/types/achievements.type.ts](../../projects/lib/types/achievements.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) — Planned edit / compatibility check.
@@ -129,6 +135,7 @@ Supported source scope starts with every parser configuration: Endfield, FGO, Ge
 - [projects/lib/types/item.type.ts](../../projects/lib/types/item.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) — Planned edit / compatibility check.
+- [projects/lib/types/redemption-code.type.ts](../../projects/lib/types/redemption-code.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-content.type.ts](../../projects/lib/types/story-content.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/story-context.type.ts](../../projects/lib/types/story-context.type.ts) — Planned edit / compatibility check.
@@ -264,7 +271,7 @@ _Add evidence or decisions here._
 ### 02 - Materials data parsing
 
 <a id="files-dp-mat"></a>
-<details><summary>Individual files for DP-MAT (56)</summary>
+<details><summary>Individual files for DP-MAT (62)</summary>
 
 - [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) — Planned edit / compatibility check.
 - [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) — Planned edit / compatibility check.
@@ -296,6 +303,10 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -315,12 +326,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
 - [projects/lib/types/inventory.type.ts](../../projects/lib/types/inventory.type.ts) — Planned edit / compatibility check.
 
 </details>
@@ -440,7 +453,7 @@ _Add evidence or decisions here._
 ### 03 - Weapons data parsing
 
 <a id="files-dp-wpn"></a>
-<details><summary>Individual files for DP-WPN (61)</summary>
+<details><summary>Individual files for DP-WPN (67)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -477,6 +490,10 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -496,12 +513,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
 - [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) — Planned edit / compatibility check.
 
 </details>
@@ -625,7 +644,7 @@ _Add evidence or decisions here._
 ### 04 - Equipment data parsing
 
 <a id="files-dp-eqp"></a>
-<details><summary>Individual files for DP-EQP (52)</summary>
+<details><summary>Individual files for DP-EQP (58)</summary>
 
 - [projects/data-parser/src/sync/achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) — Planned edit / compatibility check.
@@ -652,6 +671,10 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -671,12 +694,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
 - [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/farming-config.type.ts](../../projects/lib/types/farming-config.type.ts) — Planned edit / compatibility check.
 
@@ -797,7 +822,7 @@ _Add evidence or decisions here._
 ### 05 - Character data parsing
 
 <a id="files-dp-chr"></a>
-<details><summary>Individual files for DP-CHR (63)</summary>
+<details><summary>Individual files for DP-CHR (69)</summary>
 
 - [projects/common/characters/character-catalog.ts](../../projects/common/characters/character-catalog.ts) — Planned edit / compatibility check.
 - [projects/common/characters/character-details.ts](../../projects/common/characters/character-details.ts) — Planned edit / compatibility check.
@@ -834,6 +859,10 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -853,12 +882,14 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) — Planned edit / compatibility check.
 - [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) — Planned edit / compatibility check.
@@ -980,8 +1011,10 @@ _Add evidence or decisions here._
 ### 06 - Detailed events and recurring activities
 
 <a id="files-dp-evd"></a>
-<details><summary>Individual files for DP-EVD (20)</summary>
+<details><summary>Individual files for DP-EVD (22)</summary>
 
+- [projects/common/events/bonus-days.ts](../../projects/common/events/bonus-days.ts) — Planned edit / compatibility check.
+- [projects/common/events/bonus-drops.ts](../../projects/common/events/bonus-drops.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-classification-review.ts](../../projects/common/events/event-classification-review.ts) — Planned edit / compatibility check.
 - [projects/common/events/event-classification.ts](../../projects/common/events/event-classification.ts) — Planned edit / compatibility check.
@@ -1123,7 +1156,7 @@ _Add evidence or decisions here._
 ### 07 - Content deltas and safe publication
 
 <a id="files-dp-del"></a>
-<details><summary>Individual files for DP-DEL (110)</summary>
+<details><summary>Individual files for DP-DEL (116)</summary>
 
 - [projects/common/quests/game8-article-url.ts](../../projects/common/quests/game8-article-url.ts) — Planned edit / compatibility check.
 - [projects/common/quests/main-quest.ts](../../projects/common/quests/main-quest.ts) — Planned edit / compatibility check.
@@ -1167,6 +1200,10 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/infobox.ts](../../projects/data-parser/src/sync/infobox.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/run-report.ts](../../projects/data-parser/src/sync/run-report.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/runner.ts](../../projects/data-parser/src/sync/runner.ts) — Planned edit / compatibility check.
@@ -1186,16 +1223,18 @@ _Add evidence or decisions here._
 - [projects/data-parser/src/sync/weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) — Planned edit / compatibility check.
 - [projects/data-parser/src/sync/zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) — Planned edit / compatibility check.
-- [projects/guides-app/src/app/features/global/content-review/content-review.html](../../projects/guides-app/src/app/features/global/content-review/content-review.html) — Planned edit / compatibility check.
-- [projects/guides-app/src/app/features/global/content-review/content-review.scss](../../projects/guides-app/src/app/features/global/content-review/content-review.scss) — Planned edit / compatibility check.
-- [projects/guides-app/src/app/features/global/content-review/content-review.spec.ts](../../projects/guides-app/src/app/features/global/content-review/content-review.spec.ts) — Planned edit / compatibility check.
-- [projects/guides-app/src/app/features/global/content-review/content-review.ts](../../projects/guides-app/src/app/features/global/content-review/content-review.ts) — Planned edit / compatibility check.
+- [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/administration/content-review/content-review.html](../../projects/guides-app/src/app/features/administration/content-review/content-review.html) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/administration/content-review/content-review.scss](../../projects/guides-app/src/app/features/administration/content-review/content-review.scss) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts](../../projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts) — Planned edit / compatibility check.
+- [projects/guides-app/src/app/features/administration/content-review/content-review.ts](../../projects/guides-app/src/app/features/administration/content-review/content-review.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/story-page-sources.constants.ts](../../projects/lib/constants/story-page-sources.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/story-video-exclusions.constants.ts](../../projects/lib/constants/story-video-exclusions.constants.ts) — Planned edit / compatibility check.
 - [projects/lib/constants/story-video-sources.constants.ts](../../projects/lib/constants/story-video-sources.constants.ts) — Planned edit / compatibility check.
@@ -1504,10 +1543,10 @@ _Add evidence or decisions here._
 
 - Consolidated references: [docs/application-type-checklist.md](01-application-refactoring.md#reference-docs-application-type-checklist-md), [docs/code-organization.md](01-application-refactoring.md#reference-docs-code-organization-md), [docs/data-parsers.md](02-data-parser-expansion.md#reference-docs-data-parsers-md), [docs/parser-validation-2026-11-21.md](02-data-parser-expansion.md#reference-docs-parser-validation-2026-11-21-md).
 - [docs/deployment-roadmap-2026-11-24.md](03-go-live.md#reference-docs-deployment-roadmap-2026-11-24-md) is historical planning input; this plan owns active cross-project sequencing and status. Re-check older factual claims against current code and actual infrastructure.
-- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-27; recheck before implementation).
-- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-27; recheck before implementation).
-- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-27; recheck before implementation).
-- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-27; recheck before implementation).
+- [Todoist CSV format and manual import](https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN) (consulted 2026-12-28; recheck before implementation).
+- [GitHub protected PR auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request) (consulted 2026-12-28; recheck before implementation).
+- [Playwright Docker/version and browser guidance](https://playwright.dev/docs/docker) (consulted 2026-12-28; recheck before implementation).
+- [MongoDB backup/tool compatibility](https://www.mongodb.com/docs/database-tools/mongodump/) (consulted 2026-12-28; recheck before implementation).
 
 <!-- reference-material:start -->
 

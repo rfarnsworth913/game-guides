@@ -77,7 +77,7 @@
       "done": false
     },
     "docs/README.md": {
-      "hash": "f5609a9964b011905be253eb329a196ce737317949952fcc6bb3ace2c6104b40",
+      "hash": "2779e73a6a9ea0056f4b645e52286158c097b837228e89de782fdf36204ed844",
       "done": false
     },
     "eslint.config.js": {
@@ -156,6 +156,14 @@
       "hash": "6aefcb8b4476d0176b49555340138db008f42abdfe2b48e1a643cf6c1137d6df",
       "done": false
     },
+    "projects/common/events/bonus-days.ts": {
+      "hash": "e7cd4270a110af6cc6bed74c5ec5154e3829bc9f0b7632a3590b4230c1de6f10",
+      "done": false
+    },
+    "projects/common/events/bonus-drops.ts": {
+      "hash": "7b3e70cb7b40b65135e3877b2a09e938ec93f7640e980c55516ef1418d7f27e3",
+      "done": false
+    },
     "projects/common/events/event-catalog-validation.ts": {
       "hash": "8a886f5b43e4c41108a0d1607a65600490e08af9d2c357120538c6134cee1a62",
       "done": false
@@ -165,7 +173,7 @@
       "done": false
     },
     "projects/common/events/event-classification.ts": {
-      "hash": "48b0cd28acbee58591303a0d83261832e9cd357af565f961f93fb4384100127a",
+      "hash": "a07e2f8f2c2e2efb53822859e9e121665f8ad56b351d907512928084afea0e82",
       "done": false
     },
     "projects/common/events/event-dates.ts": {
@@ -177,7 +185,7 @@
       "done": false
     },
     "projects/common/events/event-import.ts": {
-      "hash": "3ffd95d3d2d51f9a776bef9e9885281ae0820346a323a91d09f4f8df4637a2a4",
+      "hash": "3e3192029f7fe47af0d56473c11567c2303c8d16cfa16b00f602869bd687e8db",
       "done": false
     },
     "projects/common/events/event-occurrence.ts": {
@@ -217,7 +225,7 @@
       "done": false
     },
     "projects/common/events/wuwa-classification.ts": {
-      "hash": "e0fe3144e21b550d86a2413cebd83711d265d978f7f06583f13c6019878f4448",
+      "hash": "bbbf9ed77f99f3eea8f36b3116c8e38c7b83ef4c456793b381acd74f1ffa3402",
       "done": false
     },
     "projects/common/events/zzz-classification.ts": {
@@ -253,7 +261,7 @@
       "done": false
     },
     "projects/common/player/player-progress.ts": {
-      "hash": "359383b61074c1687d41b8ac576b6aa7d86fafb78a87fc4ae1efe9a6071efd99",
+      "hash": "f72df74ac0f9f9f21767aef45c8755e61738d146bf2f6802d283bcdad684b01e",
       "done": false
     },
     "projects/common/player/progress-activity.ts": {
@@ -301,7 +309,7 @@
       "done": false
     },
     "projects/common/quests/story-template.ts": {
-      "hash": "3c6cc6ac848f38541c8e1eba4d7fa8d83beea8ce6a61069f3c79fdf1060f49b2",
+      "hash": "97b53e276d4470cd2e5ee29f7a030ba492035073edd45bddfe1a7c56b293fd65",
       "done": false
     },
     "projects/common/quests/template-conversion.ts": {
@@ -353,7 +361,7 @@
       "done": false
     },
     "projects/common/workspace/game-overview.ts": {
-      "hash": "91594b3bfdaf414ca4c9dc07e54dd55e6e87f20842ecea10db145fcd8aa80dd4",
+      "hash": "cdb3a2070ca0a169498abcaa2a4619dbfdac73ebab343793b6e4dd5aded3f8c1",
       "done": false
     },
     "projects/common/workspace/source-id.ts": {
@@ -361,7 +369,7 @@
       "done": false
     },
     "projects/common/workspace/workspace.ts": {
-      "hash": "e5abb2043255fd82548133f78bf4244799e32c82a2b69792e3b34e90dbd83e6e",
+      "hash": "3bfa0b29e7ea8b6a6034d213a766f72dea6f0c6a6c0f6b79ac9994f8759919d4",
       "done": false
     },
     "projects/data-parser/config/arknights-endfield.json": {
@@ -409,7 +417,7 @@
       "done": false
     },
     "projects/data-parser/scripts/event-task-policy.mjs": {
-      "hash": "26b0ab8906350d4d87cbe63361f322fbfbf5aa9fe54bce31ece92c122595913a",
+      "hash": "78dcfef1d418ec7a2d78917913a5265eac1c5489dcfc3cea46795078f9f96089",
       "done": false
     },
     "projects/data-parser/scripts/event-task-scope.mjs": {
@@ -417,11 +425,11 @@
       "done": false
     },
     "projects/data-parser/scripts/event-tasks.mjs": {
-      "hash": "a5710f1226875279621e7f89c0662c07a8ba43043054023ffdacb869a187aacc",
+      "hash": "6b54ae3ead417210293f396d525c1b9aed1992397e7701d309ced465add256f8",
       "done": false
     },
     "projects/data-parser/scripts/event-tasks.test.mjs": {
-      "hash": "caa854d100cea9c1ab39c6ea643ad3e1a052ef2cf9451e2d26380e2e892a4803",
+      "hash": "df3707966f8514dca897ca4478a94705d1b708bf8bbea75070c90903e912818e",
       "done": false
     },
     "projects/data-parser/scripts/fgo-walkthrough.mjs": {
@@ -436,8 +444,12 @@
       "hash": "d95520633c5276fdcc6f9fb9b95f6066176d73704b2e8862b2b45fdb11699eb8",
       "done": false
     },
+    "projects/data-parser/scripts/redemption-codes.mjs": {
+      "hash": "83e2d488bdeb934f10bc23eae6019fecb3cd610ce9283426063933a9b3dd1890",
+      "done": false
+    },
     "projects/data-parser/scripts/review-event-tasks.mjs": {
-      "hash": "3b8bc382271b2d71c5bb9562319b373b45ad9afd28539b4f9ad582d997053541",
+      "hash": "ff2890ec56c880fd056e19c4da09d122811e52a3c3a673caa891d2d9339b06c4",
       "done": false
     },
     "projects/data-parser/sources/collectibles.json": {
@@ -489,7 +501,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/browser-source.ts": {
-      "hash": "1c8570f02abe362bf061bd5e2da5ea6b1317ac996f2ca27ece09a35911c65023",
+      "hash": "dffcb4f269455a3db3d13cffd26379dc2e519b28a62cd0aa4544ab79b421c44f",
       "done": false
     },
     "projects/data-parser/src/sync/collectible-review.spec.ts": {
@@ -529,15 +541,15 @@
       "done": false
     },
     "projects/data-parser/src/sync/extract.ts": {
-      "hash": "f68e0eddbee0b147a34debbd60b9583aeb64aec9ff376c21b29608b5bf57022b",
+      "hash": "2d238de7b27da386795780e0f269c3b0230ee6a700cd8cb0deac3e12f2d1ff68",
       "done": false
     },
     "projects/data-parser/src/sync/game-profiles.ts": {
-      "hash": "392536ae799e64db3f7f04daa9ea0c502d52a7e777e6bac50bb6b39110e05ae5",
+      "hash": "ff0d4b07d6d5d66c30179546d40f1203a36f773ba89f0adf69ad05a511e7f355",
       "done": false
     },
     "projects/data-parser/src/sync/game-sync.ts": {
-      "hash": "9cdb9f63e8fb151bc137a9940d59e410d5d8f4feca641deca841753285fb1c61",
+      "hash": "945dc258967eb99df1728dd35dd35cdce85ba18707f4a8ff7064c8a155f66360",
       "done": false
     },
     "projects/data-parser/src/sync/gear-icons.spec.ts": {
@@ -577,7 +589,23 @@
       "done": false
     },
     "projects/data-parser/src/sync/recurring-events.ts": {
-      "hash": "df81cca98a44be8c2d53f015593f158af02c29597704a0cfd6f259b91c45e440",
+      "hash": "eeaa1d82692bac9297acd851615288972fb58557f90e52ef07625d4c7d017c3b",
+      "done": false
+    },
+    "projects/data-parser/src/sync/redemption-codes.spec.ts": {
+      "hash": "838c919e55401ffdcc16ce07c97e793f15bc7f111092a42d84e4441521b83499",
+      "done": false
+    },
+    "projects/data-parser/src/sync/redemption-codes.ts": {
+      "hash": "58626ecd22af3ac510ba6480e3c2ffd3d6045223693997c5add7ada1ecc41f55",
+      "done": false
+    },
+    "projects/data-parser/src/sync/retry-queue.spec.ts": {
+      "hash": "2611f28d014a734ac79eb66b7efca9adb14953065db5ff65fc7aee7abddf381a",
+      "done": false
+    },
+    "projects/data-parser/src/sync/retry-queue.ts": {
+      "hash": "2a0f21564737ed75c729e49b169973cde6247a60017b4d69584c119df545915c",
       "done": false
     },
     "projects/data-parser/src/sync/run-report.spec.ts": {
@@ -589,7 +617,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/runner.ts": {
-      "hash": "205bdac5a16a451833f8b27407dd08c315056d2c9ce50071ad97c7dd97783210",
+      "hash": "7ba6030db004b1a2af7a595849495689b40da8c8116694967cbad5f48baaceda",
       "done": false
     },
     "projects/data-parser/src/sync/silver-palace.spec.ts": {
@@ -601,7 +629,7 @@
       "done": false
     },
     "projects/data-parser/src/sync/source-adapters.ts": {
-      "hash": "048da0cf8e01796533a4d5272f6f15a1d946a0a731c9ad41ac7ca3f7336541f4",
+      "hash": "1239bd998123807345ce6a526152149fbce3b7f0d5fe1dba8c515f99a9870797",
       "done": false
     },
     "projects/data-parser/src/sync/source-archive.spec.ts": {
@@ -633,11 +661,11 @@
       "done": false
     },
     "projects/data-parser/src/sync/sync.spec.ts": {
-      "hash": "7ddfa6807f8c5dba30bba007e591e268f634584a93c25b104a254ccc4b49d7ed",
+      "hash": "c27268f154bc865e9aa2434760e495874d3b0d30c39d3ed329dd1c1132798cb9",
       "done": false
     },
     "projects/data-parser/src/sync/types.ts": {
-      "hash": "1b353ce0af6793c2ea57344c317b9c545c893fe7ff708729c8c6bfa5660b10c9",
+      "hash": "65e94f5851dd51a0e07a4b969c19092dac59c6e5ac6023c623aac84da973f73b",
       "done": false
     },
     "projects/data-parser/src/sync/weekly-review.spec.ts": {
@@ -649,11 +677,15 @@
       "done": false
     },
     "projects/data-parser/src/sync/wuwa-event-types.spec.ts": {
-      "hash": "fb9d71d3b144128fbe8f079e5512458d490d0779451a205a4ff7004077a87255",
+      "hash": "390c9d35213ee3f73dcd28cae78eb4ec51543d08d1336c2891c0fa71057fa5ad",
       "done": false
     },
     "projects/data-parser/src/sync/wuwa-event-types.ts": {
-      "hash": "5f12e8e11444aa0b263393fcc818e94b3de5d15868d3c893295801fba15af53c",
+      "hash": "4f3c84db5fca0d4050fe14008cac50cfa74ba5d88296f67cb07562ceeb50c718",
+      "done": false
+    },
+    "projects/data-parser/src/sync/wuwa-supplement.ts": {
+      "hash": "9aaaeb2a134ba8553416927d2eacd3e1c4a35f9efb27fd44743352a8cc487d91",
       "done": false
     },
     "projects/data-parser/src/sync/youtube-sources.ts": {
@@ -673,11 +705,15 @@
       "done": false
     },
     "projects/data-parser/src/sync/zzz-event-types.spec.ts": {
-      "hash": "4df8d94ba47564eee2c9bca98db8e39d011b624492383b2489f69c62fae461e3",
+      "hash": "0346a6d04622ae7004959bc563621de6b8e38b3434f1c999a359d3d2c2e46c5d",
       "done": false
     },
     "projects/data-parser/src/sync/zzz-event-types.ts": {
-      "hash": "81c5b1a5b815d80ef1e3866ad52b9a61341084a6253a21a1a8b233e87028cee4",
+      "hash": "d7476ced16063ef7fefdc8fed7fa8b828d1dac830c9f318d36381ddeea81e200",
+      "done": false
+    },
+    "projects/data-parser/src/sync/zzz-source-subtype.ts": {
+      "hash": "003f02b8e7d5b395ffb71014be16701ce62b713e1cb91276021561960062ffc7",
       "done": false
     },
     "projects/data-parser/src/test/browser-smoke.ts": {
@@ -693,7 +729,7 @@
       "done": false
     },
     "projects/data-parser/src/weekly.ts": {
-      "hash": "b38f84a666025d514138b6e57ef70cbb2190e9a39b592858d27bea570129a366",
+      "hash": "a07f86c2481953c9b67b820a90ccedd8b037cb0f9c35ba5b031f13195c02bbd0",
       "done": false
     },
     "projects/data-parser/tsconfig.app.json": {
@@ -749,11 +785,11 @@
       "done": false
     },
     "projects/guides-app/src/app/app.routes.spec.ts": {
-      "hash": "87daf9d3dcc8259053d0c64b1e39b32efc66f6c6e912e5e71044fb57303efe94",
+      "hash": "ab06203e1299c391df0b94875d465c94ce5e293e02590f135b365fecd411655e",
       "done": false
     },
     "projects/guides-app/src/app/app.routes.ts": {
-      "hash": "0eddb599c488476711aad4a2cdb9bed886f3b9ac4bb548f2bf874b799bc4075c",
+      "hash": "42f8cd6d37a9523164f354efd1a18c2adc42530508a44d739981f3aa3d6807de",
       "done": false
     },
     "projects/guides-app/src/app/app.scss": {
@@ -877,7 +913,7 @@
       "done": false
     },
     "projects/guides-app/src/app/core/state/workspace.store.ts": {
-      "hash": "4e2aecd97ff0d8da9c27f631aeae46f13e1d49cb3dd713670249f138535fabc2",
+      "hash": "b536eefd52ab91e10b1616eb274d84e11b0eee413749895b77f1b3ca0600ec67",
       "done": false
     },
     "projects/guides-app/src/app/core/theme/theme.service.spec.ts": {
@@ -888,915 +924,967 @@
       "hash": "0231e9dc948be9ee7dff10ed43429fbdc3cf272a0198c6ec638b383709583122",
       "done": false
     },
-    "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html": {
-      "hash": "f356dae0fc355f772969a784485c2bef516f5da08c103879a1b5cd6f6942c5f7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss": {
-      "hash": "3c5fb8d8cdb4e33a4dfb591fc8862a0754785c5053c7b60f57f1fcf9055c276f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts": {
-      "hash": "6a1e93d71977e28f82797f10828f96d89c7ac6b14bcd02897e5b223b711be57e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts": {
-      "hash": "532dae7c3a7aba9ecda5f0d2e6b3a5e5c5bcedcdb454fa6126c876b64e764975",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html": {
-      "hash": "2b1b917e1f6e57f893f6974025e1cc37111a9aa1124308a5383796d74e33656f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss": {
-      "hash": "7940731ffaf9cf9857906c9fad08211367d26e1d1789dd7c4962fe057f573deb",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts": {
-      "hash": "b459203382bbc384b94dbe2b12f47fd14c6d86e459080a8bafd527cff35a517d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html": {
-      "hash": "0cf83c39d83986c23e51231812cee6c2e280da296846b46390952e2d48174a95",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts": {
-      "hash": "391ea39481f1617382830898d12d8056d4d8b32355b4c4eec5e645b168166bc5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts": {
-      "hash": "a4c735026a462594d68262149c70d9d420bc39d1729c480ab4ce1bdcd7115c3e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss": {
-      "hash": "5545177e9c3e46afeef857e5cfbf06e01b4bd4c33781eb232fe6a9166e05a3dd",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss": {
-      "hash": "fd2766acb4750388a49947f0f952550064f4c292ba7137c897ca8ce5769a2a99",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss": {
-      "hash": "550375f810f4000c8c02ddb8e184be475e5dde0e2837e43f97e84a682676ba2e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss": {
-      "hash": "8472771c20c186497a1fcf689a65bc2163e70a28a2b3c02ed2b3c2a1a8a2c2cd",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss": {
-      "hash": "4556a76a2c68498da21cd9122747bcf20419187f82eea4a134667ffb0b2ea121",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html": {
-      "hash": "8aafe6dc9b5578919b6a888932f7f7350ceeb1b859e2c9ee2b4e14492092c53c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss": {
-      "hash": "c68f4b71d00bdd7e9f71027a8826e3cfbdd26ea7ff9497154688d742b1260c46",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts": {
-      "hash": "a7caed4342e10ca04300740a1c0ea1d2dae9971a9374a2e81e7ee7795571aa34",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts": {
-      "hash": "b260f08c300b756de7066d6596264eb9c926d44b372bb287150f096f9fb166ca",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html": {
-      "hash": "99e5c71ab7fb6682597b811594281f120434eeef3298e678548b1928e2eec3c6",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts": {
-      "hash": "7723617e5dde002522098d3a2eb3740057579506f2abca60bd1f60a5b0372a82",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html": {
-      "hash": "78d3d274898e6c3d92118446890b34e49168cfeba2ba87745a00296cf651222d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts": {
-      "hash": "64ccdde1d120daef645d429a5c25ab35ce7f577543f463580701543e7daa0882",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html": {
-      "hash": "048e9c8845b7306b3929f4037ecd99d17d070f253a6e06b7299b7b88058472bb",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss": {
-      "hash": "53f436e5af79076ab187bfe3daf1191e9e7cd29a8173865ddbfb537641af3f76",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts": {
-      "hash": "58176cbfda769250120a1242d18ddcbb04260aff6978a5bb696346d37435b6f3",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts": {
-      "hash": "993a037ac52ad3f83b6d0aac1e4bb430f81a80838ec1837b5471faa22513247e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss": {
-      "hash": "e7e755a94f19a054dbf78e92737c4149d19967f7cafe0bcc689744c803aea228",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts": {
-      "hash": "8aac6bf51bf6b070f4f29e38b8afc272ed51379786bb9a7819f180740f781d7d",
-      "done": true
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss": {
-      "hash": "1c5b611a768c58a12befd5f35c035dd061be357be6e2c284e22a35ddf32d2dd1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss": {
-      "hash": "f843e4ef42334fb857002150b746aeef86fd7a8a7683740263c13ebd7cd065a2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss": {
-      "hash": "cc856a9cb1b9b7a89cdc95924731523558e30c7f539a423adeaad93afe62815f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss": {
-      "hash": "4f9e532b3b57512c1d24ee3191c4be489f0e26f60fda727a3e806ec267e269cc",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html": {
-      "hash": "950b3af19701fd5348783445c752d8f2d4a008d93c9936bc6442245c035ff20b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss": {
-      "hash": "523d1241eccf280ee0df60220ae3faa0c75cedcbae9cb5f00b50d4880cc2ca20",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts": {
-      "hash": "a7191eb43e634ec3318d8b0db1ed90da96447d84689cbedba3ebe95f25f9cbe2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts": {
-      "hash": "b1d912f1cf42f22da0034c7cb5048b8f6280cda0cc5d4c3be24e579e4564de13",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts": {
-      "hash": "abd5837dc4b48045d1ffd4a566a7cd82140e38c90e1dc476dab92e0806c8b209",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts": {
-      "hash": "ff6d11c1dd7599bee3e7e42486669d4907cb2bd529beb2ab4be5c1aa7908851d",
-      "done": true
-    },
-    "projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts": {
-      "hash": "6a6fa399bb708094bea3ca4e3c99b532f36c8e638598f5b40f21bbd23d90514d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss": {
-      "hash": "cd589909482cf6359787015d1327489b3ab258291866fda6becab248c7194f3e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss": {
-      "hash": "540d3f522021f23ba36c855dc9468bd8df61a1f688052c8409f1b6eed9a544fb",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss": {
-      "hash": "1f3831282bc454951b2939c8741425e6307c5c3dca8f96405a0b5a005222c69b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss": {
-      "hash": "8141f4dd607bfbedcce3be62e87204f4e4f0d03d66f62e55d5bc054f6c5e11ec",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss": {
-      "hash": "43aafa87a769054cc08e8be812356d75a205c72eb601ce5d271da980278aec27",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/events.html": {
-      "hash": "2841dbb8abbee577c1625a830a5053ac4bb3a4044a26a33139341063bc341f35",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/events.scss": {
-      "hash": "41e7d39171604e0037709da91aabe270fcb7cfc4b7bf53c9c029e4e232b57456",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts": {
-      "hash": "bc4154f61e7f6e5f2c22ace833d47bafdd62fed752304f0eeab26bdaf42ecfc5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/pages/events/events.ts": {
-      "hash": "5b64d4953b69af1fc376204fe6e9b65cafca4be3b8b143841e867928c9532111",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts": {
-      "hash": "57fe6c5b56051fe518c848e4bbe3063543d6bac22c88a940ae5501d4350c9b0c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts": {
-      "hash": "cd0d7f69697c1e3884446aa885dd57a65eb4323f95c1587b18019c9e2adb5076",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts": {
-      "hash": "31a0649484662e0a16faa0724a64b4e83a4c80790d6337ada0183606dbfb3aff",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts": {
-      "hash": "02d7b7ef37e9a215c62b59b35dba9a75bc9ca1bb8ea76736a2113441fa238d58",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-list.ts": {
-      "hash": "534c635b9c1f2cf6008178ac50993538a98cd0fdcaf780ab94cc98b353fef32e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts": {
-      "hash": "eefd7e76839674b715216f52232bf2ecce55c679ea950334d3da0425c3747c07",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts": {
-      "hash": "3b64f0d2ca310bce7ee5c1cd3bff20c613c37edb5dc32186a37f9626fea370a0",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts": {
-      "hash": "0666972a37df2e38962755525d8ec5a81373cff194a3c5cf2789023c28996134",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts": {
-      "hash": "7f079a8e13aa6c9f81898d597cbdd88ede898801b1c057d2cfdb0075ed85e750",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts": {
-      "hash": "25ddfc9ed29b65332c1f9a8ec2fd10d8cca529af69bbfec98036890dd6a00b27",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts": {
-      "hash": "260573425e9f2256c81405606698e7d1dee4e98843a1e4dc75999e58d2385f83",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts": {
-      "hash": "97d9e0955d9621abed3d261abac7df926b14c0f7eb6559fbbb6f5a38272a5c88",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts": {
-      "hash": "3371b47b089d71929a283e7aa51dd2a82dae89b841c47b1f1d3ef47115a92bd5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html": {
-      "hash": "b9e8e45c3b3761abb1136623e52523f9c186b1c1796baccb8c969c329b8a63be",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss": {
-      "hash": "df72277590cf36bec12afd916a1b82bae54ce9c8f5d69bec031bc06d6857d0a2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts": {
-      "hash": "ef64f19555cd27ff756da53513525398b849eadc6c56612c1d2c88697c0663de",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html": {
-      "hash": "5b92fb9671c068d79a97cd3508b8201344280e9b01c578ab9981031e5c1ca6cc",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss": {
-      "hash": "1e711ef80a1fc6fb7930d748dd0e7293e479d2fc43c375709125f4de6b7dc543",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts": {
-      "hash": "03300eb8fb46decb5261c8b4cc7dceb51fbea3c3601d6269b6e329085fde8f9d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts": {
-      "hash": "dcbfd780831c364f4980c9ab845956695f55e434dd4fca27f2ed6d54de31063c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts": {
-      "hash": "c683632c6a17872233d666b5152b6eab40633312930d35535db23d4de8621764",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html": {
-      "hash": "4546d374b5b77f0b1f88f1985f9a90d009174d5529e60f224643a0631199d119",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss": {
-      "hash": "ee679f7934d24fa39a2ec621e0411161cfa18416f37c23410e0e48a260756543",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts": {
-      "hash": "b7b8b683bdc9d55e6edc30094186970799e88c199d2149bbf6d219602da19bcc",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts": {
-      "hash": "27a1d5c33900a4652ae56acc2af305d0cfda9cc10dbae52857393a6ff0b456f6",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts": {
-      "hash": "8c6a12a6be820cbc9a92c0cb7807c9ed35c6d75e30cc079372d46f519b541347",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts": {
-      "hash": "0ef08089495cfa1c215fe439f73b5731cb29c0f72843230eac645c25dac587f9",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts": {
-      "hash": "37949af976d3e70b629f1766540647bb31ec5faa4fba8b3a35c5b01d57d5cad7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss": {
-      "hash": "7afaa1e732d9de4522ba1ce5f04e6992acc8b9fc6b7eb7f025682cd5477cc4b3",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss": {
-      "hash": "eaa8a89bf5daf0cff4e21004d0c1da79786cc3b91e3a965fdc6a08fb7311f8ce",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss": {
-      "hash": "c5eb54e0cbffddfd9368b8de57930206d98c65993644ad3f8e6d128cafd47986",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html": {
-      "hash": "0fdefc356ec83542f1be4adcaf68aee9bb6bfb5a88a032d85c78540af05f35c6",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss": {
-      "hash": "cb6c7121897318e43faaa0b1d517863ce369fb1a0353309d7709dcf532bae288",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts": {
-      "hash": "bd5e028977db2ce1e79fe64963801aab0e11a93d032c4a9986ab68afbb92594b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts": {
-      "hash": "c843c485e610e24f052d4eef101e84295f680a93dd9de0e32394e1fb746a4eac",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts": {
-      "hash": "b9c2e9234f458d3fda262845d5a9dea1a454a986b62eebf2430041ddecad2b42",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html": {
-      "hash": "43b4ec94d7f6d67a8428b7d6558031e5e1ed6da303bea5c42c54042dddc3ac39",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts": {
-      "hash": "19a65194ad24cd093fdd4da6f4b9bd9b5b8e4a10c1292d571d122bd202cde884",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts": {
-      "hash": "01ff53f73f6f9b672b38b030998936fab46686d559ad329d50e3667b6b8daed2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html": {
-      "hash": "ddda5865de6217f85c2b60f9220521dc87c9196985c54bb275e83bb5964398dd",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss": {
-      "hash": "e6d3c7b3039b8e52dfb9557f48de36cbcdfda2e88c416dfef38d9025dfcc0136",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts": {
-      "hash": "2a4f22446e87057a7ab4d59b2a7f9d7a013489d7b6fb6f839a60ddaa34798b1d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts": {
-      "hash": "7189b9ab6fb0b5590e426d412ff0adb9dce8507540006093244245c2b1a35ac3",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html": {
-      "hash": "871b7e610bec2a9f33a20129b4db42e79aa742d742c2032636db34de1239ac86",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss": {
-      "hash": "6174350eff0f128f3b44308d8c78ef23524cc3fe27a957a6ff3a5a611802ce30",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts": {
-      "hash": "31ea97b41c5479b9db73600a62b937997bb68812c5c9f6fcbbb409f26c4bcb88",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html": {
-      "hash": "9f4e1022b41aef8c053f7fc4cef6481444da88fa20fdc9ba3008be869c708cf5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss": {
-      "hash": "ee13cff19b99ff23990bd9baf908896834d9bf83242ac2d46b4cd73e98b8ba20",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts": {
-      "hash": "1e7d806dd608d030d6689603563c9104f508421997ba78296564ea1c274d109f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts": {
-      "hash": "79f5c1b20dc49fb4abd9d6a40fae272828371d10d0f1dc3cf8e5a8f88ed53842",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss": {
-      "hash": "337b55959815289a976fda23887eb145c64f5362e42470c1ac0aa62c56b1e191",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss": {
-      "hash": "301730e69fe05d63b407cce47cc9b5d10568cde6754b716146d725b831f87510",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss": {
-      "hash": "f975ea92425a2e304a1ccabe6fed1482eb09543363f712f390420fc74e5073ce",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss": {
-      "hash": "69e3b6ebf29d784b4a7250ded517be8227c7d9f3fdc8af6afbcc8fc7ad664e2e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss": {
-      "hash": "75371d3d8bd2e7d79a932a123960fc210ac07767d675f2774766179d5757cc60",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts": {
-      "hash": "d86b97200cd4dc253826eec8c1bf1c9f5dcb83b796ad3f0b00921d8d8bbd1fc0",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss": {
-      "hash": "d08b73baaa1a5f81334b46fde3f3fdef0a7891364571607a71bea0c0fbcde641",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss": {
-      "hash": "f399fb24fa9867490dcc40e4c86f28c262455f366289e53ae7c10911d8b19998",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss": {
-      "hash": "c43b707eb2594c501d1ef6e3df4d1c5ee5ad661fdb5eac3af307fe7bd7b4cf90",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss": {
-      "hash": "263f834d61ab2db9a76d52fc37ba3e97f555e81ce166d8100230e289939dd07b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html": {
-      "hash": "42f3e512d7ac5cd41eb15950144bf56449b16963139d861b42434392f9f7b0a4",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts": {
-      "hash": "24d8bed4424e97359efa29551b87102f51f452699c676d9598ce4024b4a08fbb",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts": {
-      "hash": "4d7c22f26d0aab13978a93c5b0bc22504d80cab383d2c7094b7f3efa255fac7f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss": {
-      "hash": "d3c23a243a74de069aea3931f7f2b2db6d80674f9e2e36c256428bdbd9910745",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html": {
-      "hash": "0ea53aa9729c1f6a48d272cc0d47ee7e3da842e656a5aa3e2abefea01b8ae468",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss": {
-      "hash": "2f6614c2014e46202cce1eb801dccacc340c0e20364e1e70c04dddceb446b27e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts": {
-      "hash": "8509c4b114106f919587d8d6fbbefb25343cc7397bed1282cc89c2e1a3a72a1f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html": {
-      "hash": "842d8803d223feb78cb545cca73e0b21306fa727c4453a27a92199678c598ecf",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss": {
-      "hash": "0607e5058a12fe6288bb3e4073499322cd273c49a93171b9c74a85848c7aecab",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts": {
-      "hash": "3933a186e90e95537d56d279bdc6c1b6f3fb53fe5cae42db9ef39d7621297be7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts": {
-      "hash": "5310cdaec3c3532fb21af19fe6fc61f4c871cff198d56eeaca75d68f5c2bac0f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html": {
-      "hash": "acfc357823b3d6d2f3d4a949e56ef6164a5af93f13db4838e2647e030d3b502f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss": {
-      "hash": "4392aba9b8baba0039ccbe9d03462e060bdda6a87f45ede2db7ffa1ed5ad3766",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts": {
-      "hash": "106cea8860ddcf553a11ec3a782b8c763b3573ba388d3c4b4d81619236aa04ac",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss": {
-      "hash": "8a1ecbedadbe6b9b8bee89191486143ac94d2b1c18e47d6da5f2f7951cedc18c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts": {
-      "hash": "df55c7d8ca2990252a3506acf78aefd9512780e1e6fcebcf0d577d14191bbb10",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts": {
-      "hash": "91fdaa2221a3d9361e53320071b8783b96f0f9457aa0f3ead7869a169dcf4373",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html": {
-      "hash": "06a10ca32cd96a473e157892348c47e9cd7022e99f12149b1f053c810838838b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss": {
-      "hash": "765dd1b06383c40ff6155b741143810c94d2f36b040f04dbebb808844d8b740c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts": {
-      "hash": "bb0a305f33a11452f177a3d0804f3a8389c15fdbe94f572b0d001c9329a7a597",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts": {
-      "hash": "97d94620cc930cc9ad10f8b6a72cf1661f04be0e871dd901e2e45bf391bf03e5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss": {
-      "hash": "8e63f82f51ade1fe33ea4550c27a0588ed08dc91bebfc7405fe1421856753ea1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss": {
-      "hash": "e35d1e8d0286e654973dc2530a125e52ff522d8f18d2e9b3faedc06e491776b0",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts": {
-      "hash": "e79d7eb02e175bfc386e7a346fbf8471e65fe7307ed7ee1ef52581b990a9ae52",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts": {
-      "hash": "eef905b28c2a0f1759f4dd57a7a7904a9e6c12ea4aea3089380ce4245a1a51cf",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html": {
-      "hash": "ac67ab80cce02bd6c03e3f5c8c9949dc5e2c75fc5ababf6b1c5f4b7615d4eb6d",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss": {
-      "hash": "98c3495fe6f0bb598cac6ecdac9774b806054e2faee8d73124f8cc3139c6f0d1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts": {
-      "hash": "df3affb3292d8a81fb09eb602cbd3125494412ae3ac4957197e580d011e667f9",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts": {
-      "hash": "edf22cb0c1c27478dea9dd7f88436677d0391a35f8185fb8feb023fb9a986ddf",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts": {
-      "hash": "c549aea2c2811601ea4b3bf38c8bfa1eb1014910256cde389a2782d6d666e11c",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss": {
-      "hash": "33a04baf2551471b826141391074806b8c590c720aa02d6d7f54fc11ccad332e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts": {
-      "hash": "f8ad72ed4d4e80c4c9c89878e0daed572cbd4d8590f2a7b3a130060f313c5f19",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss": {
-      "hash": "6aed1d17845fede2c440b9789a35e10965df5295d1effb8ce6b86d8ca2354b2e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts": {
-      "hash": "fdd80c2b7f47b829db71c1c2a32b5253550a372e4c339c483269dfd614d27a70",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss": {
-      "hash": "7dad6f124a538ae162b0d9e5fea170c213fbb2ea3799e6bb0ca40aa07c489ea7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss": {
-      "hash": "d39000b47d3d71c3296292775c58bb6ebea51821b6cb0b27af72e898b13600e5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss": {
-      "hash": "7b87d3c0c5fd4d2764a3d1f0f1d86321bc6976c2814d04e54e830a488c028c81",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html": {
-      "hash": "6f6c39a5303720bfb3677f0aed72ca023aff827b1597417b09b2e0ce74ffe6f8",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss": {
-      "hash": "54c61b84afeb09cbe790bd8a267181146724aa600f19938f320392a042ed6ebb",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts": {
-      "hash": "15261deaf1db7ba85e8c5ca4dd7f53a706b15551b74511f1a9e9b338e71fe08e",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts": {
-      "hash": "b12fc9740b38fe4187d59d934daa2fa6238c73bad822ef2a86192c4e360929fc",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss": {
-      "hash": "c0b3a89cfaae67b6545863f5fa48a1f025f7d9bb96f5f58ad4c0cf76a28e87b1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts": {
-      "hash": "733de37c6df562b5f7ed3866d461a3c3b5cfb8334515f0544d974305436dbc6a",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss": {
-      "hash": "456b366e82e2a304d6cae89d8fdd040ac037e43736228092c2b866a841ccf509",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss": {
-      "hash": "a7bc4bb52815e7382646bd2aff2c3f4c3f7f84d282da0b8f71d0cc6c8ce28ae6",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss": {
-      "hash": "2205b396a8b01b7c3dd64eb20c1cbf451f1043b9d1219c82056ce9221a04c603",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss": {
-      "hash": "8bc8b783221e6c8d82d7b6d3db7846adea049d66356aaf49c3de8054cd0e695f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts": {
-      "hash": "d0a45e5e8d5e3c5c3bee2f2f86381695d13878739db0e7cfe1e624d5fc3d5c5f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss": {
-      "hash": "6e3914a55253709167f60976a15dd6572a05f68004cf79593392794ae22ed124",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts": {
-      "hash": "8d3ad504b320dabc0355c66fd2d7ac0b4beb72fb7c2190bad6c885b1983c47e2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss": {
-      "hash": "c535694c12287b7b58165c64e578f121311d10a07ac066743858684b7848125f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss": {
-      "hash": "807962fce9552d5c81e27364c6808667a4572cf1125326d322e9c1c7522199c5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss": {
-      "hash": "367c903db39dbd95c6975595ececaefdc8cf00c4e8607a802be5ca465c66152f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html": {
-      "hash": "4433dd6117cb034e0fe3515cd0b18a2e9c0f24b715e51e1740dcb3c5158a1d2f",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss": {
-      "hash": "b1a3ce2c1122fe6b7429b2fc4621d11ecc800a196c56215088d2cb829205b0d1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts": {
-      "hash": "11f6344227adbce1bd786d27714aef533d15c6d755aba1dd921d71ca9d56e0e2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts": {
-      "hash": "ddb63334052983f415414dfe80095fa45bbb32a1b1129b02dd29a1efb1c75317",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss": {
-      "hash": "4246b479e579012aec664881c1a111355c235b14d8de32002d01ebcfb703af3b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts": {
-      "hash": "b313687528c60240aac7e4453b6dda4901421656d40956e1cbc37aa3eea7366a",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts": {
-      "hash": "a65ed32bdd56a031c9f58c14eb0c2d42ffae7b83b03f0a731ca84a42c70fbcee",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts": {
-      "hash": "8b5ee5d713dc52e2319f7f708fecabfb6bc9ad6df9662611d4d3eedbd4e4e245",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts": {
-      "hash": "23a7666e85e36003cb24da715ca494f89942cd920933e2a02bc6493b31f7dec2",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts": {
-      "hash": "42fc81ad95f7ba3341b3675cfda79b7a71f90762994dfb4faa904d93b769df79",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts": {
-      "hash": "a8338eb0f8cea7a76d9d3664dbca0076b9a7f1a2104af44839cb33491c4badd8",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts": {
-      "hash": "88f95f1019438a4950f792695cc5e7e331fe0596ba86d6b6b159059dc74a7799",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts": {
-      "hash": "cf92ef65f01aaf5f6d554285fbeab24dda504e51477f72869e9dcb10438bb2f7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts": {
-      "hash": "e66bad66c61f91a7f16a5a255f5a780fedc430f4d533b7aa82bb0f0ab9ee45a1",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts": {
-      "hash": "0b8eb9daf3715585f23d25fc900f5ed506438f0d24b8c5a43207b4563bbbc453",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts": {
-      "hash": "014dc4796a009bc5954c3c755ae75d5a1c115cf242738a4434d6a39487fde0a4",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts": {
-      "hash": "0c6c16dcd2be6a6635b1bd472783f1be96c6a29c74605ff7d6056d680de1462b",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts": {
-      "hash": "bac9a8d79aa08a960e212d33c9038cb1bb343dbb1d397745fdbf2fe31cdc4cd9",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts": {
-      "hash": "d9494ba2e267dbb20e372b8f413dab75fe14a6a4200add78604eba0e20403843",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html": {
-      "hash": "3d0c98b7da45911f47324e45c4a368be8d3f9552e7a06bc4c8f26b916edf19f0",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss": {
-      "hash": "b8bb109ed37cc8d4e93da2e248086396d77e4bf994557ab3269ec5c77df134e7",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts": {
-      "hash": "5ef48ebfaadd88f0e9c581e86aba5479a2a10afcb1cba956ac14d79620f0f7aa",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts": {
-      "hash": "93a1da42279fa47d32da762583d451e5315494c0949d0538bdd142f606d3f098",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html": {
-      "hash": "7eb527874c9c0eafa8dde8645b5a925fb927476f16cdaa6f7152248bdd279cec",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss": {
-      "hash": "e302e37d48a706aa4ded38286368e6c660b0d8e1c10cc3e4afa30a4c370273a5",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts": {
-      "hash": "d9e22553949a827d3b01ecb86393bd4bf66dee77d94db267ea9a2da83f23f734",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts": {
-      "hash": "fb43b6f5b4db235bea7327749edd2717340d1f37837058673aef6295f77bd258",
-      "done": false
-    },
-    "projects/guides-app/src/app/features/global/content-review/content-review.html": {
+    "projects/guides-app/src/app/features/administration/content-review/content-review.html": {
       "hash": "baff10ce50a36b608ae39b8627bdc1fc26ee2d0a661e41210c8b550b1fc7961d",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/content-review/content-review.scss": {
+    "projects/guides-app/src/app/features/administration/content-review/content-review.scss": {
       "hash": "e56c5e1c0cc789264b1a50ff71cee325b3b7675b7920b47443cedc3f8591e1af",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/content-review/content-review.spec.ts": {
+    "projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts": {
       "hash": "9b79654a6dccf3ea6128b43fd5619719569ac0d2c640b843f2fc5a382126e11f",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/content-review/content-review.ts": {
-      "hash": "26ed6046fcf90cecbc367b7d1898d5afa21952799dbaffcf29012a299822ea0d",
+    "projects/guides-app/src/app/features/administration/content-review/content-review.ts": {
+      "hash": "d90b54ac5fd6abd7bd9c50b9c4a02238dbe5479555e08cacba1b1cbd6ca95031",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts": {
-      "hash": "c219fa80448af3ca8c15dec65bcfeec5dbb81436b0db38d29a06706f2125a63f",
+    "projects/guides-app/src/app/features/administration/game-configuration/game-manager.html": {
+      "hash": "bbd40e7e96c2357babc0da460682986392df22fa86d7effd5ad464261742055c",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts": {
-      "hash": "c3b466034d201185c78f9193e8dd041a20a4636d5f83d581ad35f0c51c5a0b99",
+    "projects/guides-app/src/app/features/administration/game-configuration/game-manager.scss": {
+      "hash": "3e2a3f288767b75ae3d3ca5369ae362db8efc71ff7c6fca31f66acff26b99917",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts": {
-      "hash": "58141b9c0234b8951d6efc9e4f37ffe72f3681404244d4f328d7036a2f066103",
+    "projects/guides-app/src/app/features/administration/game-configuration/game-manager.spec.ts": {
+      "hash": "5358d888c7b9cc62c13a368226d7402072e3fdc32fc1b2fb6157476b0dee529b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts": {
-      "hash": "717dbe4942ff09ba3566269e9f7b3e7428ba46383e5e7e1927c78f42285236af",
+    "projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts": {
+      "hash": "9148798dd65bed8799233b85a2e704563db4776023b5898707f4cff0f8888f66",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css": {
-      "hash": "d37d635a915c6f0b5da5b6e386ed45c69c4c936a862a425d02dd00a53ecca670",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/_event-disclosure.scss": {
+      "hash": "5ea3b7702c500981f59da343aca6e056c2a3db3caabecdfa2e341b395051c7cd",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html": {
-      "hash": "2285bdcc59c4d77252f40c9ecfbe6f855010904ac9cc1673af234d2868f49cc0",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-controls.scss": {
+      "hash": "a0dc11cdf5734d2c57510be7d650b4f5b4cbb5dbe5664032b8c3dbd35c85dce3",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts": {
-      "hash": "e9f5d1e766d9ff8f7041f2a7e83972c0617db1ae545a8de56bddfdf94ec6aafc",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-details.scss": {
+      "hash": "59f7dc8c4e2bb433e6b030e74c841e544160689b18fc3342e81088719899b6d2",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html": {
-      "hash": "dad25b1a55e47eefc0d2c1db4b5a0568a569b65a2521ba01e697a039ebdd0143",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-insights.scss": {
+      "hash": "540d3f522021f23ba36c855dc9468bd8df61a1f688052c8409f1b6eed9a544fb",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss": {
-      "hash": "f2498598e7e4bec4fa3b144746d8a08752f876436ab076bfd67f8a67fccbfe12",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list.scss": {
+      "hash": "ecaa498dbaeea28b52724c64d1fec561ab31ca36f1494ef09a3b77c4c610311a",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts": {
-      "hash": "ed1f862ba97526edbc02952dd90d8b0ae96b29804dde8449b00847a2ff85ef23",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-panels.scss": {
+      "hash": "7ec42a8c5582dd9e63d7afabb86eda954d06393ea609dccdf021475d586ea503",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html": {
-      "hash": "3471a2dbb4fb8ae957a02a945b40fe81e38e8a93cdac3cf569e5dd162c726baa",
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/event-planning.scss": {
+      "hash": "43aafa87a769054cc08e8be812356d75a205c72eb601ce5d271da980278aec27",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss": {
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/events.html": {
+      "hash": "3928379284e06f2e0fe1a165027ce31ca9378a6a1ea435aa72a8a47d26f4891d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/events.scss": {
+      "hash": "d35b8d80d712af033b3a15b76604e24ea64a8c442017733f9c66f238730a3f44",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts": {
+      "hash": "c1cf4506897f763695102628a46aa0ec1107fe19cc08b98681fdf014b39c2a74",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts": {
+      "hash": "b215b8c12f690dd65a53a70dc37d2a6c9461a88ba3b74286b0e4f47f0db803a5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.html": {
+      "hash": "84089d4bd822f34429e719bfde338998adb22ac890ba3a7de963dca2c6ded431",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.scss": {
+      "hash": "526b4e32057b41a0e34c0c5ba606fe92f0558b505077d862eec017200c11606f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts": {
+      "hash": "850e4223e0a05219a8fa88627b20cebe41b41431e88fcc02cdde2bb915cf7e31",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/state/events.store.spec.ts": {
+      "hash": "9d8ba8de7f6080566eccbafdc113f1b7201267152a7d439a48bbb997ba784a7d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-balance.spec.ts": {
+      "hash": "9127f15fc3707a32dd28018c84d11f20ad290896ba55ee360d2fb0c9b42065a1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts": {
+      "hash": "6c88963c35dc32da5762ffa73d7c40890b24c5df294a97101d77f73e979f0b37",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts": {
+      "hash": "9c284d77b442f8e28742e2f8254d2b72887139790aaea5544fc7c0c5f67700d8",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts": {
+      "hash": "534c635b9c1f2cf6008178ac50993538a98cd0fdcaf780ab94cc98b353fef32e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts": {
+      "hash": "cf887655760c8554553d9f76d7dcd7342b695b6670482a79c026cf9c70c7d7c6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.spec.ts": {
+      "hash": "eefd7e76839674b715216f52232bf2ecce55c679ea950334d3da0425c3747c07",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.ts": {
+      "hash": "3b64f0d2ca310bce7ee5c1cd3bff20c613c37edb5dc32186a37f9626fea370a0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-planning.ts": {
+      "hash": "49815d4c0e99c12fdf403697eeef299187b8665a36f53e79939399f870e4bb2d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.spec.ts": {
+      "hash": "7f079a8e13aa6c9f81898d597cbdd88ede898801b1c057d2cfdb0075ed85e750",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts": {
+      "hash": "15b04f974a9b750fd8c46556445de05e82f51fc3c2db67824fc94e7fd29f897b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts": {
+      "hash": "3ab47f886bb4991941af4e4db6fb4788f6c4bd2b2c4a9e5d7ae8164306d94ccc",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts": {
+      "hash": "6988c8b29f3e13f5ece585cef84145dacd82f93ccf2a07eaccdb0e560d97f39b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts": {
+      "hash": "3371b47b089d71929a283e7aa51dd2a82dae89b841c47b1f1d3ef47115a92bd5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html": {
+      "hash": "2b1b917e1f6e57f893f6974025e1cc37111a9aa1124308a5383796d74e33656f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss": {
+      "hash": "7940731ffaf9cf9857906c9fad08211367d26e1d1789dd7c4962fe057f573deb",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts": {
+      "hash": "5675ee8bf5dc2f6c9107f13edb78d03c0f1fa590dc8b7c66ea161b52f22ef341",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html": {
+      "hash": "0cf83c39d83986c23e51231812cee6c2e280da296846b46390952e2d48174a95",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts": {
+      "hash": "391ea39481f1617382830898d12d8056d4d8b32355b4c4eec5e645b168166bc5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts": {
+      "hash": "c997654d937553fec138678b635c3e2370ed42bccfe7cdc6626dce4139c181a2",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss": {
+      "hash": "5545177e9c3e46afeef857e5cfbf06e01b4bd4c33781eb232fe6a9166e05a3dd",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss": {
+      "hash": "fd2766acb4750388a49947f0f952550064f4c292ba7137c897ca8ce5769a2a99",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss": {
+      "hash": "550375f810f4000c8c02ddb8e184be475e5dde0e2837e43f97e84a682676ba2e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss": {
+      "hash": "8472771c20c186497a1fcf689a65bc2163e70a28a2b3c02ed2b3c2a1a8a2c2cd",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss": {
+      "hash": "4556a76a2c68498da21cd9122747bcf20419187f82eea4a134667ffb0b2ea121",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html": {
+      "hash": "8aafe6dc9b5578919b6a888932f7f7350ceeb1b859e2c9ee2b4e14492092c53c",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss": {
+      "hash": "c68f4b71d00bdd7e9f71027a8826e3cfbdd26ea7ff9497154688d742b1260c46",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts": {
+      "hash": "5387ee445577063cff9bf119b77e8537642d4e84df5fe3f4ddc925cd9569d7d9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts": {
+      "hash": "4c9a004d7ae458de4ac50ff62aecd09b3c9fde73489948c4e56fa04a1f212634",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html": {
+      "hash": "99e5c71ab7fb6682597b811594281f120434eeef3298e678548b1928e2eec3c6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts": {
+      "hash": "7723617e5dde002522098d3a2eb3740057579506f2abca60bd1f60a5b0372a82",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html": {
+      "hash": "78d3d274898e6c3d92118446890b34e49168cfeba2ba87745a00296cf651222d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts": {
+      "hash": "b72f842affc3e3af40ee9152c1c35e3b439cffc1d75b97c2f6d5232611bbd3a7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html": {
+      "hash": "048e9c8845b7306b3929f4037ecd99d17d070f253a6e06b7299b7b88058472bb",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss": {
+      "hash": "53f436e5af79076ab187bfe3daf1191e9e7cd29a8173865ddbfb537641af3f76",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts": {
+      "hash": "d78e7076c54fac5f597271fdfba06ada1b852372d6d173dca598873752067d46",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts": {
+      "hash": "ea29c2917da19abacc0912ca1afd0cc2127bcfb4ac0363dd3bb39bb51c83ee5d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss": {
+      "hash": "e7e755a94f19a054dbf78e92737c4149d19967f7cafe0bcc689744c803aea228",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts": {
+      "hash": "8aac6bf51bf6b070f4f29e38b8afc272ed51379786bb9a7819f180740f781d7d",
+      "done": true
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss": {
+      "hash": "6844b6da551d6c5128a68fb1f68b835db0fefd0106be16ca633ac2f9794403a8",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss": {
+      "hash": "f843e4ef42334fb857002150b746aeef86fd7a8a7683740263c13ebd7cd065a2",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss": {
+      "hash": "434bb7bb54f17d09881734a2dd7900b322c51c6dc6c5c49aa38652c24d91cc4f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss": {
+      "hash": "8ff41fe393b438b63071b75c157b9fe4a7ac9d086a58b64cbabc1d1b8107c79b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html": {
+      "hash": "950b3af19701fd5348783445c752d8f2d4a008d93c9936bc6442245c035ff20b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss": {
+      "hash": "523d1241eccf280ee0df60220ae3faa0c75cedcbae9cb5f00b50d4880cc2ca20",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts": {
+      "hash": "4e5cbf9af599b4a6003e1e09ce109080fc70ef323f1299bc6842d29acc3b8198",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts": {
+      "hash": "ef2c5821fa1fb5e6bc8fbf3557b0b293fd6e93933490cdb7d6b92da19a1e53ba",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts": {
+      "hash": "26da70b9a32c65391fcae84e18ce4b8ba795c3014dc25f2797fe1487a2911fd7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts": {
+      "hash": "3186c9c1315f5cb3eec1e62e49e097ee04092367a843eacde2bd8f5d34951baa",
+      "done": true
+    },
+    "projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts": {
+      "hash": "41366aaacee97b02d1ebdec10cb7108c91548ca83f56501cd68c43925f0e295d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.html": {
+      "hash": "4546d374b5b77f0b1f88f1985f9a90d009174d5529e60f224643a0631199d119",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.scss": {
+      "hash": "ee679f7934d24fa39a2ec621e0411161cfa18416f37c23410e0e48a260756543",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts": {
+      "hash": "b7b8b683bdc9d55e6edc30094186970799e88c199d2149bbf6d219602da19bcc",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts": {
+      "hash": "f8d34fd9b2b43e52422eb76862a94aacb38a793f8a8dc6acff00febbc64f34e7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.spec.ts": {
+      "hash": "8c6a12a6be820cbc9a92c0cb7807c9ed35c6d75e30cc079372d46f519b541347",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.ts": {
+      "hash": "0ef08089495cfa1c215fe439f73b5731cb29c0f72843230eac645c25dac587f9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-model.ts": {
+      "hash": "37949af976d3e70b629f1766540647bb31ec5faa4fba8b3a35c5b01d57d5cad7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-cards.scss": {
+      "hash": "4f0f90e7b36ec84a301a1c032a660bf3017460506988e25e9288cfc40a39fad3",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-header.scss": {
+      "hash": "eaa8a89bf5daf0cff4e21004d0c1da79786cc3b91e3a965fdc6a08fb7311f8ce",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-materials.scss": {
+      "hash": "c5eb54e0cbffddfd9368b8de57930206d98c65993644ad3f8e6d128cafd47986",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.html": {
+      "hash": "0fdefc356ec83542f1be4adcaf68aee9bb6bfb5a88a032d85c78540af05f35c6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.scss": {
+      "hash": "cb6c7121897318e43faaa0b1d517863ce369fb1a0353309d7709dcf532bae288",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts": {
+      "hash": "f3e22e70cb3a6af10248dbad7886e6e62a287e8abd989bb9b64515a793d94b5e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts": {
+      "hash": "09b682e00b4a77bfce1b1c9f2a44b48070fca40d009d9b853f66bc9b3e68eb93",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/collection/inventory/state/inventory.store.spec.ts": {
+      "hash": "d8c4f0fa3eebce4b4e849cbabedadcdc19f842601268cb57492d4ce4ba162389",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.html": {
+      "hash": "f356dae0fc355f772969a784485c2bef516f5da08c103879a1b5cd6f6942c5f7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.scss": {
+      "hash": "3c5fb8d8cdb4e33a4dfb591fc8862a0754785c5053c7b60f57f1fcf9055c276f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.spec.ts": {
+      "hash": "9ed9df02917383855e91412b170980a1cc8337a9318c35c089d2478d96113ef6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.ts": {
+      "hash": "4c178407d5adf592302da03a294970068446e90f8bc3f103a7bc757336f91574",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.html": {
+      "hash": "871b7e610bec2a9f33a20129b4db42e79aa742d742c2032636db34de1239ac86",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.scss": {
+      "hash": "6174350eff0f128f3b44308d8c78ef23524cc3fe27a957a6ff3a5a611802ce30",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts": {
+      "hash": "7975c5f5b94093bc8530ed9dd477248c02b4a62625c92ad1c8bb1f3611066369",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.html": {
+      "hash": "9f4e1022b41aef8c053f7fc4cef6481444da88fa20fdc9ba3008be869c708cf5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.scss": {
+      "hash": "a08b25b477d4ec257062ebda0bb5607ae7fa2825a49f3a215810654aa4f62d06",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts": {
+      "hash": "0131106e20c13bf1a7fff30e3bc076865abe5e2592dffc55b64ad1463fa9fe55",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.ts": {
+      "hash": "d2b04d57da38f245464b2ca9a06c20119313cbce29907d176c0313b8a6a9daf0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/_section-heading.scss": {
+      "hash": "337b55959815289a976fda23887eb145c64f5362e42470c1ac0aa62c56b1e191",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/activity-subtype.scss": {
+      "hash": "301730e69fe05d63b407cce47cc9b5d10568cde6754b716146d725b831f87510",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/group-tracking.scss": {
+      "hash": "f975ea92425a2e304a1ccabe6fed1482eb09543363f712f390420fc74e5073ce",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-media.scss": {
+      "hash": "69e3b6ebf29d784b4a7250ded517be8227c7d9f3fdc8af6afbcc8fc7ad664e2e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.scss": {
+      "hash": "75371d3d8bd2e7d79a932a123960fc210ac07767d675f2774766179d5757cc60",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts": {
+      "hash": "37360d69f86052cb0ba784722ef6064f297e718b4f7b6fcd511f02d49d490686",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/primary-quest-reading.scss": {
+      "hash": "d08b73baaa1a5f81334b46fde3f3fdef0a7891364571607a71bea0c0fbcde641",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/routes.scss": {
+      "hash": "f399fb24fa9867490dcc40e4c86f28c262455f366289e53ae7c10911d8b19998",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-presentation.scss": {
+      "hash": "c43b707eb2594c501d1ef6e3df4d1c5ee5ad661fdb5eac3af307fe7bd7b4cf90",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-thumbnails.scss": {
+      "hash": "263f834d61ab2db9a76d52fc37ba3e97f555e81ce166d8100230e289939dd07b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html": {
+      "hash": "42f3e512d7ac5cd41eb15950144bf56449b16963139d861b42434392f9f7b0a4",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts": {
+      "hash": "ef0052a7f725dce7e8722211eef09c41915ef2f5c96d8393a327c1f1ad8f65f2",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts": {
+      "hash": "5adcedfacfa2aff476b8b6314b0f699ccb8477f56422375727d8b7b85d6e3b4a",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/content-list/world-quest-reading.scss": {
+      "hash": "d3c23a243a74de069aea3931f7f2b2db6d80674f9e2e36c256428bdbd9910745",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.html": {
+      "hash": "0ea53aa9729c1f6a48d272cc0d47ee7e3da842e656a5aa3e2abefea01b8ae468",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.scss": {
+      "hash": "2f6614c2014e46202cce1eb801dccacc340c0e20364e1e70c04dddceb446b27e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts": {
+      "hash": "3b6cfdb280c1b0c8091a3aa1f4fe4a3ae5c805bc46004d34f4d85e63aa5c42b3",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.html": {
+      "hash": "842d8803d223feb78cb545cca73e0b21306fa727c4453a27a92199678c598ecf",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.scss": {
+      "hash": "0607e5058a12fe6288bb3e4073499322cd273c49a93171b9c74a85848c7aecab",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.spec.ts": {
+      "hash": "5d43355b71a3b54ec3c7824ec342a91ac76d0501635182b0309286f8af608907",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.ts": {
+      "hash": "4367fa2eaf0033711532d07513371bad8b792a788d3879c4d4ba50143e0f9034",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.html": {
+      "hash": "acfc357823b3d6d2f3d4a949e56ef6164a5af93f13db4838e2647e030d3b502f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.scss": {
+      "hash": "4392aba9b8baba0039ccbe9d03462e060bdda6a87f45ede2db7ffa1ed5ad3766",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.ts": {
+      "hash": "a6d3689b056d9b45cdb66ea46bf2d4ef28c22ad2d324c0df7ad9cad6487a02dc",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-panels.scss": {
+      "hash": "8a1ecbedadbe6b9b8bee89191486143ac94d2b1c18e47d6da5f2f7951cedc18c",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-subtype-editor.ts": {
+      "hash": "df55c7d8ca2990252a3506acf78aefd9512780e1e6fcebcf0d577d14191bbb10",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/group-icon/story-group-icon.ts": {
+      "hash": "91fdaa2221a3d9361e53320071b8783b96f0f9457aa0f3ead7869a169dcf4373",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.html": {
+      "hash": "06a10ca32cd96a473e157892348c47e9cd7022e99f12149b1f053c810838838b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.scss": {
+      "hash": "765dd1b06383c40ff6155b741143810c94d2f36b040f04dbebb808844d8b740c",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.spec.ts": {
+      "hash": "bb0a305f33a11452f177a3d0804f3a8389c15fdbe94f572b0d001c9329a7a597",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.ts": {
+      "hash": "a20cc0d1042e718ec4fcc1e1427a1eedd280767b3601750dcde47fb4aea3f8b0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-progress.scss": {
+      "hash": "8e63f82f51ade1fe33ea4550c27a0588ed08dc91bebfc7405fe1421856753ea1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-toolbar.scss": {
+      "hash": "e35d1e8d0286e654973dc2530a125e52ff522d8f18d2e9b3faedc06e491776b0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/source-icon/story-source-icon.ts": {
+      "hash": "e79d7eb02e175bfc386e7a346fbf8471e65fe7307ed7ee1ef52581b990a9ae52",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts": {
+      "hash": "1b4018b3bfe8a781660add7e87268b62f194ca42f8a9d284faf74e085697ce79",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.html": {
+      "hash": "ac67ab80cce02bd6c03e3f5c8c9949dc5e2c75fc5ababf6b1c5f4b7615d4eb6d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.scss": {
+      "hash": "98c3495fe6f0bb598cac6ecdac9774b806054e2faee8d73124f8cc3139c6f0d1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.ts": {
+      "hash": "df3affb3292d8a81fb09eb602cbd3125494412ae3ac4957197e580d011e667f9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/event-template.spec.ts": {
+      "hash": "13b2c633b8e6cff4f20dc1e59e23be02df506cf6f583ea2b746c462159156dd9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/lore/lore.ts": {
+      "hash": "c9f4d8ad4ad3d68c7c62faa13d4d9955d150e455ebce0255cc92b40e7722bcd1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss": {
+      "hash": "33a04baf2551471b826141391074806b8c590c720aa02d6d7f54fc11ccad332e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts": {
+      "hash": "63dd669b472257eee4309a0137d6d1797c5ca0a276b43216801ed9c4dcfbf279",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.scss": {
+      "hash": "6aed1d17845fede2c440b9789a35e10965df5295d1effb8ce6b86d8ca2354b2e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.spec.ts": {
+      "hash": "c1ee06b5ecc0972b3d53b0b53aa399b68c6bf8585a687246a36ce003d9d70c72",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/event-reading.scss": {
+      "hash": "7dad6f124a538ae162b0d9e5fea170c213fbb2ea3799e6bb0ca40aa07c489ea7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/group-editor-cards.scss": {
+      "hash": "d39000b47d3d71c3296292775c58bb6ebea51821b6cb0b27af72e898b13600e5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-hero.scss": {
+      "hash": "7b87d3c0c5fd4d2764a3d1f0f1d86321bc6976c2814d04e54e830a488c028c81",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html": {
+      "hash": "6f6c39a5303720bfb3677f0aed72ca023aff827b1597417b09b2e0ce74ffe6f8",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.scss": {
+      "hash": "54c61b84afeb09cbe790bd8a267181146724aa600f19938f320392a042ed6ebb",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts": {
+      "hash": "0470d490d8d4fd7bf67c79ada956a091828f879d026ebcfe7d82c6ed46f8c78e",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts": {
+      "hash": "c864fab3ad32a22184ca72e039bcdcd1d002d8bf438f1442e19e09d731fdf396",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest-hero.scss": {
+      "hash": "c0b3a89cfaae67b6545863f5fa48a1f025f7d9bb96f5f58ad4c0cf76a28e87b1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest.spec.ts": {
+      "hash": "5f93f1bf374c72d50ede1a4ad387dc5c357d6503ee1c5cec7fb384e900207c13",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-fields.scss": {
+      "hash": "456b366e82e2a304d6cae89d8fdd040ac037e43736228092c2b866a841ccf509",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-list.scss": {
+      "hash": "a7bc4bb52815e7382646bd2aff2c3f4c3f7f84d282da0b8f71d0cc6c8ce28ae6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor-nav.scss": {
+      "hash": "2205b396a8b01b7c3dd64eb20c1cbf451f1043b9d1219c82056ce9221a04c603",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.scss": {
+      "hash": "8bc8b783221e6c8d82d7b6d3db7846adea049d66356aaf49c3de8054cd0e695f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts": {
+      "hash": "a3f4e798c3156223d9a8ad4d4ddd96e556a926da6180f185650e455e903b008a",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/world-quest-title.scss": {
+      "hash": "6e3914a55253709167f60976a15dd6572a05f68004cf79593392794ae22ed124",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/components/templates/world-quests/world-quests.ts": {
+      "hash": "5d1e335ec13e97bf982cdd4e028c9f5dea4cb8a641ed5482b00356910bf2b099",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/navigation-group-dialog.scss": {
+      "hash": "c535694c12287b7b58165c64e578f121311d10a07ac066743858684b7848125f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-editor-dialog.scss": {
+      "hash": "807962fce9552d5c81e27364c6808667a4572cf1125326d322e9c1c7522199c5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-navigation.scss": {
+      "hash": "367c903db39dbd95c6975595ececaefdc8cf00c4e8607a802be5ca465c66152f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html": {
+      "hash": "4433dd6117cb034e0fe3515cd0b18a2e9c0f24b715e51e1740dcb3c5158a1d2f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.scss": {
+      "hash": "b1a3ce2c1122fe6b7429b2fc4621d11ecc800a196c56215088d2cb829205b0d1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts": {
+      "hash": "987f80bc30253e5747e907d86da81e0ce1c40fafe29c8f86ed73034df5a54ea2",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts": {
+      "hash": "25d500d4867d618d635d178530ab2034192e3167d0001d49568dc7f1fb98989c",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/template-conversion.scss": {
+      "hash": "4246b479e579012aec664881c1a111355c235b14d8de32002d01ebcfb703af3b",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/state/story-position.store.spec.ts": {
+      "hash": "090c327eb383ebfc22a7b473c6afe7a598d87def34ccc01c776a087775127697",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts": {
+      "hash": "f85cc411baa38d4feabbab675bf778efd2bdf05c96241461e3d919dd47af602a",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts": {
+      "hash": "8b5ee5d713dc52e2319f7f708fecabfb6bc9ad6df9662611d4d3eedbd4e4e245",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.spec.ts": {
+      "hash": "7bf3717c53412a2384f20333eab4246d35fc7f3082dd4f8f40483c108a7d49e1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.ts": {
+      "hash": "42fc81ad95f7ba3341b3675cfda79b7a71f90762994dfb4faa904d93b769df79",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-link-source.spec.ts": {
+      "hash": "a8338eb0f8cea7a76d9d3664dbca0076b9a7f1a2104af44839cb33491c4badd8",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-progress.spec.ts": {
+      "hash": "708462c3e58fb05b11a2996469d9704fa1ffb3ea5a3a8caf6c8705a1016d0cc0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-progress.ts": {
+      "hash": "cf92ef65f01aaf5f6d554285fbeab24dda504e51477f72869e9dcb10438bb2f7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts": {
+      "hash": "e66bad66c61f91a7f16a5a255f5a780fedc430f4d533b7aa82bb0f0ab9ee45a1",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts": {
+      "hash": "c1b2e6b1d96eb5b6e66d1d2adea2721ae0f2e76ffdab11980852bb03efd5b084",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts": {
+      "hash": "66f58fdf4a7765bbd16394b3837b453b2e349816eeda1077306e0a9d914d67d8",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/world-quest.spec.ts": {
+      "hash": "ee0d9363418c5e7858fcd1fe7ab39944776fe98c36229912629023e341c3f7b9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.spec.ts": {
+      "hash": "bac9a8d79aa08a960e212d33c9038cb1bb343dbb1d397745fdbf2fe31cdc4cd9",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.ts": {
+      "hash": "d9494ba2e267dbb20e372b8f413dab75fe14a6a4200add78604eba0e20403843",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/overview/game-dashboard.html": {
+      "hash": "524214b4029d69cf8c84a0778e28c1d3dfeaa8a590bd0d8e493603f9c1112c71",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/overview/game-dashboard.scss": {
       "hash": "4834fef94bd8ad67218ae32d2ce2b40de21a864932f07dfe83b6e14dd3ba2da6",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts": {
-      "hash": "646206db385fa722c22f05fe0088d239e3ec6eb3157231ef9252dad08ebeadf9",
+    "projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts": {
+      "hash": "d2f4833a5fe3b0fc9aa6a4f44eee347a86771efc9d4cdd9a9d20d349c32d8c7b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts": {
-      "hash": "a5406bd4cddf9bb42ab1624f14f6d769e1d3dd3ef7128d193fdc3ca913f0b27c",
+    "projects/guides-app/src/app/features/games/overview/game-dashboard.ts": {
+      "hash": "86724abd174e408855f8f33efc0d44fc898a29c3f9c2606938ce99bf9ec1f451",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html": {
+    "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html": {
+      "hash": "b9e8e45c3b3761abb1136623e52523f9c186b1c1796baccb8c969c329b8a63be",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.scss": {
+      "hash": "df72277590cf36bec12afd916a1b82bae54ce9c8f5d69bec031bc06d6857d0a2",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts": {
+      "hash": "9033219cbb7897619b5e8a1261264a654b120da91b622a2b6a4d4b634dfe8451",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html": {
+      "hash": "5b92fb9671c068d79a97cd3508b8201344280e9b01c578ab9981031e5c1ca6cc",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss": {
+      "hash": "1e711ef80a1fc6fb7930d748dd0e7293e479d2fc43c375709125f4de6b7dc543",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts": {
+      "hash": "427d671ae6ffe0a628ec50e07bc696fdde6e63e36495969f0c3f30d28205dfc4",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts": {
+      "hash": "0cf968251ca6ea44276395facf11ebac4905e70de3ae7cfcbe542eca030cd795",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts": {
+      "hash": "c683632c6a17872233d666b5152b6eab40633312930d35535db23d4de8621764",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html": {
+      "hash": "43b4ec94d7f6d67a8428b7d6558031e5e1ed6da303bea5c42c54042dddc3ac39",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.spec.ts": {
+      "hash": "06f50caf1a4a4a6bd31b468499d874c5540f1e2bc93f40ef1a8e56733e86c9d0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.ts": {
+      "hash": "01f21509ddbc6bf81b5c8cf1076dfcf69c42eee6e50aaa9840dc79a332de3d25",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html": {
+      "hash": "3d0c98b7da45911f47324e45c4a368be8d3f9552e7a06bc4c8f26b916edf19f0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss": {
+      "hash": "b8bb109ed37cc8d4e93da2e248086396d77e4bf994557ab3269ec5c77df134e7",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts": {
+      "hash": "7f762b6383bca359a75f0aebed0fd87730bee9dee52a8b1f982190af04cb72e6",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts": {
+      "hash": "8479b462fdf62b0f7f8710a8a65ac3896e6dbcae0a103ffaedb2460f4b29b692",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.html": {
+      "hash": "ddda5865de6217f85c2b60f9220521dc87c9196985c54bb275e83bb5964398dd",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.scss": {
+      "hash": "e6d3c7b3039b8e52dfb9557f48de36cbcdfda2e88c416dfef38d9025dfcc0136",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.ts": {
+      "hash": "2a4f22446e87057a7ab4d59b2a7f9d7a013489d7b6fb6f839a60ddaa34798b1d",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/games/shared/components/patch-badge/patch-badge.ts": {
+      "hash": "7189b9ab6fb0b5590e426d412ff0adb9dce8507540006093244245c2b1a35ac3",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.html": {
+      "hash": "7eb527874c9c0eafa8dde8645b5a925fb927476f16cdaa6f7152248bdd279cec",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.scss": {
+      "hash": "e302e37d48a706aa4ded38286368e6c660b0d8e1c10cc3e4afa30a4c370273a5",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.spec.ts": {
+      "hash": "d9e22553949a827d3b01ecb86393bd4bf66dee77d94db267ea9a2da83f23f734",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.ts": {
+      "hash": "fb43b6f5b4db235bea7327749edd2717340d1f37837058673aef6295f77bd258",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.spec.ts": {
+      "hash": "c219fa80448af3ca8c15dec65bcfeec5dbb81436b0db38d29a06706f2125a63f",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.ts": {
+      "hash": "c3b466034d201185c78f9193e8dd041a20a4636d5f83d581ad35f0c51c5a0b99",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-loading.ts": {
+      "hash": "58141b9c0234b8951d6efc9e4f37ffe72f3681404244d4f328d7036a2f066103",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-progress.ts": {
+      "hash": "717dbe4942ff09ba3566269e9f7b3e7428ba46383e5e7e1927c78f42285236af",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.css": {
+      "hash": "d37d635a915c6f0b5da5b6e386ed45c69c4c936a862a425d02dd00a53ecca670",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.html": {
+      "hash": "2285bdcc59c4d77252f40c9ecfbe6f855010904ac9cc1673af234d2868f49cc0",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.ts": {
+      "hash": "e9f5d1e766d9ff8f7041f2a7e83972c0617db1ae545a8de56bddfdf94ec6aafc",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.html": {
+      "hash": "f2ac0b92e67293f0ed8a1f0dbcc3618d374204cb00b9232e3f3ed403963baa18",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.scss": {
+      "hash": "f2498598e7e4bec4fa3b144746d8a08752f876436ab076bfd67f8a67fccbfe12",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.ts": {
+      "hash": "34fbbedb8ab1a53c7c75fd01205ae6d3d2c2da386d66de8e9c2c49ff5b214a9c",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html": {
       "hash": "263e9df576eaa8ee82d96c79249390d6fad09dc1f240d42e80247389a1d4eb78",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss": {
+    "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.scss": {
       "hash": "ae34aa822866150579e3fcca836102f35320642bc0d669d4f83bac3b8ee9b3fa",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts": {
-      "hash": "96634551fa44bde6ec1c6a807c9e95492faa8118c0eea4c4a53f526aaa63b3a2",
+    "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts": {
+      "hash": "d5b245c9f94974efda7d16a482e11f946e236a3b8443d0be7ea1c4ae64680915",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts": {
-      "hash": "62b4905b81f215876f3afda646041855f86b8c3f24c8cd3993b0ba176a9ade80",
+    "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts": {
+      "hash": "3cb988cc612059b1c4dc9b676a6a20abf4c0b2268b90590753702cabd9977289",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts": {
-      "hash": "4ea8490203dfe0c788a9b60b2c9a230bb8c105254c97237e2e3c19735e9c1a6b",
+    "projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.spec.ts": {
+      "hash": "d71d565a0a05a87b4cd40191d4fa4efe0026db3442c97d005cd4582c8cde166b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts": {
-      "hash": "6dd9e6a127763ff4e60e03671a9238b4fbd8b5931b010a01ef84e91788ba8184",
+    "projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.ts": {
+      "hash": "4ac23d2c3499de6384286e14a360521f64d916388bb499813b2f0e4568785107",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/errors/error-page.html": {
+    "projects/guides-app/src/app/features/workspace/errors/error-page.html": {
       "hash": "c03df504890f560c860d685ee2134e434103e988e59c1b6a89a18691dee34b0f",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/errors/error-page.ts": {
+    "projects/guides-app/src/app/features/workspace/errors/error-page.ts": {
       "hash": "3c081b08d545a9f6767771ba6aad3ad98ce3fc83b82c54f696966d613b23c45b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/errors/error-pages.scss": {
+    "projects/guides-app/src/app/features/workspace/errors/error-pages.scss": {
       "hash": "c14dfa3bc01eb8ea354e8e220b647b4a1f9982b5712f0d823e26d0a16fc49f5d",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/errors/not-found-page.html": {
+    "projects/guides-app/src/app/features/workspace/errors/not-found-page.html": {
       "hash": "84c9c62d1c7c567ace5dc424c53f2ca8c1200715c27828a028a40e047348e208",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/errors/not-found-page.ts": {
+    "projects/guides-app/src/app/features/workspace/errors/not-found-page.ts": {
       "hash": "a483207d0e7893d937a3060c86451b55fd14d6d6b57452b553d8ed1255f077fc",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/components/game-card.html": {
+    "projects/guides-app/src/app/features/workspace/game-library/components/game-card.html": {
       "hash": "c8c865a0ae98a75f34154c3b2e9212ef842ecb47b7cbda993a3058313eda4e3b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/components/game-card.scss": {
+    "projects/guides-app/src/app/features/workspace/game-library/components/game-card.scss": {
       "hash": "e26a7bfc77ca784718f223433c125dc4e54b86386923d1a7b762d1adebbb0aa4",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/components/game-card.ts": {
+    "projects/guides-app/src/app/features/workspace/game-library/components/game-card.ts": {
       "hash": "d4dd3597f51261933f0a08eafccca982472b8c51a4606c638e3eaeaa4a8017f7",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/pages/game-library.html": {
+    "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.html": {
       "hash": "02b70ca089ec7dca0dede3e64a47f044c32dc007cd5d66b930f00c871ca5b5d3",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/pages/game-library.scss": {
+    "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.scss": {
       "hash": "729915f089cf979656585595cad9c8cc4d60547e18de2b8e6f6d07e9a6aa4f24",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts": {
+    "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.spec.ts": {
       "hash": "b880f97a8ba39e5078e549c9ca8545aa09e1b850cb0ad118a1853dd10acc205b",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/game-library/pages/game-library.ts": {
-      "hash": "a41bbd24f854944c290e1c411165be9e170202902740ddbdd04f5afa5faf4eee",
+    "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts": {
+      "hash": "80f25b42207157d086e420a9405faeb21312e866fc5213df26a87322067e2d36",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/settings/pages/settings/settings.html": {
+    "projects/guides-app/src/app/features/workspace/search/workspace-search.html": {
+      "hash": "5a4b9677288c9ab6ec261cdc10ddafe8115b7a72c5a9fa10f9eb7728b7b0b428",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts": {
+      "hash": "238326cd1714eb6d1ebc99fa80de8ebe45f554501a49f2b25f0a613cbe4d77b4",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/search/workspace-search.ts": {
+      "hash": "9c081e6922aef43676c2f84db9fd07c76733162cd75cc46adb1809fa10437b54",
+      "done": false
+    },
+    "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.html": {
       "hash": "fa7ac415222cb1923037f35111e94800d1d566d6071e5f21d2ceed066e3b10e5",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts": {
+    "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.spec.ts": {
       "hash": "8e54a5d88dabeb086de575b47c8e3711de027ad8c3552abd53009b17f3762f89",
       "done": false
     },
-    "projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts": {
+    "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts": {
       "hash": "6a0bfbe1e17e26ea3fc1356ace88118ce507ae2a5e3fac9fcd39aa2042e8ea80",
       "done": false
     },
@@ -1804,36 +1892,20 @@
       "hash": "207fa87e2bcd6517ae2327bb71dd5de2be4f1ffc060814d3eadb93f91b328597",
       "done": false
     },
-    "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html": {
-      "hash": "d9d8a2a0ac35cd2c577c62db953aa3ab3c4eece0bc9ba814d0a2a0117dfab1b4",
-      "done": false
-    },
-    "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss": {
-      "hash": "686738013913f6d255fd18b74bacff409c22ce1a22e08cc1fd00a02e653f3911",
-      "done": false
-    },
-    "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts": {
-      "hash": "66c6ffa3cecc04b8af142eda5a5e421a6f1c69b1a284e63908e05f1edacfe922",
-      "done": false
-    },
-    "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts": {
-      "hash": "001abfba45ad108d3ac94952dddbc17686560e97ab5f0a6c714676c0b429ccde",
-      "done": false
-    },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.html": {
-      "hash": "f362464fb2e476c0fb5a53979fd4efe47979e5d526a97848472e85b315b14585",
+      "hash": "56574c1ecffa2bd972b196264bcb75826bd8069d55d930dd9e3f3d41efb27cce",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.scss": {
-      "hash": "06a47280808b271109b0d6c113c3d181042a64908fbefd9e59ab8f9f2ddff93f",
+      "hash": "f823574adf40ee73fc4f37c32c45046a1b0869fa7f005e2970a961a339c0a1c8",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts": {
-      "hash": "325b5d2067a5cdd2a5f14ba59a32e61e421accb7f4bd398863eec67638db1471",
+      "hash": "1c074942ccde88c25d5340072c949c02949c62fdb3e05af9fe8a6060b7e1cc99",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts": {
-      "hash": "c118eeb9507788a71c06489cfa6fa54d2039ef0331a506cf00dca626004ac5f4",
+      "hash": "2511466bfddb7402630d44790ec01e42a8a063399df073934d8f2d5431bf8232",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/event-schedule-editor.spec.ts": {
@@ -1841,15 +1913,15 @@
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/workspace.html": {
-      "hash": "9b2d32f7ce10017426e96fe73d0429c791464e35371fdf7f1a719d3064fb6840",
+      "hash": "345aea215f492bc7635a04cbe0abaa8d0454f0f6dcf577bb5b7420d7afad7ee4",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/workspace.scss": {
-      "hash": "4dfb5b509763f4c3ffb716af3ab937664de7d724613bbc088e9b678240635427",
+      "hash": "207c0407ce9a1f125cc076bc3fa68f45f7217d4b7d3d2d5d7d7d6e5d324037da",
       "done": false
     },
     "projects/guides-app/src/app/layouts/main-layout/workspace.ts": {
-      "hash": "69adcc06879f999dfb37c357aa3b4874b2d468cc1e546c55dbf6d4f43816b1c4",
+      "hash": "dfc43b329a5b1e3a556f4d262fe5b71909f1ba6e9499f59b88859181e10e1d36",
       "done": false
     },
     "projects/guides-app/src/app/models/types/index.ts": {
@@ -1861,15 +1933,19 @@
       "done": false
     },
     "projects/guides-app/src/app/routes/features.ts": {
-      "hash": "807ea353575b9710f40d64b2876795574b02ef0d438f0fe277d48a0d9f517a68",
+      "hash": "9ffc36dec7970d744c5e1c96b527d91db2cd69458026c2e4748a82f2d9339793",
       "done": false
     },
     "projects/guides-app/src/app/routes/global.ts": {
-      "hash": "1594a85234353f34a65927df43fae31841284763d44a19133844a413329010a1",
+      "hash": "2505476df6684de7112d26b5f59fac2091ba510a644c6932cf5a57d79d619921",
       "done": false
     },
     "projects/guides-app/src/app/routes/index.ts": {
       "hash": "dde4a011948d439e6fb3ee4f9ab18c620d562d6a81a0936e330e48a5d5b9ca88",
+      "done": false
+    },
+    "projects/guides-app/src/app/shared/_checklist-layout.scss": {
+      "hash": "afe03d735e5437f3446e5b4f6668f6fb60bd84450eaf70ef9b2e8282b7ca2a2d",
       "done": false
     },
     "projects/guides-app/src/app/shared/components/back-to-top/back-to-top.scss": {
@@ -1957,11 +2033,11 @@
       "done": false
     },
     "projects/guides-app/src/app/shared/components/select/select.html": {
-      "hash": "57243c839f8ee8ad4b32b7d6b4293400395be855c4ff45ea995affa36ac380af",
+      "hash": "efa4000e20c518de78ffe694fd257270c19ce2b43553c88051c44c30aab6003f",
       "done": false
     },
     "projects/guides-app/src/app/shared/components/select/select.models.ts": {
-      "hash": "cac5c24969538d5d4b7967804b6917afbbb014bfcfdc920ed2158b7a4f365d24",
+      "hash": "7b4c45ce4ae331c9e3def292b5756c8fb268ce98faa5d1c3c5342fa1e2c436e9",
       "done": false
     },
     "projects/guides-app/src/app/shared/components/select/select.scss": {
@@ -1973,7 +2049,7 @@
       "done": false
     },
     "projects/guides-app/src/app/shared/components/select/select.ts": {
-      "hash": "a82d69c01e499e09da3644612c83dbdeb359f2d5eaeec7a1510f626f40ad9772",
+      "hash": "ddf3a5c0bc8b93973d329884f3bb5f6cd3ae8d367909a31d9c5d7656d276861a",
       "done": false
     },
     "projects/guides-app/src/app/shared/directives/checkbox/checkbox.spec.ts": {
@@ -2173,11 +2249,11 @@
       "done": false
     },
     "projects/lib/enums/event-types.enum.ts": {
-      "hash": "bc890499a486b70c4af73e8d9a48492cb09f158c4b816c77f96b039a2296a6e4",
+      "hash": "92e160958f7dfdf7fd68f8d9fc2eb24d7eb88fa2ea83df7902fe1496db648bc9",
       "done": false
     },
     "projects/lib/enums/games.enum.ts": {
-      "hash": "94756d56c4a48263c3f3229df3fd550ea6d85a609cfe6e59e6397d0dfd8e48d6",
+      "hash": "63ee21095476d0797b8cc9324ce8c67973103f850cbe4aaaf2a3ba11a53166a3",
       "done": true
     },
     "projects/lib/enums/index.ts": {
@@ -2265,7 +2341,7 @@
       "done": false
     },
     "projects/lib/types/games.type.ts": {
-      "hash": "ce68c7db7870b0abe90a4f69f2e3b3a4dba536a88f89b4bb1731cd51f0e47f8e",
+      "hash": "ece6291d7f9b8016ca3b91e045fd6e6a46ce923b772ffc72adac5f26bd7f79e1",
       "done": true
     },
     "projects/lib/types/gear-source.type.ts": {
@@ -2296,6 +2372,10 @@
       "hash": "fcc23f78f7c733e335746408ec427984c22e7e802b78506d2757aabb28d07cca",
       "done": false
     },
+    "projects/lib/types/redemption-code.type.ts": {
+      "hash": "a0178becd9ac287284ddd07beaaec97400692a8bb83f07030887c0f033322605",
+      "done": false
+    },
     "projects/lib/types/story-checklist.type.ts": {
       "hash": "42873152d2bc086f94897c0d0738c10a133f2583826702c05c706a1ad81f1575",
       "done": false
@@ -2317,7 +2397,7 @@
       "done": false
     },
     "projects/lib/types/story-template.type.ts": {
-      "hash": "69e8ba649be50556b1ba62ebb5beb9204dae6e2721dfce5cb983dbef0b5d1a32",
+      "hash": "31beaa1ea9b64b95f33d5a5b2d9f471deb561b89f38116a40b4cef76d22ab3b7",
       "done": false
     },
     "projects/lib/types/team.type.ts": {
@@ -2329,7 +2409,7 @@
       "done": true
     },
     "projects/lib/types/workspace.type.ts": {
-      "hash": "009a623da305e14fc6d50fff90a6682acebbcf009f62a633edb039ce5b4520dd",
+      "hash": "b7e04b74c8fb1c09e85f320b86768f92e22634e9328124e6dbe2210c12e2d57a",
       "done": false
     },
     "projects/lib/types/world-quest.type.ts": {
@@ -2341,7 +2421,7 @@
       "done": false
     },
     "projects/middleware/e2e/stack-smoke.ts": {
-      "hash": "246dbe39a0a2268ab9e7165c678fe5594221bfc141a3870074e10b27bed5f586",
+      "hash": "618929a8b1469196190271c57443771590c6f567e8b3ff3824dcbae9662c602d",
       "done": false
     },
     "projects/middleware/e2e/tsconfig.json": {
@@ -2397,11 +2477,11 @@
       "done": false
     },
     "projects/middleware/src/app/app.ts": {
-      "hash": "0c1b651016e8299ebb41afdde6c8f55b61d98f673d142a0a7d186a444146a0d0",
+      "hash": "c6282a319e77b293470d47c89a82dd3bd4878bc40d36646760140be0822aea94",
       "done": false
     },
     "projects/middleware/src/app/app.types.ts": {
-      "hash": "62c7a8ec669a91f8cbc45949c9bf43b250935c32b633adb7a76058194f3fbb02",
+      "hash": "8cc04980e22a8e1d720611b7ed52094c71f3058b08d2ba1e946cb3b49f2203d6",
       "done": false
     },
     "projects/middleware/src/app/routes.ts": {
@@ -2613,7 +2693,7 @@
       "done": false
     },
     "projects/middleware/src/modules/documents/stories/story-progress.service.ts": {
-      "hash": "6dedd795b120c264791ac452b8db69f6b19a4af65ec588de8b791f3bf20e15ca",
+      "hash": "abee0dfb3d243e5545bdf93dd34cf45892e87d4d1913d4377239dafaff0e0253",
       "done": false
     },
     "projects/middleware/src/modules/documents/stories/story-redesign.test.ts": {
@@ -2629,7 +2709,7 @@
       "done": false
     },
     "projects/middleware/src/modules/events/event-import.test.ts": {
-      "hash": "afc7350d53549ce3b51f62191ef610ba6ec729dc58d6ce3c52b0399854eae302",
+      "hash": "52389243ed14d2129fe1faa01492eab3d7a8e912cf67e8c6e1a0da9c994eb21b",
       "done": false
     },
     "projects/middleware/src/modules/events/event-schedule-validation.test.ts": {
@@ -2665,7 +2745,7 @@
       "done": false
     },
     "projects/middleware/src/modules/games/game-registry.test.ts": {
-      "hash": "c8219ad844c0ca99d24ed313390e5323ff634c4958bbdd63c4bb4b8575500a0b",
+      "hash": "a6a0958580755d082fe465e7c9966b109959340071d10f19b2c1ecd315351453",
       "done": false
     },
     "projects/middleware/src/modules/games/games.controller.ts": {
@@ -2673,7 +2753,7 @@
       "done": false
     },
     "projects/middleware/src/modules/games/games.repository.ts": {
-      "hash": "413cb4e5b707e6e7ee925c1c1119d2c16f9e24887a38c116a5fca6e65609cd07",
+      "hash": "67b54b69c566bee43fff1076fed876b77f035e31add3a03c30fcd46601b43e50",
       "done": false
     },
     "projects/middleware/src/modules/games/games.routes.ts": {
@@ -2753,15 +2833,23 @@
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.routes.ts": {
-      "hash": "cd5714f140a6404e0e23d9cd12f13099a62cf571fb5362ea21d50fe2f1543bb1",
+      "hash": "a17aac48d91f284158158f2bf8530897c794b273676a14b026efd5843e9e75a2",
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.service.test.ts": {
-      "hash": "7db9fc90c5eea6cc477cd085fdd5325a3e7868db34af7663b21c725ebfb68c19",
+      "hash": "477491f9e37b9a36b05656b203d55d077d1a3408ffb0f4d1a6afb9fbfaa4a798",
       "done": false
     },
     "projects/middleware/src/modules/progress/progress.service.ts": {
       "hash": "1c70c607f14c3dda466e57109fc4801b8de4c6399d7b66ff94de36a3093ca36c",
+      "done": false
+    },
+    "projects/middleware/src/modules/progress/redemption.test.ts": {
+      "hash": "bb5b909986975d7a503e3b5596314d2ee8a036a18cc7167879c7633909136e54",
+      "done": false
+    },
+    "projects/middleware/src/modules/progress/redemption.ts": {
+      "hash": "e71bd6dbffb05d04eb12ac8def0e3c93e8d7b94beb03b519af3bb8e0b39c48e2",
       "done": false
     },
     "projects/middleware/src/modules/teams/teams.service.ts": {
@@ -2809,7 +2897,7 @@
       "done": false
     },
     "tooling/planning/catalog.mjs": {
-      "hash": "b1d85843a8773199334a10bae7bc1f2b3f0e05a00611765c6c97088f8286e4cb",
+      "hash": "2e6088a53d76c72c93d4d260971a14789255f7fb115c0c603cb1641c89244d42",
       "done": false
     },
     "tooling/planning/changelog.test.mjs": {
@@ -2817,7 +2905,7 @@
       "done": false
     },
     "tooling/planning/character-files.mjs": {
-      "hash": "1b520299cf3d49733de561f5182d9df8de6f005a687ecf6108d4efd2e83526fe",
+      "hash": "c863960a0c289e353850acc572156d9c7839b90afddcb266dcec7434b60926f4",
       "done": false
     },
     "tooling/planning/current-state.json": {
@@ -2829,11 +2917,11 @@
       "done": false
     },
     "tooling/planning/file-reviews.mjs": {
-      "hash": "f8ac86d6984950f840cf4e4fac0d422009e6592bbbccdbcf294143be60db5024",
+      "hash": "03f5e6fd7da0b0c8c49b473aaa00427a47e7a3c4d45985486ea7627a576fb4e4",
       "done": false
     },
     "tooling/planning/generate-plans.mjs": {
-      "hash": "23a3840680f67cd93cbfe1d4281420636ac014a50cf826fe4f11ad1936a85f05",
+      "hash": "57bf1f3e7997d0ee9253eb47b3a5a0e49cbd88466a5be16aeef84c9e5a0a0da8",
       "done": false
     },
     "tooling/planning/generate-plans.test.mjs": {
@@ -2867,7 +2955,7 @@
   },
   "lifecycle": {
     "generated-or-cache": {
-      "signature": "250bb2fa4da09240ef26050fadfe6a3804f7ba1f0c004689e973f83c6b2af40a",
+      "signature": "f918627125d1c97dfaf3e4c85a7d2e628e6d1bb4f24ffc6228b4cb1456f2a854",
       "done": false
     },
     "environment-contract": {
@@ -2875,7 +2963,7 @@
       "done": false
     },
     "vcs-metadata": {
-      "signature": "fe70c817ea03672d2c7427d740378efffcf000d4c16255cf3f45fe1dd0e86302",
+      "signature": "dc887a3f7e8f7f9d93e221a3b42fcf340f6268076c9363efecb9f4851473a236",
       "done": false
     },
     "database-or-backup": {
@@ -2887,7 +2975,7 @@
       "done": false
     },
     "asset-or-sidecar": {
-      "signature": "0278bbbfb92cdc46be7bbdaa20b2bf246427ba396bbb6156f338e3b394405bd8",
+      "signature": "c17860edbca4be777bded7bcce70b8f4cbfccd727cca30b1874a3e8820b7d0cd",
       "done": false
     }
   },
@@ -3189,6 +3277,1508 @@
       "action": "Removed",
       "path": "projects/data-parser/.weekly-sync.lock",
       "reviewed": false
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.html",
+      "prior": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-controls.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-insights.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-panels.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-planning.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/events.html",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/events.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/events.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/events.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/pages/events/events.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/state/events.store.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-balance.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-list.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-planning.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/models/inventory-model.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-cards.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-header.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-materials.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.html",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/collection/inventory/state/inventory.store.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html",
+      "prior": "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.html",
+      "prior": "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/shared/components/patch-badge/patch-badge.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/_section-heading.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/activity-subtype.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/group-tracking.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-media.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/primary-quest-reading.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/routes.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-presentation.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-thumbnails.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/content-list/world-quest-reading.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-panels.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-subtype-editor.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/group-icon/story-group-icon.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-progress.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-toolbar.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/source-icon/story-source-icon.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/event-template.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/lore/lore.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/event-reading.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/group-editor-cards.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-hero.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest-hero.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-fields.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-list.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor-nav.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/world-quest-title.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/components/templates/world-quests/world-quests.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/navigation-group-dialog.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-editor-dialog.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-navigation.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/pages/story-guide/template-conversion.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/state/story-position.store.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-link-source.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-progress.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-progress.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/world-quest.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html",
+      "prior": "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss",
+      "prior": "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts",
+      "prior": "projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.html",
+      "prior": "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.scss",
+      "prior": "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.ts",
+      "prior": "projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/content-review/content-review.html",
+      "prior": "projects/guides-app/src/app/features/global/content-review/content-review.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/content-review/content-review.scss",
+      "prior": "projects/guides-app/src/app/features/global/content-review/content-review.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/content-review/content-review.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/content-review/content-review.ts",
+      "prior": "projects/guides-app/src/app/features/global/content-review/content-review.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-loading.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-progress.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.css",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.html",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.html",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.scss",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/overview/game-dashboard.html",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/overview/game-dashboard.scss",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/games/overview/game-dashboard.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.scss",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.ts",
+      "prior": "projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/errors/error-page.html",
+      "prior": "projects/guides-app/src/app/features/global/errors/error-page.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/errors/error-page.ts",
+      "prior": "projects/guides-app/src/app/features/global/errors/error-page.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/errors/error-pages.scss",
+      "prior": "projects/guides-app/src/app/features/global/errors/error-pages.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/errors/not-found-page.html",
+      "prior": "projects/guides-app/src/app/features/global/errors/not-found-page.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/errors/not-found-page.ts",
+      "prior": "projects/guides-app/src/app/features/global/errors/not-found-page.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/components/game-card.html",
+      "prior": "projects/guides-app/src/app/features/global/game-library/components/game-card.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/components/game-card.scss",
+      "prior": "projects/guides-app/src/app/features/global/game-library/components/game-card.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/components/game-card.ts",
+      "prior": "projects/guides-app/src/app/features/global/game-library/components/game-card.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.html",
+      "prior": "projects/guides-app/src/app/features/global/game-library/pages/game-library.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.scss",
+      "prior": "projects/guides-app/src/app/features/global/game-library/pages/game-library.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts",
+      "prior": "projects/guides-app/src/app/features/global/game-library/pages/game-library.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.html",
+      "prior": "projects/guides-app/src/app/features/global/settings/pages/settings/settings.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.spec.ts",
+      "prior": "projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts",
+      "prior": "projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/game-configuration/game-manager.html",
+      "prior": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/game-configuration/game-manager.scss",
+      "prior": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/game-configuration/game-manager.spec.ts",
+      "prior": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Renamed",
+      "path": "projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts",
+      "prior": "projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/common/events/bonus-days.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/common/events/bonus-drops.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/scripts/redemption-codes.mjs"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/redemption-codes.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/redemption-codes.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/retry-queue.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/retry-queue.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/wuwa-supplement.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/data-parser/src/sync/zzz-source-subtype.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/_event-disclosure.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-details.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/workspace/search/workspace-search.html"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/features/workspace/search/workspace-search.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/guides-app/src/app/shared/_checklist-layout.scss"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/lib/types/redemption-code.type.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/middleware/src/modules/progress/redemption.test.ts"
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Added",
+      "path": "projects/middleware/src/modules/progress/redemption.ts"
     }
   ]
 }

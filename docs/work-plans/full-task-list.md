@@ -2,7 +2,7 @@
 
 <!-- editable-master -->
 
-Generated 2026-12-27. **330 tasks; 0 completed; 330 unfinished.**
+Generated 2026-12-28. **330 tasks; 0 completed; 330 unfinished.**
 
 Planning baseline reset 2026-12-08: all tasks require fresh review. Previous completion and evidence are preserved in [the history archive](reference-data/progress-before-reset-2026-12-08.json). Existing implementation is reference material, not proof that a task is complete.
 
@@ -31,12 +31,12 @@ The first four rows divide the main checklist. Reviews and specialist plans over
 | [Go-Live and Maintenance](03-go-live.md) | 0 | 80 | 80 |
 | [AI Implementation of Features](04-ai-feature-implementation.md) | 0 | 60 | 60 |
 | **Main checklist** | 0 | 330 | 330 |
-| [Type files](#type-reviews) | 13 | 98 | 111 |
-| [Declarations](#type-reviews) | 44 | 219 | 263 |
+| [Type files](#type-reviews) | 13 | 102 | 115 |
+| [Declarations](#type-reviews) | 44 | 225 | 269 |
 | [Character unification](#character-unification) | 1 | 37 | 38 |
-| [Character file reviews](#character-unification-files) | 0 | 194 | 194 |
+| [Character file reviews](#character-unification-files) | 0 | 218 | 218 |
 | [Story-first rebuild](#05-application-rebuild) | 0 | 84 | 84 |
-| [Source and configuration files](#file-reviews) | 13 | 703 | 716 |
+| [Source and configuration files](#file-reviews) | 13 | 725 | 738 |
 | [Lifecycle groups](#lifecycle-reviews) | 0 | 6 | 6 |
 
 ## Ready to start
@@ -90,37 +90,43 @@ Check files independently after reviewing their implementation and consumers. Ty
 | Phase and feature | Reviewed |
 | --- | ---: |
 | [AR-T01 · lib](#feature-35741b648bf5bddca8fc) | 2/2 · 100% |
-| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/39 · 23% |
+| [AR-T02 · lib](#feature-16109a39bee0be4e7b72) | 9/40 · 23% |
 | [AR-T03 · lib](#feature-1d56b4a15bcaf0b53ea0) | 0/21 · 0% |
-| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/88 · 0% |
-| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/44 · 0% |
+| [AR-PAR · data-parser](#feature-778bd07781c8b6f30f84) | 0/95 · 0% |
+| [AR-EVT · activities](#feature-57f0733f678a9a910cb0) | 0/28 · 0% |
+| [AR-EVT · events](#feature-a12d33c96fc36ca40226) | 0/24 · 0% |
+| [AR-GAM · game-configuration](#feature-20000be8d86ac10909f5) | 0/4 · 0% |
 | [AR-GAM · game-library](#feature-2cc0c0ce86353e2b50ed) | 0/10 · 0% |
 | [AR-GAM · games](#feature-8533ceeeb5582c323305) | 0/6 · 0% |
-| [AR-GAM · guides-app](#feature-60e32750ac834afa402e) | 0/8 · 0% |
+| [AR-GAM · guides-app](#feature-60e32750ac834afa402e) | 0/4 · 0% |
 | [AR-GAM · workspace](#feature-8c1f6354ba0473f2e616) | 0/5 · 0% |
 | [AR-ST1 · documents](#feature-e786b4ccdd41e2158b6f) | 0/9 · 0% |
 | [AR-ST1 · quests](#feature-1d5e1afae36bb8213021) | 0/15 · 0% |
-| [AR-ST2 · story-guide](#feature-437b560ea35e5c86ac84) | 0/89 · 0% |
+| [AR-ST2 · guides](#feature-ce4989e02720c746e286) | 0/89 · 0% |
 | [AR-OTH · accounts](#feature-9a05a3e4f536585efc8c) | 0/4 · 0% |
-| [AR-OTH · achievements](#feature-2ad7eaa4a993cfe11643) | 0/7 · 0% |
+| [AR-OTH · achievements](#feature-2ad7eaa4a993cfe11643) | 0/3 · 0% |
 | [AR-OTH · auth](#feature-b9d5a0639fd2254fe432) | 0/1 · 0% |
-| [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 2/55 · 4% |
+| [AR-OTH · characters](#feature-df27ff1013e88a55fef9) | 0/19 · 0% |
+| [AR-OTH · collection](#feature-3d0e3aab617b73998804) | 2/51 · 4% |
+| [AR-OTH · completion](#feature-d838a0e59f017ebd599b) | 0/4 · 0% |
 | [AR-OTH · content-review](#feature-d8f162c5435938f4f51a) | 0/11 · 0% |
-| [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/25 · 0% |
+| [AR-OTH · dashboard](#feature-bb9e4e8db71c2ac24118) | 0/21 · 0% |
 | [AR-OTH · documents](#feature-d59509acc8a8ec353ae7) | 0/13 · 0% |
 | [AR-OTH · errors](#feature-627702d1f1a879c320a8) | 0/5 · 0% |
-| [AR-OTH · farming](#feature-3574b5f465a4ba5d1f4b) | 0/11 · 0% |
-| [AR-OTH · guides-app](#feature-8197e4297556c8f2a30b) | 0/79 · 0% |
+| [AR-OTH · farming](#feature-3574b5f465a4ba5d1f4b) | 0/3 · 0% |
+| [AR-OTH · guides-app](#feature-8197e4297556c8f2a30b) | 0/80 · 0% |
 | [AR-OTH · health](#feature-1a32dda86083c19923ce) | 0/1 · 0% |
 | [AR-OTH · images](#feature-92ea0d90b5bc9a87a839) | 0/10 · 0% |
-| [AR-OTH · inventory](#feature-6b5de25e161c9e734917) | 0/22 · 0% |
+| [AR-OTH · inventory](#feature-6b5de25e161c9e734917) | 0/7 · 0% |
 | [AR-OTH · middleware](#feature-3e386361eaa45e973b05) | 0/38 · 0% |
+| [AR-OTH · overview](#feature-dc3805947f9133908294) | 0/4 · 0% |
 | [AR-OTH · player](#feature-5f68f52f1cc273c40a87) | 0/3 · 0% |
-| [AR-OTH · progress](#feature-963891a56404d678fab7) | 0/6 · 0% |
-| [AR-OTH · progression](#feature-2848f418f75d5b44774c) | 0/3 · 0% |
+| [AR-OTH · progress](#feature-963891a56404d678fab7) | 0/8 · 0% |
+| [AR-OTH · progression](#feature-2848f418f75d5b44774c) | 0/15 · 0% |
+| [AR-OTH · search](#feature-2ad21f7a0561de472f44) | 0/3 · 0% |
 | [AR-OTH · settings](#feature-935825dbba75db8e81ff) | 0/3 · 0% |
 | [AR-OTH · shared](#feature-494f8c925851537ffe9a) | 0/4 · 0% |
-| [AR-OTH · teams](#feature-e854a569a5cda15aca67) | 0/6 · 0% |
+| [AR-OTH · teams](#feature-e854a569a5cda15aca67) | 0/2 · 0% |
 | [AR-OTH · testing](#feature-b1463aa6227bc90fad35) | 0/3 · 0% |
 | [AR-OTH · tsconfig.common.json](#feature-7fd07da80f457f310688) | 0/1 · 0% |
 | [AR-OTH · tsconfig.lint.json](#feature-e871003dd807a875a9ac) | 0/1 · 0% |
@@ -136,6 +142,260 @@ Check files independently after reviewing their implementation and consumers. Ty
 
 History starts with the first generated file ledger. Unique identical source moves retain reviews. Uncertain moves appear as removals and additions. Paths outside the source review list are tracked by lifecycle group.
 
+- 2026-12-28 · Added · projects/middleware/src/modules/progress/redemption.ts
+- 2026-12-28 · Added · projects/middleware/src/modules/progress/redemption.test.ts
+- 2026-12-28 · Added · projects/lib/types/redemption-code.type.ts
+- 2026-12-28 · Added · projects/guides-app/src/app/shared/_checklist-layout.scss
+- 2026-12-28 · Added · projects/guides-app/src/app/features/workspace/search/workspace-search.ts
+- 2026-12-28 · Added · projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts
+- 2026-12-28 · Added · projects/guides-app/src/app/features/workspace/search/workspace-search.html
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.scss
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.html
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-details.scss
+- 2026-12-28 · Added · projects/guides-app/src/app/features/games/activities/events/pages/events/_event-disclosure.scss
+- 2026-12-28 · Added · projects/data-parser/src/sync/zzz-source-subtype.ts
+- 2026-12-28 · Added · projects/data-parser/src/sync/wuwa-supplement.ts
+- 2026-12-28 · Added · projects/data-parser/src/sync/retry-queue.ts
+- 2026-12-28 · Added · projects/data-parser/src/sync/retry-queue.spec.ts
+- 2026-12-28 · Added · projects/data-parser/src/sync/redemption-codes.ts
+- 2026-12-28 · Added · projects/data-parser/src/sync/redemption-codes.spec.ts
+- 2026-12-28 · Added · projects/data-parser/scripts/redemption-codes.mjs
+- 2026-12-28 · Added · projects/common/events/bonus-drops.ts
+- 2026-12-28 · Added · projects/common/events/bonus-days.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts → projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts → projects/guides-app/src/app/features/administration/game-configuration/game-manager.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss → projects/guides-app/src/app/features/administration/game-configuration/game-manager.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html → projects/guides-app/src/app/features/administration/game-configuration/game-manager.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts → projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts → projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/settings/pages/settings/settings.html → projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/pages/game-library.ts → projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts → projects/guides-app/src/app/features/workspace/game-library/pages/game-library.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/pages/game-library.scss → projects/guides-app/src/app/features/workspace/game-library/pages/game-library.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/pages/game-library.html → projects/guides-app/src/app/features/workspace/game-library/pages/game-library.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/components/game-card.ts → projects/guides-app/src/app/features/workspace/game-library/components/game-card.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/components/game-card.scss → projects/guides-app/src/app/features/workspace/game-library/components/game-card.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/game-library/components/game-card.html → projects/guides-app/src/app/features/workspace/game-library/components/game-card.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/errors/not-found-page.ts → projects/guides-app/src/app/features/workspace/errors/not-found-page.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/errors/not-found-page.html → projects/guides-app/src/app/features/workspace/errors/not-found-page.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/errors/error-pages.scss → projects/guides-app/src/app/features/workspace/errors/error-pages.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/errors/error-page.ts → projects/guides-app/src/app/features/workspace/errors/error-page.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/errors/error-page.html → projects/guides-app/src/app/features/workspace/errors/error-page.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts → projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts → projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts → projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts → projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss → projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html → projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts → projects/guides-app/src/app/features/games/overview/game-dashboard.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts → projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss → projects/guides-app/src/app/features/games/overview/game-dashboard.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html → projects/guides-app/src/app/features/games/overview/game-dashboard.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.css
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-progress.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-loading.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts → projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/content-review/content-review.ts → projects/guides-app/src/app/features/administration/content-review/content-review.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/content-review/content-review.spec.ts → projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/content-review/content-review.scss → projects/guides-app/src/app/features/administration/content-review/content-review.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/content-review/content-review.html → projects/guides-app/src/app/features/administration/content-review/content-review.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts → projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts → projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss → projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html → projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts → projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts → projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss → projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html → projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts → projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/world-quest.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-progress.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-progress.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-link-source.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts → projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts → projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts → projects/guides-app/src/app/features/games/guides/story/state/story-position.store.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/template-conversion.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-navigation.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-editor-dialog.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss → projects/guides-app/src/app/features/games/guides/story/pages/story-guide/navigation-group-dialog.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/world-quests/world-quests.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/world-quest-title.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor-nav.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-list.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-fields.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest-hero.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-hero.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/group-editor-cards.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/event-reading.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/lore/lore.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/event-template.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss → projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html → projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts → projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts → projects/guides-app/src/app/features/games/guides/story/components/source-icon/story-source-icon.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-toolbar.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-progress.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html → projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts → projects/guides-app/src/app/features/games/guides/story/components/group-icon/story-group-icon.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts → projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-subtype-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss → projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-panels.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts → projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss → projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html → projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts → projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss → projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html → projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts → projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss → projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html → projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/world-quest-reading.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts → projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html → projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-thumbnails.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-presentation.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/routes.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/primary-quest-reading.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-media.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/group-tracking.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/activity-subtype.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss → projects/guides-app/src/app/features/games/guides/story/components/content-list/_section-heading.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html → projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts → projects/guides-app/src/app/features/games/shared/components/patch-badge/patch-badge.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts → projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss → projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html → projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts → projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts → projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html → projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts → projects/guides-app/src/app/features/games/collection/inventory/state/inventory.store.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-materials.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-header.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss → projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-cards.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts → projects/guides-app/src/app/features/games/collection/inventory/models/inventory-model.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts → projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts → projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts → projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts → projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss → projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html → projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts → projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts → projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts → projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss → projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html → projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts → projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss → projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html → projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-planning.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-list.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts → projects/guides-app/src/app/features/games/activities/events/utils/event-balance.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts → projects/guides-app/src/app/features/games/activities/events/state/events.store.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/events.ts → projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts → projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/events.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/events.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/events.html → projects/guides-app/src/app/features/games/activities/events/pages/events/events.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/event-planning.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/event-panels.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/event-list.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-insights.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss → projects/guides-app/src/app/features/games/activities/events/pages/events/event-controls.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts → projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts → projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts → projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts → projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts → projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss → projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html → projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss → projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss → projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss → projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss → projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts → projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss → projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts → projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts → projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss → projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html → projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html → projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts → projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss → projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html → projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts → projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts → projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.spec.ts
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss → projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.scss
+- 2026-12-28 · Renamed · projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html → projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.html
 - 2026-12-27 · Removed · projects/data-parser/.weekly-sync.lock (open)
 - 2026-12-27 · Removed · CHANGLOG.md (open)
 - 2026-12-27 · Added · tooling/planning/changelog.test.mjs
@@ -200,12 +460,12 @@ History starts with the first generated file ledger. Unique identical source mov
 
 Check each group after verifying retention, ownership and handling. A membership change reopens its review. [All paths and owners](file-coverage.csv).
 
-- [ ] generated-or-cache · 5565 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
+- [ ] generated-or-cache · 4944 paths · [AR-OPS-008](#ar-ops) <!-- review:d3301d220df2f6bcfdeb:0 -->
 - [ ] environment-contract · 2 paths · [AR-OPS-004](#ar-ops) <!-- review:9a7b3269c4fbf66d12a5:0 -->
-- [ ] vcs-metadata · 2679 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
+- [ ] vcs-metadata · 2917 paths · [AR-OPS-007](#ar-ops) <!-- review:fc4e4feaec89e0b858a2:0 -->
 - [ ] database-or-backup · 210 paths · [AR-OPS-005](#ar-ops) <!-- review:ccf796410eeec798845f:0 -->
 - [ ] planning-output · 32 paths · [AR-OPS-003](#ar-ops) <!-- review:0f0410e50641d482b987:0 -->
-- [ ] asset-or-sidecar · 1486 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
+- [ ] asset-or-sidecar · 1498 paths · [AR-OPS-006](#ar-ops) <!-- review:8f4085690403f7f41ee9:0 -->
 
 <a id="feature-35741b648bf5bddca8fc"></a>
 ### AR-T01 · lib
@@ -239,7 +499,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/lib/types · 8/32 · 25%</summary>
+<summary>projects/lib/types · 8/33 · 24%</summary>
 
 - [x] [achievements.type.ts](../../projects/lib/types/achievements.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:bfe9e2f6ac641f022ce3:1 -->
 - [x] [character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:9c969532c1cbb3c53403:1 -->
@@ -264,6 +524,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [x] [item.type.ts](../../projects/lib/types/item.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:fd0a9acfc0fdf6a93ba6:1 -->
 - [ ] [player-progress.type.ts](../../projects/lib/types/player-progress.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:53a78934ec2faf91085d:0 -->
 - [ ] [progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:ae3fba0f368d5c831089:0 -->
+- [ ] [redemption-code.type.ts](../../projects/lib/types/redemption-code.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:73b08cea78af4072887b:0 -->
 - [ ] [story-checklist.type.ts](../../projects/lib/types/story-checklist.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:df39eba0cae86c20fb69:0 -->
 - [ ] [story-content.type.ts](../../projects/lib/types/story-content.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:a08fc077a2bef0310a20:0 -->
 - [ ] [story-context.type.ts](../../projects/lib/types/story-context.type.ts) · [AR-T02-010](#task-ar-t02-010) <!-- review:4bfd8a8eaf2fe3e1cf30:0 -->
@@ -341,7 +602,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/scripts · 0/9 · 0%</summary>
+<summary>projects/data-parser/scripts · 0/10 · 0%</summary>
 
 - [ ] [endfield-items.mjs](../../projects/data-parser/scripts/endfield-items.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:9350c4d7d9757145ee43:0 -->
 - [ ] [event-task-policy.mjs](../../projects/data-parser/scripts/event-task-policy.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:9a224b02f6fad4f9dbf1:0 -->
@@ -351,6 +612,7 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [fgo-walkthrough.mjs](../../projects/data-parser/scripts/fgo-walkthrough.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:1ea58a1acfa9bfd4b5d7:0 -->
 - [ ] [fgo-walkthrough.test.mjs](../../projects/data-parser/scripts/fgo-walkthrough.test.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:0cc4bee554cb8594ee3d:0 -->
 - [ ] [import-event-tasks.mjs](../../projects/data-parser/scripts/import-event-tasks.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:ec9df2ba3a29b8257b63:0 -->
+- [ ] [redemption-codes.mjs](../../projects/data-parser/scripts/redemption-codes.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:4770912bc895ffca3b43:0 -->
 - [ ] [review-event-tasks.mjs](../../projects/data-parser/scripts/review-event-tasks.mjs) · [AR-PAR-010](#task-ar-par-010) <!-- review:3a7df3f502984f5a49b7:0 -->
 
 </details>
@@ -385,7 +647,7 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/data-parser/src/sync · 0/50 · 0%</summary>
+<summary>projects/data-parser/src/sync · 0/56 · 0%</summary>
 
 - [ ] [achievement-source.spec.ts](../../projects/data-parser/src/sync/achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:d4dc59ffa08c30b73c09:0 -->
 - [ ] [achievement-source.ts](../../projects/data-parser/src/sync/achievement-source.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:3ecbfd95eb1a03cd214a:0 -->
@@ -412,6 +674,10 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [index-sources.ts](../../projects/data-parser/src/sync/index-sources.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:7ce7868239d5e309b09f:0 -->
 - [ ] [infobox.ts](../../projects/data-parser/src/sync/infobox.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:7a3a7a0ee1465d28faa5:0 -->
 - [ ] [recurring-events.ts](../../projects/data-parser/src/sync/recurring-events.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:5b2c404fee56405501dc:0 -->
+- [ ] [redemption-codes.spec.ts](../../projects/data-parser/src/sync/redemption-codes.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:1978c0bf7f921481243e:0 -->
+- [ ] [redemption-codes.ts](../../projects/data-parser/src/sync/redemption-codes.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:9b0aab9c1b6ce14b7013:0 -->
+- [ ] [retry-queue.spec.ts](../../projects/data-parser/src/sync/retry-queue.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:7cfaa5d458313458d0b7:0 -->
+- [ ] [retry-queue.ts](../../projects/data-parser/src/sync/retry-queue.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:005b913fe56bd6bd0759:0 -->
 - [ ] [run-report.spec.ts](../../projects/data-parser/src/sync/run-report.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:638be2f851c78f8690e7:0 -->
 - [ ] [run-report.ts](../../projects/data-parser/src/sync/run-report.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:59e6d2a51472f3ac5650:0 -->
 - [ ] [runner.ts](../../projects/data-parser/src/sync/runner.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:c2862a77c6be25eabd79:0 -->
@@ -431,12 +697,14 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [weekly-review.ts](../../projects/data-parser/src/sync/weekly-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:0b4f17c11df187c1615d:0 -->
 - [ ] [wuwa-event-types.spec.ts](../../projects/data-parser/src/sync/wuwa-event-types.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:af23335372aca11a6633:0 -->
 - [ ] [wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:766dbfb68a11a351fff5:0 -->
+- [ ] [wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:db67150fc2078e2d6b58:0 -->
 - [ ] [youtube-sources.ts](../../projects/data-parser/src/sync/youtube-sources.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:2b1e52a16f0d02e7c963:0 -->
 - [ ] [youtube-story-review.spec.ts](../../projects/data-parser/src/sync/youtube-story-review.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:ab225474cba422ecf738:0 -->
 - [ ] [youtube-story-review.ts](../../projects/data-parser/src/sync/youtube-story-review.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:159c6b90282d0789fa69:0 -->
 - [ ] [zzz-achievement-source.spec.ts](../../projects/data-parser/src/sync/zzz-achievement-source.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:161f5e415ee58ebf2054:0 -->
 - [ ] [zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:158bc8bf7eda172cac32:0 -->
 - [ ] [zzz-event-types.ts](../../projects/data-parser/src/sync/zzz-event-types.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:e761a938a439750e4e54:0 -->
+- [ ] [zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) · [AR-PAR-010](#task-ar-par-010) <!-- review:ac255b6a0bd875bc8189:0 -->
 
 </details>
 
@@ -455,14 +723,67 @@ Check each group after verifying retention, ownership and handling. A membership
 
 </details>
 
+<a id="feature-57f0733f678a9a910cb0"></a>
+### AR-EVT · activities
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/games/activities/events/pages/events · 0/14 · 0%</summary>
+
+- [ ] [_event-disclosure.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/_event-disclosure.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:a08c07f22e1bd093f5a4:0 -->
+- [ ] [event-controls.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-controls.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:633a5b87478522329c05:0 -->
+- [ ] [event-list-details.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-details.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:513b72419d4f9b373dd4:0 -->
+- [ ] [event-list-insights.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-list-insights.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:007e531c0ea64d68bf50:0 -->
+- [ ] [event-list.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-list.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:d14f9ae04e9b8230813b:0 -->
+- [ ] [event-panels.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-panels.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:f442506143ebe3bba2fb:0 -->
+- [ ] [event-planning.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/event-planning.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:3b007eaa1a8f362d71fb:0 -->
+- [ ] [events.html](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.html) · [AR-EVT-010](#task-ar-evt-010) <!-- review:1ab6c167ec568f365fdb:0 -->
+- [ ] [events.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:d377199f38d4c3606b2f:0 -->
+- [ ] [events.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:df1956136f6d9b5f3f57:0 -->
+- [ ] [events.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:7b60077de5fd41999b93:0 -->
+- [ ] [redemption-codes.html](../../projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.html) · [AR-EVT-010](#task-ar-evt-010) <!-- review:6689591e5ffde688536c:0 -->
+- [ ] [redemption-codes.scss](../../projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:2680ab24b5230fa4db0b:0 -->
+- [ ] [redemption-codes.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:276f8be02db1bb363f44:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/activities/events/state · 0/1 · 0%</summary>
+
+- [ ] [events.store.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/state/events.store.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:96fbf7ed371daddabec2:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils · 0/13 · 0%</summary>
+
+- [ ] [event-balance.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:14a891d7f3bf589fe659:0 -->
+- [ ] [event-balance.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:e7a94e917100082d4dcb:0 -->
+- [ ] [event-calendar.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:c521e58a0377ce5e8730:0 -->
+- [ ] [event-list.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:a0b5fe02cd322c04f97c:0 -->
+- [ ] [event-move.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:099fe77d447759ea8110:0 -->
+- [ ] [event-plan-preferences.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:12c090222b92b9039f4a:0 -->
+- [ ] [event-plan-preferences.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-plan-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:ec86bc7869846b9a8b64:0 -->
+- [ ] [event-planning.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-planning.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:0c5683d5a06a73eaf7d9:0 -->
+- [ ] [event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:033f305fac47c719d294:0 -->
+- [ ] [event-schedule-preferences.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9b48a155d4757faffd4d:0 -->
+- [ ] [event-subtype-icon.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:1e02a40a0caf83af6e51:0 -->
+- [ ] [event-tasks.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:ec93b44f64b95ee71f0c:0 -->
+- [ ] [event-view-preferences.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:cd7a7a40a4e9f777d1f8:0 -->
+
+</details>
+
 <a id="feature-a12d33c96fc36ca40226"></a>
 ### AR-EVT · events
 
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/common/events · 0/17 · 0%</summary>
+<summary>projects/common/events · 0/19 · 0%</summary>
 
+- [ ] [bonus-days.ts](../../projects/common/events/bonus-days.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:5cd426d3b9828de9adb8:0 -->
+- [ ] [bonus-drops.ts](../../projects/common/events/bonus-drops.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:83d8dc7e11d4ba917e82:0 -->
 - [ ] [event-catalog-validation.ts](../../projects/common/events/event-catalog-validation.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8c4c30dc641c7b4e33cb:0 -->
 - [ ] [event-classification-review.ts](../../projects/common/events/event-classification-review.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:e5843c340cd746e12c0e:0 -->
 - [ ] [event-classification.ts](../../projects/common/events/event-classification.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:433b84d75729705af2b6:0 -->
@@ -484,46 +805,6 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/events/pages/events · 0/9 · 0%</summary>
-
-- [ ] [event-controls.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-controls.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:810e42d626163cedb86a:0 -->
-- [ ] [event-list-insights.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list-insights.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:150671c0e260118209e2:0 -->
-- [ ] [event-list.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-list.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:b32149d529e032c19353:0 -->
-- [ ] [event-panels.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-panels.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:9e14b7c216471b9052e6:0 -->
-- [ ] [event-planning.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/event-planning.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:6780c79eb39b8e3f0e85:0 -->
-- [ ] [events.html](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.html) · [AR-EVT-010](#task-ar-evt-010) <!-- review:e81c6a9178f56cf6aab1:0 -->
-- [ ] [events.scss](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.scss) · [AR-EVT-010](#task-ar-evt-010) <!-- review:aa30189cd0584abfd505:0 -->
-- [ ] [events.spec.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:eac6e3c6a276a2eef58b:0 -->
-- [ ] [events.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:01fd78d1f70869128906:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/events/state · 0/1 · 0%</summary>
-
-- [ ] [events.store.spec.ts](../../projects/guides-app/src/app/features/gacha/events/state/events.store.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:f7251287a7d9ed9439e3:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils · 0/12 · 0%</summary>
-
-- [ ] [event-balance.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:c690bb6d2ca9f083e176:0 -->
-- [ ] [event-balance.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:c1adc24b2b096a251275:0 -->
-- [ ] [event-calendar.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8f9259c5ccaf7c8d8f60:0 -->
-- [ ] [event-list.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-list.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:a8334b886d0566b6f717:0 -->
-- [ ] [event-plan-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:6dcdf6f2c2672716b4c3:0 -->
-- [ ] [event-plan-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-plan-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:10a843efd99f3f3b926e:0 -->
-- [ ] [event-planning.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-planning.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:76e062d4d14bb61a2cab:0 -->
-- [ ] [event-schedule-preferences.spec.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.spec.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:3b115cdc9a66125c3dd6:0 -->
-- [ ] [event-schedule-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:649c2464f15aaaa1bc87:0 -->
-- [ ] [event-subtype-icon.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-subtype-icon.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:5621d02ea910323ce16b:0 -->
-- [ ] [event-tasks.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:5e43a99c6c9c28d40033:0 -->
-- [ ] [event-view-preferences.ts](../../projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:8551eb9c5492beea70c5:0 -->
-
-</details>
-
-<details>
 <summary>projects/middleware/src/modules/events · 0/5 · 0%</summary>
 
 - [ ] [event-import.test.ts](../../projects/middleware/src/modules/events/event-import.test.ts) · [AR-EVT-010](#task-ar-evt-010) <!-- review:2f6141d8d3958e722fa1:0 -->
@@ -534,27 +815,42 @@ Check each group after verifying retention, ownership and handling. A membership
 
 </details>
 
+<a id="feature-20000be8d86ac10909f5"></a>
+### AR-GAM · game-configuration
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/administration/game-configuration · 0/4 · 0%</summary>
+
+- [ ] [game-manager.html](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:1e7f58b1ed60378a5704:0 -->
+- [ ] [game-manager.scss](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:59a285dddf0075e7246c:0 -->
+- [ ] [game-manager.spec.ts](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.spec.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:0003ca771d5077942412:0 -->
+- [ ] [game-manager.ts](../../projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:7ae6312637f70a17d9ed:0 -->
+
+</details>
+
 <a id="feature-2cc0c0ce86353e2b50ed"></a>
 ### AR-GAM · game-library
 
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/global/game-library/components · 0/3 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/game-library/components · 0/3 · 0%</summary>
 
-- [ ] [game-card.html](../../projects/guides-app/src/app/features/global/game-library/components/game-card.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:13c03719b522f65209be:0 -->
-- [ ] [game-card.scss](../../projects/guides-app/src/app/features/global/game-library/components/game-card.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:11c911fef87bae3a9367:0 -->
-- [ ] [game-card.ts](../../projects/guides-app/src/app/features/global/game-library/components/game-card.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:042bf0a835082bda19cf:0 -->
+- [ ] [game-card.html](../../projects/guides-app/src/app/features/workspace/game-library/components/game-card.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:cb9f20663c320231744b:0 -->
+- [ ] [game-card.scss](../../projects/guides-app/src/app/features/workspace/game-library/components/game-card.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:b886864374ce4523c753:0 -->
+- [ ] [game-card.ts](../../projects/guides-app/src/app/features/workspace/game-library/components/game-card.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:93c2b47c55ca2ff4f2b3:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/global/game-library/pages · 0/4 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/game-library/pages · 0/4 · 0%</summary>
 
-- [ ] [game-library.html](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:00b12291c573aad13e65:0 -->
-- [ ] [game-library.scss](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:b52bf6badfcbaaed7758:0 -->
-- [ ] [game-library.spec.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.spec.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:862492563a2d2850a09f:0 -->
-- [ ] [game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:c264ce84e8d8b0c8f0c9:0 -->
+- [ ] [game-library.html](../../projects/guides-app/src/app/features/workspace/game-library/pages/game-library.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:360a732d665a79a5c598:0 -->
+- [ ] [game-library.scss](../../projects/guides-app/src/app/features/workspace/game-library/pages/game-library.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:9adbf8b114fa8d407652:0 -->
+- [ ] [game-library.spec.ts](../../projects/guides-app/src/app/features/workspace/game-library/pages/game-library.spec.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:4d9bb3dd4e97a0900406:0 -->
+- [ ] [game-library.ts](../../projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:a4220c05c96ab0f41129:0 -->
 
 </details>
 
@@ -596,16 +892,6 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [game-navigation-preferences.ts](../../projects/guides-app/src/app/core/state/game-navigation-preferences.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:2c1e2ce85dac59c7def1:0 -->
 - [ ] [game-navigation.spec.ts](../../projects/guides-app/src/app/core/state/game-navigation.spec.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:2aca5bc84b51de37542b:0 -->
 - [ ] [game-navigation.ts](../../projects/guides-app/src/app/core/state/game-navigation.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:d1719aab799afb2b0a4c:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/layouts/main-layout/components/game-manager · 0/4 · 0%</summary>
-
-- [ ] [game-manager.html](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.html) · [AR-GAM-010](#task-ar-gam-010) <!-- review:8640795733ab2923ad00:0 -->
-- [ ] [game-manager.scss](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.scss) · [AR-GAM-010](#task-ar-gam-010) <!-- review:f13e7b735a335261d25d:0 -->
-- [ ] [game-manager.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.spec.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:b2439fa25592584b06d5:0 -->
-- [ ] [game-manager.ts](../../projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts) · [AR-GAM-010](#task-ar-gam-010) <!-- review:0fc26759611745c097cf:0 -->
 
 </details>
 
@@ -671,187 +957,187 @@ Check each group after verifying retention, ownership and handling. A membership
 
 </details>
 
-<a id="feature-437b560ea35e5c86ac84"></a>
-### AR-ST2 · story-guide
+<a id="feature-ce4989e02720c746e286"></a>
+### AR-ST2 · guides
 
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid · 0/7 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/checklist-grid · 0/7 · 0%</summary>
 
-- [ ] [checklist-editor.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:9fcb5e18a4ab2a34c166:0 -->
-- [ ] [checklist-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ece56369ee712d3fcdd6:0 -->
-- [ ] [checklist-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:757e418c0ae398084574:0 -->
-- [ ] [checklist-grid.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:3bee16fc791dffe64130:0 -->
-- [ ] [checklist-grid.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:13e06eb9db72fc896bbd:0 -->
-- [ ] [checklist-grid.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f0b0b00db7829858b4ff:0 -->
-- [ ] [checklist-grid.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:a5a369bdfce16bd0633e:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/content-list · 0/14 · 0%</summary>
-
-- [ ] [_section-heading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/_section-heading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:aa66376003969d724b63:0 -->
-- [ ] [activity-subtype.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/activity-subtype.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:52726b7281d0af18d5dd:0 -->
-- [ ] [group-tracking.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/group-tracking.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:450ef7c91a627203f6e8:0 -->
-- [ ] [patch-media.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-media.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d345c1999451409c5ff1:0 -->
-- [ ] [patch-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:2e1615ff140de5c8037c:0 -->
-- [ ] [patch-reading.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ce0875546c9bd3c4e43a:0 -->
-- [ ] [primary-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/primary-quest-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c1b3b6ef91c6745f70f6:0 -->
-- [ ] [routes.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/routes.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c7d42e289846a6381652:0 -->
-- [ ] [shared-presentation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-presentation.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:da054945cba87748e102:0 -->
-- [ ] [shared-thumbnails.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/shared-thumbnails.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:49266bb09a6310f65f30:0 -->
-- [ ] [story-content-list.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1257e5c4ac8642ed5703:0 -->
-- [ ] [story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:71529eec1f49dc510ae9:0 -->
-- [ ] [story-content-list.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d6d677a6417ba81f104e:0 -->
-- [ ] [world-quest-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/world-quest-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:9aaead608c1a0782272c:0 -->
+- [ ] [checklist-editor.html](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d73f682af6ef3ae6bd9a:0 -->
+- [ ] [checklist-editor.scss](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:41265ad83568a260e7f6:0 -->
+- [ ] [checklist-editor.ts](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6646327cf84a7014404f:0 -->
+- [ ] [checklist-grid.html](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1582b251ad3a18d6ccb9:0 -->
+- [ ] [checklist-grid.scss](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:980e994265180b71cf08:0 -->
+- [ ] [checklist-grid.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:de73da9483e6d4114de9:0 -->
+- [ ] [checklist-grid.ts](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:977599d88de725399dcb:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/context-editor · 0/12 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/content-list · 0/14 · 0%</summary>
 
-- [ ] [chain-requirements.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6490ffc3aa625d81b6e4:0 -->
-- [ ] [chain-requirements.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fc69ca131da6df2ba089:0 -->
-- [ ] [chain-requirements.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c2c8d55e8d645d9aab70:0 -->
-- [ ] [requirement-picker.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fe2072e3b16f1d604268:0 -->
-- [ ] [requirement-picker.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:58540fe5b8756d00d236:0 -->
-- [ ] [requirement-picker.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:b5e5bbec7c2bff113369:0 -->
-- [ ] [requirement-picker.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/requirement-picker.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:3715c0660ea881ed6700:0 -->
-- [ ] [story-context-editor.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:544ff8545c666e19b615:0 -->
-- [ ] [story-context-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:83089e18874e918b683f:0 -->
-- [ ] [story-context-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:effb5e264780d3b39969:0 -->
-- [ ] [story-context-panels.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-context-panels.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6ee8122fc6fcaea21f0b:0 -->
-- [ ] [story-subtype-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/story-subtype-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c9cd71c62acc7f56253a:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/group-icon · 0/1 · 0%</summary>
-
-- [ ] [story-group-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/group-icon/story-group-icon.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:27d80cb6a74f360439c7:0 -->
+- [ ] [_section-heading.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/_section-heading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f2bae53d101271d37f2b:0 -->
+- [ ] [activity-subtype.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/activity-subtype.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:5aec57acda5f8beeb2d0:0 -->
+- [ ] [group-tracking.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/group-tracking.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:016b1899dc28067436d5:0 -->
+- [ ] [patch-media.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-media.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6a679a20fc44ca0cc154:0 -->
+- [ ] [patch-reading.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:298cf4e5b4af85cb7adb:0 -->
+- [ ] [patch-reading.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:a8fa79befb70c08615d9:0 -->
+- [ ] [primary-quest-reading.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/primary-quest-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6df901b93b1b6c70bd08:0 -->
+- [ ] [routes.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/routes.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:05fedc2add9f6ad41571:0 -->
+- [ ] [shared-presentation.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-presentation.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:089cf234930cdbcb2ca3:0 -->
+- [ ] [shared-thumbnails.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/shared-thumbnails.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:2eb7db25dfa9b1143b5d:0 -->
+- [ ] [story-content-list.html](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d758dbee9d5d72be2dd6:0 -->
+- [ ] [story-content-list.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:e0f6efbfbdf4bf393381:0 -->
+- [ ] [story-content-list.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:03882ff09ecd52e262ba:0 -->
+- [ ] [world-quest-reading.scss](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/world-quest-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:70087d493c979a38288d:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/header · 0/6 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/context-editor · 0/12 · 0%</summary>
 
-- [ ] [story-guide-header.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:7f889f7a3b01abbd412a:0 -->
-- [ ] [story-guide-header.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:3008e589e2cdfb75990b:0 -->
-- [ ] [story-guide-header.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:44b72d9a7e8405d6147d:0 -->
-- [ ] [story-guide-header.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-header.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6eace7a63af251bdf53c:0 -->
-- [ ] [story-guide-progress.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-progress.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:92fc2d1ca57aa2138028:0 -->
-- [ ] [story-guide-toolbar.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/header/story-guide-toolbar.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:39a98b31a7c9dd555983:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/source-icon · 0/1 · 0%</summary>
-
-- [ ] [story-source-icon.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/source-icon/story-source-icon.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d03e7bdb56a20be12712:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information · 0/1 · 0%</summary>
-
-- [ ] [character-information.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ed1195d26f98f37109dd:0 -->
+- [ ] [chain-requirements.html](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ef1db617dafe09aed584:0 -->
+- [ ] [chain-requirements.scss](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:00158cc21dc4209c2cbc:0 -->
+- [ ] [chain-requirements.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:261a9eb26d52fb4cfefc:0 -->
+- [ ] [requirement-picker.html](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1a52bb4e2da7958511e3:0 -->
+- [ ] [requirement-picker.scss](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c226f8897d6dd4799451:0 -->
+- [ ] [requirement-picker.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6f23d70d63ea0c29077e:0 -->
+- [ ] [requirement-picker.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/requirement-picker.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:eac62711a8d97baff671:0 -->
+- [ ] [story-context-editor.html](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:34fcbbabf39d9d702947:0 -->
+- [ ] [story-context-editor.scss](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:8e02c0b60ba864aa26e1:0 -->
+- [ ] [story-context-editor.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:b95cfec27b62d0ca5eb3:0 -->
+- [ ] [story-context-panels.scss](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-context-panels.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4b7d9dba68f27d33e805:0 -->
+- [ ] [story-subtype-editor.ts](../../projects/guides-app/src/app/features/games/guides/story/components/context-editor/story-subtype-editor.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4bc12a4e01490cdeb416:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider · 0/3 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/group-icon · 0/1 · 0%</summary>
 
-- [ ] [divider.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ab81b88a47582cdcd9ad:0 -->
-- [ ] [divider.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f01935e5c672aa971001:0 -->
-- [ ] [divider.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/divider/divider.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:75b22a286e753ca357de:0 -->
+- [ ] [story-group-icon.ts](../../projects/guides-app/src/app/features/games/guides/story/components/group-icon/story-group-icon.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:8e805bf76629ec940590:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates · 0/1 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/header · 0/6 · 0%</summary>
 
-- [ ] [event-template.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/event-template.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:2c3fdab57885a104e060:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore · 0/1 · 0%</summary>
-
-- [ ] [lore.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/lore/lore.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:753503f8373d1dfd9056:0 -->
+- [ ] [story-guide-header.html](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4ab238436078043751d9:0 -->
+- [ ] [story-guide-header.scss](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:10f8232510846c898bae:0 -->
+- [ ] [story-guide-header.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:86f3ff280cd6a18f7a8f:0 -->
+- [ ] [story-guide-header.ts](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-header.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:771434989488f0bc1f33:0 -->
+- [ ] [story-guide-progress.scss](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-progress.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ba1c98818967f2353ba1:0 -->
+- [ ] [story-guide-toolbar.scss](../../projects/guides-app/src/app/features/games/guides/story/components/header/story-guide-toolbar.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:77194c9a01a7d2ff2f38:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview · 0/19 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/source-icon · 0/1 · 0%</summary>
 
-- [ ] [character-profile.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:805f05c5ad7c9db754ca:0 -->
-- [ ] [character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d41480b6ccb12bedd911:0 -->
-- [ ] [endgame-activity.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6dd7503c43e0ba2be7e8:0 -->
-- [ ] [endgame-activity.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/endgame-activity.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ea4de7731aa235a33658:0 -->
-- [ ] [event-reading.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/event-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1162b315b06824ac4dde:0 -->
-- [ ] [group-editor-cards.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/group-editor-cards.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ed900768ac6c3a76598e:0 -->
-- [ ] [patch-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-hero.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d797c4923db34178a828:0 -->
-- [ ] [patch-overview.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:241b4b0b7f65fb4d6905:0 -->
-- [ ] [patch-overview.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fee6c59cca91ff815712:0 -->
-- [ ] [patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:6b259cb50033d1bcbf06:0 -->
-- [ ] [patch-overview.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:dd35579ce6e203b2a084:0 -->
-- [ ] [primary-quest-hero.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest-hero.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:07916d78f7d274439646:0 -->
-- [ ] [primary-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/primary-quest.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4940df1ada979b054073:0 -->
-- [ ] [row-editor-fields.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-fields.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ca66aa27aba1063e5169:0 -->
-- [ ] [row-editor-list.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/row-editor-list.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:5b78335c6e1e96e9ef47:0 -->
-- [ ] [section-editor-nav.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor-nav.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:61b327d9f43c63484751:0 -->
-- [ ] [section-editor.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:38c3d2a49e47929324e2:0 -->
-- [ ] [section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:01527f97618debf4d382:0 -->
-- [ ] [world-quest-title.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/world-quest-title.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:e7c348e141092879e821:0 -->
+- [ ] [story-source-icon.ts](../../projects/guides-app/src/app/features/games/guides/story/components/source-icon/story-source-icon.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1b44ed79975e84188216:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests · 0/1 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates/character-information · 0/1 · 0%</summary>
 
-- [ ] [world-quests.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/world-quests/world-quests.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1befaee1f2075614aa8d:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide · 0/8 · 0%</summary>
-
-- [ ] [navigation-group-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/navigation-group-dialog.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:61b69c646c561e3f7c75:0 -->
-- [ ] [story-editor-dialog.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-editor-dialog.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:488f9c15f31576ca4e48:0 -->
-- [ ] [story-navigation.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story-navigation.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fea5bd91397739ff3723:0 -->
-- [ ] [story.html](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:e6ac3e3434bc7aae3400:0 -->
-- [ ] [story.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:074df28ae76dfe79ec9d:0 -->
-- [ ] [story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:1ac020c00465b9872b39:0 -->
-- [ ] [story.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:555a8a0633b450816ddc:0 -->
-- [ ] [template-conversion.scss](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/template-conversion.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c2f217bc68836f78aa5a:0 -->
+- [ ] [character-information.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f81796d5aa1b04c6428e:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/state · 0/2 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates/divider · 0/3 · 0%</summary>
 
-- [ ] [story-position.store.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:26f50a534ff67a484263:0 -->
-- [ ] [story-position.store.ts](../../projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:464338da6976121bc2dd:0 -->
+- [ ] [divider.html](../../projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:de26d5ff5b04e2b16807:0 -->
+- [ ] [divider.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4546a5d7527f53b64f0b:0 -->
+- [ ] [divider.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/divider/divider.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:ced172049529d0c96eec:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/utils · 0/12 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates · 0/1 · 0%</summary>
 
-- [ ] [story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:5a3f2acbf5c8686d09fc:0 -->
-- [ ] [story-dashboard.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:b7dfb84eeee791fad235:0 -->
-- [ ] [story-dashboard.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-dashboard.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:a7ee6ecc09e06e98fd85:0 -->
-- [ ] [story-link-source.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-link-source.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:27c3c824bbbce0b73ff1:0 -->
-- [ ] [story-progress.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:5925bd9e7764be38ade5:0 -->
-- [ ] [story-progress.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-progress.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4c863cf7119b91ee224e:0 -->
-- [ ] [story-requirement-links.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4e4f1609abd86ed57876:0 -->
-- [ ] [story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f39c6a1088e2adafa1c9:0 -->
-- [ ] [story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:04b91d70af40bb1f726e:0 -->
-- [ ] [world-quest.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/world-quest.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f1c7d13c15cbaeb9c522:0 -->
-- [ ] [youtube-thumbnail.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c0fcd6f7f027760eef68:0 -->
-- [ ] [youtube-thumbnail.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/youtube-thumbnail.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:aee90db46df99b3a4500:0 -->
+- [ ] [event-template.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/event-template.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:f6421262a3c48e6eb363:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates/lore · 0/1 · 0%</summary>
+
+- [ ] [lore.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/lore/lore.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:17b1cb9630afbbe04ef6:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview · 0/19 · 0%</summary>
+
+- [ ] [character-profile.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:87602e3cb1fd6698c9fb:0 -->
+- [ ] [character-profile.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:00f3755b4780d1a05b48:0 -->
+- [ ] [endgame-activity.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:0add9cee395995672900:0 -->
+- [ ] [endgame-activity.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/endgame-activity.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:a00ccf810b3b5dbb697d:0 -->
+- [ ] [event-reading.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/event-reading.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c95ddfa1eca3a9edd5a7:0 -->
+- [ ] [group-editor-cards.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/group-editor-cards.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:3fe100fd3506d61f4967:0 -->
+- [ ] [patch-hero.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-hero.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:17e5b23583e31984df1a:0 -->
+- [ ] [patch-overview.html](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:e6cf0f11a767aa822778:0 -->
+- [ ] [patch-overview.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:16705c8f15747bd6ea99:0 -->
+- [ ] [patch-overview.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:53992473d798149099f7:0 -->
+- [ ] [patch-overview.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:eaf6b897cbb0e7962a14:0 -->
+- [ ] [primary-quest-hero.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest-hero.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:e1a2f341300d259506c2:0 -->
+- [ ] [primary-quest.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/primary-quest.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:329aa156f2af7fceeb4d:0 -->
+- [ ] [row-editor-fields.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-fields.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4bb962e3907ea1e89148:0 -->
+- [ ] [row-editor-list.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/row-editor-list.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:00404c93805fe8a906f7:0 -->
+- [ ] [section-editor-nav.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor-nav.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:65ce0a0adc6c43453a78:0 -->
+- [ ] [section-editor.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:8f3e754bcdeb612492d6:0 -->
+- [ ] [section-editor.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:764d29ef206cb0fd99a9:0 -->
+- [ ] [world-quest-title.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/world-quest-title.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d4d6bd71ff314cdcc2a5:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/templates/world-quests · 0/1 · 0%</summary>
+
+- [ ] [world-quests.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/world-quests/world-quests.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fa096514812712a616ed:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/pages/story-guide · 0/8 · 0%</summary>
+
+- [ ] [navigation-group-dialog.scss](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/navigation-group-dialog.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:b1c91ab872da6c76c1b3:0 -->
+- [ ] [story-editor-dialog.scss](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-editor-dialog.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:57773534f16687a0e72f:0 -->
+- [ ] [story-navigation.scss](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story-navigation.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c1f4cb35b7f693d24308:0 -->
+- [ ] [story.html](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4d509ae1c5a342b9f754:0 -->
+- [ ] [story.scss](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:974b2aec704203a7b04f:0 -->
+- [ ] [story.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:23cbcd92b4759e5f061f:0 -->
+- [ ] [story.ts](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:2bb67a38d1a4eb813671:0 -->
+- [ ] [template-conversion.scss](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/template-conversion.scss) · [AR-ST2-010](#task-ar-st2-010) <!-- review:d551741f892e66df438a:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/state · 0/2 · 0%</summary>
+
+- [ ] [story-position.store.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/state/story-position.store.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:4913b79a671f391b2dde:0 -->
+- [ ] [story-position.store.ts](../../projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:94adcd781afdaae0ad86:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/utils · 0/12 · 0%</summary>
+
+- [ ] [story-content-types.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:5c5f855b58e48b36acf7:0 -->
+- [ ] [story-dashboard.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:82fe71da23c1a25a67f3:0 -->
+- [ ] [story-dashboard.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-dashboard.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:9fab047c1a3c9d59696f:0 -->
+- [ ] [story-link-source.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-link-source.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:901ee0d3a107c2f494e2:0 -->
+- [ ] [story-progress.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-progress.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:2a03c25af7f5823b2a58:0 -->
+- [ ] [story-progress.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-progress.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:a9e13d50b34ff896115d:0 -->
+- [ ] [story-requirement-links.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:019b48a5cc76d3f2fce6:0 -->
+- [ ] [story-search.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:92b425b414619620a05c:0 -->
+- [ ] [story-search.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:c38673afbbb41e758f0f:0 -->
+- [ ] [world-quest.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/world-quest.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:dbac42c143a315013dc5:0 -->
+- [ ] [youtube-thumbnail.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.spec.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:fa23847eaf36198cd21f:0 -->
+- [ ] [youtube-thumbnail.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/youtube-thumbnail.ts) · [AR-ST2-010](#task-ar-st2-010) <!-- review:26c4085822fc7ddb582f:0 -->
 
 </details>
 
@@ -861,12 +1147,12 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/global/accounts/components/account-menu · 0/4 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/accounts/components/account-menu · 0/4 · 0%</summary>
 
-- [ ] [account-menu.html](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:85157f3f2bcaee8f904d:0 -->
-- [ ] [account-menu.scss](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0f95a8a9070d75546681:0 -->
-- [ ] [account-menu.spec.ts](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b728c871ad026aacb109:0 -->
-- [ ] [account-menu.ts](../../projects/guides-app/src/app/features/global/accounts/components/account-menu/account-menu.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3f24ca0ac58fac91fe9c:0 -->
+- [ ] [account-menu.html](../../projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:06bd5b09c0e485ccc492:0 -->
+- [ ] [account-menu.scss](../../projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6ee1bdf3ff0eddc2f48f:0 -->
+- [ ] [account-menu.spec.ts](../../projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9d360ea106e1a2d4755d:0 -->
+- [ ] [account-menu.ts](../../projects/guides-app/src/app/features/workspace/accounts/components/account-menu/account-menu.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d33db5a90e512068dd22:0 -->
 
 </details>
 
@@ -881,16 +1167,6 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [achievement-catalog.ts](../../projects/common/achievements/achievement-catalog.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ae0633c51496a6abc2a8:0 -->
 - [ ] [achievement-rewards.ts](../../projects/common/achievements/achievement-rewards.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:115a5317efe266758a60:0 -->
 - [ ] [achievements.ts](../../projects/common/achievements/achievements.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:53f4b13b22938a04db83:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/achievements/pages/achievements · 0/4 · 0%</summary>
-
-- [ ] [achievements.html](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b1df4d7981b20a02ed22:0 -->
-- [ ] [achievements.scss](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b36ad9bc2ebcd7b2ece7:0 -->
-- [ ] [achievements.spec.ts](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:840b8d9627fbf37928f6:0 -->
-- [ ] [achievements.ts](../../projects/guides-app/src/app/features/gacha/achievements/pages/achievements/achievements.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d3b0780d672a8696e771:0 -->
 
 </details>
 
@@ -928,90 +1204,6 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/characters/components/character-card · 0/3 · 0%</summary>
-
-- [ ] [character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1adb57f6d9bd3ca4e267:0 -->
-- [ ] [character-card.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c1448bb31cb4ef79362a:0 -->
-- [ ] [character-card.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:fda7e82f5f81ef162a33:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/components/character-details · 0/16 · 0%</summary>
-
-- [ ] [character-catalog-fields.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1056b6fb144b218e4fe7:0 -->
-- [ ] [character-catalog-fields.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6933fa4899421a7336a2:0 -->
-- [ ] [character-catalog-fields.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:210fd6a752cb62d10394:0 -->
-- [ ] [character-details-fields.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:db1be4bc227f859ef473:0 -->
-- [ ] [character-details-header-actions.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8813d9620295398c631a:0 -->
-- [ ] [character-details-header-facts.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:bfd79df750c2f09dbbec:0 -->
-- [ ] [character-details-header.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c78642455962ef3c99eb:0 -->
-- [ ] [character-details-shell.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9033492f8075fb3469eb:0 -->
-- [ ] [character-details.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7a3069b29278088c1016:0 -->
-- [ ] [character-details.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:23db993748df55142db5:0 -->
-- [ ] [character-details.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ec49adcf95b746f4d2f7:0 -->
-- [ ] [character-details.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:785d95c0e37b539e478e:0 -->
-- [ ] [character-resources.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d6e1073fbb6c6e843d26:0 -->
-- [ ] [character-resources.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:299a61c0213a5f032320:0 -->
-- [ ] [character-track-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8ce0a6833852b551a2ea:0 -->
-- [ ] [character-track-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3b19a0434cab242ea215:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor · 0/5 · 0%</summary>
-
-- [ ] [game-rules-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:dd31db00e59dc2e3334c:0 -->
-- [ ] [game-rules-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b4e767462aec4efa3e81:0 -->
-- [ ] [game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ffd34aeca62e532a7346:0 -->
-- [ ] [game-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6a50f0defe5ec57c5b3a:0 -->
-- [ ] [inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2d1831fc92f8c55de0f0:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/enums · 1/1 · 100%</summary>
-
-- [x] [characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:787415a8658c164e7ff8:1 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/pages/characters · 0/8 · 0%</summary>
-
-- [ ] [character-controls.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:360a88fab2ab346338e1:0 -->
-- [ ] [character-editor-images.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3c31a6a441046a00561e:0 -->
-- [ ] [character-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:fcdd48d40b48fb867f59:0 -->
-- [ ] [character-inventory.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2d90942c655af559bc39:0 -->
-- [ ] [characters.html](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7d2c814454fdc86b21d5:0 -->
-- [ ] [characters.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7a6fb76c20439ab0dc8d:0 -->
-- [ ] [characters.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:24cf1dc2a28179197e68:0 -->
-- [ ] [characters.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a931bb079704b9223381:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/state · 0/1 · 0%</summary>
-
-- [ ] [characters.store.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4682354439180a3a81d5:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/types · 1/1 · 100%</summary>
-
-- [x] [character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b22a33e5acb25a94c315:1 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/characters/utils · 0/1 · 0%</summary>
-
-- [ ] [character-inventory.ts](../../projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:cbcbf3289a5f15eaa557:0 -->
-
-</details>
-
-<details>
 <summary>projects/middleware/src/modules/characters · 0/9 · 0%</summary>
 
 - [ ] [character-details.test.ts](../../projects/middleware/src/modules/characters/character-details.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a3285e381b4dd5f35338:0 -->
@@ -1026,18 +1218,161 @@ Check each group after verifying retention, ownership and handling. A membership
 
 </details>
 
+<a id="feature-3d0e3aab617b73998804"></a>
+### AR-OTH · collection
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/components/character-card · 0/3 · 0%</summary>
+
+- [ ] [character-card.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0922b91e4047537a47aa:0 -->
+- [ ] [character-card.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c774d5c8d4e7798864fd:0 -->
+- [ ] [character-card.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b94b1a4bcd713821330e:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/components/character-details · 0/16 · 0%</summary>
+
+- [ ] [character-catalog-fields.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:cc811c11727d99369315:0 -->
+- [ ] [character-catalog-fields.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f9eda118db35210f186c:0 -->
+- [ ] [character-catalog-fields.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1b3636fea1bd642b98ec:0 -->
+- [ ] [character-details-fields.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:037ef4c3035f56e6fb37:0 -->
+- [ ] [character-details-header-actions.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d4c591b85e17c04eddd9:0 -->
+- [ ] [character-details-header-facts.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:317af34a2f4b55912136:0 -->
+- [ ] [character-details-header.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:668ceaec55bba1e7743b:0 -->
+- [ ] [character-details-shell.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a99b9a37d3f596cda15c:0 -->
+- [ ] [character-details.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6ca13ba040d881c4cd34:0 -->
+- [ ] [character-details.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:415cb4fe9568551fb986:0 -->
+- [ ] [character-details.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f41abafe27ea9ab21ea2:0 -->
+- [ ] [character-details.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6c82bcdd853f82004156:0 -->
+- [ ] [character-resources.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:eefbc0d7365740788a5d:0 -->
+- [ ] [character-resources.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:74be0a9b41e8f99deafa:0 -->
+- [ ] [character-track-editor.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:19f06649410e39112817:0 -->
+- [ ] [character-track-editor.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1405abae1b33e0544c56:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor · 0/5 · 0%</summary>
+
+- [ ] [game-rules-editor.html](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0651f5f745c37384a42c:0 -->
+- [ ] [game-rules-editor.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8c341d2103a7438a7328:0 -->
+- [ ] [game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:cb456464463a1664fbad:0 -->
+- [ ] [game-rules-editor.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6e0962a666615cf52820:0 -->
+- [ ] [inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4387ae476386a2998744:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/enums · 1/1 · 100%</summary>
+
+- [x] [characters.enum.ts](../../projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c8394d4efae9027303e7:1 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/pages/characters · 0/8 · 0%</summary>
+
+- [ ] [character-controls.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7ff3e72b9f5e084de6ec:0 -->
+- [ ] [character-editor-images.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:855f4d1be26265eee9b4:0 -->
+- [ ] [character-editor.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4053d89eec1d33dacc74:0 -->
+- [ ] [character-inventory.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:618187bd18ccd5161c00:0 -->
+- [ ] [characters.html](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c336a367bc0a51102036:0 -->
+- [ ] [characters.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8a013b0c7ec3561eb967:0 -->
+- [ ] [characters.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:91c54ec7a9b048bd5804:0 -->
+- [ ] [characters.ts](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4fbcf687162e8b3d3f0c:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/state · 0/1 · 0%</summary>
+
+- [ ] [characters.store.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3bd45f92cb22b8afdcf4:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/types · 1/1 · 100%</summary>
+
+- [x] [character-display.type.ts](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:def9b9fa71fcdd65829d:1 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/utils · 0/1 · 0%</summary>
+
+- [ ] [character-inventory.ts](../../projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:939b3c9e67180dd252b8:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/inventory/components · 0/4 · 0%</summary>
+
+- [ ] [inventory-rules-editor.html](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b8a7a72a65c886d710f7:0 -->
+- [ ] [inventory-rules-editor.scss](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:54807826e862e22cddef:0 -->
+- [ ] [inventory-rules-editor.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:19d8cb17f2f53f7869fb:0 -->
+- [ ] [inventory-rules-editor.ts](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9cb297789cd6fc4a5582:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/inventory/models · 0/3 · 0%</summary>
+
+- [ ] [inventory-counts.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0eb494badbf19fe780a4:0 -->
+- [ ] [inventory-counts.ts](../../projects/guides-app/src/app/features/games/collection/inventory/models/inventory-counts.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:10453220c92ad01935c4:0 -->
+- [ ] [inventory-model.ts](../../projects/guides-app/src/app/features/games/collection/inventory/models/inventory-model.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c9db58b87a3ddf95add5:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/inventory/pages/inventory · 0/7 · 0%</summary>
+
+- [ ] [inventory-cards.scss](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-cards.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ae0d82b462c21a1da551:0 -->
+- [ ] [inventory-header.scss](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-header.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1c672a7b60375a1af14d:0 -->
+- [ ] [inventory-materials.scss](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory-materials.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:26cbecc52a1db366f311:0 -->
+- [ ] [inventory.html](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c4c8e8cd0120ec3158c8:0 -->
+- [ ] [inventory.scss](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1d4ddf92f776011d9d5b:0 -->
+- [ ] [inventory.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6253bb122f67671fbb63:0 -->
+- [ ] [inventory.ts](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:75406a5020498a7b1a53:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/inventory/state · 0/1 · 0%</summary>
+
+- [ ] [inventory.store.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/state/inventory.store.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f38dde14f5f58a4c2646:0 -->
+
+</details>
+
+<a id="feature-d838a0e59f017ebd599b"></a>
+### AR-OTH · completion
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/games/completion/achievements/pages/achievements · 0/4 · 0%</summary>
+
+- [ ] [achievements.html](../../projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:96fa8482e63aeca86de6:0 -->
+- [ ] [achievements.scss](../../projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:135293a2f999697cf5e1:0 -->
+- [ ] [achievements.spec.ts](../../projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f01988f054dc4331a17d:0 -->
+- [ ] [achievements.ts](../../projects/guides-app/src/app/features/games/completion/achievements/pages/achievements/achievements.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a3d52e6dcfa57f5bd199:0 -->
+
+</details>
+
 <a id="feature-d8f162c5435938f4f51a"></a>
 ### AR-OTH · content-review
 
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/global/content-review · 0/4 · 0%</summary>
+<summary>projects/guides-app/src/app/features/administration/content-review · 0/4 · 0%</summary>
 
-- [ ] [content-review.html](../../projects/guides-app/src/app/features/global/content-review/content-review.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:653120eaeb3fd0976378:0 -->
-- [ ] [content-review.scss](../../projects/guides-app/src/app/features/global/content-review/content-review.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e9399fec53faf522598a:0 -->
-- [ ] [content-review.spec.ts](../../projects/guides-app/src/app/features/global/content-review/content-review.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9221d8453d73f0e111d0:0 -->
-- [ ] [content-review.ts](../../projects/guides-app/src/app/features/global/content-review/content-review.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1b55d03aa4ef53252ea4:0 -->
+- [ ] [content-review.html](../../projects/guides-app/src/app/features/administration/content-review/content-review.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:bbad4ac73566ef903631:0 -->
+- [ ] [content-review.scss](../../projects/guides-app/src/app/features/administration/content-review/content-review.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ff4177990b0eabf4edae:0 -->
+- [ ] [content-review.spec.ts](../../projects/guides-app/src/app/features/administration/content-review/content-review.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:54823ea10a89f3c2d031:0 -->
+- [ ] [content-review.ts](../../projects/guides-app/src/app/features/administration/content-review/content-review.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:aebb2ffb994390b236a0:0 -->
 
 </details>
 
@@ -1069,40 +1404,36 @@ Check each group after verifying retention, ownership and handling. A membership
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/global/dashboard/components · 0/14 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/dashboard/components · 0/10 · 0%</summary>
 
-- [ ] [dashboard-artwork.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:161c605a8bdef517805a:0 -->
-- [ ] [dashboard-artwork.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-artwork.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:00521f7ef973ff8aa625:0 -->
-- [ ] [dashboard-loading.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-loading.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:10daae8d9008f4e3da02:0 -->
-- [ ] [dashboard-progress.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-progress.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6ae372dc5c92e838e8c9:0 -->
-- [ ] [dashboard-section.css](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.css) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f2534e10271f614bebcb:0 -->
-- [ ] [dashboard-section.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:318d7f8f6fbb4acacf0f:0 -->
-- [ ] [dashboard-section.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-section.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a146d71bdef963345ed0:0 -->
-- [ ] [dashboard-task-group.html](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:acb7f4f88f3229ad52d1:0 -->
-- [ ] [dashboard-task-group.scss](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3922e1e9847c9fa5de1e:0 -->
-- [ ] [dashboard-task-group.ts](../../projects/guides-app/src/app/features/global/dashboard/components/dashboard-task-group.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9b1ef31a887256f75c2b:0 -->
-- [ ] [game-dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d0f9bd6cc5c180163ab8:0 -->
-- [ ] [game-dashboard.scss](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b4cf25512dfeacafed50:0 -->
-- [ ] [game-dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7ce78ff5d5c69a16da4f:0 -->
-- [ ] [game-dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:954be12abe778727f9d9:0 -->
+- [ ] [dashboard-artwork.spec.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:fff3685cafc1faa1e245:0 -->
+- [ ] [dashboard-artwork.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-artwork.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:be753a3bd44602178b26:0 -->
+- [ ] [dashboard-loading.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-loading.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a719c7a4b532b540f353:0 -->
+- [ ] [dashboard-progress.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-progress.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:38e7fd1a7b529cc9c942:0 -->
+- [ ] [dashboard-section.css](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.css) · [AR-OTH-010](#task-ar-oth-010) <!-- review:dde7dbb33c83b1a9b170:0 -->
+- [ ] [dashboard-section.html](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:cb7abfebe245c3569882:0 -->
+- [ ] [dashboard-section.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-section.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c55903aa3e16d7479f66:0 -->
+- [ ] [dashboard-task-group.html](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:8a4b72bfc462f0a81d92:0 -->
+- [ ] [dashboard-task-group.scss](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a47e2ea92cab67ab8b65:0 -->
+- [ ] [dashboard-task-group.ts](../../projects/guides-app/src/app/features/workspace/dashboard/components/dashboard-task-group.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:aaae19b46c64cf86a999:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/global/dashboard/pages/dashboard · 0/4 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard · 0/4 · 0%</summary>
 
-- [ ] [dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:eb9ac9f62067ccfbaa80:0 -->
-- [ ] [dashboard.scss](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9153c70f6d26a71faf3b:0 -->
-- [ ] [dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:512136fdf706ddc3f6ad:0 -->
-- [ ] [dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9c370919621f95c9ad66:0 -->
+- [ ] [dashboard.html](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:30e6a30d59bb9b89c8af:0 -->
+- [ ] [dashboard.scss](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:05509e1f50c6d7d9b5e8:0 -->
+- [ ] [dashboard.spec.ts](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:43e8da636c54c8928d4b:0 -->
+- [ ] [dashboard.ts](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:71f5a77e27ef0006f216:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/global/dashboard/state · 0/2 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/dashboard/state · 0/2 · 0%</summary>
 
-- [ ] [dashboard-data.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:eb005f7c84912c2a689e:0 -->
-- [ ] [dashboard-data.ts](../../projects/guides-app/src/app/features/global/dashboard/state/dashboard-data.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:61cc174b7f75d004ea96:0 -->
+- [ ] [dashboard-data.spec.ts](../../projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b2b5c04b5759431e4066:0 -->
+- [ ] [dashboard-data.ts](../../projects/guides-app/src/app/features/workspace/dashboard/state/dashboard-data.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0a3f7527f8e675ba936f:0 -->
 
 </details>
 
@@ -1150,13 +1481,13 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/global/errors · 0/5 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/errors · 0/5 · 0%</summary>
 
-- [ ] [error-page.html](../../projects/guides-app/src/app/features/global/errors/error-page.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ebcc464dc66335988582:0 -->
-- [ ] [error-page.ts](../../projects/guides-app/src/app/features/global/errors/error-page.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e49c3ac7baee85670fab:0 -->
-- [ ] [error-pages.scss](../../projects/guides-app/src/app/features/global/errors/error-pages.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:12d510358d6648b8b867:0 -->
-- [ ] [not-found-page.html](../../projects/guides-app/src/app/features/global/errors/not-found-page.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ddc31c4d8ab3af7b2162:0 -->
-- [ ] [not-found-page.ts](../../projects/guides-app/src/app/features/global/errors/not-found-page.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3d8fae2d0b5abb6b212a:0 -->
+- [ ] [error-page.html](../../projects/guides-app/src/app/features/workspace/errors/error-page.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:bba7d0494602ab6cf7cc:0 -->
+- [ ] [error-page.ts](../../projects/guides-app/src/app/features/workspace/errors/error-page.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:298023bce4923c22234a:0 -->
+- [ ] [error-pages.scss](../../projects/guides-app/src/app/features/workspace/errors/error-pages.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3a540d37e321d29934d8:0 -->
+- [ ] [not-found-page.html](../../projects/guides-app/src/app/features/workspace/errors/not-found-page.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5c221c2f8e1a117338c6:0 -->
+- [ ] [not-found-page.ts](../../projects/guides-app/src/app/features/workspace/errors/not-found-page.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ab5b09df51cf3acf2799:0 -->
 
 </details>
 
@@ -1170,32 +1501,6 @@ Check each group after verifying retention, ownership and handling. A membership
 
 - [ ] [farming-config.ts](../../projects/common/farming/farming-config.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:06e02c41c1c9affc268c:0 -->
 - [ ] [farming.ts](../../projects/common/farming/farming.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d4a354dde4434aff3cef:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor · 0/3 · 0%</summary>
-
-- [ ] [farming-data-editor.html](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:01a298e2e098eb8364f0:0 -->
-- [ ] [farming-data-editor.scss](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7e4ca668f857c9b77bde:0 -->
-- [ ] [farming-data-editor.ts](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b227068917179e1d9816:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/farming/pages/farming · 0/4 · 0%</summary>
-
-- [ ] [farming.html](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:824fd7b8e1f6e3a195f6:0 -->
-- [ ] [farming.scss](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c400e6fb4b6e260517db:0 -->
-- [ ] [farming.spec.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:80393b6e7fabee4823bb:0 -->
-- [ ] [farming.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:38fb4922680d4e08e90e:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/farming/state · 0/1 · 0%</summary>
-
-- [ ] [farming-preferences.ts](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5ff922e9760f701ccd52:0 -->
 
 </details>
 
@@ -1315,6 +1620,13 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [features.ts](../../projects/guides-app/src/app/routes/features.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ae3d1212a7f9c25dfd2f:0 -->
 - [ ] [global.ts](../../projects/guides-app/src/app/routes/global.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4cfaeaa00004bc3b6c3e:0 -->
 - [ ] [index.ts](../../projects/guides-app/src/app/routes/index.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:54455d2b7bd69a15bc7f:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/shared · 0/1 · 0%</summary>
+
+- [ ] [_checklist-layout.scss](../../projects/guides-app/src/app/shared/_checklist-layout.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0fcc2e4d230cbe4bf27b:0 -->
 
 </details>
 
@@ -1448,45 +1760,6 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [inventory-config.ts](../../projects/common/inventory/inventory-config.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:04fe3e06fa903cff4ded:0 -->
 - [ ] [inventory-crafting.ts](../../projects/common/inventory/inventory-crafting.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d59f12efcdd74815f623:0 -->
 - [ ] [inventory-requirements.ts](../../projects/common/inventory/inventory-requirements.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e2a10c9ac138e265787b:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/inventory/components · 0/4 · 0%</summary>
-
-- [ ] [inventory-rules-editor.html](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:18d526d0a4eda9fe008f:0 -->
-- [ ] [inventory-rules-editor.scss](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:a1a795fbe924114f2c47:0 -->
-- [ ] [inventory-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9113333aef225607f78f:0 -->
-- [ ] [inventory-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:924fbb7174407431a1de:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/inventory/models · 0/3 · 0%</summary>
-
-- [ ] [inventory-counts.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0beb8586f72845c68f5a:0 -->
-- [ ] [inventory-counts.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-counts.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:0697c01afc8afa5aaa63:0 -->
-- [ ] [inventory-model.ts](../../projects/guides-app/src/app/features/gacha/inventory/models/inventory-model.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d905e4904a7686999ec8:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/inventory/pages/inventory · 0/7 · 0%</summary>
-
-- [ ] [inventory-cards.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-cards.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:01d1f6ffc2fa939baec5:0 -->
-- [ ] [inventory-header.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-header.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:78d15e6f6c1480a2db57:0 -->
-- [ ] [inventory-materials.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory-materials.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b16db38a2375e9f71976:0 -->
-- [ ] [inventory.html](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:549c76d69f817faeffa2:0 -->
-- [ ] [inventory.scss](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c3f5f359bd85e131e743:0 -->
-- [ ] [inventory.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4a258f1953d6ca9cee8d:0 -->
-- [ ] [inventory.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:19ab5703d6377273c9bc:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/inventory/state · 0/1 · 0%</summary>
-
-- [ ] [inventory.store.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/state/inventory.store.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:169ad91cffb318f19490:0 -->
 
 </details>
 
@@ -1627,6 +1900,21 @@ Check each group after verifying retention, ownership and handling. A membership
 
 </details>
 
+<a id="feature-dc3805947f9133908294"></a>
+### AR-OTH · overview
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/games/overview · 0/4 · 0%</summary>
+
+- [ ] [game-dashboard.html](../../projects/guides-app/src/app/features/games/overview/game-dashboard.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b99ad5c100d52bbbe71d:0 -->
+- [ ] [game-dashboard.scss](../../projects/guides-app/src/app/features/games/overview/game-dashboard.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:33281de5d101e5a2d85e:0 -->
+- [ ] [game-dashboard.spec.ts](../../projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:24c3ec26643f6f1da5a8:0 -->
+- [ ] [game-dashboard.ts](../../projects/guides-app/src/app/features/games/overview/game-dashboard.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1535e37e2300177aadf6:0 -->
+
+</details>
+
 <a id="feature-5f68f52f1cc273c40a87"></a>
 ### AR-OTH · player
 
@@ -1647,7 +1935,7 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/middleware/src/modules/progress · 0/6 · 0%</summary>
+<summary>projects/middleware/src/modules/progress · 0/8 · 0%</summary>
 
 - [ ] [character-progress-document.ts](../../projects/middleware/src/modules/progress/character-progress-document.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3cc1abeae05a8f72c79b:0 -->
 - [ ] [progress.controller.ts](../../projects/middleware/src/modules/progress/progress.controller.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:01c23bce4ce6e935f9aa:0 -->
@@ -1655,6 +1943,8 @@ Check each group after verifying retention, ownership and handling. A membership
 - [ ] [progress.routes.ts](../../projects/middleware/src/modules/progress/progress.routes.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9d60313c62ee1188406a:0 -->
 - [ ] [progress.service.test.ts](../../projects/middleware/src/modules/progress/progress.service.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b49c8cd0a1a8ee789610:0 -->
 - [ ] [progress.service.ts](../../projects/middleware/src/modules/progress/progress.service.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5123eee413efe0814b20:0 -->
+- [ ] [redemption.test.ts](../../projects/middleware/src/modules/progress/redemption.test.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:934907420d0a16ddec55:0 -->
+- [ ] [redemption.ts](../../projects/middleware/src/modules/progress/redemption.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2fc5983a1a9344f89975:0 -->
 
 </details>
 
@@ -1664,11 +1954,61 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/progression/pages/progression · 0/3 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor · 0/3 · 0%</summary>
 
-- [ ] [progression.html](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:88c1dfcade549ae674f7:0 -->
-- [ ] [progression.spec.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4829d05c53a1c08c1b84:0 -->
-- [ ] [progression.ts](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2cc7641eb061c059f0bc:0 -->
+- [ ] [farming-data-editor.html](../../projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:28aaacabfdb1584bded8:0 -->
+- [ ] [farming-data-editor.scss](../../projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ce0130e092d349f2856c:0 -->
+- [ ] [farming-data-editor.ts](../../projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3903735fd99082c30a51:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/progression/farming/pages/farming · 0/4 · 0%</summary>
+
+- [ ] [farming.html](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:76455688fe6bdbff10be:0 -->
+- [ ] [farming.scss](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:ebfebd57d433804c0f4d:0 -->
+- [ ] [farming.spec.ts](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:96a8c8b6873a2d3be514:0 -->
+- [ ] [farming.ts](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:4ff225a61bc929029a18:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/progression/farming/state · 0/1 · 0%</summary>
+
+- [ ] [farming-preferences.ts](../../projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:26c6361bdde8d371b205:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/progression/planner/pages/progression · 0/3 · 0%</summary>
+
+- [ ] [progression.html](../../projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1ce68ca61b23a431a8fe:0 -->
+- [ ] [progression.spec.ts](../../projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:956d57581a8a57fa3b13:0 -->
+- [ ] [progression.ts](../../projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:823edc88011a24bb3230:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/progression/teams/pages/teams · 0/4 · 0%</summary>
+
+- [ ] [teams.html](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2b5712b50646b025b417:0 -->
+- [ ] [teams.scss](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:6f4c9223d274a7b86351:0 -->
+- [ ] [teams.spec.ts](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:006375335eca88fbcccd:0 -->
+- [ ] [teams.ts](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e1a04e77ea949605dcc1:0 -->
+
+</details>
+
+<a id="feature-2ad21f7a0561de472f44"></a>
+### AR-OTH · search
+
+[File index](#file-reviews) · [Back to contents](#contents)
+
+<details>
+<summary>projects/guides-app/src/app/features/workspace/search · 0/3 · 0%</summary>
+
+- [ ] [workspace-search.html](../../projects/guides-app/src/app/features/workspace/search/workspace-search.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:dc4be3b4052e8ece34f4:0 -->
+- [ ] [workspace-search.spec.ts](../../projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:afe91ee4cacc1e80f119:0 -->
+- [ ] [workspace-search.ts](../../projects/guides-app/src/app/features/workspace/search/workspace-search.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1b273674bb3a4fae3153:0 -->
 
 </details>
 
@@ -1678,11 +2018,11 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/global/settings/pages/settings · 0/3 · 0%</summary>
+<summary>projects/guides-app/src/app/features/workspace/settings/pages/settings · 0/3 · 0%</summary>
 
-- [ ] [settings.html](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:9b70cf19bfa2dd58289d:0 -->
-- [ ] [settings.spec.ts](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:dd24564dc5f0a4875d64:0 -->
-- [ ] [settings.ts](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:da50b8d772d6c81bbaa4:0 -->
+- [ ] [settings.html](../../projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:7b875251757b9d4c1607:0 -->
+- [ ] [settings.spec.ts](../../projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:e4e1211845212d09dcf1:0 -->
+- [ ] [settings.ts](../../projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:27ceb7303e88e1482428:0 -->
 
 </details>
 
@@ -1692,18 +2032,18 @@ Check each group after verifying retention, ownership and handling. A membership
 [File index](#file-reviews) · [Back to contents](#contents)
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/shared/components/material-tile · 0/3 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/shared/components/material-tile · 0/3 · 0%</summary>
 
-- [ ] [farming-material.html](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:b8b25ebecfcde2385aeb:0 -->
-- [ ] [farming-material.scss](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:05d6f466d619009b6731:0 -->
-- [ ] [farming-material.ts](../../projects/guides-app/src/app/features/gacha/shared/components/material-tile/farming-material.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:87319bf8890465ae53b1:0 -->
+- [ ] [farming-material.html](../../projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:1a1c351ceec0d9ae582b:0 -->
+- [ ] [farming-material.scss](../../projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:d953958e49c83518775c:0 -->
+- [ ] [farming-material.ts](../../projects/guides-app/src/app/features/games/shared/components/material-tile/farming-material.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:74b11d75e83522abefa1:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/shared/components/patch-badge · 0/1 · 0%</summary>
+<summary>projects/guides-app/src/app/features/games/shared/components/patch-badge · 0/1 · 0%</summary>
 
-- [ ] [patch-badge.ts](../../projects/guides-app/src/app/features/gacha/shared/components/patch-badge/patch-badge.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:3a0a011ec8507fcf804a:0 -->
+- [ ] [patch-badge.ts](../../projects/guides-app/src/app/features/games/shared/components/patch-badge/patch-badge.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:5cdd5c820590bb75b5e7:0 -->
 
 </details>
 
@@ -1711,16 +2051,6 @@ Check each group after verifying retention, ownership and handling. A membership
 ### AR-OTH · teams
 
 [File index](#file-reviews) · [Back to contents](#contents)
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/teams/pages/teams · 0/4 · 0%</summary>
-
-- [ ] [teams.html](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html) · [AR-OTH-010](#task-ar-oth-010) <!-- review:2ad767acf6c1bfc60b60:0 -->
-- [ ] [teams.scss](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss) · [AR-OTH-010](#task-ar-oth-010) <!-- review:bc624fb5119bf4144722:0 -->
-- [ ] [teams.spec.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:f70e4e0e75bdf3f4403c:0 -->
-- [ ] [teams.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts) · [AR-OTH-010](#task-ar-oth-010) <!-- review:c74cc87c49470e024e99:0 -->
-
-</details>
 
 <details>
 <summary>projects/middleware/src/modules/teams · 0/2 · 0%</summary>
@@ -2049,9 +2379,9 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 
 | File | Review | Declarations reviewed | Outstanding declarations |
 | --- | --- | ---: | --- |
-| [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-characters-enums-characters-enum-ts) | Reviewed | 2 / 2 | — |
-| [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-characters-types-character-display-type-ts) | Reviewed | 2 / 2 | — |
-| [projects/lib/enums/games.enum.ts](data-types-tracker.md#types-projects-lib-enums-games-enum-ts) | Reviewed | 2 / 2 | — |
+| [projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-collection-characters-enums-characters-enum-ts) | Reviewed | 2 / 2 | — |
+| [projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-collection-characters-types-character-display-type-ts) | Reviewed | 2 / 2 | — |
+| [projects/lib/enums/games.enum.ts](data-types-tracker.md#types-projects-lib-enums-games-enum-ts) | Reviewed | 2 / 3 | GameFeatureGroup |
 | [projects/lib/types/achievements.type.ts](data-types-tracker.md#types-projects-lib-types-achievements-type-ts) | Reviewed | 3 / 3 | — |
 | [projects/lib/types/character-progress.type.ts](data-types-tracker.md#types-projects-lib-types-character-progress-type-ts) | Reviewed | 3 / 3 | — |
 | [projects/lib/types/character-rules.type.ts](data-types-tracker.md#types-projects-lib-types-character-rules-type-ts) | Reviewed | 4 / 5 | ExperienceTable |
@@ -2075,10 +2405,11 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 | [projects/data-parser/src/sync/collectible-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-collectible-review-ts) | Open | 0 / 2 | CollectibleSource, Dependencies |
 | [projects/data-parser/src/sync/endfield-items.ts](data-types-tracker.md#types-projects-data-parser-src-sync-endfield-items-ts) | Open | 0 / 2 | Directory, Item |
 | [projects/data-parser/src/sync/extract.ts](data-types-tracker.md#types-projects-data-parser-src-sync-extract-ts) | Open | 0 / 1 | EventExtraction |
-| [projects/data-parser/src/sync/game-sync.ts](data-types-tracker.md#types-projects-data-parser-src-sync-game-sync-ts) | Open | 0 / 1 | Dependencies |
+| [projects/data-parser/src/sync/game-sync.ts](data-types-tracker.md#types-projects-data-parser-src-sync-game-sync-ts) | Open | 0 / 2 | CategoryReader, Dependencies |
 | [projects/data-parser/src/sync/gear-review.ts](data-types-tracker.md#types-projects-data-parser-src-sync-gear-review-ts) | Open | 0 / 1 | Dependencies |
 | [projects/data-parser/src/sync/genshin-event-types.ts](data-types-tracker.md#types-projects-data-parser-src-sync-genshin-event-types-ts) | Open | 0 / 1 | Index |
 | [projects/data-parser/src/sync/index-sources.ts](data-types-tracker.md#types-projects-data-parser-src-sync-index-sources-ts) | Open | 0 / 4 | Source, Registry, Result, Report |
+| [projects/data-parser/src/sync/retry-queue.ts](data-types-tracker.md#types-projects-data-parser-src-sync-retry-queue-ts) | Open | 0 / 1 | Pending |
 | [projects/data-parser/src/sync/runner.ts](data-types-tracker.md#types-projects-data-parser-src-sync-runner-ts) | Open | 0 / 1 | Options |
 | [projects/data-parser/src/sync/source-adapters.ts](data-types-tracker.md#types-projects-data-parser-src-sync-source-adapters-ts) | Open | 0 / 1 | SourceDependencies |
 | [projects/data-parser/src/sync/source-archive.ts](data-types-tracker.md#types-projects-data-parser-src-sync-source-archive-ts) | Open | 0 / 2 | Sources, Snapshot |
@@ -2091,19 +2422,21 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 | [projects/data-parser/src/test/mocks/chalk.ts](data-types-tracker.md#types-projects-data-parser-src-test-mocks-chalk-ts) | Open | 0 / 1 | ChalkFn |
 | [projects/guides-app/src/app/core/auth/auth.store.ts](data-types-tracker.md#types-projects-guides-app-src-app-core-auth-auth-store-ts) | Open | 0 / 1 | Account |
 | [projects/guides-app/src/app/core/state/services/guest-progress-storage.ts](data-types-tracker.md#types-projects-guides-app-src-app-core-state-services-guest-progress-storage-ts) | Open | 0 / 1 | State |
-| [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-characters-components-character-details-character-details-ts) | Open | 0 / 1 | EquipmentCopy |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-balance-ts) | Open | 0 / 3 | Job, BalancedEvents, BalanceOptions |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-calendar-ts) | Open | 0 / 1 | EventDateRange |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-list.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-list-ts) | Open | 0 / 1 | EventGroupId |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-schedule-preferences-ts) | Open | 0 / 1 | EventSchedulePreferences |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-tasks-ts) | Open | 0 / 1 | DashboardObjective |
-| [projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-events-utils-event-view-preferences-ts) | Open | 0 / 1 | EventViewPreferences |
-| [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-farming-state-farming-preferences-ts) | Open | 0 / 1 | FarmingPreferences |
-| [projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-story-guide-components-context-editor-chain-requirements-ts) | Open | 0 / 1 | Requirement |
-| [projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-story-guide-state-story-position-store-ts) | Open | 0 / 1 | StoryPosition |
-| [projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-requirement-links-ts) | Open | 0 / 1 | RequirementLink |
-| [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-gacha-story-guide-utils-story-search-ts) | Open | 0 / 1 | StorySearchResult |
-| [projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts](data-types-tracker.md#types-projects-guides-app-src-app-layouts-main-layout-components-game-manager-game-manager-ts) | Open | 0 / 2 | GameManagementRequest, EditorTab |
+| [projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-administration-game-configuration-game-manager-ts) | Open | 0 / 2 | GameManagementRequest, EditorTab |
+| [projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-pages-events-redemption-codes-ts) | Open | 0 / 1 | Row |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-balance-ts) | Open | 0 / 3 | Job, BalancedEvents, BalanceOptions |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-calendar-ts) | Open | 0 / 1 | EventDateRange |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-list-ts) | Open | 0 / 1 | EventGroupId |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-move-ts) | Open | 0 / 1 | EventMove |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-schedule-preferences-ts) | Open | 0 / 1 | EventSchedulePreferences |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-tasks-ts) | Open | 0 / 1 | DashboardObjective |
+| [projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-activities-events-utils-event-view-preferences-ts) | Open | 0 / 1 | EventViewPreferences |
+| [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-collection-characters-components-character-details-character-details-ts) | Open | 0 / 1 | EquipmentCopy |
+| [projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-guides-story-components-context-editor-chain-requirements-ts) | Open | 0 / 1 | Requirement |
+| [projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-guides-story-state-story-position-store-ts) | Open | 0 / 1 | StoryPosition |
+| [projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-guides-story-utils-story-requirement-links-ts) | Open | 0 / 1 | RequirementLink |
+| [projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-guides-story-utils-story-search-ts) | Open | 0 / 1 | StorySearchResult |
+| [projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts](data-types-tracker.md#types-projects-guides-app-src-app-features-games-progression-farming-state-farming-preferences-ts) | Open | 0 / 1 | FarmingPreferences |
 | [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](data-types-tracker.md#types-projects-guides-app-src-app-layouts-main-layout-components-sidebar-workspace-sidebar-ts) | Open | 0 / 1 | SidebarLink |
 | [projects/guides-app/src/app/models/types/theme.type.ts](data-types-tracker.md#types-projects-guides-app-src-app-models-types-theme-type-ts) | Open | 0 / 2 | GlobalTheme, GameTheme |
 | [projects/guides-app/src/app/shared/components/image-selector/image-library.ts](data-types-tracker.md#types-projects-guides-app-src-app-shared-components-image-selector-image-library-ts) | Open | 0 / 1 | ImageSort |
@@ -2133,6 +2466,7 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 | [projects/lib/types/inventory.type.ts](data-types-tracker.md#types-projects-lib-types-inventory-type-ts) | Open | 0 / 7 | Inventory, InventoryCategory, Material, MaterialExperience, MaterialFamily, MaterialSource, MaterialRecipe |
 | [projects/lib/types/player-progress.type.ts](data-types-tracker.md#types-projects-lib-types-player-progress-type-ts) | Open | 0 / 2 | GameProgressDates, ProgressSnapshot |
 | [projects/lib/types/progression-control.type.ts](data-types-tracker.md#types-projects-lib-types-progression-control-type-ts) | Open | 0 / 2 | ControlValues, ProgressionTrackDefinition |
+| [projects/lib/types/redemption-code.type.ts](data-types-tracker.md#types-projects-lib-types-redemption-code-type-ts) | Open | 0 / 1 | RedemptionCode |
 | [projects/lib/types/story-checklist.type.ts](data-types-tracker.md#types-projects-lib-types-story-checklist-type-ts) | Open | 0 / 2 | StoryChecklist, StoryChecklistEntry |
 | [projects/lib/types/story-content.type.ts](data-types-tracker.md#types-projects-lib-types-story-content-type-ts) | Open | 0 / 1 | StoryContentType |
 | [projects/lib/types/story-context.type.ts](data-types-tracker.md#types-projects-lib-types-story-context-type-ts) | Open | 0 / 1 | StoryContext |
@@ -2164,18 +2498,18 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 ### Declaration checks
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts</summary>
+<summary>projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts</summary>
 
-- [x] CharacterOwnershipStatus <!-- review:140d568f792536dd135f:1 -->
-- [x] CharacterGoalStatus <!-- review:ebaa7b6b27b4c9412b4b:1 -->
+- [x] CharacterOwnershipStatus <!-- review:4d94a8267db485b05335:1 -->
+- [x] CharacterGoalStatus <!-- review:f6dfdec4461097469adb:1 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts</summary>
+<summary>projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts</summary>
 
-- [x] CharacterCardViewModel <!-- review:7af1b58a79c532e96332:1 -->
-- [x] CharacterLevelViewModel <!-- review:bb03ae111ddd5e6d1c63:1 -->
+- [x] CharacterCardViewModel <!-- review:4509d17746c63e5e5e2b:1 -->
+- [x] CharacterLevelViewModel <!-- review:a9606e2e7c5458accc65:1 -->
 
 </details>
 
@@ -2184,6 +2518,7 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 
 - [x] GameFeature <!-- review:031e62d983b03b47b98d:1 -->
 - [x] GameVisibility <!-- review:7cba7e6c4fe5dfb9f4da:1 -->
+- [ ] GameFeatureGroup <!-- review:26735296eb70bc71455d:0 -->
 
 </details>
 
@@ -2389,6 +2724,7 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 <details>
 <summary>projects/data-parser/src/sync/game-sync.ts</summary>
 
+- [ ] CategoryReader <!-- review:2fba18f7fb5c9718c64f:0 -->
 - [ ] Dependencies <!-- review:47f95f497935cfaac9f7:0 -->
 
 </details>
@@ -2414,6 +2750,13 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 - [ ] Registry <!-- review:016490976091fbe18a06:0 -->
 - [ ] Result <!-- review:9530e5c28866c05893c3:0 -->
 - [ ] Report <!-- review:65e56892e058b924d30d:0 -->
+
+</details>
+
+<details>
+<summary>projects/data-parser/src/sync/retry-queue.ts</summary>
+
+- [ ] Pending <!-- review:1f8b76689907043c6bcd:0 -->
 
 </details>
 
@@ -2513,96 +2856,110 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts</summary>
+<summary>projects/guides-app/src/app/features/administration/game-configuration/game-manager.ts</summary>
 
-- [ ] EquipmentCopy <!-- review:cf3a87548fd61e3cef6b:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-balance.ts</summary>
-
-- [ ] Job <!-- review:7c7d1f7326a3604c747c:0 -->
-- [ ] BalancedEvents <!-- review:1d7a239a68606fadc922:0 -->
-- [ ] BalanceOptions <!-- review:2cc425e4f251411fcecd:0 -->
+- [ ] GameManagementRequest <!-- review:286cfdfa7e165bbc6723:0 -->
+- [ ] EditorTab <!-- review:b59ff609904b7058695e:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-calendar.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/pages/events/redemption-codes.ts</summary>
 
-- [ ] EventDateRange <!-- review:e0280d7b384d666b1792:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-list.ts</summary>
-
-- [ ] EventGroupId <!-- review:5f7bd4110da487fab02e:0 -->
+- [ ] Row <!-- review:086bf5c8f646be74bf35:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-schedule-preferences.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-balance.ts</summary>
 
-- [ ] EventSchedulePreferences <!-- review:b030cf8f1a19e2bf5bc2:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-tasks.ts</summary>
-
-- [ ] DashboardObjective <!-- review:e86b331474b1287db12b:0 -->
+- [ ] Job <!-- review:94ef289344479bcd8001:0 -->
+- [ ] BalancedEvents <!-- review:0cacddbefa5b7808b9e6:0 -->
+- [ ] BalanceOptions <!-- review:5f947a0231061dc5c731:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/events/utils/event-view-preferences.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-calendar.ts</summary>
 
-- [ ] EventViewPreferences <!-- review:9e22e572b298e58511de:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts</summary>
-
-- [ ] FarmingPreferences <!-- review:e58bbd46f063e4a88525:0 -->
+- [ ] EventDateRange <!-- review:1b943bac4b44c619aa01:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/components/context-editor/chain-requirements.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-list.ts</summary>
 
-- [ ] Requirement <!-- review:665a098a91932ae288e8:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/state/story-position.store.ts</summary>
-
-- [ ] StoryPosition <!-- review:e2cb94f1b13049945ee5:0 -->
+- [ ] EventGroupId <!-- review:24a6fdcae7859940c6ed:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/utils/story-requirement-links.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-move.ts</summary>
 
-- [ ] RequirementLink <!-- review:3ec21d2b8a67f2ec4d4b:0 -->
-
-</details>
-
-<details>
-<summary>projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts</summary>
-
-- [ ] StorySearchResult <!-- review:b59a6f14ef1f09afdd1b:0 -->
+- [ ] EventMove <!-- review:c4b88661aa82b3f9f09c:0 -->
 
 </details>
 
 <details>
-<summary>projects/guides-app/src/app/layouts/main-layout/components/game-manager/game-manager.ts</summary>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-schedule-preferences.ts</summary>
 
-- [ ] GameManagementRequest <!-- review:7a67827866d21b23fe08:0 -->
-- [ ] EditorTab <!-- review:a127397f45714fb2589c:0 -->
+- [ ] EventSchedulePreferences <!-- review:7a0bb7d4fa97b5a08a95:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts</summary>
+
+- [ ] DashboardObjective <!-- review:e0588d176f177fe81829:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/activities/events/utils/event-view-preferences.ts</summary>
+
+- [ ] EventViewPreferences <!-- review:0f41d76560f6ea2e3943:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts</summary>
+
+- [ ] EquipmentCopy <!-- review:a96aa5f7c25ebb91bc4e:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/components/context-editor/chain-requirements.ts</summary>
+
+- [ ] Requirement <!-- review:dcfa0e180ebfa6bac2a5:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/state/story-position.store.ts</summary>
+
+- [ ] StoryPosition <!-- review:665dae05bc26ddb26d50:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/utils/story-requirement-links.ts</summary>
+
+- [ ] RequirementLink <!-- review:747cd3e8f175a40cd27c:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts</summary>
+
+- [ ] StorySearchResult <!-- review:135154d30e6ba4ff799f:0 -->
+
+</details>
+
+<details>
+<summary>projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts</summary>
+
+- [ ] FarmingPreferences <!-- review:653f4a64e46d5b32bd51:0 -->
 
 </details>
 
@@ -2849,6 +3206,13 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 
 - [ ] ControlValues <!-- review:b4f15d0811326b197a95:0 -->
 - [ ] ProgressionTrackDefinition <!-- review:fbafbfd46794cde4dfbb:0 -->
+
+</details>
+
+<details>
+<summary>projects/lib/types/redemption-code.type.ts</summary>
+
+- [ ] RedemptionCode <!-- review:4fea88b8281c66ef2cff:0 -->
 
 </details>
 
@@ -3139,93 +3503,102 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 ## [Character file reviews](character-unification-files.md)
 
 <details>
-<summary>Show all 194 checklist items</summary>
+<summary>Show all 218 checklist items</summary>
 
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.html) <!-- review:7c9620cbbe6aae10b871:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.scss) <!-- review:d428957b18ea2c3f45a4:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-card/character-card.ts) <!-- review:5e20d8c7923097c671b1:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.html) <!-- review:0a8459d162252deaf538:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.ts) <!-- review:bc3c572930eb1182bb4d:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-fields.scss) <!-- review:3275f5859d94bb2cc353:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-actions.scss) <!-- review:5c1cfee5ac66e5fab463:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header-facts.scss) <!-- review:f80e63817e068c4f82ab:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-header.scss) <!-- review:3b167cc681f22609d23f:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details-shell.scss) <!-- review:f47776e42eda09e0bde2:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.html) <!-- review:42fec2412bada5378c72:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.scss) <!-- review:964c3dea29da2bbadef1:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.ts) <!-- review:932e64edb23353d83d0c:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.html) <!-- review:51b8bdf8310e342260b8:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-resources.ts) <!-- review:d37d4613052d366d1241:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.html) <!-- review:fffee0059c1b0d0013ba:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-track-editor.ts) <!-- review:bba3827938fef5edef48:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.html) <!-- review:d580b780ed57a70acab5:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.scss) <!-- review:7afb9ed46faccd8fff4d:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.ts) <!-- review:5ed119dc244028c44912:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/inventory-definition-dialog.scss) <!-- review:734abfe6e6aaa5801182:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/gacha/characters/enums/characters.enum.ts) <!-- review:1b584c2b6f8001755b47:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-controls.scss) <!-- review:f4bd3c1b33d57dd3054a:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor-images.scss) <!-- review:d7870098f033abb1bd75:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-editor.scss) <!-- review:eb0280bc6913437e2a23:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/character-inventory.scss) <!-- review:46c35c285b21bb68d64e:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.html) <!-- review:93fdfd2ce08c8204a79d:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.scss) <!-- review:99a7190ba7f7217f3d7d:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.ts) <!-- review:7180af43aa831a7285f9:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/gacha/characters/types/character-display.type.ts) <!-- review:08a4a730ca6e2341e69b:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts](../../projects/guides-app/src/app/features/gacha/characters/utils/character-inventory.ts) <!-- review:69be7d43e212f72d86a3:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/events/pages/events/events.ts](../../projects/guides-app/src/app/features/gacha/events/pages/events/events.ts) <!-- review:56b3202e786ae77b2604:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.html) <!-- review:3e791ac6f0f40c53f9e3:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts](../../projects/guides-app/src/app/features/gacha/farming/components/farming-data-editor/farming-data-editor.ts) <!-- review:bcdd18016fc8bfa6bedb:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.html) <!-- review:0842808a9ca47a7ee1d5:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.scss) <!-- review:4e78a441be63f456aec8:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.ts) <!-- review:5690f7b8b0a16fe8f471:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/gacha/farming/state/farming-preferences.ts) <!-- review:4ce60166c69975c751e3:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.ts) <!-- review:737a8b1c01a5c13fa6e0:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.ts) <!-- review:3191cd70e19618639d9f:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html](../../projects/guides-app/src/app/features/gacha/progression/pages/progression/progression.html) <!-- review:ba5fe4fa84c66570aa1b:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-editor.ts) <!-- review:71890059075afc6c4ea4:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.html) <!-- review:60fc4faddbb72df6d120:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.ts) <!-- review:ccc2d883eb6316cb4b58:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/character-information/character-information.ts) <!-- review:8a9b3f92725afa162ed4:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.scss) <!-- review:584936ff4ec7c4c01609:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.html) <!-- review:fc15b24c42b9ed75c8e3:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.ts) <!-- review:6c9cffeb92a75565b987:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.html) <!-- review:327f63d7b125f148aa5a:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.ts) <!-- review:5a04f2b5c1b83e4d01ee:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.ts) <!-- review:430fa98fc319e84bd68c:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.html) <!-- review:99c0c0bf9a232e03116b:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.scss) <!-- review:35be4bfa02f85a7d81ba:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.ts) <!-- review:e0908e1db41a8ccd066f:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.html) <!-- review:7b5ee7f2c6c6a525cd89:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.scss) <!-- review:ffc2199d2ca078a7b6e6:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.ts) <!-- review:763edf1a929ae61ac113:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.html) <!-- review:e4cb7863c0bc1aaf4e00:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.ts) <!-- review:6e2a90cf397df3753eba:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/global/game-library/pages/game-library.ts) <!-- review:81689db4acf96d6e4c03:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts](../../projects/guides-app/src/app/features/global/settings/pages/settings/settings.ts) <!-- review:fef4fed15b19cd51aa04:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.ts) <!-- review:e34781c60149c8df995a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-subtype-icon.ts) <!-- review:e290b23a5007958167f1:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts](../../projects/guides-app/src/app/features/games/activities/events/utils/event-tasks.ts) <!-- review:890724b6803aa91ea5cb:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.html) <!-- review:9ebaed70e946cd981f53:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.scss) <!-- review:77168ca8390f87bee74f:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-card/character-card.ts) <!-- review:e0199fecb51abaeb6e31:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.html) <!-- review:6fc4adb2b8ef8bb6ee70:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.ts) <!-- review:263dca6bb1aaa636f873:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-fields.scss) <!-- review:f00affb1b40a21b4deb8:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-actions.scss) <!-- review:36f7d5f3c57c11fda1d6:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header-facts.scss) <!-- review:4a28348d45f9797fb0a2:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-header.scss) <!-- review:9668066c66aea1b33355:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details-shell.scss) <!-- review:f06cdf9e2f6f52b0e401:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.html) <!-- review:b70cd14b94118707ddd9:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.scss) <!-- review:b565027f4c9d0c32da0e:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.ts) <!-- review:c83ea430641c4a6f462a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.html) <!-- review:dce32fe3a1939435a6b2:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-resources.ts) <!-- review:0e0383b72c9429612899:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.html) <!-- review:ea8b37a5832a44faf920:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-track-editor.ts) <!-- review:151a11ff77f307f5540c:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.html) <!-- review:b80887ab5d37befcbc0d:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.scss) <!-- review:5c1ce3c609080210ae26:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.ts) <!-- review:10afa8e5675f945bf2c9:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/inventory-definition-dialog.scss) <!-- review:c15619088587aceb80f9:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts](../../projects/guides-app/src/app/features/games/collection/characters/enums/characters.enum.ts) <!-- review:8a0432c92530c56c4a5a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-controls.scss) <!-- review:793de74bc230ea690b9f:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor-images.scss) <!-- review:a3ba02c15c90432e66bd:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-editor.scss) <!-- review:455e5fb14627014ce74a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/character-inventory.scss) <!-- review:6a5cda7f842053712b05:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.html) <!-- review:1ab7e4fed2c58651d16a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.scss) <!-- review:a9a64dc5bf9ef8fb576a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.ts) <!-- review:4c2cba0203b135198e39:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts](../../projects/guides-app/src/app/features/games/collection/characters/types/character-display.type.ts) <!-- review:4e9ea6841b2b8d11726e:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts](../../projects/guides-app/src/app/features/games/collection/characters/utils/character-inventory.ts) <!-- review:957b36f8475e3617a196:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.ts) <!-- review:e6be6d9fd0c6d88addb1:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.ts) <!-- review:db574efae18b10e23de3:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-editor.ts) <!-- review:50eda807daf568bd4916:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.html) <!-- review:9adb5b0a090dba62231e:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.ts) <!-- review:8004a3d68fe4f21129c0:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/character-information/character-information.ts) <!-- review:f5be7d0bc58473cac05a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.scss) <!-- review:499d1c7f6215ca8aa7a5:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.html) <!-- review:19d2cfc9cbdb7c888e86:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.ts) <!-- review:2a1fd5f469bf63fb3d0f:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.html) <!-- review:71348bc0a970f25291bd:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.ts) <!-- review:e565c3f3b3af7b6969a3:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.ts) <!-- review:ee4da2e9566ebe5eb7ce:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/overview/game-dashboard.html](../../projects/guides-app/src/app/features/games/overview/game-dashboard.html) <!-- review:57c2204ae46d870648d8:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/overview/game-dashboard.scss](../../projects/guides-app/src/app/features/games/overview/game-dashboard.scss) <!-- review:f8a19b9fb314c5b48cad:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/overview/game-dashboard.ts](../../projects/guides-app/src/app/features/games/overview/game-dashboard.ts) <!-- review:2d3351caa866bd7a84c6:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html](../../projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.html) <!-- review:e7c69137953ee0d3f597:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts](../../projects/guides-app/src/app/features/games/progression/farming/components/farming-data-editor/farming-data-editor.ts) <!-- review:34c93d2075b65ae39771:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.html) <!-- review:452ed3abd737852b503a:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.scss) <!-- review:936085d07d1591e1259d:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.ts) <!-- review:6b2dd28046bca00b9d04:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts](../../projects/guides-app/src/app/features/games/progression/farming/state/farming-preferences.ts) <!-- review:a9cee10dd2da35cff990:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html](../../projects/guides-app/src/app/features/games/progression/planner/pages/progression/progression.html) <!-- review:431c6738019f99286d76:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.html) <!-- review:fc90340b09ca609fae04:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.scss) <!-- review:665246bc82416f6b40e1:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.ts) <!-- review:81e51a2443b65a88418e:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.html) <!-- review:0c02d7f4dbdc74b8587c:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.ts) <!-- review:74651490e107c0256045:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts](../../projects/guides-app/src/app/features/workspace/game-library/pages/game-library.ts) <!-- review:2e9d160913a1d5ebf53f:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/search/workspace-search.html](../../projects/guides-app/src/app/features/workspace/search/workspace-search.html) <!-- review:dddc995d5eb5c632f012:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts](../../projects/guides-app/src/app/features/workspace/settings/pages/settings/settings.ts) <!-- review:c9a153afc19d381ce756:0 -->
+- [ ] · [projects/data-parser/scripts/event-tasks.test.mjs](../../projects/data-parser/scripts/event-tasks.test.mjs) <!-- review:0ac2a24c096d495eca7d:0 -->
 - [ ] · [projects/data-parser/src/services/data-service.spec.ts](../../projects/data-parser/src/services/data-service.spec.ts) <!-- review:d8f79c4a60f04da6b799:0 -->
+- [ ] · [projects/data-parser/src/sync/endfield-items.spec.ts](../../projects/data-parser/src/sync/endfield-items.spec.ts) <!-- review:f82858464e98d44520bc:0 -->
+- [ ] · [projects/data-parser/src/sync/genshin-event-types.spec.ts](../../projects/data-parser/src/sync/genshin-event-types.spec.ts) <!-- review:1f1f4dd7550163566cd8:0 -->
 - [ ] · [projects/data-parser/src/sync/story-source-review.spec.ts](../../projects/data-parser/src/sync/story-source-review.spec.ts) <!-- review:137591bb08eda86d8647:0 -->
 - [ ] · [projects/data-parser/src/sync/sync.spec.ts](../../projects/data-parser/src/sync/sync.spec.ts) <!-- review:f5f37bae7a4072dbcdb9:0 -->
+- [ ] · [projects/data-parser/src/sync/zzz-event-types.spec.ts](../../projects/data-parser/src/sync/zzz-event-types.spec.ts) <!-- review:25a112f13af843788c36:0 -->
 - [ ] · [projects/data-parser/src/test/browser-smoke.ts](../../projects/data-parser/src/test/browser-smoke.ts) <!-- review:630fbcb3ffa6365ac0ca:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-catalog-fields.spec.ts) <!-- review:4996dbce1e6c4db72599:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/character-details/character-details.spec.ts) <!-- review:c552294ddc8b159967b0:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/components/game-rules-editor/game-rules-editor.spec.ts) <!-- review:9e015497723b442cfe61:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/pages/characters/characters.spec.ts) <!-- review:547254f4dd35d228ed1a:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts](../../projects/guides-app/src/app/features/gacha/characters/state/characters.store.spec.ts) <!-- review:37214277c364673653f0:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts](../../projects/guides-app/src/app/features/gacha/farming/pages/farming/farming.spec.ts) <!-- review:0fd325dbf1a91c0434b2:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/components/inventory-rules-editor.spec.ts) <!-- review:d35a3d80e36d2cb4ab17:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts](../../projects/guides-app/src/app/features/gacha/inventory/pages/inventory/inventory.spec.ts) <!-- review:aabaedacbaf905dba24e:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/checklist-grid/checklist-grid.spec.ts) <!-- review:2398fade649d88c27e75:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/patch-reading.spec.ts) <!-- review:903f7c30606005f1a9a6:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/content-list/story-content-list.spec.ts) <!-- review:d1cda80847e20f74181f:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/character-profile.spec.ts) <!-- review:df71a3a9b4a9edd758de:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/patch-overview.spec.ts) <!-- review:4622491067fa37c69271:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/components/templates/patch-overview/section-editor.spec.ts) <!-- review:fc3967f3d32e1164350d:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/pages/story-guide/story.spec.ts) <!-- review:420750348b75c8f9b1c9:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-content-types.spec.ts) <!-- review:fb6fe5fce6fecbaa6f96:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/gacha/story-guide/utils/story-search.spec.ts) <!-- review:8b79b402875f9568f5db:0 -->
-- [ ] · [projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts](../../projects/guides-app/src/app/features/gacha/teams/pages/teams/teams.spec.ts) <!-- review:c4b443a3cd50fdb86f8f:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/components/game-dashboard.spec.ts) <!-- review:834174cc7cf129837b9a:0 -->
-- [ ] · [projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts](../../projects/guides-app/src/app/features/global/dashboard/pages/dashboard/dashboard.spec.ts) <!-- review:2e11096011c6073e3853:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts](../../projects/guides-app/src/app/features/games/activities/events/pages/events/events.spec.ts) <!-- review:676e7e74085b40636047:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-catalog-fields.spec.ts) <!-- review:f9c820b255e5e665efba:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/character-details/character-details.spec.ts) <!-- review:0858be1c29c1effe203e:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/components/game-rules-editor/game-rules-editor.spec.ts) <!-- review:388b77ed0f5ede246973:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/pages/characters/characters.spec.ts) <!-- review:1f221f2f9cef7d02323b:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts](../../projects/guides-app/src/app/features/games/collection/characters/state/characters.store.spec.ts) <!-- review:4784515c669628da0c51:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/components/inventory-rules-editor.spec.ts) <!-- review:c8053d606a42e69ae401:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts](../../projects/guides-app/src/app/features/games/collection/inventory/pages/inventory/inventory.spec.ts) <!-- review:4ea51a1c00cd5a1522e7:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/checklist-grid/checklist-grid.spec.ts) <!-- review:2c31f32ca9d9efe8c7db:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/patch-reading.spec.ts) <!-- review:04c464d55ab130e00f71:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/content-list/story-content-list.spec.ts) <!-- review:beacbb36a302a7c827fb:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/character-profile.spec.ts) <!-- review:609b81186a1dd0e4ddc6:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/patch-overview.spec.ts) <!-- review:b514099f3c9e514d71d2:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/components/templates/patch-overview/section-editor.spec.ts) <!-- review:4245a2e6cd93aeabf785:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/pages/story-guide/story.spec.ts) <!-- review:96f6dd2ecda932185a67:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-content-types.spec.ts) <!-- review:a9d3ac07ca50d409a476:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts](../../projects/guides-app/src/app/features/games/guides/story/utils/story-search.spec.ts) <!-- review:7152481ded8a1e642bda:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts](../../projects/guides-app/src/app/features/games/overview/game-dashboard.spec.ts) <!-- review:d92111af4215baca3514:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts](../../projects/guides-app/src/app/features/games/progression/farming/pages/farming/farming.spec.ts) <!-- review:fd5664981808e52b3341:0 -->
+- [ ] · [projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts](../../projects/guides-app/src/app/features/games/progression/teams/pages/teams/teams.spec.ts) <!-- review:8f94e1e7b0870a9ed7eb:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts](../../projects/guides-app/src/app/features/workspace/dashboard/pages/dashboard/dashboard.spec.ts) <!-- review:a0fa06c7ba03214ef024:0 -->
+- [ ] · [projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts](../../projects/guides-app/src/app/features/workspace/search/workspace-search.spec.ts) <!-- review:27a20605545f57e33e45:0 -->
 - [ ] · [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.spec.ts) <!-- review:a934f958a40e0828a66b:0 -->
 - [ ] · [projects/guides-app/src/app/shared/components/image-selector/image-selector.spec.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.spec.ts) <!-- review:ee027e85e3d7d606168b:0 -->
 - [ ] · [projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.spec.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.validation.spec.ts) <!-- review:50ad629b5db39bd2ebcb:0 -->
@@ -3240,10 +3613,12 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 - [ ] · [projects/middleware/src/modules/dashboard/dashboard.test.ts](../../projects/middleware/src/modules/dashboard/dashboard.test.ts) <!-- review:640c6c1ee1cc29299c81:0 -->
 - [ ] · [projects/middleware/src/modules/documents/character-document.test.ts](../../projects/middleware/src/modules/documents/character-document.test.ts) <!-- review:6c14b025eb698ed2e8fc:0 -->
 - [ ] · [projects/middleware/src/modules/documents/game-configuration-document.test.ts](../../projects/middleware/src/modules/documents/game-configuration-document.test.ts) <!-- review:277b5b5372ef97cf7fa3:0 -->
+- [ ] · [projects/middleware/src/modules/documents/inventory-document.test.ts](../../projects/middleware/src/modules/documents/inventory-document.test.ts) <!-- review:ae4a8abf17da22c1e02a:0 -->
 - [ ] · [projects/middleware/src/modules/documents/main-quests/main-quest.test.ts](../../projects/middleware/src/modules/documents/main-quests/main-quest.test.ts) <!-- review:31bc7b4fd145e515d52a:0 -->
 - [ ] · [projects/middleware/src/modules/documents/stories/story-preservation.test.ts](../../projects/middleware/src/modules/documents/stories/story-preservation.test.ts) <!-- review:120dd36ef10dc7e8f552:0 -->
 - [ ] · [projects/middleware/src/modules/documents/stories/story-template.test.ts](../../projects/middleware/src/modules/documents/stories/story-template.test.ts) <!-- review:547edce1319c66c03d57:0 -->
 - [ ] · [projects/middleware/src/modules/documents/stories/template-conversion.test.ts](../../projects/middleware/src/modules/documents/stories/template-conversion.test.ts) <!-- review:3aac97aef4bbc27a0345:0 -->
+- [ ] · [projects/middleware/src/modules/events/event-import.test.ts](../../projects/middleware/src/modules/events/event-import.test.ts) <!-- review:3bc3637a7289b623a874:0 -->
 - [ ] · [projects/middleware/src/modules/farming/farming.test.ts](../../projects/middleware/src/modules/farming/farming.test.ts) <!-- review:cb12321976cf23b679ba:0 -->
 - [ ] · [projects/middleware/src/modules/games/game-registry.test.ts](../../projects/middleware/src/modules/games/game-registry.test.ts) <!-- review:d1092dc02197cc6888a2:0 -->
 - [ ] · [projects/middleware/src/modules/games/games.service.test.ts](../../projects/middleware/src/modules/games/games.service.test.ts) <!-- review:3df5061d4d135a50dd77:0 -->
@@ -3258,11 +3633,17 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 - [ ] · [projects/common/characters/character-progression.ts](../../projects/common/characters/character-progression.ts) <!-- review:ad8a84f7174a6937a415:0 -->
 - [ ] · [projects/common/characters/character-rules.ts](../../projects/common/characters/character-rules.ts) <!-- review:5e6f049fa37cee8081b4:0 -->
 - [ ] · [projects/common/characters/character-story.ts](../../projects/common/characters/character-story.ts) <!-- review:b218d13e22df32cb2486:0 -->
+- [ ] · [projects/common/characters/character-values.ts](../../projects/common/characters/character-values.ts) <!-- review:c691fc536e08e556e3a6:0 -->
 - [ ] · [projects/common/characters/characters.ts](../../projects/common/characters/characters.ts) <!-- review:444e23b69d3eee44e345:0 -->
 - [ ] · [projects/common/dashboard/dashboard-summary.ts](../../projects/common/dashboard/dashboard-summary.ts) <!-- review:bfddb9a06d20b6ea94cf:0 -->
 - [ ] · [projects/common/dashboard/story-progress.ts](../../projects/common/dashboard/story-progress.ts) <!-- review:2926f79c959c29d5166c:0 -->
+- [ ] · [projects/common/events/event-classification.ts](../../projects/common/events/event-classification.ts) <!-- review:039cea00be3f44f1c87f:0 -->
 - [ ] · [projects/common/events/event-definition.ts](../../projects/common/events/event-definition.ts) <!-- review:6563667e3a4346d44189:0 -->
+- [ ] · [projects/common/events/event-import.ts](../../projects/common/events/event-import.ts) <!-- review:d785e57d77de42037917:0 -->
 - [ ] · [projects/common/events/event-story.ts](../../projects/common/events/event-story.ts) <!-- review:a8219b54d4acf9e22a7d:0 -->
+- [ ] · [projects/common/events/nte-classification.ts](../../projects/common/events/nte-classification.ts) <!-- review:e1d7dfbfb6e93477dd9a:0 -->
+- [ ] · [projects/common/events/wuwa-classification.ts](../../projects/common/events/wuwa-classification.ts) <!-- review:19c1f7b9144717fb536f:0 -->
+- [ ] · [projects/common/events/zzz-classification.ts](../../projects/common/events/zzz-classification.ts) <!-- review:38f589fd5f1f8f037946:0 -->
 - [ ] · [projects/common/farming/farming-config.ts](../../projects/common/farming/farming-config.ts) <!-- review:dc9ebee7bc88ce01d941:0 -->
 - [ ] · [projects/common/farming/farming.ts](../../projects/common/farming/farming.ts) <!-- review:449d0e4981a7eda78837:0 -->
 - [ ] · [projects/common/images/image-categories.ts](../../projects/common/images/image-categories.ts) <!-- review:e9df9ee80e3b7e7d5930:0 -->
@@ -3277,17 +3658,22 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 - [ ] · [projects/common/workspace/game-library.ts](../../projects/common/workspace/game-library.ts) <!-- review:7b202f28e2099cd295f9:0 -->
 - [ ] · [projects/common/workspace/game-overview.ts](../../projects/common/workspace/game-overview.ts) <!-- review:b71ff1e58e3a903f219c:0 -->
 - [ ] · [projects/common/workspace/workspace.ts](../../projects/common/workspace/workspace.ts) <!-- review:77592c03e6c78e2cdf3c:0 -->
+- [ ] · [projects/data-parser/scripts/event-task-policy.mjs](../../projects/data-parser/scripts/event-task-policy.mjs) <!-- review:b85d5dc8299ab2068dcc:0 -->
+- [ ] · [projects/data-parser/scripts/event-tasks.mjs](../../projects/data-parser/scripts/event-tasks.mjs) <!-- review:a3b7804e6bd2deb24cfa:0 -->
 - [ ] · [projects/data-parser/src/services/data-service.ts](../../projects/data-parser/src/services/data-service.ts) <!-- review:7f9cecd8b6ce65000356:0 -->
+- [ ] · [projects/data-parser/src/sync/endfield-items.ts](../../projects/data-parser/src/sync/endfield-items.ts) <!-- review:ee3998f3149b6bbfb3d8:0 -->
 - [ ] · [projects/data-parser/src/sync/extract.ts](../../projects/data-parser/src/sync/extract.ts) <!-- review:a79543d862950987180a:0 -->
+- [ ] · [projects/data-parser/src/sync/genshin-event-types.ts](../../projects/data-parser/src/sync/genshin-event-types.ts) <!-- review:ab3509bc39738d9f9eca:0 -->
 - [ ] · [projects/data-parser/src/sync/story-source-review.ts](../../projects/data-parser/src/sync/story-source-review.ts) <!-- review:fa5fc859051bdb430a04:0 -->
+- [ ] · [projects/data-parser/src/sync/wuwa-event-types.ts](../../projects/data-parser/src/sync/wuwa-event-types.ts) <!-- review:598e9c1817bbb6f5cee7:0 -->
+- [ ] · [projects/data-parser/src/sync/wuwa-supplement.ts](../../projects/data-parser/src/sync/wuwa-supplement.ts) <!-- review:2907392525f945e4aaac:0 -->
+- [ ] · [projects/data-parser/src/sync/zzz-source-subtype.ts](../../projects/data-parser/src/sync/zzz-source-subtype.ts) <!-- review:843d3999cfe15bca77a9:0 -->
 - [ ] · [projects/guides-app/src/app/core/state/services/catalog-client.ts](../../projects/guides-app/src/app/core/state/services/catalog-client.ts) <!-- review:6e2dd3269d8d54b61ffb:0 -->
 - [ ] · [projects/guides-app/src/app/core/state/services/character-edits.ts](../../projects/guides-app/src/app/core/state/services/character-edits.ts) <!-- review:c96a9d1ca61fc7a0d2e2:0 -->
 - [ ] · [projects/guides-app/src/app/core/state/services/team-edits.ts](../../projects/guides-app/src/app/core/state/services/team-edits.ts) <!-- review:360a3ef24ce8a4a02219:0 -->
 - [ ] · [projects/guides-app/src/app/core/state/workspace.store.ts](../../projects/guides-app/src/app/core/state/workspace.store.ts) <!-- review:42d8083d2c94f5d033d7:0 -->
-- [ ] · [projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts](../../projects/guides-app/src/app/layouts/main-layout/components/sidebar/workspace-sidebar.ts) <!-- review:9a94ae94cb402c473d0e:0 -->
 - [ ] · [projects/guides-app/src/app/layouts/main-layout/workspace.html](../../projects/guides-app/src/app/layouts/main-layout/workspace.html) <!-- review:8cb5dddf77829467a226:0 -->
 - [ ] · [projects/guides-app/src/app/layouts/main-layout/workspace.ts](../../projects/guides-app/src/app/layouts/main-layout/workspace.ts) <!-- review:0999c3a0cf18c26409c1:0 -->
-- [ ] · [projects/guides-app/src/app/routes/features.ts](../../projects/guides-app/src/app/routes/features.ts) <!-- review:174dfde3ef623ba463f7:0 -->
 - [ ] · [projects/guides-app/src/app/shared/components/image-selector/image-library-card.scss](../../projects/guides-app/src/app/shared/components/image-selector/image-library-card.scss) <!-- review:e1c640ffb3c366d645d2:0 -->
 - [ ] · [projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.presets.ts) <!-- review:f3d1ffce668baae3006d:0 -->
 - [ ] · [projects/guides-app/src/app/shared/components/image-selector/image-selector.ts](../../projects/guides-app/src/app/shared/components/image-selector/image-selector.ts) <!-- review:46b52e66724261de64be:0 -->
@@ -3303,15 +3689,17 @@ Recorded implementation and verification · Source review 2026-12-27. These note
 - [ ] · [projects/lib/constants/story-group-icons.constants.ts](../../projects/lib/constants/story-group-icons.constants.ts) <!-- review:e7c0abdf7bf5d4b1371a:0 -->
 - [ ] · [projects/lib/constants/story-preservation.constants.ts](../../projects/lib/constants/story-preservation.constants.ts) <!-- review:39e3dd7d608de7d1f969:0 -->
 - [ ] · [projects/lib/constants/workspace.constants.ts](../../projects/lib/constants/workspace.constants.ts) <!-- review:d3983c13b9e79a6f40bd:0 -->
+- [ ] · [projects/lib/enums/event-types.enum.ts](../../projects/lib/enums/event-types.enum.ts) <!-- review:e31c0f2d772d2813c11f:0 -->
 - [ ] · [projects/lib/enums/games.enum.ts](../../projects/lib/enums/games.enum.ts) <!-- review:d0cd19f9dfaed3b07c8d:0 -->
+- [ ] · [projects/lib/enums/materials.enum.ts](../../projects/lib/enums/materials.enum.ts) <!-- review:2038d77c39495f3ea7f4:0 -->
 - [ ] · [projects/lib/types/character-progress.type.ts](../../projects/lib/types/character-progress.type.ts) <!-- review:bafb8d1911f7d085f4ec:0 -->
 - [ ] · [projects/lib/types/character-rules.type.ts](../../projects/lib/types/character-rules.type.ts) <!-- review:775bab1acd2a75e91018:0 -->
 - [ ] · [projects/lib/types/character.type.ts](../../projects/lib/types/character.type.ts) <!-- review:a39e3c26f222100b1274:0 -->
 - [ ] · [projects/lib/types/dashboard.type.ts](../../projects/lib/types/dashboard.type.ts) <!-- review:240c368cfa43d8751667:0 -->
-- [ ] · [projects/lib/types/equipment.type.ts](../../projects/lib/types/equipment.type.ts) <!-- review:79a04637eb51df469ed4:0 -->
 - [ ] · [projects/lib/types/farming.type.ts](../../projects/lib/types/farming.type.ts) <!-- review:5c824741150b66d8912d:0 -->
 - [ ] · [projects/lib/types/games.type.ts](../../projects/lib/types/games.type.ts) <!-- review:8f4bf97275c92cc7d808:0 -->
 - [ ] · [projects/lib/types/index.ts](../../projects/lib/types/index.ts) <!-- review:9544d0946bda6a101101:0 -->
+- [ ] · [projects/lib/types/progression-control.type.ts](../../projects/lib/types/progression-control.type.ts) <!-- review:76c4cf0ef8a5ce0aed12:0 -->
 - [ ] · [projects/lib/types/story-group.type.ts](../../projects/lib/types/story-group.type.ts) <!-- review:4bcaf3aeb176b3737373:0 -->
 - [ ] · [projects/lib/types/story-template.type.ts](../../projects/lib/types/story-template.type.ts) <!-- review:2595393c9cd932ec02ae:0 -->
 - [ ] · [projects/lib/types/workspace.type.ts](../../projects/lib/types/workspace.type.ts) <!-- review:2ff23d559b243a2a1b9b:0 -->
