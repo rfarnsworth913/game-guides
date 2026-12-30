@@ -12,7 +12,7 @@
 }
 .data-toolbar button[aria-pressed='true'] {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
 }
 .data-pair {
     display: grid;

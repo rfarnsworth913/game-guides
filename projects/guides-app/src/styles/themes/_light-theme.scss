@@ -5,4 +5,36 @@
 :root.theme-light,
 [data-theme="light"] {
     @include apply-theme($light-theme);
+
+    // Keep the original game color for fills. Limit its contribution on pale surfaces.
+    --eyebrow-size: 11px;
+    --header-accent-weight: 100%;
+    --accent-ink-weight: 28%;
+    --color-accent-ink: color-mix(in srgb, var(--color-game-accent) var(--accent-ink-weight), var(--color-text-primary));
+    --color-control-border: #6e7c91;
+    --color-insight: #7041c4;
+    --color-selected-bg: #dbe6ff;
+    --color-selected-text: #244ca5;
+    --color-selected-border: #5575b6;
+    --dashboard-progress-fill: var(--color-success);
+    --color-progress-track: #bdc9db;
+    --active-nav-marker: inset 3px 0 var(--color-accent-ink);
+    --scheduling-border: var(--color-border);
+    --scheduling-surface: var(--color-bg-secondary);
+    --event-list-surface: var(--color-bg-secondary);
+}
+
+:root[data-theme="light"][data-game="default"] {
+    --color-accent-ink: #315bb5;
+}
+
+// An inset edge also marks the selection on borderless segmented controls.
+:root[data-theme="light"] gg-workspace {
+    :is(.event-view-switch, .event-list-planning, .view-buttons, .review-tabs, .game-editor-tabs, .library-categories)
+        button:is([aria-pressed="true"], [aria-selected="true"]) {
+        color: var(--color-selected-text);
+        background: var(--color-selected-bg);
+        border-color: var(--color-selected-border);
+        box-shadow: inset 0 0 0 1px var(--color-selected-border);
+    }
 }

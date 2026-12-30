@@ -30,7 +30,7 @@ img {
 }
 .art > span {
     font-size: 24px;
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
 }
 strong {
     font-size: 10px;

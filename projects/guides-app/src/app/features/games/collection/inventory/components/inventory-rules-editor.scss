@@ -1,6 +1,6 @@
 :host { display: block; --category-inset: 16px; --category-handle: 32px; --category-icon: 78px; --category-gap: 12px; }
 .rules-section-heading { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--color-border); }
-.rules-section-heading > svg { width: 32px; height: 32px; flex-shrink: 0; color: var(--color-primary); }
+.rules-section-heading > svg { width: 32px; height: 32px; flex-shrink: 0; color: var(--color-accent-ink, var(--color-primary)); }
 .rules-section-heading > div { flex: 1; min-width: 0; }
 .rules-section-heading h3 { margin: 0; font-size: 20px; }
 .rules-section-heading p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 13px; }

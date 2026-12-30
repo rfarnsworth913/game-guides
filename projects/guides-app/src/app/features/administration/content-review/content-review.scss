@@ -8,7 +8,7 @@ h1 { font-size: 28px; margin: 8px 0; }
 .eyebrow { font-size: 11px; letter-spacing: .16em; color: var(--muted); }
 p { color: var(--muted); }
 .review-tabs { display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-.review-tabs button[aria-pressed=true] { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-bg-hover); }
+.review-tabs button[aria-pressed=true] { border-color: var(--color-primary); color: var(--color-accent-ink, var(--color-primary)); background: var(--color-bg-hover); }
 .review-tabs span { margin-left: 8px; }
 .review-help { font-size: 13px; margin: 18px 0; }
 .review-filters {
@@ -56,7 +56,7 @@ tbody tr:hover { background: var(--color-bg-hover); }
 td strong { display: block; white-space: normal; overflow-wrap: anywhere; }
 td p { margin: 6px 0; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
 td small { color: var(--muted); }
-td a { display: block; white-space: normal; margin-bottom: 8px; color: var(--color-primary); }
+td a { display: block; white-space: normal; margin-bottom: 8px; color: var(--color-accent-ink, var(--color-primary)); }
 td a:last-child { margin-bottom: 0; }
 .review-badge { display: inline-block; max-width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 20px; padding: 4px 8px; white-space: normal; }
 .failed, .review-error { color: var(--color-error); }

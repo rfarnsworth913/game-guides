@@ -29,7 +29,7 @@
     height: 42px;
     border-radius: 50%;
     background: var(--color-accent-subtle);
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
     font-weight: 650;
 }
 .signed-in-icon { color: var(--color-success); }
@@ -55,7 +55,7 @@
 :host .account-actions a:hover, :host .account-actions button:hover,
 :host .account-footer button:hover, :host .back-action:hover { background: var(--color-bg-hover); }
 :host button:disabled { opacity: .5; cursor: wait; }
-:host a:focus-visible, :host button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+:host a:focus-visible, :host button:focus-visible { outline: 2px solid var(--color-accent-ink, var(--color-primary)); outline-offset: -2px; }
 .menu-chevron { margin-left: auto; color: var(--muted); font-size: 20px; }
 :host .account-actions small { display: block; margin-top: 4px; font-size: 11px; line-height: 1.5; }
 .account-footer { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }

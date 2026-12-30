@@ -60,7 +60,7 @@
     line-height: 1.8;
 }
 .character-guide-links a {
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
     text-decoration: underline;
 }
 .character-remove {

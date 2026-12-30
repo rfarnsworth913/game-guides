@@ -10,5 +10,5 @@ dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
 dt { color: var(--color-text-secondary); font-size: 12px; margin-bottom: 4px; }
 dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; line-height: 1.6; }
 .wide { grid-column: 1 / -1; }
-dd a { color: var(--color-primary); }
+dd a { color: var(--color-accent-ink, var(--color-primary)); }
 @media (max-width: 500px) { dl { grid-template-columns: minmax(0, 1fr); } }

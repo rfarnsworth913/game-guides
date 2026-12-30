@@ -84,7 +84,7 @@ small {
 .farm-initial {
     display: grid;
     place-items: center;
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
     font-size: 24px;
 }
 .farm-character-strip strong {
@@ -131,7 +131,7 @@ small {
 }
 .farm-tabs button[aria-pressed='true'] {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
     background: var(--color-accent-subtle);
 }
 .farm-filters {
@@ -171,7 +171,7 @@ small {
     font-size: 10px;
     padding: 4px 7px;
     border-radius: 12px;
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
     background: var(--color-accent-subtle);
 }
 .farm-availability {
@@ -207,7 +207,7 @@ small {
 .farm-character-links a > span {
     display: grid;
     place-items: center;
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
 }
 summary {
     cursor: pointer;

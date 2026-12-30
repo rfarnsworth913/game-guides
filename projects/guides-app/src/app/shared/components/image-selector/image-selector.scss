@@ -2,7 +2,7 @@
 button,input,select { font:inherit; color:var(--color-text-primary); background:var(--color-bg-secondary); border:1px solid var(--color-border); border-radius:8px; padding:8px 12px; box-sizing:border-box; }
 button { cursor:pointer; min-height:36px; }
 button:disabled { opacity:.5; cursor:not-allowed; }
-button:focus-visible,input:focus-visible,summary:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:2px solid var(--color-accent-ink, var(--color-primary)); outline-offset:2px; }
 input,select { width:100%; min-width:0; }
 .image-selector { padding:16px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-bg-secondary); color:var(--color-text-primary); }
 .image-selector-heading { display:flex; align-items:start; justify-content:space-between; gap:12px; margin:0 0 12px; padding:0; border:0; }

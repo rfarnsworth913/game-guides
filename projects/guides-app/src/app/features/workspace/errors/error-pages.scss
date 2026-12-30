@@ -54,6 +54,6 @@ a:hover {
     background: var(--color-bg-hover);
 }
 a:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-accent-ink, var(--color-primary));
     outline-offset: 3px;
 }
