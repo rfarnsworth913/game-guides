@@ -123,3 +123,40 @@ test('walkthrough lists separate objectives from navigation and duplicate rows',
     const page = {sections: [{heading: 'Walkthrough', text: 'Contents\n1. Defeat the boss\n2. Defeat the boss'}]};
     assert.equal(eventTasks('wuwa', event, page).length, 1);
 });
+
+test('Maximum Decibels keeps the commissions and each difficulty distinct', () => {
+    const name = 'Operation Maximum Decibels';
+    const page = {url:event.url, story:{links:[{text:name+' - Day 1',url:event.url+'_-_Day_1'}]},
+        stages:{url:event.url+'/Stages',tables:[{headers:['Song Title','Difficulty'],
+            rows:['Easy','Hard'].map(mode=>[{text:'Triple Threat'},{text:'('+mode+')'}])}]}};
+    const tasks = eventTasks('zzz',{...event,name},page);
+    assert.ok(tasks.every(task => !task.candidate.contentUrl));
+    assert.deepEqual(tasks.map(t=>[t.candidate.contentType,t.candidate.content]), [
+        ['Story',name+' - Day 1'],['Stage','Triple Threat (Easy)'],['Stage','Triple Threat (Hard)']
+    ]);
+});
+
+test('Unbelievable Heart counts exchange sets once and ignores special and total rewards', () => {
+    const item = {...event,name:'Unbelievable Heart!',classification:{subType:'Daily Exchange'}};
+    const tables = [['S',4],['A',6],['B',4]].map(([tier,count])=>({
+        heading:'[Type '+tier+' Reward] '+count+' Sets[]',headers:['Name'],
+        rows:Array.from({length:count},(_,i)=>[{text:'Gift '+i}])
+    }));
+    const tasks = eventTasks('zzz',item,{tables:[...tables,tables[0],{heading:'Special Reward'}]});
+    assert.deepEqual(tasks.map(t=>t.candidate.loginDay),Array.from({length:14},(_,i)=>i+1));
+    assert.ok(tasks.every(t=>t.candidate.contentType==='Login' && !t.candidate.contentUrl));
+    assert.throws(()=>eventTasks('zzz',item,{tables:tables.slice(1)}),/Missing exchange/);
+});
+
+test('Tea Party uses the reward tasks without item totals or individual reference links', () => {
+    const item = {...event,name:'Speak Your Mind Tea Party!'};
+    const table = (heading,text)=>({heading, headers:['Task','Reward'],
+        rows:[[{text,links:[{url:'https://example.com/commission'}]},{text:'Polychrome 60'}]]});
+    const rows = eventTasks('zzz',item,{tables:[
+        table('Tea & Treats Full of Heart[]','Complete the commission "To Be a Tea Party Master!"'),
+        table('Event Specials[]','Complete all event commissions'),
+        {heading:'Total',headers:['Reward'],rows:[[{text:'Polychrome 300'}]]}
+    ]});
+    assert.deepEqual(rows.map(row=>row.candidate.contentType),['Story','Limited']);
+    assert.ok(rows.every(row=>!row.candidate.contentUrl));
+});

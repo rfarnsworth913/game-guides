@@ -48,6 +48,50 @@ export function specificTasks(game, event, page, add, login) {
         }
         return true;
     }
+    if (game === 'zzz' && event.name === 'Speak Your Mind Tea Party!') {
+        for (const table of page.tables ?? []) {
+            const task = table.headers.indexOf('Task');
+            if (task < 0 || !table.headers.includes('Reward')) {continue;}
+            for (const row of table.rows) {
+                const title = row[task]?.text.trim();
+                if (title) {add(title, /^Complete the commission /i.test(title) ? 'Story' : 'Limited', table.heading);}
+            }
+        }
+        return true;
+    }
+    if (game === 'zzz' && event.name === 'Unbelievable Heart!') {
+        // The exchange lists sets by rarity, not in login order.
+        const tiers = new Map();
+        for (const table of page.tables ?? []) {
+            const match = /^\[Type ([SAB]) Reward\] (\d+) Sets(?:\[\])?$/i.exec(table.heading);
+            if (!match) {continue;}
+            const column = table.headers.indexOf('Name');
+            const names = new Set(table.rows.map(row => row[column]?.text.trim()).filter(Boolean));
+            if (names.size !== Number(match[2])) {throw new Error('Incomplete exchange reward table');}
+            tiers.set(match[1].toUpperCase(), names.size);
+        }
+        if (tiers.size !== 3) {throw new Error('Missing exchange reward tiers');}
+        login([...tiers.values()].reduce((total, count) => total + count, 0));
+        return true;
+    }
+    if (game === 'zzz' && event.name === 'Operation Maximum Decibels') {
+        for (const link of page.story?.links ?? []) {
+            if (/^Operation Maximum Decibels - Day \d+$/.test(link.text) && link.url.startsWith(page.url + '_-_Day_')) {
+                add(link.text, 'Story', 'Commissions');
+            }
+        }
+        for (const table of page.stages?.tables ?? []) {
+            const song = table.headers.indexOf('Song Title');
+            const difficulty = table.headers.indexOf('Difficulty');
+            if (song < 0 || difficulty < 0) {continue;}
+            for (const row of table.rows) {
+                const title = row[song]?.text.trim();
+                const mode = row[difficulty]?.text.match(/^\((Easy|Hard)\)$/)?.[1];
+                if (title && mode) {add(title + ' (' + mode + ')', 'Stage', 'Stages');}
+            }
+        }
+        return true;
+    }
     if (game === 'zzz' && event.name === 'Annihilation Simulacrum') {
         for (const section of page.sections ?? []) {
             const title = section.heading.replace(/\[\]$/,'');

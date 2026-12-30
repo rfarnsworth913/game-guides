@@ -80,6 +80,9 @@ try {
                     results.push(result);
                     continue;
                 }
+                if (game === 'zzz' && ['Unbelievable Heart!', 'Speak Your Mind Tea Party!'].includes(event.name)) {
+                    result.source = event.url + '/Rewards';
+                }
                 const brainstorm = game === 'silver-palace' && event.name.startsWith('Brainstorm:');
                 if (brainstorm) {result.source = 'https://tooltip.gg/silver-palace/gauntlets/#brainstorm';}
                 if (game === 'wuwa' && event.name === 'Whispers Between Stars') {
@@ -112,6 +115,14 @@ try {
                     result.status = previousHash && hash !== previousHash ? 'Source changed — review collaboration' : 'Monitor for source changes';
                     results.push(result);
                     continue;
+                }
+                if (page && game === 'zzz' && event.name === 'Operation Maximum Decibels') {
+                    for (const tab of ['Story', 'Stages']) {
+                        const link = page.links.find(item => item.url === page.url + '/' + tab);
+                        const detail = link && await read(link.url);
+                        if (!detail) {throw new Error('Missing event tab: ' + tab);}
+                        page[tab.toLowerCase()] = detail;
+                    }
                 }
                 if (page && game === 'genshin') {
                     const story = page.links?.find(link=>link.text === 'Story' && link.url === page.url + '/Story');

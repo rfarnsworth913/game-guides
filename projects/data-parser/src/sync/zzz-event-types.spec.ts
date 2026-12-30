@@ -109,3 +109,14 @@ it.each(['Login', 'Character Trial', 'Web', 'Social Media', 'Battle Pass', 'Farm
         item.source = 'editor';
         expect(clearExpiredReviewedEvents('zzz', [item], [], after)).toEqual([item]);
     });
+
+it('recovers current ZZZ events from version history without importing expired rows', async () => {
+    const result = await enrichZzzEvents({...master, links: []}, [], [], async () => ({
+        ...master, tables: [{heading: 'Version 3.4', headers: ['Image', 'Name', 'Start', 'End', 'Version'], rows: [
+            [cell(''), cell('Operation Maximum Decibels'), cell('December 23, 2026'), cell('January 12, 2027'), cell('3.4')],
+            [cell(''), cell('Expired'), cell('December 1, 2026'), cell('December 10, 2026'), cell('3.4')],
+        ]}]
+    }), new Date('2026-12-29T12:00:00Z'));
+    expect(result.events).toMatchObject([{name: 'Operation Maximum Decibels', version: '3.4',
+        url: wiki + 'Operation_Maximum_Decibels', schedule: {startDate: '2026-12-23', endDate: '2027-01-12'}}]);
+});

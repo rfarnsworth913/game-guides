@@ -86,6 +86,7 @@ export async function enrichZzzEvents(master: SourcePage, incoming: Event[], sto
     }
     const combined = [...incoming];
     const known = new Set(incoming.map(event => article(event.url)));
+    const fallback: Event[] = [];
     const ordered = [...slugs];
     if (queued) { ordered.sort((a, b) => Number(queued(wiki + b)) - Number(queued(wiki + a))); }
     for (const slug of ordered) {
@@ -95,11 +96,15 @@ export async function enrichZzzEvents(master: SourcePage, incoming: Event[], sto
         try {
             const page = await read(url);
             const count = indexPage(page, topic ? specialized : history, topic ? label(topic) || globalThis.undefined : globalThis.undefined);
-            const parsed = topic ? extractTopic(page, now) : globalThis.undefined;
+            // Only dated version listings can supply missing events. Category lists still provide subtype evidence.
+            const parsed = extractTopic(topic ? page : {
+                ...page, tables: page.tables.filter(table => /^Version \d/i.test(table.heading.trim()))
+            }, now);
             if (!count && !parsed?.recognizedTables) { throw new Error('No linked event rows recognized.'); }
             for (const event of parsed?.events ?? []) {
                 const key = article(event.url);
                 if (!key || key === slug || known.has(key)) { continue; }
+                if (!topic) { fallback.push(event); continue; }
                 known.add(key);
                 combined.push(event);
             }
@@ -107,6 +112,13 @@ export async function enrichZzzEvents(master: SourcePage, incoming: Event[], sto
         } catch (error) {
             outcomes.push({ id, url, count: 0, status: 'failed', error: String(error) });
         }
+    }
+    // Prefer the master and type pages regardless of retry order.
+    for (const event of fallback) {
+        const key = article(event.url);
+        if (known.has(key)) { continue; }
+        known.add(key);
+        combined.push(event);
     }
     function enrich(event: Event): Event {
         if (event.source !== 'parser') { return event; }

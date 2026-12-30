@@ -392,20 +392,20 @@ describe("weekly synchronization", () => {
         expect(theater.find(event => event.schedule.startDate === '2026-12-01')?.schedule.endDate).toBe('2026-12-31');
         expect(report.dynamic).toBe(0);
     });
-    it("resets Silver Palace daily and weekly tasks at 04:00 server time", () => {
+    it("resets Silver Palace daily and weekly tasks at 04:00 Americas server time (UTC-5)", () => {
         const profile = GAME_PROFILES.find(game => game.id === "silver-palace")!;
-        const before = recurringEvents(profile, new Date("2026-12-16T19:59:59Z"));
-        const after = recurringEvents(profile, new Date("2026-12-16T20:00:00Z"));
-        expect(after.map(event => event.id)).toEqual(before.map(event => event.id));
+        const before = recurringEvents(profile, new Date("2026-12-16T08:59:59Z"));
+        const after = recurringEvents(profile, new Date("2026-12-16T09:00:00Z"));
+        expect(new Set(after.map(event => event.id))).toEqual(new Set(before.map(event => event.id)));
         expect(after.find(event => event.name === "Hilbert's Hotel")?.schedule).toMatchObject({
-            recurrence: "weekly", startDate: "2026-12-13T20:00:00.000Z", endDate: "2026-12-20T19:59:59.000Z"
+            recurrence: "weekly", startDate: "2026-12-14T09:00:00.000Z", endDate: "2026-12-21T08:59:59.000Z"
         });
-        expect(before[0].schedule.startDate).toBe("2026-12-15T20:00:00.000Z");
-        expect(currentEventOccurrence(before[0], new Date("2026-12-16T20:00:00Z"))).toEqual(after[0]);
+        expect(before[0].schedule.startDate).toBe("2026-12-15T09:00:00.000Z");
+        expect(currentEventOccurrence(before[0], new Date("2026-12-16T09:00:00Z"))).toEqual(after[0]);
         expect(after[0]).toMatchObject({
             name: "Daily Activities", url: "https://silverpalacegame.wiki/guides/daily-and-weekly-routine/",
             classification: { type: EventType.Activity, subType: "Daily" },
-            schedule: { recurrence: "daily", startDate: "2026-12-16T20:00:00.000Z", endDate: "2026-12-17T19:59:59.000Z" }
+            schedule: { recurrence: "daily", resetClock: {utcOffset: -300, hour: 4}, startDate: "2026-12-16T09:00:00.000Z", endDate: "2026-12-17T08:59:59.000Z" }
         });
     });
     it("requires version sources except for recurring-only games", async () => {
