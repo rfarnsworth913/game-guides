@@ -26,7 +26,7 @@
 }
 .editor-panel-heading > .editor-delete-group { flex-shrink: 0; margin: 0; color: #fff; background: #991b1b; border: 1px solid #b91c1c; font-weight: 600; }
 .editor-panel-heading > .editor-delete-group:hover { color: #fff; background: #7f1d1d; border-color: #991b1b; }
-.editor-panel-heading > .editor-delete-group:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.editor-panel-heading > .editor-delete-group:focus-visible { outline: 2px solid var(--color-accent-ink, var(--color-primary)); outline-offset: 3px; }
 .section-editor-overview, .section-editor-template-details {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

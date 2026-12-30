@@ -20,6 +20,22 @@ describe('Story guide header', () => {
         await fixture.whenStable();
         return { fixture, header: fixture.componentInstance, root: fixture.nativeElement as HTMLElement };
     }
+    it('uses the guide identity and shows single-section navigation only while editing', async () => {
+        const { fixture, root } = await setup();
+        fixture.componentRef.setInput('regions', [region]);
+        fixture.componentRef.setInput('guideTitle', 'Campaign Guide');
+        fixture.componentRef.setInput('guideIcon', region.icon);
+        fixture.componentRef.setInput('canEdit', true);
+        fixture.detectChanges();
+        expect(root.querySelector('h1')?.textContent).toBe('Campaign Guide');
+        expect(root.querySelector('.guide-title-icon img')?.getAttribute('src')).toBe(region.icon);
+        expect(root.querySelector('[role=tablist], .mobile-region-select, .compact-region select')).toBeNull();
+        expect(root.querySelector('.story-mode-toggle')).toBeTruthy();
+        fixture.componentRef.setInput('editing', true);
+        fixture.detectChanges();
+        expect(root.querySelector('[role=tablist]')).toBeTruthy();
+        expect(root.querySelector('.add-region')).toBeTruthy();
+    });
     it('uses configured region artwork separately from its icon and keeps statistics accurate', async () => {
         const { fixture, root } = await setup();
         expect(root.querySelector<HTMLImageElement>('.region-artwork')?.getAttribute('src')).toBe(region.sectionImageUrl);

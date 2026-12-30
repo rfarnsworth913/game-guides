@@ -1,6 +1,5 @@
 :host { display: block; }
 
-// Only the global dashboard pins its widgets to the viewport.
 @media (min-width:1100px) and (min-height:700px) {
     main.dashboard-page {
         padding-block:18px 10px;
@@ -10,8 +9,6 @@
     .dashboard-page > .page-heading h1 {font-size:26px;margin:5px 0 4px}
     .dashboard-page > .page-heading p {font-size:12px}
     main.dashboard-page:has(> .game-overview) {gap:16px}
-    main.dashboard-page:not(:has(> .game-overview)) {height:calc(100dvh - 77px)}
-    .dashboard-page > gg-dashboard:not(.game-overview) {flex:1;min-height:0}
     .dashboard-page > footer {flex-shrink:0;margin:0;padding-top:8px}
 }
 
@@ -30,6 +27,6 @@
         overflow-wrap: anywhere;
 
         &:hover, &:focus-visible { background: var(--line); color: var(--color-text-primary); }
-        &[aria-current] { color: var(--color-primary); border-color: currentColor; }
+        &[aria-current] { color: var(--color-accent-ink, var(--color-primary)); border-color: currentColor; }
     }
 }

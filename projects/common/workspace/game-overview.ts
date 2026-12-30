@@ -12,6 +12,7 @@ export const GAME_FEATURES: { id: GameFeature; group: GameFeatureGroup; title: s
     { id: GameFeature.Plans, group: GameFeatureGroup.Progression, title: 'Planner', description: 'Goals and progress tracking.', icon: 'M8 4H4v18h16V4h-4M8 2h8v4H8Zm0 11 3 3 5-6' },
     { id: GameFeature.Farming, group: GameFeatureGroup.Progression, title: 'Farming', description: 'Material sources and farming plans.', icon: 'M12 22V12M12 16C3 16 3 7 3 7c9 0 9 9 9 9Zm0-4C12 3 21 3 21 3s0 9-9 9Z' },
     { id: GameFeature.Achievements, group: GameFeatureGroup.Completion, title: 'Achievements', description: 'Achievement categories and completion.', icon: 'M8 3h8v8a4 4 0 0 1-8 0Zm0 2H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5m-4 2v6m-5 0h10' },
+    { id: GameFeature.Collections, group: GameFeatureGroup.Completion, title: 'Collections', description: 'Collection checklists from the story guide.', icon: 'M3 6h18v15H3ZM7 3h10M8 10h8M8 14h8M8 18h5' },
 ];
 
 export const GAME_FEATURE_GROUPS = Object.values(GameFeatureGroup).map(title => ({
@@ -51,7 +52,7 @@ export function defaultGameOverview(id: string): GameRegistration {
     const game = GAMES.find(item => item.id === id);
     return { gameId: id, name: game?.name ?? id, short: game?.short ?? id.slice(0, 4).toUpperCase(), subtitle: game?.subtitle ?? '',
         color: game?.color ?? 'var(--color-primary)', description: '', genres: [], icon: '', banner: '',
-        features: Object.fromEntries(GAME_FEATURES.map(item => [item.id, { feature: item.id, visibility: GameVisibility.Public }])), visibility: GameVisibility.Public, revision: 0 };
+        features: Object.fromEntries(GAME_FEATURES.filter(item => item.id !== GameFeature.Collections).map(item => [item.id, { feature: item.id, visibility: GameVisibility.Public }])), visibility: GameVisibility.Public, revision: 0 };
 }
 function validMaps(value: unknown): boolean {
     if (!Array.isArray(value)) {return false;}
@@ -85,7 +86,8 @@ export function gameOverviewErrors(value: unknown): Partial<Record<GameOverviewF
         !Object.entries(game.features).every(([key, value]) => isGameFeature(key) &&
             value && typeof value === 'object' && value.feature === key && [GameVisibility.Public, GameVisibility.Editors].includes(value.visibility) &&
             (!Object.hasOwn(value, 'alias') || (typeof value.alias === 'string' && value.alias.length <= 48 && !!value.alias.trim())) &&
-            Object.keys(value).every(field => ['feature', 'visibility', 'alias'].includes(field) || (field === 'maps' && key === GameFeature.Story)))) {errors.features = 'Choose supported features with matching IDs and public or editor visibility.';}
+            (!Object.hasOwn(value, 'icon') || (typeof value.icon === 'string' && value.icon.length <= 2048 && !!storyImageUrl(value.icon))) &&
+            Object.keys(value).every(field => ['feature', 'visibility', 'alias', 'icon'].includes(field) || (field === 'maps' && key === GameFeature.Story)))) {errors.features = 'Choose supported features with matching IDs and public or editor visibility.';}
     if (game.features?.story && Object.hasOwn(game.features.story, 'maps') && !validMaps(game.features.story.maps)) {
         errors.features = 'Give each interactive map a title and a unique HTTPS address without credentials.';
     }

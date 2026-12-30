@@ -16,6 +16,8 @@ import type { storyProgress } from '../../utils/story-progress';
 })
 export class StoryGuideHeader {
     private readonly destroy = inject(DestroyRef);
+    readonly guideTitle = input('Story Guide');
+    readonly guideIcon = input('');
     readonly gameName = input.required<string>();
     readonly updated = input('');
     readonly regions = input<Entry[]>([]);
@@ -44,6 +46,8 @@ export class StoryGuideHeader {
     readonly mobileSearch = signal(false);
     readonly compactProgressExpanded = signal(false);
     readonly failedBackground = signal('');
+    readonly showNavigation = computed(() => this.regions().length > 1 || this.editing());
+    readonly failedIcon = signal('');
     readonly background = computed(() => storyImageUrl(this.region()?.sectionImageUrl ?? ''));
     readonly overall = computed(() => this.progress()[0] ?? { total: 0, completed: 0, percent: 0 });
     readonly toolbar = viewChild<ElementRef<HTMLElement>>('toolbar');

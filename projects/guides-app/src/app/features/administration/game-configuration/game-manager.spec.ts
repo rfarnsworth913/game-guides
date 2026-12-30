@@ -30,8 +30,9 @@ describe('Game management editor', () => {
     it('shows image picker previews and feature icons and puts identifiers in Advanced', async () => {
         const game = { ...defaultGameOverview('genshin'), icon: 'https://example.com/icon.png', banner: 'https://example.com/banner.png', subtitle: 'Legacy tagline' };
         const { fixture, component, root } = await setup({ action: 'edit', id: game.gameId }, [game]);
-        expect(root.querySelectorAll('gg-image-selector')).toHaveLength(2);
-        expect([...root.querySelectorAll<HTMLImageElement>('.image-preview')].map(image => image.src)).toEqual([game.icon, game.banner]);
+        expect(root.querySelectorAll('#game-overview-panel gg-image-selector')).toHaveLength(2);
+        expect(root.querySelectorAll('#game-features-panel gg-image-selector')).toHaveLength(0);
+        expect([...root.querySelectorAll<HTMLImageElement>('#game-overview-panel .image-preview')].map(image => image.src)).toEqual([game.icon, game.banner]);
         expect(root.querySelectorAll('.game-feature svg path')).toHaveLength(GAME_FEATURES.length);
         expect(root.textContent).not.toContain('Tagline');
         expect(root.querySelector<HTMLElement>('#game-advanced-panel')!.hidden).toBe(true);
@@ -73,7 +74,15 @@ describe('Game management editor', () => {
         root.querySelector<HTMLButtonElement>('#game-features-tab')!.click();
         fixture.detectChanges();
         expect(root.querySelector<HTMLElement>('#game-features-panel')!.hidden).toBe(false);
+        const collections = root.querySelector<HTMLInputElement>('[aria-label="Enable Collections"]')!;
+        expect(collections.checked).toBe(false);
+        const achievements = root.querySelector('[aria-label="Enable Achievements"]')!;
+        expect(achievements.compareDocumentPosition(collections) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        collections.click();
+        component.setFeatureAlias(GameFeature.Collections, 'Collectibles');
+        component.setFeatureVisibility(GameFeature.Collections, GameVisibility.Editors);
         const alias = root.querySelector<HTMLInputElement>('[aria-label="Story Guide alias"]')!;
+        component.draft!.features.story!.icon = 'https://example.com/guide.png';
         alias.value = '  Quests  ';
         alias.dispatchEvent(new Event('input'));
         component.setFeatureVisibility(GameFeature.Story, GameVisibility.Editors);
@@ -89,7 +98,14 @@ describe('Game management editor', () => {
         expect(component.tab()).toBe('advanced');
         expect(component.draft!.features.story?.visibility).toBe('editors');
         expect(component.draft!.features.events).toBeUndefined();
+        const closed = vi.fn();
+        component.closed.subscribe(closed);
         await component.save();
+        expect(closed).toHaveBeenCalledTimes(1);
+        expect(store.saveGameOverview.mock.calls[0][0].features.collections).toEqual({
+            feature: GameFeature.Collections, alias: 'Collectibles', visibility: GameVisibility.Editors
+        });
+        expect(store.saveGameOverview.mock.calls[0][0].features.story?.icon).toBe('https://example.com/guide.png');
         expect(store.saveGameOverview.mock.calls[0][0].features.story?.alias).toBe('Quests');
         expect(store.saveGameOverview.mock.calls[0][0].features.story?.visibility).toBe('editors');
     });

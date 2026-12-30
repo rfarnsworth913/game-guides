@@ -3,11 +3,15 @@
         @if (failedBackground() !== image) { <img class="region-artwork" [src]="image" alt="" (error)="failedBackground.set(image)" /> }
     }
     <div class="story-guide-hero">
-        <div class="guide-title-icon" aria-hidden="true"><ng-container *ngTemplateOutlet="book" /></div>
-        <div class="guide-title"><p class="guide-game-name">{{ gameName() }}</p><h1>Story Guide</h1><p>Keep your next objective in sight.</p></div>
+        <div class="guide-title-icon" aria-hidden="true">@if (guideIcon() && failedIcon() !== guideIcon()) {
+            <img [src]="guideIcon()" alt="" width="36" height="36" style="object-fit: contain" (error)="failedIcon.set(guideIcon())" />
+        } @else { <ng-container *ngTemplateOutlet="book" /> }</div>
+        <div class="guide-title"><p class="guide-game-name">{{ gameName() }}</p><h1>{{ guideTitle() }}</h1><p>Keep your next objective in sight.</p></div>
         @if (updated()) { <span class="guide-last-updated"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v16H3Zm4-3v6m10-6v6M3 11h18m-13 4h2m4 0h2" /></svg>Last Updated: {{ updated() }}</span> }
     </div>
+    @if (showNavigation() || canEdit()) {
     <div class="region-navigation">
+        @if (showNavigation()) {
         <div class="story-tabs" role="tablist" aria-label="Story guide sections" (keydown)="regionKey.emit($event)">
             @for (section of regions(); track section.id) {
                 <button type="button" role="tab" [id]="'story-tab-' + section.id" [attr.aria-selected]="region()?.id === section.id" aria-controls="story-section-content"
@@ -19,9 +23,11 @@
         <label class="mobile-region-select"><span class="sr-only">Story region</span><select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
             @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
         </select></label>
+        }
         @if (editing()) { <button type="button" class="add-region" [disabled]="busy()" (click)="addRegion.emit()">+ Add section</button> }
         <ng-container *ngTemplateOutlet="editSwitch" />
     </div>
+    }
     @if (region(); as section) {
         <div class="story-overview" [class.collapsed]="!statisticsExpanded()">
             <div class="region-overview-heading">
@@ -46,11 +52,15 @@
 </div>
 <div class="compact-toolbar-slot">
     <div #toolbar class="story-sticky-header compact-story-toolbar" [class.visible]="compact()" [class.search-open]="mobileSearch()" [inert]="!compact()" [attr.aria-hidden]="!compact() ? 'true' : null">
+        @if (showNavigation()) {
         <label class="compact-region"><ng-container *ngTemplateOutlet="regionIcon; context: { $implicit: region() }" /><span class="sr-only">Story region</span>
             <select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
                 @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
             </select>
         </label>
+        } @else {
+            <strong class="compact-region">{{ region()?.name || guideTitle() }}</strong>
+        }
         <div #progressArea class="compact-progress-area">
             <button #progressToggle type="button" class="compact-progress" [attr.aria-expanded]="compactProgressExpanded()" aria-controls="compact-progress-details" [attr.aria-label]="compactProgressExpanded() ? 'Hide progress details' : 'Show progress details'" (click)="compactProgressExpanded.set(!compactProgressExpanded())">
                 <strong>{{ overall().percent }}%</strong><small>{{ overall().completed }} / {{ overall().total }}</small>

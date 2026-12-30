@@ -1,5 +1,5 @@
 import type { UserGameLibrary, GameRegistration, UserGamePreference, UserGameCollection } from '@lib/types';
-import { validGameId, canAccessFeature, canAccessGame } from './game-overview';
+import { validGameId, isGameFeature, canAccessFeature, canAccessGame } from './game-overview';
 export function emptyGameLibrary(): UserGameLibrary {
     return { revision: 0, games: [], pinnedOrder: [], collections: [], preferences: {viewMode:'grid',sortBy:'name-asc',collapsedSections:{pinnedGames:false,recentlyUsed:false,collections:false}} };
 }
@@ -9,7 +9,7 @@ const date = (value: unknown) => typeof value === 'string' && value.length <= 40
 function preference(value:unknown):value is UserGamePreference {
     return record(value) && validGameId(value['gameId']) && typeof value['isFavorite']==='boolean' && typeof value['isPinned']==='boolean' &&
         (value['lastAccessedAt']===globalThis.undefined || date(value['lastAccessedAt'])) &&
-        (value['lastVisitedFeatureId']===globalThis.undefined || typeof value['lastVisitedFeatureId']==='string' && ['dashboard','story','characters','teams','inventory','plans','events','farming','achievements'].includes(value['lastVisitedFeatureId'])) &&
+        (value['lastVisitedFeatureId']===globalThis.undefined || typeof value['lastVisitedFeatureId']==='string' && (value['lastVisitedFeatureId']==='dashboard' || isGameFeature(value['lastVisitedFeatureId']))) &&
         Object.keys(value).every(key=>['gameId','isFavorite','isPinned','lastAccessedAt','lastVisitedFeatureId'].includes(key));
 }
 function collection(value:unknown):value is UserGameCollection {

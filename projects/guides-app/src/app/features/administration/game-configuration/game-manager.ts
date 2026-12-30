@@ -171,7 +171,12 @@ export class GameManager implements OnInit {
     resetColor(): void {if (this.draft) {this.draft.color = defaultGameOverview(this.draft.gameId).color;}}
     previewColor(): string | null {return this.errors().color ? null : this.draft?.color ?? null;}
     close(): void {if (!this.busy()) {this.closed.emit();}}
-    cancelEdit(): void {if (!this.busy()) {this.draft = null; this.error.set('');}}
+    cancelEdit(): void {if (!this.busy()) {this.finishEdit();}}
+    private finishEdit(): void {
+        this.draft = null;
+        this.error.set('');
+        if (this.request().action !== 'list') {this.closed.emit();}
+    }
     private rememberSaved(game: GameRegistration): void {
         this.registry.update(games => [...games.filter(item => item.gameId !== game.gameId), game].sort((a, b) => a.name.localeCompare(b.name)));
     }
@@ -198,7 +203,7 @@ export class GameManager implements OnInit {
             working.icon = await this.iconPicker()?.commitPendingUpload() ?? working.icon;
             working.banner = await this.bannerPicker()?.commitPendingUpload() ?? working.banner;
             if (!created || pendingUploads) {this.rememberSaved(await this.store.saveGameOverview(working));}
-            this.draft = null;
+            this.finishEdit();
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Could not save the game.';
             this.error.set(created ? 'The game was created, but some changes could not be saved. Retry here without creating another game. ' + message : message);

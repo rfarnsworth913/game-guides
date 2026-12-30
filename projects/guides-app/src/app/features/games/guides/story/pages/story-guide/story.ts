@@ -88,6 +88,8 @@ export class Story {
     readonly header = viewChild(StoryGuideHeader);
     readonly stickyHeight = signal(72);
     readonly game = input.required<string>();
+    readonly guideTitle = input('Story Guide');
+    readonly guideIcon = input('');
     readonly gameName = input('');
     readonly updated = input('');
     readonly gameTitle = computed(() => this.gameName() || GAMES.find(game => game.id === this.game())?.name || this.game());

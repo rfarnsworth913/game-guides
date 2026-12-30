@@ -20,6 +20,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ThemeService } from "../../core/theme/theme.service";
 import { GameTheme } from "../../models/types/index";
 import { Entry, GAMES, Kind, validEntries, WorkspaceStore } from "../../core/state/workspace.store";
+import { storyLinks } from '@common/quests/story-links';
 import { Achievements } from "../../features/games/completion/achievements/pages/achievements/achievements";
 import { Story } from "../../features/games/guides/story/pages/story-guide/story";
 import { Characters } from "../../features/games/collection/characters/pages/characters/characters";
@@ -104,6 +105,27 @@ export class Workspace {
     readonly scoped = computed(() =>
         this.store.entries().filter((e) => !this.context() || e.game === this.context()!.gameId),
     );
+    readonly collectionLinks = computed(() => {
+        const game = this.context();
+        if (!game || !canAccessFeature(game, 'story', this.store.canEdit())) {return [];}
+        const entries = this.scoped();
+        const links = storyLinks(entries, game.gameId);
+        return entries.filter(entry => entry.kind === 'story').flatMap(entry => {
+            const checklists = [entry.storyContent, entry.worldQuests, entry.mainStory, entry.sideStories,
+                entry.patchOverview, entry.lore, entry.characterInformation, entry.eventStory]
+                .flatMap(template => template?.groups ?? [])
+                .filter(group => group.worldQuestMode === 'collectionChecklist');
+            if (!checklists.length) {
+                return [];
+            }
+            return [{
+                id: entry.id,
+                name: entry.name,
+                url: links.url(entry),
+                titles: checklists.map(group => group.title).join(', '),
+            }];
+        });
+    });
     readonly search = signal('');
     readonly category = signal('');
     readonly rarity = signal('');

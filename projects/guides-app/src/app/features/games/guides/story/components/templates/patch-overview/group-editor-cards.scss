@@ -24,7 +24,7 @@
     .reference-input svg { position: absolute; inset-inline-start: 12px; color: var(--color-text-secondary); }
     .reference-input input { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding-inline: 38px 44px; min-height: 44px; font-weight: 400; }
     .group-reference a { position: absolute; inset-inline-end: 0; bottom: 0; width: 44px; height: 44px; }
-    .group-reference a:hover, .patch-help:hover { color: var(--color-primary); }
+    .group-reference a:hover, .patch-help:hover { color: var(--color-accent-ink, var(--color-primary)); }
 }
 .group-header-tracking-settings {
     margin-bottom: 20px;
@@ -36,7 +36,7 @@
         &::before { content: ''; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--color-text-secondary); }
         &:checked { background: var(--color-primary); }
         &:checked::before { margin-inline-start: auto; background: var(--color-bg-primary); }
-        &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+        &:focus-visible { outline: 2px solid var(--color-accent-ink, var(--color-primary)); outline-offset: 3px; }
     }
 }
 .patch-help svg, .group-reference svg, .quest-details summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

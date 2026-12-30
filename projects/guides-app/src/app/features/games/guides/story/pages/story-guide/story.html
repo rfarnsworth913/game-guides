@@ -1,4 +1,4 @@
-<gg-story-guide-header [gameName]="gameTitle()" [updated]="updated()" [regions]="sections()" [region]="active()"
+<gg-story-guide-header [guideTitle]="guideTitle()" [guideIcon]="guideIcon()" [gameName]="gameTitle()" [updated]="updated()" [regions]="sections()" [region]="active()"
     [subsectionCount]="readableSubsections().length" [progress]="progressCircles()" [categoryIcon]="topicIcon"
     [canEdit]="canEdit()" [editing]="editMode()" [busy]="busy()" [editorOpen]="editor !== null || deleting !== null" [resetting]="resetting()"
     [query]="searchQuery()" (queryChange)="searchQuery.set($event)" [searchResults]="searchResults()" (resultSelected)="openSearchResult($event)"
@@ -17,7 +17,7 @@
     </div>
 </gg-story-guide-header>
 @if (active(); as section) {
-    <section id="story-section-content" role="tabpanel" aria-labelledby="story-region-title" tabindex="0">
+    <section id="story-section-content" [attr.role]="sections().length > 1 || editMode() ? 'tabpanel' : 'region'" aria-labelledby="story-region-title" tabindex="0">
         <div class="story-content-layout">
             @if (readableSubsections().length) {
                 <nav class="story-outline" aria-label="Guide contents">

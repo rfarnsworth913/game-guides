@@ -1,5 +1,6 @@
 export enum GameFeature {
     Achievements = "achievements",
+    Collections = "collections",
     Characters = "characters",
     Events = "events",
     Farming = "farming",

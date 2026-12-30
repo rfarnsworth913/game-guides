@@ -189,7 +189,7 @@
         clip-path: inset(50%);
     }
     .patch-content-cell a:hover {
-        color: var(--color-primary);
+        color: var(--color-accent-ink, var(--color-primary));
     }
     .patch-empty {
         text-align: center;
