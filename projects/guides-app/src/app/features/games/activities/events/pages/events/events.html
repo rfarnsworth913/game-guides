@@ -49,34 +49,65 @@
     @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
     @if (store.loading() || !store.initialized()) { <p class="events-empty" role="status">Loading events...</p> }
     @else {
-        @if (view() === 'list') {
-            @if (redemptions.message()) { <p role="status">{{ redemptions.message() }}</p> }
-            <section class="event-list-overview" aria-label="Event overview">
-                <div class="event-overview-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><div><h2>{{ listHeading() }}</h2><p>{{ listDescription() }}</p></div></div>
-                <div class="event-overview-stat"><span>Total</span><strong>{{ listStats().total }}</strong></div>
-                <button type="button" class="event-overview-stat is-success" [attr.aria-pressed]="summaryFilter() === 'completed'" (click)="showSummary('completed')"><span>Completed</span><strong>{{ listStats().completed }}</strong></button>
-                <div class="event-overview-stat event-overview-progress"><span class="event-progress-ring" [style.--progress]="listStats().percent + '%'" aria-hidden="true"></span><div><span>Progress</span><strong>{{ listStats().percent }}%</strong></div></div>
-                <div class="event-overview-stat"><span>Remaining</span><strong>{{ listStats().remaining }}</strong></div>
-                <div class="event-overview-stat" [class.is-overdue]="listStats().overdue > 0"><span>Overdue</span><strong>{{ listStats().overdue }}</strong></div>
-            </section>
-        } @else {
-        <section class="event-balance-summary" aria-label="Balanced event plan">
-            <div class="event-summary-stats">
-                <button type="button" [attr.aria-pressed]="summaryFilter() === 'scheduled'" (click)="showSummary('scheduled')"><span>Scheduled</span><strong>{{ scheduledCount() }}</strong><small>{{ remainingCount() }} remaining tasks</small></button>
-                <button type="button" (click)="backlogOpen.set(true)"><span>Unscheduled</span><strong>{{ backlog().length }}</strong><small>Open backlog</small></button>
-                <button type="button" [attr.aria-pressed]="summaryFilter() === 'completed'" (click)="showSummary('completed')"><span>Completed</span><strong>{{ completedCount() }}</strong><small>Review completed events</small></button>
-                <button type="button" aria-controls="events-controls" [attr.aria-expanded]="controlsOpen()" (click)="setControlsOpen(true)"><span>Tasks per day</span><strong>{{ maxPerDay() || (balanceEnabled() ? balancePlan().dailyLimit : 'Auto') }}</strong><small>{{ maxPerDay() ? 'Configured daily limit' : 'Automatic capacity' }}</small></button>
-            </div>
-            <button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button>
+        @if (view() === 'list' && redemptions.message()) { <p role="status">{{ redemptions.message() }}</p> }
+        <section class="event-list-overview" aria-label="Event overview">
+            <div class="event-overview-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><div><h2>{{ listHeading() }}</h2><p>{{ listDescription() }}</p></div></div>
+            <div class="event-overview-stat"><span>Total</span><strong>{{ listStats().total }}</strong></div>
+            <button type="button" class="event-overview-stat is-success" [attr.aria-pressed]="summaryFilter() === 'completed'" (click)="showSummary('completed')"><span>Completed</span><strong>{{ listStats().completed }}</strong></button>
+            <div class="event-overview-stat event-overview-progress"><span class="event-progress-ring" [style.--progress]="listStats().percent + '%'" aria-hidden="true"></span><div><span>Progress</span><strong>{{ listStats().percent }}%</strong></div></div>
+            <div class="event-overview-stat"><span>Remaining</span><strong>{{ listStats().remaining }}</strong></div>
+            <div class="event-overview-stat" [class.is-overdue]="listStats().overdue > 0"><span>Overdue</span><strong>{{ listStats().overdue }}</strong></div>
         </section>
-        }
         @if (summaryFilter() !== 'all') { <div class="events-summary-filter" role="status">Showing {{ summaryFilter() }} events <button type="button" (click)="summaryFilter.set('all')">Show all events</button></div> }
         @if (balanceEnabled()) {
             <p class="events-help">Balanced plan · Next 30 days · Up to {{ maxPerDay() || balancePlan().dailyLimit }} tasks/day. Limited-time events are scheduled at least 7 days before expiry when possible. The date range shows assigned days. Manual dates are kept. Checking off events does not move other tasks.</p>
             @for (conflict of balancePlan().conflicts; track conflict) { <p class="alert" role="alert">{{ conflict }}</p> }
         }
         @if (view() === 'calendar') {
-            <div class="event-calendar-toolbar"><h2 aria-live="polite">{{ monthLabel() }}</h2><div class="event-month-actions"><button type="button" aria-label="Previous month" (click)="changeMonth(-1)">&#8249;</button><button type="button" (click)="today()">Today</button><button type="button" aria-label="Next month" (click)="changeMonth(1)">&#8250;</button></div></div>
+            <div class="event-calendar-toolbar">
+                <h2 aria-live="polite">{{ calendarLabel() }}</h2>
+                <div class="event-summary-stats" role="group" aria-label="Balanced event plan">
+                    <button type="button" (click)="showSummary('scheduled')">Scheduled <strong>{{ scheduledCount() }}</strong></button>
+                    <button type="button" aria-controls="events-controls" [attr.aria-expanded]="controlsOpen()" (click)="setControlsOpen(true)">Tasks per day <strong>{{ maxPerDay() || (balanceEnabled() ? balancePlan().dailyLimit : 'Auto') }}</strong></button>
+                    <button type="button" [disabled]="busy()" (click)="setBalance(true); rebalance()">Rebalance</button>
+                </div>
+                <div class="event-view-switch" role="group" aria-label="Days shown">
+                    @for (span of [1, 3, 4, 7, 0]; track span) {
+                        <button type="button" [class.active]="calendarSpan() === span" [attr.aria-pressed]="calendarSpan() === span" (click)="setCalendarSpan(span)">{{ span ? span + (span === 1 ? ' day' : ' days') : 'Month' }}</button>
+                    }
+                </div>
+                <div class="event-month-actions"><button type="button" [attr.aria-label]="calendarSpan() ? 'Previous days' : 'Previous month'" (click)="shiftCalendar(-1)">&#8249;</button><button type="button" (click)="today()">Today</button><button type="button" [attr.aria-label]="calendarSpan() ? 'Next days' : 'Next month'" (click)="shiftCalendar(1)">&#8250;</button></div></div>
+            @if (calendarSpan()) {
+                <div class="board-scroll" tabindex="0" role="region" aria-label="Events by game and day">
+                    <table class="event-calendar game-board" [style.min-width.px]="150 + calendarSpan() * 175">
+                        <caption class="visually-hidden">Events for {{ calendarLabel() }}</caption>
+                        <thead><tr><th scope="col">Game</th>
+                            @for (day of days(); track day.key) {
+                                <th scope="col"><button type="button" class="event-day-button" (click)="selectedDay.set(day.key)">
+                                    <time [attr.datetime]="day.key" [attr.aria-current]="day.today ? 'date' : null">{{ calendarDayLabel(day.date) }}</time>
+                                </button></th>
+                            }
+                        </tr></thead>
+                        <tbody>
+                            @for (row of calendarRows(); track row.game.gameId) {
+                                <tr [style.--game]="gameColor(row.game.gameId)">
+                                    <th scope="row">
+                                        <span #gameLabel class="board-game-name"
+                                            (mouseenter)="gameLabel.title = gameLabel.scrollWidth > gameLabel.clientWidth ? row.game.name : ''">{{ row.game.name }}</span>
+                                    </th>
+                                    @for (cell of row.cells; track cell.day.key) {
+                                        <td [class.today]="cell.day.today">
+                                            @for (entry of cell.entries; track eventKey(entry)) {
+                                                <ng-container *ngTemplateOutlet="calendarCard; context: { $implicit: entry, day: cell.day }" />
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            } @empty {<tr><td [attr.colspan]="calendarSpan()+1">No events for these dates and filters.</td></tr>}
+                        </tbody>
+                    </table>
+                </div>
+            } @else {
             <table class="event-calendar"><caption class="visually-hidden">Events for {{ monthLabel() }}</caption>
                 <thead><tr>@for (weekday of weekdays; track weekday) { <th scope="col">{{ weekday }}</th> }</tr></thead>
                 <tbody>@for (week of weeks(); track $index) { <tr>@for (day of week; track day.key) {
@@ -84,21 +115,12 @@
                         <div class="event-day-heading"><button type="button" class="event-day-button" [attr.aria-label]="'View events for ' + dayLabel(day.date)" (click)="selectedDay.set(day.key)"><time [attr.datetime]="day.key" [attr.aria-current]="day.today ? 'date' : null">{{ day.date.getDate() }}</time></button>
                         @if (balanceEnabled() && day.events.length) { <span class="event-day-count" [attr.title]="remaining(day.events) + ' remaining / ' + (maxPerDay() || balancePlan().dailyLimit) + ' daily capacity'">{{ remaining(day.events) }} / {{ maxPerDay() || balancePlan().dailyLimit }}</span> }</div>
                         @for (entry of day.events; track eventKey(entry)) {
-                            <div class="calendar-event" [class.is-completed]="entry.completed" [class.is-pinned]="!!manualPins()[eventKey(entry)]" [style.--event-game-color]="gameColor(entry.game)">
-                                @let login = loginOnly(entry);
-                                @let bonus = this.bonus(entry);
-                                @let claim = login && day.today ? currentLogin(entry) : null;
-                                <input ggCheckbox type="checkbox" [checked]="bonus && !day.today ? false : login ? !!claim?.done || entry.completed : entry.completed" [indeterminate]="!bonus && !login && progress(entry).completed > 0 && !entry.completed" [disabled]="busy() || (bonus && (!bonus.key || !day.today)) || (login && !claim)" [attr.aria-label]="login ? 'Today’s login for ' + entry.name : 'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" />
-                                <span class="event-game-badge" [title]="gameName(entry.game)" [attr.aria-label]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>
-                                <a [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-describedby]="'event-tooltip-' + eventKey(entry) + '-' + day.key"><span class="calendar-event-name">{{ entry.name }}</span>@if (entry.eventDefinition?.classification?.subType?.trim(); as subtype) { <ng-container *ngTemplateOutlet="subtypeBadge; context: { $implicit: subtype, type: eventType(entry) }" /> }</a>
-                                <span role="tooltip" class="event-focus-tooltip" [id]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ tooltip(entry) }}</span>
-                                @if (timing(entry).urgent && !entry.completed) { <span class="event-deadline-warning" [attr.aria-label]="timing(entry).label">!</span> }
-                                @if (manualPins()[eventKey(entry)]) { <span class="event-pinned-mark" aria-label="Manually scheduled">&#9670;</span> }
-                            </div>
+                            <ng-container *ngTemplateOutlet="calendarCard; context: { $implicit: entry, day: day }" />
                         }
                     </td>
                 }</tr> }</tbody>
             </table>
+            }
         } @else {
             <div class="event-list-layout">
             <section class="event-list-main" aria-label="Events by game">
@@ -192,29 +214,7 @@
         @let expanded = expandedTasks().has(eventKey(entry));
         <div class="event-links">
         <a class="event-body" [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-description]="tooltip(entry)" [title]="entry.name">
-            <span class="event-title">
-                <strong>{{ entry.name }}</strong>
-                @let scheduled = balanceEnabled() && !(expanded && groups.length) && plannedDate(entry);
-                @if (showEventTypes() || scheduled || login) {
-                    <small class="event-meta">
-                        @if (showEventTypes()) {
-                            <span class="event-kind">{{ typeLabel(eventType(entry)) }}</span>
-                            @if (subtype) {
-                                <span class="event-subtype">&middot; {{ subtype }}</span>
-                            }
-                        }
-                        @if (scheduled) {
-                            @if (showEventTypes()) { <span aria-hidden="true">&middot;</span> }
-                            <span class="event-suggested">{{ manualPins()[eventKey(entry)] ? 'Pinned' : 'Scheduled' }} {{ shortDate(scheduled) }}</span>
-                        }
-                        @if (login) {
-                            @let left = progress(entry).total - progress(entry).completed;
-                            @if (showEventTypes() || scheduled) { <span aria-hidden="true">&middot;</span> }
-                            <span>{{ left }} {{ left === 1 ? 'login' : 'logins' }} left</span>
-                        }
-                    </small>
-                }
-            </span>
+            <ng-container *ngTemplateOutlet="eventTitle; context: { $implicit: entry, subtype, login, scheduled: !taskDay() && balanceEnabled() && !(expanded && groups.length) && plannedDate(entry) }" />
         </a>
         @if (walkthroughUrl(entry); as guide) {
             <a class="walkthrough-link" [href]="guide" target="_blank" rel="noopener noreferrer"
@@ -273,7 +273,9 @@
                             } @else { <svg lucideCalendar size="16" aria-hidden="true"></svg> }
                             <span class="task-caption">
                                 @if (group.title) { <strong>{{ group.title }}</strong> }
-                                @if (group.day) {
+                                @if (group.day && taskDay()) {
+                                    @if (!group.title) { Objectives }
+                                } @else if (group.day) {
                                     @if (group.title) { &middot; }
                                     <time [attr.datetime]="group.day">Scheduled {{ shortDate(group.day) }}</time>
                                 } @else if (group.late && group.remaining) {
@@ -299,12 +301,12 @@
                             }
                             @let closed = category.label && folded().has(category.key);
                             <div class="task-panel" [class.nested]="category.label" [class.closed]="closed" [attr.inert]="closed ? '' : null"><div>
-                            <div class="task-grid" [class.columns-one]="category.columns === 1" [class.columns-two]="category.columns === 2">
+                            <div class="task-grid" [style.--task-count]="category.rows.length" [class.columns-one]="category.columns === 1" [class.columns-two]="category.columns === 2">
                                 @for (row of category.rows; track row.id) {
                                     <div class="task-item"><label>
                                         <input ggCheckbox type="checkbox" [disabled]="busy() || !row.key || row.blocked || row.locked" [checked]="row.done" (change)="toggleTask(entry, row.key)" />
                                         <span>@if (row.step) { {{ row.step }}. }{{ row.title }}
-                                            @if (!group.day && row.assignedDay) { <small>Scheduled {{ shortDate(row.assignedDay) }}</small> }
+                                            @if (!taskDay() && !group.day && row.assignedDay) { <small>Scheduled {{ shortDate(row.assignedDay) }}</small> }
                                             @if (row.raid) { <small>After the {{ row.raid }} raid is defeated</small> }
                                             @else if (row.groupedByRelease && !row.start) { <small>Exact unlock unconfirmed</small> }
                                             @if (row.locked) { <small>{{ row.groupedByRelease ? 'Locked' : 'Unlocks ' + exactDate(row.start,false) }}</small> }
@@ -429,4 +431,59 @@
             </article>
         }
     </gg-redemption-codes>
+</ng-template>
+
+<ng-template #calendarCard let-entry let-day="day">
+    <div class="calendar-event" [class.is-completed]="entry.completed" [class.is-pinned]="!!manualPins()[eventKey(entry)]" [style.--event-game-color]="gameColor(entry.game)">
+        @let login = loginOnly(entry);
+        @let bonus = this.bonus(entry);
+        @let claim = login && day.today ? currentLogin(entry) : null;
+        <input ggCheckbox type="checkbox" [checked]="bonus && !day.today ? false : login ? !!claim?.done || entry.completed : entry.completed" [indeterminate]="!bonus && !login && progress(entry).completed > 0 && !entry.completed" [disabled]="busy() || (bonus && (!bonus.key || !day.today)) || (login && !claim)" [attr.aria-label]="login ? 'Today’s login for ' + entry.name : 'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (click)="$event.stopPropagation()" (change)="toggle(entry, $event)" />
+        @if (!calendarSpan()) {<span class="event-game-badge" [title]="gameName(entry.game)" [attr.aria-label]="gameName(entry.game)">{{ gameShort(entry.game) }}</span>}
+        <a [attr.href]="url(entry)" [attr.target]="external(entry) ? '_blank' : null" rel="noopener noreferrer" [attr.aria-disabled]="url(entry) ? null : 'true'" [attr.aria-describedby]="'event-tooltip-' + eventKey(entry) + '-' + day.key">
+            @if (calendarSpan()) {
+                <ng-container *ngTemplateOutlet="eventTitle; context: { $implicit: entry, subtype: distinctSubtype(entry), login }" />
+                <span class="board-status">
+                    <small [class.urgent]="timing(entry).urgent">{{ timing(entry).label }}</small>
+                </span>
+            } @else {
+                <span class="calendar-event-name">{{ entry.name }}</span>
+                @if (entry.eventDefinition?.classification?.subType?.trim(); as subtype) {
+                    <ng-container *ngTemplateOutlet="subtypeBadge; context: { $implicit: subtype, type: eventType(entry) }" />
+                }
+            }
+        </a>
+        <span role="tooltip" class="event-focus-tooltip" [id]="'event-tooltip-' + eventKey(entry) + '-' + day.key">{{ tooltip(entry) }}</span>
+        @if (timing(entry).urgent && !entry.completed) { <span class="event-deadline-warning" [attr.aria-label]="timing(entry).label">!</span> }
+        @if (manualPins()[eventKey(entry)]) { <span class="event-pinned-mark" aria-label="Manually scheduled">&#9670;</span> }
+        @if (calendarSpan()) {
+            @let counts = progress(entry);
+            @if (counts.total) {<b class="board-count">{{ counts.completed }} / {{ counts.total }}</b>}
+        }
+    </div>
+</ng-template>
+
+<ng-template #eventTitle let-entry let-subtype="subtype" let-login="login" let-scheduled="scheduled">
+    <span class="event-title">
+        <strong>{{ entry.name }}</strong>
+        @if (showEventTypes() || scheduled || login) {
+            <small class="event-meta">
+                @if (showEventTypes()) {
+                    <span class="event-kind">{{ typeLabel(eventType(entry)) }}</span>
+                    @if (subtype) {
+                        <span class="event-subtype">&middot; {{ subtype }}</span>
+                    }
+                }
+                @if (scheduled) {
+                    @if (showEventTypes()) { <span aria-hidden="true">&middot;</span> }
+                    <span class="event-suggested">{{ manualPins()[eventKey(entry)] ? 'Pinned' : 'Scheduled' }} {{ shortDate(scheduled) }}</span>
+                }
+                @if (login) {
+                    @let left = progress(entry).total - progress(entry).completed;
+                    @if (showEventTypes() || scheduled) { <span aria-hidden="true">&middot;</span> }
+                    <span>{{ left }} {{ left === 1 ? 'login' : 'logins' }} left</span>
+                }
+            </small>
+        }
+    </span>
 </ng-template>

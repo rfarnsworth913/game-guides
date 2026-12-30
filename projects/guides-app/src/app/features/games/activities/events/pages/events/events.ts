@@ -230,7 +230,40 @@ export class Events {
     });
     private planning(pins = this.manualPins(), latePins = this.latePins()) {return eventPlanning(this.entries(), new Date(this.now()), this.store.auth?.user()?.id ?? 'guest', this.game(), { maxPerDay: this.maxPerDay(), pins, latePins, preferWeekdays: this.preferWeekdays() });}
     private readonly balanceInputs = computed(() => this.planning().signature);
-    readonly days = computed(() => monthDays(this.month()).map(date => ({ date,
+    readonly calendarSpan = signal(4);
+    readonly calendarStart = signal<Date | null>(null);
+    readonly calendarDates = computed(() => {
+        if (!this.calendarSpan()) {return monthDays(this.month());}
+        const start = this.calendarStart() ?? (this.period() === 'next-month' ? this.periodBounds()!.start : new Date(this.now()));
+        return Array.from({length: this.calendarSpan()}, (_, offset) =>
+            new Date(start.getFullYear(), start.getMonth(), start.getDate() + offset));
+    });
+    readonly calendarLabel = computed(() => {
+        if (!this.calendarSpan()) {return this.monthLabel();}
+        const dates = this.calendarDates();
+        return new Intl.DateTimeFormat(undefined, {month:'short', day:'numeric', year:'numeric'}).formatRange(dates[0], dates[dates.length - 1]);
+    });
+    calendarDayLabel(date: Date): string {
+        return date.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});
+    }
+    shiftCalendar(direction: number): void {
+        if (!this.calendarSpan()) {this.changeMonth(direction); return;}
+        const start = this.calendarDates()[0];
+        const next = new Date(start.getFullYear(), start.getMonth(), start.getDate() + direction * this.calendarSpan());
+        this.calendarStart.set(next);
+        this.month.set(new Date(next.getFullYear(), next.getMonth(), 1));
+    }
+    setCalendarSpan(span: number): void {
+        if (!this.calendarSpan() && span) {
+            const month = this.month(), today = new Date(this.now());
+            this.calendarStart.set(month.getMonth() === today.getMonth() && month.getFullYear() === today.getFullYear() ? null : month);
+        }
+        this.calendarSpan.set(span);
+    }
+    readonly calendarRows = computed(() => this.games().map(game => ({
+        game, cells: this.days().map(day => ({day, entries: day.events.filter(entry => entry.game === game.gameId)}))
+    })).filter(row => row.cells.some(cell => cell.entries.length)));
+    readonly days = computed(() => this.calendarDates().map(date => ({ date,
         key: this.dayKey(date), currentMonth: date.getMonth() === this.month().getMonth(),
         today: this.dayKey(date) === this.dayKey(new Date(this.now())),
         events: this.periodBounds() && (date < this.periodBounds()!.start || date >= this.periodBounds()!.end) ? [] : this.filtered().filter(entry => this.balanceEnabled() ? this.displayDays(entry).includes(this.dayKey(date)) : occursOn(entry, date)),
@@ -461,6 +494,7 @@ export class Events {
     toggleGroup(group: string): void {this.selectedGroups.update(groups => groups.includes(group) ? groups.filter(value => value !== group) : [...groups, group]);}
     selectPeriod(period: EventDateRange): void {
         this.period.set(period);
+        this.calendarStart.set(null);
         if (period === 'all') {return;}
         const anchor = period === 'next-month' ? this.periodBounds()!.start : new Date(this.now());
         this.month.set(new Date(anchor.getFullYear(), anchor.getMonth(), 1));
@@ -475,7 +509,7 @@ export class Events {
     dayKey(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
     dayLabel(date: Date): string { return date.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
     changeMonth(offset: number): void { this.month.update(date => new Date(date.getFullYear(), date.getMonth() + offset, 1)); }
-    today(): void { const date = new Date(this.now()); this.month.set(new Date(date.getFullYear(), date.getMonth(), 1)); }
+    today(): void { this.calendarStart.set(null); const date = new Date(this.now()); this.month.set(new Date(date.getFullYear(), date.getMonth(), 1)); }
     timing(entry: Entry) {
         const endDate = this.cycleDeadline(entry);
         const definition = entry.eventDefinition;
@@ -529,8 +563,11 @@ export class Events {
         const timing = eventTiming({...entry,eventDefinition:{...definition,schedule:{...definition.schedule,endDate:end}}},this.now());
         return timing.label.replace('Ends in',cycle ? 'Cycle ends in' : 'Tasks end in');
     }
+    readonly taskDay = computed(() => this.backlogOpen() ? '' :
+        this.selectedDay() || (this.period() === 'today' ? this.dayKeyFromNow() : ''));
+
     taskSections(entry: Entry) {
-        const batches = this.tasks(entry);
+        const batches = this.tasks(entry, this.taskDay());
         const sections: typeof batches = [];
         for (const batch of batches) {
             const last = sections.at(-1);
@@ -553,11 +590,9 @@ export class Events {
                 ? end : null;
             const categories = this.taskCategories(section).map(category => {
                 const count = category.rows.length;
-                const narrative = section.category === 'Story' || section.rows[0].step;
-                const columns = narrative || category.rows.some(row=>row.title.length > 140) ? 1 :
-                    section.category === 'Stages' ? 3 : 2;
-                return {...category, key:JSON.stringify([key, category.rows[0].id]), count, columns,
-                    rows:this.hideDone() ? category.rows.filter(row=>!row.done) : category.rows};
+                const rows = this.hideDone() ? category.rows.filter(row=>!row.done) : category.rows;
+                const columns = Math.min(3, Math.max(1, Math.ceil(rows.length / 3)));
+                return {...category, key:JSON.stringify([key, category.rows[0].id]), count, columns, rows};
             });
             return {...section,key,title,deadline,categories};
         });
@@ -589,7 +624,7 @@ export class Events {
         if (!categories.size || (categories.size === 1 && !labels[0]?.explicit)) {return plain;}
         return [...categories.values()].map(group=>({...group,label:group.label || 'Other tasks'}));
     }
-    tasks(entry: Entry) {
+    tasks(entry: Entry, displayDay = '') {
         const jobs = taskJobs(entry);
         const range = this.periodBounds();
         const cycle = currentCycle(entry, this.now());
@@ -606,6 +641,8 @@ export class Events {
             const assigned = this.balanceEnabled() ? this.balancePlan().assignments[balanceKey(jobs[i])] ?? '' : '';
             const late = !!cycleEnd && assigned > balanceDay(new Date(cycleEnd.getTime()-1));
             const day = late ? '' : assigned;
+            // Filter before release windows combine batches from different days.
+            if (displayDay && this.balanceEnabled() && !late && day !== displayDay) {return [];}
             const prefix = active && rows[0].title.match(/^Cycle .+? — /)?.[0];
             const heading = prefix && rows.every(row => row.title.startsWith(prefix)) ? prefix : '';
             const inView = !!day && (!range || (day >= balanceDay(range.start) && day < balanceDay(range.end)));

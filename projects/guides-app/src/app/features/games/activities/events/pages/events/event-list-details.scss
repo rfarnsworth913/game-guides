@@ -48,7 +48,22 @@
 .task-total { margin-inline-start: auto; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
 .task-caption time, .event-steps small { color: var(--muted); font-size: 12px; }
 .event-steps small { display: block; font-weight: normal; }
-.task-grid { @include checklist-layout.grid(4px, 54rem, 32rem); margin-top: 8px; }
+.task-grid {
+    @include checklist-layout.grid(4px, 54rem, 32rem);
+    margin-top: 8px;
+
+    &:not(.columns-one) {
+        --task-columns: 3;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(max(3, round(up, var(--task-count) / var(--task-columns), 1)), auto);
+        &.columns-two { --task-columns: 2; }
+        @container (max-width: 54rem) { --task-columns: 2; }
+        @container (max-width: 32rem) {
+            grid-auto-flow: row;
+            grid-template-rows: none;
+        }
+    }
+}
 .task-item { min-width: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 20px; }
 .task-item a { margin-inline-start: 28px; font-size: 12px; }
 .event-steps label { display: flex; gap: 8px; align-items: flex-start; padding: 4px; min-height: 28px; }

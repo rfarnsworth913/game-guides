@@ -124,7 +124,7 @@ export function taskJobs(entry: Entry): Entry[] {
     });
 }
 
-export type DashboardObjective = Entry & { objectiveKey?: string; blocked?: string; loginDayKey?: string };
+export type DashboardObjective = Entry & { parentName?: string; objectiveTitle?: string; objectiveKey?: string; blocked?: string; loginDayKey?: string };
 
 /** A late claim consumes today's slot even if the original release was days ago. */
 export function loginForDay(entry: Entry, groups: ReturnType<typeof taskGroups>, jobs: Entry[], day: string, plan: BalancedEvents | null) {
@@ -161,13 +161,13 @@ export function dashboardObjectives(entry: Entry, now: Date, plan: BalancedEvent
             if (row.loginDate && row !== nextLogin) {continue;}
             if (!row.loginDate && ((eventDate(row.start)?.getTime() ?? 0) > now.getTime() ||
                 (eventDate(row.end,true)?.getTime() ?? Infinity) <= now.getTime())) {continue;}
-            result.push({...entry, name:entry.name + ' \u00b7 ' + row.title, completed:row.done,
+            result.push({...entry, parentName:entry.name, objectiveTitle:row.title, name:entry.name + ' \u00b7 ' + row.title, completed:row.done,
                 ...(row.loginDate ? {loginDayKey:today} : {}),
                 objectiveKey:row.key ?? row.id, blocked:!row.key ? 'Missing cycle' : row.blocked ? 'Complete prerequisite first' : ''});
         }
     }
     if (!route && rows.some(row => row.route) && !entry.completed) {
-        result.push({...entry,blocked:'Choose a route in Events',name:entry.name + ' \u00b7 Choose a route'});
+        result.push({...entry,parentName:entry.name,objectiveTitle:'Choose a route',blocked:'Choose a route in Events',name:entry.name + ' \u00b7 Choose a route'});
     }
     return result;
 }

@@ -52,6 +52,29 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         return { fixture, store, root: (fixture.nativeElement as HTMLElement) as HTMLElement };
     }
+    it('groups events by game and pages the selected number of days across years', () => {
+        const {fixture, root} = setup();
+        const page = fixture.componentInstance;
+        fixture.componentRef.setInput('game', '');
+        page.view.set('calendar');
+        page.selectPeriod('all');
+        page.setBalance(false);
+        fixture.detectChanges();
+        expect(root.querySelectorAll('.game-board thead time')).toHaveLength(4);
+        expect(root.querySelectorAll('.game-board tbody th')).toHaveLength(2);
+        expect(root.querySelector('.game-board .event-title strong')?.textContent).toBeTruthy();
+        expect(root.querySelector('.game-board .event-meta .event-kind')).not.toBeNull();
+        expect(root.querySelector('.game-board .board-status small')).not.toBeNull();
+        page.now.set(new Date(2026, 11, 29, 12).getTime());
+        root.querySelectorAll<HTMLButtonElement>('[aria-label="Days shown"] button')[3].click();
+        fixture.detectChanges();
+        expect(page.days()).toHaveLength(7);
+        expect(page.days()[6].key).toBe('2027-01-04');
+        page.shiftCalendar(1);
+        expect(page.days()[0].key).toBe('2027-01-05');
+        page.today();
+        expect(page.days()[0].key).toBe('2026-12-29');
+    });
     it('places game-specific codes after web login and before recurring tasks without scheduling codes', () => {
         const {fixture, store, root} = setup();
         const page = fixture.componentInstance;
@@ -89,9 +112,9 @@ describe('Event tracking', () => {
         expect(root.querySelector('.code-summary')?.textContent).toContain('1 available');
     });
     it('includes the active Silver Palace daily in today’s plan after the server reset', () => {
-        const now = new Date('2026-12-28T21:00:00Z');
+        const now = new Date('2026-12-28T10:00:00Z');
         const daily = {...event,game:'silver-palace',eventDefinition:eventFixture('Daily Activities',{
-            recurrence:EventRecurrence.Daily,startDate:'2026-12-28T20:00:00.000Z',endDate:'2026-12-29T19:59:59.000Z'
+            recurrence:EventRecurrence.Daily,startDate:'2026-12-28T09:00:00.000Z',endDate:'2026-12-29T08:59:59.000Z'
         })};
         expect(eventStatus(daily,now.getTime())).toBe('Active');
         const plan = eventPlanning([daily],now,'guest','silver-palace',{}).resolve(true);
@@ -269,6 +292,14 @@ describe('Event tracking', () => {
         expect(groups.map(group => group.rows.length)).toEqual([3, 3, 1]);
         const days = groups.map(group => group.day);
         expect(new Set(days).size).toBe(3);
+        page.selectedDay.set(days[1]);
+        expect(page.taskSections(entry).flatMap(section => section.rows)).toEqual(groups[1].rows);
+        page.selectedDay.set('');
+        page.selectPeriod('today');
+        expect(page.taskSections(entry).flatMap(section => section.rows))
+            .toEqual(groups.filter(group => group.day === page.dayKeyFromNow()).flatMap(group => group.rows));
+        page.selectPeriod('all');
+        expect(page.taskSections(entry).flatMap(section => section.rows)).toHaveLength(7);
         expect(days).toEqual([...days].sort());
         expect(page.tasks({...entry, storyRowCompletion: {'stage-7': true}}).map(group => group.day))
             .toEqual(groups.map(group => group.day));
@@ -368,6 +399,33 @@ describe('Event tracking', () => {
         expect(section.rows[0].title).toBe(rows[0].content);
     });
 
+    it('uses three columns for fourteen walkthrough steps even with long titles', () => {
+        const {fixture} = setup();
+        const page = fixture.componentInstance;
+        page.setBalance(false);
+        const rows = Array.from({length:14}, (_, i) => ({
+            id:'step'+i, content:'Long objective '.repeat(11)+i, contentType:'Limited',
+            walkthroughStep:i+1, walkthroughDay:1, patch:'', notes:''
+        }));
+        const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+        const category = page.taskSections(entry)[0].categories[0];
+        expect(category.columns).toBe(3);
+        expect(category.rows.map(row => row.step)).toEqual(rows.map(row => row.walkthroughStep));
+    });
+
+    it('opens another column after every three visible tasks up to three columns for both story and stages', () => {
+        const {fixture} = setup();
+        const page = fixture.componentInstance;
+        page.setBalance(false);
+        for (const contentType of ['Story', 'Stage']) {
+            for (const size of [2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+                const rows = Array.from({length:size}, (_,i)=>({id:'task'+i, content:'Task '+i, contentType, patch:'', notes:''}));
+                const entry = {...event,eventStory:{...emptyPatchOverview(),rows}};
+                expect(page.taskSections(entry)[0].categories[0].columns).toBe(size <= 3 ? 1 : size <= 6 ? 2 : 3);
+            }
+        }
+    });
+
     it('keeps subgroup toggles independent and totals stable when hiding completed objectives', () => {
         const {fixture,store,root} = setup();
         const rows = Array.from({length:20},(_,i)=>({id:'task'+i,content:'['+(i<10?'First':'Second')+']: Win '+i,
@@ -378,7 +436,7 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         const toggles = root.querySelectorAll<HTMLButtonElement>('.task-category');
         expect(toggles).toHaveLength(2);
-        expect(root.querySelectorAll('.task-grid.columns-two')).toHaveLength(2);
+        expect(root.querySelectorAll('.task-grid:not(.columns-one):not(.columns-two)')).toHaveLength(2);
         toggles[1].click();
         fixture.componentInstance.toggleHideDone();
         fixture.detectChanges();
@@ -570,7 +628,7 @@ describe('Event tracking', () => {
         const component = fixture.componentInstance;
         component.selectedGame.set('hsr'); component.selectedGroups.set(['temporary']); component.status.set('active'); component.period.set('month');
         component.search.set('Snowball'); component.showCompleted.set(false); component.setBalance(true); component.filtersOpen.set(true);
-        component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3); component.setPreferWeekdays(true);
+        component.setCalendarSpan(0); component.month.set(new Date(2027, 1, 1)); component.backlogSort.set('completion'); component.compact.set(true); component.setDailyLimit(3); component.setPreferWeekdays(true);
         expect(localStorage.getItem('gg-event-schedule-v1:guest')).toContain('"preferWeekdays":true');
         fixture.detectChanges(); fixture.destroy();
         const restored = TestBed.createComponent(Events); restored.detectChanges();
@@ -653,6 +711,11 @@ describe('Event tracking', () => {
         fixture.detectChanges();
         expect(component.listGroups().map(group => group.id)).toEqual(['genshin', 'hsr']);
         expect(root.querySelector('.event-list-overview')?.textContent).toContain("Today's Items");
+        const overview = root.querySelector('.event-list-overview')!;
+        component.view.set('calendar'); fixture.detectChanges();
+        expect(root.querySelector('.event-list-overview')).toBe(overview);
+        expect(root.querySelector('.event-calendar-toolbar')).not.toBeNull();
+        component.view.set('list'); fixture.detectChanges();
         expect(component.listStats()).toEqual({ total: 2, completed: 0, remaining: 2, overdue: 0, percent: 0 });
         expect(component.nextDeadlines().map(entry => entry.id)).toEqual(['daily', 'event']);
         const sidebar = root.querySelector('.event-type-options')!;
@@ -680,14 +743,13 @@ describe('Event tracking', () => {
     it('provides interactive summary counts without rebalancing completion or consuming capacity for completed tasks', async () => {
         const { fixture, store, root } = setup();
         const component = fixture.componentInstance;
-        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.month.set(new Date(2026, 9, 1));
+        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1));
         component.view.set('calendar'); component.setBalance(true); fixture.detectChanges();
         const plan = structuredClone(component.balancePlan().assignments);
         expect(component.scheduledCount()).toBe(1); expect(component.remainingCount()).toBe(1); expect(component.backlog()).toHaveLength(1);
         await component.toggle(event); fixture.detectChanges();
         expect(component.balancePlan().assignments).toEqual(plan); expect(component.scheduledCount()).toBe(1); expect(component.remainingCount()).toBe(0); expect(component.completedCount()).toBe(1);
-        const cards = root.querySelectorAll<HTMLButtonElement>('.event-summary-stats > button');
-        cards[2].click(); fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.event-list-overview button.is-success')!.click(); fixture.detectChanges();
         expect(component.view()).toBe('list'); expect(component.filtered().map(entry => entry.id)).toEqual(['event']);
         expect(root.querySelector<HTMLDetailsElement>('[data-group="genshin"]')!.open).toBe(true);
         root.querySelector<HTMLButtonElement>('.events-backlog-button')!.click(); fixture.detectChanges(); expect(component.backlogOpen()).toBe(true); component.backlogOpen.set(false); fixture.detectChanges();
@@ -779,7 +841,7 @@ describe('Event tracking', () => {
         expect(fixture.componentInstance.subtypeIcon('Fun & Games')).not.toBe(fixture.componentInstance.subtypeIcon('Challenge'));
         expect(fixture.componentInstance.subtypeIcon('Unknown', 'weekly')).toBe(fixture.componentInstance.typeIcon('weekly'));
         expect(fixture.componentInstance.subtypeIcon('Character Wish')).toBe(fixture.componentInstance.subtypeIcon('Resonator Convene'));
-        fixture.componentInstance.month.set(new Date(2026, 9, 1));
+        fixture.componentInstance.setCalendarSpan(0); fixture.componentInstance.month.set(new Date(2026, 9, 1));
         fixture.componentInstance.view.set('calendar');
         fixture.detectChanges();
         expect(root.querySelector('.calendar-event .event-subtype path')?.getAttribute('d')).toBe(icon);
@@ -803,7 +865,7 @@ describe('Event tracking', () => {
         const { fixture, store, root } = setup();
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
-        component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
+        component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
         expect(component.view()).toBe('calendar');
         expect(component.entries()).toHaveLength(3);
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(10);
@@ -831,7 +893,7 @@ describe('Event tracking', () => {
         const component = fixture.componentInstance;
         component.type.set('temporary'); fixture.detectChanges();
         expect(root.querySelectorAll('.event-row')).toHaveLength(1);
-        component.view.set('calendar'); component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
+        component.view.set('calendar'); component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(5);
         expect(root.querySelectorAll('.event-calendar td')).toHaveLength(42);
         component.search.set('missing'); fixture.detectChanges();
@@ -844,7 +906,7 @@ describe('Event tracking', () => {
         const { fixture, root } = setup();
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
-        component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
+        component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1)); fixture.detectChanges();
         const picker = fixture.debugElement.queryAll(By.directive(SelectComponent)).map(node => node.componentInstance as SelectComponent<string>).find(select => select.ariaLabel() === 'Filter event groups')!;
         picker.open(); fixture.detectChanges(); picker.clear(); fixture.detectChanges();
         const choose = (value: string) => { picker.choose(picker.options().find(option => option.value === value)!); fixture.detectChanges(); };
@@ -878,7 +940,7 @@ describe('Event tracking', () => {
             { ...event, id: 'permanent', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null, recurrence: 'none' as EventRecurrence }, { id: 'permanent', classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) },
         ]);
         component.now.set(new Date(2026, 9, 29, 12).getTime());
-        component.month.set(new Date(2026, 9, 1));
+        component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1));
         fixture.detectChanges();
         expect(component.showExpired()).toBe(false);
         expect(component.filtered().map(entry => entry.id)).not.toContain('expired');
@@ -922,7 +984,7 @@ describe('Event tracking', () => {
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.now.set(new Date(2026, 9, 29, 12).getTime());
-        component.month.set(new Date(2025, 2, 1));
+        component.setCalendarSpan(0); component.month.set(new Date(2025, 2, 1));
         component.selectPeriod('month'); fixture.detectChanges();
         expect(component.month().getFullYear()).toBe(2026);
         expect(component.month().getMonth()).toBe(9);
@@ -949,7 +1011,7 @@ describe('Event tracking', () => {
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
         component.now.set(new Date(2026, 9, 29, 12).getTime());
-        component.month.set(new Date(2026, 9, 1));
+        component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1));
         component.setBalance(true); fixture.detectChanges();
         expect(root.querySelectorAll('.calendar-event')).toHaveLength(2);
         expect(component.balancePlan().dailyLimit).toBe(1);
@@ -971,7 +1033,7 @@ describe('Event tracking', () => {
         const { fixture, store, root } = setup();
         fixture.componentRef.setInput('game', ''); fixture.detectChanges();
         const component = fixture.componentInstance;
-        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.month.set(new Date(2026, 9, 1));
+        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1));
         store.entries.set(Array.from({ length: 6 }, (_, index) => ({ ...event, id: 'task-' + index, name: 'Task ' + index, eventDefinition: eventFixture('Task ' + index, { ...event.eventDefinition?.schedule, endDate: '2026-11-01' }, { id: 'task-' + index, classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) })));
         component.view.set('list'); component.selectPeriod('today'); fixture.detectChanges();
         root.querySelector<HTMLInputElement>('.event-list-planning input')!.click(); fixture.detectChanges();
@@ -1098,7 +1160,7 @@ describe('Event tracking', () => {
         const { fixture, store, root } = setup();
         store.entries.set([{ ...event, id: 'undated', eventDefinition: eventFixture(event.name, { ...event.eventDefinition?.schedule, startDate: null, endDate: null }, { id: 'undated', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) }]);
         const component = fixture.componentInstance;
-        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.month.set(new Date(2026, 9, 1));
+        component.now.set(new Date(2026, 9, 29, 12).getTime()); component.setCalendarSpan(0); component.month.set(new Date(2026, 9, 1));
         component.setBalance(true); component.backlogOpen.set(true); fixture.detectChanges();
         expect(root.querySelector('.event-backlog')?.textContent).toContain('A valid deadline');
         component.setPinDraft(store.entries()[0], '2026-10-30'); component.pinEvent(store.entries()[0]); fixture.detectChanges();
