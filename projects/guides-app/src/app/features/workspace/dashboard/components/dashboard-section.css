@@ -16,9 +16,4 @@ header a {font-size:13px;color:var(--color-info);text-decoration:none;white-spac
 @media(prefers-reduced-motion:reduce){.section-body,.loading-layer{transition:none}}
 @media (min-width:1100px) and (min-height:700px) {
     section {padding:14px 16px} header {margin-bottom:10px} h2 {font-size:17px}
-    :host(.scrollable-tasks),:host(.ending-soon) {display:flex;flex:0 1 auto;min-height:0}
-    :host(.ending-soon) {flex:0 1 auto;max-height:42%}
-    :host(.scrollable-tasks) section,:host(.ending-soon) section {display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}
-    :host(.scrollable-tasks) header,:host(.ending-soon) header,:host(.ending-soon) .description {flex-shrink:0}
-    :host(.scrollable-tasks) .section-content,:host(.ending-soon) .section-content {overflow:auto;min-height:0;scrollbar-gutter:stable}
 }

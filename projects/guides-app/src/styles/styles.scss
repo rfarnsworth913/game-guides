@@ -5,6 +5,7 @@
 @use "./themes/dark-theme";
 @use "./themes/light-theme";
 @use "./themes/game-themes";
+@use "./themes/dashboard";
 @use "./themes/story-topics";
 @use "./workspace";
 @use "./story-layout";
@@ -16,6 +17,11 @@
 :root { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 
+
+[data-theme="light"] :is(input, textarea)::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
 
 /* Smooth transition when switching themes */
 html {
@@ -34,10 +40,10 @@ body {
 }
 
 a {
-    color: var(--color-primary);
+    color: var(--color-accent-ink, var(--color-primary));
 
     &:hover {
-        color: var(--color-primary-light);
+        color: var(--color-accent-ink, var(--color-primary-light));
     }
 }
 
@@ -66,7 +72,7 @@ a {
     --bs-secondary-color: var(--color-text-secondary);
     --bs-tertiary-bg: var(--color-bg-tertiary);
     --bs-border-color: var(--color-border);
-    --bs-link-color: var(--color-primary);
+    --bs-link-color: var(--color-accent-ink, var(--color-primary));
 }
 
 .btn-primary {
@@ -80,7 +86,7 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-accent-ink, var(--color-primary));
     outline-offset: 3px;
 }
 

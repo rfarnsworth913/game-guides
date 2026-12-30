@@ -33,7 +33,6 @@ export class DashboardPage {
     readonly data = inject(DashboardData);
     readonly now = signal(Date.now());
     readonly calendarVersion = signal(0);
-    readonly date = computed(() => new Date(this.now()).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }));
     readonly games = computed(() => this.store.games().filter(game => canAccessGame(game, this.store.canEdit())));
     readonly summaries = computed(() => this.data.summary().games.filter(summary => this.games().some(game => game.gameId === summary.game.gameId) &&
         (!this.context() || summary.game.gameId === this.context()!.gameId)));

@@ -1,4 +1,4 @@
-<div class="game-dashboard" [style.--game-accent]="game().color">
+<div class="game-dashboard" [style.--identity-source]="game().color">
     <header class="game-header">
         @if (game().banner) {<gg-dashboard-artwork class="game-banner" [src]="game().banner" />}
         <div class="game-identity">
@@ -28,41 +28,53 @@
             @if (summary()?.story; as story) {
                 <div class="story-resume">
                     @if (story.resume?.artwork; as artwork) {<img [src]="artwork" alt="" (error)="hideImage($event)" />}
-                    <div>@if (location().group) {<small>{{ location().group }}</small>}<h3>{{ location().title || 'Story complete' }}</h3>@if (story.completed === story.total) {<p class="completed-copy">All story content completed.</p>}</div>
+                    <div>
+                        @if (location().group) {<small>{{ location().group }}</small>}
+                        <h3>{{ location().title || 'Story complete' }}</h3>
+                        @if (story.completed === story.total) {
+                            <p class="completed-copy">All story content completed.</p>
+                        } @else {
+                            <p>Current story chapter</p>
+                        }
+                    </div>
                     <a [routerLink]="link('story')" [queryParams]="query(story.resume)" [fragment]="story.resume?.fragment">{{ story.completed === story.total ? 'Review Story' : story.started ? 'Resume Story' : 'Start Story' }} &rarr;</a>
-                </div><gg-dashboard-progress [value]="story" label="overall story items complete" />
+                </div>
+                <gg-dashboard-progress [value]="story" label="Overall story progress" [summary]="true" />
             }
         </gg-dashboard-section>
     }
     <div class="game-columns">
         <div class="widget-column primary-column">
             @if (supports('events')) {
-                <gg-dashboard-section class="game-widget events-panel" title="Today's Tasks" [icon]="icons['tasks']" [link]="link('events')" [query]="{period:'today',view:'list'}" action="View Schedule" [count]="eventsFailed() ? undefined : incompleteTasks().length" [loading]="eventLoading()" style="--category-color:var(--color-success)">
+                <gg-dashboard-section class="game-widget events-panel" title="Today's Tasks" [icon]="icons['tasks']" [link]="link('events')" [query]="{period:'today',view:'list'}" action="View Schedule" [count]="eventsFailed() ? undefined : incompleteTasks().length + ' remaining'" [loading]="eventLoading()" style="--category-color:var(--color-success)">
                     @if (eventsFailed()) {<p class="widget-error" role="alert">{{ data.eventsError() || 'Tasks could not be loaded.' }} <button (click)="data.refreshEvents()">Retry tasks</button></p>}
                     @else {
                         <div class="today-heading"><span>{{ date() }}</span><strong>{{ completedTasks().length }} / {{ scopedTasks().length }} complete</strong></div>
                         @if (scopedTasks().length) {<progress aria-label="Today's tasks completed" [max]="scopedTasks().length" [value]="completedTasks().length"></progress>}
                         @if (data.saveError()) {<p class="widget-error" role="alert">{{ data.saveError() }}</p>}
-                        @if (incompleteTasks().length) {<gg-dashboard-task-group [game]="game()" [entries]="incompleteTasks()" [showHeader]="false" [now]="now()" [disabled]="data.saving()" (completion)="complete($event.entry,$event.checkbox)" />}
-                        @else {<p class="compact-empty" [class.completed-copy]="scopedTasks().length > 0">{{ scopedTasks().length ? 'All tasks completed.' : 'No tasks scheduled for today.' }}</p>}
-                        @if (completedTasks().length) {<details class="completed-group"><summary>Show completed tasks ({{ completedTasks().length }})</summary><gg-dashboard-task-group [game]="game()" [entries]="completedTasks()" idSuffix="-completed" [showHeader]="false" [now]="now()" [disabled]="data.saving()" (completion)="complete($event.entry,$event.checkbox)" /></details>}
-                    }
-                </gg-dashboard-section>
-                <gg-dashboard-section class="game-widget active-events" title="Active Events" [icon]="icons['events']" [link]="link('events')" action="View All Events" [loading]="eventLoading()" style="--category-color:var(--color-error)">
-                    @if (eventsFailed()) {<p class="widget-error">Events are unavailable. <button (click)="data.refreshEvents()">Retry events</button></p>}
-                    @else {
-                        @if (upcoming().length) {<div class="segmented" aria-label="Event status"><button [class.active]="eventView() === 'Active'" [attr.aria-pressed]="eventView() === 'Active'" (click)="eventView.set('Active')">Active</button><button [class.active]="eventView() === 'Upcoming'" [attr.aria-pressed]="eventView() === 'Upcoming'" (click)="eventView.set('Upcoming')">Upcoming</button></div>}
-                        @for (entry of eventItems(); track entry.id) {
-                            <div class="event-row"><input ggCheckbox #checkbox type="checkbox" class="dashboard-event-completion" [checked]="entry.completed" [disabled]="data.saving()" [attr.aria-label]="'Complete ' + entry.name" (change)="complete(entry,checkbox)" />
-                                <a [routerLink]="link('events')" [fragment]="entry.id"><strong>{{ entry.name }}</strong><small><svg [lucideIcon]="typeIcon(entry)" size="16" aria-hidden="true"></svg> {{ typeLabel(entry) }}@if (entry.target > 0) { &middot; {{ entry.quantity }} / {{ entry.target }}}</small></a><span class="deadline">{{ timing(entry) }}</span>
+                        @if (scopedTasks().length) {
+                            <div class="task-filters" role="group" aria-label="Task status">
+                                @for (filter of taskFilters; track filter) {
+                                    <button type="button" [attr.aria-pressed]="taskFilter() === filter" (click)="taskFilter.set(filter)">{{ filter }}</button>
+                                }
                             </div>
-                        } @empty {<p class="compact-empty">No incomplete {{ eventView() === 'Upcoming' && upcoming().length ? 'upcoming' : 'active' }} events outside today's schedule.</p>}
-                        @if (completedEvents().length) {<details class="completed-group"><summary>Completed events ({{ completedEvents().length }})</summary>@for (entry of completedEvents(); track entry.id) {<a class="detail-row is-completed" [routerLink]="link('events')" [fragment]="entry.id">{{ entry.name }}</a>}</details>}
+                        }
+                        @if (filteredTasks().length) {
+                            <gg-dashboard-task-group [game]="game()" [entries]="filteredTasks()" [allTasks]="scopedTasks()" [showHeader]="false" [groupObjectives]="true" [now]="now()" [disabled]="data.saving()" (completion)="complete($event.entry,$event.checkbox)" />
+                        } @else {
+                            <p class="compact-empty">{{ !scopedTasks().length ? 'No tasks scheduled for today.' : taskFilter() === 'Completed' ? 'No completed tasks yet.' : 'All tasks completed.' }}</p>
+                        }
+                        @if (taskFilter() === 'All' && completedTasks().length) {
+                            <details class="completed-group">
+                                <summary>Previously completed tasks ({{ completedTasks().length }})</summary>
+                                <gg-dashboard-task-group [game]="game()" [entries]="completedTasks()" [allTasks]="scopedTasks()" idSuffix="-completed" [showHeader]="false" [groupObjectives]="true" [now]="now()" [disabled]="data.saving()" (completion)="complete($event.entry,$event.checkbox)" />
+                            </details>
+                        }
                     }
                 </gg-dashboard-section>
             }
             @if (activities().length && !summaryFailed()) {
-                <gg-dashboard-section class="game-widget activities-panel" title="End-Game Activities" [icon]="icons['activities']" [link]="link('story')" action="View All" style="--category-color:var(--color-warning)">
+                <gg-dashboard-section class="game-widget activities-panel" title="End-Game Activities" [icon]="icons['activities']" [link]="link('story')" action="View All" style="--category-color:var(--dashboard-progress-fill)">
                     @for (activity of incompleteActivities(); track activity.id) {<a class="activity-row" [routerLink]="link('story')" [queryParams]="query(activity)" [fragment]="activity.fragment"><strong>{{ activity.name }}</strong><gg-dashboard-progress [value]="activity" label="objectives complete" /></a>}
                     @if (!incompleteActivities().length) {<p class="completed-copy">All permanent activities completed.</p>}
                     @if (completedActivities().length) {<details class="completed-group"><summary>{{ completedActivities().length }} completed activities</summary>@for (activity of completedActivities(); track activity.id) {<a class="detail-row" [routerLink]="link('story')" [queryParams]="query(activity)" [fragment]="activity.fragment">{{ activity.name }} <span>{{ activity.completed }} / {{ activity.total }}</span></a>}</details>}
@@ -79,7 +91,7 @@
                 </gg-dashboard-section>
             }
             @if (hasPlanning()) {
-                <gg-dashboard-section id="dashboard-plans" class="game-widget plans-panel" title="Plans & Farming" [icon]="icons['plans']" [link]="supports('plans') ? link('plans') : supports('characters') ? link('characters') : ''" action="Manage Plans" [loading]="loading()" style="--category-color:var(--color-warning)">
+                <gg-dashboard-section id="dashboard-plans" class="game-widget plans-panel" title="Plans & Farming" [icon]="icons['plans']" [link]="supports('plans') ? link('plans') : supports('characters') ? link('characters') : ''" action="Manage Plans" [loading]="loading()" style="--category-color:var(--dashboard-progress-fill)">
                     @if (!summaryFailed()) {
                         <div class="material-counts">
                             @if (supports('plans') || supports('characters')) {<span><b>{{ summary()?.planCount ?? 0 }}</b> Active plans</span>}
@@ -97,7 +109,7 @@
                 </gg-dashboard-section>
             }
             @if (supports('achievements') && summary()?.achievements?.total && !summaryFailed()) {
-                <gg-dashboard-section class="game-widget achievements-panel" title="Achievements" [icon]="icons['achievements']" [link]="link('achievements')" action="View All Achievements" style="--category-color:var(--color-warning)"><gg-dashboard-progress [value]="summary()!.achievements!" label="achievements complete" />
+                <gg-dashboard-section class="game-widget achievements-panel" title="Achievements" [icon]="icons['achievements']" [link]="link('achievements')" action="View All Achievements" style="--category-color:var(--dashboard-progress-fill)"><gg-dashboard-progress [value]="summary()!.achievements!" label="achievements complete" />
                     @for (category of summary()?.achievementCategories ?? []; track category.id) {<a class="activity-row" [routerLink]="link('achievements')"><strong>{{ category.name }}</strong><gg-dashboard-progress [value]="category" label="complete" /></a>}
                 </gg-dashboard-section>
             }

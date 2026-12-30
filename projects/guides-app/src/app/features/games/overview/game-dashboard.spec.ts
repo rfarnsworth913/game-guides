@@ -27,6 +27,44 @@ describe('Game dashboard', () => {
         fixture.componentRef.setInput('game', game); fixture.componentRef.setInput('now', new Date(2026, 10, 26, 12).getTime()); fixture.detectChanges();
         return {fixture,page:fixture.componentInstance,root:fixture.nativeElement as HTMLElement,data,store,game};
     }
+    it('collapses objectives independently and keeps standalone tasks visible', () => {
+        const {fixture, root} = setup();
+        const tasks = ['Story', 'Trial'].map(parentName => ({
+            ...event(parentName), parentName, objectiveKey: 'first', objectiveTitle: 'First', name: parentName + ' First'
+        }));
+        fixture.componentRef.setInput('tasks', [...tasks, event('Daily')]);
+        fixture.detectChanges();
+        const button = root.querySelector<HTMLButtonElement>('.task-game-toggle')!;
+        expect(root.querySelectorAll('.objectives[inert]')).toHaveLength(2);
+        expect(root.querySelector('.single-task')?.textContent).toContain('Daily');
+        button.click();
+        fixture.detectChanges();
+        expect(button.getAttribute('aria-expanded')).toBe('true');
+        expect(root.querySelectorAll('.objectives[inert]')).toHaveLength(1);
+        button.click();
+        fixture.detectChanges();
+        expect(root.querySelectorAll('.objectives[inert]')).toHaveLength(2);
+    });
+    it('keeps the full daily event progress across status filters', () => {
+        const {fixture, root} = setup();
+        const base = {...event('Trial'), parentName: 'Trial'};
+        fixture.componentRef.setInput('tasks', [
+            {...base, objectiveKey: 'a', objectiveTitle: 'First', completed: true},
+            {...base, objectiveKey: 'b', objectiveTitle: 'Second'}
+        ]);
+        fixture.detectChanges();
+        const panel = root.querySelector('.events-panel')!;
+        expect(panel.textContent).toContain('1 remaining');
+        expect(panel.querySelector('details')).not.toBeNull();
+        const filters = panel.querySelectorAll<HTMLButtonElement>('.task-filters button');
+        for (const index of [1, 2]) {
+            filters[index].click();
+            fixture.detectChanges();
+            expect(panel.querySelector('details')).toBeNull();
+            expect(panel.querySelector('.group-count')?.textContent).toContain('1 / 2');
+            expect(panel.querySelector('.objectives a')?.textContent).toBe(index === 1 ? 'Second' : 'First');
+        }
+    });
     it('integrates the linked version and uses editor-only compact settings, with no standalone patch widget', () => {
         const {fixture,root,store} = setup();
         expect(root.querySelector('.game-header .dashboard-stats .summary-story')).not.toBeNull();
@@ -49,7 +87,7 @@ describe('Game dashboard', () => {
         expect(root.querySelector('.portrait')?.textContent).toBe('A');
         expect(root.querySelector('.events-panel progress')?.getAttribute('max')).toBe('2');
         expect(root.querySelector('.events-panel .task-meta svg')).not.toBeNull();
-        expect(root.querySelector('.active-events details')).toBeNull();
+        expect(root.querySelector('.active-events')).toBeNull();
     });
     it('uses the configured statistic label while retaining the feature route', () => {
         const {fixture, root, game} = setup();
@@ -84,16 +122,13 @@ describe('Game dashboard', () => {
         data.summary.update(value=>({...value,games:value.games.map(item=>({...item,story:{...item.story!,completed:2}}))}));fixture.detectChanges();
         expect(root.querySelector('.story-resume a')?.textContent).toContain('Review Story');
     });
-    it('deduplicates scheduled tasks from timed events, excludes routine tasks and sorts deadlines', () => {
+    it('counts active timed events in the header without a separate events panel', () => {
         const {fixture,page,root} = setup();
         const entries = [event('today'),event('later'),event('soon',{eventDefinition:eventFixture('soon',{endDate:'2026-11-27'})}),event('daily',{ eventDefinition: eventFixture('Festival', { recurrence: 'daily' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),event('weekly',{ eventDefinition: eventFixture('Festival', { recurrence: 'weekly' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),
             event('permanent',{ eventDefinition: eventFixture('Festival', { recurrence: 'none' as EventRecurrence }, { classification: { type: 'activity' as EventType, availability: 'permanent' as EventAvailability } }) }),event('future',{eventDefinition:eventFixture('future',{startDate:'2026-11-28',endDate:'2026-12-02'})}),event('done',{completed:true}),event('foreign',{game:'hsr'})];
         fixture.componentRef.setInput('events',entries);fixture.componentRef.setInput('tasks',[entries[0]]);fixture.detectChanges();
-        expect(page.eventItems().map(item=>item.id)).toEqual(['soon','later']);
+        expect(root.querySelector('.active-events')).toBeNull();
         expect(page.statistics().find(item=>item.key==='events')?.value).toBe('4');
-        const upcoming = [...root.querySelectorAll<HTMLButtonElement>('.segmented button')].find(button=>button.textContent==='Upcoming')!;
-        upcoming.click();fixture.detectChanges();expect(page.eventItems().map(item=>item.id)).toEqual(['future']);
-        expect(root.querySelector('.completed-group')?.textContent).toContain('done');
     });
     it('collapses completed tasks but lets the user reverse completion through the existing transport', async () => {
         const {fixture,root,data} = setup();

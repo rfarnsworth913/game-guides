@@ -1,0 +1,22 @@
+gg-game-dashboard .game-dashboard {
+    --identity: var(--identity-source, #e4e99a);
+    --game-accent: color-mix(in srgb, var(--identity) 58%, var(--color-text-primary));
+    --color-info: light-dark(#245d98, #8db6e7);
+    --color-success: light-dark(#176846, #71c6a2);
+    --color-warning: light-dark(#894600, #e9a85e);
+    --color-error: light-dark(#a02747, #e38b96);
+    --planning: light-dark(#715600, #e2bd72);
+    --dashboard-progress-fill: var(--color-success);
+
+    .continue-story {
+        --dashboard-progress-fill: light-dark(#666e12, color-mix(in srgb, var(--identity) 75%, #b4b936));
+    }
+
+    .plans-panel { --dashboard-progress-fill: var(--planning); }
+    .events-panel {
+        --gg-checkbox-color: var(--color-success);
+        progress::-webkit-progress-value { background: var(--color-success); }
+        progress::-moz-progress-bar { background: var(--color-success); }
+        .is-completed a { color: var(--color-success); }
+    }
+}

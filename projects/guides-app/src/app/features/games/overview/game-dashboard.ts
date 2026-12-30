@@ -1,7 +1,4 @@
-import { LucideDynamicIcon } from '@lucide/angular';
-import { eventSubtypeIcon } from '../activities/events/utils/event-subtype-icon';
 import { GameFeature } from '@lib/enums/games.enum';
-import { CheckboxDirective } from '../../../shared/directives/checkbox/checkbox';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WorkspaceStore } from '../../../core/state/workspace.store';
@@ -10,7 +7,7 @@ import type { GameRegistration } from '@lib/types/games.type';
 import type { DashboardLink, DashboardProgress as Progress } from '@lib/types/dashboard.type';
 import type { Entry } from '@lib/types/workspace.type';
 import { bonusDays } from '@common/events/bonus-days';
-import { eventDate, eventStatus, eventTiming, eventType, eventTypeLabel } from '../activities/events/utils/event-calendar';
+import { eventDate, eventStatus, eventType } from '../activities/events/utils/event-calendar';
 import { DashboardData } from '../../workspace/dashboard/state/dashboard-data';
 import { DashboardArtwork } from '../../workspace/dashboard/components/dashboard-artwork';
 import { DashboardSection } from '../../workspace/dashboard/components/dashboard-section';
@@ -19,7 +16,7 @@ import { DashboardTaskGroup } from '../../workspace/dashboard/components/dashboa
 import { DashboardLoading } from '../../workspace/dashboard/components/dashboard-loading';
 
 /** Game-only presentation over the same scoped projections and completion transport as the home dashboard. */
-@Component({ selector: 'gg-game-dashboard', imports: [LucideDynamicIcon, CheckboxDirective, RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
+@Component({ selector: 'gg-game-dashboard', imports: [RouterLink, DashboardArtwork, DashboardSection, DashboardProgress, DashboardTaskGroup, DashboardLoading],
     templateUrl: './game-dashboard.html', styleUrl: './game-dashboard.scss' })
 export class GameDashboard {
     readonly game = input.required<GameRegistration>();
@@ -38,6 +35,9 @@ export class GameDashboard {
         .filter(item => item.game === this.game().gameId)
         .sort((a, b) => this.taskDeadline(a) - this.taskDeadline(b) || a.name.localeCompare(b.name)));
     private taskDeadline(entry: Entry): number {return bonusDays(entry,this.now())?.reset ?? this.end(entry);}
+    readonly taskFilters = ['All', 'Incomplete', 'Completed'] as const;
+    readonly taskFilter = signal<typeof this.taskFilters[number]>('All');
+    readonly filteredTasks = computed(() => this.taskFilter() === 'Completed' ? this.completedTasks() : this.incompleteTasks());
     readonly incompleteTasks = computed(() => this.scopedTasks().filter(item => !item.completed));
     readonly completedTasks = computed(() => this.scopedTasks().filter(item => item.completed));
     readonly location = computed(() => {
@@ -47,19 +47,9 @@ export class GameDashboard {
         const title = parts.pop();
         return { title, group: parts.join(' / ') };
     });
-    readonly todayIds = computed(() => new Set(this.scopedTasks().map(item => item.id)));
-    readonly eventView = signal<'Active' | 'Upcoming'>('Active');
     readonly timedEvents = computed(() => this.events().filter(item => item.game === this.game().gameId &&
         !['daily', 'weekly', 'weekly-linked', 'biweekly', 'monthly', 'permanent'].includes(eventType(item)) &&
         Number.isFinite(this.end(item))));
-    readonly upcoming = computed(() => this.timedEvents().filter(item => !item.completed && eventStatus(item, this.now()) === 'Upcoming'));
-    readonly eventItems = computed(() => {
-        const today = this.todayIds();
-        const view = this.eventView() === 'Upcoming' && this.upcoming().length ? 'Upcoming' : 'Active';
-        return this.timedEvents().filter(item => !item.completed && !today.has(item.id) && eventStatus(item, this.now()) === view)
-            .sort((a, b) => this.end(a) - this.end(b) || a.name.localeCompare(b.name)).slice(0, 5);
-    });
-    readonly completedEvents = computed(() => this.timedEvents().filter(item => item.completed && !this.todayIds().has(item.id) && eventStatus(item, this.now()) === 'Active').slice(0, 5));
     readonly activities = computed(() => (this.supports('story') ? this.summary()?.activities ?? [] : []).filter(item => item.total > 0));
     readonly incompleteActivities = computed(() => this.activities().filter(item => item.completed < item.total)
         .sort((a, b) => Number(b.completed > 0) - Number(a.completed > 0) || a.name.localeCompare(b.name)).slice(0, 4));
@@ -97,9 +87,6 @@ export class GameDashboard {
     link(feature: string): string {return `/games/${this.game().gameId}/${feature}`;}
     query(item?: DashboardLink): Record<string, string> | null {return item?.section ? { section: item.section } : null;}
     end(entry: Entry): number {return eventDate(entry.eventDefinition?.schedule.endDate, true)?.getTime() ?? Infinity;}
-    timing(entry: Entry): string {return eventTiming(entry, this.now()).label;}
-    typeIcon(entry: Entry) {return eventSubtypeIcon(entry.eventDefinition?.classification.subType ?? '',eventType(entry));}
-    typeLabel(entry: Entry): string {return eventTypeLabel(eventType(entry));}
     percent(progress: Progress): string {return `${Math.round(progress.completed / progress.total * 100)}%`;}
     hideImage(event: Event): void {if (event.target instanceof HTMLImageElement) {event.target.hidden = true;}}
     async complete(entry: Entry, checkbox: HTMLInputElement): Promise<void> {checkbox.checked = entry.completed; await this.data.toggle(entry);}

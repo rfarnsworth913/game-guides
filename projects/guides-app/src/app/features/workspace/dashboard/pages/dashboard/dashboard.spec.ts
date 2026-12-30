@@ -154,6 +154,19 @@ describe('Scoped dashboard projections', () => {
         data.eventsLoading.set(false); fixture.detectChanges();
         expect(root.querySelector('.events-panel .loading-layer')?.classList.contains('visible')).toBe(false);
     });
+    it('previews five tasks per game and keeps the full count when collapsed', () => {
+        const { fixture, root, data } = setup();
+        data.events.set({ entries: Array.from({length: 8}, (_, i) => event('task-' + i)), errors: [] });
+        fixture.detectChanges();
+        const group = root.querySelector('gg-dashboard-task-group')!;
+        const toggle = group.querySelector<HTMLButtonElement>('.task-preview')!;
+        expect(group.querySelectorAll('.task-row')).toHaveLength(5);
+        expect(group.querySelector('.group-count')?.textContent).toContain('0 / 8');
+        toggle.click(); fixture.detectChanges();
+        expect(group.querySelectorAll('.task-row')).toHaveLength(8);
+        toggle.click(); fixture.detectChanges();
+        expect(group.querySelectorAll('.task-row')).toHaveLength(5);
+    });
     it('collapses each game independently while retaining rows and current completion counts', () => {
         const { fixture, root, data, page } = setup();
         data.events.set({ entries: [event('one'), event('two', '2026-11-27', true), { ...event('other'), game: 'hsr' }], errors: [] });

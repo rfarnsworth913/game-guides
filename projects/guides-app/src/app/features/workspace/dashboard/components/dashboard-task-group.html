@@ -1,4 +1,4 @@
-<section class="today-game-group">
+<section class="today-game-group" [class.game-tasks]="groupObjectives()">
         @if (showHeader()) {
             <h3><button type="button" class="task-game-toggle" [attr.aria-expanded]="expanded()" [attr.aria-controls]="'today-tasks-' + game().gameId + idSuffix()" (click)="collapsed.set(!collapsed())">
                 @if (game().icon) {<img [src]="game().icon" alt="" loading="lazy" (error)="hideImage($event)" />}
@@ -8,18 +8,52 @@
         }
         <div class="task-group-collapse" [class.expanded]="expanded()" [attr.inert]="expanded() ? null : ''" [id]="'today-tasks-' + game().gameId + idSuffix()">
             <div class="task-group-rows">
-                @for (entry of entries(); track entry.game + '/' + entry.id + '/' + entry.objectiveKey) {
+                @for (section of taskSections(); track section.key) {
+                    @let open = !section.title || openEvents().has(section.key);
+                    @if (section.title) {
+                        <button type="button" class="task-game-toggle" [attr.aria-expanded]="open" (click)="toggleEvent(section.key)">
+                            @let event = section.rows[0];
+                            <svg [lucideIcon]="typeIcon(event)" aria-hidden="true"></svg>
+                            <span class="game-name">{{ section.title }}<small>{{ description(event) }}</small></span>
+                            @if (progress().get(event.id); as counts) {
+                                <span class="group-count">{{ counts.done }} / {{ counts.total }}
+                                    <progress aria-label="Today's event tasks" [value]="counts.done" [max]="counts.total"></progress>
+                                </span>
+                            }
+                            <svg lucideChevronDown [class.collapsed]="!open" size="16" aria-hidden="true"></svg>
+                        </button>
+                    }
+                    <div [class]="section.title ? 'task-group-collapse objectives' : 'single-task'" [class.expanded]="open" [attr.inert]="open ? null : ''">
+                        <div class="objective-rows">
+                        @for (entry of section.rows; track entry.objectiveKey) {
                     <div class="dashboard-event task-row" [class.is-completed]="entry.completed">
                         <input ggCheckbox #checkbox class="dashboard-event-completion" type="checkbox" [checked]="entry.completed" [disabled]="disabled() || !!entry.blocked" [attr.aria-label]="'Mark ' + entry.name + (entry.completed ? ' incomplete' : ' complete')" (change)="change(entry, checkbox)" />
-                        <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}@if (entry.blocked) {<small>{{entry.blocked}}</small>}</a>
-                        @if (now(); as time) {
-                            @let deadline = timing(entry, time);
-                            <span class="task-meta">
-                                <span><svg [lucideIcon]="typeIcon(entry)" size="16" aria-hidden="true"></svg> {{ typeLabel(entry) }}</span>
-                                <span [class.due-today]="deadline.dueToday">{{ deadline.label }}</span>
-                            </span>
-                        } @else {<span class="type-badge">{{ typeLabel(entry) }}</span>}
+                        @if (groupObjectives() && !section.title) {
+                            <span class="task-meta"><svg [lucideIcon]="typeIcon(entry)" aria-hidden="true"></svg></span>
+                            <div class="task-copy">
+                                <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ entry.name }}</a>
+                                <small>{{ description(entry) }}</small>
+                                @if (entry.blocked) {<small>{{ entry.blocked }}</small>}
+                            </div>
+                            @if (now(); as time) {
+                                @let deadline = timing(entry, time);
+                                <span class="deadline" [class.critical]="deadline.critical" [class.due-today]="deadline.dueToday">{{ deadline.label }}</span>
+                            }
+                        } @else {
+                            <a class="dashboard-event-link" [routerLink]="'/games/' + entry.game + '/events'" [fragment]="entry.id">{{ section.title ? (entry.objectiveTitle ?? entry.name) : entry.name }}@if (entry.blocked) {<small>{{entry.blocked}}</small>}</a>
+                            @if (!section.title) {<span class="type-badge">{{ typeLabel(entry) }}</span>}
+                        }
                     </div>
+                        }
+                        </div>
+                    </div>
+                }
+                @if (previewLimit(); as limit) {
+                    @if (entries().length > limit) {
+                        <button type="button" class="task-preview" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+                            {{ showAll() ? 'Show fewer tasks' : 'Show ' + (entries().length - limit) + ' more tasks' }}
+                        </button>
+                    }
                 }
             </div>
         </div>

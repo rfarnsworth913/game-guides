@@ -17,7 +17,7 @@
                 <article class="continue-card" [style.--game-accent]="summary.game.color">
                     <gg-dashboard-artwork class="continue-art" [src]="summary.game.banner" />
                     <div class="continue-content"><div class="game-title">@if (summary.game.icon) {<img [src]="summary.game.icon" alt="" loading="lazy" (error)="hideImage($event)" />}<h3 [title]="summary.game.name">{{ summary.game.name }}</h3></div>
-                        @if (summary.story; as story) {<p class="resume-location">{{ story.resume?.name || 'Start your story guide' }}</p><gg-dashboard-progress [value]="story" label="story items complete" />}
+                        @if (summary.story; as story) {<p class="resume-location" [title]="story.resume?.name || 'Start your story guide'">{{ story.resume?.name || 'Start your story guide' }}</p><gg-dashboard-progress [value]="story" label="story items complete" />}
                         @else if (summary.achievements; as achievements) {<gg-dashboard-progress [value]="achievements" label="achievements complete" />}
                         @else {<p class="resume-location">Pick up where you left off.</p>}
                         <a class="resume-action" [routerLink]="link(resume(summary).feature, summary.game.gameId)" [queryParams]="resume(summary).feature === 'story' ? storyQuery(summary.story?.resume) : null" [fragment]="resume(summary).feature === 'story' ? summary.story?.resume?.fragment : undefined">{{ resume(summary).label }} <span aria-hidden="true">&rarr;</span></a>
@@ -29,25 +29,27 @@
 <div class="dashboard-layout">
     <div class="widget-column">
         @if (supports('events')) {
-            <gg-dashboard-section class="events-panel scrollable-tasks" title="Today's Tasks" [link]="link('events')" [query]="{ period: 'today', view: 'list' }" action="View schedule" [count]="todayTasks().length" [loading]="data.eventsLoading() || store.loading()">
-                <div class="today-heading"><span>{{ date() }}</span><strong>{{ todayCompleted() }} / {{ todayTasks().length }} complete</strong></div>
+            <gg-dashboard-section class="events-panel" title="Today's Tasks" [link]="link('events')" [query]="{ period: 'today', view: 'list' }" action="View schedule" [count]="todayTasks().length" [loading]="data.eventsLoading() || store.loading()">
+                @if (todayTasks().length) {
+                    <gg-dashboard-progress [value]="{ completed: todayCompleted(), total: todayTasks().length }" label="tasks complete" />
+                }
                 @if (data.eventsError()) {<p class="widget-error" role="alert">{{ data.eventsError() }} <button (click)="data.refreshEvents()">Retry tasks</button></p>}
                 @for (error of data.events().errors; track error.gameId) {<p class="widget-error">{{ error.message }} <button (click)="data.refreshEvents()">Retry</button></p>}
                 @if (data.saveError()) {<p role="alert" class="widget-error">{{ data.saveError() }}</p>}
                 @for (group of todayGroups(); track group.game.gameId) {
-                    <gg-dashboard-task-group [game]="group.game" [entries]="group.entries" [showHeader]="!context()" [disabled]="data.saving()" (completion)="toggleEvent($event.entry, $event.checkbox)" />
+                    <gg-dashboard-task-group [game]="group.game" [entries]="group.entries" [previewLimit]="5" [showHeader]="!context()" [disabled]="data.saving()" (completion)="toggleEvent($event.entry, $event.checkbox)" />
                 } @empty {@if (!data.eventsError() && !data.events().errors.length) {<p class="compact-empty">You're caught up for today.</p>}}
             </gg-dashboard-section>
         }
+    </div>
+    <div class="widget-column">
         @if (endingSoon().length) {
-            <gg-dashboard-section class="ending-soon" title="Ending Soon" [link]="link('events')" action="View deadlines" [description]="'Incomplete events ending within ' + deadlineDays() + ' days.'">
+            <gg-dashboard-section class="ending-soon" title="Ending Soon" [count]="endingSoon().length" [link]="link('events')" action="View deadlines" [description]="'Incomplete events ending within ' + deadlineDays() + ' days.'">
                 @for (entry of endingSoon(); track entry.game + '/' + entry.id) {
                     <a class="detail-row" [routerLink]="link('events', entry.game)" [fragment]="entry.id"><span><strong>{{ entry.name }}</strong>@if (!context()) {<small>{{ gameName(entry.game) }}</small>}</span><span class="deadline">{{ timing(entry) }}</span></a>
                 }
             </gg-dashboard-section>
         }
-    </div>
-    <div class="widget-column">
         @if (supports('plans') || supports('characters')) {
             <gg-dashboard-section id="dashboard-plans" class="plans-panel" title="Plans & Farming" [count]="plans().length" [loading]="data.summaryLoading() || store.loading()">
                 <div class="plans-content" [class.is-empty]="!plans().length">

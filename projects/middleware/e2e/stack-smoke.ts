@@ -1017,6 +1017,8 @@ try {
     await editor.waitForSelector('gg-events .event-calendar');
     assert.equal(new URL(editor.url()).pathname, '/events');
     assert.equal(await editor.$eval('h1', element => element.textContent?.trim()), 'Events Calendar');
+    assert.equal(await editor.locator('.game-board thead time').count(), 4);
+    await editor.locator('[aria-label="Days shown"]').getByRole('button', {name:'Month'}).click();
     assert.equal(await editor.$$eval('.event-calendar td', cells => cells.length), 42);
     await editor.$eval('.event-summary-stats', element => { ([...element.querySelectorAll('button')].find(button => button.textContent?.includes('Tasks per day')) as HTMLButtonElement).click(); });
     await editor.$eval('gg-events .events-scheduling-settings', element => {
@@ -1178,12 +1180,14 @@ try {
     assert.equal(dashboardRequests.includes('/api/games'), false, 'Dashboards must not retrieve the full game catalog.');
     assert.ok(dashboardRequests.includes('/api/dashboard/summary'));
     assert.ok(dashboardRequests.includes('/api/dashboard/events'));
-    assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), true, 'Desktop dashboard fits the available screen height.');
-    assert.equal(await editor.$eval('gg-dashboard .events-panel', panel => {
-        const content = panel.querySelector('.section-content')!, checkbox = panel.querySelector('input')!;
-        const bounds = content.getBoundingClientRect(), first = checkbox.getBoundingClientRect();
-        return content.scrollHeight > content.clientHeight && first.top >= bounds.top && first.bottom <= bounds.bottom;
-    }), true, 'The task panel scrolls internally and its first task remains visible alongside deadlines.');
+    assert.equal(await editor.$eval('gg-dashboard .widget-column, gg-dashboard .section-content', panels =>
+        panels.length > 0 && panels.every(panel => panel.scrollHeight <= panel.clientHeight + 1)
+    ), true, 'Global dashboard widgets use normal page scrolling.');
+    const preview = editor.locator('gg-dashboard .task-preview').first();
+    await preview.click();
+    assert.equal(await preview.getAttribute('aria-expanded'), 'true');
+    await preview.click();
+    assert.equal(await preview.getAttribute('aria-expanded'), 'false');
     const requestCount = dashboardRequests.length;
     await editor.evaluate(async () => {window.dispatchEvent(new Event('focus')); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));});
     assert.equal(dashboardRequests.length, requestCount, 'Returning to the tab does not reload dashboard widgets.');
