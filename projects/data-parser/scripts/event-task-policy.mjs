@@ -11,7 +11,7 @@ const skip = {
     zzz: ['Shiyu Defense', 'Battle Trial: Tidal Wave', 'ChaPanda × Zenless Zone Zero'],
     genshin: ['Lantern Rite', 'Artifact Definition', "Across the Frozen Wilds, Honing One's Edge", 'Unreconciled Stars',
         'Trial of the Usurper', 'Raiment Collection: Valor Unbound', 'Names Forged Beneath Blazing Skies',
-        'Stygian Onslaught', 'A Contest of Wits', 'Miliastra Wonderland', 'Serenitea Pot',
+        'A Contest of Wits', 'Miliastra Wonderland', 'Serenitea Pot',
         "The Forge Realm's Temper: Game of Wits", 'Genius Invokation TCG'],
 };
 
@@ -31,7 +31,30 @@ export function eligible(game, event, now = new Date()) {
     return !/\b(wish|warp|summoning|summon|gacha|convene|procurement|battle pass|banner|signal search)\b/i.test(type);
 }
 
+const rewardTables = new Set(['Speak Your Mind Tea Party!', 'Opening Act: Enter the Knight']);
+
+export function usesRewardPage(game, name) {
+    return game === 'zzz' && (rewardTables.has(name) || name === 'Unbelievable Heart!');
+}
+
 export function specificTasks(game, event, page, add, login) {
+    if (game === 'genshin' && /^Stygian Onslaught(?:$|:)/i.test(event.name)) {
+        const stages = new Map();
+        for (const table of page.tables ?? []) {
+            if (!/^Summary(?:\[\])?$/i.test(table.heading?.trim())) {continue;}
+            for (const [label, opponent] of table.rows) {
+                const number = /^Battlefield\s+(\d+)$/i.exec(label?.text?.trim())?.[1];
+                const boss = opponent?.text?.trim().split(/\r?\n/)[0].trim();
+                if (number && boss && !/^(?:dis)?advantage:|^TBA$/i.test(boss)) {
+                    stages.set(Number(number), boss);
+                }
+            }
+        }
+        for (const [number, boss] of [...stages].sort(([a], [b]) => a - b)) {
+            add('Battlefield ' + number + ' — ' + boss, 'Stage', 'Summary');
+        }
+        return true;
+    }
     if (game === 'silver-palace' && event.name.startsWith('Brainstorm:')) {
         const sections = page.sections ?? [];
         const index = sections.findIndex(s => s.heading === 'Brainstorm');
@@ -48,13 +71,15 @@ export function specificTasks(game, event, page, add, login) {
         }
         return true;
     }
-    if (game === 'zzz' && event.name === 'Speak Your Mind Tea Party!') {
+    if (game === 'zzz' && rewardTables.has(event.name)) {
         for (const table of page.tables ?? []) {
             const task = table.headers.indexOf('Task');
             if (task < 0 || !table.headers.includes('Reward')) {continue;}
             for (const row of table.rows) {
                 const title = row[task]?.text.trim();
-                if (title) {add(title, /^Complete the commission /i.test(title) ? 'Story' : 'Limited', table.heading);}
+                const type = /^Permanent Rewards/i.test(table.heading) ? 'Permanent' :
+                    /^Complete the commission /i.test(title) ? 'Story' : 'Limited';
+                if (title) {add(title, type, table.heading);}
             }
         }
         return true;
@@ -112,13 +137,24 @@ export function specificTasks(game, event, page, add, login) {
     }
     const type = event.classification.subType ?? '';
     if (/^(Character Trial|Test Run|Agent Trial|Resonator Trial)$/i.test(type)) {
+        const showcase = game === 'hsr' && /^Aptitude Showcase\b/i.test(event.name);
+        const roster = showcase ? event.name.match(/^Aptitude Showcase\s*[-–—:]\s*(.+)$/i)?.[1].split(',').map(name => name.trim()) : null;
+        let found = false;
         for (const table of page.tables ?? []) {
             const i = table.headers.findIndex(h => /^(character|trial unit|trial character|trial agent|trial resonator)$/i.test(h.trim()));
             if (i < 0) {continue;}
             for (const cells of table.rows) {
-                const name = cells[i]?.text.replace(/\u00ad/g,'').trim().split('\n')[0];
-                if (name) {add(name, 'Character Trial', table.heading);}
+                const cell = cells[i];
+                const name = cell?.text?.replace(/\u00ad/g,'').trim().split('\n')[0];
+                if (!name) {continue;}
+                // Some showcase cards display only the variant after the bullet.
+                const full = showcase && cell.links?.find(link => link.title?.endsWith(' • ' + name))?.title;
+                add(full || name, 'Character Trial', table.heading);
+                found = true;
             }
+        }
+        if (!found && roster) {
+            for (const name of roster) {add(name, 'Character Trial', 'Trial roster');}
         }
         if (/^Test Run - /.test(event.name)) {
             for (const name of event.name.slice(11).split(',')) {add(name,'Character Trial','Trial roster');}

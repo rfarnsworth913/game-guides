@@ -1,9 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { eventTasks } from './event-tasks.mjs';
-import { eligible } from './event-task-policy.mjs';
+import { eligible, usesRewardPage } from './event-task-policy.mjs';
 
 const event = {id: 'example', name: 'Circle Gifts', classification: {}, url: 'https://example.com/events'};
+test('Stygian Onslaught tracks each battlefield once without tips or pass missions', () => {
+    const encounter = {...event, name:'Stygian Onslaught: Frostblade Clash', schedule:{recurrence:'custom'}};
+    assert.equal(eligible('genshin', {...encounter, name:'Stygian Onslaught'}), true);
+    const row = (n, text) => [{text:'Battlefield ' + n}, {text}];
+    const page = {tables:[
+        {heading:'Summary[]', rows:[row(2,'Guardian Blade of Drifting Snow'), row(1,'Chimeric Shellspinner\nAdvantage: High-frequency DMG Characters'),
+            row(3,'Battle-Hardened Glacial Wolf'), row(3,'Battle-Hardened Glacial Wolf')]},
+        {heading:'Battle Pass Missions[]', rows:[row(4,'Earn points')]},
+    ]};
+    const tasks = eventTasks('genshin', encounter, page);
+    assert.deepEqual(tasks.map(t => t.candidate.content), ['Battlefield 1 — Chimeric Shellspinner',
+        'Battlefield 2 — Guardian Blade of Drifting Snow', 'Battlefield 3 — Battle-Hardened Glacial Wolf']);
+    assert.ok(tasks.every(t => t.candidate.contentType === 'Stage'));
+    const indexed = {...encounter, content:{rows:tasks.map(t => t.candidate)}};
+    assert.ok(eventTasks('genshin', indexed, page).every(t => t.existingId));
+});
 test('daily bonuses bypass task crawling without excluding unrelated farming activities', () => {
     const activity = {...event,schedule:{recurrence:'none'},classification:{subType:'Farming'}};
     for (const [game,name] of [['genshin','Ley Line Overflow'],['hsr','Realm of the Strange'],['wuwa','Chord Cleansing'],['zzz','Data Bounty: Combat Simulation']]) {
@@ -92,6 +108,18 @@ test('retains the explicit login count and excludes pass objectives', () => {
     assert.equal(eventTasks('fgo',calendar,{}).length,25);
     assert.deepEqual(eventTasks('genshin',event,{tables:[{heading:'Battle Pass Missions',headers:['Mission'],rows:[[{text:'Clear quest'}]]}]}),[]);
 });
+test('Aptitude Showcase retains character variants and falls back to the named roster', () => {
+    const trial = {...event, name:'Aptitude Showcase - Ellen, Robin • Summeretto', classification:{subType:'Character Trial'}};
+    const page = {tables:[{heading:trial.name, headers:['Character','Party'], rows:[
+        [{text:'Ellen'}, {text:'Huohuo'}],
+        [{text:'Summeretto', links:[{title:'Wind'}, {title:'Robin • Summeretto'}]}, {text:'Support'}],
+    ]}]};
+    for (const source of [page, {tables:[]}]) {
+        const tasks = eventTasks('hsr',trial,source);
+        assert.deepEqual(tasks.map(t=>t.candidate.content), ['Ellen','Robin • Summeretto']);
+        assert.ok(tasks.every(t=>t.candidate.contentType === 'Character Trial'));
+    }
+});
 test('extracts the trial roster without support characters', () => {
     const trial = {...event,classification:{subType:'Character Trial'}};
     const page = {tables:[{heading:'Group',headers:['Trial Unit','Party'],rows:[[{text:'Robin\nRobin'},{text:'Support'}]]}]};
@@ -146,6 +174,18 @@ test('Unbelievable Heart counts exchange sets once and ignores special and total
     assert.deepEqual(tasks.map(t=>t.candidate.loginDay),Array.from({length:14},(_,i)=>i+1));
     assert.ok(tasks.every(t=>t.candidate.contentType==='Login' && !t.candidate.contentUrl));
     assert.throws(()=>eventTasks('zzz',item,{tables:tables.slice(1)}),/Missing exchange/);
+});
+
+test('Opening Act reads the Rewards tab and separates permanent milestones from exclusive tasks', () => {
+    const item = {...event, name:'Opening Act: Enter the Knight'};
+    assert.ok(usesRewardPage('zzz', item.name));
+    const table = (heading,text) => ({heading,headers:['Task','Reward'],rows:[[{text},{text:'Denny'}]]});
+    const tasks = eventTasks('zzz',item,{tables:[
+        table('Search Challenge - A Rank[]','Achieve 4 A-ratings'),
+        table('Event Specials[]','Achieve 12 S-ratings'),
+        table('Permanent Rewards[]','Complete all commissions')
+    ]});
+    assert.deepEqual(tasks.map(task=>task.candidate.contentType),['Limited','Limited','Permanent']);
 });
 
 test('Tea Party uses the reward tasks without item totals or individual reference links', () => {

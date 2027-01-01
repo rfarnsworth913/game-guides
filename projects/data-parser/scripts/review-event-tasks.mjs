@@ -6,7 +6,7 @@ import { BrowserSource } from '../src/sync/browser-source.ts';
 import { DataService } from '../src/services/data-service.ts';
 import { eventTaskScope } from './event-task-scope.mjs';
 import { walkthrough } from './fgo-walkthrough.mjs';
-import { eligible } from './event-task-policy.mjs';
+import { eligible, usesRewardPage } from './event-task-policy.mjs';
 import { eventTasks, normalized } from './event-tasks.mjs';
 import { buildEventTaskPreview } from '../../common/events/event-tasks.ts';
 
@@ -80,7 +80,7 @@ try {
                     results.push(result);
                     continue;
                 }
-                if (game === 'zzz' && ['Unbelievable Heart!', 'Speak Your Mind Tea Party!'].includes(event.name)) {
+                if (usesRewardPage(game, event.name)) {
                     result.source = event.url + '/Rewards';
                 }
                 const brainstorm = game === 'silver-palace' && event.name.startsWith('Brainstorm:');
