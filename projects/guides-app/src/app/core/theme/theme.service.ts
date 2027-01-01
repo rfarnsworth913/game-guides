@@ -61,7 +61,6 @@ export class ThemeService implements OnDestroy {
         this.activeGame.set(game);
         this.highlight = color ? normalizeGameColor(color) : null;
         this.applyTheme();
-        this.persist("gg-game", game);
     }
 
     /** Toggles the shell between light and dark. */
@@ -76,7 +75,7 @@ export class ThemeService implements OnDestroy {
 
     /** Restores a known game or the neutral application accent. */
     private readGame (): GameTheme {
-        const saved = this.read("gg-game");
+        const saved = document.documentElement.dataset["game"];
         return GAME_THEMES.find(option => option.id === saved)?.id ?? "default";
     }
 

@@ -1,3 +1,4 @@
+import { Title } from '@angular/platform-browser';
 import { WorkspaceSearch } from '../../features/workspace/search/workspace-search';
 import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { eventCollectionIssues } from '@common/events/event-catalog-validation';
@@ -13,7 +14,7 @@ import { SettingsPage } from '../../features/workspace/settings/pages/settings/s
 import { ProgressionPage } from '../../features/games/progression/planner/pages/progression/progression';
 import { AccountMenu, accountInitials } from "../../features/workspace/accounts/components/account-menu/account-menu";
 import { AuthStore } from "../../core/auth/auth.store";
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -50,6 +51,8 @@ export class Workspace {
     readonly eventTypes = Object.values(EventType).sort();
     readonly eventRecurrences = Object.values(EventRecurrence).sort();
     readonly eventAvailabilities = Object.values(EventAvailability).sort();
+    private readonly browserTitle = inject(Title);
+    private readonly characterPage = viewChild<Characters>('characterPage');
     private readonly router = inject(Router);
     readonly store = inject(WorkspaceStore);
     readonly theme = inject(ThemeService);
@@ -86,6 +89,21 @@ export class Workspace {
     readonly context = computed(() => this.games().find((g) => g.gameId === this.params()?.get('game')));
     readonly pageAccessible = computed(() => !this.params()?.get('game') || canAccessFeature(this.context(), this.page(), this.store.canEdit()));
     constructor() {
+        effect(() => {
+            const game = this.context();
+            const tab = this.settingsTab();
+            let label = this.title();
+            if (this.page() === 'content-review') {
+                if (tab === 'sources') {label = 'Data Sources';}
+                if (tab === 'objectives') {label = 'Event Objectives';}
+            } else if (this.page() === 'settings' && tab === 'data') {
+                label = 'Data & Backups';
+            } else if (this.page() === 'characters') {
+                label = this.characterPage()?.selected()?.name || label;
+            }
+            this.browserTitle.setTitle(game && this.page() !== 'dashboard'
+                ? label + ' ? ' + game.name : (game?.name || label) + ' ? Game Guides');
+        });
         effect(()=>{const library=['games','library','dashboard','content-review'].includes(this.page());untracked(()=>{this.store.initialize(library).catch(()=>this.notice.set('Could not initialize game data.'));});});
         effect(() => {
             const game = this.params()?.get('game');
@@ -94,6 +112,7 @@ export class Workspace {
                 return;
             }
             const context = this.context();
+            if (game && !context) {return;}
             this.theme.setGame((GAMES.some(item => item.id === context?.gameId) ? context!.gameId : 'default') as GameTheme, context?.color);
             if (context && !canAccessGame(context, this.store.canEdit())) {this.navigate('/games');}
             else if (context && !canAccessFeature(context, this.page(), this.store.canEdit())) {this.navigate(`/games/${context.gameId}/dashboard`);}

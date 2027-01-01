@@ -159,7 +159,7 @@
             } @else if (page() === 'farming') {
                 @if (context(); as game) { @defer (on immediate) { <gg-farming [game]="game.gameId" /> } @placeholder { <p role="status">Loading...</p> } }
             } @else if (page() === 'characters') {
-                @if (context(); as game) { @defer (on immediate) { <gg-characters [game]="game.gameId" [focusId]="settingsParams()?.get('character') ?? ''" /> } @placeholder { <p role="status">Loading...</p> } }
+                @if (context(); as game) { @defer (on immediate) { <gg-characters #characterPage [game]="game.gameId" [focusId]="settingsParams()?.get('character') ?? ''" /> } @placeholder { <p role="status">Loading...</p> } }
             } @else if (page() === 'inventory') {
                 @if (context(); as game) { @defer (on immediate) { <gg-inventory [game]="game.gameId" (add)="open('inventory')" (edit)="open('inventory', $event)" (remove)="pendingDelete = $event" /> } @placeholder { <p role="status">Loading...</p> } }
             } @else if (page() === 'teams') {

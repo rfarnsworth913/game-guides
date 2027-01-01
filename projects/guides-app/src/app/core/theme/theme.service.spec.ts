@@ -161,7 +161,7 @@ describe("ThemeService", () => {
         const service = createService("dark");
         service.setGame("genshin");
         expect(service.getTheme()).toBe("dark");
-        expect(setItemMock).toHaveBeenCalledWith("gg-game", "genshin");
+        expect(setItemMock).not.toHaveBeenCalledWith("gg-game", "genshin");
         service.setTheme("light");
         expect(service.game()).toBe("genshin");
         expect(document.documentElement.dataset["game"]).toBe("genshin");
@@ -198,12 +198,14 @@ describe("ThemeService", () => {
         expect(media.removeEventListener).toHaveBeenCalledWith('change', changed);
     });
 
-    it("restores a valid game and ignores unknown games", () => {
+    it("keeps the current tab's initial accent even when another game was saved", () => {
         createService("dark");
-        getItemMock.mockImplementation((key: string) => new Map([["gg-game", "wuwa"], ["gg-theme", "dark"]]).get(key));
-        expect(new ThemeService().game()).toBe("wuwa");
-        getItemMock.mockReturnValue("unknown");
+        getItemMock.mockImplementation((key: string) => key === "gg-game" ? "wuwa" : "dark");
+        document.documentElement.dataset["game"] = "nte";
+        expect(new ThemeService().game()).toBe("nte");
+        document.documentElement.dataset["game"] = "unknown";
         expect(new ThemeService().game()).toBe("default");
+        document.documentElement.dataset["game"] = "default";
     });
 
     it("still initializes and switches when storage is blocked", () => {

@@ -4,29 +4,27 @@
         <meta charset="utf-8" />
 
         <title>Game Guides — Your next objective</title>
-        <meta name="description" content="Your personal multi-game progression workspace. Track inventory, character builds, farming plans, teams, and story progress." />
+        <meta name="description" content="Track daily tasks, events, achievements, and story progress across your games. Manage characters, teams, inventory, and farming plans." />
 
         <base href="/" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
+        <noscript><style>gg-root { display: none; }</style></noscript>
         <script>
-            // Match ThemeService defaults before first paint; storage can be blocked.
-            (function () {
-                let theme = "dark";
-                let game = "default";
-                try {
-                    theme = localStorage.getItem("gg-theme") === "light" ? "light" : "dark";
-                    const savedGame = localStorage.getItem("gg-game");
-                    if (["default", "genshin", "hsr", "zzz", "wuwa", "endfield"].includes(savedGame)) {
-                        game = savedGame;
-                    }
-                } catch {}
+            // Apply appearance before first paint. Game accents belong to the current tab.
+            (() => {
+                let preference;
+                try { preference = localStorage.getItem("gg-theme"); } catch {}
+                const theme = preference === "system"
+                    ? (window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light")
+                    : (preference === "light" ? "light" : "dark");
+                const route = location.pathname.match(/^\/(?:games\/)?([a-z0-9-]+)\/[^/]+/);
                 const root = document.documentElement;
                 root.classList.add("theme-" + theme);
                 root.dataset.theme = theme;
-                root.dataset.game = game;
+                root.dataset.game = route && route[1] !== "library" ? route[1] : "default";
                 root.style.colorScheme = theme;
             })();
         </script>
@@ -34,6 +32,11 @@
     </head>
 
     <body>
-        <gg-root></gg-root>
+        <gg-root>
+            <div role="status" style="display:grid;place-items:center;min-height:100dvh;font:1rem system-ui">
+                Loading Game Guides…
+            </div>
+        </gg-root>
+        <noscript>Enable JavaScript to use Game Guides.</noscript>
     </body>
 </html>
