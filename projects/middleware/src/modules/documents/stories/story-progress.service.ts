@@ -1,3 +1,4 @@
+import { cycleObjectives } from '@common/events/event-progress';
 import { bonusDays } from '@common/events/bonus-days';
 import { checklistTasks } from '@common/quests/story-checklist';
 import type { CatalogEntry, PlayerState } from '@lib/types/workspace.type';
@@ -8,6 +9,7 @@ import { groupHeaderTask, manualGroupHeader, manualRouteTasks, untrackedStoryRow
 export function validateStoryProgress(entry: CatalogEntry, state: PlayerState, history: Record<string, boolean>): void {
     const rows = [entry.storyContent, entry.patchOverview, entry.mainStory, entry.sideStories, entry.worldQuests, entry.lore, entry.eventStory, entry.characterInformation]
         .flatMap((template) => template ? [...template.rows.filter(row => !untrackedStoryRow(row, template)), ...(template.groups ?? []).filter(manualGroupHeader).flatMap(group => groupHeaderTask(group) ?? []), ...manualRouteTasks(template), ...checklistTasks(template)] : []).filter((row) => !row.rowType || row.rowType === 'quest');
+    if (entry.kind === 'events') {rows.push(...cycleObjectives(entry) ?? []);}
     const definition = fromCatalog(entry);
     const rowIds = new Set(rows.flatMap(row => [row.id, storyCompletionKey(definition, row)].filter((id): id is string => id !== null)));
     const bonus = entry.kind === 'events' && bonusDays(definition,Date.now());

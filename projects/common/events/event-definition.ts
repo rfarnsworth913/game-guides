@@ -64,11 +64,23 @@ export function eventCatalogProjection (event: Event, game: string, order: numbe
     };
 }
 
+export function monthlySpiralAbyss(event?: Event): boolean {
+    return event?.name === 'Spiral Abyss' && event.schedule.recurrence === EventRecurrence.Monthly;
+}
+
 /** Discard completion from an earlier reset cycle. */
 export function currentEventState (event: Event | undefined, state?: PlayerState): PlayerState | undefined {
     const cycle = event && eventCycle(event);
     if (!cycle || state?.eventCycle === cycle) { return state; }
-    return { completed: false, quantity: 0, target: state?.target ?? 90, eventCycle: cycle };
+    const reset = { completed: false, quantity: 0, target: state?.target ?? 90, eventCycle: cycle };
+    if (monthlySpiralAbyss(event) && state?.storyRowCompletion) {
+        // Only the unlock and corridor belong to the permanent guide.
+        const permanent = new Set(event?.content?.rows.map(row => row.id));
+        return { ...reset, storyRowCompletion: Object.fromEntries(
+            Object.entries(state.storyRowCompletion).filter(([id]) => permanent.has(id)),
+        ) };
+    }
+    return reset;
 }
 
 /** Editor changes are projected back into the definition, preserving the reset policy and stable ID. */

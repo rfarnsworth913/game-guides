@@ -3,6 +3,7 @@ import { StoryRequirementType } from '@lib/enums/story-tracking.enum';
 import { eventPlanning } from '../../utils/event-planning';
 import { balanceDay, balanceKey } from '../../utils/event-balance';
 import { eventFixture } from '@common/testing/event-fixture';
+import { eventProgress, setEventCompletion, sharedEventState } from '@common/events/event-progress';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { By } from '@angular/platform-browser';
 import { SelectComponent } from '../../../../../../shared/components/select/select';
@@ -17,6 +18,24 @@ import { emptyPatchOverview } from '@common/quests/story-template';
 const event: Entry = { id: 'event', game: 'genshin', kind: 'events', name: 'Snowball Fight', notes: '', category: '', rarity: 1, members: [], requirements: [], completed: false, order: 0, day: '', quantity: 0, target: 0, wikiUrl: 'https://example.com/event', eventDefinition: eventFixture('Snowball Fight', { startDate: '2026-10-29', endDate: '2026-11-02', recurrence: 'none' as EventRecurrence }, { id: 'event', classification: { type: 'activity' as EventType, availability: 'limited' as EventAvailability } }) };
 
 describe('Event tracking', () => {
+    it.each([
+        { name: 'Pure Fiction', stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4'] },
+        { name: 'Apocalyptic Shadow', stages: ['Stage 1', 'Stage 2', 'Stage 3', 'Stage 4'] },
+        { name: 'Anomaly Arbitration', stages: ['Knight I', 'Knight II', 'Knight III', 'King'] },
+    ])('tracks four $name stages independently for each Star Rail rotation', ({ name, stages }) => {
+        const rotation = (startDate: string) => ({ ...event, game: 'hsr', name,
+            eventDefinition: eventFixture(name, { startDate, recurrence: EventRecurrence.Custom }) });
+        const current = rotation('2026-11-30');
+        const rows = taskGroups(current).flat();
+        expect(rows.map(row => row.title)).toEqual(stages);
+        expect(rows.every(row => row.category === 'Stages')).toBe(true);
+        const partial = { ...current, storyRowCompletion: { [rows[1].id]: true } };
+        expect(eventProgress(partial)).toMatchObject({ completed: 1, total: 4 });
+        const complete = setEventCompletion(current, true, partial);
+        expect(sharedEventState(current, complete).completed).toBe(true);
+        const next = rotation('2027-01-11');
+        expect(eventProgress({ ...next, ...sharedEventState(next, complete) })).toMatchObject({ completed: 0, total: 4 });
+    });
 
     const groupsKey = 'gg-events-groups-v1';
     beforeEach(() => {

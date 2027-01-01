@@ -1,0 +1,34 @@
+import { toCatalog } from '@common/workspace/workspace';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { eventFixture } from '@common/testing/event-fixture';
+import { EventRecurrence } from '@lib/enums/event-types.enum';
+import { currentEventState, eventCatalogProjection, eventCycle } from '@common/events/event-definition';
+import { currentEventOccurrence } from '@common/events/event-occurrence';
+import { eventObjectives, eventProgress, setEventCompletion, sharedEventState } from '@common/events/event-progress';
+import { emptyPatchOverview } from '@common/quests/story-template';
+import { validateStoryProgress } from '../documents/stories/story-progress.service';
+
+await test('Spiral Abyss resets only Floors 9–12 at the monthly server reset', () => {
+    const content = { ...emptyPatchOverview(), rows: [{ id: 'floor8', content: 'Floor 8', contentType: '', patch: '', notes: '' }] };
+    const event = eventFixture('Spiral Abyss', { recurrence: EventRecurrence.Monthly, resetDayOfMonth: 16 }, { content });
+    const before = currentEventOccurrence(event, new Date('2027-01-16T08:59:59Z'));
+    const after = currentEventOccurrence(event, new Date('2027-01-16T09:00:00Z'));
+    const entry = eventCatalogProjection(before, 'genshin', 0);
+    const next = eventCatalogProjection(after, 'genshin', 0);
+    const rows = eventObjectives(entry);
+    assert.deepEqual(rows.map(row => row.content), ['Floor 9', 'Floor 10', 'Floor 11', 'Floor 12']);
+    const initial = { completed: true, eventCycle: eventCycle(before), quantity: 0, target: 90, storyRowCompletion: { floor8: true } };
+    assert.equal(sharedEventState(entry, initial).completed, false);
+    const partial = { ...initial, storyRowCompletion: { floor8: true, [rows[0].id]: true } };
+    validateStoryProgress(toCatalog({ ...entry, ...partial }), partial, {});
+    assert.equal(eventProgress({ ...entry, ...partial }).completed, 1);
+    const complete = setEventCompletion(entry, true, partial);
+    assert.equal(sharedEventState(entry, complete).completed, true);
+    assert.equal(setEventCompletion(entry, false, complete).storyRowCompletion?.['floor8'], true);
+    const reset = currentEventState(after, complete)!;
+    assert.deepEqual(reset.storyRowCompletion, { floor8: true });
+    assert.equal(eventProgress({ ...next, ...reset }).completed, 0);
+    assert.throws(() => validateStoryProgress(toCatalog({ ...next, ...reset }), partial, {}), /unknown rows/);
+    assert.deepEqual(content.rows.map(row => row.content), ['Floor 8']);
+});
