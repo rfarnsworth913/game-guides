@@ -1,6 +1,6 @@
 import { storyLinks } from '@common/quests/story-links';
 import { ChecklistGrid } from '../checklist-grid/checklist-grid';
-import { checklistTask, rowChecklistTasks } from '@common/quests/story-checklist';
+import { checklistParentRows, checklistTasks, checklistTask, rowChecklistTasks } from '@common/quests/story-checklist';
 import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
 import { storyRequirementLinks } from '../../utils/story-requirement-links';
 import { chainReference, chainRelationships, contentRelationships } from '@common/quests/content-relationships';
@@ -258,7 +258,7 @@ export class StoryContentList {
     }
     @HostListener('document:story-guide-reveal', ['$event'])
     revealTarget(event: Event): void {
-        if (!(event instanceof CustomEvent) || ![...this.data().rows, ...(this.data().groups ?? []).flatMap(group => group.mainQuest ? [group.mainQuest] : [])].some(row => this.anchor(row) === event.detail)) {return;}
+        if (!(event instanceof CustomEvent) || ![...checklistParentRows(this.data()), ...checklistTasks(this.data())].some(row => this.anchor(row) === event.detail)) {return;}
         this.collapsed.set([]);
         this.collapsedSections.set([]);
         this.collapsedRoutes.set([]);

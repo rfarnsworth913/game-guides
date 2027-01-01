@@ -20,6 +20,13 @@ describe('Story guide header', () => {
         await fixture.whenStable();
         return { fixture, header: fixture.componentInstance, root: fixture.nativeElement as HTMLElement };
     }
+    it('renders the region icon inside the compact selector only', async () => {
+        const { fixture, root } = await setup();
+        await fixture.whenStable();
+        expect(root.querySelector('.compact-region .select-icon img')?.getAttribute('src')).toBe(region.icon);
+        expect(root.querySelector('.compact-region > .story-nav-icon')).toBeNull();
+    });
+
     it('uses the guide identity and shows single-section navigation only while editing', async () => {
         const { fixture, root } = await setup();
         fixture.componentRef.setInput('regions', [region]);

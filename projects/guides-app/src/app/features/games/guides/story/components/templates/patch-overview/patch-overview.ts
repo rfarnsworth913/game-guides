@@ -1,3 +1,4 @@
+import { StoryPositionStore } from '../../../state/story-position.store';
 import { storyLinks } from '@common/quests/story-links';
 import { EntityType, generateId } from '@common/workspace/entity-id';
 import { ChecklistEditor } from '../../checklist-grid/checklist-editor';
@@ -91,6 +92,7 @@ export class PatchOverviewTemplate {
     readonly groupAnnouncement = signal('');
     readonly patchListId = 'editor-patch-versions-' + crypto.randomUUID();
     readonly incompleteOnly = input(false);
+    private readonly positions = inject(StoryPositionStore);
     readonly store = inject(WorkspaceStore);
     readonly availableCharacters = computed(() => (this.store.entries?.() ?? []).filter(item => item.kind === 'characters' && item.game === this.entry().game).sort((a, b) => a.name.localeCompare(b.name)));
     readonly availableEvents = computed(() => (this.store.entries?.() ?? []).filter(item => item.kind === 'events' && item.game === this.entry().game).sort((a, b) => a.name.localeCompare(b.name)));
@@ -516,7 +518,9 @@ export class PatchOverviewTemplate {
                 ...entry,
                 storyRowCompletion: completion,
             });
-            if (!saved) {
+            if (saved) {
+                this.positions.recordUpdate(entry.game, entry.id, row.id);
+            } else {
                 this.completionError.set(this.store.error?.() || 'Could not save completion. Please retry.');
             }
         } catch (error) {

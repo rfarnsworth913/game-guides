@@ -498,6 +498,70 @@ describe('Story tab persistence', () => {
         expect(remember).not.toHaveBeenCalled();
     });
 
+    it('continues to the next unfinished checklist item after changing regions and collapsing its checklist', async () => {
+        const { entry } = storyChecklistFixture();
+        const chapter = { ...entry, game: 'zzz', storySection: 'first' };
+        const { fixture, entries, params, fragment } = setup([section('first'), section('second', 'zzz', 1), chapter]);
+        const story = fixture.componentInstance;
+        const root = fixture.nativeElement as HTMLElement;
+        const save = vi.fn(async (updated: Entry) => {
+            entries.update(all => all.map(item => item.id === updated.id ? updated : item));
+            return true;
+        });
+        Object.assign(story.store, { save });
+        root.querySelector<HTMLInputElement>('#checklist-item-tailing-truth-chest-2')!.click();
+        await fixture.whenStable();
+        expect(save).toHaveBeenCalled();
+        params.next(convertToParamMap({section: 'second'}));
+        fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.continue-story')!.click();
+        const anchor = 'story-row-tailing-truth-chest-3';
+        expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/', 'zzz', 'story', 'first'], expect.objectContaining({fragment: anchor}));
+        params.next(convertToParamMap({section: 'first'}));
+        fragment.next(anchor);
+        fixture.detectChanges();
+        const target = root.querySelector<HTMLElement>('#' + anchor)!;
+        target.scrollIntoView = vi.fn();
+        await fixture.whenStable();
+        await new Promise<void>(resolve => { requestAnimationFrame(() => resolve()); });
+        expect(document.activeElement).toBe(target);
+        root.querySelector<HTMLButtonElement>('.checklist-heading')!.click();
+        fixture.detectChanges();
+        root.querySelector<HTMLButtonElement>('.continue-story')!.click();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        await new Promise<void>(resolve => { requestAnimationFrame(() => resolve()); });
+        expect(target.closest('.checklist-content')?.classList.contains('collapsed')).toBe(false);
+        story.positions.clearUpdate('zzz');
+    });
+
+    it('continues after the last progress update even after browsing elsewhere', async () => {
+        const chapter: Entry = { ...section('chapter'), kind: 'story', category: 'main-story', storySection: 'region',
+            mainStory: { ...emptyPatchOverview(), rows: [{ id: 'quest', content: 'Next quest', contentType: '', patch: '1.0', notes: '' }] } };
+        chapter.storyRowCompletion = { quest: true };
+        const { fixture, entries } = setup([section('region'), chapter, { ...chapter, id: 'other', order: 1, storyRowCompletion: {} }]);
+        const story = fixture.componentInstance;
+        story.positions.recordUpdate('zzz', 'chapter', 'quest');
+        story.positions.remember('zzz', 'chapter');
+        story.incompleteOnly.set(true);
+        fixture.detectChanges();
+        const root = fixture.nativeElement as HTMLElement;
+        const target = root.querySelector<HTMLElement>('#story-row-other-quest')!;
+        target.scrollIntoView = vi.fn();
+        root.querySelector<HTMLButtonElement>('.continue-story')!.click();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        await new Promise<void>(resolve => { requestAnimationFrame(() => resolve()); });
+        expect(story.incompleteOnly()).toBe(false);
+        expect(target.scrollIntoView).toHaveBeenCalled();
+        story.positions.recordUpdate('zzz', 'other', 'quest');
+        entries.update(all => all.map(item => ({ ...item, storyRowCompletion: { quest: item.id !== 'chapter' } })));
+        expect(story.continueTarget()?.target).toBe('story-row-chapter-quest');
+        entries.update(all => all.map(item => ({ ...item, storyRowCompletion: { quest: true } })));
+        expect(story.continueTarget()).toBeNull();
+        story.positions.clearUpdate('zzz');
+    });
+
     it('opens and remembers the row targeted by a dashboard resume link', async () => {
         const chapter: Entry = { ...section('chapter'), kind: 'story', category: 'main-story', storySection: 'region',
             mainStory: { ...emptyPatchOverview(), rows: [{ id: 'quest', content: 'Next quest', contentType: '', patch: '1.0', notes: '' }] } };

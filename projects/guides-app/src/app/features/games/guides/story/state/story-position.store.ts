@@ -10,9 +10,12 @@ export class StoryPositionStore {
     private readonly version = signal(0);
     private readonly memory = new Map<string, Record<string, StoryPosition>>();
     private readonly key = computed(() => `gg-story-position-v1:${this.auth.user()?.id ?? 'guest'}`);
-    readonly positions = computed<Record<string, StoryPosition>>(() => {
+    private readonly progressKey = computed(() => this.key() + ':progress');
+    readonly positions = computed(() => this.read(this.key()));
+    readonly updates = computed(() => this.read(this.progressKey()));
+
+    private read(key: string): Record<string, StoryPosition> {
         this.version();
-        const key = this.key();
         if (this.memory.has(key)) {return this.memory.get(key)!;}
         try {
             const value: unknown = JSON.parse(localStorage.getItem(key) ?? '{}');
@@ -27,12 +30,12 @@ export class StoryPositionStore {
             }
         } catch { /* Continue with in-memory positions if storage is unavailable. */ }
         return this.memory.get(key) ?? {};
-    });
+    }
     constructor() {
         const changed = (event: StorageEvent) => {
             if (event.key === null) {this.memory.clear();}
             else {this.memory.delete(event.key);}
-            if (event.key === this.key() || event.key === null) {
+            if (event.key === this.key() || event.key === this.progressKey() || event.key === null) {
                 this.version.update(n => n + 1);
             }
         };
@@ -43,8 +46,18 @@ export class StoryPositionStore {
         const previous = this.positions()[game];
         if (!revisit && previous?.entryId === entryId && previous.rowId === rowId) {return;}
         const positions = { ...this.positions(), [game]: { entryId, ...(rowId ? { rowId } : {}), visitedAt: Date.now() } };
-        this.memory.set(this.key(), positions);
-        try { localStorage.setItem(this.key(), JSON.stringify(positions)); } catch { /* Keep the location for this session. */ }
+        this.write(this.key(), positions);
+    }
+    recordUpdate(game: string, entryId: string, rowId?: string): void {
+        this.write(this.progressKey(), { ...this.updates(), [game]: { entryId, rowId, visitedAt: Date.now() } });
+    }
+    clearUpdate(game: string): void {
+        const updates = Object.fromEntries(Object.entries(this.updates()).filter(([id]) => id !== game));
+        this.write(this.progressKey(), updates);
+    }
+    private write(key: string, positions: Record<string, StoryPosition>): void {
+        this.memory.set(key, positions);
+        try { localStorage.setItem(key, JSON.stringify(positions)); } catch { /* Keep the location for this session. */ }
         this.version.update(n => n + 1);
     }
 }

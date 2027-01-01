@@ -49,7 +49,9 @@ export class SelectDirective implements DoCheck {
             disabled: option.disabled || (option.parentElement instanceof HTMLOptGroupElement && option.parentElement.disabled),
             group: option.parentElement instanceof HTMLOptGroupElement ? option.parentElement.label : globalThis.undefined,
             description: option.dataset["description"],
-            icon: option.dataset["icon"] ? { image: option.dataset["icon"] } : option.dataset["iconPath"] ? { path: option.dataset["iconPath"] } : globalThis.undefined,
+            icon: option.dataset["icon"] ? { image: option.dataset["icon"] }
+                : option.dataset["iconPath"] ? { path: option.dataset["iconPath"] }
+                : option.dataset["iconSymbol"] ? { symbol: option.dataset["iconSymbol"] } : globalThis.undefined,
         }));
         const label = this.native.getAttribute("aria-label") || Array.from(this.native.labels ?? [], (element) => {
             const copy = element.cloneNode(true) as HTMLElement;

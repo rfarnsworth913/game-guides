@@ -1,7 +1,7 @@
 import { storyLinks, storySectionSlug } from '@common/quests/story-links';
 import { catalogTypes, generateId } from '@common/workspace/entity-id';
 import { ChainEditState } from '../../components/context-editor/chain-requirements';
-import { checklistTasks } from '@common/quests/story-checklist';
+import { checklistTasks, rowChecklistTasks } from '@common/quests/story-checklist';
 import { ImageUploadScope } from '../../../../../../shared/components/image-selector/image-upload-scope';
 import { SelectDirective } from '../../../../../../shared/directives/select/select';
 import { CheckboxDirective } from '../../../../../../shared/directives/checkbox/checkbox';
@@ -22,7 +22,8 @@ import { StoryDividerTemplate } from "../../components/templates/divider/divider
 import { WorldQuestsTemplate } from "../../components/templates/world-quests/world-quests";
 import { LoreTemplate } from "../../components/templates/lore/lore";
 import { storyProgress } from "../../utils/story-progress";
-import { isStoryDivider, storyRowDone, storyTemplateFor } from "@common/quests/story-guide";
+import { storyTasks } from '@common/quests/story-group-progress';
+import { isStoryDivider, storyCompletionKey, storyRowDone, storyTemplateFor } from "@common/quests/story-guide";
 import { reworkMainQuestTemplate } from "@common/quests/main-quest";
 import { ImageSelector } from "../../../../../../shared/components/image-selector/image-selector";
 import { searchStoryGuides, StorySearchResult } from "../../utils/story-search";
@@ -76,6 +77,52 @@ export class Story {
     }
     readonly searchQuery = signal('');
     readonly searchResults = computed(() => searchStoryGuides(this.store.entries(), this.game(), this.searchQuery()));
+    readonly continueTarget = computed(() => {
+        const game = this.game();
+        const position = this.positions.updates()[game];
+        const entries = this.store.entries().filter(entry => entry.game === game && entry.kind === 'story' && !isStoryDivider(entry))
+            .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+        let first: { sectionId: string; target: string; fallback: string } | null = null;
+        let reached = !position;
+        for (const section of this.sections()) {
+            for (const entry of entries) {
+                if (entry.storySection !== section.id) {continue;}
+                const fallback = 'story-content-' + entry.id;
+                const data = storyTemplateFor(entry);
+                const saved = position?.entryId === entry.id;
+                if (saved && !position.rowId) {reached = true;}
+                if (!data && !entry.completed && storyProgress([entry]).total) {
+                    const item = { sectionId: section.id, target: fallback, fallback };
+                    if (reached) {return item;}
+                    first ??= item;
+                }
+                // Keep nested objectives beside their parent even when excluded from its progress count.
+                const ordered = storyTasks(entry, data).flatMap(row => row.checklists?.length ? [row, ...rowChecklistTasks([row])] : [row]);
+                const rows = new Map(ordered.map(row => [row.id, row]));
+                for (const task of checklistTasks(data)) {rows.set(task.id, task);}
+                for (const row of rows.values()) {
+                    if (saved && row.id === position.rowId) {reached = true;}
+                    if (storyCompletionKey(entry, row) === null || storyRowDone(entry, row)) {continue;}
+                    const item = { sectionId: section.id, target: 'story-row-' + entry.id + '-' + row.id, fallback };
+                    if (reached) {return item;}
+                    first ??= item;
+                }
+            }
+        }
+        return first;
+    });
+    continueStory(): void {
+        const target = this.continueTarget();
+        if (!target) {return;}
+        this.searchQuery.set('');
+        this.incompleteOnly.set(false);
+        if (this.active()?.id !== target.sectionId) {
+            // The destination guide may be a new component. Let its fragment handler reveal the row.
+            this.selectSection(target.sectionId, target.target);
+            return;
+        }
+        afterNextRender(() => this.revealAndScroll(target.target, globalThis.undefined, target.fallback), { injector: this.injector });
+    }
     openSearchResult(result: StorySearchResult): void {
         this.selectSection(result.sectionId);
         this.searchQuery.set('');
@@ -196,7 +243,7 @@ export class Story {
         if (!this.confirmReset || this.busy()) {return;}
         this.resetting.set(true);
         try {
-            if (await this.store.resetStoryProgress(this.game())) {this.confirmReset = false;}
+            if (await this.store.resetStoryProgress(this.game())) {this.positions.clearUpdate(this.game());this.confirmReset = false;}
         } finally { this.resetting.set(false); }
     }
     readonly activeOutline = signal('');
@@ -330,10 +377,10 @@ export class Story {
             chapter.children.some(child => child.id === entry.dataset['storyEntry']));
         this.expandedOutline.set(chapter?.entry && chapter.children.length ? chapter.id : '');
     }
-    private revealAndScroll(id: string, behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'): void {
+    private revealAndScroll(id: string, behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', fallback?: string): void {
         document.dispatchEvent(new CustomEvent('story-guide-reveal', { detail: id }));
         requestAnimationFrame(() => {
-            const target = document.getElementById(id);
+            const target = document.getElementById(id) ?? (fallback ? document.getElementById(fallback) : null);
             if (!target || !this.host.nativeElement.contains(target)) {return;}
             this.selectOutlineTarget(target);
             target.scrollIntoView({ block: 'start', behavior });
@@ -437,10 +484,11 @@ export class Story {
             if (key === this.resumedTarget) {return;}
             this.incompleteOnly.set(false);
             afterNextRender(() => {
-                const target = document.getElementById(anchor);
-                if (!target || !this.host.nativeElement.contains(target)) {return;}
+                const saved = this.continueTarget();
+                const fallback = saved?.target === anchor && saved.sectionId === section.id ? saved.fallback : globalThis.undefined;
+                if (!fallback && !document.getElementById(anchor)) {return;}
                 this.resumedTarget = key;
-                this.revealAndScroll(anchor, 'instant');
+                this.revealAndScroll(anchor, 'instant', fallback);
             }, { injector: this.injector });
         });
         effect(() => {
@@ -467,13 +515,13 @@ export class Story {
         return storySectionSlug(section, this.sections());
     }
 
-    selectSection(id: string): void {
+    selectSection(id: string, fragment?: string): void {
         const section = this.sections().find((section) => section.id === id);
         if (!section) {return;}
         this.router.navigate(['/', this.game(), 'story', this.sectionSlug(section)], {
             queryParams: { section: null },
             queryParamsHandling: 'merge',
-            preserveFragment: this.active()?.id === id,
+            ...(fragment ? { fragment } : { preserveFragment: this.active()?.id === id }),
         }).catch(() => this.store.error.set('Could not navigate to this story section.'));
         this.selected.set(id);
         if (!this.editMode()) {
@@ -651,7 +699,9 @@ export class Story {
             {this.deleting = null;}
     }
     async toggle(entry: Entry): Promise<void> {
-        await this.store.save({ ...entry, completed: !entry.completed });
+        if (await this.store.save({ ...entry, completed: !entry.completed })) {
+            this.positions.recordUpdate(entry.game, entry.id);
+        }
     }
     async move(direction: number): Promise<void> {
         const sections = [...this.sections()];

@@ -1,6 +1,7 @@
 <gg-story-guide-header [guideTitle]="guideTitle()" [guideIcon]="guideIcon()" [gameName]="gameTitle()" [updated]="updated()" [regions]="sections()" [region]="active()"
     [subsectionCount]="readableSubsections().length" [progress]="progressCircles()" [categoryIcon]="topicIcon"
     [canEdit]="canEdit()" [editing]="editMode()" [busy]="busy()" [editorOpen]="editor !== null || deleting !== null" [resetting]="resetting()"
+    [canContinue]="!!continueTarget()" (continueRequested)="continueStory()"
     [query]="searchQuery()" (queryChange)="searchQuery.set($event)" [searchResults]="searchResults()" (resultSelected)="openSearchResult($event)"
     [incompleteOnly]="incompleteOnly()" (incompleteOnlyChange)="incompleteOnly.set($event)"
     [statisticsExpanded]="showCategoryProgress()" (statisticsExpandedChange)="showCategoryProgress.set($event)"

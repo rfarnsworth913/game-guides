@@ -39,6 +39,8 @@ export class StoryGuideHeader {
     readonly editToggled = output<void>();
     readonly addRegion = output<void>();
     readonly addSubsection = output<void>();
+    readonly canContinue = input(false);
+    readonly continueRequested = output<void>();
     readonly resetRequested = output<void>();
     readonly resultSelected = output<StorySearchResult>();
     readonly toolbarHeight = output<number>();
@@ -56,6 +58,7 @@ export class StoryGuideHeader {
     private readonly expandedHeader = viewChild<ElementRef<HTMLElement>>('expandedHeader');
     private readonly regionId = computed(() => this.region()?.id);
     readonly imageUrl = storyImageUrl;
+    readonly bookPath = 'M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15';
 
     // A layout change can move the header from below to above the viewport without
     // crossing an IntersectionObserver threshold. Recheck on actual scrolling too.

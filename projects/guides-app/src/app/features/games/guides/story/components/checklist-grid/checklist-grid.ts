@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, HostListener, input, output, signal } from '@angular/core';
 import type { Entry } from '@lib/types/workspace.type';
 import type { StoryTableRow } from '@lib/types/story-template.type';
 import type { StoryChecklistEntry, StoryChecklist } from '@lib/types/story-checklist.type';
@@ -26,6 +26,13 @@ export class ChecklistGrid {
     progress(section: StoryChecklist) {
         const total = section.entries.length, completed = section.entries.filter(this.done).length;
         return { total, completed, remaining: total - completed, percent: total ? Math.round(completed / total * 100) : 0 };
+    }
+    anchor(item: StoryChecklistEntry): string { return 'story-row-' + this.entry().id + '-' + item.id; }
+    @HostListener('document:story-guide-reveal', ['$event'])
+    reveal(event: Event): void {
+        if (!(event instanceof CustomEvent) || !this.collapsed().length) {return;}
+        const section = this.parent().checklists?.find(group => group.entries.some(item => this.anchor(item) === event.detail));
+        if (section) {this.collapsed.update(ids => ids.filter(id => id !== section.id));}
     }
     toggleSection(id: string): void { this.collapsed.update(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id]); }
     toggle(item: StoryChecklistEntry): void {

@@ -9,7 +9,7 @@
         <div class="guide-title"><p class="guide-game-name">{{ gameName() }}</p><h1>{{ guideTitle() }}</h1><p>Keep your next objective in sight.</p></div>
         @if (updated()) { <span class="guide-last-updated"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v16H3Zm4-3v6m10-6v6M3 11h18m-13 4h2m4 0h2" /></svg>Last Updated: {{ updated() }}</span> }
     </div>
-    @if (showNavigation() || canEdit()) {
+    @if (showNavigation() || (canEdit() && !region())) {
     <div class="region-navigation">
         @if (showNavigation()) {
         <div class="story-tabs" role="tablist" aria-label="Story guide sections" (keydown)="regionKey.emit($event)">
@@ -21,11 +21,11 @@
             }
         </div>
         <label class="mobile-region-select"><span class="sr-only">Story region</span><select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
-            @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
+            @for (section of regions(); track section.id) { <option [value]="section.id" [attr.data-icon]="imageUrl(section.icon ?? '') || null" [attr.data-icon-symbol]="section.icon || null" [attr.data-icon-path]="section.icon ? null : bookPath">{{ section.name }}</option> }
         </select></label>
         }
         @if (editing()) { <button type="button" class="add-region" [disabled]="busy()" (click)="addRegion.emit()">+ Add section</button> }
-        <ng-container *ngTemplateOutlet="editSwitch" />
+        @if (!region()) { <ng-container *ngTemplateOutlet="editSwitch" /> }
     </div>
     }
     @if (region(); as section) {
@@ -53,9 +53,9 @@
 <div class="compact-toolbar-slot">
     <div #toolbar class="story-sticky-header compact-story-toolbar" [class.visible]="compact()" [class.search-open]="mobileSearch()" [inert]="!compact()" [attr.aria-hidden]="!compact() ? 'true' : null">
         @if (showNavigation()) {
-        <label class="compact-region"><ng-container *ngTemplateOutlet="regionIcon; context: { $implicit: region() }" /><span class="sr-only">Story region</span>
+        <label class="compact-region"><span class="sr-only">Story region</span>
             <select ggSelect aria-label="Choose story region" [ngModel]="region()?.id ?? ''" (ngModelChange)="regionSelected.emit($event)">
-                @for (section of regions(); track section.id) { <option [value]="section.id">{{ section.name }}</option> }
+                @for (section of regions(); track section.id) { <option [value]="section.id" [attr.data-icon]="imageUrl(section.icon ?? '') || null" [attr.data-icon-symbol]="section.icon || null" [attr.data-icon-path]="section.icon ? null : bookPath">{{ section.name }}</option> }
             </select>
         </label>
         } @else {
@@ -80,7 +80,7 @@
                 <ng-container *ngTemplateOutlet="editSwitch" />
             </div>
         } @else {
-            <ng-container *ngTemplateOutlet="editSwitch" />
+            <ng-container *ngTemplateOutlet="toolbarActions" />
         }
     </div>
 </div>
@@ -107,6 +107,15 @@
         </div>
         <label class="incomplete-filter"><input ggCheckbox type="checkbox" role="switch" [checked]="incompleteOnly()" [disabled]="editing()" (change)="incompleteOnly.set(!incompleteOnly())" />Show incomplete only</label>
         @if (!small) { <button type="button" class="reset-progress" [disabled]="busy() || resetting()" (click)="resetRequested.emit()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 3v8h8" /></svg>Reset progress</button> }
+        @if (!small) { <ng-container *ngTemplateOutlet="toolbarActions" /> }
+    </div>
+</ng-template>
+<ng-template #toolbarActions>
+    <div class="story-toolbar-actions">
+        <ng-container *ngTemplateOutlet="editSwitch" />
+        @if (!editing()) {
+            <button type="button" class="continue-story" [disabled]="!canContinue() || busy() || resetting()" (click)="continueRequested.emit()">Continue</button>
+        }
     </div>
 </ng-template>
 <ng-template #editSwitch>
@@ -115,5 +124,5 @@
 <ng-template #regionIcon let-section>
     <span class="story-nav-icon" aria-hidden="true">@if (imageUrl(section?.icon ?? ''); as image) { <img [src]="image" alt="" /> } @else if (section?.icon) { {{ section.icon }} } @else { <ng-container *ngTemplateOutlet="book" /> }</span>
 </ng-template>
-<ng-template #book><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15" /></svg></ng-template>
+<ng-template #book><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path [attr.d]="bookPath" /></svg></ng-template>
 <ng-template #searchIcon><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg></ng-template>

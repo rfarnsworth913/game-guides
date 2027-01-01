@@ -23,7 +23,7 @@
                 <div class="checklist-clip">
             <div class="checklist-entries" [class.columns-one]="section.columns === 1" [class.columns-two]="section.columns === 2">
                 @for (item of section.entries; track item.id) {
-                    <div class="checklist-entry" [class.completed]="done(item)">
+                    <div class="checklist-entry story-search-target" tabindex="-1" [id]="anchor(item)" [attr.data-story-row]="item.id" [class.completed]="done(item)">
                         <input ggCheckbox type="checkbox" [checked]="done(item)" [disabled]="disabled() || busy() || !trackable(item)" [attr.aria-busy]="busy() && !disabled() && trackable(item) ? 'true' : null" [id]="'checklist-item-' + entry().id + '-' + item.id" (change)="toggle(item)" />
                         <div class="checklist-copy">
                             <label [for]="'checklist-item-' + entry().id + '-' + item.id">{{ item.title }}</label>
