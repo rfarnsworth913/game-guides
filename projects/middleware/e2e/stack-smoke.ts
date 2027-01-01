@@ -22,7 +22,7 @@ import type {
 } from '@lib/types/workspace.type';
 import { emptyPatchOverview } from '@common/quests/story-template';
 import { AUTH0_PUBLIC } from './auth0-config';
-import { defaultGameOverview } from '@common/workspace/game-overview';
+import { defaultGameOverview, GAME_FEATURES } from '@common/workspace/game-overview';
 import { GameLibraryRepository, type LibraryDocument } from '../src/modules/game-library/game-library.repository';
 import { migrateStoryCharacters } from '@common/characters/character-story';
 import { linkStoryEvents } from '@common/events/event-story';
@@ -1018,7 +1018,11 @@ try {
     assert.equal(new URL(editor.url()).pathname, '/events');
     assert.equal(await editor.$eval('h1', element => element.textContent?.trim()), 'Events Calendar');
     assert.equal(await editor.locator('.game-board thead time').count(), 4);
-    await editor.locator('[aria-label="Days shown"]').getByRole('button', {name:'Month'}).click();
+    const showMonth = async () => {
+        await editor.locator('[aria-label="Days shown"]').getByRole('button', {name:'Month'}).click();
+        await editor.waitForSelector('.event-calendar:not(.game-board) td');
+    };
+    await showMonth();
     assert.equal(await editor.$$eval('.event-calendar td', cells => cells.length), 42);
     await editor.$eval('.event-summary-stats', element => { ([...element.querySelectorAll('button')].find(button => button.textContent?.includes('Tasks per day')) as HTMLButtonElement).click(); });
     await editor.$eval('gg-events .events-scheduling-settings', element => {
@@ -1073,6 +1077,7 @@ try {
     const afterBulk = await placements();
     assert.equal(afterBulk.find(item => item.title === 'Unscheduled objective event')?.day, pinDate);
     await editor.reload({ waitUntil: 'domcontentloaded' });
+    await showMonth();
     await editor.waitForSelector('.calendar-event input[aria-label="Mark Unscheduled objective event incomplete"]');
     await clickButton(editor, 'Rebalance', 'gg-events');
     assert.equal((await placements()).find(item => item.title === 'Unscheduled objective event')?.day, pinDate);
@@ -1180,14 +1185,14 @@ try {
     assert.equal(dashboardRequests.includes('/api/games'), false, 'Dashboards must not retrieve the full game catalog.');
     assert.ok(dashboardRequests.includes('/api/dashboard/summary'));
     assert.ok(dashboardRequests.includes('/api/dashboard/events'));
-    assert.equal(await editor.$eval('gg-dashboard .widget-column, gg-dashboard .section-content', panels =>
+    assert.equal(await editor.locator('gg-dashboard .widget-column, gg-dashboard .section-content').evaluateAll(panels =>
         panels.length > 0 && panels.every(panel => panel.scrollHeight <= panel.clientHeight + 1)
     ), true, 'Global dashboard widgets use normal page scrolling.');
     const preview = editor.locator('gg-dashboard .task-preview').first();
     await preview.click();
-    assert.equal(await preview.getAttribute('aria-expanded'), 'true');
+    await editor.waitForFunction(() => document.querySelector('gg-dashboard .task-preview')?.getAttribute('aria-expanded') === 'true');
     await preview.click();
-    assert.equal(await preview.getAttribute('aria-expanded'), 'false');
+    await editor.waitForFunction(() => document.querySelector('gg-dashboard .task-preview')?.getAttribute('aria-expanded') === 'false');
     const requestCount = dashboardRequests.length;
     await editor.evaluate(async () => {window.dispatchEvent(new Event('focus')); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));});
     assert.equal(dashboardRequests.length, requestCount, 'Returning to the tab does not reload dashboard widgets.');
@@ -1214,19 +1219,20 @@ try {
     assert.equal(await editor.$('gg-dashboard #continue-playing'), null);
     assert.equal(await editor.evaluate(() => document.documentElement.scrollHeight > innerHeight), true, 'Long game dashboards scroll with the page.');
     assert.equal(await editor.$eval('gg-game-dashboard .events-panel .section-content', content => content.scrollHeight <= content.clientHeight + 1), true, 'Long game task lists expand without internal scrolling.');
-    assert.equal(await editor.$eval('gg-game-dashboard .active-events', panel => panel.getBoundingClientRect().top >= document.querySelector('gg-game-dashboard .events-panel')!.getBoundingClientRect().bottom), true, 'Active Events follows the entire task list.');
+    assert.equal(await editor.$('gg-game-dashboard .active-events'), null);
     assert.ok(await editor.$('gg-game-dashboard .settings-button'));
     assert.equal(await editor.$eval('gg-game-dashboard .game-header', header => header.getBoundingClientRect().height >= 400 && header.scrollHeight <= header.clientHeight + 1), true);
     assert.equal(await editor.$('gg-game-dashboard [aria-label="Patch Overview"]'), null);
-    assert.equal(await editor.$$eval('gg-game-dashboard .active-events .event-row', rows => rows.length), 0, 'Routine daily tasks are not duplicated in Active Events.');
     const opening = 'gg-game-dashboard .events-panel input[aria-label*="Festival"][aria-label*="Opening"]';
     const finale = 'gg-game-dashboard .events-panel input[aria-label*="Festival"][aria-label*="Finale"]';
+    await editor.locator('gg-game-dashboard .events-panel .task-game-toggle').filter({hasText:'Festival'}).click();
     await editor.click(opening);
     await editor.waitForFunction(() => document.querySelector('gg-game-dashboard .events-panel details summary')?.textContent?.includes('(1)'));
     await editor.reload({waitUntil:'networkidle'});
     await editor.waitForSelector('gg-game-dashboard .events-panel details summary');
     assert.equal(await editor.isChecked(finale),false,'Completing one objective leaves its sibling unchecked.');
     await editor.click('gg-game-dashboard .events-panel details summary');
+    await editor.locator('gg-game-dashboard .events-panel details .task-game-toggle').filter({hasText:'Festival'}).click();
     assert.equal(await editor.isChecked(opening),true,'The completed objective survives reload.');
     await editor.click('gg-game-dashboard .events-panel details .dashboard-event-completion');
     await editor.waitForFunction(() => !document.querySelector('gg-game-dashboard .events-panel details'));
@@ -1594,15 +1600,13 @@ try {
     await editor.waitForSelector('#game-overview-panel:not([hidden])');
     await fillGame('game-color', '#3399ff');
     await clickButton(editor, 'Create Game', 'gg-game-manager');
-    await editor.waitForSelector('gg-game-manager .game-registry-list');
+    await editor.waitForSelector('gg-game-manager', { state: 'detached' });
     assert.equal(draftUploads, 2);
     const createdOverview = (await repository.read(customId)).overview!;
     assert.equal(createdOverview.short, 'TEST');
     assert.deepEqual(createdOverview.genres,['JRPG','RPG']);
     assert.equal(createdOverview.color, 'rgba(51, 153, 255, 1)');
     assert.ok(createdOverview.icon && createdOverview.banner);
-    await editor.click('[aria-label="Close game manager"]');
-    await editor.waitForSelector('gg-game-manager [role=dialog]', { state: 'hidden' });
     const selectCustom = async () => {
         await editor.keyboard.press('Control+k');
         await editor.waitForFunction(() => [...document.querySelectorAll('gg-game-switcher [role=option]')].some(button => button.textContent?.includes('E2E')));
@@ -1628,7 +1632,7 @@ try {
     await editor.click('[aria-label="Edit E2E Custom RPG overview"]');
     await editor.waitForSelector('gg-game-manager input[name=game-title]');
     await fillGame('game-title', 'E2E Renamed RPG');
-    const customUpload = editor.waitForResponse(response => response.url().includes(`/api/games/${customId}/images`) && response.request().method() === 'POST');
+
     const customIcon = await editor.$('gg-game-manager input[type=file]');
     assert.ok(customIcon);
     await customIcon.setInputFiles(imagePath);
@@ -1641,18 +1645,19 @@ try {
     assert.equal(await editor.$eval('gg-game-manager [name=game-id]', element => (element as HTMLInputElement).readOnly), true);
     await clickButton(editor, 'Overview', 'gg-game-manager');
     await editor.waitForSelector('#game-overview-panel:not([hidden])');
-    assert.equal(await editor.$$eval('gg-game-manager .game-feature svg', icons => icons.length), 8);
+    assert.equal(await editor.$$eval('gg-game-manager .game-feature svg', icons => icons.length), GAME_FEATURES.length);
+    const customUpload = editor.waitForResponse(response => response.url().includes(`/api/games/${customId}/images`) && response.request().method() === 'POST');
     await editor.screenshot({ path: join(artifacts, 'game-overview-editor.png') });
     await clickButton(editor, 'Save Changes', 'gg-game-manager');
     assert.equal((await customUpload).status(), 201);
-    await editor.waitForSelector('[aria-label="Edit E2E Renamed RPG"]');
+    await editor.waitForSelector('[aria-label="Edit E2E Renamed RPG overview"]');
     assert.equal(await editor.evaluate(() => document.documentElement.style.getPropertyValue('--color-game-accent')), 'rgba(124, 58, 237, 1)');
-    await editor.click('[aria-label="Edit E2E Renamed RPG"]');
+    await editor.click('[aria-label="Edit E2E Renamed RPG overview"]');
     await editor.waitForSelector('gg-game-manager input[name=game-title]');
     await clickButton(editor, 'Advanced', 'gg-game-manager');
     await editor.selectOption('gg-game-manager [name=game-visibility]', 'editors');
     await clickButton(editor, 'Save Changes', 'gg-game-manager');
-    await editor.waitForSelector('gg-game-manager .game-registry-list');
+    await editor.waitForSelector('gg-game-manager', { state: 'detached' });
     assert.equal((await api(`/api/games/${customId}`)).status, 200, 'Shared game data stays public.');
     assert.equal((await api(`/api/games/${customId}/workspace`)).status, 401);
     assert.equal((await api(`/api/games/${customId}/workspace`, playerToken)).status, 403);
@@ -1668,7 +1673,7 @@ try {
     await guest.goto(origin + `/games/${customId}/dashboard`, { waitUntil: 'networkidle' });
     await guest.waitForFunction(() => location.pathname === '/games');
     assert.equal(await guest.$('gg-game-library a[href="/games/e2e-custom-rpg/dashboard"]'), null);
-    await editor.click('[aria-label="Edit E2E Renamed RPG"]');
+    await editor.click('[aria-label="Edit E2E Renamed RPG overview"]');
     await editor.waitForSelector('gg-game-manager input[name=game-title]');
     await clickButton(editor, 'Advanced', 'gg-game-manager');
     await editor.selectOption('gg-game-manager [name=game-visibility]', 'public');
@@ -1676,13 +1681,11 @@ try {
     await clickButton(editor, 'Features', 'gg-game-manager');
     await editor.locator('gg-game-manager select[aria-label="Events Visibility"]').selectOption('editors');
     await clickButton(editor, 'Save Changes', 'gg-game-manager');
-    await editor.waitForSelector('gg-game-manager .game-registry-list');
+    await editor.waitForSelector('gg-game-manager', { state: 'detached' });
     assert.equal((await api(`/api/games/${customId}/workspace?feature=events`, playerToken)).status, 403);
     assert.equal((await api(`/api/games/${customId}/workspace?feature=events`, editorToken)).status, 200);
     assert.equal((await api(`/api/games/${customId}/workspace`)).status, 200);
     assert.equal((await api(`/api/games/${customId}/parsed`)).status, 200);
-    await editor.click('[aria-label="Close game manager"]');
-    await editor.waitForSelector('gg-game-manager', { state: 'hidden' });
     await editor.goto(origin + `/games/${customId}/dashboard`, { waitUntil: 'networkidle' });
     await editor.waitForSelector('gg-game-dashboard .events-panel details summary');
     await editor.click('gg-game-dashboard .events-panel details summary');

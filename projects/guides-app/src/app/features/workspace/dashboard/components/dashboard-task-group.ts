@@ -42,7 +42,7 @@ export class DashboardTaskGroup {
     readonly taskSections = computed(() => {
         const sections = new Map<string, { key: string; title?: string; rows: DashboardObjective[] }>();
         for (const entry of this.visibleEntries()) {
-            const title = this.groupObjectives() ? entry.parentName : undefined;
+            const title = this.groupObjectives() ? entry.parentName : '';
             const key = JSON.stringify([entry.game, entry.id, title ? null : entry.objectiveKey, !!title]);
             let section = sections.get(key);
             if (!section) {

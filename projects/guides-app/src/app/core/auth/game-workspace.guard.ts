@@ -18,6 +18,7 @@ export const gameWorkspaceGuard: CanActivateFn = async (route, state) => {
         });
         return true;
     } catch (error) {
+        if (store.auth?.reauthenticationRequired()) {return router.parseUrl('/games');}
         if (!accessDenied(error)) {return workspaceUnavailable(router, state.url);}
         const game = store.games?.().find(game => game.gameId === id);
         const fallback = game && (game.visibility === GameVisibility.Public || store.canEdit()) ? `/games/${id}/dashboard` : '/games';

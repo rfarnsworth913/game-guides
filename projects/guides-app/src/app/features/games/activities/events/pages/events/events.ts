@@ -241,7 +241,7 @@ export class Events {
     readonly calendarLabel = computed(() => {
         if (!this.calendarSpan()) {return this.monthLabel();}
         const dates = this.calendarDates();
-        return new Intl.DateTimeFormat(undefined, {month:'short', day:'numeric', year:'numeric'}).formatRange(dates[0], dates[dates.length - 1]);
+        return new Intl.DateTimeFormat([], {month:'short', day:'numeric', year:'numeric'}).formatRange(dates[0], dates[dates.length - 1]);
     });
     calendarDayLabel(date: Date): string {
         return date.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});

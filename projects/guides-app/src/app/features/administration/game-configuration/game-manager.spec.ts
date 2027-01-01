@@ -76,8 +76,10 @@ describe('Game management editor', () => {
         expect(root.querySelector<HTMLElement>('#game-features-panel')!.hidden).toBe(false);
         const collections = root.querySelector<HTMLInputElement>('[aria-label="Enable Collections"]')!;
         expect(collections.checked).toBe(false);
-        const achievements = root.querySelector('[aria-label="Enable Achievements"]')!;
-        expect(achievements.compareDocumentPosition(collections) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const achievements = root.querySelector<HTMLInputElement>('[aria-label="Enable Achievements"]')!;
+        const controls = Array.from(root.querySelectorAll('input'));
+        expect(controls).toContain(achievements);
+        expect(controls.indexOf(achievements)).toBeLessThan(controls.indexOf(collections));
         collections.click();
         component.setFeatureAlias(GameFeature.Collections, 'Collectibles');
         component.setFeatureVisibility(GameFeature.Collections, GameVisibility.Editors);

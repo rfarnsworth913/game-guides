@@ -5,6 +5,21 @@ import { WorkspaceStore } from '../state/workspace.store';
 import { RequestError } from '../state/services/workspace-api';
 
 describe('Game workspace access', () => {
+    it('offers sign-in on the public games page when a session expires', async () => {
+        const store = {
+            auth: { reauthenticationRequired: () => true },
+            initialized: () => true,
+            authorizeGameWorkspace: vi.fn().mockRejectedValue(new RequestError(401, 'Expired')),
+            games: () => [{ gameId: 'genshin', visibility: 'public' }],
+        };
+        TestBed.configureTestingModule({ providers: [
+            { provide: WorkspaceStore, useValue: store },
+            { provide: Router, useValue: { parseUrl: (url: string) => url } },
+        ] });
+        const route = { paramMap: convertToParamMap({ game: 'genshin', page: 'story' }) } as ActivatedRouteSnapshot;
+        const state = { url: '/games/genshin/story' } as RouterStateSnapshot;
+        expect(await TestBed.runInInjectionContext(() => gameWorkspaceGuard(route, state))).toEqual('/games');
+    });
     it.each([true, false])('preserves the requested tab during a restart (recovered: %s)', async recovered => {
         const initialize = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(recovered);
         const authorizeGameWorkspace = vi.fn();
