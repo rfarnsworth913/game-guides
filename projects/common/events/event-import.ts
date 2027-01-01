@@ -49,10 +49,23 @@ export function clearExpiredReviewedEvents(game: string, events: Event[], story:
 
 // Only these reviewed rotations share a checklist entry. Later reruns remain independent.
 function consolidateStarRailRotations(events: Event[]): void {
+    // The dated login page and the event index can disagree on the final day.
+    for (const keep of events.filter(odysseyPage)) {
+        if (keep.url.endsWith('/2026-12-23') && keep.schedule.endDate === '2027-02-01') {
+            keep.schedule.endDate = '2027-01-31';
+        }
+        if (!keep.content?.rows.some(row => row.loginDay)) {continue;}
+        for (const other of events.filter(event => odysseyPage(event) && event.url === keep.url && !event.content)) {
+            if (other.linkedEventId || events.some(item => item.linkedEventId === other.id)) {continue;}
+            if (other.banner) {keep.banner ??= other.banner;}
+            events.splice(events.indexOf(other), 1);
+        }
+    }
     const windows = [
         ['Anomaly Arbitration', '2026-11-10', '2026-12-22', '2026-11-11', '2026-12-23'],
         ['Brilliant Fixation', '2026-11-11', '2026-12-22', '2026-12-23', '2027-02-01'],
         ['Bygone Reminiscence', '2026-12-23', '2027-01-13', '2027-01-12', '2027-02-01'],
+        ['Over the Gilded Tides', '2027-01-13', '2027-02-01', '2027-01-12', '2027-02-01'],
     ];
     for (const [name, start, end, otherStart, otherEnd] of windows) {
         const combat = name === 'Anomaly Arbitration';
@@ -73,6 +86,11 @@ function consolidateStarRailRotations(events: Event[]): void {
             events.splice(events.indexOf(other), 1);
         }
     }
+}
+
+function odysseyPage(event: Event): boolean {
+    return event.source === 'parser' && event.name === 'Gift of Odyssey' &&
+        /^https:\/\/honkai-star-rail\.fandom\.com\/wiki\/Gift_of_Odyssey\/\d{4}-\d{2}-\d{2}$/.test(event.url);
 }
 
 /** Merge canonical source definitions without replacing authored content or stable progress IDs. */
@@ -154,6 +172,7 @@ export function mergeEventDefinitions(existing: readonly Event[], incoming: read
     };
     const identity = (event: Event) => {
         const name = event.name.normalize('NFKC').trim().toLowerCase();
+        if (game === 'hsr' && odysseyPage(event)) {return JSON.stringify([name, event.url]);}
         if (game === 'zzz' && event.source === 'parser' &&
             (name === 'deadly assault' || name === 'shiyu defense: critical node')) {
             return JSON.stringify(['zzz rotation', name]);

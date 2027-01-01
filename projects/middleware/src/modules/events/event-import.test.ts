@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EventAvailability, EventRecurrence, EventType } from '@lib/enums/event-types.enum';
 import { eventFixture } from '@common/testing/event-fixture';
+import { emptyPatchOverview } from '@common/quests/story-template';
 import { eventClassificationIssues } from '@common/events/event-classification-review';
 import { eventCycle, eventCatalogProjection, eventFromCatalog, currentEventState } from '@common/events/event-definition';
 import { clearExpiredReviewedEvents, mergeEventDefinitions } from '@common/events/event-import';
@@ -9,6 +10,18 @@ import { classifyGameEvent, excludedReviewedEvent } from '@common/events/event-c
 import { eventStateFromHistory } from '@common/events/event-progress-migration';
 
 const now = new Date('2026-12-06T17:00:00Z');
+await test('Gift of Odyssey retains the seven login keys when the listing and detail deadlines differ', () => {
+    const empty = eventFixture('Gift of Odyssey', {startDate:'2026-12-23', endDate:'2027-01-31'}, {
+        url:'https://honkai-star-rail.fandom.com/wiki/Gift_of_Odyssey/2026-12-23',
+        classification:{type:EventType.Activity, availability:EventAvailability.Limited, subType:'Login'},
+    });
+    const rows = Array.from({length:7}, (_, i) => ({id:'login-' + i, content:'Login - Day ' + (i+1),
+        contentType:'Login', loginDay:i+1, patch:'', notes:''}));
+    const tracked = {...empty, id:'tracked', schedule:{...empty.schedule,endDate:'2027-02-01'}, content:{...emptyPatchOverview(),rows}};
+    const merged = mergeEventDefinitions([empty, tracked], [], 'hsr', now);
+    assert.deepEqual(merged, [{...tracked, schedule:empty.schedule}]);
+    assert.deepEqual(mergeEventDefinitions(merged, [empty, tracked], 'hsr', now), merged);
+});
 await test('battle passes are excluded by main type, subtype or reviewed title across games', () => {
     const pass = eventFixture('Season Pass');
     pass.classification.type = EventType.BattlePass;
@@ -531,6 +544,18 @@ await test('Star Rail replaces temporary labels and expires only the approved ed
     const expired = new Date('2026-12-24T05:00:00Z');
     assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [], expired), merged.slice(1));
     assert.deepEqual(clearExpiredReviewedEvents('hsr', merged, [merged[0].id], expired), merged);
+});
+
+await test('Star Rail keeps the dated Gilded Tides banner across partial refreshes and preserves reruns', () => {
+    const banner = eventFixture('Over the Gilded Tides', {startDate:'2027-01-13', endDate:'2027-02-01'}, {
+        url:'https://honkai-star-rail.fandom.com/wiki/Over_the_Gilded_Tides/2027-01-13',
+        classification:{type:EventType.Banner, availability:EventAvailability.Limited, subType:'Character Warp'},
+    });
+    const early = {...banner, id:'early', schedule:{...banner.schedule, startDate:'2027-01-12'}};
+    const rerun = {...banner, id:'rerun', schedule:{...banner.schedule, startDate:'2027-05-01', endDate:'2027-05-20'}};
+    const merged = mergeEventDefinitions([early, banner, rerun], [], 'hsr', now);
+    assert.deepEqual(merged.map(e=>e.id), [banner.id, rerun.id]);
+    assert.deepEqual(mergeEventDefinitions(merged, [early], 'hsr', now), merged);
 });
 
 await test('Star Rail combines reviewed rotations, retaining the earliest ID across partial refreshes', () => {
